@@ -1,0 +1,172 @@
+#include "system.h"
+#include "mkbkgd.h"
+#include "mkopt.h"
+
+#include <windows.h>
+
+void timer_init(void);
+sint32 timer_get_time(void);
+sint32 timer_get_frame(void);
+
+void input_init(void);
+void input_free(void);
+void input_reset(void);
+
+void sound_init(void);
+void sound_fill(void);
+
+//********************
+HWND hWnd;
+HDC hDC;
+
+sint32 frame, last_frame;
+
+extern sint32 is_quit;
+
+// app
+#define WND_SCALE 2
+#define WND_WIDTH (BUFFER_WIDTH * WND_SCALE)
+#define WND_HEIGHT (BUFFER_HEIGHT * WND_SCALE)
+
+sint32 wnd_width = WND_WIDTH;
+sint32 wnd_height = WND_HEIGHT;
+
+uint32 SCREEN[BUFFER_WIDTH * BUFFER_HEIGHT];
+
+LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
+{
+    switch (msg)
+    {
+        case WM_ACTIVATE:
+        {
+            input_reset();
+            break;
+        }
+
+        case WM_DESTROY :
+        {
+            PostQuitMessage(0);
+            is_quit = 1;
+            break;
+        }
+
+        case WM_SIZE:
+        {
+            wnd_width = LOWORD(lParam);
+            wnd_height = HIWORD(lParam);
+            break;
+        }
+
+        case WM_KEYDOWN    :
+        case WM_KEYUP      :
+        case WM_SYSKEYUP   :
+        case WM_SYSKEYDOWN :
+        {
+            uint32 btn = 0;
+            switch (wParam)
+            {
+                case VK_RIGHT  : btn = PAD1_RIGHT; break;
+                case VK_LEFT   : btn = PAD1_LEFT; break;
+                case VK_DOWN   : btn = PAD1_DOWN; break;
+                case VK_UP     : btn = PAD1_UP; break;
+                case VK_RETURN : btn = PAD1_START; break; 
+                case VK_SPACE  : btn = PAD1_SELECT; break;
+                case 'X'       : btn = PAD1_CIRCLE; break; // lp
+                case 'A'       : btn = PAD1_SQUARE; break; // hp
+                case 'Z'       : btn = PAD1_CROSS; break; // lk
+                case 'S'       : btn = PAD1_TRIANGLE; break; // hk
+                case 'Q'       : btn = PAD1_L1; break; // block
+                case 'W'       : btn = PAD1_L2; break; // run
+            // TODO player 2 keys
+                case VK_BACK   : btn = PAD2_START; break;
+                case 'P'       : btn = PAD2_CROSS; break;
+            }
+
+            if (msg != WM_KEYUP && msg != WM_SYSKEYUP) {
+                pad_state |= btn;
+            } else {
+                pad_state &= ~btn;
+            }
+
+            break;
+        }
+
+        case WM_DEVICECHANGE:
+            input_free();
+            input_init();
+            return 1;
+
+        case MM_WOM_DONE:
+            sound_fill();
+            break;
+
+        default :
+            return DefWindowProc(hWnd, msg, wParam, lParam);
+    }
+    return 0;
+}
+
+void app_init(void)
+{
+    WNDCLASSEX wcex;
+    RECT r = { 0, 0, wnd_width, wnd_height };
+
+    AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, 0);
+    int wx = (GetSystemMetrics(SM_CXSCREEN) - (r.right - r.left)) / 2;
+    int wy = (GetSystemMetrics(SM_CYSCREEN) - (r.bottom - r.top)) / 2;
+
+    memset(&wcex, 0, sizeof(wcex));
+    wcex.cbSize         = sizeof(WNDCLASSEX);
+    wcex.style          = CS_HREDRAW | CS_VREDRAW;
+    wcex.hInstance      = GetModuleHandle(NULL);
+    wcex.hIcon          = LoadIcon(wcex.hInstance, L"MAINICON");
+    wcex.hCursor        = LoadCursor(NULL, IDC_ARROW);
+    wcex.hbrBackground  = (HBRUSH)GetStockObject(BLACK_BRUSH);
+    wcex.lpszClassName  = L"MK3";
+    wcex.hIconSm        = wcex.hIcon;
+    wcex.lpfnWndProc    = &app_proc;
+    RegisterClassEx(&wcex);
+
+    hWnd = CreateWindow(L"MK3", L"Mortal Kombat 3", WS_OVERLAPPEDWINDOW, wx + r.left, wy + r.top, r.right - r.left, r.bottom - r.top, 0, 0, wcex.hInstance, 0);
+    hDC = GetDC(hWnd);
+
+    ShowWindow(hWnd, SW_SHOWDEFAULT);
+
+    sound_init();
+    input_init();
+    timer_init();
+
+    frame = timer_get_frame();
+    last_frame = frame - 1;
+}
+
+void app_messages(void)
+{
+    MSG msg;
+    while (PeekMessage(&msg, 0, 0, 0, PM_REMOVE))
+    {
+        TranslateMessage(&msg);
+        DispatchMessage(&msg);
+    }
+}
+
+void app_blit(void)
+{
+    static const BITMAPINFO bmi = { sizeof(BITMAPINFOHEADER), BUFFER_WIDTH, -BUFFER_HEIGHT, 1, 32, BI_RGB, 0, 0, 0, 0, 0 };
+    sint32 x, w, h;
+
+    h = wnd_height;
+    w = h * BUFFER_WIDTH / BUFFER_HEIGHT;
+    x = (wnd_width - w) / 2;
+
+    StretchDIBits(hDC, x, 0, w, h, 0, 0, BUFFER_WIDTH, BUFFER_HEIGHT, SCREEN, &bmi, DIB_RGB_COLORS, SRCCOPY);
+}
+
+void app_sync(void)
+{
+    while ((frame = timer_get_frame()) == last_frame) // wait for the next frame
+    {
+        Sleep(1);
+    }
+    last_frame = frame;
+}

@@ -32,7 +32,7 @@ __EXTERN__ uint16 f_gridon;						// flag to turn grid on
 __EXTERN__ uint16 f_profile;						// flag: turn on profile
 
 __EXTERN__ XYTYPE disp_world;					// current position for world during display
-__EXTERN__ void *dlists_ptr;					// current entry in dlists to process
+__EXTERN__ ADDRESS **dlists_ptr;					// current entry in dlists to process
 
 #if PROFILE
 __EXTERN__ int prof_start;						// start time of profiler

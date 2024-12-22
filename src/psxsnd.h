@@ -2,7 +2,6 @@
 #define _PSXSND_H
 
 #include "wessapi.h"
-#include "seqload.h"
 #include "lcdload.h"
 
 #define WMD_SIZE (1024 * 128)

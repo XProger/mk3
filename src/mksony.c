@@ -891,7 +891,7 @@ int DLoadImage(RECT *rect, u_sint32 *p)
 	}
 	else
 	{
-		return(LoadImage(rect,p));
+		return(LoadImagePSX(rect,p));
 	}
 }
 #endif
@@ -1241,7 +1241,7 @@ uint16 GetTPage(int tp, int abr, int x, int y)
     return (((tp & 0x3) << 7) | ((abr & 0x3) << 5) | ((y & 0x100) >> 4) | ((x & 0x3ff) >> 6));
 }
 
-int LoadImage(RECT_PSX *rect, uint32 *p)
+int LoadImagePSX(RECT_PSX *rect, uint32 *p)
 {
     uint16 *src = (uint16*)p;
     uint16 *dst = EMU_VRAM + 1024 * rect->y + rect->x;
@@ -1291,7 +1291,7 @@ uint16 LoadTPage(uint32 *pix, int tp, int abr, int x, int y, int w, int h)
     rect.w = w;
     rect.h = h;
 
-    LoadImage(&rect, pix);
+    LoadImagePSX(&rect, pix);
     return GetTPage(tp, abr, x, y);
 }
 
@@ -1302,7 +1302,7 @@ void LoadMk3Palette(uint16 *srcpal,int nelem, int x,int y)
     rect.y = y;
     rect.w = nelem;
     rect.h = 1;
-    LoadImage(&rect, (uint32*)srcpal);
+    LoadImagePSX(&rect, (uint32*)srcpal);
 }
 
 void CdFlush(void)

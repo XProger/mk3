@@ -952,10 +952,10 @@ void floor_code_setup(void)
 
 	/* blast images into memory */
 	rect.x = FLR_L_BASE_X, rect.y = FLR_L_BASE_Y, rect.w = FLR_BUFFER_X/2, rect.h = skew_height+12;
-	LoadImage(&rect, (uint32*)floor_draw_buf);
+	LoadImagePSX(&rect, (uint32*)floor_draw_buf);
 
 	rect.x = FLR_R_BASE_X, rect.y = FLR_R_BASE_Y;
-	LoadImage(&rect, (uint32*)floor_draw_bufr);
+	LoadImagePSX(&rect, (uint32*)floor_draw_bufr);
 #else
 	/* draw left half of floor */
 	flrcnt=skew_height+12;					// b4 = # of lines to DMA out
@@ -983,7 +983,7 @@ void floor_code_setup(void)
 
 	/* blast images into memory */
 	rect.x = FLR_L_BASE_X, rect.y = FLR_L_BASE_Y, rect.w = FLR_BUFFER_X/2, rect.h = skew_height+12;
-	LoadImage(&rect, (uint32*)floor_draw_buf);
+	LoadImagePSX(&rect, (uint32*)floor_draw_buf);
 	//LOADIMAGE(&rect, (ADDRESS *)dbr);
 
 	DrawSync(0);
@@ -1015,7 +1015,7 @@ void floor_code_setup(void)
 
 	/* blast images into memory */
 	rect.x = FLR_R_BASE_X, rect.y = FLR_R_BASE_Y;
-	LoadImage(&rect, (uint32*)floor_draw_buf);
+	LoadImagePSX(&rect, (uint32*)floor_draw_buf);
 	//LOADIMAGE(&rect, (ADDRESS *)dbr);
 #endif
 }

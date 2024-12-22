@@ -260,7 +260,7 @@ typedef struct {			/* MoveImage */
 	uint32	code[5];
 } DR_MOVE;
 
-typedef struct {			/* LoadImage */
+typedef struct {			/* LoadImagePSX */
 	P_TAG *addr;
 	uint32	code[3];
 	uint32	p[13];
@@ -518,41 +518,16 @@ void load_perm_art(void);
 
 #define COMPUTE_ADDR(_base,_offset) ((uint8 *)(_base)+(sint32)(_offset))
 
-extern DISPENV *GetDispEnv(DISPENV *env);
 extern DISPENV *PutDispEnv(DISPENV *env);
 extern DISPENV *SetDefDispEnv(DISPENV *env, int x, int y, int w, int h);
-extern DRAWENV *GetDrawEnv(DRAWENV *env);
 extern DRAWENV *PutDrawEnv(DRAWENV *env);
 extern DRAWENV *SetDefDrawEnv(DRAWENV *env, int x, int y, int w, int h);
 extern void SetBlockFill(BLK_FILL *p);
-extern int CheckPrim(char *s, uint32 *p);
-extern int ClearImage(RECT_PSX *rect, uint8 r, uint8 g, uint8 b);
-extern int ClearImage2(RECT_PSX *rect, uint8 r, uint8 g, uint8 b);
 extern int DrawSync(int mode);
-extern int FntOpen(int x, int y, int w, int h, int isbg, int n);
-extern int GetGraphDebug(void) ;
-extern int GetTimSize(uint8 *sjis);
-extern int IsEndPrim(void *p) ;
-extern int KanjiFntOpen(int x, int y, int w, int h, int dx, int dy, int cx, int cy, int isbg, int n);
-extern void KanjiFntClose(void);
-extern int Krom2Tim(uint8 *sjis, uint32 *taddr, int dx, int dy, int cdx, int cdy, uint32 fg, uint32 bg);
-extern int LoadImage(RECT_PSX *rect, uint32 *p);
-extern int MargePrim(void *p0, void *p1);
-extern int MoveImage(RECT_PSX *rect, int x, int y);
-extern int OpenTIM(uint32 *addr);
-extern int OpenTMD(uint32 *tmd, int obj_no);
-extern int ResetGraph(int mode);
-extern int SetGraphDebug(int level);
-extern int StoreImage(RECT_PSX *rect, uint32 *p);
+extern int LoadImagePSX(RECT_PSX *rect, uint32 *p);
 extern P_TAG *ClearOTag(P_TAG *ot, int n);
-extern P_TAG *ClearOTagR(P_TAG *ot, int n);
-extern uint32 *FntFlush(int id);
-extern uint32 *KanjiFntFlush(int id);
-extern void* DrawSyncCallback(void (*func)(void));
 extern uint16 GetClut(int x, int y) ;
 extern uint16 GetTPage(int tp, int abr, int x, int y) ;
-extern uint16 LoadClut(uint32 *clut, int x, int y);
-extern uint16 LoadClut2(uint32 *clut, int x, int y);
 extern uint16 LoadTPage(uint32 *pix, int tp, int abr, int x, int y, int w, int h);
 extern void AddPrim(P_TAG *ot, P_TAG *p);
 extern void DrawOTag(P_TAG *p);
@@ -563,20 +538,6 @@ extern void SetPolyF4(POLY_F4 *p) ;
 extern void SetPolyFT4(POLY_FT4 *p) ;
 extern void SetSemiTrans(void *p, int abe) ;
 extern void SetSprt(SPRT *p) ;
-extern void TermPrim(void *p) ;
-extern uint32 *BreakDraw(void);
-extern void ContinueDraw(uint32 *insaddr, uint32 *contaddr);
-extern int IsIdleGPU(int max_count);
-extern int GetODE(void);
-extern int LoadImage2(RECT_PSX *rect, uint32 *p);
-extern int StoreImage2(RECT_PSX *rect, uint32 *p);
-extern int MoveImage2(RECT_PSX *rect, int x, int y);
-extern int DrawOTag2(uint32 *p);
-extern void GetDrawMode(DR_MODE *p);
-extern void GetTexWindow(DR_TWIN *p);
-extern void GetDrawArea(DR_AREA *p);
-extern void GetDrawOffset(DR_OFFSET *p);
-extern void GetDrawEnv2(DR_ENV *p);
 
 void unsonyRLE(uint8 *src, uint8 **dst);
 void expand_simpleRLE(uint8 *src, uint8 **dst);

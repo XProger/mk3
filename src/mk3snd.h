@@ -1,4 +1,5 @@
 // PATCH DEFINES
+#if 0
 #define pat_srock 0
 #define pat_swhoosh 1
 #define pat_dummy 2
@@ -329,7 +330,7 @@
 #define pat_pitend 327
 #define pat_frenzye 328
 #define NUMBER_OF_PATCHES 329
-
+#endif
 
 // SEQUENCE DEFINES
 #define GS_DEATH_GIRL 0
@@ -825,7 +826,7 @@
 #define NUMBER_OF_SEQUENCES 		486	// ... was 448 before mod
 
 
-
+#if 0
 // LOADLIST DEFINES
 #define SONYA_FIGHT_SNDS sonya.lcd
 #define LIA_FIGHT_SNDS lia.lcd
@@ -910,3 +911,4 @@
 #define VS_SNDS vs.lcd
 #define BUYIN_SNDS buyin.lcd
 #define SMOKE_CODE_SNDS smokecod.lcd
+#endif

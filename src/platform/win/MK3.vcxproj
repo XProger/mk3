@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\bkgdbank.c" />
+    <ClCompile Include="..\..\bkgdbell.c" />
+    <ClCompile Include="..\..\bkgdbrig.c" />
+    <ClCompile Include="..\..\bkgdcity.c" />
+    <ClCompile Include="..\..\bkgdgrav.c" />
+    <ClCompile Include="..\..\bkgdmock.c" />
+    <ClCompile Include="..\..\bkgdpit.c" />
+    <ClCompile Include="..\..\bkgdport.c" />
+    <ClCompile Include="..\..\bkgdsbst.c" />
+    <ClCompile Include="..\..\bkgdsken.c" />
+    <ClCompile Include="..\..\bkgdsoul.c" />
+    <ClCompile Include="..\..\bkgdtemp.c" />
+    <ClCompile Include="..\..\lcdload.c" />
+    <ClCompile Include="..\..\loadaddr.c" />
+    <ClCompile Include="..\..\mkamode.c" />
+    <ClCompile Include="..\..\mkani.c" />
+    <ClCompile Include="..\..\mkanimal.c" />
+    <ClCompile Include="..\..\mkbio.c" />
+    <ClCompile Include="..\..\mkbkgd.c" />
+    <ClCompile Include="..\..\mkblood.c" />
+    <ClCompile Include="..\..\mkbonus.c" />
+    <ClCompile Include="..\..\mkboss.c" />
+    <ClCompile Include="..\..\mkbt.c" />
+    <ClCompile Include="..\..\mkbug.c" />
+    <ClCompile Include="..\..\mkbuyin.c" />
+    <ClCompile Include="..\..\mkcanned.c" />
+    <ClCompile Include="..\..\mkcombo.c" />
+    <ClCompile Include="..\..\mkdrone.c" />
+    <ClCompile Include="..\..\mkend.c" />
+    <ClCompile Include="..\..\mkfade.c" />
+    <ClCompile Include="..\..\mkfatal.c" />
+    <ClCompile Include="..\..\mkfile.c" />
+    <ClCompile Include="..\..\mkfriend.c" />
+    <ClCompile Include="..\..\mkfx.c" />
+    <ClCompile Include="..\..\mkglobal.c" />
+    <ClCompile Include="..\..\mkguys.c" />
+    <ClCompile Include="..\..\mkhstd.c" />
+    <ClCompile Include="..\..\mkinit.c" />
+    <ClCompile Include="..\..\mkjoy.c" />
+    <ClCompile Include="..\..\mkladder.c" />
+    <ClCompile Include="..\..\mkmain.c" />
+    <ClCompile Include="..\..\mkmark.c" />
+    <ClCompile Include="..\..\mkobj.c" />
+    <ClCompile Include="..\..\mkopt.c" />
+    <ClCompile Include="..\..\mkos.c" />
+    <ClCompile Include="..\..\mkpal.c" />
+    <ClCompile Include="..\..\mkprop.c" />
+    <ClCompile Include="..\..\mkr1.c" />
+    <ClCompile Include="..\..\mkreact.c" />
+    <ClCompile Include="..\..\mkrepell.c" />
+    <ClCompile Include="..\..\mkscore.c" />
+    <ClCompile Include="..\..\mksel.c" />
+    <ClCompile Include="..\..\mkslam.c" />
+    <ClCompile Include="..\..\mksony.c" />
+    <ClCompile Include="..\..\mksound.c" />
+    <ClCompile Include="..\..\mkstat.c" />
+    <ClCompile Include="..\..\mktext.c" />
+    <ClCompile Include="..\..\mkutil.c" />
+    <ClCompile Include="..\..\mkvs.c" />
+    <ClCompile Include="..\..\mkzap.c" />
+    <ClCompile Include="..\..\moves.c" />
+    <ClCompile Include="..\..\psxsnd.c" />
+    <ClCompile Include="..\..\valloc.c" />
+    <ClCompile Include="..\..\wessapi.c" />
+    <ClCompile Include="app.c" />
+    <ClCompile Include="input.c" />
+    <ClCompile Include="sound.c" />
+    <ClCompile Include="timer.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\bigstack.h" />
+    <ClInclude Include="..\..\lcdload.h" />
+    <ClInclude Include="..\..\loadaddr.h" />
+    <ClInclude Include="..\..\mk3snd.h" />
+    <ClInclude Include="..\..\mkamode.h" />
+    <ClInclude Include="..\..\mkani.h" />
+    <ClInclude Include="..\..\mkanimal.h" />
+    <ClInclude Include="..\..\mkbio.h" />
+    <ClInclude Include="..\..\mkbkgd.h" />
+    <ClInclude Include="..\..\mkblood.h" />
+    <ClInclude Include="..\..\mkbonus.h" />
+    <ClInclude Include="..\..\mkboss.h" />
+    <ClInclude Include="..\..\mkbrief.h" />
+    <ClInclude Include="..\..\mkbug.h" />
+    <ClInclude Include="..\..\mkbuyin.h" />
+    <ClInclude Include="..\..\mkcanned.h" />
+    <ClInclude Include="..\..\mkcombo.h" />
+    <ClInclude Include="..\..\mkdiag.h" />
+    <ClInclude Include="..\..\mkdrone.h" />
+    <ClInclude Include="..\..\mkend.h" />
+    <ClInclude Include="..\..\mkfade.h" />
+    <ClInclude Include="..\..\mkfatal.h" />
+    <ClInclude Include="..\..\mkfile.h" />
+    <ClInclude Include="..\..\mkfriend.h" />
+    <ClInclude Include="..\..\mkfx.h" />
+    <ClInclude Include="..\..\mkgame.h" />
+    <ClInclude Include="..\..\mkguys.h" />
+    <ClInclude Include="..\..\mkhstd.h" />
+    <ClInclude Include="..\..\mkinit.h" />
+    <ClInclude Include="..\..\mkjoy.h" />
+    <ClInclude Include="..\..\mkladder.h" />
+    <ClInclude Include="..\..\mkmain.h" />
+    <ClInclude Include="..\..\mkmark.h" />
+    <ClInclude Include="..\..\mkobj.h" />
+    <ClInclude Include="..\..\mkopt.h" />
+    <ClInclude Include="..\..\mkos.h" />
+    <ClInclude Include="..\..\mkpal.h" />
+    <ClInclude Include="..\..\mkprop.h" />
+    <ClInclude Include="..\..\mkr1.h" />
+    <ClInclude Include="..\..\mkreact.h" />
+    <ClInclude Include="..\..\mkrepell.h" />
+    <ClInclude Include="..\..\mkscore.h" />
+    <ClInclude Include="..\..\mksel.h" />
+    <ClInclude Include="..\..\mkslam.h" />
+    <ClInclude Include="..\..\mksound.h" />
+    <ClInclude Include="..\..\mkstat.h" />
+    <ClInclude Include="..\..\mktext.h" />
+    <ClInclude Include="..\..\mkutil.h" />
+    <ClInclude Include="..\..\mkvs.h" />
+    <ClInclude Include="..\..\mkzap.h" />
+    <ClInclude Include="..\..\moves.h" />
+    <ClInclude Include="..\..\psxcd.h" />
+    <ClInclude Include="..\..\psxsnd.h" />
+    <ClInclude Include="..\..\psxspu.h" />
+    <ClInclude Include="..\..\system.h" />
+    <ClInclude Include="..\..\valloc.h" />
+    <ClInclude Include="..\..\wessapi.h" />
+    <ClInclude Include="..\..\wessarc.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="..\..\asm\context.asm" />
+    <MASM Include="..\..\asm\mkbell.asm" />
+    <MASM Include="..\..\asm\mkbiodt.asm" />
+    <MASM Include="..\..\asm\mkbloodt.asm" />
+    <MASM Include="..\..\asm\mkbrig.asm" />
+    <MASM Include="..\..\asm\mkbta.asm" />
+    <MASM Include="..\..\asm\mkbuydt.asm" />
+    <MASM Include="..\..\asm\mkcity.asm" />
+    <MASM Include="..\..\asm\mkcoin.asm" />
+    <MASM Include="..\..\asm\mkdteam.asm" />
+    <MASM Include="..\..\asm\mkenddt.asm" />
+    <MASM Include="..\..\asm\mkexplod.asm" />
+    <MASM Include="..\..\asm\mkfight.asm" />
+    <MASM Include="..\..\asm\mkgrad.asm" />
+    <MASM Include="..\..\asm\mkgrav.asm" />
+    <MASM Include="..\..\asm\mkhscore.asm" />
+    <MASM Include="..\..\asm\mkknstry.asm" />
+    <MASM Include="..\..\asm\mklkstry.asm" />
+    <MASM Include="..\..\asm\mkmarkdt.asm" />
+    <MASM Include="..\..\asm\mkmock.asm" />
+    <MASM Include="..\..\asm\mknames.asm" />
+    <MASM Include="..\..\asm\mkoption.asm" />
+    <MASM Include="..\..\asm\mkpalrgb.asm" />
+    <MASM Include="..\..\asm\mkpit.asm" />
+    <MASM Include="..\..\asm\mkportal.asm" />
+    <MASM Include="..\..\asm\mkpsel.asm" />
+    <MASM Include="..\..\asm\mksbst.asm" />
+    <MASM Include="..\..\asm\mkscombo.asm" />
+    <MASM Include="..\..\asm\mkselvic.asm" />
+    <MASM Include="..\..\asm\mkskend.asm" />
+    <MASM Include="..\..\asm\mksoul.asm" />
+    <MASM Include="..\..\asm\mkstk.asm" />
+    <MASM Include="..\..\asm\mkstry2.asm" />
+    <MASM Include="..\..\asm\mkstry3.asm" />
+    <MASM Include="..\..\asm\mkszstry.asm" />
+    <MASM Include="..\..\asm\mktemp.asm" />
+    <MASM Include="..\..\asm\mktextdt.asm" />
+    <MASM Include="..\..\asm\mktitle.asm" />
+    <MASM Include="..\..\asm\mkverse.asm" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{72abf10f-6ee5-4ad1-b33e-565a8ab4a35a}</ProjectGuid>
+    <RootNamespace>MK3</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <IntDir>_build\$(Configuration)\</IntDir>
+    <OutDir>..\..\..\bin\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <IntDir>_build\$(Configuration)\</IntDir>
+    <OutDir>..\..\..\bin\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>BLOCK_VBLANK_INTERUPT;BLOCK_IRQ_TIMER;BLOCK_SOUND_WESS;BLOCK_MKBT_ADDITIONAL_ASSEMBLY;_CRT_SECURE_NO_WARNINGS;WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>..\..\asm;..\..\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <SupportJustMyCode>false</SupportJustMyCode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>winmm.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>BLOCK_VBLANK_INTERUPT;BLOCK_IRQ_TIMER;BLOCK_SOUND_WESS;BLOCK_MKBT_ADDITIONAL_ASSEMBLY;_CRT_SECURE_NO_WARNINGS;WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>..\..\asm;..\..\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>winmm.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
+  </ImportGroup>
+</Project>

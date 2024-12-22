@@ -350,15 +350,16 @@ void raiden_intro(void)
 
  Description:	title page
 ******************************************************************************/
-char revnum[]="REVISION 2.1";
+//char revnum[]="REVISION 2.1";
 void title_page(void)
 {
+#ifndef __3DO__
 	object_initialize();
 	do_background(BKGD_MK3_TITLE);
 	//pds_centered(revnum,160,224);
 	process_sleep(0x40*5);
 	smooth_black_retp();
-
+#endif
 	return;
 }
 

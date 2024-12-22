@@ -462,7 +462,7 @@ void vram_texture_load(uint16 tsx,uint16 tsy,ADDRESS *text_tbl)
 		}
 		//#endif
 
-		LoadImage(&frame,(uint32*)text_info);                            /* load data */
+		LoadImagePSX(&frame,(uint32*)text_info);                            /* load data */
 
 		frame.x +=128;                                          /* move to next texture pos */
 
@@ -629,7 +629,7 @@ void use_worldtly_t(void)
 void check_only_t(void)
 {
 	if (f_only_t!=0)
-	dlists_ptr=dlists_end;
+	dlists_ptr=(ADDRESS**)dlists_end;
 
 	return;
 }
