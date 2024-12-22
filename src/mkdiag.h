@@ -40,7 +40,7 @@
 //WORD get_credits(void);
 
 /* diagcmos, audits */
-__inline short get_adj_diff_word(short *);
+short get_adj_diff_word(short *);
 
 /* diagdtst, dip switch/memory card */
 WORD read_dip(void);

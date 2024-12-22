@@ -7,9 +7,9 @@
 
  Mortal Kombat III Player Select Routines
 ******************************************************************************/
-extern char* MapStartKeyToString(int player);
 
 /* INCLUDES */
+#include <string.h>
 #include "system.h"
 
 #ifdef SONY_PSX
@@ -291,6 +291,8 @@ void player_select(void)
 	MUGS *mptr;
 	OBJECT *obj;
 
+    obj = NULL;
+
 #if MK_EJBBUG
 //	if (f_fastrun!=0)
 //		return;
@@ -379,6 +381,8 @@ void player_select(void)
 
 	/* psela */
 	position_badge();
+
+    ASSERT(obj);
 
 	obj->oslink=NULL;					// last object = 0 list
 
@@ -489,7 +493,7 @@ void psel6(void)
 			f_fighter_load=1;							// only do this once and let drones appear
 
 			/* close file io stuff */
-			module_os_close(module_int);				// clean up after yer self
+			module_os_close(&module_int);				// clean up after yer self
 
 			/* play music */
 			//play_generic_tune(TRK_SELECT);				// SCA3(0x32), player select tune
@@ -572,7 +576,7 @@ void create_cursor_procs(void)
 
  Description: force process id to pick a player
 ******************************************************************************/
-__inline void force_psel_choice(WORD pid)
+void force_psel_choice(WORD pid)
 {
 	PROCESS *ptemp;
 
@@ -625,8 +629,6 @@ void box_flip_proc(void)
 void p1_select(void)
 {
 	PROCESS *ptemp;
-	OBJECT *obj;
-	FNTTPAGE *fptr;
 
 	CREATE(PID_P1,psel_drone_1);
 
@@ -660,7 +662,6 @@ void p1_select(void)
 void p2_select(void)
 {
 	PROCESS *ptemp;
-	OBJECT *obj;
 
 	CREATE(PID_P2,psel_drone_2);
 
@@ -1486,7 +1487,7 @@ SELSP1:
 		}
 	}
 
-SELSP3:
+//SELSP3:
 	triple_sound(current_proc->a10+0x28);
 	process_sleep(0x30);
 

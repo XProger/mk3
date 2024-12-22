@@ -7,7 +7,6 @@
 
  Mortal Kombat III SONY SPECIFIC ROUTINES
 ******************************************************************************/
-#include <win_port.h>
 
 #include "system.h"
 #include "mksony.h"
@@ -26,6 +25,8 @@
 #include "mkinit.h"
 #include "mkguys.h"
 #include "mkfile.h"
+
+#include "mktext.h"
 
 /*
  * MODULE RAM
@@ -52,18 +53,18 @@ void stack_switch_bits(LONG,WORD);
 void init_sony_system(void)
 {
 	int loop;
-	RECT_PSX clear;
+	//RECT_PSX clear;
 	BLK_FILL clr;
 
 	//PadInit(0);											/* reset pad */
-	ResetGraph(0);										/* reset graphics subsystem(0:cold,1:warm) */
-	SetGraphDebug(0);									/* graph debug mode */
+	//ResetGraph(0);										/* reset graphics subsystem(0:cold,1:warm) */
+	//SetGraphDebug(0);									/* graph debug mode */
 
 	SetBlockFill(&clr);
 	setRGB0(&clr,0,0,0);
 	setXY0(&clr,0,0);
 	setWH(&clr,1024,512);
-	DrawPrim((u_long *)&clr);
+	DrawPrim((P_TAG *)&clr);
 
 	/* initialize environment for double buffer */
 	SetDefDrawEnv(&db[0].draw,BUF0_X_COORD,BUF0_Y_COORD,BUFFER_WIDTH,BUFFER_HEIGHT);		/* buffer 0 */
@@ -104,7 +105,7 @@ void init_sony_system(void)
 	db[0].clear.h=BUFFER_HEIGHT;
 	setRGB0(&db[0].clear,0,0,0);
 	cdb->primcnt++;
-	AddPrim(&db[0].ot,&db[0].clear);
+	AddPrim(db[0].ot, (P_TAG*)&db[0].clear);
 
 	SetBlockFill(&db[1].clear);					/* setup & and CLEAR primitive, buf 1*/
 	db[1].clear.x0=BUF1_X_COORD;
@@ -113,7 +114,7 @@ void init_sony_system(void)
 	db[1].clear.h=BUFFER_HEIGHT;
 	setRGB0(&db[1].clear,0,0,0);
 	cdb->primcnt++;
-	AddPrim(&db[1].ot,&db[1].clear);
+	AddPrim(db[1].ot, (P_TAG*)&db[1].clear);
 
 	/* initialize primitives */
 	for (loop=0;loop<OBJPRIM_SIZE;loop++)
@@ -193,8 +194,10 @@ void init_sony_system(void)
 	VSyncCallback(mk_vblank_int);
 
 	/* hblank counter, used for rnd #s */
+#if TODO_HBLANK // rseed?
 	SetRCnt(RCntCNT1,32767,RCntMdNOINTR);
 	StartRCnt(RCntCNT1);
+#endif
 
 	ExitCriticalSection_PSX();
 /*********************************************************
@@ -447,12 +450,6 @@ WORD joy_remap(WORD input,WORD *tbl)
 	return(output);
 }
 
-
-
-void unsonyRLE(BYTE *, BYTE **);
-void expand_simpleRLE(BYTE *, BYTE **);
-void unbetterSimpleRLE(BYTE *src, BYTE **dst);
-
 /******************************************************************************
  Function: BYTE *uncompress_image(BYTE *src)
 
@@ -471,27 +468,12 @@ void unbetterSimpleRLE(BYTE *src, BYTE **dst);
  Description:	This routine will uncompress data via the correct routine.  The results
 				will be dumped to the current decompress buffer
 ******************************************************************************/
-long bswaplong(long l)
-{
-unsigned char temp;
-unsigned char *pl = &l;
-
-	temp = pl[0];
-	pl[0] = pl[3];
-	pl[3] = temp;
-	temp = pl[1];
-	pl[1] = pl[2];
-	pl[2] = temp;
-	return(*pl);
-}
-
-void back_unbetterSimpleRLE(BYTE *src, BYTE **dst);
-
 BYTE *back_uncompress_image(BYTE *src)
 {
 BYTE *dest;
 BYTE *start;
-WORD i;
+
+    start = NULL;
 
 //	switch ((*(char *)src) & 0x03f)  // little endian PK 
 	switch (((*( (LONG *)src)) >>24)&0x3f)
@@ -523,6 +505,8 @@ WORD i;
 	}
 #endif
 
+    ASSERT(start);
+
 	return(start);
 }
 
@@ -530,7 +514,8 @@ BYTE *uncompress_image(BYTE *src)
 {
 BYTE *dest;
 BYTE *start;
-WORD i;
+
+    start = NULL;
 
 	switch (((*( (LONG *)src)) >>24)&0x3f)
 	{
@@ -560,6 +545,8 @@ WORD i;
 		LOCKUP;
 	}
 #endif
+
+    ASSERT(start);
 
 	return(start);
 }
@@ -924,12 +911,12 @@ void load_perm_art(void)
 
 	/* load control panel graphics */
 	texture_level_load(LVL_CONTROL,SYNC_LOAD);
-	control_floor_tpage=LOADTPAGE((ADDRESS *)permanent_art_loadaddr0,TEXTURE_MODE,0,CP_TEXT_X,CP_TEXT_Y,256,256);		// 0 trans for score bar
+	control_floor_tpage=LOADTPAGE((ADDRESS *)p2_heap,TEXTURE_MODE,0,CP_TEXT_X,CP_TEXT_Y,256,256);		// 0 trans for score bar
 	DrawSync(0);
 
 	/* load loading message graphics */
 	texture_level_load(LVL_LOADING,SYNC_LOAD);
-	load_tpage=LOADTPAGE((ADDRESS *)permanent_art_loadaddr1,TEXTURE_MODE,0,LOADING_BASE_X,LOADING_BASE_Y,256,70);		// 0 trans for score bar
+	load_tpage=LOADTPAGE((ADDRESS *)p2_heap,TEXTURE_MODE,0,LOADING_BASE_X,LOADING_BASE_Y,256,70);		// 0 trans for score bar
 	DrawSync(0);
 
 	/* load text graphics */
@@ -938,3 +925,706 @@ void load_perm_art(void)
 	return;
 }
 
+
+// wrapper implementation
+int f_block_flip;
+int iWinActiveState;
+int iWinDisableESC;
+int Loop_Time;
+
+extern uint32 SCREEN[BUFFER_WIDTH * BUFFER_HEIGHT];
+
+uint16 EMU_VRAM[1024 * 512];
+
+sint32 draw_tpage;
+
+#define x_min(a,b) ((a)<(b)?(a):(b))
+#define x_max(a,b) ((a)>(b)?(a):(b))
+
+uint32 pad_state;
+
+void PadInit(LONG pad)
+{
+    pad_state = 0;
+}
+
+void SetDispMask(int mask)
+{
+
+}
+
+DISPENV *PutDispEnv(DISPENV *env)
+{
+    return NULL;
+}
+
+DISPENV *SetDefDispEnv(DISPENV *env, int x, int y, int w, int h)
+{
+    return NULL;
+}
+
+DRAWENV *PutDrawEnv(DRAWENV *env)
+{
+    return NULL;
+}
+
+DRAWENV *SetDefDrawEnv(DRAWENV *env, int x, int y, int w, int h)
+{
+    return NULL;
+}
+
+void SetDrawMode(DR_MODE *p, int dfe, int dtd, int tpage, RECT_PSX *tw)
+{
+    draw_tpage = tpage;
+}
+
+void SetBlockFill(BLK_FILL *p)
+{
+    p->code = 0x02;
+}
+
+P_TAG *ClearOTag(P_TAG *ot, int n)
+{
+    // clear object table in forwards direction
+    P_TAG *i, *j;
+    int count;
+
+    for (i = (ot), j = (ot + 1), count = 1; count < n; i++, j++, count++)
+    {
+        i->addr = j;
+        i->code = 0;
+    }
+    i->addr = NULL;
+
+    return(i);
+}
+
+
+void DrawOTag(P_TAG *p)
+{
+    memset(SCREEN, 0, sizeof(SCREEN));
+    while (p)
+    {
+        if (p->code != 0)
+        {
+            DrawPrim(p);
+        }
+        p = p->addr;
+    }
+}
+
+void DrawBox(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
+{
+    sint32 i;
+
+    minX += cdb->draw.ofs[0];
+    maxX += cdb->draw.ofs[0];
+    minY += cdb->draw.ofs[1];
+    maxY += cdb->draw.ofs[1];
+
+    if (minX > maxX)
+    {
+        i = maxX;
+        maxX = minX;
+        minX = i;
+    }
+
+    if (minY > maxY)
+    {
+        i = maxY;
+        maxY = minY;
+        minY = i;
+    }
+
+    if (minX < 0)
+    {
+        minX = 0;
+    }
+
+    if (minY < 0)
+    {
+        minY = 0;
+    }
+
+    if (maxX > BUFFER_WIDTH)
+    {
+        maxX = BUFFER_WIDTH;
+    }
+
+    if (maxY > BUFFER_HEIGHT)
+    {
+        maxY = BUFFER_HEIGHT;
+    }
+
+    if (maxX <= minX || maxY <= minY)
+        return;
+
+    for (i = minX; i < maxX; i++)
+    {
+        SCREEN[i + minY * BUFFER_WIDTH] =
+        SCREEN[i + (maxY - 1) * BUFFER_WIDTH] = color;
+    }
+
+    for (i = minY; i < maxY; i++)
+    {
+        SCREEN[minX + i * BUFFER_WIDTH] =
+        SCREEN[(maxX - 1) + i * BUFFER_WIDTH] = color;
+    }
+}
+
+#define swap(a,b) { sint32 _t = a; a = b; b = _t; }
+
+void DrawSpriteSlow(sint32 x0, sint32 y0, sint32 x1, sint32 y1, sint32 u0, sint32 v0, sint32 u1, sint32 v1, uint32 color, uint32 tpage, uint32 clut)
+{
+    sint32 x, y;
+    uint16 *clut_ptr = EMU_VRAM + (((clut & 0x3F) << 4) + (clut >> 6) * 1024);
+
+    for (y = y0; y < y1; y++)
+    {
+        for (x = x0; x < x1; x++)
+        {
+            if (x >= 0 && y >= 0 && x < BUFFER_WIDTH && y < BUFFER_HEIGHT)
+            {
+                sint32 u = u0 + (u1 - u0) * (x - x0) / (x1 - x0);
+                sint32 v = v0 + (v1 - v0) * (y - y0) / (y1 - y0);
+
+                u += (tpage & 15) << (6 + 1);
+                v += (tpage & 16) << 4;
+
+                uint8 index = ((uint8*)EMU_VRAM)[u + v * (1024 * 2)];
+
+                if (index == 0)
+                    continue;
+
+                uint16 color = clut_ptr[index];
+
+                uint8 r = (0x1F & color) << 3;
+                uint8 g = (0x1F & (color >> 5)) << 3;
+                uint8 b = (0x1F & (color >> 10)) << 3;
+
+                //SCREEN[x + y * BUFFER_WIDTH] = index | (index << 8) | (index << 16) | 0xFF000000;// 0xFFFFFFFF;
+                SCREEN[x + y * BUFFER_WIDTH] = b | (g << 8) | (r << 16) | 0xFF000000;// 0xFFFFFFFF;
+            }
+        }
+    }
+}
+
+void DrawSpriteFast(sint32 x0, sint32 y0, sint32 x1, sint32 y1, sint32 u0, sint32 v0, sint32 u1, sint32 v1, uint32 color, uint32 tpage, uint32 clut)
+{
+    // TODO optimize
+    DrawSpriteSlow(x0, y0, x1, y1, u0, v0, u1, v1, color, tpage, clut);
+}
+
+void DrawSprite(sint32 x0, sint32 y0, sint32 x1, sint32 y1, sint32 u0, sint32 v0, sint32 u1, sint32 v1, uint32 color, uint32 tpage, uint32 clut)
+{
+    if (x1 - x0 == abs(u1 - u0) && y1 - y0 == abs(v1 - v0))
+    {
+        DrawSpriteFast(x0, y0, x1, y1, u0, v0, u1, v1, color, tpage, clut);
+    }
+    else
+    {
+        DrawSpriteSlow(x0, y0, x1, y1, u0, v0, u1, v1, color, tpage, clut);
+    }
+
+    //DrawBox(x0, y0, x1, y1, 0xFF00FF00);
+}
+
+void DrawFT4(POLY_FT4 *p)
+{
+    sint32 x0 = p->x0;
+    sint32 x1 = p->x1;
+    sint32 y0 = p->y0;
+    sint32 y2 = p->y2;
+
+    sint32 u0 = p->u0;
+    sint32 u1 = p->u1;
+
+    sint32 v0 = p->v0;
+    sint32 v2 = p->v2;
+
+    if (x0 > x1) // h flip
+    {
+        swap(x0, x1);
+        swap(u0, u1);
+    }
+
+    if (y0 > y2) // v flip
+    {
+        swap(y0, y2);
+        swap(v0, v2);
+    }
+
+    ASSERT(p->y0 == p->y1);
+    ASSERT(p->x0 == p->x2);
+
+    DrawSprite(x0, y0, x1, y2, u0, v0, u1, v2, 0x808080, p->tpage, p->clut);
+}
+
+void DrawPrim(P_TAG *prim)
+{
+    sint32 code = (prim->code) & 0xfc;
+
+    switch (code)
+    {
+        case 0x02: // Fill
+        {
+            BLK_FILL *p = (BLK_FILL*)prim;
+            DrawBox(p->x0, p->y0, p->x0 + p->w, p->y0 + p->h, p->b0 | (p->g0 << 8) | (p->r0 << 16) | 0xFF000000);
+            break;
+        }
+        case 0x28: // F4
+        {
+            POLY_F4 *p = (POLY_F4*)prim;
+            DrawBox(p->x0, p->y0, p->x3, p->y3, p->b0 | (p->g0 << 8) | (p->r0 << 16) | 0xFF000000);
+            break;
+        }
+        case 0x2C: // FT4
+        {
+            POLY_FT4 *p = (POLY_FT4*)prim;
+            DrawFT4(p);
+            break;
+        }
+        case 0x64:
+        {
+            SPRT *p = (SPRT*)prim;
+            DrawSprite(p->x0, p->y0, p->x0 + p->w, p->y0 + p->h, p->u0, p->v0, p->u0 + p->w, p->v0 + p->h, 0x808080, draw_tpage, p->clut);
+            //DrawBox(p->x0, p->y0, p->x0 + p->w, p->y0 + p->h, p->b0 | (p->g0 << 8) | (p->r0 << 16) | 0xFF000000);
+            break;
+        }
+    }
+}
+
+int DrawSync(int mode)
+{
+    // TODO
+    return 0;
+}
+
+void AddPrim(P_TAG *ot, P_TAG *p)
+{
+    p->addr = ot->addr;
+    ot->addr = p;
+}
+
+void SetPolyF4(POLY_F4 *p)
+{
+    p->code = 0x28;
+}
+
+void SetPolyFT4(POLY_FT4 *p)
+{
+    p->code = 0x2C;
+}
+
+void SetSemiTrans(void *p, int abe)
+{
+}
+
+void SetSprt(SPRT *p)
+{
+    p->code = 0x64;
+}
+
+uint16 GetClut(int x, int y)
+{
+    return ((y << 6) | ((x >> 4) & 0x3f));
+}
+
+uint16 GetTPage(int tp, int abr, int x, int y)
+{
+    return (((tp & 0x3) << 7) | ((abr & 0x3) << 5) | ((y & 0x100) >> 4) | ((x & 0x3ff) >> 6));
+}
+
+int LoadImage(RECT_PSX *rect, uint32 *p)
+{
+    uint16 *src = (uint16*)p;
+    uint16 *dst = EMU_VRAM + 1024 * rect->y + rect->x;
+    sint32 w = rect->w;
+    sint32 h = rect->h;
+    sint32 y;
+
+    ASSERT(rect->x <= 1024 && rect->x + rect->w <= 1024);
+    ASSERT(rect->y <= 512 && rect->y + rect->h <= 512);
+
+    for (y = 0; y < h; y++)
+    {
+        memcpy(dst, src, w * sizeof(uint16));
+        src += w;
+        dst += 1024;
+    }
+
+#if 0
+    {
+        FILE *f = fopen("test.raw", "wb");
+        fwrite(EMU_VRAM, 1, 1024 * 512 * 2, f);
+        fclose(f);
+    }
+#endif
+
+    return 1;
+}
+
+uint16 LoadTPage(uint32 *pix, int tp, int abr, int x, int y, int w, int h)
+{
+    RECT_PSX rect;
+
+    switch (tp)
+    {
+        case 0: // 4-bit
+            w >>= 2;
+            break;
+        case 1: // 8-bit
+            w >>= 1;
+            break;
+        default: // 16-bit
+            break;
+    }
+
+    rect.x = x;
+    rect.y = y;
+    rect.w = w;
+    rect.h = h;
+
+    LoadImage(&rect, pix);
+    return GetTPage(tp, abr, x, y);
+}
+
+void LoadMk3Palette(u_short *srcpal,int nelem, int x,int y)
+{
+    RECT_PSX rect;
+    rect.x = x;
+    rect.y = y;
+    rect.w = nelem;
+    rect.h = 1;
+    LoadImage(&rect, (uint32*)srcpal);
+}
+
+void CdFlush(void)
+{
+    // empty
+}
+
+void FlushCache(void)
+{
+    // empty
+}
+
+int CheckForDefautNoKeys(int buttonix)
+{
+    // WTF?
+    return 0;
+}
+
+void ClearKeyBuffer(void)
+{
+    // WTF?
+}
+
+void EnterCriticalSection_PSX(void)
+{
+
+}
+
+void ExitCriticalSection_PSX(void)
+{
+
+}
+
+char *GetKeyString(int keyval)
+{
+    return '\0';
+}
+
+int ShiftKeyState()
+{
+    return 0;
+}
+
+void SetDefaultKeymap(void)
+{
+}
+
+int GetButtonMapkey(int buttonix)
+{
+    return 0;
+}
+
+int SetButtonMapkey(int buttonix, int mapchar)
+{
+    return 0;
+}
+
+void update_kpic_clut(KludgePic *pic)
+{
+    //
+}
+
+u_int JoyGetNative(int which)
+{
+    return 0;
+}
+
+int SetBitButtons(int bitix,u_int buttons)
+{
+    return 0;
+}
+
+u_int GetBitButtons(int bitix)
+{
+    return 0;
+}
+
+void SetDefaultButtonmap(void)
+{
+}
+
+u_int GetKeyNowait()
+{
+    return 0;
+}
+
+int VSync(int mode)
+{
+    return 0;
+}
+
+void* VSyncCallback(void (*f)(void))
+{
+    return NULL;
+}
+
+char* MapStartKeyToString(int player)
+{
+    return "";
+}
+
+// PSX SPU
+unsigned long end_of_sram;
+
+void psxspu_init(void)
+{
+}
+
+void psxspu_init_reverb(long  rev_mode, short depthleft, short depthright, long  delay, long  feedback)
+{
+}
+
+void psxspu_set_reverb_depth(short depthleft, short depthright)
+{
+}
+
+void psxspu_fadeengine(void)
+{
+}
+
+void psxspu_set_master_vol(int vol)
+{
+}
+
+int psxspu_get_master_vol(void)
+{
+    return 0;
+}
+
+void psxspu_start_master_fade(int msec,int destvol)
+{
+}
+
+void psxspu_stop_master_fade(void)
+{
+}
+
+//returns zero when fade is done
+int psxspu_get_master_fade_status(void)
+{
+    return 0;
+}
+
+void psxspu_set_cd_vol(int vol)
+{
+}
+
+int psxspu_get_cd_vol(void)
+{
+    return 0;
+}
+
+void psxspu_start_cd_fade(int msec,int destvol)
+{
+}
+
+void psxspu_stop_cd_fade(void)
+{
+}
+
+int psxspu_get_cd_fade_status(void)
+{
+    return 0;
+}
+
+void psxspu_setcdmixon(void)
+{
+}
+
+void psxspu_setcdmixoff(void)
+{
+}
+
+// PSX CD
+int psxcd_async_on(void)
+{
+    return 0;
+}
+
+int psxcd_seeking_for_play(void)
+{
+    return 0;
+}
+
+int psxcd_waiting_for_pause(void)
+{
+    return 0;
+}
+
+int           cdl_insetmode;
+int           cdl_intr;
+unsigned char cdl_stat;
+unsigned char cdl_com;
+
+int           cdl_errcount;
+int           cdl_errintr;
+unsigned char cdl_errstat;
+unsigned char cdl_errcom;
+int readcount;
+int playcount;
+
+void psxcd_init(void)
+{
+}
+
+void psxcd_exit(void)
+{
+}
+
+void psxcd_disable_callbacks(void)
+{
+}
+
+void psxcd_enable_callbacks(void)
+{
+}
+
+void psxcd_set_data_mode(void)
+{
+}
+
+PsxCd_File* psxcd_open(char *filename)
+{
+    return NULL;
+}
+
+void psxcd_async_read_cancel(void)
+{
+}
+
+int psxcd_async_read(void *destptr, int readbytes, PsxCd_File *fileptr)
+{
+    return 0;
+}
+
+int psxcd_read(void *destptr, int readbytes, PsxCd_File *fileptr)
+{
+    return 0;
+}
+
+int psxcd_seek(PsxCd_File *fileptr, int seekpos, int seekmode)
+{
+    return 0;
+}
+
+unsigned long psxcd_tell(PsxCd_File *fileptr)
+{
+    return 0;
+}
+
+void psxcd_close(PsxCd_File *fileptr)
+{
+}
+
+// PSX CD-AUDIO commands
+
+void psxcd_set_stereo(int stereo_true)
+{
+}
+
+void psxcd_set_audio_mode(void)
+{
+}
+
+void psxcd_seek_for_play(int track)
+{
+}
+
+void psxcd_seek_for_play_at(int track, int sectoroffset)
+{
+}
+
+void psxcd_play(int track, int vol)
+{
+}
+
+void psxcd_play_at(int track, int vol, int sectoroffset)
+{
+}
+
+void psxcd_set_loop_volume(int volforloop)
+{
+}
+
+void psxcd_loop_callback()
+{
+}
+
+void psxcd_play_at_andloop(int track, int vol, int sectoroffset, int fadeuptime, int tracktoloop, int volforloop, int loopstartsectoroffset, int loopstartfadeuptime)
+{
+}
+
+void psxcd_stop(void)
+{
+}
+
+void psxcd_pause(void)
+{
+}
+
+void psxcd_restart(int vol)
+{
+}
+
+int psxcd_play_status(void)
+{
+    return 0;
+};
+
+int psxcd_elapsed_sectors(void)
+{
+    return 0;
+}
+
+void psxcd_init_pos(void)
+{
+
+}
+
+// wess
+void wess_master_sfx_vol_set(char volume)
+{
+}
+
+void wess_master_mus_vol_set(char volume)
+{
+}
+
+void wess_pan_mode_set(char mode)
+{
+}

@@ -8,15 +8,10 @@
  Mortal Kombat III Initialization and Main Loop Routines
 ******************************************************************************/
 // defines a modified playstation call to draw with returned error value 
-extern int mod_DrawOTag( void *ot );
 extern int iWinActiveState;
-extern int iWinExit;
 void psxcd_loop_callback();
 
 #define CHECKSUM 0
-
-#include <win_port.h>
-#include <psxtowin.h>
 
 /* INCLUDES */
 #include "system.h"
@@ -46,13 +41,16 @@ void psxcd_loop_callback();
 #include "valloc.h"
 #include "mktext.h"
 #include "mkdiag.h"
-#include <psxsnd.h>
+#include "psxsnd.h"
 #include "wessapi.h"
 #include "mksound.h"
 #include "mkpal.h"
+#include "mkopt.h"
 #include "loadaddr.h"
 #include <stdio.h>
 #include <memory.h>
+
+#include <windows.h>
 
 extern WORD f_white;
 WORD loading_pal;
@@ -159,41 +157,513 @@ WORD primmax=0;
 extern WORD watchdog;
 
 //********************
-#ifndef BLOCK_FPS
-extern int iWinFPS;
-char *fpsbuffer;
-FPS_Display()
+HWND hWnd;
+HDC hDC;
+sint32 is_quit;
+
+// TODO cleanup this mess
+
+// sound
+#define SND_SAMPLES     (2352 * 2)
+#define SND_OUTPUT_FREQ 44100
+#define SND_CHANNELS    2
+
+sint16 sound_buffer[2 * SND_CHANNELS * SND_SAMPLES];
+HWAVEOUT wout;
+WAVEHDR wbuf[2];
+uint32 cur_wbuf = 0;
+
+const WAVEFORMATEX wfmt = {
+    WAVE_FORMAT_PCM,
+    SND_CHANNELS,
+    SND_OUTPUT_FREQ,
+    sizeof(sound_buffer[0]) * SND_OUTPUT_FREQ * SND_CHANNELS,
+    sizeof(sound_buffer[0]) * SND_CHANNELS,
+    sizeof(sound_buffer[0]) * 8,
+    sizeof(wfmt)
+};
+
+#define MAX_CHANNELS    24
+#define PITCH_SHIFT     16
+#define VOLUME_SHIFT    7
+#define PAN_SHIFT       6
+#define VAG_BLOCK_END   (28 << PITCH_SHIFT)
+
+typedef struct
 {
-	int clear;
+    sint32 pos;
+    uint8 *data;
+    sint32 end;
+    sint32 pitch;
+    sint32 volL, volR;
+    sint32 s1, s2;
+    sint32 blockPos;
+    sint16 block[VAG_BLOCK_END >> PITCH_SHIFT];
+} CHANNEL;
 
-	while(1)
-	{
-		if ( iWinFPS )
-		{
-			if ( fpsbuffer )
-			{
-				clear = TRUE;
-				pds_left(fpsbuffer,20,10);
-			}
+CHANNEL channels[MAX_CHANNELS];
 
-			process_sleep(120);
+void sample_play(void *data, sint32 pitch, sint32 volume, sint32 pan)
+{
+    sint32 i;
+    CHANNEL *ch = channels;
 
-			if ( fpsbuffer )
-				dallobj(OID_TEXT);			// remove old text
-		}
-		else
-		{
-			if ( clear )
-			{
-				clear = FALSE;
-				if ( fpsbuffer )
-					dallobj(OID_TEXT);			// remove old text
-			}
-			process_sleep(1);
-		}
-	}
+    for (i = 0; i < MAX_CHANNELS; i++, ch++)
+    {
+        if (ch->data)
+            continue;
+
+        ch->pos = 0;
+        ch->data = (uint8*)data;
+        ch->pitch = pitch;
+        ch->volL = (volume + 1);// * (64 - pan);
+        ch->volR = (volume + 1);// * (64 + pan);
+        ch->s1 = ch->s2 = ch->end = 0;
+        ch->blockPos = VAG_BLOCK_END;
+        return;
+    }
+
+    Log("out of channels");
 }
-#endif
+
+void sample_stopall(void)
+{
+    sint32 i;
+    CHANNEL *ch = channels;
+
+    for (i = 0; i < MAX_CHANNELS; i++, ch++)
+    {
+        ch->data = NULL;
+    }
+}
+
+const sint8 SPU_POS[] = { 0, 60, 115,  98, 122 };
+const sint8 SPU_NEG[] = { 0,  0, -52, -55, -60 };
+
+sint32 clamp(sint32 value)
+{
+    if (value < -32768)
+        return -32768;
+    if (value > 32767)
+        return 32767;
+    return value;
+}
+
+sint16 vag_predicate(sint16 value, uint8 pred, uint8 shift, sint32* s1, sint32* s2)
+{
+    sint32 s = ((*s1) * SPU_POS[pred] + (*s2) * SPU_NEG[pred]) >> 6;
+    s += (value >> shift);
+    s = clamp(s);
+
+    *s2 = *s1;
+    *s1 = s;
+
+    return s;
+}
+
+void vag_process_block(CHANNEL* ch, sint16* dst)
+{
+    sint32 i;
+    uint8 d;
+    uint8* src = ch->data + ch->pos;
+    sint32 s1 = ch->s1;
+    sint32 s2 = ch->s2;
+
+    uint8 pred = *src++;
+    uint8 shift = pred & 0x0F;
+    uint8 flags = *src++;
+    
+    if (flags & 1)
+    {
+        ch->end = 1;
+    }
+
+    pred >>= 4;
+
+    for (i = 0; i < 14; i++)
+    {
+        d = *src++;
+        *dst++ = vag_predicate((d & 0x0F) << 12, pred, shift, &s1, &s2);
+        *dst++ = vag_predicate((d & 0xF0) <<  8, pred, shift, &s1, &s2);
+    }
+
+    ch->pos += 16;
+    ch->s1 = s1;
+    ch->s2 = s2;
+}
+
+void vag_decode(sint32* dst, CHANNEL* ch, sint32 count, sint32 volume)
+{
+    sint32 i, value;
+
+    sint32 volL = ch->volL;
+    sint32 volR = ch->volR;
+    sint32 blockPos = ch->blockPos;
+    sint32 pitch = ch->pitch;
+
+    for (i = 0; i < count; i++)
+    {
+        if (blockPos >= VAG_BLOCK_END)
+        {
+            blockPos -= VAG_BLOCK_END;
+
+            vag_process_block(ch, ch->block);
+
+            if (ch->end)
+            {
+                ch->data = NULL;
+                break;
+            }
+        }
+
+        value = ch->block[blockPos >> PITCH_SHIFT];
+
+        *dst++ += value * volL >> VOLUME_SHIFT;
+        *dst++ += value * volR >> VOLUME_SHIFT;
+
+        blockPos += pitch;
+    }
+
+    ch->blockPos = blockPos;
+}
+
+static sint32 samples32[SND_CHANNELS * SND_SAMPLES];
+
+void AudioFill(sint16 *samples, sint32 count)
+{
+    sint32 i;
+    CHANNEL *ch = channels;
+
+    memset(samples32, 0, sizeof(samples32));
+
+    for (i = 0; i < MAX_CHANNELS; i++, ch++)
+    {
+        if (!ch->data)
+            continue;
+
+        vag_decode(samples32, ch, count, 128);
+    }
+
+    for (i = 0; i < count * SND_CHANNELS; i++)
+    {
+        *samples++ = clamp(samples32[i]);
+    }
+}
+
+void sound_init(void)
+{
+    sint32 i;
+
+    if (waveOutOpen(&wout, WAVE_MAPPER, &wfmt, (INT_PTR)hWnd, 0, CALLBACK_WINDOW) != MMSYSERR_NOERROR)
+        return;
+
+    for (i = 0; i < 2; i++)
+    {
+        WAVEHDR *whdr = wbuf + i;
+        whdr->dwBufferLength = SND_SAMPLES * SND_CHANNELS * sizeof(sint16);
+        whdr->lpData = (LPSTR)(sound_buffer + i * SND_SAMPLES * SND_CHANNELS);
+        waveOutPrepareHeader(wout, whdr, sizeof(WAVEHDR));
+        waveOutWrite(wout, whdr, sizeof(WAVEHDR));
+    }
+}
+
+void sound_fill(void)
+{
+    WAVEHDR *whdr = wbuf + cur_wbuf;
+    waveOutUnprepareHeader(wout, whdr, sizeof(WAVEHDR));
+    AudioFill((sint16*)whdr->lpData, SND_SAMPLES);
+    waveOutPrepareHeader(wout, whdr, sizeof(WAVEHDR));
+    waveOutWrite(wout, whdr, sizeof(WAVEHDR));
+    cur_wbuf ^= 1;
+}
+
+// input
+#define MAX_PLAYERS 2
+
+typedef struct _XINPUT_GAMEPAD
+{
+    WORD wButtons;
+    BYTE bLeftTrigger;
+    BYTE bRightTrigger;
+    SHORT sThumbLX;
+    SHORT sThumbLY;
+    SHORT sThumbRX;
+    SHORT sThumbRY;
+} XINPUT_GAMEPAD;
+
+typedef struct _XINPUT_STATE
+{
+    DWORD dwPacketNumber;
+    XINPUT_GAMEPAD Gamepad;
+} XINPUT_STATE;
+
+typedef struct _XINPUT_VIBRATION
+{
+    WORD wLeftMotorSpeed;
+    WORD wRightMotorSpeed;
+} XINPUT_VIBRATION;
+
+#define XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE 7849
+#define XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE 8689
+#define XINPUT_GAMEPAD_TRIGGER_THRESHOLD 30
+
+DWORD(WINAPI* _XInputGetState)(DWORD dwUserIndex, XINPUT_STATE* pState);
+DWORD(WINAPI* _XInputSetState)(DWORD dwUserIndex, XINPUT_VIBRATION* pVibration);
+
+#define GetProcAddr(lib, x) ((FARPROC)x = (lib ? GetProcAddress(lib, #x + 1) : NULL))
+
+typedef struct
+{
+    sint32 ready;
+    uint32 mask;
+} JOY_DEV;
+
+JOY_DEV joy_dev[MAX_PLAYERS];
+
+void input_init(void)
+{
+    HMODULE h;
+    sint32 i;
+    memset(joy_dev, 0, sizeof(joy_dev));
+
+    h = LoadLibrary(L"xinput1_3.dll");
+    if (h == NULL)
+    {
+        h = LoadLibrary(L"xinput9_1_0.dll");
+    }
+
+    if (!h)
+        return;
+
+    GetProcAddr(h, _XInputGetState);
+    GetProcAddr(h, _XInputSetState);
+
+    if (_XInputGetState)
+    {
+        for (i = 0; i < MAX_PLAYERS; i++)
+        {
+            XINPUT_STATE state;
+            joy_dev[i].ready = (_XInputGetState(i, &state) == ERROR_SUCCESS);
+        }
+    }
+}
+
+void input_free(void)
+{
+    memset(joy_dev, 0, sizeof(joy_dev));
+}
+
+void input_reset(void)
+{
+    sint32 i;
+    for (i = 0; i < MAX_PLAYERS; i++)
+    {
+        joy_dev[0].mask = 0;
+    }
+    pad_state = 0;
+}
+
+void input_update(void)
+{
+    sint32 i, j;
+    XINPUT_STATE state;
+    uint32 mask;
+    
+    static const int buttons[] = {
+        PAD1_UP, PAD1_DOWN, PAD1_LEFT, PAD1_RIGHT,
+        PAD1_START, PAD1_SELECT, 0, 0, PAD1_L1, PAD1_R1, 0, 0,
+        PAD1_CROSS, PAD1_CIRCLE, PAD1_SQUARE, PAD1_TRIANGLE, PAD1_L2, PAD1_R2 };
+
+    for (i = 0; i < MAX_PLAYERS; i++)
+    {
+        mask = 0;
+
+        if (joy_dev[i].ready && _XInputGetState && _XInputGetState(i, &state) == ERROR_SUCCESS)
+        {
+            for (j = 0; j < sizeof(buttons) / sizeof(buttons[0]); j++)
+            {
+                if (state.Gamepad.wButtons & (1 << j))
+                {
+                    mask |= buttons[j];
+                }
+            }
+
+            if (state.Gamepad.bLeftTrigger > XINPUT_GAMEPAD_TRIGGER_THRESHOLD)
+            {
+                mask |= PAD1_L2;
+            }
+
+            if (state.Gamepad.bRightTrigger > XINPUT_GAMEPAD_TRIGGER_THRESHOLD)
+            {
+                mask |= PAD1_R2;
+            }
+        }
+
+        joy_dev[i].mask = mask;
+    }
+}
+
+void app_messages(void);
+
+LONG PadRead(LONG pad)
+{
+    app_messages();
+    input_update();
+    return pad_state | joy_dev[0].mask | (joy_dev[1].mask << 16);
+}
+
+
+// app
+#define WND_SCALE 2
+#define WND_WIDTH (BUFFER_WIDTH * WND_SCALE)
+#define WND_HEIGHT (BUFFER_HEIGHT * WND_SCALE)
+
+sint32 wnd_width = WND_WIDTH;
+sint32 wnd_height = WND_HEIGHT;
+
+uint32 SCREEN[BUFFER_WIDTH * BUFFER_HEIGHT];
+
+LRESULT CALLBACK app_proc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
+{
+    switch (msg)
+    {
+        case WM_ACTIVATE:
+        {
+            input_reset();
+            break;
+        }
+
+        case WM_DESTROY :
+        {
+            PostQuitMessage(0);
+            is_quit = 1;
+            break;
+        }
+
+        case WM_SIZE:
+        {
+            wnd_width = LOWORD(lParam);
+            wnd_height = HIWORD(lParam);
+            break;
+        }
+
+        case WM_KEYDOWN    :
+        case WM_KEYUP      :
+        case WM_SYSKEYUP   :
+        case WM_SYSKEYDOWN :
+        {
+            uint32 btn = 0;
+            switch (wParam)
+            {
+                case VK_RIGHT  : btn = PAD1_RIGHT; break;
+                case VK_LEFT   : btn = PAD1_LEFT; break;
+                case VK_DOWN   : btn = PAD1_DOWN; break;
+                case VK_UP     : btn = PAD1_UP; break;
+                case VK_RETURN : btn = PAD1_START; break; 
+                case VK_SPACE  : btn = PAD1_SELECT; break;
+                case 'X'       : btn = PAD1_CIRCLE; break; // lp
+                case 'A'       : btn = PAD1_SQUARE; break; // hp
+                case 'Z'       : btn = PAD1_CROSS; break; // lk
+                case 'S'       : btn = PAD1_TRIANGLE; break; // hk
+                case 'Q'       : btn = PAD1_L1; break; // block
+                case 'W'       : btn = PAD1_L2; break; // run
+            // TODO player 2 keys
+            }
+
+            if (msg != WM_KEYUP && msg != WM_SYSKEYUP) {
+                pad_state |= btn;
+            } else {
+                pad_state &= ~btn;
+            }
+
+            break;
+        }
+
+        case WM_DEVICECHANGE:
+            input_free();
+            input_init();
+            return 1;
+
+        case MM_WOM_DONE:
+            sound_fill();
+            break;
+
+        default :
+            return DefWindowProc(hWnd, msg, wParam, lParam);
+    }
+    return 0;
+}
+
+void app_init(void)
+{
+    WNDCLASSEX wcex;
+    RECT r = { 0, 0, wnd_width, wnd_height };
+
+    AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, 0);
+    int wx = (GetSystemMetrics(SM_CXSCREEN) - (r.right - r.left)) / 2;
+    int wy = (GetSystemMetrics(SM_CYSCREEN) - (r.bottom - r.top)) / 2;
+
+    memset(&wcex, 0, sizeof(wcex));
+    wcex.cbSize         = sizeof(WNDCLASSEX);
+    wcex.style          = CS_HREDRAW | CS_VREDRAW;
+    wcex.hInstance      = GetModuleHandle(NULL);
+    wcex.hIcon          = LoadIcon(wcex.hInstance, L"MAINICON");
+    wcex.hCursor        = LoadCursor(NULL, IDC_ARROW);
+    wcex.hbrBackground  = (HBRUSH)GetStockObject(BLACK_BRUSH);
+    wcex.lpszClassName  = L"MK3";
+    wcex.hIconSm        = wcex.hIcon;
+    wcex.lpfnWndProc    = &app_proc;
+    RegisterClassEx(&wcex);
+
+    hWnd = CreateWindow(L"MK3", L"Mortal Kombat 3", WS_OVERLAPPEDWINDOW, wx + r.left, wy + r.top, r.right - r.left, r.bottom - r.top, 0, 0, wcex.hInstance, 0);
+    hDC = GetDC(hWnd);
+
+    ShowWindow(hWnd, SW_SHOWDEFAULT);
+
+    sound_init();
+    input_init();
+}
+
+void app_messages(void)
+{
+    MSG msg;
+    while (PeekMessage(&msg, 0, 0, 0, PM_REMOVE))
+    {
+        TranslateMessage(&msg);
+        DispatchMessage(&msg);
+    }
+}
+
+void app_blit(void)
+{
+    static const BITMAPINFO bmi = { sizeof(BITMAPINFOHEADER), BUFFER_WIDTH, -BUFFER_HEIGHT, 1, 32, BI_RGB, 0, 0, 0, 0, 0 };
+    sint32 x, w, h;
+
+    h = wnd_height;
+    w = h * BUFFER_WIDTH / BUFFER_HEIGHT;
+    x = (wnd_width - w) / 2;
+
+    StretchDIBits(hDC, x, 0, w, h, 0, 0, BUFFER_WIDTH, BUFFER_HEIGHT, SCREEN, &bmi, DIB_RGB_COLORS, SRCCOPY);
+    Sleep(16);
+}
+
+// timer
+LARGE_INTEGER timer_freq;
+LARGE_INTEGER timer_start;
+
+void timer_init(void)
+{
+    timeBeginPeriod(1);
+    QueryPerformanceFrequency(&timer_freq);
+    QueryPerformanceCounter(&timer_start);
+}
+
+int Win95_timeGetTime(void)
+{
+	LARGE_INTEGER count;
+	QueryPerformanceCounter(&count);
+	return (sint32)((count.QuadPart - timer_start.QuadPart) * 1000L / timer_freq.QuadPart);
+}
 
 /******************************************************************************
  Function: void main(void)
@@ -215,14 +685,12 @@ int main(void)
 	FUNC swproc_func;
 	FUNC disp_func;
 	ADDRESS *display_list;
-	LONG *prnt;
 
 	//WIN95: additions
 	int skip_cnt = 0;
 	int skip_frame = 0;
 	int retval;
 	float time;
-	float realtime;
 	float frametime;
 
 //BuildSoundFiles();
@@ -235,12 +703,10 @@ int main(void)
 	int vstart,vend;
 #endif
 
-POWERUP:
+//POWERUP:
 
-WARMBOOT:
+//WARMBOOT:
 	system_marker=0;
-
-	CPRT("MORTAL KOMBAT III LIVES!");
 
 #if MK_EJBBUG
 	pmax=0;
@@ -250,7 +716,10 @@ WARMBOOT:
 	f_colbox=0;
 #endif
 
-	ResetCallback();
+    app_init();
+    timer_init();
+
+	//ResetCallback();
 	PadInit(0);											/* reset pad */
 	//ResetGraph(0);
 	//SetGraphDebug(0);
@@ -269,14 +738,14 @@ WARMBOOT:
 	sound_module_load(SMOD_SELECT);		// prime the pump
 
 	// Load permanet sounds 
-	PsxSoundLoadDataLoadPerm(20);
+	//PsxSoundLoadDataLoadPerm(20);
 
 	VSync(0);							// init vscync stuff
 
 	/* Initialize Game System and Stacks Switches */
 	main_init();
 
-MAIN_GO:
+//MAIN_GO:
 	system_marker=SYSTEM_INIT_MARKER;
 	coinflag=0;							/* not on coinpage, yet */
 
@@ -288,30 +757,15 @@ MAIN_GO:
 #endif
 
 	// Initilize frame clock 
-	frametime = Win95_timeGetTime(0);
-
-#ifndef BLOCK_FPS
-	fpsbuffer = NULL;
-	CREATE(0x8fff,FPS_Display);
-#endif
+	frametime = (float)Win95_timeGetTime();
 
 	/* MAIN GAME LOOP (EXEC) */
-	while (!iWinExit)
+	while (!is_quit)
 	{
-		// Pump window's message que and return if quitting.
-		do
-		{
-			if ( Win95_Pump() )
-			{
-				#ifdef FORCE_ALLOCATES
-				#endif
+        app_messages();
 
-				return 0;
-			}
-		} while ( !iWinActiveState );
-
-	// Hack to find end of REDBOOK track
-	psxcd_loop_callback();
+        // Hack to find end of REDBOOK track
+        psxcd_loop_callback();
 
 /****************************************************************************
 		 START VBLANK CODE STUFF (mkdisp.asm)
@@ -512,7 +966,7 @@ MAIN_GO:
 		cdb->curr_prim->tpage=load_tpage;
 		SetSemiTrans(cdb->curr_prim,0);
 		cdb->primcnt++;
-		AddPrim(cdb->ot_ptr,cdb->curr_prim);
+		AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
 		cdb->curr_prim++;						/* next prim */
 	}
 
@@ -558,15 +1012,12 @@ MAIN_GO:
 
 		if ( frametime < time )
 		{                                                                                                                                           
-			if ( abs(time - frametime) < 69 )                                                                                             
+			if ( abs((int)(time - frametime)) < 69 )                                                                                             
 			{                                                                                                                                       
 				skip_frame = TRUE;                                                                                                                  
 				skip_cnt++;                                                                                                                         
 		                                                                                                                                            
 				//**** debuging only                                                                                                                
-#ifndef BLOCK_FPS                                                                                                                           
-				fpsbuffer = Win95_FPS( skip_cnt, TRUE );                                                                                            
-#endif                                                                                                                                      
 				goto Win95End;                                                                                                                     
 			}
 
@@ -583,15 +1034,9 @@ MAIN_GO:
 				frametime = time;
 		                                                                                                                                            
 			// .... idle				                                                                                                            
-			while( frametime > Win95_timeGetTime() )                                                                                                
-			{                                                                                                                                       
-				if ( Win95_Pump() )                                                                                                                 
-				{                                                                                                                                   
-					#ifdef FORCE_ALLOCATES                                                                                                          
-					#endif                                                                                                                          
-		                                                                                                                                            
-					return 0;                                                                                                                       
-				}                                                                                                                                   
+			//while( frametime > Win95_timeGetTime() ) TODO wait for the frame                                                                                               
+			{                      
+                app_messages();
 			}                                                                                                                                       
 		}                                                                                                                                           
 		skip_frame = FALSE;                                                                                                                         
@@ -612,26 +1057,23 @@ MAIN_GO:
 		if ( f_white==1 )
 		{
 			/* generate a white screen */
-			DrawPrim((LONG *)&cdb->clear);
+			DrawPrim((P_TAG*)&cdb->clear);
 		}
 		else
 		{
 			if (f_auto_erase)
-				retval = mod_DrawOTag(cdb->ot);				/* draw */
+				DrawOTag(cdb->ot);				/* draw */
 			else 
-				retval = mod_DrawOTag(cdb->ot+1);			/* draw w/no clear */
+				DrawOTag(cdb->ot+1);			/* draw w/no clear */
 		}
 		
 		// blt or flip frame 
 		if ( !retval )
 		{
-			if ( displayon )
-				Win95_Blast_Frame();
+            if (displayon)
+                app_blit();
 
 			//**** debuging only 
-#ifndef BLOCK_FPS
-			fpsbuffer = Win95_FPS( skip_cnt, FALSE );
-#endif
 			skip_cnt = 0;
 		}
 		
@@ -745,13 +1187,13 @@ void main_init(void)
 	setRGB0(&clr,0,0,0);
 	setXY0(&clr,BUF0_X_COORD,BUF0_Y_COORD);
 	setWH(&clr,BUFFER_WIDTH,BUFFER_HEIGHT);
-	DrawPrim((u_long *)&clr);
+	DrawPrim((P_TAG*)&clr);
 
 	SetBlockFill(&clr);
 	setRGB0(&clr,0,0,0);
 	setXY0(&clr,BUF1_X_COORD,BUF1_Y_COORD);
 	setWH(&clr,BUFFER_WIDTH,BUFFER_HEIGHT);
-	DrawPrim((u_long *)&clr);
+	DrawPrim((P_TAG*)&clr);
 
 //WIN95: Generate a random seed 
 {

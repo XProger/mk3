@@ -25,7 +25,8 @@ BIOPOR_P:
 ; *** Kung Bio
 
 	;CNOP 0, 4
-PUBLABEL _kungbio_CLT
+public _kungbio_CLT
+_kungbio_CLT:
 	DD MARBL_P
 	DD BIOPOR_P
 	DD lao2_bob
@@ -71,7 +72,8 @@ KUNGTEXT_p:
 ;******************************************************************************/
 
 	;CNOP 0, 4
-PUBLABEL _kanobio_CLT
+public _kanobio_CLT
+_kanobio_CLT:
 	DD MARBL_P
 	DD BIOPOR_P
 	DD kano2_bob
@@ -118,7 +120,8 @@ KANOTEXT_p:
 ;******************************************************************************/
 ;******************************************************************************/
 	;CNOP 0, 4
-PUBLABEL _sonyabio_CLT
+public _sonyabio_CLT
+_sonyabio_CLT:
 	DD MARBL_P
 	DD BIOPOR_P
 	DD sonya1bo
@@ -163,7 +166,8 @@ SONYATXT_p:
 ;* Jax Bio 
 
 	;CNOP 0, 4
-PUBLABEL _jaxbio_CLT
+public _jaxbio_CLT
+_jaxbio_CLT:
 	DD MARBL_P
 	DD BIOPOR_P
 	DD jax1_bob
@@ -208,7 +212,8 @@ JAXTEXT_B:
 ;******************************************************************************/
 
 	;CNOP 0, 4
-PUBLABEL _indybio_CLT
+public _indybio_CLT
+_indybio_CLT:
 	DD MARBL_P
 	DD BIOPOR_P
 	DD indy2_bob
@@ -255,7 +260,8 @@ SALTEXT_B:
 ;******************************************************************************/
 
 	;CNOP 0, 4
-PUBLABEL _subbio_CLT
+public _subbio_CLT
+_subbio_CLT:
 	DD MARBL_P
 	DD BIOPOR_P
 	DD sub1_bob
@@ -301,7 +307,8 @@ SUBTEXT_b:
 ;******************************************************************************/
 
 	;CNOP 0, 4
-PUBLABEL _copbio_CLT
+public _copbio_CLT
+_copbio_CLT:
 	DD MARBL_P
 	DD BIOPOR_P
 	DD coppal
@@ -348,7 +355,8 @@ COPTEXT_B:
 ;******************************************************************************/
 
 	;CNOP 0, 4
-PUBLABEL _sinbio_CLT
+public _sinbio_CLT
+_sinbio_CLT:
 	DD MARBL_P
 	DD BIOPOR_P
 	DD sindel2_b
@@ -394,7 +402,8 @@ SINTEXT_B:
 ;******************************************************************************/
 
 	;CNOP 0, 4
-PUBLABEL _sekbio_CLT
+public _sekbio_CLT
+_sekbio_CLT:
 	DD MARBL_P
 	DD BIOPOR_P
 	DD sektor1_b
@@ -439,7 +448,8 @@ SEKTEXT_B:
 ;******************************************************************************/
 
 	;CNOP 0, 4
-PUBLABEL _cyraxbio_CLT
+public _cyraxbio_CLT
+_cyraxbio_CLT:
 	DD MARBL_P
 	DD BIOPOR_P
 	DD cyraxpal
@@ -488,7 +498,8 @@ CYRTEXT_B:
 ;******************************************************************************/
 
 	;CNOP 0, 4
-PUBLABEL _kabalbio_CLT
+public _kabalbio_CLT
+_kabalbio_CLT:
 	DD MARBL_P
 	DD BIOPOR_P
 	DD kabal1_bo
@@ -533,7 +544,8 @@ KABTEXT_b:
 ;* Sheeva Bio 
 	
 	;CNOP 0, 4
-PUBLABEL _shevabio_CLT
+public _shevabio_CLT
+_shevabio_CLT:
 	DD MARBL_P
 	DD BIOPOR_P
 	DD sheeva1_b
@@ -580,7 +592,8 @@ SHETEXT_B:
 ;******************************************************************************/
 
 	;CNOP 0, 4
-PUBLABEL _shangbio_CLT
+public _shangbio_CLT
+_shangbio_CLT:
 	DD MARBL_P
 	DD BIOPOR_P
 	DD B_SHA1_vd
@@ -627,7 +640,8 @@ SHANTEXT_p:
 ;******************************************************************************/
 
 	;CNOP 0, 4
-PUBLABEL _kangbio_CLT
+public _kangbio_CLT
+_kangbio_CLT:
 	DD MARBL_P
 	DD BIOPOR_P
 	DD liu1_bob

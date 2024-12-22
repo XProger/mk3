@@ -7,7 +7,6 @@
 
  Mortal Kombat III File IO
 ******************************************************************************/
-#include "win_port.h"
 #include "loadaddr.h"
 
 #if 0
@@ -22,7 +21,7 @@ extern long sonyf1_data[];
 
 #define  FLUSH 1
 #define FLUSH_RAM 0			// 1=ram 0=rom
-#define SONY_CD_HACK 1                  // needed to deal with SONY sometimes loaded a bad sector at random times, not fix at this time and product needs to ship!!!
+#define SONY_CD_HACK 0                  // needed to deal with SONY sometimes loaded a bad sector at random times, not fix at this time and product needs to ship!!!
 /* INCLUDES */
 #include "system.h"
 
@@ -34,6 +33,8 @@ extern long sonyf1_data[];
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "psxcdabs.h"
+
+#include "mkpal.h"
 
 extern LONG system_marker;
 extern WORD f_load;
@@ -49,12 +50,26 @@ void FlushCacheRam(void);
 
 int LoadBinToVram(char *path,int x,int y)
 {
-void *tbuff;
+    void *tbuff;
+    FILE *f;
+    sint32 size;
 
-	AllocLoadOverlay(path,&tbuff);
-	vram_texture_load(x,y,(ADDRESS)tbuff); // place textures in memory
-	FreeOverlay(&tbuff);
-	return(0);
+    f = fopen(path, "rb");
+    ASSERT(f);
+
+    fseek(f, 0, SEEK_END);
+    size = (sint32)ftell(f);
+    fseek(f, 0, SEEK_SET);
+
+    tbuff = malloc(size);
+    fread(tbuff, 1, size, f);
+    fclose(f);
+
+    vram_texture_load(x,y,(ADDRESS*)tbuff); // place textures in memory
+
+    free(tbuff);
+
+    return(0);
 }
 
 #ifndef BLOCK_FILE_IO
@@ -73,12 +88,7 @@ void *tbuff;
 ******************************************************************************/
 int module_io_init(void)
 {
-#if PC_FILE
-   return(PCinit());
-#else
-	return(0);
-#endif
-
+    return 0;
 }
 
 /******************************************************************************
@@ -94,25 +104,11 @@ int module_io_init(void)
 
  Description:   Open the given file in read binary mode
 ******************************************************************************/
-File_IO_Struct *module_os_open(char *filename)
+File_IO_Struct *module_os_open(const char *filename)
 {
-	char fname[64];
-#if PC_FILE
-	module_int=PCopen(filename,0,0);
-	return(&module_int);
-#else
-
-#if _CD_ABS_OPEN_ == 0
-	strcpy(fname,"\\");
-	strcat(fname,filename);
-	strcat(fname,";1");
-	module_int=*psxcd_open(fname);
-#else
-	module_int=*psxcd_open(filename);
-#endif
-
-	return(&module_int);
-#endif
+    module_int = fopen(filename, "rb");
+    ASSERT(module_int);
+    return(&module_int);
 }
 
 /******************************************************************************
@@ -132,14 +128,10 @@ File_IO_Struct *module_os_open(char *filename)
 ******************************************************************************/
 int module_os_read(void *destptr,int readbytes,File_IO_Struct *fileptr)
 {
-	if (readbytes==0)
-		return(0);
+    if (readbytes==0)
+        return 0;
 
-#if PC_FILE
-	return(PCread(*fileptr,destptr,readbytes));
-#else
-	return(psxcd_read(destptr,readbytes,fileptr));
-#endif
+    return fread(destptr, 1, readbytes, *fileptr);
 }
 
 /******************************************************************************
@@ -161,11 +153,7 @@ int module_os_read(void *destptr,int readbytes,File_IO_Struct *fileptr)
 ******************************************************************************/
 int module_os_seek(File_IO_Struct *fileptr,int seekpos,int seekmode)
 {
-#if PC_FILE
-	return(PClseek(*fileptr,seekpos,seekmode));
-#else
-	return(psxcd_seek(fileptr,seekpos,seekmode));
-#endif
+    return fseek(*fileptr, seekpos, seekmode);
 }
 
 /******************************************************************************
@@ -183,14 +171,17 @@ int module_os_seek(File_IO_Struct *fileptr,int seekpos,int seekmode)
 ******************************************************************************/
 int module_os_size(File_IO_Struct *fileptr)
 {
-	int length;
-#if PC_FILE
-	length=PClseek(*fileptr,0,2);
-	PClseek(*fileptr,0,0);  //rewind to start
-	return(length);
-#else
-	return(fileptr->file.size);
-#endif
+    sint32 old_pos, size;
+    old_pos = (sint32)ftell(*fileptr);
+    fseek(*fileptr, 0, SEEK_END);
+    size = (sint32)ftell(*fileptr);
+    fseek(*fileptr, old_pos, SEEK_SET);
+    return size;
+}
+
+int module_os_tell(File_IO_Struct *fileptr)
+{
+    return (sint32)ftell(*fileptr);
 }
 
 /******************************************************************************
@@ -208,15 +199,11 @@ int module_os_size(File_IO_Struct *fileptr)
 ******************************************************************************/
 int module_os_close(File_IO_Struct *fileptr)
 {
-	if ( !fileptr )
-		return(0);
-
-#if PC_FILE
-	return(PCclose(*fileptr));
-#else
-	psxcd_close(fileptr);
-	return(0);
-#endif
+    if (fileptr)
+    {
+        fclose(*fileptr);
+    }
+    return 0;
 }
 #endif
 
@@ -764,7 +751,7 @@ int character_texture_load(WORD pchar,WORD type,void *dest,WORD sync)
 
 		/* set correct dest ptr */
 		((BYTE *)dest)-=length;                                 // set dest ptr back length
-		(u_long)dest-=(u_long)((LONG)dest & 0x3);               // make sure we are LONG aligned
+		(long)dest-=(long)((LONG)dest & 0x3);               // make sure we are LONG aligned
 		finish_heap_ptr=dest;                                   // set finish to correct position
 	}
 
@@ -805,7 +792,7 @@ int character_texture_load(WORD pchar,WORD type,void *dest,WORD sync)
 	{
 		/* set correct dest ptr */
 		((BYTE *)dest)-=length;                                                 // set dest ptr back length
-		(u_long)dest-=(u_long)((LONG)dest & 0x3);                                               // make sure we are LONG aligned
+		(long)dest-=(long)((LONG)dest & 0x3);                                               // make sure we are LONG aligned
 		finish_heap_ptr=dest;                                                   // set finish to correct position
 	}
 

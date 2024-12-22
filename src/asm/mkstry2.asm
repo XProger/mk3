@@ -14,7 +14,6 @@
 ;l17: group
     ;section    .bkgddata_l17
 
-    include win95.i  ;: mkstry2.s
     include mkchar.i
     include mkbkgd.i
 
@@ -22,10 +21,10 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _dlists_buyin
-    EXTERN  _no_scroll
+    EXTRN  _dlists_buyin:DWORD
+    EXTRN  _no_scroll:DWORD
 
-    BEGIN_DATA
+    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
 ;**         PALETTES
@@ -42,7 +41,7 @@
 ;**      MODULE DATA  STORY 2A
 ;*********************************
     ALIGN 4
-    include .\attract\story\story2\grnkahn.mod
+    include attract\story\story2\grnkahn.mod
 
     ALIGN 4
     PUBLIC _story2a_module
@@ -67,7 +66,7 @@ _story2a_module:
 ;**      MODULE DATA  STORY 2B
 ;*********************************
     ALIGN 4
-    include .\attract\story\story2\lia.mod
+    include attract\story\story2\lia.mod
 
     ALIGN 4
     PUBLIC _story2b_module
@@ -92,7 +91,7 @@ _story2b_module:
 ;**      MODULE DATA  STORY 2C
 ;*********************************
     ALIGN 4
-    include .\attract\story\story2\earth.mod
+    include attract\story\story2\earth.mod
 
     ALIGN 4
     PUBLIC _story2c_module
@@ -115,5 +114,5 @@ _story2c_module:
 
 
 
-    END_DATA
+    _DATA ENDS
     end

@@ -25,6 +25,8 @@
 #include "mkfile.h"
 #include "mktext.h"
 
+#include "mksound.h"
+
 #if 0
 
 /* local externs */
@@ -100,8 +102,8 @@ void mk3_bio(void)
 	init_background_module(table_o_mods[load_bkgd]);
 
 	// place textures in memory
-	LoadBinToVram(bio_texture_addr[c_amode_bio],
-				  bkgd_base_x,BACK_TEXTURE_BASE_Y);
+	//LoadBinToVram(bio_texture_addr[c_amode_bio], TODO bio bin
+	//			  bkgd_base_x,BACK_TEXTURE_BASE_Y);
 	
 	// 	vram_texture_load(bkgd_base_x,BACK_TEXTURE_BASE_Y,bio_texture_addr[c_amode_bio]);		
 

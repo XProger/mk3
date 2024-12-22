@@ -74,8 +74,8 @@ typedef struct ps_data {
 /* Process Structure */
 typedef struct process {
 	struct process *plink;			// link THIS MUST BE FIRST FIELD
-	CONTEXT	p_context;				// registers for context switching
-	int		endmark;				// Check for stack overflow
+	CONTEXT_PSX	p_context;				// registers for context switching
+	uint32		endmark;				// Check for stack overflow
 	ADDRESS Stack[STKSIZE-2];       // Stack ram for process 
 	ADDRESS StackTop[2];			// Top of Stack with pad
 
@@ -113,7 +113,7 @@ __EXTERN__ PROCESS *active_head;			/* ptr to head of active process list */
 __EXTERN__ PROCESS *free_head;				/* ptr to head of available process list */
 __EXTERN__ PROCESS *current_proc;			/* ptr to the ptr of the current process */
 __EXTERN__ PROCESS process_ram[NUM_PROCESS];	/* memory allocation for all processes */
-__EXTERN__ CONTEXT main_context;			/* storage for main context switcher */
+__EXTERN__ CONTEXT_PSX main_context;			/* storage for main context switcher */
 __EXTERN__ volatile WORD irq_timer;						/* irq timer */
 __EXTERN__ volatile WORD tick;							/* game clock tick counter */
 
@@ -139,13 +139,13 @@ void timer_interrupt(void);
 // by these functions.
 
 // for debugging
-int _swapstacks_(CONTEXT *);
+int _swapstacks_(CONTEXT_PSX *);
 #define swapstacks() { _swapstacks_(&main_context); }
 
-int context_switch(CONTEXT *,CONTEXT *);
-int context_kill_switch(CONTEXT *);
-int context_init_main(CONTEXT *);
-int context_jump(CONTEXT *);
+int context_switch(CONTEXT_PSX *,CONTEXT_PSX *);
+int context_kill_switch(CONTEXT_PSX *);
+int context_init_main(CONTEXT_PSX *);
+int context_jump(CONTEXT_PSX *);
 
 /*
  *	MACROS

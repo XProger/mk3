@@ -35,6 +35,9 @@
 #include "mksound.h"
 #include "valloc.h"
 
+#include "mkzap.h"
+#include "mkreact.h"
+
 JUMPTBL motaro_branches[] =
 {
 	motaro_hit0,		// 0 - not ever called
@@ -782,7 +785,7 @@ void boss_counter_angle(void)
 void boss_ease_back(void)
 {
 	(LONG)current_proc->pa9=get_walk_info_b();
-	set_x_vel(current_proc->pa8,(long)current_proc->a1);
+	set_x_vel(current_proc->pa8,(LONG)current_proc->a1);
 	get_char_ani(ANIM_TABLE1,(LONG)current_proc->pa9);
 	init_anirate(current_proc->a0);
 

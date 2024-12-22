@@ -9,7 +9,6 @@
 ; Mortal Kombat III Pit Module
 ;******************************************************************************/
 
- 	include win95.i  ;: mkmock.s
     include mkchar.i
     include mkbkgd.i
 
@@ -22,16 +21,16 @@
 ;*********************************
     ;ALIGN 4
 ;   include palsrc\pitpal.mas
-    EXTERN _mockpit_CLT
+    EXTRN _mockpit_CLT:DWORD
 
 ;*********************************
 ;**      MODULE DATA            **
 ;*********************************
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
     ALIGN 4
-    include .\bkgd\mockpit\mockpit.mod
+    include bkgd\mockpit\mockpit.mod
 
     ALIGN 4
     PUBLIC _mockpit_module
@@ -91,5 +90,5 @@ dlists_pit:
     ALIGN 4
 
 
-    END_DATA
+    _DATA ENDS
     end

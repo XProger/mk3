@@ -205,8 +205,6 @@ table_o_mods
 
 ******************************************************************************/
 
-#include "win_port.h"
-
 #ifndef BLOCK_MKBT_ADDITIONAL_ASSEMBLY
 	CNOP 0,4
 	global dlists_buyin

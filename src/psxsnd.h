@@ -5,9 +5,7 @@
 #include "seqload.h"
 #include "lcdload.h"
 
-#include "soundhw.h"
-
-#define WMD_SIZE 43000
+#define WMD_SIZE (1024 * 128)
 //WIN95: These sound positions are not used in win version 
 //#define SRAM_START 4112
 //#define SRAM_FIGHTER_1 221312
@@ -38,18 +36,20 @@
 
 extern int sram_pos;
 
-extern unsigned long PsxSoundInit(char *ptrtowmd);
-extern void PsxSoundExit(void);
+unsigned long PsxSoundInit(char *ptrtowmd);
+void PsxSoundExit(void);
 
-extern void PsxSoundLoadClear(void);
-extern void PsxSoundLoadData(int lcdnum);
-extern void PsxSoundLoadFighter1(int lcdnum);
-extern void PsxSoundLoadFighter2(int lcdnum);
-extern void PsxSoundLoadFighter1Babality(int lcdnum);
-extern void PsxSoundLoadFighter2Babality(int lcdnum);
-extern void PsxSoundLoadFighter1Animality(int lcdnum);
-extern void PsxSoundLoadFighter2Animality(int lcdnum);
-extern void PsxSoundLoadFighter1Fatality(int lcdnum);
-extern void PsxSoundLoadFighter2Fatality(int lcdnum);
+void PsxSoundLoadClear(void);
+void PsxSoundLoadData(int lcdnum);
+void PsxSoundLoadFighter1(int lcdnum);
+void PsxSoundLoadFighter2(int lcdnum);
+void PsxSoundLoadFighter1Babality(int lcdnum);
+void PsxSoundLoadFighter2Babality(int lcdnum);
+void PsxSoundLoadFighter1Animality(int lcdnum);
+void PsxSoundLoadFighter2Animality(int lcdnum);
+void PsxSoundLoadFighter1Fatality(int lcdnum);
+void PsxSoundLoadFighter2Fatality(int lcdnum);
+
+//void PsxSoundLoadDataLoadPerm(int lcdnum);
 
 #endif

@@ -55,7 +55,7 @@
 #define SYSTEM_ZERO_CLR 0x0001                          /* zero set bit off */
 #define SYSTEM_ZERO_MASK        (SYSTEM_ZERO_SET+SYSTEM_ZERO_CLR)       /* create mask for zero bits */
 
-#define STKSIZE (256)                                                   /* process stack size */
+#define STKSIZE (4096) // TODO 256                                      /* process stack size */
 
 /*
  * Debugging Macros
@@ -71,12 +71,6 @@
 #else
 #define POLLING
 #endif /* MK_EJBBUG */
-
-/*
- *      Extract the low and high from a long
- */
-#define LOWORD(theValue)        ((unsigned short)(theValue))
-#define HIWORD(theValue)        ((unsigned short)((unsigned long)(theValue)>>16))
 
 /*
  *      Make it easy to declare/initialize global variables
@@ -100,12 +94,12 @@
 #define TRUE    1
 #define FALSE   0
 
-typedef void (*FUNC)();                         /* void function(void) */
+typedef void (*FUNC)(void);                     /* void function(void) */
 typedef FUNC JUMPTBL;                           /* jump table definition */
 
 typedef unsigned short (*FUNCW)();                      /* void function with a word return */
 
-#define LOCKUP while(1) POLLING
+#define LOCKUP ASSERT(0)
 
 /* scale macros */
 #define SCF_X 80                                                        /* scale factor percent x */

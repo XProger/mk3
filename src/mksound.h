@@ -140,6 +140,7 @@
 #define TRK_SMOKE_FWINS      		-1 //37	//	 (63-30+37)
 #define TRK_MOTARO_FWINS	 		-1 //42	// 	(63-30+42)
 
+
 /* smod definitions */
 #define SMOD_SELECT 	0x1
 #define SMOD_FIGHT 		0x2
@@ -181,13 +182,14 @@ void rsnd_med_smack(void);
 void rsnd_big_smack(void);
 void rsnd_rocks(void);
 void sweep_sounds(void);
+void rsnd_body_hit(void);
 void rsnd_ground(void);
 void rsnd_whoosh(void);
 void rsnd_big_whoosh(void);
 void rsnd_react_voice(void);
 
-void next_table_sound(WORD pa0,short *pa1);
-void triple_sound(WORD pa0);
+void next_table_sound(LONG pa0,short *pa1);
+void triple_sound(LONG pa0);
 void tsnd0(short *pa0,WORD pan);
 
 void psound_for_him(WORD offset);
@@ -197,9 +199,9 @@ void send_code_a3(WORD pa3);
 void hob_ochar_sound(WORD hit_off,WORD block_off);
 void hit_or_blocked_sound(WORD hit_off,WORD block_off);
 
-void ochar_sound(WORD);
-void ochar_sound_stop(WORD);
-void his_ochar_sound(WORD offset);
+void ochar_sound(LONG offset);
+void ochar_sound_stop(LONG offset);
+void his_ochar_sound(LONG offset);
 void rsnd_ochar_sound(WORD pa0l,WORD pa0h);
 void borrow_ochar_sound(WORD pa0,WORD pa1);
 

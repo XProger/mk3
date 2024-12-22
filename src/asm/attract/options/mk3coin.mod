@@ -1,12 +1,15 @@
 	ALIGN  4
 coinmodBMOD:
 	DW   426,   671
-PUBLABEL _CoinModObjCount
+public _CoinModObjCount
+_CoinModObjCount:
 	DD    28, coinmod_BLK, mk3coin_HDR, _mk3coin_CLT
 
-PUBLABEL _CoinModNologoObjCount
+public _CoinModNologoObjCount
+_CoinModNologoObjCount:
 	DD    24
-PUBLABEL _CoinModNormalObjCount
+public _CoinModNormalObjCount
+_CoinModNormalObjCount:
 	DD    28
 
 	ALIGN  4

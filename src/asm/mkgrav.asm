@@ -1,5 +1,4 @@
 ;******************************************************************************
- include win95.i  ;: mkgrav.s
 ;
 ; By: David Schwartz
 ;
@@ -10,27 +9,25 @@
 ; Mortal Kombat III Grave Yard Module
 ;******************************************************************************/
 
-     
-
     include mkchar.i
     include mkbkgd.i
 
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _grave_calla
+    EXTRN  _grave_calla:DWORD
 
 ;*********************************
 ;**         PALETTES
 ;*********************************
 ; 	ALIGN 4
 ;   include palsrc\gravpal.mas
-    EXTERN _MKGRAVE_CLT
-    EXTERN _MOONANI_P
-    EXTERN _GRAVES_P
-    EXTERN _CEMFLR_P
+    EXTRN _MKGRAVE_CLT:DWORD
+    EXTRN _MOONANI_P:DWORD
+    EXTRN _GRAVES_P:DWORD
+    EXTRN _CEMFLR_P:DWORD
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 
 ;*********************************
@@ -343,5 +340,5 @@ FL_GRAVE:
 
 
 
-    END_DATA
+    _DATA ENDS
     end

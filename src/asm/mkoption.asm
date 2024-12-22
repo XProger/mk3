@@ -11,22 +11,21 @@
 ;******************************************************************************/
 
 
-	include win95.i
 	include mkchar.i
 	include mkbkgd.i
 
 ;*********************************
 ;**			EXTERNALS			**
 ;*********************************
-;	EXTERN _logobg_CLT
-	EXTERN _no_scroll
-	EXTERN _dlists_bogus
-	EXTERN _dlists_buyin
+;	EXTRN _logobg_CLT:DWORD
+	EXTRN _no_scroll:DWORD
+	EXTRN _dlists_bogus:DWORD
+	EXTRN _dlists_buyin:DWORD
 
 	PUBLIC _FRAME01
 	PUBLIC _POLE01
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 
 ;*********************************
@@ -462,5 +461,5 @@ _optcoin_module:
 ;option_text
 ;	include ..\attract\options\optextbg.asm
 
-	END_DATA
+	_DATA ENDS
 	end

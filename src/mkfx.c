@@ -318,7 +318,7 @@ FUNC fx_table[]=
 
  Description:	create a special effects process
 ******************************************************************************/
-__inline PROCESS *create_fx(WORD fxnum)
+PROCESS *create_fx(WORD fxnum)
 {
 	PROCESS *ptemp;
 
@@ -959,8 +959,6 @@ extern WORD *death_fade_excludes[];
 void tsnd0(short *pa0,WORD pan);
 void fx_mercy(void)
 {
-	OBJECT *obj;
-
 	current_proc->procid=PID_MERCY;
 
 	CREATE(PID_MERCY,make_db_tone);
@@ -1118,7 +1116,6 @@ void pit_blood_explode_proc(void)
 {
 	OBJECT *oa11=current_proc->pa8;
 	OBJECT *obj;
-	OBJECT *oa8;
 
 	current_proc->pa9=a_blood_explode;
 	gmo_proc(&pit_anims);
@@ -3168,6 +3165,8 @@ void special_spawn_1_piece(GSEXPLODE *gtbl,short xpos,short ypos,WORD flip)
 	void *animframe;
 	void *heap;
 
+    heap = NULL;
+
 	/* damn hack to deal with SONY CD and KABAL INFLATE move */
 	if (((winner_status==1)?p1_obj->ochar:p2_obj->ochar)==FT_TUSK)
 	{
@@ -3558,6 +3557,8 @@ void spit_in_half(void)
 	PROCESS *ptemp;
 	OBJECT *obj;
 
+    obj = NULL;
+
 	if ( load_level==LVL_SUBWAY_STREET )
 	{
 		gso_dmawnz(obj,(ADDRESS)MEDIUM01,street_anims,0);
@@ -3577,6 +3578,7 @@ void spit_in_half(void)
 		}
 	}
 
+    ASSERT(obj);
 
 	obj->oxpos.u.intpos=((OBJECT *)current_proc->a10)->oxpos.u.intpos;
 	obj->oypos.u.intpos=((OBJECT *)current_proc->a10)->oypos.u.intpos;
@@ -3628,7 +3630,7 @@ void land_subway_rock(void)
 
  Description:	bounce a rock
 ******************************************************************************/
-__inline void rock_bounce(long min,long range)
+void rock_bounce(long min,long range)
 {
 	rsnd_rocks();
 	single_flight(DONT_TOUCH,-(randu_minimum((min>>1),range)),(0x4000),2);
@@ -3650,7 +3652,7 @@ __inline void rock_bounce(long min,long range)
 
  Description:	bounce a rock without sound
 ******************************************************************************/
-__inline void rock_bounce_nosound(long min,long range)
+void rock_bounce_nosound(long min,long range)
 {
 	single_flight(DONT_TOUCH,-(randu_minimum((min>>1),range)),(0x4000),2);
 	(current_proc->pa8)->oyvel.pos=0;				// stop y only

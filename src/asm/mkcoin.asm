@@ -15,7 +15,6 @@
 ;l14: group
     ;section    .bkgddata_l14
 
-    include win95.i  ;: mkcoin.s
     include mkchar.i
     include mkbkgd.i
 
@@ -23,11 +22,11 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _dlists_buyin
-    EXTERN  _no_scroll
+    EXTRN  _dlists_buyin:DWORD
+    EXTRN  _no_scroll:DWORD
 
 
-    BEGIN_DATA
+    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
 ;**         PALETTES
@@ -44,7 +43,7 @@
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\coin\mk3coin.mod
+    include attract\coin\mk3coin.mod
 
     ALIGN 4
     PUBLIC _coin_module
@@ -66,5 +65,5 @@ _coin_module:
 
 
 
-    END_DATA
+    _DATA ENDS
     end

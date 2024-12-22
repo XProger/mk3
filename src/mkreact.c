@@ -34,6 +34,8 @@
 #include "valloc.h"
 #include "psxspu.h"
 
+#include "mkr1.h"
+
 JUMPTBL reaction_tables [] =
 {
 		r_hi_kick,		// 0
@@ -1751,7 +1753,7 @@ void r_a10_offset(void)
 };
 
 /******************************************************************************
- Function: __inline void cc_hi_punch(void)
+ Function: void cc_hi_punch(void)
 
  By: David Schwartz
 
@@ -1763,13 +1765,13 @@ void r_a10_offset(void)
 
  Description:	corner check hi punch
 ******************************************************************************/
-__inline void cc_hi_punch(void)
+void cc_hi_punch(void)
 {
 	ccp3(6,4);
 }
 
 /******************************************************************************
- Function: __inline void cc_lo_punch(void)
+ Function: void cc_lo_punch(void)
 
  By: David Schwartz
 
@@ -1781,7 +1783,7 @@ __inline void cc_hi_punch(void)
 
  Description:	corner check lo punch
 ******************************************************************************/
-__inline void cc_lo_punch(void)
+void cc_lo_punch(void)
 {
 	ccp3(5,3);
 }
@@ -1825,7 +1827,7 @@ void ccp3(WORD hold,WORD pull_away)
 }
 
 /******************************************************************************
- Function: __inline void cc_block_sweep(void)
+ Function: void cc_block_sweep(void)
 
  By: David Schwartz
 
@@ -1843,7 +1845,7 @@ void cc_block_sweep(void)
 }
 
 /******************************************************************************
- Function: __inline cc_block_avoid_corner(void)
+ Function: cc_block_avoid_corner(void)
 
  By: David Schwartz
 
@@ -1855,7 +1857,7 @@ void cc_block_sweep(void)
 
  Description:	corner check avoid
 ******************************************************************************/
-__inline void cc_block_avoid_corner(void)
+void cc_block_avoid_corner(void)
 {
 	avoid_corner_trap_b(1);
 
@@ -1863,7 +1865,7 @@ __inline void cc_block_avoid_corner(void)
 }
 
 /******************************************************************************
- Function: __inline void cc_ken_masters(void)
+ Function: void cc_ken_masters(void)
 
  By: David Schwartz
 
@@ -1875,7 +1877,7 @@ __inline void cc_block_avoid_corner(void)
 
  Description:	corner check ken masters
 ******************************************************************************/
-__inline void cc_ken_masters(void)
+void cc_ken_masters(void)
 {
 	avoid_corner_trap(1);
 
@@ -2055,21 +2057,21 @@ void reaction_start(WORD rid,FUNC airroutine,WORD boss_offset,FUNC ccroutine)
 			break;
 	}
 
-RST5:
+//RST5:
 	lights_on_hit();
 
 	if (airroutine!=NULL && am_i_airborn(current_proc->pa8)==SYSTEM_CARRY_SET)
 		airroutine();
 
-RST2:
+//RST2:
 	if (ccroutine!=NULL)
 		ccroutine();
 
-RST9:
+//RST9:
 	if (boss_offset==0)
 		return;
 
-RSTA:
+//RSTA:
 	if ((current_proc->pa8)->ochar==FT_MOTARO)
 		motaro_branches[boss_offset]();
 
@@ -2659,7 +2661,7 @@ void reaction_start_chores(void)
 	if ((current_proc->pdata.p_flags & PM_SITDUCK) != 0)
 		f_thatsall=1;								// i was a sitting duck --> thats all!
 
-RST1:
+//RST1:
 	current_proc->pdata.p_flags |=PM_REACTING;		// flag: i am reacting to an attack
 
 	delete_slave();									// no slaves!!
@@ -3002,7 +3004,7 @@ void block_exit(void)
 
  Description:	determine which block animation to display
 ******************************************************************************/
-__inline WORD get_block_ani_off(void)
+WORD get_block_ani_off(void)
 {
 	void *start,*ta9;
 
@@ -3191,7 +3193,7 @@ void gup2(WORD ani)
 
 		do
 		{
-GUP4:
+//GUP4:
 			next_anirate();
 
 			if (GET_LONG(current_proc->pa9)==0)
@@ -3282,7 +3284,7 @@ void check_stay_down(void)
 }
 
 /******************************************************************************
- Function: __inline void shake_n_sound(void)
+ Function: void shake_n_sound(void)
 
  By: David Schwartz
 
@@ -3294,7 +3296,7 @@ void check_stay_down(void)
 
  Description:	shake dude and make sound
 ******************************************************************************/
-__inline void shake_n_sound(void)
+void shake_n_sound(void)
 {
 	shake_a11(0x0006,0x0006);
 	rsnd_ground();
@@ -3385,7 +3387,6 @@ void shake_on_my_back(WORD anispeed,WORD scount)
 ******************************************************************************/
 void blast_entry(long pa4,void *pa5,void *pa6,long pa7)
 {
-	PROCESS *ptemp;
 	OBJECT *obj=current_proc->pa8;
 
 	f_blast=1;

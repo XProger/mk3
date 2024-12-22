@@ -10,19 +10,18 @@
 ; Mortal Kombat III Mortal Kombat Player Select
 ;******************************************************************************/
 
-	include win95.i
 	include mkchar.i
 	include mkbkgd.i
 
 ;*********************************
 ;**			EXTERNALS			**
 ;*********************************
-	EXTERN _no_scroll
-	EXTERN _boonpal
-	EXTERN _mk3_calla
+	EXTRN _no_scroll:DWORD
+	EXTRN _boonpal:DWORD
+	EXTRN _mk3_calla:DWORD
 
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
 ;**			PALETTES
@@ -572,5 +571,5 @@ dlists_ladder:
 ;	db 	80*1024 dup(0)
 
 
-	END_DATA
+	_DATA ENDS
 	end

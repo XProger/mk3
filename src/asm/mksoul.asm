@@ -1,5 +1,4 @@
 ;******************************************************************************
- include win95.i  ;: mksoul.s
 ;
 ; By: David Schwartz
 ;
@@ -10,8 +9,6 @@
 ; Mortal Kombat III Soul Module
 ;******************************************************************************/
 
-     
-
     include mkchar.i
     include mkbkgd.i
 
@@ -19,25 +16,25 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN _calla_soul
-    EXTERN _calla_tower
-    EXTERN _use_next_y
+    EXTRN _calla_soul:DWORD
+    EXTRN _calla_tower:DWORD
+    EXTRN _use_next_y:DWORD
 
 ;*********************************
 ;**         PALETTES
 ;*********************************
 
-    EXTERN _MK3SOUL_CLT
-    EXTERN _SONADO_P
-    EXTERN _soflor_PAL
-    EXTERN _STBREAK_P
-    EXTERN _SMALL_p
-    EXTERN _MEDIUM_p
-    EXTERN _MKBALC2z_CLT
-    EXTERN _BALFIRE_P
-    EXTERN _BALCO_P
+    EXTRN _MK3SOUL_CLT:DWORD
+    EXTRN _SONADO_P:DWORD
+    EXTRN _soflor_PAL:DWORD
+    EXTRN _STBREAK_P:DWORD
+    EXTRN _SMALL_p:DWORD
+    EXTRN _MEDIUM_p:DWORD
+    EXTRN _MKBALC2z_CLT:DWORD
+    EXTRN _BALFIRE_P:DWORD
+    EXTRN _BALCO_P:DWORD
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 ;*********************************
 ;**         ANIMATIONS          **
 ;*********************************
@@ -923,5 +920,5 @@ FL_TOWER:
 
 
 
-    END_DATA
+    _DATA ENDS
     end

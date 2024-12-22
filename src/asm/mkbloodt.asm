@@ -9,17 +9,16 @@
 ; Mortal Kombat III Blood Animation Textures
 ;******************************************************************************/
 
- 	include win95.i  ;: mkbloodt.s
     include mkchar.i
 
-    EXTERN _BLOOD_P
-    EXTERN _BODY_P
-    EXTERN _CAGE_P
-    EXTERN _GBODY_P
-    EXTERN _BLDXPD_P
-    EXTERN _SMDRIP_P
+    EXTRN _BLOOD_P:DWORD
+    EXTRN _BODY_P:DWORD
+    EXTRN _CAGE_P:DWORD
+    EXTRN _GBODY_P:DWORD
+    EXTRN _BLDXPD_P:DWORD
+    EXTRN _SMDRIP_P:DWORD
 
-	BEGIN_DATA
+    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
     ALIGN 4
     PUBLIC _blood_anims
@@ -298,8 +297,8 @@ SMDRIP9:
     DW 14, 4, 6,  - 9
     DD   _SMDRIP_P
 
-    include .\chars\blood\mkblood.psi
+    include chars\blood\mkblood.psi
 
 
-    END_DATA
+    _DATA ENDS
     end

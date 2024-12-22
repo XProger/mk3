@@ -7,10 +7,9 @@
 
  Mortal Kombat III Background Routines
 ******************************************************************************/
-#include "win_port.h"
 #include "loadaddr.h"
 
-#define VERIFY_HACK 0			// 0-hack on 1-hack off
+#define VERIFY_HACK 1			// 0-hack on 1-hack off
 
 /* INCLUDES */
 #include "system.h"
@@ -195,7 +194,7 @@ void sony_graphics_setup(void)
 	if (table_o_levels[load_bkgd]!=load_level)
 	{
 		/* load code and module data associated with level */
-		level_overlay_load(table_o_levels[load_bkgd]);
+		//level_overlay_load(table_o_levels[load_bkgd]); // TODO overlays?
 		f_street=0;
 	}
 
@@ -249,11 +248,11 @@ void init_background_module(void *module_ptr)
 	WORD rgb;
 	WORD section_flag;
 	LONG temp;
-	WORD clt_mode,clt_size;
+	//WORD clt_mode,clt_size;
 	POS *world_ptr;
 	FUNC init_func;
 	ADDRESS **bakmod_ptr;
-	void *text_tbl;
+	//void *text_tbl;
 
 	/* setup ram with correct code/modules/overlays etc */
 	sony_graphics_setup();
@@ -286,7 +285,7 @@ void init_background_module(void *module_ptr)
 		worldtlx5.pos=worldtlx6.pos=worldtlx7.pos=worldtlx8.pos=temp;
 	}
 
-IBAK2:
+//IBAK2:
 	/* word 5 & 6 = scroll limits*/
 	left_edge=GET_WORD(module_ptr)++;
 	right_edge=GET_WORD(module_ptr)++;
@@ -306,7 +305,7 @@ IBAK2:
 
 	while (TRUE)
 	{
-IBAK3:
+//IBAK3:
 		temp=GET_LONG(module_ptr)++;
 
 		/* main section */
@@ -341,7 +340,7 @@ IBAK3:
 		}
 	}
 
-IBAK5:
+//IBAK5:
 	/* floor stuff */
 	if ((temp=GET_LONG(module_ptr))!=0)
 		setup_floor_info(module_ptr);
@@ -461,7 +460,7 @@ void vram_texture_load(WORD tsx,WORD tsy,ADDRESS *text_tbl)
 		text_info=COMPUTE_ADDR(text_heap,(ADDRESS *)text_info);         // compute abs addr
 
 		//#if BACKGROUND_COMPRESS
-		if ( load_bkgd == 8)
+		//if ( load_bkgd == 8)
 		{
 			(BYTE *)idcomp_ptr=(l & 1)?(BYTE *)(&player_heap[PLAYER_HEAP_SIZE]-75*1024):(BYTE *)(&player_heap[PLAYER_HEAP_SIZE]-75*1024*2); // use last 75K Pages
 			text_info=(void*)back_uncompress_image((BYTE *)text_info);
@@ -498,7 +497,7 @@ void vram_texture_load(WORD tsx,WORD tsy,ADDRESS *text_tbl)
 
  Description:   setup floor info parameters
 ******************************************************************************/
-void unbetterSimpleRLE(BYTE *src, BYTE **dst);
+
 extern BYTE *subflor_addr;
 void setup_floor_info(void *modptr)
 {
@@ -694,8 +693,8 @@ void multi_plane(void)
 	PLANETBL *plane;
 	LONG bmod;
 	XYTYPE disptl,displr;
-	OMODULE *mod_ptr;
-	XYTYPE mod_xysize;
+	//OMODULE *mod_ptr;
+	//XYTYPE mod_xysize;
 
 	for (l=0;l<(sizeof(plane_table_info)/sizeof(plane_table_info[0]));l++)
 	{
@@ -810,7 +809,7 @@ void display_modify(OBJECT **baklst,void *bak_info,LONG *bakbit,XYTYPE *tl,XYTYP
 	XYTYPE mod_xysize;
 	XYTYPE mod_start,mod_end;
 	XYTYPE topl,lowerr;
-	long ytemp;
+	//long ytemp;
 
 	mod_ptr=(OMODULE *)(GET_LONG(bak_info)++);
 	mod_xysize.yx=GET_LONG(mod_ptr);
@@ -887,7 +886,7 @@ void display_add(OBJECT **baklst,OMODULE *bakmod,LONG *bakbit,XYTYPE *tl,XYTYPE 
 
 	WORD done=FALSE;
 	short xpos;
-	WORD block_num=0,temp;
+    WORD block_num = 0;
 	LONG blk_mask;
 	WORD blk_index;
 	WORD blk_cnt;
@@ -999,8 +998,6 @@ void display_add(OBJECT **baklst,OMODULE *bakmod,LONG *bakbit,XYTYPE *tl,XYTYPE 
 int add_block(OBJECT **baklst,LONG *bakbit,OBLOCK *bakblk,OHEADER *hdr_info,XYTYPE *start,LONG blkmask,WORD **blkclt)
 {
 	OBJECT *obj;
-	int temp;
-	ADDRESS *temp1;
 
 	if ((obj=get_object())==NULL)
 		return(TRUE);
@@ -1091,7 +1088,9 @@ void background_blast(void)
 	void *fromlst,*tolst;
 	short temp;
 
-  psxspu_start_cd_fade(FADE_TIME,0);
+    obj = NULL;
+
+    psxspu_start_cd_fade(FADE_TIME,0);
 
 	stop_scrolling();
 
@@ -1111,6 +1110,8 @@ void background_blast(void)
 			obj=get_ceiling_block1(SOUL_STBREAK1);
 			break;
 	}
+
+    ASSERT(obj);
 
 	center_about_x(obj,oa9->oxpos.u.intpos);                // lineup with victim
 	insert_object(obj,&objlst);
@@ -1368,7 +1369,7 @@ void background_blast(void)
 ******************************************************************************/
 OBJECT *gcb3(void *frame)
 {
-	OBJECT *obj;
+	OBJECT *obj = NULL;
 
 	if ( load_level==LVL_SUBWAY_STREET )
 	{
@@ -1392,6 +1393,8 @@ OBJECT *gcb3(void *frame)
 
 		}
 	}
+
+    ASSERT(obj);
 
 	obj->oypos.u.intpos=ceiling_y-SCY(0x60)+12;
 	obj->ozval=0;
@@ -1684,7 +1687,7 @@ void paper_start_position(void)
 
  Description:   convert screen to world pos
 ******************************************************************************/
-__inline void a4_to_world_coord(short pa0,short pa1)
+void a4_to_world_coord(short pa0,short pa1)
 {
 	set_xy_coordinates(current_proc->pa8,worldtlx1.u.intpos+pa0,worldtly.u.intpos+pa1);
 
@@ -1753,7 +1756,7 @@ void dumb_animator(void)
  Description:   This routine will do the follows:
 	1)      clear all scrolling x values
 ******************************************************************************/
-__inline void stop_scrolling(void)
+void stop_scrolling(void)
 {
 	scrollx.pos=scrollx1.pos=scrollx2.pos=scrollx3.pos=scrollx4.pos=0;
 	scrollx5.pos=scrollx6.pos=scrollx7.pos=scrollx8.pos=0;

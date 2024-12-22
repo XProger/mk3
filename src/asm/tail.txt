@@ -1,4 +1,0 @@
-
-	END_OVERLAY
-	end
-

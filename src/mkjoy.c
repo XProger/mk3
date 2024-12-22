@@ -386,7 +386,7 @@ JOYE4:
 /************************************
  * STANCE JOYSTICK 					*
  ************************************/
-JOY_STANCE_LOOP:
+//JOY_STANCE_LOOP:
 	while (TRUE)
 	{
 		if (am_i_facing_him()==SYSTEM_CARRY_CLR)
@@ -395,7 +395,7 @@ JOY_STANCE_LOOP:
 			goto LOCAL_REACTION_EXIT;
 		}
 
-JOYE5:
+//JOYE5:
 		check_winner_status();						// still fighting?
 
 		if (f_start==0)
@@ -457,17 +457,17 @@ JOYR2:
 
 	current_proc->pdata.p_anitab=(ADDRESS *)get_char_ani(ANIM_TABLE1,(LONG)current_proc->pa9);
 
-JOYR6:
+//JOYR6:
 	do
 	{
 		process_sleep(1);
-WALKWAKE:
+//WALKWAKE:
 		check_winner_status();
 
 		if ((LONG)current_proc->pdata.p_store1==ANIM_WALKF && is_run_pressed(obj)==SYSTEM_CARRY_SET)
 			goto JOY_RUN;
 
-JOYR8:
+//JOYR8:
 		/* check for jump angles */
 		switch (angle_scan())
 		{
@@ -620,7 +620,7 @@ JOYD4:
 		duck_turnaround();					// no, so turnaround
 		goto JOYD3;
 	}
-JOYD5:
+//JOYD5:
   	inc_downcount(current_proc);					// count duck time
 
 	if (check_block_bit()==SYSTEM_CARRY_SET)		// block?
@@ -655,7 +655,7 @@ JOY_DUCK_BLOCK_LOOP:
 		goto JDBLK2;
 	}
 
-JDBLK5:
+//JDBLK5:
 	if ((JOYSTICK_IN_A0(current_proc) & MASK_JDOWN)==0)			// stay down while stick==DOWN
 		goto JOY_BACK_UP;
 
@@ -756,7 +756,7 @@ JHP4:
 	current_proc->a10=0;							// flag: hi punch
 	joytemp=punch_strike_check(2);
 
-JHP2:
+//JHP2:
 	if ((joytemp=punch_sleep(5,joytemp))==SYSTEM_CARRY_CLR)
 		goto JOY_UN_HI_PUNCH1;
 
@@ -793,7 +793,7 @@ JHP5:
 		joytemp=2;
 	else joytemp=-1;							// collision = dont check for more
 
-JHP6:
+//JHP6:
 	if ((joytemp=punch_sleep(5,joytemp))==SYSTEM_CARRY_CLR)
 		goto JOY_UN_HI_PUNCH2;
 
@@ -869,7 +869,7 @@ JMP4:
 		joytemp=3;
 	else joytemp=-1;										// collision = dont check for more
 
-JMP2:
+//JMP2:
 	if ((joytemp=punch_sleep(5,joytemp))==SYSTEM_CARRY_CLR)
 		goto JOY_UN_LO_PUNCH1;
 
@@ -907,7 +907,7 @@ JMP5:
 		joytemp=2;
 	else joytemp=-1;							// collision = dont check for more
 
-JMP6:
+//JMP6:
 	if ((joytemp=punch_sleep(5,joytemp))==SYSTEM_CARRY_CLR)
 		goto JOY_UN_LO_PUNCH2;
 
@@ -1114,7 +1114,7 @@ void angle_abuse_check(void)
 
  Description:	answers the question" am i the person (char_check)
 ******************************************************************************/
-__inline WORD am_i_him(LONG char_check)
+WORD am_i_him(LONG char_check)
 {
 	if (current_proc->pa8->ochar==char_check)
 		return(SYSTEM_CARRY_SET);
@@ -1156,7 +1156,7 @@ short punch_strike_check(WORD pa0)
 
  Description:	stuff a new button vector into p?_button
 ******************************************************************************/
-__inline void stuff_buttons(OBJECT *obj,WORD *vector)
+void stuff_buttons(OBJECT *obj,WORD *vector)
 {
 	if (obj==p1_obj)
 		p1_button=vector;
@@ -1179,7 +1179,7 @@ __inline void stuff_buttons(OBJECT *obj,WORD *vector)
 
  Description:	answers the question with a carry, is the fighter currently blocking
 ******************************************************************************/
-__inline WORD check_block_bit(void)
+WORD check_block_bit(void)
 {
 	if (JOYSTICK_IN_A0(current_proc) & MASK_JBLOCK)
 		return(SYSTEM_CARRY_SET);
@@ -1200,7 +1200,7 @@ __inline WORD check_block_bit(void)
 
  Description:	answers the question with a carry, is the other fighter currently blocking
 ******************************************************************************/
-__inline WORD check_his_block_bit(void)
+WORD check_his_block_bit(void)
 {
 	if (*((current_proc->pdata.p_otherproc)->pdata.p_joyport) & MASK_JBLOCK)
 		return(SYSTEM_CARRY_SET);
@@ -1471,7 +1471,7 @@ void do_flip(WORD ani_1,WORD ani_2,long wxvel,long rxvel)
 	/* flip init */
 	ani_flip=(obj->oflags & M_FLIPH) ? ani_1:ani_2;			// pick correct flip
 
-JUR4:
+//JUR4:
 	stop_me(obj);
 
 	disable_all_buttons;
@@ -1547,7 +1547,7 @@ void angle_jump_call(void)
 
  Description:	make whoosh sound, when timed
 ******************************************************************************/
-__inline void next_flip_whoosh(void)
+void next_flip_whoosh(void)
 {
 	if (--current_proc->a11==0)
 	{
@@ -1575,7 +1575,7 @@ __inline void next_flip_whoosh(void)
 
  Description:	answers the questin am i airborn
 ******************************************************************************/
-__inline WORD am_i_airborn(OBJECT *obj)
+WORD am_i_airborn(OBJECT *obj)
 {
 	if (obj->oyvel.pos!=0 || obj->oypos.u.intpos!=current_proc->pdata.p_ganiy)
 		return(SYSTEM_CARRY_SET);
@@ -1596,7 +1596,7 @@ __inline WORD am_i_airborn(OBJECT *obj)
 
  Description:	answers the questin "is my joystick moving away from the other dude"
 ******************************************************************************/
-__inline WORD is_stick_toward(PROCESS *ptemp)
+WORD is_stick_toward(PROCESS *ptemp)
 {
 	return(isa5(ptemp,(is_he_right(ptemp)==SYSTEM_CARRY_SET) ? MASK_JRIGHT: MASK_JLEFT));
 }
@@ -1615,7 +1615,7 @@ __inline WORD is_stick_toward(PROCESS *ptemp)
 
  Description:	answers the questin "is my joystick moving away from the other dude"
 ******************************************************************************/
-__inline WORD is_stick_away(PROCESS *ptemp)
+WORD is_stick_away(PROCESS *ptemp)
 {
 	return(isa5(ptemp,(is_he_right(ptemp)==SYSTEM_CARRY_SET) ? MASK_JLEFT: MASK_JRIGHT));
 }
@@ -1635,7 +1635,7 @@ __inline WORD is_stick_away(PROCESS *ptemp)
 
  Description:	answers the questin "is my joystick moving away from the other dude, based on the mask", common routine
 ******************************************************************************/
-__inline WORD isa5(PROCESS *ptemp,WORD joymask)
+WORD isa5(PROCESS *ptemp,WORD joymask)
 {
 	if (joymask & JOYSTICK_IN_A0(ptemp))
 		return(SYSTEM_CARRY_SET);
@@ -1655,7 +1655,7 @@ __inline WORD isa5(PROCESS *ptemp,WORD joymask)
 
  Description:	puts my object in front of the other guys
 ******************************************************************************/
-__inline void me_in_front(void)
+void me_in_front(void)
 {
 	current_proc->pdata.p_otherguy->ozval=BACK_Z;
 	current_proc->pa8->ozval=FRONT_Z;
@@ -1675,7 +1675,7 @@ __inline void me_in_front(void)
 
  Description:	puts my object in back of the other guys
 ******************************************************************************/
-__inline void me_in_back(void)
+void me_in_back(void)
 {
 	current_proc->pdata.p_otherguy->ozval=FRONT_Z;
 	current_proc->pa8->ozval=BACK_Z;
@@ -2148,7 +2148,7 @@ void cbox_squeeze(XYTYPE *tl,XYTYPE *lr,short pa4,WORD pa6)
  Description:	answers the question: are the dudes real close together and if so
 			    then do a elbow
 ******************************************************************************/
-__inline WORD elbow_check(void)
+WORD elbow_check(void)
 {
 	if (is_he_airborn()==SYSTEM_CARRY_SET || get_x_dist>SCX(0x4a))
 		return(SYSTEM_CARRY_CLR);
@@ -2170,7 +2170,7 @@ __inline WORD elbow_check(void)
  Description:	answers the question: are the dudes real close together and if so
 			    then do a knee
 ******************************************************************************/
-__inline WORD knee_check(void)
+WORD knee_check(void)
 {
 	if (is_he_airborn()==SYSTEM_CARRY_SET || get_x_dist>SCX(0x4a))
 		return(SYSTEM_CARRY_CLR);
@@ -2225,7 +2225,7 @@ WORD toss_check(OBJECT *obj,WORD toss_dist)
 		toss_drone_check(current_proc->pa8);
 
 	/* no throwing when near a wall */
-TOSS_OK:
+//TOSS_OK:
 	if (am_i_joy()==SYSTEM_CARRY_SET)
 	{
 		if (is_he_right(current_proc)==SYSTEM_CARRY_SET)				// get edge that is behind me
@@ -2236,7 +2236,7 @@ TOSS_OK:
 			return(SYSTEM_CARRY_CLR);					// close to edge --> no throwing
 	}
 
-TCHK4:
+//TCHK4:
 	if (is_stick_away(current_proc->pdata.p_otherproc)==SYSTEM_CARRY_SET)
 		return(SYSTEM_CARRY_CLR);
 	else return(SYSTEM_CARRY_SET);						// joy is not away --> ok to flip
@@ -2354,7 +2354,7 @@ WORD striker(WORD strkindex,WORD anispeed,WORD actnum,WORD anioff,WORD framecnt,
 			break;
 	}
 
-ATTK5:
+//ATTK5:
 #if MK_EJBBUG
 	kilobj2(OID_CBOX,0xffff);
 #endif /* MK_EJBBUG */

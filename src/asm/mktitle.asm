@@ -14,7 +14,6 @@
 ;l16: group
     ;section    .bkgddata_l16
 
-    include win95.i  ;: mktitle.s
     include mkchar.i
     include mkbkgd.i
 
@@ -22,14 +21,14 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _dlists_buyin
-    EXTERN  _no_scroll
+    EXTRN  _dlists_buyin:DWORD
+    EXTRN  _no_scroll:DWORD
 
 ;*********************************
 ;**         PALETTES
 ;*********************************
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
     ALIGN 4
     include palsrc\titlepal.mas
@@ -118,5 +117,5 @@ _legal_module:
 
 
 
-    END_DATA
+    _DATA ENDS
     end

@@ -14,20 +14,19 @@
 ;l28: group
     ;section .bkgddata_l28
 
- 	include win95.i  ;: mkpsel.s
     include mkchar.i
     include mkbkgd.i
 
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN _no_scroll
+    EXTRN _no_scroll:DWORD
 
 ;*********************************
 ;**         PALETTES
 ;*********************************
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
     ;CNOP 0, 4
 DAVEBWSP:
@@ -340,5 +339,5 @@ _T_TOBIAS:
     include attract\chicteam\mkteam.psi
 
 
-    END_DATA
+    _DATA ENDS
     end

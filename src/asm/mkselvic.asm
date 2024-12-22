@@ -10,9 +10,6 @@
 ; Mortal Kombat III Select Screen Stances & Victories Animation Tables
 ;******************************************************************************/
 
-	 
-
- 	include win95.i
 	include mkchar.i
 
 	PUBLIC _kano_panitab1
@@ -30,11 +27,11 @@
 	PUBLIC _st_panitab1
 	PUBLIC _lk_panitab1
 
-	EXTERN	_GLOW_P
-	EXTERN	_GRNFLM_P
-	EXTERN	_GFIRE_P
+	EXTRN	_GLOW_P:DWORD
+	EXTRN	_GRNFLM_P:DWORD
+	EXTRN	_GFIRE_P:DWORD
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 	ALIGN 4
 	include chars\sonya\pselect\mksonyap.psx
@@ -93,6 +90,6 @@
 	include chars\tusk\pselect\mktuskp.psi
 
 
-	END_DATA
+	_DATA ENDS
 	end
 

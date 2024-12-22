@@ -27,6 +27,10 @@
 #include "mkslam.h"
 #include "mksound.h"
 
+#include "mkr1.h"
+#include "mkfx.h"
+#include "mkreact.h"
+
 JUMPTBL air_slam_jumps[] =
 {
 	kano_air_body_slam,	// 0
@@ -257,7 +261,6 @@ void smoke_air_slam(void)
 void smoke_slam(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	PROCESS *ptemp;
 
 	body_slam_init(obj);
 
@@ -790,7 +793,7 @@ void jax_slam_sleep(WORD sleep)
 
  Description:	reads last lp tick state
 ******************************************************************************/
-__inline WORD read_lp_tick_state(OBJECT *obj)
+WORD read_lp_tick_state(OBJECT *obj)
 {
 	WORD result;
 
@@ -1107,7 +1110,7 @@ void do_back_breaker(void)
 {
 	OBJECT *obj=current_proc->pa8;
 	PROCESS *ptemp;
-	void *ta9,*sa9;
+    void *ta9;
 
 	air_init_special(obj);
 	stop_me(obj);

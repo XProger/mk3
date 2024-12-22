@@ -6,9 +6,6 @@
     */
     /*------------------------------------------------------------------*/
 
-#include "win_port.h"
-
-
 #define BLOCK_SOUND_WESS
 #ifndef BLOCK_SOUND_WESS
 

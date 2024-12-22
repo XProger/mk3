@@ -7,7 +7,6 @@
 
  Mortal Kombat III vs Routines
 ******************************************************************************/
-#include "win_port.h"
 
 /* INCLUDES */
 #include "system.h"
@@ -26,6 +25,9 @@
 #include "mkfile.h"
 #include "mkscore.h"
 #include "mkdiag.h"
+
+#include "valloc.h"
+#include "mkobj.h"
 
 CPTPAGE control_panel_info[]=
 {
@@ -803,8 +805,6 @@ ADDRESS *misc_perm_list[]=
 void load_control_page(void)
 {
 	WORD pchar;
-	ADDRESS *src;
-	RECT_PSX img;
 
 	load_p1_name();
 	load_p2_name();

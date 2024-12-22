@@ -127,7 +127,7 @@ void st_zap_jsrp(WORD pa10);
 void skull_proc(void);
 
 void do_proj_summon(void);
-__inline void stuff_others_a0(PROCESS *pa0);
+void stuff_others_a0(PROCESS *pa0);
 void master_summon_proc(void);
 void summon_spawn(void);
 void summon_proc(void);
@@ -221,7 +221,7 @@ void do_zap(WORD);
 OBJECT *get_proj_obj_m(OBJECT *);
 void tell_world_stk(WORD pa0);
 void setup_proj_obj(OBJECT *);
-__inline void i_am_a_sitting_duck(void);
+void i_am_a_sitting_duck(void);
 void set_proj_vel(OBJECT *,long,WORD);
 void delete_proj_and_die(OBJECT *);
 void zap_init(WORD,WORD,WORD,OBJECT *);

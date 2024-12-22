@@ -38,6 +38,12 @@ int gCyrax;
 #include "psxspu.h"
 #include "mkfile.h"
 
+#include "mkprop.h"
+#include "mktext.h"
+#include "mkanimal.h"
+#include "wessapi.h"
+#include "psxsnd.h"
+
 extern void *fatal_anims[];
 extern void *a_reached_kano[];
 extern void *a_reached_sonya[];
@@ -1957,7 +1963,7 @@ void get_sliced_up(void)
 
 void post_sliced_up(void)
 {
-	OBJECT *oa9,*obj;
+	OBJECT *obj;
 	void *animframe;
 	void *ta0;
 
@@ -3073,7 +3079,6 @@ extern void *a_kano_rip_skel[];
 void kano_skeleton(void)
 {
 	PROCESS *ptemp;
-	void *heap;
 	void *animframe;
 
 	fatality_start_pause();
@@ -3618,7 +3623,7 @@ void fatality_start_pause(void)
 #if _CD_VERSION_ == 1
 	while ( psxcd_async_on() )
 		process_sleep(1);				// what for async load to complete
-	module_os_close(module_int);			// make sure to close async file
+	module_os_close(&module_int);			// make sure to close async file
 #endif
 
  	/* load fatality sound data */

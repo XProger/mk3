@@ -13,9 +13,30 @@
 #ifndef __mk_bkgd_h__
 #define __mk_bkgd_h__
 
-/*
- * 	DEFINITIONS
- */
+/* 
+ *	Format of Module Table 
+
+ *	WORD	autoerase color
+ *	WORD	ground y position
+ *	WORD	initial world y coord
+ *	WORD	initial world x coord
+ *	WORD	scroll left limit
+ *	WORD	scroll right limit
+ *	PTR	ptr to a function that will initiate various processes for the background module 
+ *	PTR	ptr to a table of longs used to specify scroll rates
+ *	PTR	ptr to a table of two longs per record. [object list for module, worldtlx variable to use]
+ *	PTR	ptr to first background mod variable to fill
+ *	
+ *	FOLLOWING DATA REPEATED DEPENDING ON BACKGROUND:
+ *	PTR	command to skip background level 
+ *	
+ *	PTR	ptr to background module (OMODULE) data
+ *	
+ *	PTR	command to center x coord of background modules
+ *	
+ *	PTR,PTR	list of background modules and world x variables used to center
+ */	
+
 
 /* background modules */
 #define BKGD_SUBWAY_MOD		0x00
@@ -320,9 +341,9 @@ void paper_loop_sleep(long *pa1,long *pa2);
 void paper_glide(void);
 void get_paper_object(void);
 void paper_start_position(void);
-__inline void a4_to_world_coord(short pa0,short pa1);
+void a4_to_world_coord(short pa0,short pa1);
 void dumb_animator(void);
-__inline void stop_scrolling(void);
+void stop_scrolling(void);
 void scroll_a9(void);
 void scroll_to_x_a9(void);
 void scroll_center(void);

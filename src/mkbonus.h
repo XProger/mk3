@@ -27,7 +27,7 @@
  */
 void bonus_count(void);
 void kill_lingerings(void);
-__inline char *get_winner_text(void);
+char *get_winner_text(void);
 void wait_for_bonusv(WORD sector);
 
 /*

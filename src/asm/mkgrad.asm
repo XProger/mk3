@@ -9,7 +9,6 @@
 ; Mortal Kombat III Gradient Modules
 ;******************************************************************************/
 
-    include win95.i  ;: mkgrad.s
     include mkchar.i
     include mkbkgd.i
 	include compress.i
@@ -17,20 +16,20 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _calla_return
-    EXTERN  _no_scroll
-    EXTERN  _dlists_buyin
+    EXTRN  _calla_return:DWORD
+    EXTRN  _no_scroll:DWORD
+    EXTRN  _dlists_buyin:DWORD
 
 ;*********************************
 ;**         PALETTES
 ;*********************************
 ;    ALIGN 4
     ;include palsrc\gradient.mas
-    EXTERN _gradientb_CLT
-    EXTERN _gradientr_CLT
-    EXTERN _gradientg_CLT
+    EXTRN _gradientb_CLT:DWORD
+    EXTRN _gradientr_CLT:DWORD
+    EXTRN _gradientg_CLT:DWORD
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
 ;**         ANIMATIONS          **
@@ -40,7 +39,7 @@
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\gradient\gradient.mod
+    include attract\gradient\gradient.mod
 
     ALIGN 4
     PUBLIC _redgrad_module
@@ -99,7 +98,7 @@ _bluegrad_module:
     ALIGN 4
     PUBLIC _gradient_txt
 _gradient_txt:
-    include .\attract\gradient\gradient.TPGSUFF
+    include attract\gradient\gradient.TPG
 
 ; smoke symbol stuff
     ;CNOP 0, 4
@@ -266,7 +265,7 @@ I_SKULL:
     DD EISKULL_P
 
     ALIGN 4
-    include .\attract\end\mksymbol.psi
+    include attract\end\mksymbol.psi
 
 
 
@@ -290,5 +289,5 @@ I_SKULL:
 
 
 
-    END_DATA
+    _DATA ENDS
     end

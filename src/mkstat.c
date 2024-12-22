@@ -39,6 +39,10 @@
 #include "valloc.h"
 #include "mkdrone.h"
 
+#include "mkzap.h"
+#include "mkr1.h"
+#include "psxsnd.h"
+
 /* baby externs */
 #if 0
 extern void *BABKANO[];
@@ -112,8 +116,10 @@ JUMPTBL stat_jumps[]=
 void do_stationary(WORD pa0)
 {
 	if (stat_jumps[pa0]==NULL)
-		LOCKUP;
-	else
+    {
+        LOCKUP;
+    }
+    else
 	{
 		stat_jumps[pa0]();
 	}
@@ -186,7 +192,7 @@ void baby_start_pause(void)
 #if _CD_VERSION_ == 1
 	while ( psxcd_async_on() )
 		process_sleep(1);				// what for async load to complete
-	module_os_close(module_int);			// make sure to close async file
+	module_os_close(&module_int);			// make sure to close async file
 #endif
 
 	/* load babality sound data */
@@ -611,7 +617,7 @@ void stat_do_kano_swipe(void)
 void stat_do_leg_throw(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	WORD sleeptime;
+	//WORD sleeptime;
 	PROCESS *ptemp;
 
 	init_special_act(ACT_LEG_GRAB,obj);
@@ -1063,7 +1069,7 @@ void noogy_suspended(void)
 
  Description:	check to see if noogy over with early
 ******************************************************************************/
-__inline void noogy_early_check(OBJECT *obj)
+void noogy_early_check(OBJECT *obj)
 {
 	if (get_tsl(l_lp,obj)>=8)
 		current_proc->pdata.p_store1=1;			// flag: exit

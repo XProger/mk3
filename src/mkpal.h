@@ -66,11 +66,11 @@ __EXTERN__ WORD usebpcnt;							/* # of back pals being used */
 /*
  *	PROTOTYPES 
  */
-__inline void init_paltrans_queue(void);
+void init_paltrans_queue(void);
 WORD findpal(WORD*);
 void clear_pal(void);
-__inline void clear_fore_pal(void);
-__inline void clear_back_pal(void);
+void clear_fore_pal(void);
+void clear_back_pal(void);
 WORD get_fore_pal(WORD *);
 WORD get_back_pal(WORD *);
 void palset_xfer(WORD,WORD,WORD *);
@@ -81,7 +81,7 @@ void transfer_palettes(void);
 
 /* perm pals located in imgpal.s, if add update mkchar.inc */
 extern WORD bpal_black_P[];
-extern WORD bpal_red_P[];
+//extern WORD bpal_red_P[];
 //extern void *bpal_blue_P[];
 extern WORD bpal_white_P[];
 //extern WORD *bpal_grey_P[];

@@ -31,6 +31,10 @@
 #include "mkblood.h"
 #include "mkfatal.h"
 
+#include "moves.h"
+#include "mkjoy.h"
+#include "mktext.h"
+
 /* Prototypes */
 void calla_bell(void);
 

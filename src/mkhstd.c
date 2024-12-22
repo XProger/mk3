@@ -33,6 +33,8 @@
 #include "mkinit.h"
 #include "mkmain.h"
 
+#include "mkfade.h"
+
 extern HSCORE factory_initials[];
 
 /******************************************************************************

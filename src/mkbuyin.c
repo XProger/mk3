@@ -31,6 +31,9 @@ extern int f_block_flip;
 #include "mksound.h"
 #include "mkdiag.h"
 #include "psxcd.h"
+
+#include "mkfx.h"
+
 /* local extern info */
 extern FNTSETUP pf_player1[];
 extern FNTSETUP pf_player2[];
@@ -287,7 +290,7 @@ void amenu2(WORD aindex,OBJECT **olst)
 	while((obj=obj->olink)!=NULL)
 	{
 		obj->oflags2&=(~M_NOSCROLL);
-		obj->oypos.u.intpos+=pos;			// adjust 1 piece at a time
+		obj->oypos.u.intpos+=(short)pos;			// adjust 1 piece at a time
 		obj->oyvel.pos=vel;				// give piece a velocity
 	}
 
@@ -350,7 +353,7 @@ void eliminate_buyins(void)
 
  Description:	common routine for eliminate_buyins
 ******************************************************************************/
-__inline void elim2(WORD *pstate,WORD *pwiar)
+void elim2(WORD *pstate,WORD *pwiar)
 {
 	if (*pstate==PS_BUYIN)
 	{

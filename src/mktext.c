@@ -9,6 +9,7 @@
 ******************************************************************************/
 
 /* INCLUDES */
+#include <stdio.h>
 #include "system.h"
 
 #ifdef SONY_PSX

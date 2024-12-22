@@ -9,7 +9,6 @@
 ;#
 ;# Mortal Kombat III Strike Tables
 ;#******************************************************************************/
-	include win95.i
 
 ;**************************************************************
 ;* THESE FLAGS MUST MATCH IN (MKUTIL.H)
@@ -19,7 +18,7 @@ SB_SQUEEZE	=	0	; flag: squeeze:
 SF_DUCK		=	2	; flag: must duck/block to block:
 
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 	ALIGN 4
 	PUBLIC _strike_tables
@@ -3401,5 +3400,5 @@ dummy_strikes:
 	DD stk_dummy
 	DD stk_dummy
 
-	END_DATA
+	_DATA ENDS
 	end

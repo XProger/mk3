@@ -10,25 +10,24 @@
 ; Mortal Kombat III Bell Module
 ;*******************************************************************************/
 
-    include win95.i
     include mkchar.i
     include mkbkgd.i
 
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _calla_bell
+    EXTRN  _calla_bell:DWORD
 
 ;*********************************
 ;**         PALETTES **
 ;*********************************
-    EXTERN _MKBELL_CLT
-    EXTERN _MKBELL2_CLT
-    EXTERN _BELFLR_P
-    EXTERN _BELHOLE_P
-    EXTERN _SPIKE_P
+    EXTRN _MKBELL_CLT:DWORD
+    EXTRN _MKBELL2_CLT:DWORD
+    EXTRN _BELFLR_P:DWORD
+    EXTRN _BELHOLE_P:DWORD
+    EXTRN _SPIKE_P:DWORD
 
-    BEGIN_DATA
+    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
 ;**         ANIMATIONS          **
@@ -187,5 +186,5 @@ dlists_bell:
 FL_BELL:
     include bkgd\floors\bell\bellflor.asm
 
-    END_DATA
+    _DATA ENDS
     end

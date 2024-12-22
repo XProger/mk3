@@ -28,6 +28,10 @@
 #include "mktext.h"
 #include "mksound.h"
 #include "mkr1.h"
+
+#include "mkbonus.h"
+#include "mkbuyin.h"
+
 /* Local Externs */
 extern void *fl_r1[];
 
@@ -778,8 +782,6 @@ void flash_r1(int t)
 
 void msg_round1(void)
 {
-	PROCESS *pa0;
-
 	WORD t;
 
 	flash_r1(1);				// premove message off screen

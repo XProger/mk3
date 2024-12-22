@@ -17,10 +17,9 @@
 ;************************************************
 
 
-	include win95.i
 	include mkbkgd.i
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
 ;**			EXTERNALS			**
@@ -267,5 +266,5 @@ _dlists__objlst:
 	DD _objlst2,_worldtlx+2
 	DD 0
 
-	END_DATA
+	_DATA ENDS
 	end

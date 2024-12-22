@@ -7,7 +7,6 @@
 
  Mortal Kombat III Operating System Routines
 ******************************************************************************/
-#include "win_port.h"
 #include "system.h"
 
 #ifdef SONY_PSX
@@ -60,7 +59,7 @@ int loop;
 
 	current_proc=(PROCESS *)&active_head;  // kludgy but will make a NULL
 
-	context_init_main((CONTEXT *)&main_context);
+	context_init_main((CONTEXT_PSX *)&main_context);
 
 	return;
 }
@@ -312,7 +311,7 @@ void process_suicide()
 			pcount--;
 #endif
 
-			context_kill_switch((CONTEXT *)&main_context);
+			context_kill_switch((CONTEXT_PSX *)&main_context);
 
 		}
 	}
@@ -356,7 +355,6 @@ void validate_process(void)
 }
 #endif
 
-extern void Win95_OUT(char*buff);
 extern int pheap_beginmark;
 extern int pheap_endmark;
 
@@ -379,13 +377,13 @@ void process_dispatch()
 	int loop;
 	for (loop=0;loop<NUM_PROCESS-1;loop++)
 		if ( process_ram[loop].endmark != 0xffffffff )
-			Win95_OUT("Stack overflow\n\r");
+			Log("Stack overflow");
 
 	if ( pheap_beginmark != 0xFFFFFFFF )
-		Win95_OUT("Player heap corubted\n\r");
+		Log("Player heap corubted");
 
 	if ( pheap_endmark != 0xFFFFFFFF )
-		Win95_OUT("Player heap corubted\n\r");
+		Log("Player heap corubted");
 	}
 #endif
 
@@ -396,22 +394,8 @@ void process_dispatch()
 		{
 			current_proc=current_proc->plink;
 
-			if ( current_proc->ptime > 14000 )
-			{
-				if (--(current_proc->ptime)==0)		/* sleep until process time is zero */
-				{
-					context_switch(&(current_proc->p_context),(CONTEXT *)&main_context);
-//					validate_process();
-				}
-			}
-			else 
-			{
-				if (--(current_proc->ptime)==0)		/* sleep until process time is zero */
-				{
-					context_switch(&(current_proc->p_context),(CONTEXT *)&main_context);
-//					validate_process();
-				}
-			}
+			if (--(current_proc->ptime)==0)		/* sleep until process time is zero */
+				context_switch(&(current_proc->p_context),&main_context);
 		}
 	}
 	else
@@ -422,18 +406,9 @@ void process_dispatch()
 			current_proc=current_proc->plink;
 			if ((current_proc->procid & 0xff00)== PID_PAUSE)		// only check paused processes
 			{
-				if ( current_proc->ptime > 14000 )
-				{
-					if (--(current_proc->ptime)==0)		/* sleep until process time is zero */
-						context_switch(&(current_proc->p_context),(CONTEXT *)&main_context);
-				}
-				else
-				{
-					if (--(current_proc->ptime)==0)		/* sleep until process time is zero */
-						context_switch(&(current_proc->p_context),(CONTEXT *)&main_context);
-				}
+				if (--(current_proc->ptime)==0)		/* sleep until process time is zero */
+					context_switch(&(current_proc->p_context),&main_context);
 			}
-
 		}
 	}
 
@@ -470,7 +445,7 @@ void process_sleep(WORD sleep_time)
 	current_proc->ptime=sleep_time;			/* set sleep time */
 #endif
 
-	context_switch((CONTEXT *)&main_context,&(current_proc->p_context));
+	context_switch((CONTEXT_PSX *)&main_context,&(current_proc->p_context));
 
 	return;
 }

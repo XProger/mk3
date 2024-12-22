@@ -144,8 +144,6 @@ void knee_elbow_blocked(WORD pa0)
 ******************************************************************************/
 void do_elbow(void)
 {
-	WORD results;
-
 	OBJECT *obj=current_proc->pa8;
 
 	init_special(obj);
@@ -255,7 +253,7 @@ COMB8:
 			goto COMB0;					// neg = process it
 		}
 
-		process_sleep((LONG)(ctbl->c_next));
+		process_sleep((WORD)(ctbl->c_next));
 		goto COMB9;
 	}
 	else
@@ -267,7 +265,7 @@ COMB8:
 COMBO_2_LATE:
 	process_sleep(5);
 
-COMBO_EXIT:
+//COMBO_EXIT:
 	a9_combo_ani(ctbl->c_retr);
 
 COMB9:
@@ -302,7 +300,6 @@ FUNCW requirement_table[]=
 WORD combo_scan_a11(COMBO **ctbl)
 {
 	COMBO *ta11=*ctbl;
-	WORD *cram;
 	WORD *cbutton;
 
 	/* cscan1 */
@@ -377,7 +374,7 @@ COMBOF:
 
  Description:	combo anim setup
 ******************************************************************************/
-__inline void a9_combo_ani(WORD pa9)
+void a9_combo_ani(WORD pa9)
 {
 	find_ani_part_a14(pa9>>8,pa9 & 0xff);
 

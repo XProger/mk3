@@ -55,11 +55,11 @@
  */
 void find_ani2_part2(short);
 void find_ani_part2(short);
-__inline void find_part2(void);
+void find_part2(void);
 void find_part_a14(WORD);
 void find_last_frame(void);
 void animate2(OBJECT *,ADDRESS *);
-__inline void do_first_a9_frame(short);
+void do_first_a9_frame(short);
 WORD do_next_a9_frame(OBJECT *);
 void animate_a9(WORD,WORD);
 void animate2_a9(WORD,WORD);

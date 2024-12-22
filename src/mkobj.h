@@ -200,6 +200,7 @@ __EXTERN__ POS worldtlx_t;					/* temp top left x screen coord (world) */
 /*
  *	PROTOTYPES
  */
+void free_all_objects(void);
 void object_initialize(void);
 void zero_word_init(void);
 void zero_long_init(void);

@@ -108,7 +108,7 @@ typedef struct gsexplode
 /*
  *	PROTOTYPES
  */
-__inline PROCESS *create_fx(WORD);
+PROCESS *create_fx(WORD);
 void shake_a11(WORD,WORD);
 void es_sub(void);
 
@@ -205,8 +205,8 @@ void blast_shaker(void);
 void land_small_rock(void);
 #define land_med_rock land_small_rock
 void land_large_rock(void);
-__inline void rock_bounce(long,long);
-__inline void rock_bounce_nosound(long min,long range);
+void rock_bounce(long,long);
+void rock_bounce_nosound(long min,long range);
 void single_flight(long,long,long,WORD);
 void split_bounce(void);
 void spit_in_half(void);

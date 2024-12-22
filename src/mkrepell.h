@@ -30,7 +30,7 @@
  */
 void repell(void);
 void get_player_hilo(OBJECT *);
-__inline void get_player_anis(void); 
+void get_player_anis(void); 
 void stuff_a6a7(void);
 
 

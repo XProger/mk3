@@ -32,7 +32,8 @@
 #include "valloc.h"
 #include "psxsnd.h"
 
-extern void DrawOTag( void *ot );
+#include "mkobj.h"
+#include "bigstack.h"
 
 /******************************************************************************
  Function: void back_to_normal(void)
@@ -169,7 +170,7 @@ void decp3(PROCESS *pa0)
 }
 
 /******************************************************************************
- Function: __inline void inc_his_p_hit(void)
+ Function: void inc_his_p_hit(void)
 
  By: David Schwartz
 
@@ -181,7 +182,7 @@ void decp3(PROCESS *pa0)
 
  Description:   inc combo hit counter for otherdude
 ******************************************************************************/
-__inline void inc_his_p_hit(void)
+void inc_his_p_hit(void)
 {
 	(current_proc->pdata.p_otherproc)->pdata.p_hit++;
 
@@ -386,7 +387,7 @@ long get_rough_hypotenuse(long xval,long yval)
 }
 
 /******************************************************************************
- Function: __inline void center_about_x(OBJECT *obj,short xpos)
+ Function: void center_about_x(OBJECT *obj,short xpos)
 
  By: David Schwartz
 
@@ -398,7 +399,7 @@ long get_rough_hypotenuse(long xval,long yval)
 
  Description:   center object about x
 ******************************************************************************/
-__inline void center_about_x(OBJECT *obj,short xpos)
+void center_about_x(OBJECT *obj,short xpos)
 {
 	obj->oxpos.u.intpos=xpos-(obj->osize.u.xpos>>1);
 	return;
@@ -430,7 +431,7 @@ PROCESS *exprc_er(WORD pid)
 }
 
 /******************************************************************************
- Function: __inline void no_edge_limits(void)
+ Function: void no_edge_limits(void)
 
  By: David Schwartz
 
@@ -442,7 +443,7 @@ PROCESS *exprc_er(WORD pid)
 
  Description:   cancel edge limits
 ******************************************************************************/
-__inline void no_edge_limits(void)
+void no_edge_limits(void)
 {
 	left_edge=-0x500;
 	right_edge=0x500;
@@ -577,7 +578,7 @@ WORD is_he_blocking(WORD *duckflag,WORD sflags)
 }
 
 /******************************************************************************
- Function: __inline WORD is_he_joy(void)
+ Function: WORD is_he_joy(void)
 
  By: David Schwartz
 
@@ -590,7 +591,7 @@ WORD is_he_blocking(WORD *duckflag,WORD sflags)
 
  Description:   answers the question: is the other dude joystick controlled
 ******************************************************************************/
-__inline WORD is_he_joy(void)
+WORD is_he_joy(void)
 {
 	if ((current_proc->pdata.p_otherproc)->pdata.p_flags & PM_JOY)
 		return(SYSTEM_CARRY_SET);
@@ -598,7 +599,7 @@ __inline WORD is_he_joy(void)
 }
 
 /******************************************************************************
- Function: __inline WORD am_i_joy(void)
+ Function: WORD am_i_joy(void)
 
  By: David Schwartz
 
@@ -611,7 +612,7 @@ __inline WORD is_he_joy(void)
 
  Description:   answers the question: is the other current fighter joystick controlled
 ******************************************************************************/
-__inline WORD am_i_joy(void)
+WORD am_i_joy(void)
 {
 	if (current_proc->pdata.p_flags & PM_JOY)
 		return(SYSTEM_CARRY_SET);
@@ -645,7 +646,7 @@ WORD am_i_facing_him(void)
 }
 
 /******************************************************************************
- Function: __inline WORD is_he_airborn(void)
+ Function: WORD is_he_airborn(void)
 
  By: David Schwartz
 
@@ -658,7 +659,7 @@ WORD am_i_facing_him(void)
 
  Description:   answers the question: is the other dude in the air
 ******************************************************************************/
-__inline WORD is_he_airborn(void)
+WORD is_he_airborn(void)
 {
 	OBJECT *odude;
 
@@ -734,7 +735,7 @@ void screen_a5(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: __inline int get_my_height(void)
+ Function: int get_my_height(void)
 
  By: David Schwartz
 
@@ -746,7 +747,7 @@ void screen_a5(OBJECT *obj)
 
  Description:   compute how tall I am
 ******************************************************************************/
-__inline int get_my_height(void)
+int get_my_height(void)
 {
 	return(ground_y-highest_mpart(current_proc->pa8));
 }
@@ -876,7 +877,7 @@ void update_tsl(WORD *tsl,OBJECT *obj)
 }
 
 /******************************************************************************
- Function: __inline WORD am_i_short(void)
+ Function: WORD am_i_short(void)
 
  By: David Schwartz
 
@@ -889,7 +890,7 @@ void update_tsl(WORD *tsl,OBJECT *obj)
 
  Description:   determines if I am short or not
 ******************************************************************************/
-__inline WORD am_i_short(void)
+WORD am_i_short(void)
 {
 	if (get_my_height()<SCY(0x67))
 		return(SYSTEM_CARRY_SET);
@@ -955,7 +956,7 @@ WORD am_i_close_to_edge(PROCESS *mproc)
 }
 
 /******************************************************************************
- Function: __inline void killfx(void)
+ Function: void killfx(void)
 
  By: David Schwartz
 
@@ -967,7 +968,7 @@ WORD am_i_close_to_edge(PROCESS *mproc)
 
  Description:   kill all fx procs and objects1
 ******************************************************************************/
-__inline void killfx(void)
+void killfx(void)
 {
 	dallobj(OID_FX);
 	dallprc(PID_FX);
@@ -1012,7 +1013,7 @@ void face_opponent(OBJECT *obj)
 
  Description:   answers question: is the other dude to the right of me?
 ******************************************************************************/
-__inline WORD is_he_right(PROCESS *ptemp)
+WORD is_he_right(PROCESS *ptemp)
 {
 
 	if ((ptemp->pdata.p_otherguy)->oxpos.pos > (ptemp->pa8->oxpos.pos))
@@ -1034,7 +1035,7 @@ __inline WORD is_he_right(PROCESS *ptemp)
 
  Description:   answers question: is the other dude to the left of me?
 ******************************************************************************/
-__inline WORD is_he_left(PROCESS *ptemp)
+WORD is_he_left(PROCESS *ptemp)
 {
 	if (is_he_right(ptemp)==SYSTEM_CARRY_SET)
 		return(SYSTEM_CARRY_CLR);
@@ -1317,8 +1318,6 @@ void swpal(void *charpal,OBJECT *obj)
 	delpal(obj);
 	if ((obj->opal=get_fore_pal((WORD *)charpal))==0)
 		ermac(8);
-
-	return;
 }
 
 /******************************************************************************
@@ -1472,7 +1471,7 @@ void damage_to_me(WORD damage,OBJECT *obj)
 }
 
 /******************************************************************************
- Function: __inline void half_x_vel(OBJECT *obj)
+ Function: void half_x_vel(OBJECT *obj)
 
  By: David Schwartz
 
@@ -1484,7 +1483,7 @@ void damage_to_me(WORD damage,OBJECT *obj)
 
  Description:   halve a dudes velocity, or the current objects
 ******************************************************************************/
-__inline void half_x_vel(OBJECT *obj)
+void half_x_vel(OBJECT *obj)
 {
 	if (p1_obj==obj)
 		p1_xvel.pos>>=1;
@@ -1756,7 +1755,7 @@ OBJECT *get_single_obj(LONG frame,void *heapptr,void *pal,WORD palflag)
 
 	return(obj);
 }
-
+#include "MKGUYS.H"
 /******************************************************************************
  Function: OBJECT *object_setup(OIMGTBL *frame,void *mram,WORD getpal)
 
@@ -1774,6 +1773,7 @@ OBJECT *get_single_obj(LONG frame,void *heapptr,void *pal,WORD palflag)
 
  Description -  setup object
 ******************************************************************************/
+
 OBJECT *object_setup(OIMGTBL *frame,void *palram,WORD getpal)
 {
 	OBJECT *obj;
@@ -1896,7 +1896,7 @@ void get_his_a11_ani(WORD animnum)
 ******************************************************************************/
 void grab_screen(void)
 {
-	int loop;
+	//int loop;
 
 	f_auto_erase=0;
 
@@ -2244,7 +2244,7 @@ void gravity_ani(WORD anispeed,long inity,long gravity)
 
  Description:   hit the ground yet
 ******************************************************************************/
-__inline WORD hit_ground_yet(OBJECT *obj)
+WORD hit_ground_yet(OBJECT *obj)
 {
 	if ((obj->oypos.u.intpos+obj->osize.u.ypos)<current_proc->pdata.p_ganiy-8)
 		return(SYSTEM_CARRY_CLR);
@@ -2298,7 +2298,7 @@ long random(void)
 }
 
 /******************************************************************************
- Function: LONG randu(LONG range)
+ Function: WORD randu(LONG range)
 
  By: David Schwartz
 
@@ -2310,10 +2310,10 @@ long random(void)
 
  Description:   ranged random #
 ******************************************************************************/
-LONG randu(LONG range)
+WORD randu(LONG range)
 {
-	LONG rnd;
-	LONG result;
+	uint32 rnd;
+	uint32 result;
 
 	if ( range==0 )
 		return(0);
@@ -2321,8 +2321,7 @@ LONG randu(LONG range)
 	rnd=(LONG)random();
 
 	result=(rnd % range)+1;
-
-	return(result);
+	return((WORD)result);
 }
 
 /******************************************************************************

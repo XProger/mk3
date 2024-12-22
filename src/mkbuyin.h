@@ -35,7 +35,7 @@ void do_buyin(void);
 void amenu2(WORD,OBJECT **);
 void menu_monitor(void);
 void eliminate_buyins(void);
-__inline void elim2(WORD *,WORD *);
+void elim2(WORD *,WORD *);
 char *get_buyin_msg(FNTSETUP *,WORD,WORD);
 char *get_ctc_msg(void);
 void countdown_objects(void);

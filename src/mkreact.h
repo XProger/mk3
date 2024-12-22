@@ -134,13 +134,13 @@ void zap_stumble(void);
 void update_his_hit_queue(WORD pa7);
 
 
-__inline void cc_hi_punch(void);
-__inline void cc_lo_punch(void);
+void cc_hi_punch(void);
+void cc_lo_punch(void);
 void ccp3(WORD,WORD);
 void cc_block_sweep(void);
-__inline void cc_block_avoid_corner(void);
+void cc_block_avoid_corner(void);
 void b_boss_hit1(void);
-__inline void cc_ken_masters(void);
+void cc_ken_masters(void);
 #define cc_duck_kickh cc_ken_masters
 #define cc_block_weak cc_ken_masters
 void ken_masters_xfer(void);
@@ -190,14 +190,14 @@ void b_sweep(void);
 void block_shake_n_exit(WORD,WORD);
 void block_shake_ani(WORD pa0);
 void block_exit(void);
-__inline WORD get_block_ani_off(void);
+WORD get_block_ani_off(void);
 void block_shake(WORD,WORD,WORD);
 void reaction_land(void);
 void land_on_my_back(void);
 void gup2(WORD);
 void repell_one_of_us(long,long,JUMPTBL);
 void check_stay_down(void);
-__inline void shake_n_sound(void);
+void shake_n_sound(void);
 void reverse_ani(WORD,WORD);
 void shake_on_my_back(WORD,WORD);
 void back_to_the_fight(void);

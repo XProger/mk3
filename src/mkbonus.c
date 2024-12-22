@@ -7,8 +7,6 @@
 
  Mortal Kombat III bonus Routines
 ******************************************************************************/
-#include "win_port.h"
-
 #include "mk3snd.h"
 /* INCLUDES */
 #include "system.h"
@@ -31,6 +29,8 @@
 #include "mktext.h"
 #include "mksound.h"
 #include "psxspu.h"
+
+#include "mkfade.h"
 
 /* local extern info */
 extern char txt_tie[];
@@ -423,7 +423,7 @@ char *ochar_winner_text[]=
 	txt_noob_wins
 };
 
-__inline char *get_winner_text(void)
+char *get_winner_text(void)
 {
 	return(ochar_winner_text[get_winner_ochar]);
 }

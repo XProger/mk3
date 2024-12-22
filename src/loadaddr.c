@@ -58,8 +58,8 @@ main_ovl group
 pheap_loadaddr	dw	group(main_ovl)
 
 *********************/
-#include "win_port.h"
 #include "loadaddr.h"
+#include "mksony.h"
 
 //WIN95: Used only by check sum
 //void*check_start;
@@ -71,16 +71,17 @@ pheap_loadaddr	dw	group(main_ovl)
 int pheap_beginmark = 0xFFFFFFFF;
 #endif
 
-unsigned char player_heap[494500*2];
+unsigned char player_heap[PLAYER_HEAP_SIZE];
+unsigned char level_heap[96 * 1024];
 
 #ifndef BLOCK_MEMOVERFLOW_CHECK
 int pheap_endmark   = 0xFFFFFFFF;
 #endif
 
-char*pheap_loadaddr = (char*)player_heap;
-char*level_loadaddr;
-void*palette_loadaddr;
-void*fightint_loadaddr;
+char *pheap_loadaddr = (char*)player_heap;
+char *level_loadaddr = (char*)level_heap;
+void *palette_loadaddr;
+void *fightint_loadaddr;
 
 //WIN95: The folowing are additional load addresses to  
 //       conpesate for the removal of the Overlay system.

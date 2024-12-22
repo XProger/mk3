@@ -279,7 +279,7 @@ void make_player_2_obj(void);
 void set_x_woff(OBJECT *pa8);
 OBJECT *make_player_obj(WORD,WORD,WORD,void *,void *);
 void *get_char_ani(WORD,short);
-__inline void ground_ochar(void);
+void ground_ochar(void);
 void player_normpal(void);
 void stance_setup(void);
 LONG get_walk_info_b(void);

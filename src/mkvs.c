@@ -7,7 +7,6 @@
 
  Mortal Kombat III vs Routines
 ******************************************************************************/
-#include "win_port.h"
 
 /* INCLUDES */
 #include "system.h"
@@ -32,6 +31,8 @@
 #include "mkfade.h"
 #include "mkfile.h"
 #include "psxspu.h"
+
+#include "mkladder.h"
 
 extern void *vs_module[];
 extern OIMGTBL *battle_digits[];
@@ -650,7 +651,7 @@ WORD *button_ram_spots[]=
 
  Description:	setup direction
 ******************************************************************************/
-__inline void setup_direction(LONG pa4)
+void setup_direction(LONG pa4)
 {
 	(long)current_proc->a3=(swcurr.padvalue & pa4) ? -1:1;
 
@@ -773,7 +774,7 @@ void cd_preload_p1(void)
 	while ( psxcd_async_on() )
 		process_sleep(1);
 #ifndef BLOCK_FILE_IO
-	module_os_close(module_int);
+	module_os_close(&module_int);
 #endif
 	p1_preload=1;
 
@@ -815,7 +816,7 @@ void cd_preload_bkgd(void)
 	while ( psxcd_async_on() )
 		process_sleep(1);
 #ifndef BLOCK_FILE_IO
-	module_os_close(module_int);
+	module_os_close(&module_int);
 #endif
 	bkgd_preload=1;
 

@@ -319,7 +319,7 @@ void make_player_1_obj(void)
 	else
 	{
 		/* if chars not equal and randper not enabled or char not equal rand per active in first round */
-		if ( (p1_heap_char != p1_char && round_23_jsrp!=6) || (p1_heap_char !=p1_char && round_23_jsrp==6 & round_num==1))
+		if ( (p1_heap_char != p1_char && round_23_jsrp!=6) || (p1_heap_char !=p1_char && round_23_jsrp==6 && round_num==1))
 		{
 			if ( !p1_preload )
 				character_texture_load(p1_char,ltype,p1_heap,SYNC_LOAD);
@@ -561,7 +561,7 @@ void *get_char_ani(WORD tableindex,short animnum)
 
  Description:	places fighter on ground
 ******************************************************************************/
-__inline void ground_ochar(void)
+void ground_ochar(void)
 {
 	OBJECT *obj;
 

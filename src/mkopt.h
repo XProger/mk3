@@ -123,11 +123,43 @@
 
 #define OIND_END				0xff
 
+/* Controller Pad 1 Defines */
+#define PAD1_L2          (1 << 0)
+#define PAD1_R2          (1 << 1)
+#define PAD1_L1          (1 << 2)
+#define PAD1_R1          (1 << 3)
+#define PAD1_TRIANGLE    (1 << 4)
+#define PAD1_CIRCLE      (1 << 5)
+#define PAD1_CROSS       (1 << 6)
+#define PAD1_SQUARE      (1 << 7)
+#define PAD1_SELECT      (1 << 8) 
+#define PAD1_START       (1 << 11)
+#define PAD1_UP          (1 << 12)
+#define PAD1_RIGHT       (1 << 13)
+#define PAD1_DOWN        (1 << 14)
+#define PAD1_LEFT        (1 << 15)
+
+/* Controller Pad 2 Defines */
+#define PAD2_L2          (PAD1_L2       << 16)
+#define PAD2_R2          (PAD1_R2       << 16)
+#define PAD2_L1          (PAD1_L1       << 16)
+#define PAD2_R1          (PAD1_R1       << 16)
+#define PAD2_TRIANGLE    (PAD1_TRIANGLE << 16)
+#define PAD2_CIRCLE      (PAD1_CIRCLE   << 16)
+#define PAD2_CROSS       (PAD1_CROSS    << 16)
+#define PAD2_SQUARE      (PAD1_SQUARE   << 16)
+#define PAD2_SELECT      (PAD1_SELECT   << 16)
+#define PAD2_START       (PAD1_START    << 16)
+#define PAD2_UP          (PAD1_UP       << 16)
+#define PAD2_RIGHT       (PAD1_RIGHT    << 16)
+#define PAD2_DOWN        (PAD1_DOWN     << 16)
+#define PAD2_LEFT        (PAD1_LEFT     << 16)
+
 /* valid buttons for SONY PSX */
 #define M_TRI			0x0010
 #define M_X				0x0040
-#define M_CIRCLE	0x0020
-#define M_SQUARE	0x0080
+#define M_CIRCLE		0x0020
+#define M_SQUARE		0x0080
 #define M_L2			0x0002
 #define M_L1			0x0008
 #define M_R2			0x0000

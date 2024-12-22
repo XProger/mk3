@@ -7,7 +7,6 @@
 
  Mortal Kombat III Computer Drone Routines
 ******************************************************************************/
-#include <win_port.h>
 
 /* INCLUDES */
 #include "system.h"
@@ -37,6 +36,9 @@
 #include "mkboss.h"
 #include "mkcanned.h"
 #include "moves.h"
+
+#include "mkcombo.h"
+#include "mkreact.h"
 
 /******************************************************************************
  Function: void drone_begin(void)
@@ -2294,7 +2296,7 @@ void d_duck_fast(void)
 ********************************************************/
 
 /******************************************************************************
- Function: __inline void nr_hikick_if_u_can(void)
+ Function: void nr_hikick_if_u_can(void)
 
  By: David Schwartz
 
@@ -2306,14 +2308,14 @@ void d_duck_fast(void)
 
  Description: hikick if possible
 ******************************************************************************/
-__inline void nr_hikick_if_u_can(void)
+void nr_hikick_if_u_can(void)
 {
 	if_u_can(0,d_hi_kick);
 }
 
 
 /******************************************************************************
- Function: __inline void nr_sweep_if_u_can(void)
+ Function: void nr_sweep_if_u_can(void)
 
  By: David Schwartz
 
@@ -2325,13 +2327,13 @@ __inline void nr_hikick_if_u_can(void)
 
  Description: sweep if possible
 ******************************************************************************/
-__inline void nr_sweep_if_u_can(void)
+void nr_sweep_if_u_can(void)
 {
 	if_u_can(4,d_sweep_kick);
 }
 
 /******************************************************************************
- Function: __inline void nr_uppercut_if_u_can(void)
+ Function: void nr_uppercut_if_u_can(void)
 
  By: David Schwartz
 
@@ -2343,7 +2345,7 @@ __inline void nr_sweep_if_u_can(void)
 
  Description: uppercut if possible
 ******************************************************************************/
-__inline void nr_uppercut_if_u_can(void)
+void nr_uppercut_if_u_can(void)
 {
 	if_u_can(8,d_uppercut);
 }
@@ -3100,7 +3102,7 @@ WORD q_am_i_cornered(void)
 }
 
 /******************************************************************************
- Function: __inline void drone_long_jump(WORD pa0)
+ Function: void drone_long_jump(WORD pa0)
 
  By: David Schwartz
 
@@ -3124,7 +3126,7 @@ JUMPTBL drone_longs[]=
 	wait_forever	// 7
 };
 
-__inline void drone_long_jump(WORD pa0)
+void drone_long_jump(WORD pa0)
 {
 	stack_jump(drone_longs[pa0]);
 }
@@ -6831,7 +6833,6 @@ WORD q_is_kano_charging(void)
 {
 	OBJECT *obj=current_proc->pa8;
 	OBJECT *oa0=current_proc->pdata.p_otherguy;
-	PROCESS *ptemp;
 
 	if (oa0->ochar!=FT_KANO)
 		q_no;
@@ -6941,7 +6942,7 @@ HDR7:
 ******************************************************************************/
 WORD count_q_repeats(WORD pa1)
 {
-	get_my_hitq();				// a0 = my hit queue
+	get_my_hitq(&pa1);				// a0 = my hit queue // TODO_FIX added &pa1
 	current_proc->a3=0;
 	scan_1_entry(pa1);
 	scan_1_entry(pa1);

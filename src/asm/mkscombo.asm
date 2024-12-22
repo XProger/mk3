@@ -10,9 +10,7 @@
 ;# Mortal Kombat III Combo Tables
 ;#******************************************************************************/
 
-    include win95.i  
-
-    BEGIN_DATA
+    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 sw_hi_punch = 0
 sw_lo_punch = 1
@@ -34,123 +32,123 @@ x_close_animal = 5
 x_friend = 6
 x_baby  = 7
 
-    EXTERN  _do_animality
-    EXTERN  _do_baby
-    EXTERN  _do_floor_blade
-    EXTERN  _do_friendship
-    EXTERN  _do_ind_zap
-    EXTERN  _do_inviso
-    EXTERN  _do_kano_swipe
-    EXTERN  _do_kano_zap
-    EXTERN  _do_lao_spin
-    EXTERN  _do_lia_forward
-    EXTERN  _do_lia_scream
-    EXTERN  _do_mercy
-    EXTERN  _do_noogy
-    EXTERN  _do_pit_fatality
-    EXTERN  _do_robo_tele
-    EXTERN  _do_smoke_spear
-    EXTERN  _do_square_wave
-    EXTERN  _do_st_2_ind
-    EXTERN  _do_st_2_jax
-    EXTERN  _do_st_2_kano
-    EXTERN  _do_st_2_lao
-    EXTERN  _do_st_2_lia
-    EXTERN  _do_st_2_lk
-    EXTERN  _do_st_2_robo1
-    EXTERN  _do_st_2_robo2
-    EXTERN  _do_st_2_sg
-    EXTERN  _do_st_2_swat
-    EXTERN  _do_st_2_tusk
-    EXTERN  _do_st_2_smoke
-    EXTERN  _do_sz_forward_zap
-    EXTERN  _q_animal_req
-    EXTERN  _q_bubble_fatal
-    EXTERN  _q_close_animal
-    EXTERN  _q_dinger_friend
-    EXTERN  _q_earth_fatal
-    EXTERN  _q_eatit_fatal
-    EXTERN  _q_floor_blade
-    EXTERN  _q_friend
-    EXTERN  _q_grow_fatal
-    EXTERN  _q_ind_axe_fatal
-    EXTERN  _q_ind_friend
-    EXTERN  _q_inflate_fatal
-    EXTERN  _q_kabal_animal
-    EXTERN  _q_kano_animal
-    EXTERN  _q_lao_hat_fatal
-    EXTERN  _q_lia_hair_fatal
-    EXTERN  _q_lia_scream
-    EXTERN  _q_lk_animal
-    EXTERN  _q_lk_friend
-    EXTERN  _q_lk_mk_fatal
-    EXTERN  _q_mercy_req
-    EXTERN  _q_pit_fatal
-    EXTERN  _q_robo_crush_fatal
-    EXTERN  _q_scream_fatal
-    EXTERN  _q_shang_animal
-    EXTERN  _q_sherip_fatal
-    EXTERN  _q_skel_fatal
-    EXTERN  _q_smoke_animal
-    EXTERN  _q_smoke_friend
-    EXTERN  _q_smoke_tele
-    EXTERN  _q_sonya_friend
-    EXTERN  _q_spear_ok
-    EXTERN  _q_st_spike_fatal
-    EXTERN  _q_swat_animal
-    EXTERN  _q_sz_forward_zap
-    EXTERN  _q_shang_morph_lk
-    EXTERN  _q_shang_morph_sg
-    EXTERN  _q_shang_morph_lao
-    EXTERN  _q_shang_morph_robo1
-    EXTERN  _q_shang_morph_swat
-    EXTERN  _q_shang_morph_tusk
-    EXTERN  _q_shang_morph_ind
-    EXTERN  _q_shang_morph_robo2
-    EXTERN  _q_shang_morph_kano
-    EXTERN  _q_shang_morph_jax
-    EXTERN  _q_shang_morph_sz
-    EXTERN  _q_shang_morph_lia
-    EXTERN  _q_shang_morph_smoke
-    EXTERN  _do_axe_up
-    EXTERN  _do_fast_axe_up
-    EXTERN  _do_fatality_1
-    EXTERN  _do_fatality_2
-    EXTERN  _do_reflect
-    EXTERN  _do_sg_pounce
-    EXTERN  _do_sg_quake
-    EXTERN  _do_sg_zap
-    EXTERN  _do_shake
-    EXTERN  _do_st_2_sz
-    EXTERN  _do_st_zap1
-    EXTERN  _do_st_zap2
-    EXTERN  _do_st_zap3
-    EXTERN  _do_stick_sweep
-    EXTERN  _do_summon
-    EXTERN  _do_super_kang
-    EXTERN  _do_swat_bomb_hi
-    EXTERN  _do_swat_bomb_lo
-    EXTERN  _do_swat_zoom
-    EXTERN  _do_sz_decoy
-    EXTERN  _do_tusk_blur
-    EXTERN  _do_tusk_zap
-    EXTERN  _lk_bike_kick
-    EXTERN  _lk_zap_hi
-    EXTERN  _lk_zap_lo
-    EXTERN  _q_babality
-    EXTERN  _q_bike_req
-    EXTERN  _q_blurred_req
-    EXTERN  _q_close_fatal
-    EXTERN  _q_fatality_req
-    EXTERN  _q_half_screen_fatal
-    EXTERN  _q_pounce_ok_now
-    EXTERN  _q_robo_flame_fatal
-    EXTERN  _q_sz_decoy
-    EXTERN  _q_taser_fatal
-    EXTERN  _hc_smoke
-    EXTERN  _hc_cheat
-    EXTERN  _hc_cheat1
-    EXTERN  _hc_free_play
+    EXTRN  _do_animality:DWORD
+    EXTRN  _do_baby:DWORD
+    EXTRN  _do_floor_blade:DWORD
+    EXTRN  _do_friendship:DWORD
+    EXTRN  _do_ind_zap:DWORD
+    EXTRN  _do_inviso:DWORD
+    EXTRN  _do_kano_swipe:DWORD
+    EXTRN  _do_kano_zap:DWORD
+    EXTRN  _do_lao_spin:DWORD
+    EXTRN  _do_lia_forward:DWORD
+    EXTRN  _do_lia_scream:DWORD
+    EXTRN  _do_mercy:DWORD
+    EXTRN  _do_noogy:DWORD
+    EXTRN  _do_pit_fatality:DWORD
+    EXTRN  _do_robo_tele:DWORD
+    EXTRN  _do_smoke_spear:DWORD
+    EXTRN  _do_square_wave:DWORD
+    EXTRN  _do_st_2_ind:DWORD
+    EXTRN  _do_st_2_jax:DWORD
+    EXTRN  _do_st_2_kano:DWORD
+    EXTRN  _do_st_2_lao:DWORD
+    EXTRN  _do_st_2_lia:DWORD
+    EXTRN  _do_st_2_lk:DWORD
+    EXTRN  _do_st_2_robo1:DWORD
+    EXTRN  _do_st_2_robo2:DWORD
+    EXTRN  _do_st_2_sg:DWORD
+    EXTRN  _do_st_2_swat:DWORD
+    EXTRN  _do_st_2_tusk:DWORD
+    EXTRN  _do_st_2_smoke:DWORD
+    EXTRN  _do_sz_forward_zap:DWORD
+    EXTRN  _q_animal_req:DWORD
+    EXTRN  _q_bubble_fatal:DWORD
+    EXTRN  _q_close_animal:DWORD
+    EXTRN  _q_dinger_friend:DWORD
+    EXTRN  _q_earth_fatal:DWORD
+    EXTRN  _q_eatit_fatal:DWORD
+    EXTRN  _q_floor_blade:DWORD
+    EXTRN  _q_friend:DWORD
+    EXTRN  _q_grow_fatal:DWORD
+    EXTRN  _q_ind_axe_fatal:DWORD
+    EXTRN  _q_ind_friend:DWORD
+    EXTRN  _q_inflate_fatal:DWORD
+    EXTRN  _q_kabal_animal:DWORD
+    EXTRN  _q_kano_animal:DWORD
+    EXTRN  _q_lao_hat_fatal:DWORD
+    EXTRN  _q_lia_hair_fatal:DWORD
+    EXTRN  _q_lia_scream:DWORD
+    EXTRN  _q_lk_animal:DWORD
+    EXTRN  _q_lk_friend:DWORD
+    EXTRN  _q_lk_mk_fatal:DWORD
+    EXTRN  _q_mercy_req:DWORD
+    EXTRN  _q_pit_fatal:DWORD
+    EXTRN  _q_robo_crush_fatal:DWORD
+    EXTRN  _q_scream_fatal:DWORD
+    EXTRN  _q_shang_animal:DWORD
+    EXTRN  _q_sherip_fatal:DWORD
+    EXTRN  _q_skel_fatal:DWORD
+    EXTRN  _q_smoke_animal:DWORD
+    EXTRN  _q_smoke_friend:DWORD
+    EXTRN  _q_smoke_tele:DWORD
+    EXTRN  _q_sonya_friend:DWORD
+    EXTRN  _q_spear_ok:DWORD
+    EXTRN  _q_st_spike_fatal:DWORD
+    EXTRN  _q_swat_animal:DWORD
+    EXTRN  _q_sz_forward_zap:DWORD
+    EXTRN  _q_shang_morph_lk:DWORD
+    EXTRN  _q_shang_morph_sg:DWORD
+    EXTRN  _q_shang_morph_lao:DWORD
+    EXTRN  _q_shang_morph_robo1:DWORD
+    EXTRN  _q_shang_morph_swat:DWORD
+    EXTRN  _q_shang_morph_tusk:DWORD
+    EXTRN  _q_shang_morph_ind:DWORD
+    EXTRN  _q_shang_morph_robo2:DWORD
+    EXTRN  _q_shang_morph_kano:DWORD
+    EXTRN  _q_shang_morph_jax:DWORD
+    EXTRN  _q_shang_morph_sz:DWORD
+    EXTRN  _q_shang_morph_lia:DWORD
+    EXTRN  _q_shang_morph_smoke:DWORD
+    EXTRN  _do_axe_up:DWORD
+    EXTRN  _do_fast_axe_up:DWORD
+    EXTRN  _do_fatality_1:DWORD
+    EXTRN  _do_fatality_2:DWORD
+    EXTRN  _do_reflect:DWORD
+    EXTRN  _do_sg_pounce:DWORD
+    EXTRN  _do_sg_quake:DWORD
+    EXTRN  _do_sg_zap:DWORD
+    EXTRN  _do_shake:DWORD
+    EXTRN  _do_st_2_sz:DWORD
+    EXTRN  _do_st_zap1:DWORD
+    EXTRN  _do_st_zap2:DWORD
+    EXTRN  _do_st_zap3:DWORD
+    EXTRN  _do_stick_sweep:DWORD
+    EXTRN  _do_summon:DWORD
+    EXTRN  _do_super_kang:DWORD
+    EXTRN  _do_swat_bomb_hi:DWORD
+    EXTRN  _do_swat_bomb_lo:DWORD
+    EXTRN  _do_swat_zoom:DWORD
+    EXTRN  _do_sz_decoy:DWORD
+    EXTRN  _do_tusk_blur:DWORD
+    EXTRN  _do_tusk_zap:DWORD
+    EXTRN  _lk_bike_kick:DWORD
+    EXTRN  _lk_zap_hi:DWORD
+    EXTRN  _lk_zap_lo:DWORD
+    EXTRN  _q_babality:DWORD
+    EXTRN  _q_bike_req:DWORD
+    EXTRN  _q_blurred_req:DWORD
+    EXTRN  _q_close_fatal:DWORD
+    EXTRN  _q_fatality_req:DWORD
+    EXTRN  _q_half_screen_fatal:DWORD
+    EXTRN  _q_pounce_ok_now:DWORD
+    EXTRN  _q_robo_flame_fatal:DWORD
+    EXTRN  _q_sz_decoy:DWORD
+    EXTRN  _q_taser_fatal:DWORD
+    EXTRN  _hc_smoke:DWORD
+    EXTRN  _hc_cheat:DWORD
+    EXTRN  _hc_cheat1:DWORD
+    EXTRN  _hc_free_play:DWORD
 
 
     MASK_JLEFT      =   08000H
@@ -182,7 +180,8 @@ x_baby  = 7
 
 
     ALIGN 4
-PUBLABEL _scom_robo_zap1 
+public _scom_robo_zap1
+_scom_robo_zap1: 
     DW  020H            ; time to do entire switch combo
     DW  sw_right
     DW  sw_right
@@ -199,7 +198,8 @@ PUBLABEL _scom_robo_zap1
     DW  0
 
     ALIGN 4
-PUBLABEL _scom_robo_zap2 
+public _scom_robo_zap2
+_scom_robo_zap2: 
     DW  016H            ; time to do entire switch combo
     DW  sw_left
     DW  sw_down
@@ -217,7 +217,8 @@ PUBLABEL _scom_robo_zap2
     DW  0
 
     ALIGN 4
-PUBLABEL _scom_robo_net 
+public _scom_robo_net
+_scom_robo_net: 
     DW  020H            ; time to do entire switch combo
     DW  sw_left
     DW  sw_left
@@ -234,7 +235,8 @@ PUBLABEL _scom_robo_net
     DW  0
 
     ALIGN 4
-PUBLABEL _scom_bomb_mid 
+public _scom_bomb_mid
+_scom_bomb_mid: 
     DW  018H            ; time to do entire switch combo
     DW  sw_left
     DW  sw_left
@@ -251,8 +253,10 @@ PUBLABEL _scom_bomb_mid
     DW  0
 
     ALIGN 4
-PUBLABEL _scom_bomb_full 
-PUBLABEL _scom_robo_tele 
+public _scom_bomb_full
+_scom_bomb_full: 
+public _scom_robo_tele
+_scom_robo_tele: 
     DW  018H            ; time to do entire switch combo
     DW  sw_right
     DW  sw_right
@@ -270,7 +274,8 @@ PUBLABEL _scom_robo_tele
 
 
     ALIGN 4
-PUBLABEL _scom_robo2_tele 
+public _scom_robo2_tele
+_scom_robo2_tele: 
     DW  018H            ; time to do entire switch combo
     DW  sw_down
     DW  sw_right
@@ -288,7 +293,8 @@ PUBLABEL _scom_robo2_tele
 
 
     ALIGN 4
-PUBLABEL _scom_robo_air_grab 
+public _scom_robo_air_grab
+_scom_robo_air_grab: 
     DW  018H            ; time to do entire switch combo
     DW  sw_right
     DW  sw_down
@@ -307,7 +313,8 @@ PUBLABEL _scom_robo_air_grab
 
 
     ALIGN 4
-PUBLABEL _scom_fly 
+public _scom_fly
+_scom_fly: 
     DW  028H            ; time to do entire switch combo
     DW  sw_right
     DW  sw_left
@@ -325,7 +332,8 @@ PUBLABEL _scom_fly
 
 
     ALIGN 4
-PUBLABEL _scom_lia_anglez 
+public _scom_lia_anglez
+_scom_lia_anglez: 
     DW  012H            ; time to do entire switch combo
     DW  sw_right
     DW  sw_down
@@ -343,7 +351,8 @@ PUBLABEL _scom_lia_anglez
 
 
     ALIGN 4
-PUBLABEL _scom_dash 
+public _scom_dash
+_scom_dash: 
     DW  010H            ; time to do entire switch combo
     DW  sw_right
     DW  sw_right
@@ -361,7 +370,8 @@ PUBLABEL _scom_dash
 
 
     ALIGN 4
-PUBLABEL _scom_jax_zap2 
+public _scom_jax_zap2
+_scom_jax_zap2: 
     DW  02aH            ; time to do entire switch combo
     DW  sw_left
     DW  sw_left
@@ -378,7 +388,8 @@ PUBLABEL _scom_jax_zap2
 
 
     ALIGN 4
-PUBLABEL _scom_jax_zap1 
+public _scom_jax_zap1
+_scom_jax_zap1: 
     DW  010H            ; time to do entire switch combo
     DW  sw_right
     DW  sw_left
@@ -395,7 +406,8 @@ PUBLABEL _scom_jax_zap1
     DW  0
 
     ALIGN 4
-PUBLABEL _scom_bike 
+public _scom_bike
+_scom_bike: 
     DW  020H            ; time to do entire switch combo
     DW  sw_down
     DW  sw_left
@@ -412,7 +424,8 @@ PUBLABEL _scom_bike
 
 
     ALIGN 4
-PUBLABEL _scom_ind_charge 
+public _scom_ind_charge
+_scom_ind_charge: 
     DW  018H
     DW  sw_right
     DW  sw_right
@@ -429,7 +442,8 @@ PUBLABEL _scom_ind_charge
 
 
     ALIGN 4
-PUBLABEL _scom_sonya_zap 
+public _scom_sonya_zap
+_scom_sonya_zap: 
     DW  018H
     DW  sw_right
     DW  sw_down
@@ -445,7 +459,8 @@ PUBLABEL _scom_sonya_zap
     DW  0
 
     ALIGN 4
-PUBLABEL _scom_sky_zap_on 
+public _scom_sky_zap_on
+_scom_sky_zap_on: 
     DW  020H            ; time to do entire switch combo
     DW  sw_right
     DW  sw_down
@@ -462,7 +477,8 @@ PUBLABEL _scom_sky_zap_on
     DW  0
 
     ALIGN 4
-PUBLABEL _scom_sky_zap_behind 
+public _scom_sky_zap_behind
+_scom_sky_zap_behind: 
     DW  030H            ; time to do entire switch combo
     DW  sw_right
     DW  sw_left
@@ -479,7 +495,8 @@ PUBLABEL _scom_sky_zap_behind
     DW  0
 
     ALIGN 4
-PUBLABEL _scom_sky_zap_front 
+public _scom_sky_zap_front
+_scom_sky_zap_front: 
     DW  030H            ; time to do entire switch combo
     DW  sw_left
     DW  sw_right
@@ -496,7 +513,8 @@ PUBLABEL _scom_sky_zap_front
     DW  0
 
     ALIGN 4
-PUBLABEL _scom_sw_zap 
+public _scom_sw_zap
+_scom_sw_zap: 
     DW  024H            ; time to do entire switch combo
     DW  sw_right
     DW  sw_right
@@ -514,7 +532,8 @@ PUBLABEL _scom_sw_zap
 
 
     ALIGN 4
-PUBLABEL _scom_lao_teleport 
+public _scom_lao_teleport
+_scom_lao_teleport: 
     DW  010H
     DW  sw_up
     DW  sw_down
@@ -530,7 +549,8 @@ PUBLABEL _scom_lao_teleport
     DW  0
 
     ALIGN 4
-PUBLABEL _scom_lao_angle_kick 
+public _scom_lao_angle_kick
+_scom_lao_angle_kick: 
     DW  020H            ; time to do entire switch combo
     DW  sw_down
     DW  sw_up
@@ -548,7 +568,8 @@ PUBLABEL _scom_lao_angle_kick
 
 
     ALIGN 4
-PUBLABEL _scom_lao_zap 
+public _scom_lao_zap
+_scom_lao_zap: 
     DW  018H
     DW  sw_right
     DW  sw_left
@@ -592,7 +613,8 @@ PUBLABEL _scom_lao_zap
 ;* } SMOVE;
 ;**************************************************************************
     ALIGN 4
-PUBLABEL _sm_home_codes 
+public _sm_home_codes
+_sm_home_codes: 
     DW  p1b5            ; player 1 requirements
     DW  p2b5            ; player 2 requirements
     DD  0
@@ -676,7 +698,8 @@ PUBLABEL _sm_home_codes
     DW  0               ; ending zero needed here to terminate
 
     ALIGN 4
-PUBLABEL _sm_all_ro 
+public _sm_all_ro
+_sm_all_ro: 
     DW  p1b5            ; player 1 requirements
     DW  p2b5            ; player 2 requirements
     DD  x_mercy
@@ -699,7 +722,8 @@ PUBLABEL _sm_all_ro
     DW  0               ; ending zero needed here to terminate
 
     ALIGN 4
-PUBLABEL _sm_smoke_lkc 
+public _sm_smoke_lkc
+_sm_smoke_lkc: 
     DW  p1b4            ; player 1 requirements
     DW  p2b4            ; player 2 requirements
     DD  x_airborn
@@ -742,7 +766,8 @@ PUBLABEL _sm_smoke_lkc
     DW  0           ; NEEDED !!
 
     ALIGN 4
-PUBLABEL _sm_smoke_uc 
+public _sm_smoke_uc
+_sm_smoke_uc: 
     DW  p1b2 OR p1b5            ; player 1 requirements
     DW  p2b2 OR p2b5            ; player 2 requirements
     DD  x_fatal
@@ -766,7 +791,8 @@ PUBLABEL _sm_smoke_uc
 
 
     ALIGN 4
-PUBLABEL _sm_smoke_dc 
+public _sm_smoke_dc
+_sm_smoke_dc: 
     DW  p1b2 OR p1b5            ; player 1 requirements
     DW  p2b2 OR p2b5            ; player 2 requirements
     DD  x_fatal
@@ -790,7 +816,8 @@ PUBLABEL _sm_smoke_dc
 
 
     ALIGN 4
-PUBLABEL _sm_smoke_hkc 
+public _sm_smoke_hkc
+_sm_smoke_hkc: 
     DW  p1b3                ; player 1 requirements
     DW  p2b3                ; player 2 requirements
     DD  x_friend
@@ -836,7 +863,8 @@ PUBLABEL _sm_smoke_hkc
 
 
     ALIGN 4
-PUBLABEL _sm_smoke_bc 
+public _sm_smoke_bc
+_sm_smoke_bc: 
     DW  p1b2            ; player 1 requirements
     DW  p2b2            ; player 2 requirements
     DD  x_animal
@@ -861,7 +889,8 @@ PUBLABEL _sm_smoke_bc
 
 
     ALIGN 4
-PUBLABEL _sm_smoke_lpc 
+public _sm_smoke_lpc
+_sm_smoke_lpc: 
     DW  p1b1        ; player 1 requirements
     DW  p2b1        ; player 2 requirements
     DD  x_ground
@@ -886,7 +915,8 @@ PUBLABEL _sm_smoke_lpc
 
 
     ALIGN 4
-PUBLABEL _sm_smoke_rc 
+public _sm_smoke_rc
+_sm_smoke_rc: 
     DW  p1b5 OR p1b2        ; player 1 requirements
     DW  p2b5 OR p2b2        ; player 2 requirements
     DD  x_ground
@@ -915,7 +945,8 @@ PUBLABEL _sm_smoke_rc
 ;                                                *
 ;*************************************************************************
     ALIGN 4
-PUBLABEL _sm_kano_hpc 
+public _sm_kano_hpc
+_sm_kano_hpc: 
     DW  p1b0 OR p1b4        ; player 1 requirements
     DW  p2b0 OR p2b4        ; player 2 requirements
     DD  x_ground
@@ -960,7 +991,8 @@ PUBLABEL _sm_kano_hpc
 
 
     ALIGN 4
-PUBLABEL _sm_kano_lpo 
+public _sm_kano_lpo
+_sm_kano_lpo: 
     DW  p1b1            ; player 1 requirements
     DW  p2b1            ; player 2 requirements
     DD  x_fatal
@@ -985,7 +1017,8 @@ PUBLABEL _sm_kano_lpo
 
 
     ALIGN 4
-PUBLABEL _sm_kano_lkc 
+public _sm_kano_lkc
+_sm_kano_lkc: 
     DW  p1b4
     DW  p2b4
     DD  x_baby
@@ -1030,7 +1063,8 @@ PUBLABEL _sm_kano_lkc
 
 
     ALIGN 4
-PUBLABEL _sm_kano_hpo 
+public _sm_kano_hpo
+_sm_kano_hpo: 
     DW  p1b0            ; player 1 requirements
     DW  p2b0            ; player 2 requirements
     DD  x_animal
@@ -1058,7 +1092,8 @@ PUBLABEL _sm_kano_hpo
 ; Sektor !!
 ;
     ALIGN 4
-PUBLABEL _sm_robo2_uc 
+public _sm_robo2_uc
+_sm_robo2_uc: 
     DW  p1b5                ; player 1 requirements
     DW  p2b5                ; player 2 requirements
     DD  x_friend
@@ -1082,7 +1117,8 @@ PUBLABEL _sm_robo2_uc
     DD  0
 
     ALIGN 4
-PUBLABEL _sm_robo1_dc 
+public _sm_robo1_dc
+_sm_robo1_dc: 
     DW  p1b5                ; player 1 requirements
     DW  p2b5                ; player 2 requirements
     DD  x_friend
@@ -1128,7 +1164,8 @@ PUBLABEL _sm_robo1_dc
 
 
     ALIGN 4
-PUBLABEL _sm_robo1_uc 
+public _sm_robo1_uc
+_sm_robo1_uc: 
     DW  p1b2                ; player 1 requirements
     DW  p2b2                ; player 2 requirements
     DD  x_animal
@@ -1153,7 +1190,8 @@ PUBLABEL _sm_robo1_uc
 
 
     ALIGN 4
-PUBLABEL _sm_robo_hkc 
+public _sm_robo_hkc
+_sm_robo_hkc: 
     DW  p1b3
     DW  p2b3
     DD  x_baby
@@ -1179,7 +1217,8 @@ PUBLABEL _sm_robo_hkc
 
 
     ALIGN 4
-PUBLABEL _sm_robo_bc 
+public _sm_robo_bc
+_sm_robo_bc: 
     DW  p1b2                ; player 1 requirements
     DW  p2b2                ; player 2 requirements
     DD  x_fatal
@@ -1226,7 +1265,8 @@ PUBLABEL _sm_robo_bc
 ; Cyrax
 ;
     ALIGN 4
-PUBLABEL _sm_robo2_hpc 
+public _sm_robo2_hpc
+_sm_robo2_hpc: 
     DW  p1b0 OR p1b2            ; player 1 requirements
     DW  p2b0 OR p2b2            ; player 2 requirements
     DD  x_fatal
@@ -1271,7 +1311,8 @@ PUBLABEL _sm_robo2_hpc
 
 
     ALIGN 4
-PUBLABEL _sm_robo2_dc 
+public _sm_robo2_dc
+_sm_robo2_dc: 
     DW  p1b2                ; player 1 requirements
     DW  p2b2                ; player 2 requirements
     DD  x_animal
@@ -1296,7 +1337,8 @@ PUBLABEL _sm_robo2_dc
 
 
     ALIGN 4
-PUBLABEL _sm_robo2_rc 
+public _sm_robo2_rc
+_sm_robo2_rc: 
     DW  p1b5
     DW  p2b5
     DD  x_ground
@@ -1342,7 +1384,8 @@ PUBLABEL _sm_robo2_rc
 ;********************************************
 
     ALIGN 4
-PUBLABEL _sm_lia_uc 
+public _sm_lia_uc
+_sm_lia_uc: 
     DW  p1b2                ; player 1 requirements
     DW  p2b2                ; player 2 requirements
     DD  x_friend
@@ -1387,7 +1430,8 @@ PUBLABEL _sm_lia_uc
 
 
     ALIGN 4
-PUBLABEL _sm_lia_hpc 
+public _sm_lia_hpc
+_sm_lia_hpc: 
     DW  p1b0                ; player 1 requirements
     DW  p2b0                ; player 2 requirements
     DD  x_ground
@@ -1433,7 +1477,8 @@ PUBLABEL _sm_lia_hpc
 ;********************************************
 
     ALIGN 4
-PUBLABEL _sm_lia_bc 
+public _sm_lia_bc
+_sm_lia_bc: 
     DW  p1b2                ; player 1 requirements
     DW  p2b2                ; player 2 requirements
     DD  x_fatal
@@ -1478,7 +1523,8 @@ PUBLABEL _sm_lia_bc
 
 
     ALIGN 4
-PUBLABEL _sm_lia_lpc 
+public _sm_lia_lpc
+_sm_lia_lpc: 
     DW  p1b1                ; player 1 requirements
     DW  p2b1                ; player 2 requirements
     DD  x_ground
@@ -1526,7 +1572,8 @@ PUBLABEL _sm_lia_lpc
 ; Subzero
 ;
     ALIGN 4
-PUBLABEL _sm_sz_rc 
+public _sm_sz_rc
+_sm_sz_rc: 
     DW  p1b5                ; player 1 requirements
     DW  p2b5                ; player 2 requirements
     DD  x_fatal
@@ -1571,7 +1618,8 @@ PUBLABEL _sm_sz_rc
 
 
     ALIGN 4
-PUBLABEL _sm_sz_uc 
+public _sm_sz_uc
+_sm_sz_uc: 
     DW  p1b2 OR p1b5            ; player 1 requirements
     DW  p2b2 OR p2b5            ; player 2 requirements
     DD  x_animal
@@ -1616,7 +1664,8 @@ PUBLABEL _sm_sz_uc
 
 
     ALIGN 4
-PUBLABEL _sm_sz_lpc 
+public _sm_sz_lpc
+_sm_sz_lpc: 
     DW  p1b1                ; player 1 requirements
     DW  p2b1                ; player 2 requirements
     DD  x_airborn
@@ -1662,7 +1711,8 @@ PUBLABEL _sm_sz_lpc
 ;*************************
 
     ALIGN 4
-PUBLABEL _sm_sz_hkc 
+public _sm_sz_hkc
+_sm_sz_hkc: 
     DW  p1b3
     DW  p2b3
     DD  x_ground
@@ -1709,7 +1759,8 @@ PUBLABEL _sm_sz_hkc
 
 
     ALIGN 4
-PUBLABEL _sm_ind_lpc 
+public _sm_ind_lpc
+_sm_ind_lpc: 
     DW  p1b1
     DW  p2b1
     DD  x_ground
@@ -1754,7 +1805,8 @@ PUBLABEL _sm_ind_lpc
 
 
     ALIGN 4
-PUBLABEL _sm_ind_bc 
+public _sm_ind_bc
+_sm_ind_bc: 
     DW  p1b2
     DW  p2b2
     DD  x_ground
@@ -1799,7 +1851,8 @@ PUBLABEL _sm_ind_bc
 
 
     ALIGN 4
-PUBLABEL _sm_ind_dc 
+public _sm_ind_dc
+_sm_ind_dc: 
     DW  p1b2            ; player 1 requirements
     DW  p2b2            ; player 2 requirements
     DD  x_animal
@@ -1844,7 +1897,8 @@ PUBLABEL _sm_ind_dc
 
 
     ALIGN 4
-PUBLABEL _sm_ind_hpo 
+public _sm_ind_hpo
+_sm_ind_hpo: 
     DW  p1b0                ; player 1 requirements
     DW  p2b0                ; player 2 requirements
     DD  x_fatal
@@ -1869,13 +1923,15 @@ PUBLABEL _sm_ind_hpo
 
 
     ALIGN 4
-PUBLABEL _sm_ind_hpc 
+public _sm_ind_hpc
+_sm_ind_hpc: 
     DW  p1b0                ; player 1 requirements
     DW  p2b0                ; player 2 requirements
     DD  x_ground
     DD  0           ; yes/no routine
     DD  _do_axe_up       ; address of secret move
-PUBLABEL _scom_axe_up 
+public _scom_axe_up
+_scom_axe_up: 
     DW  018H
     DW  sw_right
     DW  sw_down
@@ -1895,7 +1951,8 @@ PUBLABEL _scom_axe_up
 
 
     ALIGN 4
-PUBLABEL _sm_ind_hkc 
+public _sm_ind_hkc
+_sm_ind_hkc: 
     DW  p1b3                ; player 1 requirements
     DW  p2b3                ; player 2 requirements
     DD  x_ground
@@ -1919,7 +1976,8 @@ PUBLABEL _sm_ind_hkc
 
 
     ALIGN 4
-PUBLABEL _sm_sonya_hpc 
+public _sm_sonya_hpc
+_sm_sonya_hpc: 
     DW  p1b0            ; player 1 requirements
     DW  p2b0            ; player 2 requirements
     DD  x_ground
@@ -1965,7 +2023,8 @@ PUBLABEL _sm_sonya_hpc
 
 
     ALIGN 4
-PUBLABEL _sm_sonya_dc 
+public _sm_sonya_dc
+_sm_sonya_dc: 
     DW  p1b2 OR p1b5        ; player 1 requirements
     DW  p2b2 OR p2b5        ; player 2 requirements
     DD  x_fatal
@@ -1989,7 +2048,8 @@ PUBLABEL _sm_sonya_dc
 
 
     ALIGN 4
-PUBLABEL _sm_sonya_rc 
+public _sm_sonya_rc
+_sm_sonya_rc: 
     DW  p1b5                ; player 1 requirements
     DW  p2b5                ; player 2 requirements
     DD  x_friend
@@ -2034,7 +2094,8 @@ PUBLABEL _sm_sonya_rc
 
 
     ALIGN 4
-PUBLABEL _sm_sonya_lpo 
+public _sm_sonya_lpo
+_sm_sonya_lpo: 
     DW  p1b1            ; player 1 requirements
     DW  p2b1            ; player 2 requirements
     DD  x_animal
@@ -2060,7 +2121,8 @@ PUBLABEL _sm_sonya_lpo
 
 
     ALIGN 4
-PUBLABEL _sm_sonya_lkc 
+public _sm_sonya_lkc
+_sm_sonya_lkc: 
     DW  p1b4
     DW  p2b4
     DD  x_baby
@@ -2084,7 +2146,8 @@ PUBLABEL _sm_sonya_lkc
 
 
     ALIGN 4
-PUBLABEL _sm_jax_lpc 
+public _sm_jax_lpc
+_sm_jax_lpc: 
     DW  p1b1 OR p1b4
     DW  p2b1 OR p1b4
     DD  x_ground
@@ -2129,7 +2192,8 @@ PUBLABEL _sm_jax_lpc
 
 
     ALIGN 4
-PUBLABEL _sm_jax_lkc 
+public _sm_jax_lkc
+_sm_jax_lkc: 
     DW  p1b4            ; player 1 requirements
     DW  p2b4        ; player 2 requirements
     DD  x_fatal
@@ -2194,7 +2258,8 @@ PUBLABEL _sm_jax_lkc
 
 
     ALIGN 4
-PUBLABEL _sm_jax_bo 
+public _sm_jax_bo
+_sm_jax_bo: 
     DW  p1b2            ; player 1 requirements
     DW  p2b2            ; player 2 requirements
     DD  x_fatal
@@ -2219,7 +2284,8 @@ PUBLABEL _sm_jax_bo
 
 
     ALIGN 4
-PUBLABEL _sm_jax_lpo 
+public _sm_jax_lpo
+_sm_jax_lpo: 
     DW  p1b1            ; player 1 requirements
     DW  p2b1            ; player 2 requirements
     DD  x_animal
@@ -2245,7 +2311,8 @@ PUBLABEL _sm_jax_lpo
 ; Swat
 ;
     ALIGN 4
-PUBLABEL _sm_sw_bc 
+public _sm_sw_bc
+_sm_sw_bc: 
     DW  p1b2 OR p1b5            ; player 1 requirements
     DW  p2b2 OR p2b5            ; player 2 requirements
     DD  x_fatal
@@ -2290,7 +2357,8 @@ PUBLABEL _sm_sw_bc
 
 
     ALIGN 4
-PUBLABEL _sm_sw_lkc 
+public _sm_sw_lkc
+_sm_sw_lkc: 
     DW  p1b4                ; player 1 requirements
     DW  p2b4                ; player 2 requirements
     DD  x_fatal
@@ -2334,7 +2402,8 @@ PUBLABEL _sm_sw_lkc
 
 
     ALIGN 4
-PUBLABEL _sm_swat_hkc 
+public _sm_swat_hkc
+_sm_swat_hkc: 
     DW  p1b2 OR p1b3            ; player 1 requirements
     DW  p2b2 OR p2b3            ; player 2 requirements
     DD  x_ground
@@ -2378,7 +2447,8 @@ PUBLABEL _sm_swat_hkc
 
 
     ALIGN 4
-PUBLABEL _sm_swat_lpc 
+public _sm_swat_lpc
+_sm_swat_lpc: 
     DW  p1b1                ; player 1 requirements
     DW  p2b1                ; player 2 requirements
     DD  x_ground
@@ -2442,7 +2512,8 @@ PUBLABEL _sm_swat_lpc
 
 
     ALIGN 4
-PUBLABEL _sm_swat_hpc 
+public _sm_swat_hpc
+_sm_swat_hpc: 
     DW  p1b0                ; player 1 requirements
     DW  p2b0                ; player 2 requirements
     DD  x_ground
@@ -2488,7 +2559,8 @@ PUBLABEL _sm_swat_hpc
 ; Sheeva
 ;
     ALIGN 4
-PUBLABEL _sm_sg_bc 
+public _sm_sg_bc
+_sm_sg_bc: 
     DW  p1b2                ; player 1 requirements
     DW  p2b2                ; player 2 requirements
     DD  x_animal
@@ -2512,7 +2584,8 @@ PUBLABEL _sm_sg_bc
 
 
     ALIGN 4
-PUBLABEL _sm_sg_hko 
+public _sm_sg_hko
+_sm_sg_hko: 
     DW  p1b3                ; player 1 requirements
     DW  p2b3                ; player 2 requirements
     DD  x_fatal
@@ -2537,7 +2610,8 @@ PUBLABEL _sm_sg_hko
 
 
     ALIGN 4
-PUBLABEL _sm_sg_lpc 
+public _sm_sg_lpc
+_sm_sg_lpc: 
     DW  p1b1                ; player 1 requirements
     DW  p2b1                ; player 2 requirements
     DD  x_fatal
@@ -2582,7 +2656,8 @@ PUBLABEL _sm_sg_lpc
 
 
     ALIGN 4
-PUBLABEL _sm_sg_hkc 
+public _sm_sg_hkc
+_sm_sg_hkc: 
     DW  p1b3                ; player 1 requirements
     DW  p2b3                ; player 2 requirements
     DD  x_ground
@@ -2627,7 +2702,8 @@ PUBLABEL _sm_sg_hkc
 
 
     ALIGN 4
-PUBLABEL _sm_sg_hpc 
+public _sm_sg_hpc
+_sm_sg_hpc: 
     DW  p1b0                ; player 1 requirements
     DW  p2b0                ; player 2 requirements
     DD  x_ground
@@ -2670,7 +2746,8 @@ PUBLABEL _sm_sg_hpc
     DW  0           ; NEEDED !!
 
     ALIGN 4
-PUBLABEL _sm_sg_uc 
+public _sm_sg_uc
+_sm_sg_uc: 
     DW  p1b0 OR p1b1 OR p1b2 OR p1b3 OR p1b4        ; player 1 requirements
     DW  p2b0 OR p2b1 OR p2b2 OR p2b3 OR p2b4        ; player 2 requirements
     DD  x_ground
@@ -2696,7 +2773,8 @@ PUBLABEL _sm_sg_uc
 ; Kung Lao
 ;
     ALIGN 4
-PUBLABEL _sm_lao_lkc 
+public _sm_lao_lkc
+_sm_lao_lkc: 
     DW  p1b4            ; player 1 requirements
     DW  p2b4            ; player 2 requirements
     DD  x_friend
@@ -2740,7 +2818,8 @@ PUBLABEL _sm_lao_lkc
 
 
     ALIGN 4
-PUBLABEL _sm_lao_bc 
+public _sm_lao_bc
+_sm_lao_bc: 
     DW  p1b2                ; player 1 requirements
     DW  p2b2                ; player 2 requirements
     DD  x_animal
@@ -2763,7 +2842,8 @@ PUBLABEL _sm_lao_bc
     DW  0           ; NEEDED !!
 
     ALIGN 4
-PUBLABEL _sm_lao_hpc 
+public _sm_lao_hpc
+_sm_lao_hpc: 
     DW  p1b0                ; player 1 requirements
     DW  p2b0                ; player 2 requirements
     DD  x_fatal
@@ -2808,7 +2888,8 @@ PUBLABEL _sm_lao_hpc
 
 
     ALIGN 4
-PUBLABEL _sm_lao_dc 
+public _sm_lao_dc
+_sm_lao_dc: 
     DW  p1b0                ; player 1 requirements
     DW  p2b0                ; player 2 requirements
     DD  x_fatal
@@ -2833,7 +2914,8 @@ PUBLABEL _sm_lao_dc
 
 
     ALIGN 4
-PUBLABEL _sm_lao_rc 
+public _sm_lao_rc
+_sm_lao_rc: 
     DW  p1b5        ; player 1 requirements
     DW  p2b5        ; player 2 requirements
     DD  x_ground
@@ -2859,7 +2941,8 @@ PUBLABEL _sm_lao_rc
 ; Liu Kang
 ;
     ALIGN 4
-PUBLABEL _sm_lk_dc 
+public _sm_lk_dc
+_sm_lk_dc: 
     DW  p1b2 OR p1b5        ; player 1 requirements
     DW  p2b2 OR p2b5        ; player 2 requirements
     DD  x_friend
@@ -2883,7 +2966,8 @@ PUBLABEL _sm_lk_dc
 
 
     ALIGN 4
-PUBLABEL _sm_lk_uc 
+public _sm_lk_uc
+_sm_lk_uc: 
     DW  p1b2            ; player 1 requirements
     DW  p2b2            ; player 2 requirements
     DD  x_animal
@@ -2908,7 +2992,8 @@ PUBLABEL _sm_lk_uc
 
 
     ALIGN 4
-PUBLABEL _sm_lk_bc 
+public _sm_lk_bc
+_sm_lk_bc: 
     DW  p1b2 OR p1b5            ; player 1 requirements
     DW  p2b2 OR p2b5            ; player 2 requirements
     DD  x_fatal
@@ -2933,7 +3018,8 @@ PUBLABEL _sm_lk_bc
 
 
     ALIGN 4
-PUBLABEL _sm_lk_lkc 
+public _sm_lk_lkc
+_sm_lk_lkc: 
     DW  p1b4                ; player 1 requirements
     DW  p2b4                ; player 2 requirements
     DD  x_fatal
@@ -2978,7 +3064,8 @@ PUBLABEL _sm_lk_lkc
 
 
     ALIGN 4
-PUBLABEL _sm_lk_hkc 
+public _sm_lk_hkc
+_sm_lk_hkc: 
     DW  p1b3 OR p1b4        ; player 1 requirements
     DW  p2b3 OR p2b4        ; player 2 requirements
     DD  x_ground
@@ -3023,7 +3110,8 @@ PUBLABEL _sm_lk_hkc
 
 
     ALIGN 4
-PUBLABEL _sm_lk_hpc 
+public _sm_lk_hpc
+_sm_lk_hpc: 
     DW  p1b0 OR p1b4        ; player 1 requirements
     DW  p2b0 OR p2b4        ; player 2 requirements
     DD  x_airborn
@@ -3048,7 +3136,8 @@ PUBLABEL _sm_lk_hpc
 
 
     ALIGN 4
-PUBLABEL _sm_lk_lko 
+public _sm_lk_lko
+_sm_lk_lko: 
     DW  p1b4            ; player 1 requirements
     DW  p2b4            ; player 2 requirements
     DD  x_ground
@@ -3073,7 +3162,8 @@ PUBLABEL _sm_lk_lko
 
 
     ALIGN 4
-PUBLABEL _sm_lk_lpc 
+public _sm_lk_lpc
+_sm_lk_lpc: 
     DW  p1b1 OR p1b4        ; player 1 requirements
     DW  p2b1 OR p2b4        ; player 2 requirements
     DD  x_ground
@@ -3101,7 +3191,8 @@ PUBLABEL _sm_lk_lpc
 ; Shang Tsung
 ;
     ALIGN 4
-PUBLABEL _sm_st_hpo 
+public _sm_st_hpo
+_sm_st_hpo: 
     DW  p1b0            ; player 1 requirements
     DW  p2b0            ; player 2 requirements
     DD  x_animal
@@ -3125,7 +3216,8 @@ PUBLABEL _sm_st_hpo
     DD  0
 
     ALIGN 4
-PUBLABEL _sm_st_lpo 
+public _sm_st_lpo
+_sm_st_lpo: 
     DW  p1b1                ; player 1 requirements
     DW  p2b1                ; player 2 requirements
     DD  x_fatal
@@ -3169,7 +3261,8 @@ PUBLABEL _sm_st_lpo
 
 
     ALIGN 4
-PUBLABEL _sm_st_dc 
+public _sm_st_dc
+_sm_st_dc: 
     DW  p1b2            ; player 1 requirements
     DW  p2b2            ; player 2 requirements
     DD  x_ground
@@ -3213,7 +3306,8 @@ PUBLABEL _sm_st_dc
     DD  0
 
     ALIGN 4
-PUBLABEL _sm_st_lko 
+public _sm_st_lko
+_sm_st_lko: 
     DW  p1b5            ; player 1 requirements
     DW  p2b5            ; player 2 requirements
     DD  x_ground
@@ -3238,7 +3332,8 @@ PUBLABEL _sm_st_lko
 
 
     ALIGN 4
-PUBLABEL _sm_st_rc 
+public _sm_st_rc
+_sm_st_rc: 
     DW  p1b5            ; player 1 requirements
     DW  p2b5            ; player 2 requirements
     DD  x_ground
@@ -3284,7 +3379,8 @@ PUBLABEL _sm_st_rc
 
 
     ALIGN 4
-PUBLABEL _sm_st_hkc 
+public _sm_st_hkc
+_sm_st_hkc: 
     DW  p1b3            ; player 1 requirements
     DW  p2b3            ; player 2 requirements
     DD  x_ground
@@ -3329,7 +3425,8 @@ PUBLABEL _sm_st_hkc
 
 
     ALIGN 4
-PUBLABEL _sm_st_uc 
+public _sm_st_uc
+_sm_st_uc: 
     DW  p1b2            ; player 1 requirements
     DW  p2b2            ; player 2 requirements
     DD  x_ground
@@ -3354,7 +3451,8 @@ PUBLABEL _sm_st_uc
 
 
     ALIGN 4
-PUBLABEL _sm_st_bc 
+public _sm_st_bc
+_sm_st_bc: 
     DW  p1b2            ; player 1 requirements
     DW  p2b2            ; player 2 requirements
     DD  x_ground
@@ -3399,7 +3497,8 @@ PUBLABEL _sm_st_bc
 
 
     ALIGN 4
-PUBLABEL _sm_st_lpc 
+public _sm_st_lpc
+_sm_st_lpc: 
     DW  p1b1            ; player 1 requirements
     DW  p2b1            ; player 2 requirements
     DD  x_ground
@@ -3444,7 +3543,8 @@ PUBLABEL _sm_st_lpc
 
 
     ALIGN 4
-PUBLABEL _sm_st_hpc 
+public _sm_st_hpc
+_sm_st_hpc: 
     DW  p1b0            ; player 1 requirements
     DW  p2b0            ; player 2 requirements
     DD  x_ground
@@ -3536,7 +3636,8 @@ PUBLABEL _sm_st_hpc
 ; Kabal (Tusk)
 ;
     ALIGN 4
-PUBLABEL _sm_tusk_hpo 
+public _sm_tusk_hpo
+_sm_tusk_hpo: 
     DW  p1b0            ; player 1 requirements
     DW  p2b0            ; player 2 requirements
     DD  x_close_animal
@@ -3561,7 +3662,8 @@ PUBLABEL _sm_tusk_hpo
 
 
     ALIGN 4
-PUBLABEL _sm_st_lkc 
+public _sm_st_lkc
+_sm_st_lkc: 
     DW  p1b4            ; player 1 requirements
     DW  p2b4            ; player 2 requirements
     DD  x_ground
@@ -3649,7 +3751,8 @@ PUBLABEL _sm_st_lkc
 
 
     ALIGN 4
-PUBLABEL _sm_tusk_uc 
+public _sm_tusk_uc
+_sm_tusk_uc: 
     DW  p1b5            ; player 1 requirements
     DW  p2b5            ; player 2 requirements
     DD  x_friend
@@ -3673,7 +3776,8 @@ PUBLABEL _sm_tusk_uc
 
 
     ALIGN 4
-PUBLABEL _sm_tusk_hkc 
+public _sm_tusk_hkc
+_sm_tusk_hkc: 
     DW  p1b3                ; player 1 requirements
     DW  p2b3                ; player 2 requirements
     DD  x_fatal
@@ -3716,7 +3820,8 @@ PUBLABEL _sm_tusk_hkc
     DW  0           ; NEEDED !!
 
     ALIGN 4
-PUBLABEL _sm_tusk_lkc 
+public _sm_tusk_lkc
+_sm_tusk_lkc: 
     DW  p1b4            ; player 1 requirements
     DW  p2b4            ; player 2 requirements
     DD  x_ground
@@ -3760,7 +3865,8 @@ PUBLABEL _sm_tusk_lkc
 
 
     ALIGN 4
-PUBLABEL _sm_tusk_bc 
+public _sm_tusk_bc
+_sm_tusk_bc: 
     DW  p1b2                ; player 1 requirements
     DW  p2b2                ; player 2 requirements
     DD  x_fatal
@@ -3784,7 +3890,8 @@ PUBLABEL _sm_tusk_bc
 
 
     ALIGN 4
-PUBLABEL _sm_tusk_rc 
+public _sm_tusk_rc
+_sm_tusk_rc: 
     DW  p1b5                ; player 1 requirements
     DW  p2b5                ; player 2 requirements
     DD  x_ground
@@ -3807,7 +3914,8 @@ PUBLABEL _sm_tusk_rc
     DW  0           ; NEEDED !!
 
     ALIGN 4
-PUBLABEL _sm_tusk_zap 
+public _sm_tusk_zap
+_sm_tusk_zap: 
     DW  p1b0            ; player 1 requirements
     DW  p2b0            ; player 2 requirements
     DD  x_airborn
@@ -3831,7 +3939,8 @@ PUBLABEL _sm_tusk_zap
 
 
     ALIGN 4
-PUBLABEL _sm_kano_hkc 
+public _sm_kano_hkc
+_sm_kano_hkc: 
     DW  p1b3            ; player 1 requirements
     DW  p2b3            ; player 2 requirements
     DD  x_fatal
@@ -3875,7 +3984,8 @@ PUBLABEL _sm_kano_hkc
 
 
     ALIGN 4
-PUBLABEL _sm_kano_lpc 
+public _sm_kano_lpc
+_sm_kano_lpc: 
     DW  p1b1 OR p1b4        ; player 1 requirements
     DW  p2b1 OR p2b4        ; player 2 requirements
     DD  x_ground
@@ -3973,7 +4083,8 @@ PUBLABEL _sm_kano_lpc
 ;***********************
 ;***********************
     ALIGN 4
-PUBLABEL _ct_tusk_elbow2 
+public _ct_tusk_elbow2
+_ct_tusk_elbow2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_elbow2      ; attack
     DW  c_speed2 OR cb_hipunch  ; speed,button = hi kick
@@ -3982,7 +4093,8 @@ PUBLABEL _ct_tusk_elbow2
     DW  0                   ; padding to align structure
     DD  _ct_tusk_elbow3
 
-PUBLABEL _ct_tusk_elbow3 
+public _ct_tusk_elbow3
+_ct_tusk_elbow3: 
     DW  9           ; time allowed
     DW  atk_hikick      ; attack
     DW  c_speed2 OR cb_hikick   ; speed,button
@@ -4007,7 +4119,8 @@ PUBLABEL _ct_tusk_elbow3
     DW  0                   ; padding to align structure
     DD  _ct_tusk_elbow4
 
-PUBLABEL _ct_tusk_elbow4 
+public _ct_tusk_elbow4
+_ct_tusk_elbow4: 
     DW  9 OR last_option        ; time allowed
     DW  atk_elbow4      ; attack
     DW  c_speed2 OR cb_hipunch  ; speed,button = hi kick
@@ -4017,7 +4130,8 @@ PUBLABEL _ct_tusk_elbow4
     DD  01aH
 
     ALIGN 4
-PUBLABEL _ct_tusk_knee2 
+public _ct_tusk_knee2
+_ct_tusk_knee2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_knee2       ; attack
     DW  c_speed2 OR cb_lokick   ; speed,button
@@ -4026,7 +4140,8 @@ PUBLABEL _ct_tusk_knee2
     DW  0                   ; padding to align structure
     DD  _ct_tusk_knee3
 
-PUBLABEL _ct_tusk_knee3 
+public _ct_tusk_knee3
+_ct_tusk_knee3: 
     DW  9           ; time allowed
     DW  atk_roundh      ; attack = knee #1
     DW  c_speed2 OR cb_hikick   ; speed,button = hi kick
@@ -4051,7 +4166,8 @@ PUBLABEL _ct_tusk_knee3
     DW  0                   ; padding to align structure
     DD  _ct_tusk_knee4
 
-PUBLABEL _ct_tusk_knee4 
+public _ct_tusk_knee4
+_ct_tusk_knee4: 
     DW  9 OR last_option        ; time allowed
     DW  atk_roundh      ; attack = knee #1
     DW  c_speed2 OR cb_hikick   ; speed,button = hi kick
@@ -4063,7 +4179,8 @@ PUBLABEL _ct_tusk_knee4
 ;***********************
 
     ALIGN 4
-PUBLABEL _ct_sg_knee2 
+public _ct_sg_knee2
+_ct_sg_knee2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_knee2       ; attack
     DW  c_speed3 OR cb_hikick   ; speed,button
@@ -4072,7 +4189,8 @@ PUBLABEL _ct_sg_knee2
     DW  0                   ; padding to align structure
     DD  _ct_sg_knee3
 
-PUBLABEL _ct_sg_knee3 
+public _ct_sg_knee3
+_ct_sg_knee3: 
     DW  9 OR last_option        ; time allowed
     DW  atk_knee3       ; attack
     DW  c_speed2 OR cb_lokick   ; speed,button
@@ -4081,7 +4199,8 @@ PUBLABEL _ct_sg_knee3
     DW  0                   ; padding to align structure
     DD  _ct_sg_knee4
 
-PUBLABEL _ct_sg_knee4 
+public _ct_sg_knee4
+_ct_sg_knee4: 
     DW  9 OR last_option        ; time allowed
     DW  atk_roundh      ; attack
     DW  c_speed2 OR cb_hikick   ; speed,button
@@ -4092,7 +4211,8 @@ PUBLABEL _ct_sg_knee4
 
 
     ALIGN 4
-PUBLABEL _ct_sg_elbow2 
+public _ct_sg_elbow2
+_ct_sg_elbow2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_elbow2      ; attack
     DW  c_speed2 OR cb_hipunch  ; speed,button = hi kick
@@ -4101,7 +4221,8 @@ PUBLABEL _ct_sg_elbow2
     DW  0                   ; padding to align structure
     DD  _ct_sg_elbow3
 
-PUBLABEL _ct_sg_elbow3 
+public _ct_sg_elbow3
+_ct_sg_elbow3: 
     DW  9 OR last_option        ; time allowed
     DW  atk_elbow3      ; attack
     DW  c_speed3 OR cb_lopunch  ; speed,button = hi kick
@@ -4110,7 +4231,8 @@ PUBLABEL _ct_sg_elbow3
     DW  0                   ; padding to align structure
     DD  _ct_sg_elbow4
 
-PUBLABEL _ct_sg_elbow4 
+public _ct_sg_elbow4
+_ct_sg_elbow4: 
     DW  9           ; time allowed
     DW  atk_knee1       ; attack
     DW  c_speed2 OR cb_hikick   ; speed,button
@@ -4131,7 +4253,8 @@ PUBLABEL _ct_sg_elbow4
 ;***********************
 
     ALIGN 4
-PUBLABEL _ct_sonya_knee2 
+public _ct_sonya_knee2
+_ct_sonya_knee2: 
     DW  6           ; time allowed
     DW  atk_hikick      ; attack
     DW  c_speed1 OR cb_hikick   ; speed,button = hi kick
@@ -4148,7 +4271,8 @@ PUBLABEL _ct_sonya_knee2
     DW  0                   ; padding to align structure
     DD  _ct_sonya_elbow2
 
-PUBLABEL _ct_sonya_roundh 
+public _ct_sonya_roundh
+_ct_sonya_roundh: 
     DW  9           ; time allowed
     DW  atk_roundh
     DW  c_speed3 OR cb_hikick   ; speed,button = hi kick
@@ -4157,7 +4281,8 @@ PUBLABEL _ct_sonya_roundh
     DW  0                   ; padding to align structure
     DD  00eH
 
-PUBLABEL _ct_sonya_elbow1 
+public _ct_sonya_elbow1
+_ct_sonya_elbow1: 
     DW  9 OR last_option        ; time allowed
 
 ;***********
@@ -4174,7 +4299,8 @@ PUBLABEL _ct_sonya_elbow1
 ;***********************
 
     ALIGN 4
-PUBLABEL _ct_ind_knee2 
+public _ct_ind_knee2
+_ct_ind_knee2: 
     DW  9           ; time allowed
     DW  atk_elbow1      ; attack
     DW  c_speed2 OR cb_hipunch  ; speed,button = hi kick
@@ -4191,7 +4317,8 @@ PUBLABEL _ct_ind_knee2
     DW  0                   ; padding to align structure
     DD  _ct_ind_roundh
 
-PUBLABEL _ct_ind_roundh 
+public _ct_ind_roundh
+_ct_ind_roundh: 
     DW  9 OR last_option        ; time allowed
     DW  atk_roundh      ; attack = knee #1
     DW  c_speed2 OR cb_hikick   ; speed,button = hi kick
@@ -4203,7 +4330,8 @@ PUBLABEL _ct_ind_roundh
 ;***********************
 
     ALIGN 4
-PUBLABEL _ct_swat_knee2 
+public _ct_swat_knee2
+_ct_swat_knee2: 
     DW  9           ; time allowed
     DW  atk_elbow1      ; attack
     DW  c_speed1 OR cb_hipunch  ; speed,button = hi kick
@@ -4212,7 +4340,8 @@ PUBLABEL _ct_swat_knee2
     DW  0                   ; padding to align structure
     DD  _ct_swat_elbow2
 
-PUBLABEL _ct_swat_hikick 
+public _ct_swat_hikick
+_ct_swat_hikick: 
     DW  6 OR last_option        ; time allowed
     DW  atk_hikick      ; attack
     DW  c_speed2 OR cb_lokick   ; speed,button = hi kick
@@ -4221,7 +4350,8 @@ PUBLABEL _ct_swat_hikick
     DW  0                   ; padding to align structure
     DD  _ct_swat_baton
 
-PUBLABEL _ct_swat_baton 
+public _ct_swat_baton
+_ct_swat_baton: 
     DW  9           ; time allowed
     DW  atk_elbow3      ; attack = knee #1
     DW  c_speed1 OR cb_lopunch  ; speed,button = hi kick
@@ -4230,7 +4360,8 @@ PUBLABEL _ct_swat_baton
     DW  0                   ; padding to align structure
     DD  _ct_swat_roundh
 
-PUBLABEL _ct_swat_roundh 
+public _ct_swat_roundh
+_ct_swat_roundh: 
     DW  9 OR last_option        ; time allowed
     DW  atk_roundh      ; attack = knee #1
     DW  c_speed1 OR cb_hikick   ; speed,button = hi kick
@@ -4242,7 +4373,8 @@ PUBLABEL _ct_swat_roundh
 ;***********************
 
     ALIGN 4
-PUBLABEL _ct_swat_elbow2 
+public _ct_swat_elbow2
+_ct_swat_elbow2: 
     DW  6 OR last_option        ; time allowed
     DW  atk_elbow2      ; attack
     DW  c_speed2 OR cb_hipunch  ; speed,button = hi kick
@@ -4251,7 +4383,8 @@ PUBLABEL _ct_swat_elbow2
     DW  0                   ; padding to align structure
     DD  _ct_swat_elbow3
 
-PUBLABEL _ct_swat_elbow3 
+public _ct_swat_elbow3
+_ct_swat_elbow3: 
     DW  4 OR last_option        ; time allowed
     DW  atk_elbow3      ; attack
     DW  c_speed1 OR cb_lopunch  ; speed,button = hi kick
@@ -4263,7 +4396,8 @@ PUBLABEL _ct_swat_elbow3
 ;***********************
 
     ALIGN 4
-PUBLABEL _ct_lk_elbow2 
+public _ct_lk_elbow2
+_ct_lk_elbow2: 
     DW  9           ; time allowed
     DW  atk_elbow2      ; attack
     DW  c_speed3 OR cb_hipunch  ; speed,button = hi kick
@@ -4272,7 +4406,8 @@ PUBLABEL _ct_lk_elbow2
     DW  0                   ; padding to align structure
     DD  _ct_lk_elbow3
 
-PUBLABEL _ct_lk_knee1 
+public _ct_lk_knee1
+_ct_lk_knee1: 
     DW  9 OR last_option        ; time allowed
     DW  atk_knee1       ; attack
     DW  c_speed3 OR cb_lokick   ; speed,button = hi kick
@@ -4281,7 +4416,8 @@ PUBLABEL _ct_lk_knee1
     DW  0                   ; padding to align structure
     DD  _ct_lk_knee2
 
-PUBLABEL _ct_lk_elbow3 
+public _ct_lk_elbow3
+_ct_lk_elbow3: 
     DW  9 OR last_option        ; time allowed
     DW  atk_elbow3      ; attack
     DW  c_speed3 OR cb_block    ; speed,button = hi kick
@@ -4291,7 +4427,8 @@ PUBLABEL _ct_lk_elbow3
     DD  _ct_lk_knee1
 
     ALIGN 4
-PUBLABEL _ct_lk_knee2 
+public _ct_lk_knee2
+_ct_lk_knee2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_knee2       ; attack
     DW  c_speed3 OR cb_lokick   ; speed,button = hi kick
@@ -4300,7 +4437,8 @@ PUBLABEL _ct_lk_knee2
     DW  0                   ; padding to align structure
     DD  _ct_lk_knee3
 
-PUBLABEL _ct_lk_knee3 
+public _ct_lk_knee3
+_ct_lk_knee3: 
     DW  9 OR last_option        ; time allowed
     DW  atk_knee3       ; attack
     DW  c_speed3 OR cb_hikick   ; speed,button = hi kick
@@ -4309,7 +4447,8 @@ PUBLABEL _ct_lk_knee3
     DW  0                   ; padding to align structure
     DD  _ct_lk_knee4
 
-PUBLABEL _ct_lk_knee4 
+public _ct_lk_knee4
+_ct_lk_knee4: 
     DW  9 OR last_option        ; time allowed
     DW  atk_knee4       ; attack
     DW  c_speed3 OR cb_lokick   ; speed,button = hi kick
@@ -4321,7 +4460,8 @@ PUBLABEL _ct_lk_knee4
 ;***********************
 
     ALIGN 4
-PUBLABEL _ct_st_knee2 
+public _ct_st_knee2
+_ct_st_knee2: 
     DW  9           ; time allowed
     DW  atk_elbow1      ; attack = elbow 3rd hit
     DW  c_speed2 OR cb_hipunch  ; speed,button = hi kick
@@ -4339,7 +4479,8 @@ PUBLABEL _ct_st_knee2
     DD  _ct_st_roundh
 
     ALIGN 4
-PUBLABEL _ct_st_elbow2 
+public _ct_st_elbow2
+_ct_st_elbow2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_elbow2      ; attack = elbow 3rd hit
     DW  c_speed3 OR cb_hipunch  ; speed,button = hi kick
@@ -4348,7 +4489,8 @@ PUBLABEL _ct_st_elbow2
     DW  0                   ; padding to align structure
     DD  _ct_st_elbow3
 
-PUBLABEL _ct_st_elbow3 
+public _ct_st_elbow3
+_ct_st_elbow3: 
     DW  9 OR last_option        ; time allowed
     DW  atk_elbow3      ; attack = elbow 3rd hit
     DW  c_speed3 OR cb_lopunch  ; speed,button = hi kick
@@ -4357,7 +4499,8 @@ PUBLABEL _ct_st_elbow3
     DW  0                   ; padding to align structure
     DD  _ct_st_roundh
 
-PUBLABEL _ct_st_roundh 
+public _ct_st_roundh
+_ct_st_roundh: 
     DW  9 OR last_option        ; time allowed
     DW  atk_roundh      ; attack = knee #1
     DW  c_speed2 OR cb_hikick   ; speed,button = hi kick
@@ -4369,7 +4512,8 @@ PUBLABEL _ct_st_roundh
 ;***********************
 
     ALIGN 4
-PUBLABEL _ct_kano_elbow2 
+public _ct_kano_elbow2
+_ct_kano_elbow2: 
     DW  9 OR last_option        ; time allowed
     DW  01001H          ; attack = elbow #1 AGAIN
     DW  c_speed3 OR cb_hipunch  ; speed,button = hi kick
@@ -4379,8 +4523,10 @@ PUBLABEL _ct_kano_elbow2
     DD  _ct_kano_post_elbow2
 
     ALIGN 4
-PUBLABEL _ct_kano_knee2 
-PUBLABEL _ct_kano_post_elbow2 
+public _ct_kano_knee2
+_ct_kano_knee2: 
+public _ct_kano_post_elbow2
+_ct_kano_post_elbow2: 
     DW  9           ; time allowed
     DW  atk_knee1       ; attack = knee #1
     DW  c_speed3 OR cb_hikick   ; speed,button = hi kick
@@ -4405,7 +4551,8 @@ PUBLABEL _ct_kano_post_elbow2
     DW  0                   ; padding to align structure
     DD  010H
 
-PUBLABEL _ct_kano_diff_upcut 
+public _ct_kano_diff_upcut
+_ct_kano_diff_upcut: 
     DW  9 OR last_option        ; time allowed
     DW  atk_upcut       ; attack = uppercut
     DW  c_speed2 OR cb_hipunch  ; speed,button = hi kick
@@ -4414,7 +4561,8 @@ PUBLABEL _ct_kano_diff_upcut
     DW  0                   ; padding to align structure
     DD  010H
 
-PUBLABEL _ct_kano_hikick 
+public _ct_kano_hikick
+_ct_kano_hikick: 
     DW  9 OR last_option        ; time allowed
     DW  atk_hikick      ; attack = knee #1
     DW  c_speed2 OR cb_lokick   ; speed,button = hi kick
@@ -4423,7 +4571,8 @@ PUBLABEL _ct_kano_hikick
     DW  0                   ; padding to align structure
     DD  _ct_kano_roundh
 
-PUBLABEL _ct_kano_roundh 
+public _ct_kano_roundh
+_ct_kano_roundh: 
     DW  9 OR last_option        ; time allowed
     DW  atk_roundh      ; attack = knee #1
     DW  c_speed2 OR cb_hikick   ; speed,button = hi kick
@@ -4435,7 +4584,8 @@ PUBLABEL _ct_kano_roundh
 ;************************
 
     ALIGN 4
-PUBLABEL _ct_jax_knee2 
+public _ct_jax_knee2
+_ct_jax_knee2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_hikick      ; attack = elbow #2
     DW  c_speed1 OR cb_hikick   ; speed,button = hi kick
@@ -4444,7 +4594,8 @@ PUBLABEL _ct_jax_knee2
     DW  0                   ; padding to align structure
     DD  _ct_jax_roundh
 
-PUBLABEL _ct_jax_roundh 
+public _ct_jax_roundh
+_ct_jax_roundh: 
     DW  9           ; time allowed
     DW  atk_roundh      ; attack = roundhouse
     DW  c_speed2 OR cb_hikick   ; speed,button = hi kick
@@ -4453,7 +4604,8 @@ PUBLABEL _ct_jax_roundh
     DW  0                   ; padding to align structure
     DD  010H
 
-PUBLABEL _ct_jax_elbow1 
+public _ct_jax_elbow1
+_ct_jax_elbow1: 
     DW  9 OR last_option        ; time allowed
     DW  atk_elbow1      ; attack
     DW  c_speed2 OR cb_hipunch  ; speed,button = hi kick
@@ -4464,7 +4616,8 @@ PUBLABEL _ct_jax_elbow1
 
 
     ALIGN 4
-PUBLABEL _ct_jax_elbow2 
+public _ct_jax_elbow2
+_ct_jax_elbow2: 
     DW  9 OR last_option        ; time allowed
     DW  01003H          ; attack = elbow #2
     DW  c_speed2 OR cb_hipunch  ; speed,button = hi kick
@@ -4473,7 +4626,8 @@ PUBLABEL _ct_jax_elbow2
     DW  0                   ; padding to align structure
     DD  _ct_jax_elbow3
 
-PUBLABEL _ct_jax_elbow3 
+public _ct_jax_elbow3
+_ct_jax_elbow3: 
     DW  9 OR last_option        ; time allowed
     DW  01004H          ; attack = elbow #3
     DW  c_speed2 OR cb_block    ; speed,button = hi kick
@@ -4482,7 +4636,8 @@ PUBLABEL _ct_jax_elbow3
     DW  0                   ; padding to align structure
     DD  _ct_jax_elbow4
 
-PUBLABEL _ct_jax_elbow4 
+public _ct_jax_elbow4
+_ct_jax_elbow4: 
     DW  9 OR last_option        ; time allowed
     DW  01005H          ; attack = elbow #4
     DW  c_speed2 OR cb_lopunch  ; speed,button = hi kick
@@ -4491,7 +4646,8 @@ PUBLABEL _ct_jax_elbow4
     DW  0                   ; padding to align structure
     DD  _ct_jax_elbow5
 
-PUBLABEL _ct_jax_elbow5 
+public _ct_jax_elbow5
+_ct_jax_elbow5: 
     DW  9 OR last_option        ; time allowed
     DW  01006H          ; attack = elbow #5
     DW  c_speed2 OR cb_hipunch  ; speed,button = hi kick
@@ -4503,7 +4659,8 @@ PUBLABEL _ct_jax_elbow5
 ;********************************************************************
 
     ALIGN 4
-PUBLABEL _ct_sonya_elbow2 
+public _ct_sonya_elbow2
+_ct_sonya_elbow2: 
     DW  9 OR last_option        ; time allowed
     DW  01003H          ; attack = elbow #2
     DW  c_speed3 OR cb_hipunch  ; speed,button = hi kick
@@ -4512,7 +4669,8 @@ PUBLABEL _ct_sonya_elbow2
     DW  0                   ; padding to align structure
     DD  _ct_sonya_elbow3
 
-PUBLABEL _ct_sonya_elbow3 
+public _ct_sonya_elbow3
+_ct_sonya_elbow3: 
     DW  9 OR last_option        ; time allowed
     DW  01004H          ; attack = elbow #3
     DW  c_speed3 OR cb_lopunch  ; speed,button = hi kick
@@ -4521,7 +4679,8 @@ PUBLABEL _ct_sonya_elbow3
     DW  0                   ; padding to align structure
     DD  _ct_sonya_elbow4
 
-PUBLABEL _ct_sonya_elbow4 
+public _ct_sonya_elbow4
+_ct_sonya_elbow4: 
     DW  9 OR last_option        ; time allowed
     DW  01005H          ; attack = elbow #3
     DW  c_speed3 OR cb_hipunch  ; speed,button = hi kick
@@ -4533,7 +4692,8 @@ PUBLABEL _ct_sonya_elbow4
 ;**************************************
 
     ALIGN 4
-PUBLABEL _ct_lia_elbow2 
+public _ct_lia_elbow2
+_ct_lia_elbow2: 
     DW  9 OR last_option        ; time allowed
     DW  01003H          ; attack = elbow #2
     DW  c_speed2 OR cb_hipunch  ; speed,button = hi kick
@@ -4542,7 +4702,8 @@ PUBLABEL _ct_lia_elbow2
     DW  0                   ; padding to align structure
     DD  _ct_lia_elbow3_up
 
-PUBLABEL _ct_lia_elbow3_up 
+public _ct_lia_elbow3_up
+_ct_lia_elbow3_up: 
     DW  9           ; time allowed
     DW  01004H          ; attack = elbow #3
     DW  c_speed2 OR cb_lopunch  ; speed,button = hi kick
@@ -4559,7 +4720,8 @@ PUBLABEL _ct_lia_elbow3_up
     DW  0                   ; padding to align structure
     DD  010H
 
-PUBLABEL _ct_lia_hikick 
+public _ct_lia_hikick
+_ct_lia_hikick: 
     DW  9 OR last_option        ; time allowed
     DW  01101H          ; attack = hi kick
     DW  c_speed1 OR cb_hikick   ; speed,button = hi kick
@@ -4568,7 +4730,8 @@ PUBLABEL _ct_lia_hikick
     DW  0                   ; padding to align structure
     DD  008H
 
-PUBLABEL _ct_lia_knee 
+public _ct_lia_knee
+_ct_lia_knee: 
     DW  9           ; time allowed
     DW  01001H          ; attack = elbow #1
     DW  c_speed2 OR cb_hipunch  ; speed,button = hi kick
@@ -4585,7 +4748,8 @@ PUBLABEL _ct_lia_knee
     DW  0                   ; padding to align structure
     DD  _ct_lia_roundh
 
-PUBLABEL _ct_lia_roundh 
+public _ct_lia_roundh
+_ct_lia_roundh: 
     DW  9 OR last_option        ; time allowed
     DW  atk_roundh      ; attack = roundhouse
     DW  c_speed2 OR cb_hikick   ; speed,button = hi kick
@@ -4597,7 +4761,8 @@ PUBLABEL _ct_lia_roundh
 ;**********************************
 
     ALIGN 4
-PUBLABEL _ct_sektor_elbow2 
+public _ct_sektor_elbow2
+_ct_sektor_elbow2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_elbow2      ; attack = elbow #2
     DW  c_speed3 OR cb_hipunch  ; speed,button = hi kick
@@ -4606,7 +4771,8 @@ PUBLABEL _ct_sektor_elbow2
     DW  0                   ; padding to align structure
     DD  _ct_sektor_knee1
 
-PUBLABEL _ct_sektor_knee1 
+public _ct_sektor_knee1
+_ct_sektor_knee1: 
     DW  9           ; time allowed
     DW  atk_knee1       ; attack = elbow #2
     DW  c_speed3 OR cb_hikick   ; speed,button = hi kick
@@ -4623,7 +4789,8 @@ PUBLABEL _ct_sektor_knee1
     DW  0                   ; padding to align structure
     DD  010H
 
-PUBLABEL _ct_sektor_roundh1 
+public _ct_sektor_roundh1
+_ct_sektor_roundh1: 
     DW  9           ; time allowed
     DW  atk_knee2       ; attack = elbow #2 (backwards roundh)
     DW  c_speed1 OR cb_hikick   ; speed,button = hi kick
@@ -4632,7 +4799,8 @@ PUBLABEL _ct_sektor_roundh1
     DW  0                   ; padding to align structure
     DD  010H
 
-PUBLABEL _ct_wimpy_hikick 
+public _ct_wimpy_hikick
+_ct_wimpy_hikick: 
     DW  9 OR last_option        ; time allowed
     DW  atk_hikick      ; attack = hi kick
     DW  c_speed1 OR cb_hikick   ; speed,button = hi kick
@@ -4641,7 +4809,8 @@ PUBLABEL _ct_wimpy_hikick
     DW  0                   ; padding to align structure
     DD  _ct_sektor_roundh2
 
-PUBLABEL _ct_sektor_roundh2 
+public _ct_sektor_roundh2
+_ct_sektor_roundh2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_knee2       ; attack = elbow #2 (backwards roundh)
     DW  c_speed1 OR cb_hikick   ; speed,button = hi kick
@@ -4653,7 +4822,8 @@ PUBLABEL _ct_sektor_roundh2
 ;**************************************************
 
     ALIGN 4
-PUBLABEL _ct_cyrax_elbow2 
+public _ct_cyrax_elbow2
+_ct_cyrax_elbow2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_elbow2      ; attack = elbow #2
     DW  c_speed3 OR cb_hipunch  ; speed,button = hi kick
@@ -4662,7 +4832,8 @@ PUBLABEL _ct_cyrax_elbow2
     DW  0                   ; padding to align structure
     DD  _ct_cyrax_eknee1
 
-PUBLABEL _ct_cyrax_eknee1 
+public _ct_cyrax_eknee1
+_ct_cyrax_eknee1: 
     DW  9           ; time allowed
     DW  01004H          ; attack = elbow #3
     DW  c_speed3 OR cb_lopunch  ; speed,button = hi kick
@@ -4679,7 +4850,8 @@ PUBLABEL _ct_cyrax_eknee1
     DW  0                   ; padding to align structure
     DD  _ct_cyrax_elbow3
 
-PUBLABEL _ct_cyrax_elbow3 
+public _ct_cyrax_elbow3
+_ct_cyrax_elbow3: 
     DW  9 OR last_option        ; time allowed
     DW  atk_elbow1      ; attack = elbow #2
     DW  c_speed3 OR cb_hipunch  ; speed,button = hi kick
@@ -4689,7 +4861,8 @@ PUBLABEL _ct_cyrax_elbow3
     DD  _ct_cyrax_eknee2
 
     ALIGN 4
-PUBLABEL _ct_cyrax_eknee2 
+public _ct_cyrax_eknee2
+_ct_cyrax_eknee2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_knee1       ; attack = elbow #2
     DW  c_speed3 OR cb_hikick   ; speed,button = hi kick
@@ -4698,7 +4871,8 @@ PUBLABEL _ct_cyrax_eknee2
     DW  0                   ; padding to align structure
     DD  _ct_cyrax_hikick
 
-PUBLABEL _ct_cyrax_hikick 
+public _ct_cyrax_hikick
+_ct_cyrax_hikick: 
     DW  9 OR last_option        ; time allowed
     DW  atk_hikick      ; attack
     DW  c_speed1 OR cb_hikick   ; speed,button = hi kick
@@ -4708,7 +4882,8 @@ PUBLABEL _ct_cyrax_hikick
     DD  010H
 
     ALIGN 4
-PUBLABEL _ct_cyrax_knee2 
+public _ct_cyrax_knee2
+_ct_cyrax_knee2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_hikick      ; attack = hi kick
     DW  c_speed1 OR cb_hikick   ; speed,button = hi kick
@@ -4717,7 +4892,8 @@ PUBLABEL _ct_cyrax_knee2
     DW  0                   ; padding to align structure
     DD  _ct_cyrax_roundh2
 
-PUBLABEL _ct_cyrax_roundh2 
+public _ct_cyrax_roundh2
+_ct_cyrax_roundh2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_roundh      ; attack = elbow #2 (backwards roundh)
     DW  c_speed2 OR cb_hikick   ; speed,button = hi kick
@@ -4729,7 +4905,8 @@ PUBLABEL _ct_cyrax_roundh2
 ;**************************************************
 
     ALIGN 4
-PUBLABEL _ct_sektor_knee2 
+public _ct_sektor_knee2
+_ct_sektor_knee2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_hikick      ; attack = hi kick
     DW  c_speed1 OR cb_hikick   ; speed,button = hi kick
@@ -4741,7 +4918,8 @@ PUBLABEL _ct_sektor_knee2
 ;***************************************************
 
     ALIGN 4
-PUBLABEL _ct_smoke_elbow2 
+public _ct_smoke_elbow2
+_ct_smoke_elbow2: 
     DW  9 OR last_option        ; time allowed
     DW  01003H          ; attack = elbow #2
     DW  c_speed3 OR cb_hipunch  ; speed,button = hi kick
@@ -4750,7 +4928,8 @@ PUBLABEL _ct_smoke_elbow2
     DW  0                   ; padding to align structure
     DD  _ct_smoke_elbow3
 
-PUBLABEL _ct_smoke_elbow3 
+public _ct_smoke_elbow3
+_ct_smoke_elbow3: 
     DW  9           ; time allowed
     DW  01301H          ; attack = knee #1
     DW  c_speed3 OR cb_lokick   ; speed,button
@@ -4776,7 +4955,8 @@ PUBLABEL _ct_smoke_elbow3
     DD  00eH
 
     ALIGN 4
-PUBLABEL _ct_smoke_knee2 
+public _ct_smoke_knee2
+_ct_smoke_knee2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_hikick      ; attack = hi kick
     DW  c_speed1 OR cb_hikick   ; speed,button = hi kick
@@ -4785,7 +4965,8 @@ PUBLABEL _ct_smoke_knee2
     DW  0                   ; padding to align structure
     DD  _ct_smoke_turnaround
 
-PUBLABEL _ct_smoke_turnaround 
+public _ct_smoke_turnaround
+_ct_smoke_turnaround: 
     DW  9 OR last_option        ; time allowed
     DW  01004H          ; attack = elbow #3
     DW  c_speed3 OR cb_lopunch  ; speed,button = hi kick
@@ -4797,7 +4978,8 @@ PUBLABEL _ct_smoke_turnaround
 ;***************************************************
 
     ALIGN 4
-PUBLABEL _ct_sz_elbow2 
+public _ct_sz_elbow2
+_ct_sz_elbow2: 
     DW  9 OR last_option        ; time allowed
     DW  01003H          ; attack = elbow 2nd hit
     DW  c_speed2 OR cb_hipunch  ; speed,button = hi kick
@@ -4806,7 +4988,8 @@ PUBLABEL _ct_sz_elbow2
     DW  0                   ; padding to align structure
     DD  _ct_sz_elbow3
 
-PUBLABEL _ct_sz_elbow3 
+public _ct_sz_elbow3
+_ct_sz_elbow3: 
     DW  9           ; time allowed
     DW  atk_elbow3      ; attack = elbow 2nd hit
     DW  c_speed2 OR cb_lopunch  ; speed,button = hi kick
@@ -4815,7 +4998,8 @@ PUBLABEL _ct_sz_elbow3
     DW  0                   ; padding to align structure
     DD  _ct_sz_knee1
 
-PUBLABEL _ct_sz_knee1 
+public _ct_sz_knee1
+_ct_sz_knee1: 
     DW  9           ; time allowed
     DW  01305H          ; move closer !!!
 
@@ -4834,7 +5018,8 @@ PUBLABEL _ct_sz_knee1
     DD  00eH
 
     ALIGN 4
-PUBLABEL _ct_sz_knee2 
+public _ct_sz_knee2
+_ct_sz_knee2: 
     DW  12 OR last_option       ; time allowed
     DW  01303H          ; attack = 2nd knee
     DW  c_speed3 OR cb_hikick   ; speed,button
@@ -4843,7 +5028,8 @@ PUBLABEL _ct_sz_knee2
     DW  0                   ; padding to align structure
     DD  _ct_sz_roundh
 
-PUBLABEL _ct_sz_roundh 
+public _ct_sz_roundh
+_ct_sz_roundh: 
     DW  9 OR last_option        ; time allowed
     DW  atk_roundh      ; attack = elbow 2nd hit
     DW  c_speed2 OR cb_hikick   ; speed,button = hi kick
@@ -4855,7 +5041,8 @@ PUBLABEL _ct_sz_roundh
 ;**********************************
 
     ALIGN 4
-PUBLABEL _ct_ind_elbow2 
+public _ct_ind_elbow2
+_ct_ind_elbow2: 
     DW  9 OR last_option        ; time allowed
     DW  01003H          ; attack = chop
     DW  c_speed3 OR cb_hipunch  ; speed,button = hi kick
@@ -4864,7 +5051,8 @@ PUBLABEL _ct_ind_elbow2
     DW  0                   ; padding to align structure
     DD  _ct_ind_elbow3
 
-PUBLABEL _ct_ind_elbow3 
+public _ct_ind_elbow3
+_ct_ind_elbow3: 
     DW  9 OR last_option        ; time allowed
     DW  01004H          ; attack = chop
     DW  c_speed2 OR cb_lopunch  ; speed,button = hi kick
@@ -4873,7 +5061,8 @@ PUBLABEL _ct_ind_elbow3
     DW  0                   ; padding to align structure
     DD  _ct_ind_hikick
 
-PUBLABEL _ct_ind_hikick 
+public _ct_ind_hikick
+_ct_ind_hikick: 
     DW  9           ; time allowed
     DW  cb_jump_address
     DW  cb_hipunch      ; speed,button = hi kick
@@ -4896,7 +5085,8 @@ PUBLABEL _ct_ind_hikick
 ;                                                *
 ;*************************************************************************
     ALIGN 4
-PUBLABEL _ct_lao_elbow2 
+public _ct_lao_elbow2
+_ct_lao_elbow2: 
     DW  9           ; time
     DW  atk_hikick      ; attack = hi kick
     DW  c_speed1 OR cb_lokick   ; speed,button = hi kick
@@ -4913,7 +5103,8 @@ PUBLABEL _ct_lao_elbow2
     DW  0                   ; padding to align structure
     DD  _ct_lao_elbow3       ; success pointer
 
-PUBLABEL _ct_lao_elbow3 
+public _ct_lao_elbow3
+_ct_lao_elbow3: 
     DW  9 OR last_option        ; 9 ticks
     DW  01004H              ; ani ---$ [offset,part #]
     DW  00300H              ; ani ---$ [ speed,button #]
@@ -4922,7 +5113,8 @@ PUBLABEL _ct_lao_elbow3
     DW  0                   ; padding to align structure
     DD  _ct_lao_elbow4       ; success pointer
 
-PUBLABEL _ct_lao_elbow4 
+public _ct_lao_elbow4
+_ct_lao_elbow4: 
     DW  9 OR last_option        ; 9 ticks
     DW  01005H              ; ani ---$ [offset,part #]
     DW  00301H              ; ani ---$ [ speed,button #]
@@ -4933,7 +5125,8 @@ PUBLABEL _ct_lao_elbow4
 
 ;***********
 
-PUBLABEL _ct_lao_e2k 
+public _ct_lao_e2k
+_ct_lao_e2k: 
     DW  9 OR last_option        ; time
     DW  atk_knee1       ; attack = roundhouse
     DW  c_speed2 OR cb_lokick   ; speed,button = hi kick
@@ -4942,7 +5135,8 @@ PUBLABEL _ct_lao_e2k
     DW  0                   ; padding to align structure
     DD  _ct_lao_knee2        ; success
 
-PUBLABEL _ct_lao_roundh 
+public _ct_lao_roundh
+_ct_lao_roundh: 
     DW  9 OR last_option        ; time
     DW  atk_roundh      ; attack = roundhouse
     DW  c_speed2 OR cb_hikick   ; speed,button = hi kick
@@ -4952,7 +5146,8 @@ PUBLABEL _ct_lao_roundh
     DD  00eH            ; success
 
     ALIGN 4
-PUBLABEL _ct_lao_knee2 
+public _ct_lao_knee2
+_ct_lao_knee2: 
     DW  9 OR last_option        ; time allowed
     DW  atk_knee2       ; attack = knee #2
     DW  c_speed3 OR cb_lokick   ; speed,button = hi kick
@@ -4961,7 +5156,8 @@ PUBLABEL _ct_lao_knee2
     DW  0                   ; padding to align structure
     DD  _ct_lao_knee3        ; success pointer
 
-PUBLABEL _ct_lao_knee3 
+public _ct_lao_knee3
+_ct_lao_knee3: 
     DW  9 OR last_option        ; time allowed
     DW  atk_knee3       ; attack = knee #3
     DW  c_speed2 OR cb_hikick   ; speed,button = hi kick
@@ -4982,5 +5178,5 @@ PUBLABEL _ct_lao_knee3
 
 
 
-    END_DATA
+    _DATA ENDS
     end

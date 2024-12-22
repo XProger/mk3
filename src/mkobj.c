@@ -24,7 +24,6 @@
 #include "mkinit.h"
 #include "mkpal.h"
 #include "valloc.h"
-#include "emulator.h"
 
 
 static OBJECT object_ram[NUM_OBJECTS];		/* object storage ram */
@@ -78,7 +77,7 @@ void **obj;
 }
 #endif // memory objects
 
-void free_all_objects()
+void free_all_objects(void)
 {
 int loop;
 
@@ -111,8 +110,9 @@ extern WORD WHITE_p[];
 ******************************************************************************/
 void object_initialize(void)
 {
+#ifdef TODO_EMU
 	Emu.kludgeflags = 0;   // ahh the kludge!
-
+#endif
 	zero_word_init();				/* initialze all word values */
 
 	zero_long_init();				/* initialze all long values */
@@ -198,7 +198,7 @@ OBJECT *new_obj;
 	new_obj->ovcache=VCACHE_FAILED;
 	new_obj->oscale.yx=0x01000100;
 
-error:
+//error:
 	return(new_obj);
 }
 
@@ -317,7 +317,7 @@ void zero_long_init(void)
 ******************************************************************************/
 extern int kludge_death_count;
 extern int kludge_smoke_spear;
-extern int kludge_obj;
+extern OBJECT* kludge_obj;
 extern int kludge_obj_pos;
 void display_object_lists(XYTYPE *world,OBJECT *object_ptr)
 {
@@ -714,7 +714,7 @@ void gravity_n_bounds(OBJECT *obj,short left,short right)
 
  Description:	 sort all object lists in z:y priority, independendlty
 ******************************************************************************/
-__inline void yzsort(void)
+void yzsort(void)
 {
 	sort_list(&objlst);
 	sort_list(&objlst2);
@@ -745,6 +745,7 @@ void sort_list(OBJECT **obj_list)
 	OBJECT *cur_obj;				// A2
 	OBJECT *obj;					// A0
 
+    prev_obj = NULL;
 	obj=(OBJECT *)obj_list;
 
 	if ((cur_obj=obj->olink)==NULL)
@@ -780,6 +781,7 @@ void sort_list(OBJECT **obj_list)
 		}
 		else
 		{
+            ASSERT(prev_obj);
 			/* priswap */
 			prev_obj->olink=cur_obj;
 			obj->olink=cur_obj->olink;
@@ -908,10 +910,8 @@ void floor_code_setup(void)
 {
 	RECT_PSX rect;
 	BYTE *buffer;
-	BYTE *dbr;
 	BYTE *src,*start;
 	long soc;
-	LONG a0;
 	short flrcnt;						// b4
 
 	if (f_skew==0)						// skew ground check

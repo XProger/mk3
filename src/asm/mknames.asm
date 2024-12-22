@@ -12,13 +12,12 @@
 ;******************************************************************************/
 
 
-	include win95.i
 	include mkchar.i
 
-	EXTERN _WHITE_p
-	EXTERN _LOADING_P
+	EXTRN _WHITE_p:DWORD
+	EXTRN _LOADING_P:DWORD
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 
 	ALIGN 4
@@ -81,5 +80,5 @@ _name_anim_imgs:
 
 	include attract\misc\mkbgname.psi
 
-	END_DATA
+	_DATA ENDS
 	end

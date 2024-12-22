@@ -7,8 +7,6 @@
 
  Mortal Kombat III Bridge Routines
 ******************************************************************************/
-#include "win_port.h"
-
 /* INCLUDES */
 #include "system.h"
 

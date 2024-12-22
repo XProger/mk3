@@ -16,7 +16,7 @@
 /*
  * 	DEFINITIONS
  */
-#define VRAM_DEBUG	1
+#define VRAM_DEBUG	0
 
 #define MIN_VRAM_ALLOC_SIZE	16		// each tpage is divided into this many number of squares
 #define MIN_VRAM_ALLOC_SHIFT 4		// shift to simulate the divide of (MIN_VRAM_ALLOC_SIZE)

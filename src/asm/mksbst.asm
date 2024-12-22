@@ -9,7 +9,6 @@
 ; Mortal Kombat III Subway Street Module
 ;******************************************************************************/
 
- 	include win95.i  ;: mksbst.s
     include mkchar.i
     include mkbkgd.i
 
@@ -17,33 +16,33 @@
 ;**         EXTERNALS           **
 ;*********************************
 ; SUBWAY REFERENCES
-    EXTERN  _calla_subway
+    EXTRN  _calla_subway:DWORD
 
 ; STREET REFERENCES
-    EXTERN  _calla_street
+    EXTRN  _calla_street:DWORD
 
 ;*********************************
 ;**         PALETTES
 ;*********************************
-    EXTERN _MKSUBRAW_CLT
-    EXTERN _RAIL_P
-    EXTERN _P_RAILGLM
-    EXTERN _P_DLITE
-    EXTERN _P_DARK11
-    EXTERN _P_DARK3
-    EXTERN _P_DARK6
-    EXTERN _P_DARK8
-    EXTERN _TRAIN_P
-    EXTERN _P_LITE11
-    EXTERN _P_LITE8
-    EXTERN _SMALL_p
-    EXTERN _MEDIUM_p
-    EXTERN _STBREAK_P
-    EXTERN _subflor_PAL
-    EXTERN _mkstreet_CLT
-    EXTERN _street_PAL
-    EXTERN _NUSTORM_P
-    EXTERN _PAPER_P
+    EXTRN _MKSUBRAW_CLT:DWORD
+    EXTRN _RAIL_P:DWORD
+    EXTRN _P_RAILGLM:DWORD
+    EXTRN _P_DLITE:DWORD
+    EXTRN _P_DARK11:DWORD
+    EXTRN _P_DARK3:DWORD
+    EXTRN _P_DARK6:DWORD
+    EXTRN _P_DARK8:DWORD
+    EXTRN _TRAIN_P:DWORD
+    EXTRN _P_LITE11:DWORD
+    EXTRN _P_LITE8:DWORD
+    EXTRN _SMALL_p:DWORD
+    EXTRN _MEDIUM_p:DWORD
+    EXTRN _STBREAK_P:DWORD
+    EXTRN _subflor_PAL:DWORD
+    EXTRN _mkstreet_CLT:DWORD
+    EXTRN _street_PAL:DWORD
+    EXTRN _NUSTORM_P:DWORD
+    EXTRN _PAPER_P:DWORD
 
 ;*********************************
 ;**         ANIMATIONS          **
@@ -52,7 +51,7 @@
 ;*  module: subway
 ;*****************
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
     ALIGN 4
     PUBLIC _bkgd_subway_anims
@@ -1296,7 +1295,8 @@ _dlists_end:
 ;**      FLOOR DATA             **
 ;*********************************
     ALIGN 4
-PUBLABEL _subflor_addr
+public _subflor_addr
+_subflor_addr:
     DD  _subflor_FLR
 
     PUBLIC _subflor_FLR
@@ -1310,5 +1310,5 @@ street_FLR:
 
 
 
-    END_DATA
+    _DATA ENDS
     end

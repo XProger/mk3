@@ -7,7 +7,6 @@
 
  Mortal Kombat III Palette Routines
 ******************************************************************************/
-#include "win_port.h"
 
 /* INCLUDES */
 #include "system.h"
@@ -33,7 +32,7 @@
 
  Description:	initialize the queue for palette transfers
 ******************************************************************************/
-__inline void init_paltrans_queue(void)
+void init_paltrans_queue(void)
 {
 	paltrans_start=paltrans_end=paltrans_queue;				/* set empty queue (start=end=qstart) */
 
@@ -109,12 +108,20 @@ void clear_pal(void)
 ******************************************************************************/
 void clear_fore_pal(void)
 {
+#if 1
 	int l;
 
 	for (l=0;l<NUM_F_PALS;l++)
 		memset(fpalram+l,0,sizeof(PALINFO));
-
-	return;
+#else
+    int i;
+    for (i = 0; i < NUM_F_PALS; i++)
+    {
+        fpalram[i].palid = NULL;
+        fpalram[i].palcnt = 0;
+        fpalram[i].paltime = 0;
+    }
+#endif
 }
 
 /******************************************************************************
@@ -132,12 +139,20 @@ void clear_fore_pal(void)
 ******************************************************************************/
 void clear_back_pal(void)
 {
+#if 0
 	int l;
 
 	for (l=0;l<NUM_B_PALS;l++)
 		memset(bpalram+l,0,sizeof(PALINFO));
-
-	return;
+#else
+    int i;
+    for (i = 0; i < NUM_B_PALS; i++)
+    {
+        bpalram[i].palid = NULL;
+        bpalram[i].palcnt = 0;
+        bpalram[i].paltime = 0;
+    }
+#endif
 }
 
 /******************************************************************************
@@ -157,10 +172,6 @@ void clear_back_pal(void)
 ******************************************************************************/
 void palset_xfer(WORD cx,WORD cy,WORD *clut)
 {
-	//WIN95 problem with bad pallets????
-	if ( clut < 0x400000)
-		return;
-
 	paltrans_end->csx=cx;
 	paltrans_end->csy=cy;
 	paltrans_end->count=GET_LONG(clut)++;
@@ -193,6 +204,8 @@ WORD get_fore_pal(WORD *pal_id)
 	short l=0;
 	WORD cx,cy;
 
+    FIX_ADDR_PSX(pal_id);
+
 	palptr=palram;
 
 	/* search, if id already exists in palette maps */
@@ -201,7 +214,7 @@ WORD get_fore_pal(WORD *pal_id)
 		if (palptr->palid==pal_id)
 		{
 			palptr->palcnt++;				/* inc # of objects using this palette */
-			return(getClut((FORE_CLUT_START_X+((l%CLUT_FACTOR)<<CLUT_SHIFT_SIZE)),(FORE_CLUT_START_Y+(l/CLUT_FACTOR))));
+			return(GetClut((FORE_CLUT_START_X+((l%CLUT_FACTOR)<<CLUT_SHIFT_SIZE)),(FORE_CLUT_START_Y+(l/CLUT_FACTOR))));
 		}
 		palptr++;
 		l++;
@@ -228,7 +241,7 @@ WORD get_fore_pal(WORD *pal_id)
 			usefpcnt++;
 #endif
 
-			return(getClut(cx,cy));
+			return(GetClut(cx,cy));
 		}
 
 		l++;
@@ -265,6 +278,8 @@ WORD get_back_pal(WORD *pal_id)
 	WORD l=0;
 	WORD cx,cy;
 
+    ASSERT(((LONG)pal_id & 0x80000000) == 0);
+
 	palptr=palram;
 
 	/* search, if id already exists in palette maps */
@@ -273,7 +288,7 @@ WORD get_back_pal(WORD *pal_id)
 		if (palptr->palid==pal_id)
 		{
 			palptr->palcnt++;				/* inc # of objects using this palette */
-			return(getClut((FORE_CLUT_START_X+((l%CLUT_FACTOR)<<CLUT_SHIFT_SIZE)),(FORE_CLUT_START_Y+(l/CLUT_FACTOR))));
+			return(GetClut((FORE_CLUT_START_X+((l%CLUT_FACTOR)<<CLUT_SHIFT_SIZE)),(FORE_CLUT_START_Y+(l/CLUT_FACTOR))));
 		}
 		palptr++;
 		l++;
@@ -298,7 +313,7 @@ WORD get_back_pal(WORD *pal_id)
 #if DEBUG
 			usebpcnt++;
 #endif
-			return(getClut(cx,cy));
+			return(GetClut(cx,cy));
 		}
 		l++;
 		palptr++;
@@ -335,7 +350,7 @@ void free_pal(WORD clut_id)
 	PALINFO *palptr;
 
 	/* convert clut id into palram index */
-	l=(clut_id-getClut(FORE_CLUT_START_X,FORE_CLUT_START_Y))>>CLUT_ID_SHIFT;
+	l=(clut_id-GetClut(FORE_CLUT_START_X,FORE_CLUT_START_Y))>>CLUT_ID_SHIFT;
 
 	if (l>=NUM_PALS) LOCKUP;
 
@@ -379,7 +394,7 @@ void unget_pal(WORD clut_id)
 	PALINFO *palptr;
 
 	/* convert clut id into palram index */
-	l=(clut_id-getClut(FORE_CLUT_START_X,FORE_CLUT_START_Y))>>CLUT_ID_SHIFT;
+	l=(clut_id-GetClut(FORE_CLUT_START_X,FORE_CLUT_START_Y))>>CLUT_ID_SHIFT;
 
 	if (l>=NUM_PALS) LOCKUP;
 

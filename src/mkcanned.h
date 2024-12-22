@@ -33,7 +33,7 @@ void psel_victory_animation(void);
 void victory_animation(void);
 void collapse_on_ground(void);
 void mframew_2x(WORD,WORD);
-void robo_dizzy_call();
+void robo_dizzy_call(void);
 void endurance_trans(void);
 void ending_victory_animation(void);
 

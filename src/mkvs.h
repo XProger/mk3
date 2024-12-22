@@ -46,7 +46,7 @@ void do_mk_number(WORD pa0);
 
 void combination_proc(void);
 void slide_in_huge_players();
-__inline void setup_direction(LONG pa4);
+void setup_direction(LONG pa4);
 void start_off_screen(OBJECT *);
 void check_button(OBJECT *obj);
 

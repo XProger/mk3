@@ -9,6 +9,9 @@
 #ifndef _WESSAPI_H
 #define _WESSAPI_H
 
+extern void sample_play(void *data, sint32 pitch, sint32 volume, sint32 pan);
+extern void sample_stopall(void);
+
     /*------------------------------------------------------------------*/
     /*
         Enumerated types.
@@ -225,17 +228,17 @@ extern void wess_seq_trigger_special (int              seq_num,
 
     /* set your own type number to the sequence */
 
-extern void wess_seq_trigger_type         (int           seq_num,
-                                           unsigned long seq_type);
+extern void wess_seq_trigger_type         (int seq_num,
+                                           int seq_type);
 
     /* set your own type number to the sequence and
        override masked sequence parameters          */
 
-extern void wess_seq_trigger_type_special (int              seq_num,
-                                           unsigned long    seq_type,
+extern void wess_seq_trigger_type_special (int    seq_num,
+                                           int    seq_type,
                                            TriggerPlayAttr *attr);
 
-extern void wess_seq_update_type_special  (unsigned long    seq_type,
+extern void wess_seq_update_type_special  (int    seq_type,
                                            TriggerPlayAttr *attr);
 
     /*
@@ -274,7 +277,7 @@ extern void wess_seq_stoploop (int sequence_number);
           type by wess_seq_trigger_type
     */
 
-extern void wess_seq_stoptype (unsigned long sequence_type);
+extern void wess_seq_stoptype (int type_number);
 
     /*
         routine: wess_seq_stopall()

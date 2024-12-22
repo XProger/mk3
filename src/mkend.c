@@ -7,8 +7,6 @@
 
  Mortal Kombat III Ending Stuff Routines
 ******************************************************************************/
-#include "win_port.h"
-
 #define FASTSHAO 1
 /* INCLUDES */
 #include "system.h"
@@ -43,6 +41,10 @@
 #include "mkcanned.h"
 #include "mkfade.h"
 #include "mkfile.h"
+
+#include "wessapi.h"
+
+#include "mkvs.h"
 
 //extern BYTE mock_heap[];// __attribute__ ((aligned(4)));
 
@@ -456,7 +458,7 @@ void ultimate_exit(void)
 
 void smoke_jackpot(void)
 {
-	WORD ta10,ta11;
+	WORD ta10;
 
 	tsound(0x7e);			// outstanding!
 
@@ -484,7 +486,6 @@ void smoke_jackpot(void)
 
 void count_down_timer(void)
 {
-	OBJECT *obj;
 	OBJECT *objnum;
 
 	if ((objnum=get_object())==NULL)
@@ -768,7 +769,7 @@ void shao_kahn_death_fx(void)
 	while ( psxcd_async_on() )
 		process_sleep(1);
 #ifndef BLOCK_FILE_IO
-	module_os_close(module_int);
+	module_os_close(&module_int);
 #endif 
 	bkgd_preload=1;
 #else
@@ -924,8 +925,6 @@ short ray_table[]=
 };
 void shao_kahn_dying2(void)
 {
-	WORD i;
-
 	if (p1_char==FT_SK)
 		setup_player_1();
 	else setup_player_2();
@@ -1189,10 +1188,11 @@ extern void *cast_table[];
 void mk3_cast_o_characters(void)
 {
 	void *ta11;
-	OBJECT *obj;
 	WORD ta11_p1,ta11_p2;
 	OBJECT *obj1=NULL,*obj2=NULL;
 	PROCESS *p1,*p2;
+
+    p1 = p2 = NULL;
 
 	DISPLAY_ON;
 	murder_myoinit();
@@ -1227,7 +1227,7 @@ void mk3_cast_o_characters(void)
 		while ( psxcd_async_on() )
 			process_sleep(1);
 #ifndef BLOCK_FILE_IO
-		module_os_close(module_int);			// make sure to close async file
+		module_os_close(&module_int);			// make sure to close async file
 #endif
 		obj1=current_proc->pa8=make_player_obj(p1_char,SHADOW_MODE,PLAYER1_TYPE,p1_heap,0);
 		(current_proc->pa8)->ochar=p1_char;
@@ -1245,7 +1245,7 @@ void mk3_cast_o_characters(void)
 			while ( psxcd_async_on() )
 				process_sleep(1);
 #ifndef BLOCK_FILE_IO
-			module_os_close(module_int);			// make sure to close async file
+			module_os_close(&module_int);			// make sure to close async file
 #endif
 			obj2=current_proc->pa8=make_player_obj(p2_char,SHADOW_MODE,PLAYER2_TYPE,p2_heap,0);
 			get_player_palette(character_palettes_1);
@@ -1654,6 +1654,8 @@ DTEAM arcade_team_table[]=
 	{&a_ROB,-2,-2},
 
 };
+
+void sony_graphics_setup(void);
 
 void mk3_design_team(DTEAM *dptr)
 {

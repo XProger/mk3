@@ -14,7 +14,6 @@
 ;l18: group
     ;section    .bkgddata_l18
 
-    include win95.i  ;: mkstry3.s
     include mkchar.i
     include mkbkgd.i
 
@@ -22,10 +21,10 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _dlists_buyin
-    EXTERN  _no_scroll
+    EXTRN  _dlists_buyin:DWORD
+    EXTRN  _no_scroll:DWORD
 
-    BEGIN_DATA
+    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
 ;**         PALETTES
@@ -42,7 +41,7 @@
 ;**      MODULE DATA  STORY 3A
 ;*********************************
     ALIGN 4
-    include .\attract\story\story3\city.mod
+    include attract\story\story3\city.mod
 
     ALIGN 4
     PUBLIC _story3a_module
@@ -67,7 +66,7 @@ _story3a_module:
 ;**      MODULE DATA  STORY 3B
 ;*********************************
     ALIGN 4
-    include .\attract\story\story3\souls.mod
+    include attract\story\story3\souls.mod
 
     ALIGN 4
     PUBLIC _story3b_module
@@ -92,7 +91,7 @@ _story3b_module:
 ;**      MODULE DATA  STORY 3C
 ;*********************************
     ALIGN 4
-    include .\attract\story\story3\heroes.mod
+    include attract\story\story3\heroes.mod
 
     ALIGN 4
     PUBLIC _story3c_module
@@ -117,7 +116,7 @@ _story3c_module:
 ;**      MODULE DATA  STORY 3D
 ;*********************************
     ALIGN 4
-    include .\attract\story\story3\centaurs.mod
+    include attract\story\story3\centaurs.mod
 
     ALIGN 4
     PUBLIC _story3d_module
@@ -140,5 +139,5 @@ _story3d_module:
 
 
 
-    END_DATA
+    _DATA ENDS
     end

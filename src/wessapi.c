@@ -5,17 +5,20 @@
                             by Scott Patterson
     */
     /*----------------------------------------------------------------*/
-#include "win_port.h"
 
-#ifndef BLOCK_SOUND_WESS
-//#include "wessarc.h"
+#include "stdstuff.h"
+
+#include "wessarc.h"
 #include "wessapi.h"
 //#include "wessseq.h"
 //#include "wessapix.h"
+#include "mkfile.h"
+
+//#define _ALIGN4_ 1
 
 #define MINIMUM_TRACK_INDXS_FOR_A_SEQUENCE 10
 
-pmasterstat pm_stat;
+pmasterstat *pm_stat;
 int         num_sd = 0;
 
 static int conditional_read(int    readflag,
@@ -25,7 +28,7 @@ static int conditional_read(int    readflag,
 static void assigntrackstat(track_status *ptk_stat,
                             track_data *ptk_info);
 
-static Wess_File_IO_Struct *fp_wmd_file = 0;
+static File_IO_Struct *fp_wmd_file = 0;
 
 static int sysinit = 0;
 static int module_loaded = 0;
@@ -55,7 +58,6 @@ static void zeroset(char *pdest, unsigned long size)
 {
     while(size--) *pdest++ = 0;
 }
-#endif
 
 void wess_install_error_handler(int (*error_func)(int, int), int module) {
 #ifndef BLOCK_SOUND_WESS	
@@ -73,6 +75,8 @@ int Is_System_Active(void)
         return 0;
     }
     return 1;
+#else
+    return 1;
 #endif
 }
 
@@ -84,12 +88,13 @@ int Is_Module_Loaded(void)
         return 0;
     }
     return 1;
+#else
+    return 0;
 #endif
 }
 
 int Is_Seq_Num_Valid(int seq_num)
 {
- #ifndef BLOCK_SOUND_WESS	
     if((seq_num<0) || (seq_num>=max_seq_num))
    {
         return 0;
@@ -97,7 +102,6 @@ int Is_Seq_Num_Valid(int seq_num)
         return 0;
     }
     return 1;
-#endif
 }
 
 void Register_Early_Exit(void)
@@ -144,6 +148,8 @@ int wess_init (void)
         initok = 1;
     }
     return (initok);
+#else
+    return 0;
 #endif
 }
 
@@ -177,6 +183,8 @@ char *wess_get_wmd_start(void)
 {
 #ifndef BLOCK_SOUND_WESS	
     return(wmd_mem);
+#else
+    return 0;
 #endif
 }
 
@@ -184,6 +192,8 @@ char *wess_get_wmd_end(void)
 {
 #ifndef BLOCK_SOUND_WESS	
     return(wmd_end);
+#else
+    return 0;
 #endif
 }
 
@@ -239,14 +249,12 @@ int conditional_read(int    readflag,
                      char **ptrtomem,
                      int    readsize)
 {
-#ifndef BLOCK_SOUND_WESS	
-
     int readrequest,readresult;
 
     if(readflag)
     {
         readrequest = readsize;
-        readresult = module_read(*ptrtomem,readrequest,fp_wmd_file);
+        readresult = module_os_read(*ptrtomem,readrequest,fp_wmd_file);
         if(readrequest!=readresult)
         {
             err(wess_FREAD);
@@ -264,7 +272,7 @@ int conditional_read(int    readflag,
         #endif
 
     } else {
-        if(module_seek(fp_wmd_file,
+        if(module_os_seek(fp_wmd_file,
                readsize,
                SEEK_CUR))
         {
@@ -274,7 +282,6 @@ int conditional_read(int    readflag,
         }
     }
     return (1);
-#endif
 }
 
 int wess_load_module (char *wmd_filename,
@@ -282,8 +289,6 @@ int wess_load_module (char *wmd_filename,
                       int memory_allowance,
                       int **settings_tag_lists)
 {
-#ifndef BLOCK_SOUND_WESS	
-
     int i,j,k,n,z,types,num,indx,loadit;
     int tracks_toload;
     int readrequest,readresult;
@@ -298,7 +303,7 @@ int wess_load_module (char *wmd_filename,
         wess_unload_module();
     }
 
-    num_sd = get_num_Wess_Sound_Drivers(settings_tag_lists);
+    num_sd = 1;// get_num_Wess_Sound_Drivers(settings_tag_lists);
 
     if(memory_pointer==NULL)
     {
@@ -329,7 +334,7 @@ int wess_load_module (char *wmd_filename,
         return (module_loaded);
     }
 
-    if (!(fp_wmd_file=module_open(wmd_filename)))
+    if (!(fp_wmd_file=module_os_open(wmd_filename)))
     {
         err(wess_FOPEN);
         free_mem_if_mine();
@@ -358,8 +363,9 @@ int wess_load_module (char *wmd_filename,
     pmem += sizeof(*pm_stat);
 
     pm_stat->fp_module = (int)fp_wmd_file;
+#if 0 // TODO wess
     pm_stat->pabstime = &millicount;
-
+#endif
     /*
         - allocate for the module_data structure
         - update the pmod_info pointer
@@ -375,7 +381,7 @@ int wess_load_module (char *wmd_filename,
     */
 
     readrequest = sizeof(pm_stat->pmod_info->mod_hdr);
-    readresult = module_read(&pm_stat->pmod_info->mod_hdr,readrequest,fp_wmd_file);
+    readresult = module_os_read(&pm_stat->pmod_info->mod_hdr,readrequest,fp_wmd_file);
     if(readrequest!=readresult)
     {
         err(wess_FREAD);
@@ -492,7 +498,7 @@ int wess_load_module (char *wmd_filename,
     while(j--)
     {
         readrequest = sizeof(scratch_pat_grp_hdr);
-        readresult = module_read(&scratch_pat_grp_hdr,readrequest,fp_wmd_file);
+        readresult = module_os_read(&scratch_pat_grp_hdr,readrequest,fp_wmd_file);
         if(readrequest!=readresult)
         {
             err(wess_FREAD);
@@ -503,7 +509,7 @@ int wess_load_module (char *wmd_filename,
         k = pm_stat->patch_types_loaded;
         while(k--)
         {
-            if(scratch_pat_grp_hdr.patch_id == (pm_stat->ppat_info+k)->hw_tl_list.hardware_ID)
+            //if(scratch_pat_grp_hdr.patch_id == (pm_stat->ppat_info+k)->hw_tl_list.hardware_ID)
             {
                 memcpy(&(pm_stat->ppat_info+k)->pat_grp_hdr,
                        &scratch_pat_grp_hdr,
@@ -513,7 +519,7 @@ int wess_load_module (char *wmd_filename,
 
                 (pm_stat->ppat_info+k)->ppat_data = pmem;
 
-                patfpos = module_tell(fp_wmd_file);
+                patfpos = module_os_tell(fp_wmd_file);
 
                 (pm_stat->ppat_info+k)->data_fileposition = patfpos;
 
@@ -657,10 +663,10 @@ int wess_load_module (char *wmd_filename,
 
     for(i=0;i<pm_stat->pmod_info->mod_hdr.sequences;i++)
     {
-        patfpos = module_tell(fp_wmd_file);
+        patfpos = module_os_tell(fp_wmd_file);
 
         readrequest = sizeof(pm_stat->pmod_info->pseq_info->seq_hdr);
-        readresult = module_read(&(pm_stat->pmod_info->pseq_info+i)->seq_hdr,readrequest,fp_wmd_file);
+        readresult = module_os_read(&(pm_stat->pmod_info->pseq_info+i)->seq_hdr,readrequest,fp_wmd_file);
         if(readrequest!=readresult)
         {
             err(wess_FREAD);
@@ -673,10 +679,11 @@ int wess_load_module (char *wmd_filename,
         trkinfosize = 0;
 
         j = (pm_stat->pmod_info->pseq_info+i)->seq_hdr.tracks;
+        ASSERT(j <= 1);
         while(j--)
         {
             readrequest = sizeof(scratch_trk_hdr);
-            readresult = module_read(&scratch_trk_hdr,readrequest,fp_wmd_file);
+            readresult = module_os_read(&scratch_trk_hdr,readrequest,fp_wmd_file);
             if(readrequest!=readresult)
             {
                 err(wess_FREAD);
@@ -685,8 +692,9 @@ int wess_load_module (char *wmd_filename,
             }
 
             loadit = 0;
-            if((scratch_trk_hdr.voices_type == NoSound_ID) ||
-            (scratch_trk_hdr.voices_type == GENERIC_ID))
+            //if ((scratch_trk_hdr.voices_type == NoSound_ID) ||
+            //(scratch_trk_hdr.voices_type == GENERIC_ID))
+            if (1)
             {
                 loadit = 1;
             } else {
@@ -717,6 +725,11 @@ int wess_load_module (char *wmd_filename,
                     trkinfosize += trkinfosize & 2;
                 #endif
 
+                pm_stat->pmod_info->pseq_info[i].ptrk_info = (track_data*)pmem;
+                memcpy(&pm_stat->pmod_info->pseq_info[i].ptrk_info->trk_hdr, &scratch_trk_hdr, sizeof(scratch_trk_hdr));
+                ASSERT(pm_stat->pmod_info->pseq_info[i].ptrk_info->trk_hdr.voices_type == 1);
+                pmem += sizeof(*pm_stat->pmod_info->pseq_info->ptrk_info);
+
 
                 if(scratch_trk_hdr.voices_max>max_voices_intrk)
                 {
@@ -731,7 +744,7 @@ int wess_load_module (char *wmd_filename,
                 tracks_toload++;
             }
 
-            if(module_seek(fp_wmd_file,
+            if(module_os_seek(fp_wmd_file,
                    (scratch_trk_hdr.labellist_count*sizeof(long)) +
                    scratch_trk_hdr.data_size,
                    SEEK_CUR))
@@ -760,6 +773,11 @@ int wess_load_module (char *wmd_filename,
                 trkinfosize += trkinfosize & 2;
             #endif
 
+        }
+
+        if (tracks_toload)
+        {
+            ASSERT(pm_stat->pmod_info->pseq_info->ptrk_info);
         }
 
         (pm_stat->pmod_info->pseq_info+i)->trkstoload = tracks_toload;
@@ -851,7 +869,7 @@ int wess_load_module (char *wmd_filename,
     /* load the drivers here */
 
     /* initialize the loaded drivers and SeqEngine */
-
+#if 0 // TODO wess
     CmdFuncArr[NoSound_ID][DriverInit]((track_status *)pm_stat);
 
     for(i=0;i<pm_stat->patch_types_loaded;i++)
@@ -863,8 +881,8 @@ int wess_load_module (char *wmd_filename,
             CmdFuncArr[(pm_stat->ppat_info+i)->hw_tl_list.hardware_ID][DriverInit]((track_status *)pm_stat);
         }
     }
-
-    module_close(fp_wmd_file);
+#endif
+    module_os_close(fp_wmd_file);
 
     max_seq_num = pm_stat->pmod_info->mod_hdr.sequences;
 
@@ -876,10 +894,9 @@ int wess_load_module (char *wmd_filename,
     #endif
     wmd_end = pmem;
     module_loaded = 1;
-    SeqOn = 1;
+    //SeqOn = 1;
 
     return (1);
-#endif
 }
 
 void filltrackstat(void *ptk_stat, void *ptk_info, void *attr)
@@ -972,7 +989,7 @@ void filltrackstat(void *ptk_stat, void *ptk_info, void *attr)
 #endif
 }
 
-void assigntrackstat(void *ptk_stat, void *ptk_info)
+void assigntrackstat(track_status *ptk_stat, track_data *ptk_info)
 {
 #ifndef BLOCK_SOUND_WESS	
 
@@ -990,13 +1007,19 @@ void assigntrackstat(void *ptk_stat, void *ptk_info)
     */
     /*------------------------------------------------------------------*/
 
-int wess_seq_structrig (void *psq_info,
+extern BYTE lcd_buf[512 * 1024];
+
+extern patches_header *lcd_ppat_data_patches;//L800758F8
+extern patchmaps_header *lcd_ppat_data_patchmaps;//L800758FC
+extern patchinfo_header *lcd_ppat_data_patchinfo;//L80075900
+
+int wess_seq_structrig (sequence_data *psq_info,
                         int seq_num,
                         int seq_type,
                         enum HandleFlag gethandle,
                         void *attr)
 {
-#ifndef BLOCK_SOUND_WESS	
+//#ifndef BLOCK_SOUND_WESS	
 
     char i,j,limit;
     short n;
@@ -1005,11 +1028,26 @@ int wess_seq_structrig (void *psq_info,
     sequence_status *psq_stat;
     track_data *ptk_info;
     track_status *ptk_stat;
+    sint32 patch;
+    uint8 *data;
+    sint32 pos;
+    patchmaps_header *map;
 
     if(!Is_Seq_Num_Valid(seq_num))
     {
         return (0);
     }
+
+    patch = lcd_ppat_data_patches[psq_info->ptrk_info->trk_hdr.initpatchnum].patchmap_idx;
+    map = lcd_ppat_data_patchmaps + patch;
+    pos = lcd_ppat_data_patchinfo[map->sample_id].sample_pos;
+
+    if (pos == 0)
+        return 0;
+
+    data = (uint8*)lcd_buf + pos;// +32;
+    sample_play(data, (map->root_key << 8) | map->fine_adj, map->volume, map->pan);
+    return 0;
 
     /* runs trigger function and update status structures for api */
 
@@ -1022,23 +1060,22 @@ int wess_seq_structrig (void *psq_info,
     */
 
 //    _disable();
-    SeqOn = 0;
+//    SeqOn = 0;
 
 
     /* find an open sequence structure */
 
     limit = pm_stat->pmod_info->mod_hdr.seq_work_areas;
-
     for(i=0;i<limit;i++)
     {
-        if(!(pm_stat->pseqstattbl+i)->active)
+        //if(!(pm_stat->pseqstattbl+i)->active)
         {
             break;
         }
     }
     if(i==limit)
     {
-        SeqOn = 1;
+//        SeqOn = 1;
 //        _enable();
         return (0); /* no sequence work area available */
     } else {
@@ -1059,7 +1096,6 @@ int wess_seq_structrig (void *psq_info,
         pdest = psq_stat->ptrk_indxs;
         for(j=0;j<limit;j++)
         {
-            if(!(pm_stat->ptrkstattbl+j)->active)
             {
                 ptk_stat = pm_stat->ptrkstattbl+j;  /* pointer math */
                 ptk_info = psq_info->ptrk_info+tracksfilled;
@@ -1068,18 +1104,6 @@ int wess_seq_structrig (void *psq_info,
 
                 filltrackstat(ptk_stat, ptk_info, attr);
                 assigntrackstat(ptk_stat, ptk_info);
-
-                if(gethandle)
-                {
-                    ptk_stat->handled = 1;
-                    ptk_stat->stopped = 1;
-                } else {
-                    ptk_stat->handled = 0;
-                    ptk_stat->stopped = 0;
-                    psq_stat->tracks_playing++;
-                }
-                ptk_stat->active = 1;
-
 
                 psq_stat->tracks_active++;
                 pm_stat->trks_active++;
@@ -1096,18 +1120,16 @@ int wess_seq_structrig (void *psq_info,
             psq_stat->seq_type = seq_type;
             if(gethandle)
             {
-                psq_stat->handle = 1;
                 psq_stat->playmode = SEQ_STATE_STOPPED;
             } else {
-                psq_stat->handle = 0;
                 psq_stat->playmode = SEQ_STATE_PLAYING;
             }
             psq_stat->volume = 128;
             psq_stat->pan = 64;
-            psq_stat->active = 1;
+            //psq_stat->active = 1;
             pm_stat->seqs_active++;
         }
-        SeqOn = 1;
+//        SeqOn = 1;
 //        _enable();
         if(tracksfilled)
         {
@@ -1116,50 +1138,38 @@ int wess_seq_structrig (void *psq_info,
             return (0);
         }
     }
-#endif
+//#endif
 }
 
 void wess_seq_trigger_type (int seq_num, int seq_type)
 {
-#ifndef BLOCK_SOUND_WESS	
-
     sequence_data *psq_info;
 
     psq_info = pm_stat->pmod_info->pseq_info+seq_num; /* pointer math */
 
     wess_seq_structrig (psq_info, seq_num, seq_type, NoHandle, NULL);
-#endif
 }
 
 void wess_seq_trigger_type_special (int              seq_num,
                                     int              seq_type,
-                                    void *attr)
+                                    TriggerPlayAttr *attr)
 {
-#ifndef BLOCK_SOUND_WESS	
-
     sequence_data *psq_info;
 
     psq_info = pm_stat->pmod_info->pseq_info+seq_num; /* pointer math */
 
     wess_seq_structrig (psq_info, seq_num, seq_type, NoHandle, attr);
-#endif
 }
 
 void wess_seq_trigger (int seq_num)
 {
-#ifndef BLOCK_SOUND_WESS	
-
     wess_seq_trigger_type (seq_num, 0);
-#endif
 }
 
 void wess_seq_trigger_special (int              seq_num,
-                               void *attr)
+                               TriggerPlayAttr *attr)
 {
-#ifndef BLOCK_SOUND_WESS	
-
     wess_seq_trigger_type_special (seq_num, 0, attr);
-#endif
 }
 
 
@@ -1201,6 +1211,8 @@ int wess_seq_status (int sequence_number)
     }
 
     return(status);
+#else
+    return 0;
 #endif
 }
 
@@ -1371,6 +1383,7 @@ void wess_seq_stoptype (int type_number)
 
 void wess_seq_stopall (void)
 {
+    sample_stopall();
 #ifndef BLOCK_SOUND_WESS	
 
     char nt,na;
@@ -1565,7 +1578,7 @@ void wess_seq_restart (int sequence_number)
 #endif
 }
 
-void wess_seq_pauseall (enum MuteFlag mflag)
+void wess_seq_pauseall (enum MuteFlag mflag, NoteState *pns)
 {
 #ifndef BLOCK_SOUND_WESS	
 
@@ -1622,7 +1635,7 @@ void wess_seq_pauseall (enum MuteFlag mflag)
 #endif
 }
 
-void wess_seq_restartall (void)
+void wess_seq_restartall (NoteState *pns)
 {
 #ifndef BLOCK_SOUND_WESS	
 
@@ -1713,6 +1726,8 @@ void *gethandleseq(int handle)
         }
     }
     return(NULL);
+#else
+    return(NULL);
 #endif
 }
 
@@ -1738,6 +1753,8 @@ void *gethandletrk(int handle, int track)
             }
         }
     }
+    return(NULL);
+#else
     return(NULL);
 #endif
 }
@@ -1843,6 +1860,8 @@ int wess_master_vol_get (int sound_driver)
     }
 
     return i;
+#else
+    return 0;
 #endif
 }
 
@@ -1875,9 +1894,10 @@ void wess_master_vol_set (int sound_driver, int volume_parm)
 
 void * wess_get_master_status (void)
 {
-#ifndef BLOCK_SOUND_WESS	
-
+#ifndef BLOCK_SOUND_WESS
     return pm_stat;
+#else
+    return NULL;
 #endif
 }
 

@@ -14,7 +14,6 @@
 ; l20: group
     ; section   .bkgddata_l20
 
-    include win95.i  ;: mkszstry.s
     include mkchar.i
     include mkbkgd.i
 
@@ -22,10 +21,10 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _dlists_buyin
-    EXTERN  _no_scroll
+    EXTRN  _dlists_buyin:DWORD
+    EXTRN  _no_scroll:DWORD
 
-    BEGIN_DATA
+    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
 ;**         PALETTES
@@ -42,7 +41,7 @@
 ;**      MODULE DATA  STORY Sub Zero
 ;*********************************
     ALIGN 4
-    include .\attract\story\szstory\subrobo.mod
+    include attract\story\szstory\subrobo.mod
 
     ALIGN 4
     PUBLIC _storysz_module
@@ -65,5 +64,5 @@ _storysz_module:
 
 
 
-    END_DATA
+    _DATA ENDS
     end

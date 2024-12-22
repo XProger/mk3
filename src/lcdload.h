@@ -21,6 +21,4 @@ extern int wess_dig_lcd_loader_init(void *input_pm_stat);
 
 extern void wess_dig_set_sample_position(int samplenum, char *samplepos);
 
-extern int wess_dig_lcd_load(char *lcdfilename,void *memptr,SampleBlock *sampblk, int override);
-
 

@@ -14,7 +14,7 @@
 	include overlay.i
 	
 	BEGIN_OVERLAY
-	include bkgd\BELL\multi.TPGSUFF
+	include bkgd\BELL\multi.TPG
 	END_OVERLAY
 	end
 

@@ -9,7 +9,6 @@
 ; Mortal Kombat III shao kahn ending
 ;******************************************************************************/
 
-    include win95.i  ;: mkstry2.s
     include mkchar.i
     include mkbkgd.i
 
@@ -17,11 +16,11 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _dlists_buyin
-    EXTERN  _no_scroll
-    EXTERN  _skdie_calla
+    EXTRN  _dlists_buyin:DWORD
+    EXTRN  _no_scroll:DWORD
+    EXTRN  _skdie_calla:DWORD
 
-    BEGIN_DATA
+    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
 ;**         PALETTES
@@ -163,7 +162,7 @@ _SSTORM11_TPG:
 ;**      MODULE SK END1
 ;*********************************
     ALIGN 4
-    include .\bkgd\shao\mkshao1.mod
+    include bkgd\shao\mkshao1.mod
 
     ALIGN 4
     PUBLIC _skdie1_module
@@ -202,7 +201,7 @@ _skdie1_module:
 ;**      MODULE DATA SK END2
 ;*********************************
     ALIGN 4
-;   include .\bkgd\shao\mkshao2.mod
+;   include bkgd\shao\mkshao2.mod
 
     ALIGN 4
     PUBLIC _skdie2_module
@@ -266,7 +265,7 @@ portal_scroll:
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\bkgd\shao\shaodie.mod
+    include bkgd\shao\shaodie.mod
 
     ALIGN 4
     PUBLIC _skdiepit_module
@@ -320,5 +319,5 @@ dlists_pit:
     DD  _objlst2,_worldtlx + 16/8
     DD  0
 
-    END_DATA
+    _DATA ENDS
     end

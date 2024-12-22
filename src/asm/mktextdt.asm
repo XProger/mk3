@@ -10,13 +10,12 @@
 ; Mortal Kombat III Text Data
 ;******************************************************************************/
 
-	include win95.i
 	include mkchar.i
 	include mkbkgd.i
 
 
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 ;
 ; KEEP PALETTE FROM BEING NTSC CORRECTED, MAKES THIS LOOK UGLY IF IT IS
 ;
@@ -208,7 +207,8 @@ _pf_7point:
 	db	0
 
 	ALIGN 4
-PUBLABEL _pf_7point_soff
+public _pf_7point_soff
+_pf_7point_soff:
 	DW FONT7N,2,0,0
 	DD  _WHITE_p
 	DW STRCNRMO_SCR,0
@@ -741,5 +741,5 @@ PUBLIC _txt_brian
 _txt_brian:
 	db	"BRIAN GLYNN",13,"AS",13,"SHAO KAHN",0
 
-	END_DATA
+	_DATA ENDS
 	end

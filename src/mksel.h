@@ -67,7 +67,7 @@ void player_select(void);
 void player_joinin(void);
 void psel6(void);
 void create_cursor_procs(void);
-__inline void force_psel_choice(WORD);
+void force_psel_choice(WORD);
 void box_flip_proc(void);
 void p1_select(void);
 void p2_select(void);

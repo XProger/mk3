@@ -120,21 +120,21 @@ sk_ray1 equ 30
 sk_ray2 equ 31
 sk_ray3 equ 32
 
-ifndef OVERLAY_SYMBOLS
+;ifndef OVERLAY_SYMBOLS
 
 ;PERM PALETTE
-	EXTERN	_SCORE_P
-	EXTERN	_bpal_black_P
-;	EXTERN	_bpal_red_P
-;	EXTERN	_bpal_blue_P
-	EXTERN	_bpal_white_P
-	EXTERN	_bpal_flash1_P
-	EXTERN	_bpal_flash2_P
-	EXTERN	_bpal_flash3_P
+	EXTRN	_SCORE_P:DWORD
+	EXTRN	_bpal_black_P:DWORD
+;	EXTRN	_bpal_red_P:DWORD
+;	EXTRN	_bpal_blue_P:DWORD
+	EXTRN	_bpal_white_P:DWORD
+	EXTRN	_bpal_flash1_P:DWORD
+	EXTRN	_bpal_flash2_P:DWORD
+	EXTRN	_bpal_flash3_P:DWORD
 
-	EXTERN	_WHITE_p
-;	EXTERN	_RED_p
-	EXTERN	_BLACK_p
+	EXTRN	_WHITE_p:DWORD
+;	EXTRN	_RED_p:DWORD
+	EXTRN	_BLACK_p:DWORD
 
 
-endif ; OVERLAY_SYMBOLS
+;endif ; OVERLAY_SYMBOLS

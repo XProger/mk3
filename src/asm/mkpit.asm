@@ -11,28 +11,27 @@
 
      
 
- 	include win95.i  ;: mkpit.s
     include mkchar.i
     include mkbkgd.i
 
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _calla_pit
+    EXTRN  _calla_pit:DWORD
 
 ;*********************************
 ;**         PALETTES
 ;*********************************
 
-    EXTERN _MKTHRONE_CLT
-    EXTERN  _BGHD3_P
-    EXTERN _BLDXPD_P
-    EXTERN  _BODY_P
-    EXTERN  _CAGE_P
-    EXTERN  _GBODY_P
-    EXTERN  _SAW_P
+    EXTRN _MKTHRONE_CLT:DWORD
+    EXTRN  _BGHD3_P:DWORD
+    EXTRN _BLDXPD_P:DWORD
+    EXTRN  _BODY_P:DWORD
+    EXTRN  _CAGE_P:DWORD
+    EXTRN  _GBODY_P:DWORD
+    EXTRN  _SAW_P:DWORD
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
 ;**         ANIMATIONS          **
@@ -863,5 +862,5 @@ dlists_pit:
     ALIGN 4
 
 
-    END_DATA
+    _DATA ENDS
     end

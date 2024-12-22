@@ -1,6 +1,4 @@
 
-include win95.i
-
 ;******************************************************************************
 ; File: mkbrig.s
 ;
@@ -16,7 +14,7 @@ include win95.i
 ;l4 group:
 ;   section .bkgddata_l4
 
-    BEGIN_DATA
+    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 include mkchar.i
 include mkbkgd.i
@@ -24,16 +22,16 @@ include mkbkgd.i
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _bridge_calla
+    EXTRN  _bridge_calla:DWORD
 
 ;*********************************
 ;**         PALETTES
 ;*********************************
     ALIGN 4
 ;   include palsrc\brigpal.mas
-    EXTERN _MKBRIDGE_CLT
-    EXTERN _PAPER_P
-    EXTERN _BRGRD_P
+    EXTRN _MKBRIDGE_CLT:DWORD
+    EXTRN _PAPER_P:DWORD
+    EXTRN _BRGRD_P:DWORD
 
 ;*********************************
 ;**         ANIMATIONS          **
@@ -449,5 +447,5 @@ dlists_bridge:
     ALIGN 4
 FL_BRIDG:
     include bkgd\floors\bridge\brgroad.asm
-    END_DATA
+    _DATA ENDS
     end

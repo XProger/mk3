@@ -1565,7 +1565,7 @@ WORD illegal_button_check(OBJECT *obj,WORD p1_legal,WORD p2_legal)
 }
 
 /******************************************************************************
- Function: __inline WORD buttons_in_a2(OBJECT *obj)
+ Function: WORD buttons_in_a2(OBJECT *obj)
 
  By: David Schwartz
 
@@ -1577,7 +1577,7 @@ WORD illegal_button_check(OBJECT *obj,WORD p1_legal,WORD p2_legal)
 
  Description:	get correct buttons being pushed
 ******************************************************************************/
-__inline WORD buttons_in_a2(OBJECT *obj)
+WORD buttons_in_a2(OBJECT *obj)
 {
 	if (obj==p1_obj)
 		return(swcurr.u.p1pad & P1_BUTTON_MASK);
@@ -2292,17 +2292,17 @@ AS2:
 		}
 	}
 
-AS5:
+//AS5:
 		if ((--framecnt)==0)									// no hit, count this pass
 		{
-AS7:
+//AS7:
 			GET_LONG(current_proc->pa9)++;						// 2nd part of animation
 			current_proc->pdata.p_store4=NULL;					// dornes -> dont try to kick again
 			flight_loop(obj);
 			return(SYSTEM_CARRY_CLR);
 		}
 
-AS3:
+//AS3:
 		if (obj->oyvel.pos<0)								// head upwards = loop
 			goto AS2;
 
@@ -2329,7 +2329,7 @@ AS3:
 
  Description:	pause a dude in the air for "sleep" ticks
 ******************************************************************************/
-__inline void mid_air_pause(OBJECT *obj,WORD sleep)
+void mid_air_pause(OBJECT *obj,WORD sleep)
 {
 	stop_me(obj);
 	process_sleep(sleep);
@@ -2460,7 +2460,7 @@ void flight_call(OBJECT *obj,long initx,long inity,long gravity,short anispeed,l
 
  Description:	left or right velocity
 ******************************************************************************/
-__inline void away_x_vel(PROCESS *proc,OBJECT *obj,long initx)
+void away_x_vel(PROCESS *proc,OBJECT *obj,long initx)
 {
 	if (is_he_right(proc)==SYSTEM_CARRY_SET)
 		set_x_vel(obj,-initx);
@@ -2482,7 +2482,7 @@ __inline void away_x_vel(PROCESS *proc,OBJECT *obj,long initx)
 
  Description:	left or right velocity
 ******************************************************************************/
-__inline void towards_x_vel(PROCESS *proc,OBJECT *obj,long initx)
+void towards_x_vel(PROCESS *proc,OBJECT *obj,long initx)
 {
 	if (is_he_right(proc)==SYSTEM_CARRY_CLR)
 		set_x_vel(obj,-initx);
@@ -2761,7 +2761,7 @@ WORD stick_look_lr(WORD p1_legal,WORD p2_legal,WORD *scom)
 
  Description:	returns the previous button/time entry in the past in que
 ******************************************************************************/
-__inline LONG previous_q_entry(LONG *qindex,LONG *quebase)
+LONG previous_q_entry(LONG *qindex,LONG *quebase)
 {
 	*qindex=*qindex-1;
 
@@ -2784,7 +2784,7 @@ __inline LONG previous_q_entry(LONG *qindex,LONG *quebase)
 
  Description:	gets next pointer/index into button close queue
 ******************************************************************************/
-__inline LONG get_bcq_next_pointer(LONG **quebase)
+LONG get_bcq_next_pointer(LONG **quebase)
 {
 	*quebase=(current_proc->pa8==p1_obj) ? p1_bcq:p2_bcq;
  	return(**quebase);
@@ -2803,7 +2803,7 @@ __inline LONG get_bcq_next_pointer(LONG **quebase)
 
  Description:	gets next pointer/index into joystick close queue
 ******************************************************************************/
-__inline LONG get_jcq_next_pointer(LONG **quebase)
+LONG get_jcq_next_pointer(LONG **quebase)
 {
 	*quebase=(current_proc->pa8==p1_obj) ? p1_jcq:p2_jcq;
  	return(**quebase);
@@ -2897,7 +2897,6 @@ void shang_morph(WORD pa9)
 {
 	OBJECT *obj=current_proc->pa8;
 	OBJECT *other;
-	WORD ta4;
 
 	init_special_act(ACT_MORPH,obj);
 	stop_me(obj);
@@ -3759,8 +3758,6 @@ void do_mercy(void)
 extern SMOVE sm_home_codes[];
 void home_code_que(WORD swoffset,LONG *b_queue)
 {
-	SMOVE *pa14;
-
 	switch_queue(swoffset,b_queue);
 
 	home_code_check(0,sm_home_codes);		// check player 1 for codes
@@ -3795,7 +3792,7 @@ void home_code_check(WORD ptype,SMOVE *pa14)
 
 WORD home_code_eval(WORD ptype,WORD p_legal,WORD *scom)
 {
-	WORD time,results,swstate,tickv;
+	WORD time,swstate,tickv;
 	LONG *que;
 	LONG queind,prevval=0;
 

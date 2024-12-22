@@ -7,7 +7,6 @@
 
  Mortal Kombat III Main Game Flow Routines
 ******************************************************************************/
-#include <win_port.h>
 
 /* INCLUDES */
 #include "system.h"
@@ -85,7 +84,7 @@ HSCORE factory_initials[]=
 	{"PKK",4}, 			// 14
 	{"DAP",3} 			// 15
 };
-
+/* TODO highscores
 void ReadHighScores(int fileno)
 {
 	read(fileno,factory_initials,sizeof(factory_initials));
@@ -95,7 +94,7 @@ void WriteHighScores(int fileno)
 {
 	write(fileno,factory_initials,sizeof(factory_initials));
 }
-
+*/
 /******************************************************************************
  Function: void start_entry(WORD *pstate,WORD poffset)
 
@@ -146,8 +145,7 @@ void start_entry(WORD *pstate,WORD poffset)
 				This is where we hooked in the option stuff
 			*/
 		 
-		    DoSoundBlockClear(8);
-		    close_kludgeflic();
+		    //DoSoundBlockClear(8);
    		    wess_seq_stop(TUNE_GAMEOVER);
 			opt_main();
 
@@ -302,7 +300,7 @@ void start_a_game(WORD *pstate,WORD poffset)
 		join_in_during_psel(pstate);
 	}
 
-GAME4:
+//GAME4:
 	gstate=GS_PSEL;						/* game state = player select mode */
 	*pstate_tmp=PS_PSEL;
 
@@ -353,7 +351,7 @@ void round_loop(void)
 		}
 	}
 
-PLAY2:
+//PLAY2:
 	/* play 1 round */
 	f_play3=1;
 
@@ -387,7 +385,7 @@ void play3(void)
 			set_winner_status();
 		}
 	}
-PLAY7:
+//PLAY7:
 	f_thatsall=1;								/* flag: enough fighting already */
 	bonus_count();
 
@@ -620,7 +618,7 @@ void game_init(void)
 
  Description:	Initialize variables for players 1 & 2
 ******************************************************************************/
-__inline void init_player_variables(void)
+void init_player_variables(void)
 {
 
 	p1_matchw=p2_matchw=0;
@@ -746,7 +744,7 @@ WORD play_1_round(void)
 		do_round_jsrps();
 	}
 
-PLAY1A:
+//PLAY1A:
 	f_sync=0;
 	CREATE(PID_FX,round_intro_fx);
 	process_sleep(1);
@@ -761,12 +759,12 @@ PLAY1A:
 	while ( f_sync==0 )
 		process_sleep(1);
 
-SKIP_INTRO:
+//SKIP_INTRO:
 #if MK_EJBBUG
 	DISPLAY_ON;
 #endif
 
-POST_SEC_TRASH:
+//POST_SEC_TRASH:
 
 	/* cheat code */
 	if (f_nopower)
@@ -793,18 +791,18 @@ WORD master_mercy_entry(void)
 
 	while (TRUE)
 	{
-CLOCK3:
+//CLOCK3:
 		update_clock_ones(entry_12,clk_ones);
 
 		if (clk_tens<2)
 			tsound(0x17);							/* tick sound */
-CLOCK5:
+//CLOCK5:
 		if (clk_ones+clk_tens!=0)
 		{
 			(LONG)current_proc->pa8=CLOCK_SPEED;					/* clock speed counter */
 			do
 			{
-CLOCK4:
+//CLOCK4:
 				process_sleep(3);							/* sleep */
 
 				if (p1_bar==0 || p2_bar==0)
@@ -1266,7 +1264,7 @@ void print_round_num(void)
 	//	triple_sound(round_num+0x10);		// speech: ROUND #
 
 	lm_printf_p1(pf_round_num,round_num);
-
+    play_generic_stream(triple_sndtab[0x11+round_num-1]);
 #if 0
 #if _CD_VERSION_==1
 		while (psxcd_seeking_for_play() )
@@ -1442,7 +1440,7 @@ void zero_round_init_longs(void)
 
  Description:	Determines number of human players in game
 ******************************************************************************/
-__inline WORD count_active_players(void)
+WORD count_active_players(void)
 {
 	WORD i=0;
 
@@ -1474,7 +1472,6 @@ WORD set_drone_ochar(void)
 {
 	WORD *pchar;
 	WORD ta0;
-	WORD i;
 
 	pchar=drone_char_point_a6();
 	ta0=current_drone_a0();
@@ -1774,8 +1771,6 @@ void loser_in_buyin(void)
 char txt_times_up[]="TIME IS UP";
 void print_timeout_msg(void)
 {
-	PROCESS *ptemp;
-
 	send_code_a3(0);				// stop music
 
 	//send_code_a3(ST_SZ_ICE_UP);			// gong
@@ -1973,7 +1968,7 @@ void diff_adjust(void)
 
  Description:	get delta adjustment
 ******************************************************************************/
-__inline short get_adj_diff_word(short *difftbl)
+short get_adj_diff_word(short *difftbl)
 {
 	return(*(difftbl+get_adj_diff()));
 }

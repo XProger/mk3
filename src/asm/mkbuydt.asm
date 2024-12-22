@@ -9,22 +9,21 @@
 ; Mortal Kombat III Mortal Kombat Buyin Screen
 ;******************************************************************************/
 
-    include win95.i  ;: mkbuybt.s
     include mkchar.i
     include mkbkgd.i
 
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _dlists_buyin
-    EXTERN  _no_scroll
+    EXTRN  _dlists_buyin:DWORD
+    EXTRN  _no_scroll:DWORD
 
 ;*********************************
 ;**         PALETTES
 ;*********************************
-    EXTERN _mkbuyin_CLT
+    EXTRN _mkbuyin_CLT:DWORD
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
 ;**         ANIMATIONS          **
@@ -67,5 +66,5 @@ _buyin_module:
     DD  FORCE_EXIT
     DD  0
 
-    END_DATA
+    _DATA ENDS
     end

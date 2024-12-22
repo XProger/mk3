@@ -37,6 +37,10 @@
 #include "valloc.h"
 #include "psxspu.h"
 
+#include "psxsnd.h"
+#include "mkfade.h"
+#include "mkreact.h"
+
 JUMPTBL ochar_animalities[]=
 {
 	kano_spider,            // 0
@@ -95,7 +99,7 @@ void animality_start_pause(void)
 #if _CD_VERSION_ == 1
 	while ( psxcd_async_on() )
 		process_sleep(1);                               // what for async load to complete
-	module_os_close(module_int);                    // make sure to close async file
+	module_os_close(&module_int);                    // make sure to close async file
 #endif
 
 	/* load animality sound data */

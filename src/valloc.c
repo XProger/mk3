@@ -456,7 +456,6 @@ NOTE: if there is not enough cache entries, function will TRAP!
 WORD alloc_vram_mem(void *img,OHEADER *tinfo,WORD ventry)
 {
 	WORD i=0;
-	WORD size;
 	WORD vx,vy;
 	ADDRESS *vptr;
 	VRAMMEM *vmem;
@@ -485,7 +484,7 @@ WORD alloc_vram_mem(void *img,OHEADER *tinfo,WORD ventry)
 		}
 		else i++;
 	}
-
+    ASSERT(vfind != VCACHE_FAILED);
 	/* no entry found */
 	if (vfind==VCACHE_FAILED)
 		return(VCACHE_FAILED);
@@ -554,7 +553,6 @@ void dealloc_vram_mem(WORD vcache_entry)
 {
 	VRAMMEM *vmem;
 	OHEADER *vhead;
-	WORD size;
 
 	if (vcache_entry==VCACHE_FAILED)				// only dealloc inited stuff
 		return;

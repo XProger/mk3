@@ -9,22 +9,21 @@
 ; Mortal Kombat III Temple Module
 ;******************************************************************************/
 
- 	include win95.i  ;: mktemp.s
     include mkchar.i
     include mkbkgd.i
 
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _temple_calla
+    EXTRN  _temple_calla:DWORD
 
-    EXTERN _MKTEMP2x_CLT
-    EXTERN _WIKS_P
-    EXTERN _SKFIRE_P
-    EXTERN _RCANDLE_P
-    EXTERN _templfl_p
+    EXTRN _MKTEMP2x_CLT:DWORD
+    EXTRN _WIKS_P:DWORD
+    EXTRN _SKFIRE_P:DWORD
+    EXTRN _RCANDLE_P:DWORD
+    EXTRN _templfl_p:DWORD
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
 ;**         ANIMATIONS          **
@@ -137,7 +136,7 @@ _KANDLE1_TPG:
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\bkgd\temple\mktemple.mod
+    include bkgd\temple\mktemple.mod
 
     ALIGN 4
     PUBLIC _temple_module
@@ -212,8 +211,8 @@ dlists_temple:
 ;*********************************
     ALIGN 4
 FL_TEMP:
-    include .\bkgd\floors\temple\tempfl.asm
+    include bkgd\floors\temple\tempfl.asm
 
 
-    END_DATA
+    _DATA ENDS
     end

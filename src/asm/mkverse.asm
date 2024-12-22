@@ -1,5 +1,4 @@
 ;******************************************************************************
- include win95.i  ;: mkverse.s
 ;
 ; By: David Schwartz
 ;
@@ -10,23 +9,20 @@
 ; Mortal Kombat III Mortal Kombat Versus Module
 ;******************************************************************************/
 
-     
-
-    include win95.i
     include mkchar.i
     include mkbkgd.i
 
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN _no_scroll
-    EXTERN _dlists_bogus
+    EXTRN _no_scroll:DWORD
+    EXTRN _dlists_bogus:DWORD
 
 ;*********************************
-;**         PALETTES                                **
+;**         PALETTES            **
 ;*********************************
 
-    BEGIN_DATA
+    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
     ;CNOP 0,4
     include palsrc\mkvspal.mas
@@ -408,5 +404,5 @@ _vs_module:
     include attract\vs\mkbgvs.psi
 ;**********************************************************************
 
-    END_DATA
+    _DATA ENDS
     end

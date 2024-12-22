@@ -34,6 +34,8 @@
 #include "valloc.h"
 #include "mkdrone.h"
 
+#include "mkslam.h"
+
 
 JUMPTBL projectile_jumps [] =
 {
@@ -165,7 +167,7 @@ void mot_zap_call(void)
 ******************************************************************************/
 int kludge_death_count = 0;
 int kludge_smoke_spear = 0;
-int kludge_obj;
+OBJECT *kludge_obj;
 int kludge_obj_pos;
 void do_proj_smoke_spear(void)
 {
@@ -714,7 +716,6 @@ void lia_forward_proc(void)
 void do_proj_sz_zap(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	PROCESS *pa0;
 
 	zap_init(ZINIT_SPEC_ACT,ACT_FORWARD_ICE,0,obj);
 
@@ -1071,7 +1072,6 @@ void make_lineup_explode(OBJECT *pa8,short pa11x,short pa11y)
 void do_proj_sg_zap(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	void *ta9;
 
 	zap_init(ZINIT_SPEC_ACT,ACT_SG_ZAP,0,obj);
 
@@ -1428,8 +1428,6 @@ long get_bomb_vel(void)
 ******************************************************************************/
 void do_proj_robo_zap2(void)
 {
-	PROCESS *ptemp;
-
 	zap_init(ZINIT_SPEC_ACT,ACT_ROBO_ZAP2,0,current_proc->pa8);
 
 	local_ochar_sound(0x0c);				// target sound
@@ -1472,9 +1470,7 @@ void do_proj_robo_zap(void)
 ******************************************************************************/
 void rzap3(FUNC routine)
 {
-	void *ta9;
 	OBJECT *obj=current_proc->pa8;
-	OBJECT *onet;
 
 	robo_open_chest_fast(obj);
 
@@ -1577,7 +1573,6 @@ void rocket1_flight_call(void)
 ******************************************************************************/
 void rocket2_proc(void)
 {
-	PROCESS *ptemp;
 	OBJECT *obj=current_proc->pa8;
 	OBJECT *objtarget;
 	void *ta9;
@@ -2644,7 +2639,7 @@ void do_proj_summon(void)
 
  Description:	stuff other info into process
 ******************************************************************************/
-__inline void stuff_others_a0(PROCESS *pa0)
+void stuff_others_a0(PROCESS *pa0)
 {
 	pa0->pdata.p_otherguy=current_proc->pdata.p_otherguy;
 	pa0->pdata.p_otherproc=current_proc->pdata.p_otherproc;
@@ -4294,7 +4289,7 @@ void setup_proj_obj(OBJECT *obj)
 
  Description:	inform i am a dead duck
 ******************************************************************************/
-__inline void i_am_a_sitting_duck(void)
+void i_am_a_sitting_duck(void)
 {
 	current_proc->pdata.p_action=ACT_PROJ_SD;
 	return;
@@ -4339,8 +4334,6 @@ WORD proj_strike_check(OBJECT *obj,WORD strkoff)
 ******************************************************************************/
 WORD proj_onscreen_test(OBJECT *obj)
 {
-	int pt;
-
 	if (obj->oflags2 & M_MULTIPART)
 	{
 		/* multipart object */

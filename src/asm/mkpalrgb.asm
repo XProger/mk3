@@ -8,13 +8,12 @@
 ; Mortal Kombat III RGB Palettes
 ;******************************************************************************/
 
-	include win95.i
 	include mkpalrpt.i
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
     include palsrc\imgpal.rgb
     include palsrc\mkbkpal.rgb
 
-	END_DATA
+	_DATA ENDS
 	end

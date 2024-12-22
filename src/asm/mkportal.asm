@@ -11,14 +11,13 @@
 
      
 
- 	include win95.i  ;: mkportal.s
     include mkchar.i
     include mkbkgd.i
 
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _mk3_calla
+    EXTRN  _mk3_calla:DWORD
 
 ;*********************************
 ;**         PALETTES
@@ -28,13 +27,13 @@
 
     ;ALIGN 4
 ;   include palsrc\portpal.mas
-    EXTERN _MKHIDDEN_CLT
-    EXTERN _WARP_P
+    EXTRN _MKHIDDEN_CLT:DWORD
+    EXTRN _WARP_P:DWORD
 
 ;*********************************
 ;**         ANIMATIONS          **
 ;*********************************
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
     ALIGN 4
     PUBLIC _portal_anims
 _portal_anims:
@@ -173,7 +172,7 @@ _PORTAL17_TPG:
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\bkgd\hidden\mkhidden.mod
+    include bkgd\hidden\mkhidden.mod
 
     ALIGN 4
     PUBLIC _portal_module
@@ -227,5 +226,5 @@ dlists_portal:
     ALIGN 4
 
 
-    END_DATA
+    _DATA ENDS
     end

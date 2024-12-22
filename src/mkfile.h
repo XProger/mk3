@@ -24,7 +24,7 @@
 #if _CD_VERSION_ == 1
 typedef PsxCd_File File_IO_Struct;
 #else
-typedef int File_IO_Struct;
+typedef FILE* File_IO_Struct;
 #endif
 
 typedef struct ovl
@@ -157,11 +157,12 @@ __EXTERN__ void *player_heap_ptr;		// remember what my heap ptr was before fatal
 int LoadBinToVram(char *path,int x,int y); // by peter k.
 
 int module_io_init(void);
-File_IO_Struct *module_os_open(char *filename);
+File_IO_Struct *module_os_open(const char *filename);
 int module_os_read(void *destptr,int readbytes,File_IO_Struct *fileptr);
 int module_os_seek(File_IO_Struct *fileptr,int seekpos,int seekmode);
 int module_os_size(File_IO_Struct *fileptr);
-//int module_os_close(File_IO_Struct *fileptr);
+int module_os_tell(File_IO_Struct *fileptr);
+int module_os_close(File_IO_Struct *fileptr);
 
 int texture_level_load(WORD level,WORD sync);
 int character_texture_load(WORD pchar,WORD type,void *dest,WORD sync);

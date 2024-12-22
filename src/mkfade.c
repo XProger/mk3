@@ -7,8 +7,6 @@
 
  Mortal Kombat III Fade Functions
 ******************************************************************************/
-#include "win_port.h"
-
 #include "system.h"
 
 #ifdef SONY_PSX
@@ -24,7 +22,6 @@
 #include "mkguys.h"
 #include "mkpal.h"
 #include "mkfade.h"
-#include "emulator.h"
 
 /******************************************************************************
  Fade Tables
@@ -217,7 +214,7 @@ void single_pal_fader(void)
 	WORD l;
 	PALINFO *palptr;
 
-	l=(((LONG)current_proc->pa9)-getClut(FORE_CLUT_START_X,FORE_CLUT_START_Y))>>CLUT_ID_SHIFT;
+	l=(((LONG)current_proc->pa9)-GetClut(FORE_CLUT_START_X,FORE_CLUT_START_Y))>>CLUT_ID_SHIFT;
 	if (l>=NUM_PALS) LOCKUP;
 	palptr=palram+l;
 
@@ -795,15 +792,17 @@ static void KludgePicFade(void);
 
 void fadeout(WORD **pa0)
 {
-PROCESS *ptemp;
+#if TODO_EMU
+    PROCESS *ptemp;
 
 	fader(pa0,fadeout_tab);
-	
+
 	if(Emu.kludgeflags & KLUDGE_DRAWPIC)
 	{
 		ptemp = CREATE(PID_FADE,KludgePicFade);
 			(WORD *)(ptemp->a11)=fadeout_tab;
 	}
+#endif
 	return;
 }
 
@@ -881,7 +880,6 @@ void fadeproc(void)
 	WORD l;
 
 	l=(LONG)current_proc->pa9;
-
 	/* fadeplp */
 	while ((ta2=GET_WORD(current_proc->a11)++)!=0xffff)
 	{
@@ -899,8 +897,9 @@ void fadeproc(void)
 static void KludgePicFade(void)
 // fade the palette on the kludgepic
 {
-WORD ta2;
-KludgePic *pic;
+#if TODO_EMU
+    WORD ta2;
+    KludgePic *pic;
 
 	while ((ta2=GET_WORD(current_proc->a11)++)!=0xffff)
 	{
@@ -913,6 +912,7 @@ KludgePic *pic;
 		Emu.ConvertPalettePSX(pic->pclut,pic->pclut,256); 
 		process_sleep(1);
 	}
+#endif
 	process_sleep(1);			// give last xfer a chance to go
 	process_suicide();
 }

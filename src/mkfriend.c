@@ -33,6 +33,12 @@
 #include "valloc.h"
 #include "psxspu.h"
 
+#include "moves.h"
+#include "mkreact.h"
+#include "mktext.h"
+#include "mkzap.h"
+#include "psxsnd.h"
+
 JUMPTBL ochar_friends[]=
 {
 	f_kano,			// 0
@@ -90,7 +96,7 @@ void friendship_start_pause(void)
 #if _CD_VERSION_ == 1
 	while ( psxcd_async_on() )
 		process_sleep(1);				// what for async load to complete
-	module_os_close(module_int);			// make sure to close async file
+	module_os_close(&module_int);			// make sure to close async file
 #endif
 
 	/* load friendship sound data */
@@ -849,7 +855,7 @@ void wall_dragon_proc(void)
 void f_smoke_ninja(void)
 {
 	CREATE(PID_BANI,end_friend_proc);
-	robo_open_chest();
+	robo_open_chest(current_proc->pa8);
 
 	//current_proc->pa9=a_smoke_friend;
 	get_char_ani(ANIM_TABLE2,ANIM_F1_FRIEND);
@@ -862,7 +868,7 @@ void f_smoke_ninja(void)
 	mframew_5;
 	delete_slave();
 
-	robo_close_chest();
+	robo_close_chest(current_proc->pa8);
 
 #if 1
 	/* sony add for memory */

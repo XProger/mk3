@@ -331,7 +331,7 @@ void get_player_hilo(OBJECT *obj)
 
  Description:	get player animations distances
 ******************************************************************************/
-__inline void get_player_anis(void)
+void get_player_anis(void)
 {
 	(short)current_proc->a4=abs(p1_obj->oypos.u.intpos-p2_obj->oypos.u.intpos);		// y distance
 

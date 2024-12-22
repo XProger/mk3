@@ -1,3 +1,5 @@
+#if _CD_ABS_OPEN_ == 1
+#include "psxcd.h"
 
 PsxCd_MapTbl cdmaptbl[] = {
     {23,1605632},
@@ -337,4 +339,5 @@ PsxCd_MapTbl cdmaptbl[] = {
     {17245,3216672},
     {0,0}
 };
+#endif
 

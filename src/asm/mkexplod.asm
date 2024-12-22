@@ -12,11 +12,10 @@
 ;******************************************************************************/
 
 
-	include win95.i
 	include mkchar.i
 
-	EXTERN _PUFF_P
-	EXTERN _XPLODZ_P
+	EXTRN _PUFF_P:DWORD
+	EXTRN _XPLODZ_P:DWORD
 
 	PUBLIC _a_puff
 	PUBLIC _a_dave_explode
@@ -24,7 +23,7 @@
 ;	global a_ground_explode
 ;	global a_small_explode
 
-    BEGIN_DATA
+    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 	ALIGN 4
 
@@ -33,6 +32,6 @@ _explode_fx_anims:
 	include chars\explode\mkexp.psx
 	include chars\explode\mkexp.psi
 
-	END_DATA
+	_DATA ENDS
 	end
 

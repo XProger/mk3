@@ -87,7 +87,7 @@ void knee_elbow_blocked(WORD pa0);
 
 void process_combo_table(COMBO *);
 WORD combo_scan_a11(COMBO **ctbl);
-__inline void a9_combo_ani(WORD);
+void a9_combo_ani(WORD);
 void clear_combo_butn(void);
 WORD check_axe_up_combo(void);
 WORD combo_is_stick_away(void);

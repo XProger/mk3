@@ -130,9 +130,9 @@ void d_duck_then_uppercut(void);
 void d_duck_fast(void);
 
 /* If you cans!! */
-__inline void nr_hikick_if_u_can(void);
-__inline void nr_sweep_if_u_can(void);
-__inline void nr_uppercut_if_u_can(void);
+void nr_hikick_if_u_can(void);
+void nr_sweep_if_u_can(void);
+void nr_uppercut_if_u_can(void);
 void if_u_can(WORD pa0,FUNC pa10);
 
 /* Drone Versions of external routines */
@@ -169,7 +169,7 @@ WORD q_his_action_0(void);
 WORD yes_means_no(FUNCW pa0);
 WORD q_am_i_cornered(void);
 
-__inline void drone_long_jump(WORD pa0);
+void drone_long_jump(WORD pa0);
 void d_finish_him(void);
 void d_upcut_finish(void);
 void d_background_fatal(void);

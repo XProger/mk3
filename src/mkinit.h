@@ -11,9 +11,7 @@
 #ifndef __mk_init_h__
 #define __mk_init_h__
 
-#ifndef __STDSTUFF_H
-	#include "stdstuff.h"
-#endif
+#include "stdstuff.h"
 
 /*
  *	DEFINITIONS

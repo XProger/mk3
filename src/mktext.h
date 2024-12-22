@@ -13,11 +13,6 @@
 #ifndef __mk_mktext_h__
 #define __mk_mktext_h__
 
-#ifndef __mk_bkgd_h__
-	#include "mkbkgd.h"
-#endif
-
-
 /*
  * 	DEFINITIONS
  */

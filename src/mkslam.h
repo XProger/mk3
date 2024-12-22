@@ -61,7 +61,7 @@ void lao_slam(void);
 void jax_slam(void);
 void jax_multi_slam_pose(WORD);
 void jax_slam_sleep(WORD);
-__inline WORD read_lp_tick_state(OBJECT *);
+WORD read_lp_tick_state(OBJECT *);
 void thrown_by_jax(void);
 
 void indian_slam(void);

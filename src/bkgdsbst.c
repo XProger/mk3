@@ -29,6 +29,9 @@
 #include "mkreact.h"
 #include "mkguys.h"
 
+#include "mkjoy.h"
+#include "mkfatal.h"
+
 /* local prototypes */
 /* subway stuff */
 #define TRAINX (-SCX(0x50))
@@ -333,7 +336,7 @@ void calla_subway(void)
 	short x,y;
 	OBJECT *obj;
 	PROCESS *ptemp;
-	OIMGTBL *frame;
+	//OIMGTBL *frame;
 
 	alloc_vram_perm_bg_list((ADDRESS *)subway_perm_list,&bkgd_subway_anims);
 
@@ -578,7 +581,7 @@ void train_proc(void)
 
 	//process_suicide();
 
-TRAIN_PROC:
+//TRAIN_PROC:
 	//process_sleep(randu(0x40*2)+0x40*2);
 
 	prev_train=NULL;
@@ -592,7 +595,7 @@ TRAIN3:
 		goto TRAIN5;
 	}
 
-TRAIN2:
+//TRAIN2:
 	//gso_dmawnz_ns(obj,(ADDRESS)train_frame=(ADDRESS)train_pieces[(WORD)current_proc->a5-1],&bkgd_subway_anims,0);
 	obj=gbo_dmawnz(train_frame=(OIMGTBL *)train_pieces[(WORD)current_proc->a5-1],&bkgd_subway_anims,0);
 	set_noscroll(obj);
@@ -607,11 +610,11 @@ TRAIN2:
 	if ((GET_WORD(tableptr)++)==1)
 		flip_single(obj);								// flip object
 
-TRAIN4:
+//TRAIN4:
 	if (prev_train!=NULL)
 		x=prev_train->oxpos.u.intpos-x;		// yes, use as an offset
 
-TRAIN6:
+//TRAIN6:
 	obj->oxpos.u.intpos=x;
 
 	obj->oypos.u.intpos=SCY(0x3a)+18;			// same y for all pieces
@@ -628,18 +631,18 @@ TRAIN5:
 		process_suicide();
 		//goto TRAIN_PROC;					// empty list we are done
 
-TRAIN7:
+//TRAIN7:
 	while (obj->olink!=NULL)				// peek ahead, last piece exit
 	{
 		(OBJECT *)current_proc->a1=obj;		// walk the list
 		obj=obj->olink;
 	}
 
-TRAIN8:
+//TRAIN8:
 	if (obj->oxpos.u.intpos>=SCRRGT && obj->oid==OID_FX)			// make sure only kill trains
 		delobj_lista4(obj,&baklst6);
 
-TRAINA:
+//TRAINA:
 	if (obj->oxpos.u.intpos<-0x10)			// time for a new piece
 		goto TRAIN5;
 
@@ -917,7 +920,7 @@ extern void train_proc(void);
 void fall_on_trax(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	void *ta5;
+	//void *ta5;
 
 	(short)current_proc->pdata.p_store6=obj->oxpos.u.intpos;
 	group_sound(9);						// death scream

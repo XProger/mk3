@@ -30,6 +30,9 @@
 #include "mkinit.h"
 #include "mkfx.h"
 
+#include "moves.h"
+#include "mksound.h"
+
 #if 0
 /******************************************************************************
  Function: new_endurance_guy(void)

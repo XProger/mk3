@@ -14,18 +14,17 @@
 ; l25: group
     ; section   .bkgddata_l25
 
-    include win95.i  ;: mkhscore.s
     include mkchar.i
     include mkbkgd.i
 
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN _no_scroll
-    EXTERN _dlists_bogus
-	EXTERN STEELMODBMOD
+    EXTRN _no_scroll:DWORD
+    EXTRN _dlists_bogus:DWORD
+	EXTRN STEELMODBMOD:DWORD
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
 ;**         PALETTES                                **
@@ -42,7 +41,7 @@
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-; include .\attract\vs\steelvs.mod ; note this is in mkverse.asm linked in...
+; include attract\vs\steelvs.mod ; note this is in mkverse.asm linked in...
 
     ALIGN 4
     PUBLIC _hscore_module
@@ -65,5 +64,5 @@ _hscore_module:
     DD  0               ; no floor here !!
 
 
-    END_DATA
+    _DATA ENDS
     end

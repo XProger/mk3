@@ -7,7 +7,6 @@
 
  Mortal Kombat III vs Routines
 ******************************************************************************/
-#include "win_port.h"
 
 /* INCLUDES */
 #include "system.h"
@@ -25,6 +24,9 @@
 #include "psxcd.h"
 #include "psxsnd.h"
 #include "wessapi.h"
+
+#include "mkutil.h"
+#include "psxspu.h"
 
 #define TS_FEET_LAND	RSND_FS3
 #define TS_SK_SHOW_MERCY 0
@@ -778,7 +780,7 @@ short triple_sndtab[]=
 short *triple_end = triple_sndtab+sizeof(triple_sndtab);
 
 /******************************************************************************
- Function: void next_table_sound(WORD pa0,short *pa1)
+ Function: void next_table_sound(LONG pa0,short *pa1)
 
  By: David Schwartz
 
@@ -794,7 +796,7 @@ short *triple_end = triple_sndtab+sizeof(triple_sndtab);
 #if DEBUG
 WORD f_david_test=0;
 #endif
-void next_table_sound(WORD pa0,short *pa1)
+void next_table_sound(LONG pa0,short *pa1)
 {
 	short *sndptr;
 
@@ -807,10 +809,10 @@ void next_table_sound(WORD pa0,short *pa1)
 	tsnd0(sndptr,sound_pan_value());
 }
 
-void triple_sound(WORD pa0)
+void triple_sound(LONG pa0)
 {
 	short *sndptr;
-	short snd;
+	//short snd;
 
 	//if (f_nosound || f_no_sfx)
 	if (f_no_sfx)
@@ -828,7 +830,7 @@ void tsnd0(short *pa0,WORD pan)
 {
 	TriggerPlayAttr trigger;
 	trigger.mask=TRIGGER_PAN;
-	trigger.pan=pan;
+	trigger.pan=(uint8)pan;
 
 	wess_seq_trigger_special(*pa0 & 0x7fff,&trigger);
 
@@ -1256,7 +1258,7 @@ short *ochar_sound_tables[]=
 };
 
 /******************************************************************************
- Function: void ochar_sound(WORD offset)
+ Function: void ochar_sound(LONG offset)
 
  By: David Schwartz
 
@@ -1268,7 +1270,7 @@ short *ochar_sound_tables[]=
 
  Description:	play a character specific sound effect #
 ******************************************************************************/
-void ochar_sound(WORD offset)
+void ochar_sound(LONG offset)
 {
 	short *stbl;
 
@@ -1282,7 +1284,7 @@ void ochar_sound(WORD offset)
 	return;
 }
 
-void ochar_sound_stop(WORD offset)
+void ochar_sound_stop(LONG offset)
 {
 	short *stbl;
 
@@ -1297,7 +1299,7 @@ void ochar_sound_stop(WORD offset)
 }
 
 /******************************************************************************
- Function: void his_ochar_sound(WORD offset)
+ Function: void his_ochar_sound(LONG offset)
 
  By: David Schwartz
 
@@ -1309,7 +1311,7 @@ void ochar_sound_stop(WORD offset)
 
  Description:	act as the otherdude to get the correct sound
 ******************************************************************************/
-void his_ochar_sound(WORD offset)
+void his_ochar_sound(LONG offset)
 {
 	WORD ta1;
 
@@ -1503,7 +1505,7 @@ WORD sound_pan_value(void)
 void sound_driver_config(void)
 {
 	/* configure panning */
-	wess_pan_mode_set(f_no_pan);			// set pan mode (0=off 1=l/r 2=r/l
+	wess_pan_mode_set((char)f_no_pan);			// set pan mode (0=off 1=l/r 2=r/l
 
 	/* configure cd volume */
 	wess_master_mus_vol_set(cd_vol_tbl[f_music]>>7);

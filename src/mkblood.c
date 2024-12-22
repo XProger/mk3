@@ -29,6 +29,8 @@
 #include "mkfatal.h"
 #include "mksound.h"
 
+#include "mkzap.h"
+
 extern void *blood_anims[];
 extern void *a_face_blood[];
 extern void *a_decap_spray[];
@@ -748,7 +750,7 @@ void tdrip_getobj(void)
 
 	lineup_with_a11_offset(current_proc->pdata.p_store5 & 0xffff,(current_proc->pdata.p_store5)>>16);
 
-	(current_proc->pa8)->oyvel.pos=-(current_proc->pdata.p_store4+randu(current_proc->pdata.p_store3));
+	(current_proc->pa8)->oyvel.pos=-(sint32)(current_proc->pdata.p_store4+randu(current_proc->pdata.p_store3));
 
 	(long)current_proc->a0=current_proc->pdata.p_store2+randu(current_proc->pdata.p_store1);
 

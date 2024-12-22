@@ -200,7 +200,7 @@ void find_ani_part2(short animnum)
 
  Description:	find the next part of an animation:
 ******************************************************************************/
-__inline void find_part2(void)
+void find_part2(void)
 {
 	while ((GET_LONG(current_proc->pa9)++) != 0);
 
@@ -353,7 +353,7 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
 			if ( obj->ochar==FT_MOTARO && gstate!=GS_BUYIN)
 			{
 				temp=soflor_addr;
-				unbetterSimpleRLE(pram_ptr->prsagptr,&soflor_addr);
+				unbetterSimpleRLE((BYTE*)pram_ptr->prsagptr,&soflor_addr);
 				soflor_addr=temp;
 				pram_ptr->prsagptr=(ADDRESS)soflor_addr;
 			}
@@ -410,7 +410,7 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
 
  Description:	get frame # 1 and display first animation
 ******************************************************************************/
-__inline void do_first_a9_frame(short animnum)
+void do_first_a9_frame(short animnum)
 {
 	get_char_ani(ANIM_TABLE1,animnum);
 	do_next_a9_frame(current_proc->pa8);
@@ -808,7 +808,7 @@ void ground_multi(OBJECT *obj)
 
 	pos=ground_y-lowest_mpart(obj);			// lowest multipart obj
 
-	obj->oypos.u.intpos+=pos;		// adjust each object
+	obj->oypos.u.intpos+=(short)pos;		// adjust each object
 	return;
 }
 
@@ -856,7 +856,7 @@ void multi_adjust_xy(OBJECT *obj,short xadj,short yadj)
 void match_ani_points(OBJECT *pa8,OBJECT *pa0)
 {
 	OIMGTBL *iptr;
-	short x,y;
+	//short x,y;
 
 	pa0->oxpos.pos=pa8->oxpos.pos;
 	pa0->oypos.pos=pa8->oypos.pos;
@@ -1216,7 +1216,7 @@ WORD frame_a9(OBJECT *obj)
 {
 	LONG animframe;
 	WORD newflags;
-	WORD wait;
+	//WORD wait;
 
 	newflags=obj->oflags;									// get flags
 

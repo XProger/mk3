@@ -14,7 +14,6 @@
 ;l19: group
     ;section .bkgddata_l19
 
- 	include win95.i  ;: mkknstry.s
     include mkchar.i
     include mkbkgd.i
 
@@ -22,10 +21,10 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _dlists_buyin
-    EXTERN  _no_scroll
+    EXTRN  _dlists_buyin:DWORD
+    EXTRN  _no_scroll:DWORD
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
 ;**         PALETTES
@@ -42,7 +41,7 @@
 ;**      MODULE DATA  STORY Kano
 ;*********************************
     ALIGN 4
-    include .\attract\story\kanostor\escape.mod
+    include attract\story\kanostor\escape.mod
 
     ALIGN 4
     PUBLIC _storykn_module
@@ -65,5 +64,5 @@ _storykn_module:
 
 
 
-    END_DATA
+    _DATA ENDS
     end

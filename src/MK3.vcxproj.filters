@@ -1,0 +1,263 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="bkgdbank.c" />
+    <ClCompile Include="bkgdbell.c" />
+    <ClCompile Include="bkgdbrig.c" />
+    <ClCompile Include="bkgdcity.c" />
+    <ClCompile Include="bkgdgrav.c" />
+    <ClCompile Include="bkgdmock.c" />
+    <ClCompile Include="bkgdpit.c" />
+    <ClCompile Include="bkgdport.c" />
+    <ClCompile Include="bkgdsbst.c" />
+    <ClCompile Include="bkgdsken.c" />
+    <ClCompile Include="bkgdsoul.c" />
+    <ClCompile Include="bkgdtemp.c" />
+    <ClCompile Include="loadaddr.c" />
+    <ClCompile Include="mkamode.c" />
+    <ClCompile Include="mkani.c" />
+    <ClCompile Include="mkanimal.c" />
+    <ClCompile Include="mkbio.c" />
+    <ClCompile Include="mkbkgd.c" />
+    <ClCompile Include="mkblood.c" />
+    <ClCompile Include="mkbonus.c" />
+    <ClCompile Include="mkboss.c" />
+    <ClCompile Include="mkbt.c" />
+    <ClCompile Include="mkbug.c" />
+    <ClCompile Include="mkbuyin.c" />
+    <ClCompile Include="mkcanned.c" />
+    <ClCompile Include="mkcombo.c" />
+    <ClCompile Include="mkdrone.c" />
+    <ClCompile Include="mkend.c" />
+    <ClCompile Include="mkfade.c" />
+    <ClCompile Include="mkfatal.c" />
+    <ClCompile Include="mkfile.c" />
+    <ClCompile Include="mkfriend.c" />
+    <ClCompile Include="mkfx.c" />
+    <ClCompile Include="mkglobal.c" />
+    <ClCompile Include="mkguys.c" />
+    <ClCompile Include="mkhstd.c" />
+    <ClCompile Include="mkinit.c" />
+    <ClCompile Include="mkjoy.c" />
+    <ClCompile Include="mkladder.c" />
+    <ClCompile Include="mkmain.c" />
+    <ClCompile Include="mkmark.c" />
+    <ClCompile Include="mkobj.c" />
+    <ClCompile Include="mkopt.c" />
+    <ClCompile Include="mkos.c" />
+    <ClCompile Include="mkpal.c" />
+    <ClCompile Include="mkprop.c" />
+    <ClCompile Include="mkr1.c" />
+    <ClCompile Include="mkreact.c" />
+    <ClCompile Include="mkrepell.c" />
+    <ClCompile Include="mkscore.c" />
+    <ClCompile Include="mksel.c" />
+    <ClCompile Include="mkslam.c" />
+    <ClCompile Include="mksony.c" />
+    <ClCompile Include="mksound.c" />
+    <ClCompile Include="mkstat.c" />
+    <ClCompile Include="mktext.c" />
+    <ClCompile Include="mkutil.c" />
+    <ClCompile Include="mkvs.c" />
+    <ClCompile Include="mkzap.c" />
+    <ClCompile Include="moves.c" />
+    <ClCompile Include="psxcdabs.c" />
+    <ClCompile Include="psxsnd.c" />
+    <ClCompile Include="valloc.c" />
+    <ClCompile Include="wessapi.c" />
+    <ClCompile Include="wessarc.c" />
+    <ClCompile Include="lcdload.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="bigstack.h" />
+    <ClInclude Include="david.h" />
+    <ClInclude Include="digload.h" />
+    <ClInclude Include="lcdload.h" />
+    <ClInclude Include="loadaddr.h" />
+    <ClInclude Include="mk3snd.h" />
+    <ClInclude Include="mkamode.h" />
+    <ClInclude Include="mkani.h" />
+    <ClInclude Include="mkanimal.h" />
+    <ClInclude Include="mkbio.h" />
+    <ClInclude Include="mkbkgd.h" />
+    <ClInclude Include="mkblood.h" />
+    <ClInclude Include="mkbonus.h" />
+    <ClInclude Include="mkboss.h" />
+    <ClInclude Include="mkbrief.h" />
+    <ClInclude Include="mkbug.h" />
+    <ClInclude Include="mkbuyin.h" />
+    <ClInclude Include="mkcanned.h" />
+    <ClInclude Include="mkcombo.h" />
+    <ClInclude Include="mkdiag.h" />
+    <ClInclude Include="mkdrone.h" />
+    <ClInclude Include="mkend.h" />
+    <ClInclude Include="mkfade.h" />
+    <ClInclude Include="mkfatal.h" />
+    <ClInclude Include="mkfile.h" />
+    <ClInclude Include="mkfriend.h" />
+    <ClInclude Include="mkfx.h" />
+    <ClInclude Include="mkgame.h" />
+    <ClInclude Include="mkguys.h" />
+    <ClInclude Include="mkhstd.h" />
+    <ClInclude Include="mkinit.h" />
+    <ClInclude Include="mkjoy.h" />
+    <ClInclude Include="mkladder.h" />
+    <ClInclude Include="mkmain.h" />
+    <ClInclude Include="mkmark.h" />
+    <ClInclude Include="mkobj.h" />
+    <ClInclude Include="mkopt.h" />
+    <ClInclude Include="mkos.h" />
+    <ClInclude Include="mkpal.h" />
+    <ClInclude Include="mkprop.h" />
+    <ClInclude Include="mkr1.h" />
+    <ClInclude Include="mkreact.h" />
+    <ClInclude Include="mkrepell.h" />
+    <ClInclude Include="mkscore.h" />
+    <ClInclude Include="mksel.h" />
+    <ClInclude Include="mkslam.h" />
+    <ClInclude Include="mksony.h" />
+    <ClInclude Include="mksound.h" />
+    <ClInclude Include="mkstat.h" />
+    <ClInclude Include="mktext.h" />
+    <ClInclude Include="mkutil.h" />
+    <ClInclude Include="mkvs.h" />
+    <ClInclude Include="mkzap.h" />
+    <ClInclude Include="moves.h" />
+    <ClInclude Include="psxcd.h" />
+    <ClInclude Include="psxcdabs.h" />
+    <ClInclude Include="psxcdold.h" />
+    <ClInclude Include="psxsnd.h" />
+    <ClInclude Include="psxspu.h" />
+    <ClInclude Include="seqload.h" />
+    <ClInclude Include="sndlst.h" />
+    <ClInclude Include="stdstuff.h" />
+    <ClInclude Include="system.h" />
+    <ClInclude Include="valloc.h" />
+    <ClInclude Include="wessapi.h" />
+    <ClInclude Include="wessarc.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="asm\context.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkbell.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkbiodt.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkbloodt.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkbrig.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkbta.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkbuydt.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkcity.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkcoin.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkdteam.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkenddt.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkexplod.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkfight.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkgrad.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkgrav.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkhscore.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkknstry.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mklkstry.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkmarkdt.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkmock.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mknames.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkoption.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkpalrgb.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkpit.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkportal.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkpsel.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mksbst.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkscombo.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkselvic.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkskend.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mksoul.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkstk.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkstry2.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkstry3.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkszstry.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mktemp.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mktextdt.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mktitle.asm">
+      <Filter>asm</Filter>
+    </MASM>
+    <MASM Include="asm\mkverse.asm">
+      <Filter>asm</Filter>
+    </MASM>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="asm">
+      <UniqueIdentifier>{223cd1b0-d4ef-4888-b34e-9f0664195f36}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

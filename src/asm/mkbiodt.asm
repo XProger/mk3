@@ -10,17 +10,16 @@
 ;******************************************************************************/
 
      
- 	include win95.i  ;: mkbiodt.s
 	include compress.i
     include mkbkgd.i
 
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _dlists_buyin
-    EXTERN  _no_scroll
+    EXTRN  _dlists_buyin:DWORD
+    EXTRN  _no_scroll:DWORD
 
-	BEGIN_DATA 
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA' 
 
     ALIGN 4
 	include palsrc\mkbiopal.nts
@@ -41,7 +40,7 @@
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\bio\subzero\subbio.mod
+    include attract\bio\subzero\subbio.mod
 
     ALIGN 4
     PUBLIC _subbio_module
@@ -65,7 +64,7 @@ if 0
     ALIGN 4
     PUBLIC _subzerobio_txt
 _subzerobio_txt:
-    include .\attract\bio\subzero\subbio.TPGSUFF
+    include attract\bio\subzero\subbio.TPG
 
 endif
 
@@ -84,7 +83,7 @@ endif
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\bio\lia\sinbio.mod
+    include attract\bio\lia\sinbio.mod
 
     ALIGN 4
     PUBLIC _liabio_module
@@ -108,7 +107,7 @@ if 0
     ALIGN 4
     PUBLIC _liabio_txt
 _liabio_txt:
-    include .\attract\bio\lia\sinbio.TPGSUFF
+    include attract\bio\lia\sinbio.TPG
 
 endif
 
@@ -128,7 +127,7 @@ endif
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\bio\lkang\kangbio.mod
+    include attract\bio\lkang\kangbio.mod
 
     ALIGN 4
     PUBLIC _lkbio_module
@@ -152,7 +151,7 @@ if 0
     ALIGN 4
     PUBLIC _lkangbio_txt
 _lkangbio_txt:
-    include .\attract\bio\lkang\kangbio.TPGSUFF
+    include attract\bio\lkang\kangbio.TPG
 
 endif
 
@@ -171,7 +170,7 @@ endif
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\bio\shang\shangbio.mod
+    include attract\bio\shang\shangbio.mod
 
     ALIGN 4
     PUBLIC _stbio_module
@@ -195,7 +194,7 @@ if 0
     ALIGN 4
     PUBLIC _shangbio_txt
 _shangbio_txt:
-    include .\attract\bio\shang\shangbio.TPGSUFF
+    include attract\bio\shang\shangbio.TPG
 
 endif
 
@@ -214,7 +213,7 @@ endif
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\bio\femgoro\shevabio.mod
+    include attract\bio\femgoro\shevabio.mod
 
     ALIGN 4
     PUBLIC _sgbio_module
@@ -238,7 +237,7 @@ if 0
     ALIGN 4
     PUBLIC _sheevabio_txt
 _sheevabio_txt:
-    include .\attract\bio\femgoro\shevabio.TPGSUFF
+    include attract\bio\femgoro\shevabio.TPG
 
 endif
 ;*
@@ -256,7 +255,7 @@ endif
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\bio\tusk\kabbio.mod
+    include attract\bio\tusk\kabbio.mod
 
     ALIGN 4
     PUBLIC _tuskbio_module
@@ -280,7 +279,7 @@ if 0
     ALIGN 4
     PUBLIC _tuskbio_txt
 _tuskbio_txt:
-    include .\attract\bio\tusk\kabbio.TPGSUFF
+    include attract\bio\tusk\kabbio.TPG
 
 endif
 ;*
@@ -297,7 +296,7 @@ endif
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\bio\robo1\sekbio.mod
+    include attract\bio\robo1\sekbio.mod
 
     ALIGN 4
     PUBLIC _robo1bio_module
@@ -321,7 +320,7 @@ if 0
     ALIGN 4
     PUBLIC _robo1bio_txt
 _robo1bio_txt:
-    include .\attract\bio\robo1\sekbio.TPGSUFF
+    include attract\bio\robo1\sekbio.TPG
 
 endif
 
@@ -339,7 +338,7 @@ endif
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\bio\swat\copbio.mod
+    include attract\bio\swat\copbio.mod
 
     ALIGN 4
     PUBLIC _swatbio_module
@@ -363,7 +362,7 @@ if 0
     ALIGN 4
     PUBLIC _swatbio_txt
 _swatbio_txt:
-    include .\attract\bio\swat\copbio.TPGSUFF
+    include attract\bio\swat\copbio.TPG
 
 endif
 
@@ -381,7 +380,7 @@ endif
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\bio\kano\kanobio.mod
+    include attract\bio\kano\kanobio.mod
 
     ALIGN 4
     PUBLIC _kanobio_module
@@ -406,7 +405,7 @@ if 0
     ALIGN 4
     PUBLIC _kanobio_txt
 _kanobio_txt:
-    include .\attract\bio\kano\kanobio.TPGSUFF
+    include attract\bio\kano\kanobio.TPG
 
 endif
 ;*
@@ -424,7 +423,7 @@ endif
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\bio\sonya\sonyabio.mod
+    include attract\bio\sonya\sonyabio.mod
 
     ALIGN 4
     PUBLIC _sonyabio_module
@@ -448,7 +447,7 @@ if 0
     ALIGN 4
     PUBLIC _sonyabio_txt
 _sonyabio_txt:
-    include .\attract\bio\sonya\sonyabio.TPGSUFF
+    include attract\bio\sonya\sonyabio.TPG
 endif
 
 ;*
@@ -466,7 +465,7 @@ endif
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\bio\indian\indibio.mod
+    include attract\bio\indian\indibio.mod
 
     ALIGN 4
     PUBLIC _indbio_module
@@ -490,7 +489,7 @@ if 0
     ALIGN 4
     PUBLIC _indianbio_txt
 _indianbio_txt:
-    include .\attract\bio\indian\indibio.TPGSUFF
+    include attract\bio\indian\indibio.TPG
 endif
 
 ;*
@@ -508,7 +507,7 @@ endif
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\bio\robo2\cyraxbio.mod
+    include attract\bio\robo2\cyraxbio.mod
 
     ALIGN 4
     PUBLIC _robo2bio_module
@@ -532,7 +531,7 @@ if 0
     ALIGN 4
     PUBLIC _robo2bio_txt
 _robo2bio_txt:
-    include .\attract\bio\robo2\cyraxbio.TPGSUFF
+    include attract\bio\robo2\cyraxbio.TPG
 endif
 
 ;*
@@ -550,7 +549,7 @@ endif
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\bio\jax\jaxbio.mod
+    include attract\bio\jax\jaxbio.mod
 
     ALIGN 4
     PUBLIC _jaxbio_module
@@ -574,7 +573,7 @@ if 0
     ALIGN 4
     PUBLIC _jaxbio_txt
 _jaxbio_txt:
-    include .\attract\bio\jax\jaxbio.TPGSUFF
+    include attract\bio\jax\jaxbio.TPG
 endif
 
 ;*
@@ -592,7 +591,7 @@ endif
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include .\attract\bio\lao\kungbio.mod
+    include attract\bio\lao\kungbio.mod
 
     ALIGN 4
     PUBLIC _laobio_module
@@ -616,8 +615,8 @@ if 0
     ALIGN 4
     PUBLIC _laobio_txt
 _laobio_txt:
-    include .\attract\bio\lao\kungbio.TPGSUFF
+    include attract\bio\lao\kungbio.TPG
 endif
 
-    END_DATA
+    _DATA ENDS
     end

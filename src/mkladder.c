@@ -34,6 +34,9 @@ extern int f_block_flip;
 #include "valloc.h"
 #include "mkfade.h"
 
+#include "mkfile.h"
+#include "mktext.h"
+
 /* local externs */
 extern void *ladder_anims[];
 extern void *a_badge_spin[];
@@ -1279,8 +1282,6 @@ OBJECT *get_current_1st_obj(void)
 ******************************************************************************/
 OBJECT *get_current_objlst(void)
 {
-	OBJECT *obj;
-
 	return(mhe_table[current_proc->a11].olist);
 }
 

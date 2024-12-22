@@ -23,7 +23,7 @@
     */
 
 #include <sys/types.h>
-#include <libcd.h>
+#include "mksony.h"
 
 //WIN95: Set all of these to zero 
 #define _CD_VERSION_  0
@@ -34,9 +34,23 @@
 #define PSXCD_SEEK_CUR    1
 #define PSXCD_SEEK_END    2
 
-#if _CD_VERSION_ == 0
-#include <libsn.h>
-#endif
+#define CdlMAXTOC	100
+struct CdlPos {
+	unsigned char minute;
+	unsigned char second;
+	unsigned char sector;
+	unsigned char track;
+};
+typedef struct CdlPos CdlLOC;
+
+/*
+ *	File System
+ */
+typedef struct {
+	CdlLOC	pos;
+	long	size;
+	char	name[/*12*/16];
+} CdlFILE;
 
 typedef struct PsxCd_File {
     CdlFILE       file;

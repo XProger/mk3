@@ -10,7 +10,6 @@
 ;******************************************************************************/
 
 
-    include win95.i
     include mkchar.i
     include mkbkgd.i
 
@@ -18,26 +17,26 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN _calla_city
-    EXTERN _calla_bank
-    EXTERN _use_next_y
-    EXTERN _MKCITY_CLT
-    EXTERN _BURN_P
-    EXTERN _NUSTORM_P
-    EXTERN _CITYFLR_P
-    EXTERN _STBREAK_P
-    EXTERN _SMALL_p
-    EXTERN _MEDIUM_p
+    EXTRN _calla_city:DWORD
+    EXTRN _calla_bank:DWORD
+    EXTRN _use_next_y:DWORD
+    EXTRN _MKCITY_CLT:DWORD
+    EXTRN _BURN_P:DWORD
+    EXTRN _NUSTORM_P:DWORD
+    EXTRN _CITYFLR_P:DWORD
+    EXTRN _STBREAK_P:DWORD
+    EXTRN _SMALL_p:DWORD
+    EXTRN _MEDIUM_p:DWORD
 
 ;*********************************
 ;**         PALETTES                                **
 ;*********************************
-    BEGIN_DATA
+    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
     ALIGN 4
 ;   include palsrc\citypal.mas
 
-    EXTERN _mkbank_CLT
+    EXTRN _mkbank_CLT:DWORD
 
 ;*********************************
 ;**         BANK ANIMATIONS         **
@@ -826,6 +825,6 @@ FL_CITY:
 FL_BANK:
     include bkgd\floors\city\ruuf.asm
 
-    END_DATA
+    _DATA ENDS
     end
 

@@ -30,6 +30,8 @@
 #include "moves.h"
 #include "mkguys.h"
 
+#include "mkfatal.h"
+
 /* Prototypes */
 
 /************************************************************

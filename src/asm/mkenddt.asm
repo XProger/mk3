@@ -11,7 +11,6 @@
 
      
 
-    include win95.i  ;: mkenddt.s
     include mkbkgd.i
 	include compress.i
 
@@ -19,10 +18,10 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTERN  _dlists_buyin
-    EXTERN  _no_scroll
+    EXTRN  _dlists_buyin:DWORD
+    EXTRN  _no_scroll:DWORD
 
-    BEGIN_DATA
+    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;********************************************************************************************************
 ;;kanoend_ovl: group
@@ -67,7 +66,7 @@ if 0
     ALIGN 4
     PUBLIC _kanoend_txt
 _kanoend_txt:
-    include  attract\end\kano\kanoend.TPGSUFF
+    include  attract\end\kano\kanoend.TPG
 
 endif
 
@@ -114,7 +113,7 @@ if 0
     ALIGN 4
     PUBLIC _sonyaend_txt
 _sonyaend_txt:
-    include  attract\end\sonya\sonyaend.TPGSUFF
+    include  attract\end\sonya\sonyaend.TPG
 
 endif
 
@@ -162,7 +161,7 @@ if 0
     ALIGN 4
     PUBLIC _jaxend_txt
 _jaxend_txt:
-    include  attract\end\jax\jaxend.TPGSUFF
+    include  attract\end\jax\jaxend.TPG
 
 endif
 
@@ -210,7 +209,7 @@ if 0
     ALIGN 4
     PUBLIC _indianend_txt
 _indianend_txt:
-    include  attract\end\indian\indyend.TPGSUFF
+    include  attract\end\indian\indyend.TPG
 
 endif
 
@@ -258,7 +257,7 @@ if 0
     ALIGN 4
     PUBLIC _subzeroend_txt
 _subzeroend_txt:
-    include  attract\end\subzero\subend.TPGSUFF
+    include  attract\end\subzero\subend.TPG
 
 endif
 
@@ -306,7 +305,7 @@ if 0
     ALIGN 4
     PUBLIC _swatend_txt
 _swatend_txt:
-    include  attract\end\stryker\copend.TPGSUFF
+    include  attract\end\stryker\copend.TPG
 
 endif
 
@@ -355,7 +354,7 @@ if 0
     ALIGN 4
     PUBLIC _liaend_txt
 _liaend_txt:
-    include  attract\end\sindel\sinend.TPGSUFF
+    include  attract\end\sindel\sinend.TPG
 
 endif
 
@@ -404,7 +403,7 @@ if 0
     ALIGN 4
     PUBLIC _robo1end_txt
 _robo1end_txt:
-    include  attract\end\sektor\sekend.TPGSUFF
+    include  attract\end\sektor\sekend.TPG
 
 endif
 
@@ -453,7 +452,7 @@ if 0
     ALIGN 4
     PUBLIC _robo2end_txt
 _robo2end_txt:
-    include  attract\end\cyrax\cyraxend.TPGSUFF
+    include  attract\end\cyrax\cyraxend.TPG
 
 endif
 
@@ -502,7 +501,7 @@ if 0
     ALIGN 4
     PUBLIC _laoend_txt
 _laoend_txt:
-    include  attract\end\kung\kungend.TPGSUFF
+    include  attract\end\kung\kungend.TPG
 
 endif
 
@@ -552,7 +551,7 @@ if 0
     ALIGN 4
     PUBLIC _tuskend_txt
 _tuskend_txt:
-    include  attract\end\kabal\kabalend.TPGSUFF
+    include  attract\end\kabal\kabalend.TPG
 
 endif
 
@@ -600,7 +599,7 @@ if 0
     ALIGN 4
     PUBLIC _sheevaend_txt
 _sheevaend_txt:
-    include  attract\end\sheeva\shevaend.TPGSUFF
+    include  attract\end\sheeva\shevaend.TPG
 
 endif
 
@@ -648,7 +647,7 @@ if 0
     ALIGN 4
     PUBLIC _shangend_txt
 _shangend_txt:
-    include  attract\end\shang\shangend.TPGSUFF
+    include  attract\end\shang\shangend.TPG
 
 endif
 
@@ -696,7 +695,7 @@ if 0
     ALIGN 4
     PUBLIC _lkangend_txt
 _lkangend_txt:
-    include  attract\end\kang\kangend.TPGSUFF
+    include  attract\end\kang\kangend.TPG
 
 endif
 
@@ -744,7 +743,7 @@ if 0
     ALIGN 4
     PUBLIC _smokeend_txt
 _smokeend_txt:
-    include  attract\end\smoke\smokeend.TPGSUFF
+    include  attract\end\smoke\smokeend.TPG
 
 endif
 
@@ -788,12 +787,12 @@ if 0
     ALIGN 4
     PUBLIC _godsend_txt
 _godsend_txt:
-    include  attract\gods\gods.TPGSUFF
+    include  attract\gods\gods.TPG
 
 endif
 
 ;********************************************************************************************************
 
 
-    END_DATA
+    _DATA ENDS
     end

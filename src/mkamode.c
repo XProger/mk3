@@ -7,8 +7,6 @@
 
  Mortal Kombat III ATTRACT MODE ROUTINES
 ******************************************************************************/
-#include "win_port.h"
-
 /* INCLUDES */
 #include "system.h"
 
@@ -36,13 +34,11 @@
 #include "mkinit.h"
 #include "mkend.h"
 #include "mkhstd.h"
-#include "emulator.h"
 
 /* local extern info */
 void sony_graphics_setup(void);
 void enter_initials(void);
 void legal_page(void);
-void play_flic_and_sound(char *path, char *sound);
 
 extern FNTSETUP pf_15point[];
 extern WORD f_load;
@@ -68,16 +64,19 @@ char txt_b1[]="BKGD ";
 char txt_s[]="SOUND";
 #endif
 
-static void DumbBackground(char *path, u_long time1000)
+static void DumbBackground(char *path, long time1000)
 {
  	object_initialize();  // just to make sure everything is cleared out
+#if TODO_EMU
 	Emu.kludgeflags |= KLUDGE_DRAWPIC;
 	Load8BitPicture(path,player_heap);
 	process_sleep(time1000 >> 4);
- 	Emu.kludgeflags &= ~KLUDGE_DRAWPIC;
+ 	Emu.kludgelags &= ~KLUDGE_DRAWPIC;
+#endif
 	smooth_black_retp();
 	return;
 }
+#if 0
 static void gti_presents()
 {
 	DumbBackground("bkgds\\gtiscrn.bin", 5000 );
@@ -98,7 +97,7 @@ static void williams_flic(void)
 {
  	play_flic_and_sound("bkgds\\wmslogo.bin", NULL);
 }
-
+#endif
 void amode(void)
 {
 	amode_init();
@@ -125,12 +124,12 @@ static int do_once = 0;
 	if ( !do_once )
 	{
 		do_once = 1;
-		williams_flic();
+//		williams_flic();
 //		gti_presents();
 		title_page();
-		artd_logo();
-		ati_logo();
-		legal_page();
+//		artd_logo();
+//		ati_logo();
+//		legal_page();
 	}
 }
 		raiden_intro();
@@ -243,7 +242,7 @@ void quote(void)
 	DISPLAY_OFF;	//WIN95: HACK FADE !!!!
 	sony_graphics_setup();
 	amode_init_no_score();
-	pds_centered(quote_table[randu(3)-1],SCX(0xc8),SCY(0x70));
+	pds_centered(quote_table[randu(3) - 1],SCX(0xc8),SCY(0x70));
 	fadein_jsrp(0x40*4);
 }
 

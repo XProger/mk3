@@ -7,9 +7,7 @@
 
  Mortal Kombat III SONY OPTION SCREENS ROUTINES
 ******************************************************************************/
-#include "win_port.h"
 extern int iWinDisableESC;
-extern int CheckForDefautNoKeys(int buttonix);
 
 /* INCLUDES */
 #include "system.h"
@@ -36,7 +34,6 @@ extern int CheckForDefautNoKeys(int buttonix);
 #include "mkpal.h"
 #include "mksound.h"
 #include "mkfile.h"
-#include "emulator.h"
 
 /* local externs */
 extern void *a_opt_dragon[];
@@ -680,6 +677,25 @@ typedef struct _kontrol_texts {
 
 #define _LINE(num) (84+(num*12))
 
+#define NATIVE_JUP      (1 << 0)
+#define NATIVE_JDOWN    (1 << 1)
+#define NATIVE_JRIGHT   (1 << 2)
+#define NATIVE_JLEFT    (1 << 3)
+
+#define IOBIX_NONE      0
+#define IOBIX_START     1
+#define IOBIX_HIKICK    2
+#define IOBIX_LOKICK    3
+#define IOBIX_HIPUNCH   4 
+#define IOBIX_LOPUNCH   5
+#define IOBIX_RUN       6
+#define IOBIX_BLOCK     7
+#define IOBIX_JRIGHT    8
+#define IOBIX_JLEFT     9
+#define IOBIX_JUP       10
+#define IOBIX_JDOWN     11
+
+#define IOBIX_P2        (IOBIX_JDOWN + 1)
 
 static KontrolTexts ktexts[] = {
 	{ IOBIX_START,   40, _LINE(0), },
@@ -736,7 +752,6 @@ static KontrolTexts kbtexts[] = {
 };
 
 #undef _LINE
-
 
 char *GetKeyString(int keyval);
 int ShiftKeyState();
@@ -801,12 +816,12 @@ int bnum = '1';
 	*pstr = 0;
 	return(buff);
 }
-static u_long Only2Buttons(u_long buttons)
+static long Only2Buttons(long buttons)
 // 	look for first two buttons and mask out all others sets high bit if two
 //  button bits set
 {
-u_long mask = 0x01;
-u_long out = 0;
+	long mask = 0x01;
+	long out = 0;
 
 	while(mask)
 	{
@@ -859,7 +874,7 @@ KontrolTexts *kt;
 	for(kt = ktexts;kt < &ktexts[ArrayCount(ktexts)]; ++kt)
 	{
  		if(!resetting)
-			kt->strid = NULL;
+			kt->strid = 0;
 		if(kt->y == 0)
 			continue;
 		set_key_text(kt,kt == &ktexts[Ko.key_sel]);
@@ -869,7 +884,7 @@ KontrolTexts *kt;
    	for(kt = kbtexts;kt < &kbtexts[ArrayCount(kbtexts)]; ++kt)
 	{
  		if(!resetting)
-			kt->strid = NULL;
+			kt->strid = 0;
 		set_button_text(kt,( kt == &kbtexts[Bo[0].b_sel] 
 		                     || kt == &(&kbtexts[B_OPT_COLUMN_HT])[Bo[1].b_sel]));
 	}
@@ -1151,8 +1166,7 @@ static void opt_p2control(void)
 }
 static void init_scrn_controls()
 {
-KludgePic *pic;
-u_short color;
+    KludgePic *pic;
 
 	memset(&Ko,0,sizeof(Ko));
 	ClearKeyBuffer();
@@ -1160,9 +1174,10 @@ u_short color;
 //	pds_centered_soff("RIGHT LEFT",320/2, 40);  // gotta make text somehow :-)
 
 	init_ktext_strings(0);
-
+#if TODO_EMU
 	Emu.kludgeflags |= KLUDGE_DRAWPIC;
 	Load8BitPicture("bkgds\\mkconfig.bin",player_heap);
+#endif
 	//WIN95: HORRIBLE HACK TO RESTART SOUND AFTER LOADING FROM DISK
 	Loop_Time = 1;
 
@@ -1232,7 +1247,9 @@ void option_select(WORD scrnindex)
 		process_sleep(1);
 
  	fadeout_jsrp(0x30);						// fade down
+#if TODO_EMU
 	Emu.kludgeflags &= ~KLUDGE_DRAWPIC;
+#endif
 	return;
 }
 

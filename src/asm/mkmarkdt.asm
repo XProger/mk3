@@ -15,10 +15,9 @@
 ;l27: group
     ;section .bkgddata_l27
 
- 	include win95.i  ;: mkmarkdt.s
     include mkchar.i
 
-	BEGIN_DATA
+	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
     ALIGN 4
 _star_p:
@@ -51,109 +50,134 @@ OSTR_P:
     ;public on:
 
     ALIGN 4
-PUBLABEL _hidden_anims
+public _hidden_anims
+_hidden_anims:
 
-PUBLABEL _expld1
+public _expld1
+_expld1:
     DD expld1_IMG - _hidden_anims
     DW 12, 11, 0, 0
     DD   expldp3
-PUBLABEL _expld2
+public _expld2
+_expld2:
     DD expld2_IMG - _hidden_anims
     DW 16, 21, 0, 0
     DD   expldp3
-PUBLABEL _expld3
+public _expld3
+_expld3:
     DD expld3_IMG - _hidden_anims
     DW 16, 21, 0, 0
     DD   expldp3
-PUBLABEL _expld4
+public _expld4
+_expld4:
     DD expld4_IMG - _hidden_anims
     DW 16, 21, 0, 0
     DD   expldp3
-PUBLABEL _expld5
+public _expld5
+_expld5:
     DD expld5_IMG - _hidden_anims
     DW 16, 20, 0, 0
     DD   expldp3
-PUBLABEL _expld6
+public _expld6
+_expld6:
     DD expld6_IMG - _hidden_anims
     DW 10, 10, 0, 0
     DD   expldp3
-PUBLABEL _expld7
+public _expld7
+_expld7:
     DD expld7_IMG - _hidden_anims
     DW 11, 11, 0, 0
     DD   expldp3
-PUBLABEL _expld8
+public _expld8
+_expld8:
     DD expld8_IMG - _hidden_anims
     DW 11, 11, 0, 0
-PUBLABEL _ship1
+public _ship1
+_ship1:
     DD ship1_IMG - _hidden_anims
     DW 14, 21, 0, 0
     DD   shipp1
-PUBLABEL _ship2
+public _ship2
+_ship2:
     DD ship2_IMG - _hidden_anims
     DW 14, 21, 0, 0
     DD   shipp1
-PUBLABEL _ship3
+public _ship3
+_ship3:
     DD ship3_IMG - _hidden_anims
     DW 15, 15, 0, 0
     DD   shipp1
-PUBLABEL _ship4
+public _ship4
+_ship4:
     DD ship4_IMG - _hidden_anims
     DW 15, 15, 0, 0
     DD   shipp1
-PUBLABEL _enemy1
+public _enemy1
+_enemy1:
     DD enemy1_IMG - _hidden_anims
     DW 11, 11, 0, 0
     DD   enemyp
-PUBLABEL _enemy2
+public _enemy2
+_enemy2:
     DD enemy2_IMG - _hidden_anims
     DW 11, 11, 0, 0
     DD   enemyp
-PUBLABEL _enemy3
+public _enemy3
+_enemy3:
     DD enemy3_IMG - _hidden_anims
     DW 11, 11, 0, 0
     DD   enemyp
-PUBLABEL _enemy4
+public _enemy4
+_enemy4:
     DD enemy4_IMG - _hidden_anims
     DW 8, 11, 0, 0
     DD   enemyp
-PUBLABEL _enemy5
+public _enemy5
+_enemy5:
     DD enemy5_IMG - _hidden_anims
     DW 11, 11, 0, 0
     DD   enemyp
-PUBLABEL _enemy6
+public _enemy6
+_enemy6:
     DD enemy6_IMG - _hidden_anims
     DW 11, 8, 0, 0
     DD   enemyp
-PUBLABEL _enemy7
+public _enemy7
+_enemy7:
     DD enemy7_IMG - _hidden_anims
     DW 11, 11, 0, 0
     DD   enemyp
-PUBLABEL _enemy8
+public _enemy8
+_enemy8:
     DD enemy8_IMG - _hidden_anims
     DW 11, 11, 0, 0
     DD   enemyp
-PUBLABEL _enemy9
+public _enemy9
+_enemy9:
     DD enemy9_IMG - _hidden_anims
     DW 11, 11, 0, 0
     DD   enemyp
-PUBLABEL _enemy10
+public _enemy10
+_enemy10:
     DD enemy10_IMG - _hidden_anims
     DW 11, 8, 0, 0
     DD   enemyp
-PUBLABEL _star
+public _star
+_star:
     DD _star_IMG - _hidden_anims
     DW 1,1,0,0
     DD _star_p
 
     ALIGN 4
-PUBLABEL _star_IMG
+public _star_IMG
+_star_IMG:
     DB  0,0,0,0,1,1,1,1
 
     ;public off:
 
     ALIGN 4
-    include .\attract\arcade\arcade.psi
+    include attract\arcade\arcade.psi
 
 
-    END_DATA
+    _DATA ENDS
     end

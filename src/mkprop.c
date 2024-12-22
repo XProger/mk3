@@ -33,6 +33,10 @@
 #include "mksound.h"
 #include "mkdrone.h"
 
+#include "mkr1.h"
+#include "mkstat.h"
+#include "mkzap.h"
+
 JUMPTBL propell_table [] =
 {
 	prop_kano_cannon_ball,	// 0 - kano cannonball roll
@@ -590,7 +594,6 @@ void prop_do_lao_tele(void)
 void prop_do_tele_explode(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	PROCESS *ptemp;
 	long a5,a6;
 
 	a5=(long)current_proc->a5=obj->oxvel.pos;
@@ -614,7 +617,7 @@ void prop_do_tele_explode(void)
 	do
 	{
 		get_char_ani(ANIM_TABLE2,ANIM_ROBO_TELE_EXP);
-		find_part_a14(current_proc->a11);
+		find_part_a14((WORD)current_proc->a11);
 
 		gso_dmawnz_np(obj,GET_LONG(current_proc->pa9),obj->oheap,0);
 		obj->ochar=((OBJECT*)current_proc->a10)->ochar;
@@ -1200,7 +1203,6 @@ void icharge_hit(OBJECT *obj)
 void prop_jax_dash_punch(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	LONG pal;
 	int loop;
 
 	init_special_act(ACT_JAX_DASH,obj);
