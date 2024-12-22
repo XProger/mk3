@@ -11,7 +11,6 @@
 
     include mkchar.i
     include mkbkgd.i
-	include compress.i
 
 ;*********************************
 ;**         EXTERNALS           **

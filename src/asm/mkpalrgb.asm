@@ -8,7 +8,6 @@
 ; Mortal Kombat III RGB Palettes
 ;******************************************************************************/
 
-	include mkpalrpt.i
 
 	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 

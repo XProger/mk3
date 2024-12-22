@@ -10,7 +10,6 @@
 ;******************************************************************************/
 
      
-	include compress.i
     include mkbkgd.i
 
 ;*********************************
@@ -60,13 +59,13 @@ _subbio_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-    ALIGN 4
-    PUBLIC _subzerobio_txt
-_subzerobio_txt:
-    include attract\bio\subzero\subbio.TPG
-
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _subzerobio_txt
+;_subzerobio_txt:
+;    include attract\bio\subzero\subbio.TPG
+;
+;endif
 
 ;******************************************************************************/
 ;******************************************************************************/
@@ -103,13 +102,13 @@ _liabio_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-    ALIGN 4
-    PUBLIC _liabio_txt
-_liabio_txt:
-    include attract\bio\lia\sinbio.TPG
-
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _liabio_txt
+;_liabio_txt:
+;    include attract\bio\lia\sinbio.TPG
+;
+;endif
 
 ;**
 ;**
@@ -147,13 +146,13 @@ _lkbio_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-    ALIGN 4
-    PUBLIC _lkangbio_txt
-_lkangbio_txt:
-    include attract\bio\lkang\kangbio.TPG
-
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _lkangbio_txt
+;_lkangbio_txt:
+;    include attract\bio\lkang\kangbio.TPG
+;
+;endif
 
 ;**
 ;**
@@ -190,13 +189,13 @@ _stbio_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-    ALIGN 4
-    PUBLIC _shangbio_txt
-_shangbio_txt:
-    include attract\bio\shang\shangbio.TPG
-
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _shangbio_txt
+;_shangbio_txt:
+;    include attract\bio\shang\shangbio.TPG
+;
+;endif
 
 ;*
 ;*
@@ -233,13 +232,13 @@ _sgbio_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-    ALIGN 4
-    PUBLIC _sheevabio_txt
-_sheevabio_txt:
-    include attract\bio\femgoro\shevabio.TPG
-
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _sheevabio_txt
+;_sheevabio_txt:
+;    include attract\bio\femgoro\shevabio.TPG
+;
+;endif
 ;*
 ;*
 ;tuskbio_ovl: group
@@ -275,13 +274,13 @@ _tuskbio_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-    ALIGN 4
-    PUBLIC _tuskbio_txt
-_tuskbio_txt:
-    include attract\bio\tusk\kabbio.TPG
-
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _tuskbio_txt
+;_tuskbio_txt:
+;    include attract\bio\tusk\kabbio.TPG
+;
+;endif
 ;*
 ;*
 ;robo1bio_ovl: group
@@ -316,13 +315,13 @@ _robo1bio_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-    ALIGN 4
-    PUBLIC _robo1bio_txt
-_robo1bio_txt:
-    include attract\bio\robo1\sekbio.TPG
-
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _robo1bio_txt
+;_robo1bio_txt:
+;    include attract\bio\robo1\sekbio.TPG
+;
+;endif
 
 ;*
 ;*
@@ -358,13 +357,13 @@ _swatbio_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-    ALIGN 4
-    PUBLIC _swatbio_txt
-_swatbio_txt:
-    include attract\bio\swat\copbio.TPG
-
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _swatbio_txt
+;_swatbio_txt:
+;    include attract\bio\swat\copbio.TPG
+;
+;endif
 
 ;*
 ;*
@@ -401,13 +400,13 @@ _kanobio_module:
     DD  0
 
 
-if 0
-    ALIGN 4
-    PUBLIC _kanobio_txt
-_kanobio_txt:
-    include attract\bio\kano\kanobio.TPG
-
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _kanobio_txt
+;_kanobio_txt:
+;    include attract\bio\kano\kanobio.TPG
+;
+;endif
 ;*
 ;*
 ;sonyabio_ovl: group
@@ -443,12 +442,12 @@ _sonyabio_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-    ALIGN 4
-    PUBLIC _sonyabio_txt
-_sonyabio_txt:
-    include attract\bio\sonya\sonyabio.TPG
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _sonyabio_txt
+;_sonyabio_txt:
+;    include attract\bio\sonya\sonyabio.TPG
+;endif
 
 ;*
 ;*
@@ -485,12 +484,12 @@ _indbio_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-    ALIGN 4
-    PUBLIC _indianbio_txt
-_indianbio_txt:
-    include attract\bio\indian\indibio.TPG
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _indianbio_txt
+;_indianbio_txt:
+;    include attract\bio\indian\indibio.TPG
+;endif
 
 ;*
 ;*
@@ -527,12 +526,12 @@ _robo2bio_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-    ALIGN 4
-    PUBLIC _robo2bio_txt
-_robo2bio_txt:
-    include attract\bio\robo2\cyraxbio.TPG
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _robo2bio_txt
+;_robo2bio_txt:
+;    include attract\bio\robo2\cyraxbio.TPG
+;endif
 
 ;*
 ;*
@@ -569,12 +568,12 @@ _jaxbio_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-    ALIGN 4
-    PUBLIC _jaxbio_txt
-_jaxbio_txt:
-    include attract\bio\jax\jaxbio.TPG
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _jaxbio_txt
+;_jaxbio_txt:
+;    include attract\bio\jax\jaxbio.TPG
+;endif
 
 ;*
 ;*
@@ -611,12 +610,12 @@ _laobio_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-    ALIGN 4
-    PUBLIC _laobio_txt
-_laobio_txt:
-    include attract\bio\lao\kungbio.TPG
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _laobio_txt
+;_laobio_txt:
+;    include attract\bio\lao\kungbio.TPG
+;endif
 
     _DATA ENDS
     end

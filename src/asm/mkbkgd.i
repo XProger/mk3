@@ -26,8 +26,6 @@ SKIP_BAKMOD equ 1
 FORCE_EXIT equ -1
 CENTER_X equ -2
 
-ifndef OVERLAY_SYMBOLS
-	
 	EXTRN _bakmods:DWORD
     EXTRN _worldtlx:DWORD
     EXTRN _worldtlx1:DWORD
@@ -96,6 +94,3 @@ ifndef OVERLAY_SYMBOLS
     EXTRN _use_worldtly_t:DWORD
     EXTRN _check_only_t:DWORD
     EXTRN _use_worldtly:DWORD
-
-endif
-

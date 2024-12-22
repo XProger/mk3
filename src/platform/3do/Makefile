@@ -34,10 +34,11 @@ LIBS = \
 	$(LIBPATH)/graphics.lib		\
 	$(LIBPATH)/input.lib		\
 
-SRC_S   = $(wildcard ../../asm/*.s)
+SRC_S   = $(wildcard asm/*.asm)
 SRC_C   = $(wildcard ../../*.c)
+SRC_C  += $(wildcard *.c)
 
-OBJ += $(SRC_S:%.s=%.s.o)
+OBJ += $(SRC_S:%.asm=%.asm.o)
 OBJ += $(SRC_C:%.c=%.c.o)
 
 all: clean launchme modbin banner iso run
@@ -63,7 +64,7 @@ run:
 builddir:
 	mkdir -p _build/
 
-%.s.o: %.s
+%.asm.o: %.asm
 	$(AS) $(INCPATH) $(ASFLAGS) $< -o _build/$(notdir $@)
 
 %.c.o: %.c

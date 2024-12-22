@@ -12,7 +12,6 @@
      
 
     include mkbkgd.i
-	include compress.i
 
 
 ;*********************************
@@ -61,14 +60,14 @@ _kanoend_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-
-    ALIGN 4
-    PUBLIC _kanoend_txt
-_kanoend_txt:
-    include  attract\end\kano\kanoend.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _kanoend_txt
+;_kanoend_txt:
+;    include  attract\end\kano\kanoend.TPG
+;
+;endif
 
 ;********************************************************************************************************
 ;********************************************************************************************************
@@ -109,13 +108,13 @@ _sonyaend_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-    ALIGN 4
-    PUBLIC _sonyaend_txt
-_sonyaend_txt:
-    include  attract\end\sonya\sonyaend.TPG
-
-endif
+;if 0
+;    ALIGN 4
+;    PUBLIC _sonyaend_txt
+;_sonyaend_txt:
+;    include  attract\end\sonya\sonyaend.TPG
+;
+;endif
 
 ;********************************************************************************************************
 ;********************************************************************************************************
@@ -156,14 +155,14 @@ _jaxend_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-
-    ALIGN 4
-    PUBLIC _jaxend_txt
-_jaxend_txt:
-    include  attract\end\jax\jaxend.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _jaxend_txt
+;_jaxend_txt:
+;    include  attract\end\jax\jaxend.TPG
+;
+;endif
 
 ;********************************************************************************************************
 ;********************************************************************************************************
@@ -204,14 +203,14 @@ _indianend_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-
-    ALIGN 4
-    PUBLIC _indianend_txt
-_indianend_txt:
-    include  attract\end\indian\indyend.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _indianend_txt
+;_indianend_txt:
+;    include  attract\end\indian\indyend.TPG
+;
+;endif
 
 ;********************************************************************************************************
 ;********************************************************************************************************
@@ -252,14 +251,14 @@ _subzeroend_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-
-    ALIGN 4
-    PUBLIC _subzeroend_txt
-_subzeroend_txt:
-    include  attract\end\subzero\subend.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _subzeroend_txt
+;_subzeroend_txt:
+;    include  attract\end\subzero\subend.TPG
+;
+;endif
 
 ;********************************************************************************************************
 ;********************************************************************************************************
@@ -300,14 +299,14 @@ _swatend_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-
-    ALIGN 4
-    PUBLIC _swatend_txt
-_swatend_txt:
-    include  attract\end\stryker\copend.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _swatend_txt
+;_swatend_txt:
+;    include  attract\end\stryker\copend.TPG
+;
+;endif
 
 ;********************************************************************************************************
 ;********************************************************************************************************
@@ -349,14 +348,14 @@ _liaend_module:
     DD  0
 
 
-if 0
-
-    ALIGN 4
-    PUBLIC _liaend_txt
-_liaend_txt:
-    include  attract\end\sindel\sinend.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _liaend_txt
+;_liaend_txt:
+;    include  attract\end\sindel\sinend.TPG
+;
+;endif
 
 ;********************************************************************************************************
 ;********************************************************************************************************
@@ -398,14 +397,14 @@ _robo1end_module:
     DD  0
 
 
-if 0
-
-    ALIGN 4
-    PUBLIC _robo1end_txt
-_robo1end_txt:
-    include  attract\end\sektor\sekend.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _robo1end_txt
+;_robo1end_txt:
+;    include  attract\end\sektor\sekend.TPG
+;
+;endif
 
 ;********************************************************************************************************
 ;********************************************************************************************************
@@ -447,14 +446,14 @@ _robo2end_module:
     DD  0
 
 
-if 0
-
-    ALIGN 4
-    PUBLIC _robo2end_txt
-_robo2end_txt:
-    include  attract\end\cyrax\cyraxend.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _robo2end_txt
+;_robo2end_txt:
+;    include  attract\end\cyrax\cyraxend.TPG
+;
+;endif
 
 ;********************************************************************************************************
 ;********************************************************************************************************
@@ -496,14 +495,14 @@ _laoend_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-
-    ALIGN 4
-    PUBLIC _laoend_txt
-_laoend_txt:
-    include  attract\end\kung\kungend.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _laoend_txt
+;_laoend_txt:
+;    include  attract\end\kung\kungend.TPG
+;
+;endif
 
 
 
@@ -546,14 +545,14 @@ _tuskend_module:
     DD  0
 
 
-if 0
-
-    ALIGN 4
-    PUBLIC _tuskend_txt
-_tuskend_txt:
-    include  attract\end\kabal\kabalend.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _tuskend_txt
+;_tuskend_txt:
+;    include  attract\end\kabal\kabalend.TPG
+;
+;endif
 
 ;********************************************************************************************************
 ;********************************************************************************************************
@@ -594,14 +593,14 @@ _sheevaend_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-
-    ALIGN 4
-    PUBLIC _sheevaend_txt
-_sheevaend_txt:
-    include  attract\end\sheeva\shevaend.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _sheevaend_txt
+;_sheevaend_txt:
+;    include  attract\end\sheeva\shevaend.TPG
+;
+;endif
 
 ;********************************************************************************************************
 ;********************************************************************************************************
@@ -642,14 +641,14 @@ _shangend_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-
-    ALIGN 4
-    PUBLIC _shangend_txt
-_shangend_txt:
-    include  attract\end\shang\shangend.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _shangend_txt
+;_shangend_txt:
+;    include  attract\end\shang\shangend.TPG
+;
+;endif
 
 ;********************************************************************************************************
 ;********************************************************************************************************
@@ -690,14 +689,14 @@ _lkangend_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-
-    ALIGN 4
-    PUBLIC _lkangend_txt
-_lkangend_txt:
-    include  attract\end\kang\kangend.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _lkangend_txt
+;_lkangend_txt:
+;    include  attract\end\kang\kangend.TPG
+;
+;endif
 
 ;********************************************************************************************************
 ;********************************************************************************************************
@@ -738,14 +737,14 @@ _smokeend_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-
-    ALIGN 4
-    PUBLIC _smokeend_txt
-_smokeend_txt:
-    include  attract\end\smoke\smokeend.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _smokeend_txt
+;_smokeend_txt:
+;    include  attract\end\smoke\smokeend.TPG
+;
+;endif
 
 ;********************************************************************************************************
 ;********************************************************************************************************
@@ -782,14 +781,14 @@ _godsend_module:
     DD  FORCE_EXIT
     DD  0
 
-if 0
-
-    ALIGN 4
-    PUBLIC _godsend_txt
-_godsend_txt:
-    include  attract\gods\gods.TPG
-
-endif
+;if 0
+;
+;    ALIGN 4
+;    PUBLIC _godsend_txt
+;_godsend_txt:
+;    include  attract\gods\gods.TPG
+;
+;endif
 
 ;********************************************************************************************************
 
