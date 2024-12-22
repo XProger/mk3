@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -64,7 +59,7 @@ extern void *baby_anims[];
 #endif
 
 /******************************************************************************
- Function: void do_stationary(WORD pa0)
+ Function: void do_stationary(uint16 pa0)
 
  By: David Schwartz
 
@@ -113,7 +108,7 @@ JUMPTBL stat_jumps[]=
 	NULL					// 20
 };
 
-void do_stationary(WORD pa0)
+void do_stationary(uint16 pa0)
 {
 	if (stat_jumps[pa0]==NULL)
     {
@@ -219,7 +214,7 @@ void turn_into_a_baby(void)
 	set_inviso(current_proc->pa8);
 
 	get_char_ani(ANIM_TABLE2,ANIM_OCHAR_BABY);			// get ptr to ochar_babies table
-	//((ADDRESS*)current_proc->pa9)+=obj->ochar;			// get correct baby, -MOD- DONT NEED OFFSET SINCE EACH FILE HAS ONLY CORRECT CHAR
+	//((ADDRESS*)current_proc->pa9)+=obj->ochar;			// get correct baby, -MOD- DONT NEED OFFSET SINCE EACH FILE HAS ONLY CORRECT sint8
 	current_proc->pa9=(void*)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));	// get ptr to actual image data
 	gso_dmawnz(obj,(ADDRESS)current_proc->pa9,obj->oheap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,obj->oheap,obj);
@@ -246,7 +241,7 @@ void turn_into_a_baby(void)
 
  Description:	perform a roundhouse kick
 ******************************************************************************/
-WORD round_speeds[] =
+uint16 round_speeds[] =
 {
 	3,			// 0
 	3,			// 1
@@ -420,7 +415,7 @@ void stat_do_duck_kickl(void)
 ******************************************************************************/
 void stat_do_uppercut(void)
 {
-	WORD result;
+	uint16 result;
 
 	OBJECT *obj=current_proc->pa8;
 
@@ -505,7 +500,7 @@ void stat_do_lo_kick(void)
 }
 
 /******************************************************************************
- Function: void kick2(WORD anispeed,WORD actnum,WORD anioff,WORD stkoff)
+ Function: void kick2(uint16 anispeed,uint16 actnum,uint16 anioff,uint16 stkoff)
 
  By: David Schwartz
 
@@ -520,7 +515,7 @@ void stat_do_lo_kick(void)
 
  Description:	generic kick2 routine
 ******************************************************************************/
-void kick2(WORD anispeed,WORD actnum,WORD anioff,WORD stkoff)
+void kick2(uint16 anispeed,uint16 actnum,uint16 anioff,uint16 stkoff)
 {
 	if (striker(SI_STRIKER_NORMAL,anispeed,actnum,anioff,6,stkoff) == SYSTEM_CARRY_SET)
 		process_sleep(0xc);
@@ -617,7 +612,7 @@ void stat_do_kano_swipe(void)
 void stat_do_leg_throw(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	//WORD sleeptime;
+	//uint16 sleeptime;
 	PROCESS *ptemp;
 
 	init_special_act(ACT_LEG_GRAB,obj);
@@ -685,7 +680,7 @@ void stat_do_leg_throw(void)
 }
 
 /******************************************************************************
- Function: void post_leg_sleep(WORD sleeptime)
+ Function: void post_leg_sleep(uint16 sleeptime)
 
  By: David Schwartz
 
@@ -697,7 +692,7 @@ void stat_do_leg_throw(void)
 
  Description:	after leg attack miss/block code
 ******************************************************************************/
-void post_leg_sleep(WORD sleeptime)
+void post_leg_sleep(uint16 sleeptime)
 {
 	current_proc->pdata.p_action=ACT_LEG_SD;
 
@@ -1254,7 +1249,7 @@ void shake_hit(OBJECT *obj)
 {
 	int loop;
 	ADDRESS anif1,anif2;
-	LONG *idptr;
+	uint32 *idptr;
 
 	lights_on_hit();
 
@@ -1347,7 +1342,7 @@ void shake_suspended(void)
 ******************************************************************************/
 void stat_do_lao_spin(void)
 {
-	WORD pa0;
+	uint16 pa0;
 
 	init_special_act(ACT_LAOSPIN,current_proc->pa8);
 
@@ -1494,7 +1489,7 @@ void scream_wave(void)
 
 	obj=(OBJECT *)current_proc->a10=current_proc->pa8;			// a10 = my lia
 
-	//(LONG)current_proc->pa9=(LONG)COMPUTE_ADDR(obj->oheap ,(*(lia_anitab2+1)));
+	//(uint32)current_proc->pa9=(uint32)COMPUTE_ADDR(obj->oheap ,(*(lia_anitab2+1)));
 	get_char_ani(ANIM_TABLE2,ANIM_LIA_SHOCK);
 
 	ptemp=gmo_proc((current_proc->pa8)->oheap);
@@ -1551,7 +1546,7 @@ void stat_do_axe_up(void)
 }
 
 /******************************************************************************
- Function: void axeup3(WORD pa9hi,WORD pa9lo,WORD pa11)
+ Function: void axeup3(uint16 pa9hi,uint16 pa9lo,uint16 pa11)
 
  By: David Schwartz
 
@@ -1565,7 +1560,7 @@ void stat_do_axe_up(void)
 
  Description:	indian axe up common routine
 ******************************************************************************/
-void axeup3(WORD pa9hi,WORD pa9lo,WORD pa11)
+void axeup3(uint16 pa9hi,uint16 pa9lo,uint16 pa11)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -1686,7 +1681,7 @@ void stat_do_reflect(void)
 }
 
 /******************************************************************************
- Function: void xfer_him_to_a10_r(WORD offset);
+ Function: void xfer_him_to_a10_r(uint16 offset);
 
  By: David Schwartz
 
@@ -1698,7 +1693,7 @@ void stat_do_reflect(void)
 
  Description:	transfer other fighter to r_a10_offset routine
 ******************************************************************************/
-void xfer_him_to_a10_r(WORD offset)
+void xfer_him_to_a10_r(uint16 offset)
 {
 	(current_proc->pdata.p_otherproc)->a10=offset;
 	takeover_him(r_a10_offset);
@@ -1707,7 +1702,7 @@ void xfer_him_to_a10_r(WORD offset)
 }
 
 /******************************************************************************
- Function: void retract_strike_act(WORD actnum,WORD sleeptime)
+ Function: void retract_strike_act(uint16 actnum,uint16 sleeptime)
 
  By: David Schwartz
 
@@ -1720,7 +1715,7 @@ void xfer_him_to_a10_r(WORD offset)
 
  Description:	retract an attack and clean up fighter state
 ******************************************************************************/
-void retract_strike_act(WORD actnum,WORD sleeptime)
+void retract_strike_act(uint16 actnum,uint16 sleeptime)
 {
 	/* act_mframew */
 	act_mframew(actnum,sleeptime);

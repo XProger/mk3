@@ -34,7 +34,7 @@ void midway_presents(void);
 void raiden_intro(void);
 void title_page(void);
 void coin_bio_fight(void);
-void amode_story(WORD pa0);
+void amode_story(uint16 pa0);
 void amode_demo_fight(void);
 void coin_page(void);
 void amode_init(void);

@@ -157,8 +157,8 @@
 /*
  *	RAM
  */
-__EXTERN__ LONG snd_module_status;
-__EXTERN__ WORD sound_background;
+__EXTERN__ uint32 snd_module_status;
+__EXTERN__ uint16 sound_background;
 
 /*
  *	PROTOTYPES
@@ -166,9 +166,9 @@ __EXTERN__ WORD sound_background;
 extern short triple_sndtab[];
 extern short cd_vol_tbl[];
 
-void group_sound(WORD);
-void kill_group_sound(WORD,OBJECT *);
-void his_group_sound(WORD);
+void group_sound(uint16);
+void kill_group_sound(uint16,OBJECT *);
+void his_group_sound(uint16);
 
 void rsnd_splish(void);
 void rsnd_stab(void);
@@ -188,32 +188,32 @@ void rsnd_whoosh(void);
 void rsnd_big_whoosh(void);
 void rsnd_react_voice(void);
 
-void next_table_sound(LONG pa0,short *pa1);
-void triple_sound(LONG pa0);
-void tsnd0(short *pa0,WORD pan);
+void next_table_sound(uint32 pa0,short *pa1);
+void triple_sound(uint32 pa0);
+void tsnd0(short *pa0,uint16 pan);
 
-void psound_for_him(WORD offset);
+void psound_for_him(uint16 offset);
 void nosounds(void);
-void send_code_a3(WORD pa3);
+void send_code_a3(uint16 pa3);
 
-void hob_ochar_sound(WORD hit_off,WORD block_off);
-void hit_or_blocked_sound(WORD hit_off,WORD block_off);
+void hob_ochar_sound(uint16 hit_off,uint16 block_off);
+void hit_or_blocked_sound(uint16 hit_off,uint16 block_off);
 
-void ochar_sound(LONG offset);
-void ochar_sound_stop(LONG offset);
-void his_ochar_sound(LONG offset);
-void rsnd_ochar_sound(WORD pa0l,WORD pa0h);
-void borrow_ochar_sound(WORD pa0,WORD pa1);
+void ochar_sound(uint32 offset);
+void ochar_sound_stop(uint32 offset);
+void his_ochar_sound(uint32 offset);
+void rsnd_ochar_sound(uint16 pa0l,uint16 pa0h);
+void borrow_ochar_sound(uint16 pa0,uint16 pa1);
 
-void play_generic_tune(WORD trk);
-void play_generic_stream(WORD trk);
+void play_generic_tune(uint16 trk);
+void play_generic_stream(uint16 trk);
 
 void sound_module_fight(void);
-void sound_module_load(WORD mod);
+void sound_module_load(uint16 mod);
 
 void rsnd_sk_bonus_win(void);
 
-WORD sound_pan_value(void);
+uint16 sound_pan_value(void);
 void sound_driver_config(void);
 
 /*

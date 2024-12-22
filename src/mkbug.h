@@ -27,7 +27,7 @@
  */
 void debug_grid(void);
 void profiler(void);
-void draw_collision_box(XYTYPE *,XYTYPE *,WORD);
+void draw_collision_box(XYTYPE *,XYTYPE *,uint16);
 
 /*
  *	MACROS

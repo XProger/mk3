@@ -9,11 +9,6 @@
 ******************************************************************************/
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkamode.h"
@@ -41,7 +36,7 @@ void enter_initials(void);
 void legal_page(void);
 
 extern FNTSETUP pf_15point[];
-extern WORD f_load;
+extern uint16 f_load;
 /******************************************************************************
  Function: void amode(void)
 
@@ -64,7 +59,7 @@ char txt_b1[]="BKGD ";
 char txt_s[]="SOUND";
 #endif
 
-static void DumbBackground(char *path, long time1000)
+static void DumbBackground(char *path, sint32 time1000)
 {
  	object_initialize();  // just to make sure everything is cleared out
 #if TODO_EMU
@@ -191,7 +186,7 @@ void coin_bio_fight(void)
 }
 
 /******************************************************************************
- Function: void amode_story(WORD pa0)
+ Function: void amode_story(uint16 pa0)
 
  By: David Schwartz
 
@@ -203,7 +198,7 @@ void coin_bio_fight(void)
 
  Description:	tell a tale
 ******************************************************************************/
-void amode_story(WORD pa0)
+void amode_story(uint16 pa0)
 {
 	load_bkgd=BKGD_MK3_STORIES+pa0;
 	init_background_module(table_o_mods[load_bkgd]);
@@ -468,7 +463,7 @@ void amode_demo_fight(void)
 ******************************************************************************/
 void amode_init(void)
 {
-	WORD loop;
+	uint16 loop;
 
 	current_proc->pdata.p_hit=4;
 	c_amodeloop=0;
@@ -487,15 +482,15 @@ void amode_init(void)
 
 	/* setup ram for hidden codes */
 	/* initialize switch queue ram */
-	p1_bcq[0]=(LONG)(1);					/* set ptr to first entry */
-	p1_jcq[0]=(LONG)(1);					/* set ptr to first entry */
-	p1_boq[0]=(LONG)(1);					/* set ptr to first entry */
-	p1_joq[0]=(LONG)(1);					/* set ptr to first entry */
+	p1_bcq[0]=(uint32)(1);					/* set ptr to first entry */
+	p1_jcq[0]=(uint32)(1);					/* set ptr to first entry */
+	p1_boq[0]=(uint32)(1);					/* set ptr to first entry */
+	p1_joq[0]=(uint32)(1);					/* set ptr to first entry */
 
-	p2_bcq[0]=(LONG)(1);					/* set ptr to first entry */
-	p2_jcq[0]=(LONG)(1);					/* set ptr to first entry */
-	p2_boq[0]=(LONG)(1);					/* set ptr to first entry */
-	p2_joq[0]=(LONG)(1);					/* set ptr to first entry */
+	p2_bcq[0]=(uint32)(1);					/* set ptr to first entry */
+	p2_jcq[0]=(uint32)(1);					/* set ptr to first entry */
+	p2_boq[0]=(uint32)(1);					/* set ptr to first entry */
+	p2_joq[0]=(uint32)(1);					/* set ptr to first entry */
 
 	for (loop=1;loop<=SQS;loop++)
 	{
@@ -629,7 +624,7 @@ void gover_amode_entry(void)
 	PROCESS *ptemp;
 
 	ptemp=CREATE(PID_FADE,skydown);
-	(long)(ptemp->pa9)=0x800;
+	(sint32)(ptemp->pa9)=0x800;
 	amode_fade_retp();
 
 	amode_init();

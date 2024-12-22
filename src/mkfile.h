@@ -145,8 +145,8 @@ typedef struct ovl
  */
 __EXTERN__ File_IO_Struct module_int;
 
-__EXTERN__ BYTE load_level;				// current level in load_addr area
-__EXTERN__ BYTE load_pal;				// current img palette overlay loaded (0-NTSC, 1-RGB)
+__EXTERN__ uint8 load_level;				// current level in load_addr area
+__EXTERN__ uint8 load_pal;				// current img palette overlay loaded (0-NTSC, 1-RGB)
 
 __EXTERN__ void *finish_heap_ptr;		// ptr for finishing heap info
 __EXTERN__ void *player_heap_ptr;		// remember what my heap ptr was before fatality
@@ -164,12 +164,12 @@ int module_os_size(File_IO_Struct *fileptr);
 int module_os_tell(File_IO_Struct *fileptr);
 int module_os_close(File_IO_Struct *fileptr);
 
-int texture_level_load(WORD level,WORD sync);
-int character_texture_load(WORD pchar,WORD type,void *dest,WORD sync);
-int generic_overlay_load(WORD overnum);
-BYTE *special_fx_load(WORD fxtype);
-int level_overlay_load(WORD level);
-void file_load_message(WORD);
+int texture_level_load(uint16 level,uint16 sync);
+int character_texture_load(uint16 pchar,uint16 type,void *dest,uint16 sync);
+int generic_overlay_load(uint16 overnum);
+uint8 *special_fx_load(uint16 fxtype);
+int level_overlay_load(uint16 level);
+void file_load_message(uint16);
 
 
 

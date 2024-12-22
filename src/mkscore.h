@@ -150,23 +150,23 @@
 /* control panel tpage info */
 typedef struct cptpage
 {
-	BYTE u0,v0;						// offset within tpage (u0 even)
-	BYTE w,h;						// width & height of sprite
+	uint8 u0,v0;						// offset within tpage (u0 even)
+	uint8 w,h;						// width & height of sprite
 } CPTPAGE;
 
 typedef struct cpentry
 {
 	short x0,y0;					// position of piece
-	BYTE  cpentry;					// index into cp ram description table
-	BYTE  disp_flag;				// 0=dont display, otherwise size
+	uint8  cpentry;					// index into cp ram description table
+	uint8  disp_flag;				// 0=dont display, otherwise size
 } CPENTRY;
 
 /*
  *	RAM
  */
 __EXTERN__ CPENTRY score_ram[SCORE_RAM_CNT];
-__EXTERN__ WORD score_pal;						/* address of score pal */
-__EXTERN__ WORD boon_pal;						/* address of boon pal */
+__EXTERN__ uint16 score_pal;						/* address of score pal */
+__EXTERN__ uint16 boon_pal;						/* address of boon pal */
 
 
 /*
@@ -175,11 +175,11 @@ __EXTERN__ WORD boon_pal;						/* address of boon pal */
 void setup_score_ram(void);
 void recharge_bars(void);
 void update_win_counters(void);
-void uwc_stuff(WORD,CPENTRY *,WORD,WORD);
-void update_clock_digit(CPENTRY *,WORD,WORD,WORD);
+void uwc_stuff(uint16,CPENTRY *,uint16,uint16);
+void update_clock_digit(CPENTRY *,uint16,uint16,uint16);
 void update_knotches(void);
 void update_pmsg(void);
-WORD start_or_insertcoin(void);
+uint16 start_or_insertcoin(void);
 void qwerty(void);
 void update_control_panel(void);
 void position_p2_bar(void);

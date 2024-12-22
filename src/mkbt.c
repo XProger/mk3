@@ -183,27 +183,29 @@ table_o_mods
 	dw	skdiepit_module			; 46
 	dw	mockpit_module			; 47
 ;*	Format of Module Table
-;*	WORD	autoerase color
-;*	WORD	ground y position
-;*	WORD	initial world y coord
-;*	WORD	initial world x coord
-;*	WORD	scroll left limit
-;*	WORD	scroll right limit
-;*	LONG	ptr to a function that will initiate various processes for the background module
-;*	LONG	ptr to a table of longs used to specify scroll rates
-;*	LONG	ptr to a table of two longs per record. [object list for module, worldtlx variable to use]
-;*	LONG	ptr to first background mod variable to fill
+;*	uint16	autoerase color
+;*	uint16	ground y position
+;*	uint16	initial world y coord
+;*	uint16	initial world x coord
+;*	uint16	scroll left limit
+;*	uint16	scroll right limit
+;*	uint32	ptr to a function that will initiate various processes for the background module
+;*	uint32	ptr to a table of longs used to specify scroll rates
+;*	uint32	ptr to a table of two longs per record. [object list for module, worldtlx variable to use]
+;*	uint32	ptr to first background mod variable to fill
 ;*
 ;*	FOLLOWING DATA REPEATED DEPENDING ON BACKGROUND:
-;*	LONG	command to skip background level
+;*	uint32	command to skip background level
 ;*
-;*	LONG	ptr to background module (OMODULE) data
+;*	uint32	ptr to background module (OMODULE) data
 ;*
-;*	LONG	command to center x coord of background modules
+;*	uint32	command to center x coord of background modules
 ;*
-;*	LONG,LONG	list of background modules and world x variables used to center
+;*	uint32,uint32	list of background modules and world x variables used to center
 
 ******************************************************************************/
+
+#include "system.h"
 
 #ifndef BLOCK_MKBT_ADDITIONAL_ASSEMBLY
 	CNOP 0,4
@@ -264,77 +266,77 @@ dlists_objlst
 	dw	0
 #endif
 
-extern	long roof_module[];
-extern	long subway_module[];
-extern	long street_module[];
-extern	long temple_module[];
-extern	long bridge_module[];
-extern	long tower_module[];
-extern	long bell_module[];
-extern	long grave_module[];
-extern	long soul_module[];
-extern	long pit_module[];
-extern	long bank_module[];
-extern	long portal_module[];
-extern	long nowall_module[];
-extern	long buyin_module[];
-extern	long ladder_module[];
-extern	long vs_module[];
-extern	long coin_module[];
-extern	long psel_module[];
-extern	long kanobio_module[];
-extern	long sonyabio_module[];
-extern	long jaxbio_module[];
-extern	long indbio_module[];
-extern	long subbio_module[];
-extern	long swatbio_module[];
-extern	long liabio_module[];
-extern	long robo1bio_module[];
-extern	long robo2bio_module[];
-extern	long laobio_module[];
-extern	long tuskbio_module[];
-extern	long sgbio_module[];
-extern	long stbio_module[];
-extern	long lkbio_module[];
-extern	long kanoend_module[];
-extern	long sonyaend_module[];
-extern	long jaxend_module[];
-extern	long indianend_module[];
-extern	long subzeroend_module[];
-extern	long swatend_module[];
-extern	long liaend_module[];
-extern	long robo1end_module[];
-extern	long robo2end_module[];
-extern	long laoend_module[];
-extern	long tuskend_module[];
-extern	long sheevaend_module[];
-extern	long shangend_module[];
-extern	long lkangend_module[];
-extern	long smokeend_module[];
-extern	long godsend_module[];
-extern	long options_module[];
-extern	long optcoin_module[];
-extern	long title_module[];
-extern	long raidfly_module[];
-extern	long legal_module[];
-extern	long story2a_module[];
-extern	long story2b_module[];
-extern	long story2c_module[];
-extern	long story3a_module[];
-extern	long story3b_module[];
-extern	long story3c_module[];
-extern	long story3d_module[];
-extern	long storykn_module[];
-extern	long storysz_module[];
-extern	long storylk_module[];
-extern	long redgrad_module[];
-extern	long greengrad_module[];
-extern	long bluegrad_module[];
-extern	long skdie1_module[];
-extern	long skdie2_module[];
-extern	long skdiepit_module[];
-extern	long hscore_module[];
-extern	long mockpit_module[];
+extern	sint32 roof_module[];
+extern	sint32 subway_module[];
+extern	sint32 street_module[];
+extern	sint32 temple_module[];
+extern	sint32 bridge_module[];
+extern	sint32 tower_module[];
+extern	sint32 bell_module[];
+extern	sint32 grave_module[];
+extern	sint32 soul_module[];
+extern	sint32 pit_module[];
+extern	sint32 bank_module[];
+extern	sint32 portal_module[];
+extern	sint32 nowall_module[];
+extern	sint32 buyin_module[];
+extern	sint32 ladder_module[];
+extern	sint32 vs_module[];
+extern	sint32 coin_module[];
+extern	sint32 psel_module[];
+extern	sint32 kanobio_module[];
+extern	sint32 sonyabio_module[];
+extern	sint32 jaxbio_module[];
+extern	sint32 indbio_module[];
+extern	sint32 subbio_module[];
+extern	sint32 swatbio_module[];
+extern	sint32 liabio_module[];
+extern	sint32 robo1bio_module[];
+extern	sint32 robo2bio_module[];
+extern	sint32 laobio_module[];
+extern	sint32 tuskbio_module[];
+extern	sint32 sgbio_module[];
+extern	sint32 stbio_module[];
+extern	sint32 lkbio_module[];
+extern	sint32 kanoend_module[];
+extern	sint32 sonyaend_module[];
+extern	sint32 jaxend_module[];
+extern	sint32 indianend_module[];
+extern	sint32 subzeroend_module[];
+extern	sint32 swatend_module[];
+extern	sint32 liaend_module[];
+extern	sint32 robo1end_module[];
+extern	sint32 robo2end_module[];
+extern	sint32 laoend_module[];
+extern	sint32 tuskend_module[];
+extern	sint32 sheevaend_module[];
+extern	sint32 shangend_module[];
+extern	sint32 lkangend_module[];
+extern	sint32 smokeend_module[];
+extern	sint32 godsend_module[];
+extern	sint32 options_module[];
+extern	sint32 optcoin_module[];
+extern	sint32 title_module[];
+extern	sint32 raidfly_module[];
+//extern	sint32 legal_module[];
+extern	sint32 story2a_module[];
+extern	sint32 story2b_module[];
+extern	sint32 story2c_module[];
+extern	sint32 story3a_module[];
+extern	sint32 story3b_module[];
+extern	sint32 story3c_module[];
+extern	sint32 story3d_module[];
+extern	sint32 storykn_module[];
+extern	sint32 storysz_module[];
+extern	sint32 storylk_module[];
+extern	sint32 redgrad_module[];
+extern	sint32 greengrad_module[];
+extern	sint32 bluegrad_module[];
+extern	sint32 skdie1_module[];
+extern	sint32 skdie2_module[];
+extern	sint32 skdiepit_module[];
+extern	sint32 hscore_module[];
+extern	sint32 mockpit_module[];
 
 void *table_o_mods[] = {
 	&subway_module,		//subway_module			; 0
@@ -378,7 +380,7 @@ void *table_o_mods[] = {
 	&lkbio_module,			//lkbio_module				; 26
 	&options_module,		//options_module			; 27
 	&optcoin_module,		//optcoin_module			; 28,
-	&legal_module,			//legal_module				; 29, legals
+	0,//&legal_module,			//legal_module				; 29, legals
 	&story2a_module,		//story2a_module			; 2a, grnkahn
 	&story2b_module,		//story2b_module			; 2b, lia
 	&story2c_module,		//story2c_module			; 2c, earth

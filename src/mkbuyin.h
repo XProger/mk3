@@ -32,14 +32,14 @@
  *	PROTOTYPES
  */
 void do_buyin(void);
-void amenu2(WORD,OBJECT **);
+void amenu2(uint16,OBJECT **);
 void menu_monitor(void);
 void eliminate_buyins(void);
-void elim2(WORD *,WORD *);
-char *get_buyin_msg(FNTSETUP *,WORD,WORD);
+void elim2(uint16 *,uint16 *);
+char *get_buyin_msg(FNTSETUP *,uint16,uint16);
 char *get_ctc_msg(void);
 void countdown_objects(void);
-void shape_buyin_num(WORD num,OBJECT *obj_num);
+void shape_buyin_num(uint16 num,OBJECT *obj_num);
 void buyin_pick(short *,short *);
 
 /*

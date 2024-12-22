@@ -497,67 +497,67 @@
  *	MORTAL KOMBAT GAME SPECIFIC RAM
  */
 #if CD_DEBUG
-__EXTERN__ WORD f_cdbug;
-__EXTERN__ WORD g_marker;
-__EXTERN__ WORD g_place;
+__EXTERN__ uint16 f_cdbug;
+__EXTERN__ uint16 g_marker;
+__EXTERN__ uint16 g_place;
 #endif
-__EXTERN__ WORD p1_preload;
-__EXTERN__ WORD bkgd_preload;
+__EXTERN__ uint16 p1_preload;
+__EXTERN__ uint16 bkgd_preload;
 
-__EXTERN__ WORD f_no_bonus;				// prevent async bug that can occur, if set bonus routine delayed until fatal stuff say go
-__EXTERN__ WORD f_freeplay;				// set if game is in freeplay
-__EXTERN__ WORD credits;					// # of credits in game
+__EXTERN__ uint16 f_no_bonus;				// prevent async bug that can occur, if set bonus routine delayed until fatal stuff say go
+__EXTERN__ uint16 f_freeplay;				// set if game is in freeplay
+__EXTERN__ uint16 credits;					// # of credits in game
 
-__EXTERN__ WORD	gstate;					/* game state variable */
-__EXTERN__ WORD	switch_escape;
+__EXTERN__ uint16	gstate;					/* game state variable */
+__EXTERN__ uint16	switch_escape;
 
-__EXTERN__ WORD coinflag;				/* on coin page, yet */
-__EXTERN__ WORD on_hstd;				/* on high score apge on not */
+__EXTERN__ uint16 coinflag;				/* on coin page, yet */
+__EXTERN__ uint16 on_hstd;				/* on high score apge on not */
 
-__EXTERN__ WORD b0;						// emul reg b0
-__EXTERN__ WORD b1;						// emul reg b1
+__EXTERN__ uint16 b0;						// emul reg b0
+__EXTERN__ uint16 b1;						// emul reg b1
 
 /* PLAYER 1 RAM */
-__EXTERN__ WORD	p1_state;				/* player 1 state */
-__EXTERN__ WORD p1_heap_char;			/* char # associated with heap */
+__EXTERN__ uint16	p1_state;				/* player 1 state */
+__EXTERN__ uint16 p1_heap_char;			/* char # associated with heap */
 __EXTERN__ ADDRESS p1_shape;
 __EXTERN__ OBJECT *p1_obj;				/* player 1 object */
-__EXTERN__ WORD *p1_button;				/* player 1 button table ptr */
+__EXTERN__ uint16 *p1_button;				/* player 1 button table ptr */
 __EXTERN__ PROCESS *p1_proc;			/* player 1 process */
-__EXTERN__ WORD p1_char;
-__EXTERN__ WORD p1_name_char;
+__EXTERN__ uint16 p1_char;
+__EXTERN__ uint16 p1_name_char;
 __EXTERN__ POS p1_xvel;				/* player 1 requested xvel */
-__EXTERN__ WORD p1_bar;					/* player 1 strength bar */
-__EXTERN__ WORD p1_turbo;				/* player 1 turbo bar */
-__EXTERN__ WORD p1_perfect;
-__EXTERN__ WORD p1_matchw;				/* player 1 wins this match */
+__EXTERN__ uint16 p1_bar;					/* player 1 strength bar */
+__EXTERN__ uint16 p1_turbo;				/* player 1 turbo bar */
+__EXTERN__ uint16 p1_perfect;
+__EXTERN__ uint16 p1_matchw;				/* player 1 wins this match */
 __EXTERN__ POS	p1_map;					/* player 1 map position */
-__EXTERN__ LONG p1_bcq[SQS+1];			/* player 1 button close queue */
-__EXTERN__ LONG p1_jcq[SQS+1];			/* player 1 joystick close queue */
-__EXTERN__ LONG p1_boq[SQS+1];			/* player 1 button open queue */
-__EXTERN__ LONG p1_joq[SQS+1];			/* player 1 joystick open queue */
-__EXTERN__ WORD p1_dont_raise;
+__EXTERN__ uint32 p1_bcq[SQS+1];			/* player 1 button close queue */
+__EXTERN__ uint32 p1_jcq[SQS+1];			/* player 1 joystick close queue */
+__EXTERN__ uint32 p1_boq[SQS+1];			/* player 1 button open queue */
+__EXTERN__ uint32 p1_joq[SQS+1];			/* player 1 joystick open queue */
+__EXTERN__ uint16 p1_dont_raise;
 
 /* PLAYER 2 RAM */
-__EXTERN__ WORD	p2_state;				/* player 2 state */
-__EXTERN__ WORD p2_heap_char;			/* char # associated with heap */
+__EXTERN__ uint16	p2_state;				/* player 2 state */
+__EXTERN__ uint16 p2_heap_char;			/* char # associated with heap */
 __EXTERN__ ADDRESS p2_shape;
 __EXTERN__ OBJECT *p2_obj;				/* player 2 object */
-__EXTERN__ WORD *p2_button;			/* player 2 button table ptr */
+__EXTERN__ uint16 *p2_button;			/* player 2 button table ptr */
 __EXTERN__ PROCESS *p2_proc;			/* player 2 process */
-__EXTERN__ WORD p2_char;
-__EXTERN__ WORD p2_name_char;
+__EXTERN__ uint16 p2_char;
+__EXTERN__ uint16 p2_name_char;
 __EXTERN__ POS p2_xvel;				/* player 2 requested xvel */
-__EXTERN__ WORD p2_bar;					/* player 2 strength bar */
-__EXTERN__ WORD p2_turbo;			/* player 2 turbo bar */
-__EXTERN__ WORD p2_perfect;
-__EXTERN__ WORD p2_matchw;				/* player 2 wins this match */
+__EXTERN__ uint16 p2_bar;					/* player 2 strength bar */
+__EXTERN__ uint16 p2_turbo;			/* player 2 turbo bar */
+__EXTERN__ uint16 p2_perfect;
+__EXTERN__ uint16 p2_matchw;				/* player 2 wins this match */
 __EXTERN__ POS	p2_map;					/* player 2 map position */
-__EXTERN__ LONG p2_bcq[SQS+1];			/* player 2 button close queue */
-__EXTERN__ LONG p2_jcq[SQS+1];			/* player 2 joystick close queue */
-__EXTERN__ LONG p2_boq[SQS+1];			/* player 2 button open queue */
-__EXTERN__ LONG p2_joq[SQS+1];			/* player 2 joystick open queue */
-__EXTERN__ WORD p2_dont_raise;
+__EXTERN__ uint32 p2_bcq[SQS+1];			/* player 2 button close queue */
+__EXTERN__ uint32 p2_jcq[SQS+1];			/* player 2 joystick close queue */
+__EXTERN__ uint32 p2_boq[SQS+1];			/* player 2 button open queue */
+__EXTERN__ uint32 p2_joq[SQS+1];			/* player 2 joystick open queue */
+__EXTERN__ uint16 p2_dont_raise;
 
 /* GAME VARIABLES AND FLAGS */
 __EXTERN__ short f_shadow_fighting;			// shadowing fighting
@@ -565,7 +565,7 @@ __EXTERN__ short f_p1_half_damage;		// p1 inflicts half damage
 __EXTERN__ short f_p2_half_damage;		// p2 inflicts half damage
 __EXTERN__ short f_no_special_moves;	// disable speical moves
 __EXTERN__ short f_no_vs;							// disable vs screen coming up
-__EXTERN__ short f_superjumps;			// allow long super jumps
+__EXTERN__ short f_superjumps;			// allow sint32 super jumps
 __EXTERN__ short f_no_combos;			// disable combos
 __EXTERN__ short f_no_clock;				// if set clock disabled
 __EXTERN__ short f_shang_morph;			/* shang morph, 0=NONE, 1=QUASI, 2=NORMAL */
@@ -573,8 +573,8 @@ __EXTERN__ short f_one_win;				/* need only 1 one to move on */
 __EXTERN__ short f_unlim_fatal;			/* infinite time to comit fatalities */
 __EXTERN__ short f_level_select;		/* if set allow level select */
 __EXTERN__ short f_cheat_menu;			/* allow cheat menu features */
-__EXTERN__ short f_pause;				/* flag: TRUE: game paused */
-__EXTERN__ short f_nosound;				/* TRUE, sound disabled */
+__EXTERN__ short f_pause;				/* flag: 1: game paused */
+__EXTERN__ short f_nosound;				/* 1, sound disabled */
 __EXTERN__ short f_timeout;				/* flag: round timeout */
 __EXTERN__ short f_doscore;				/* flag: display scores/bars/timer */
 __EXTERN__ short f_death;				/* flag: death blow achieved */
@@ -599,77 +599,77 @@ __EXTERN__ short f_music;			/* flag: music silent=0, quiet=1 rockin=2 kranked=3 
 __EXTERN__ short f_no_sfx;				/* flag: sound effect on=0, off=1*/
 __EXTERN__ short f_stereo;				/* flag: stereo=0, mono=1 */
 
-__EXTERN__ WORD curback;				/* current background */
+__EXTERN__ uint16 curback;				/* current background */
 __EXTERN__ short cmos_diff;				/* current game difficulty */
 __EXTERN__ short diff;				/* current game difficulty */
-__EXTERN__ WORD perform;				/* human performance vs drone */
-__EXTERN__ WORD round_num;				/* round # */
-__EXTERN__ WORD winner_status;			/* 1=player,2=2, 3=finish him */
-__EXTERN__ WORD *map_start;				/* ptr to mountain map data to use */
-__EXTERN__ WORD map_position;			/* current position in mountain map */
-__EXTERN__ WORD battle_num;				/* current battle we are fighting */
-__EXTERN__ WORD p1_wiar;				/* player 1 wins in a row */
-__EXTERN__ WORD p2_wiar;				/* player 2 wins in a row */
-__EXTERN__ WORD p1_rwon;				/* player 1 total rounds won */
-__EXTERN__ WORD p2_rwon;				/* player 2 total rounds won */
-__EXTERN__ WORD p1_hitq[HQS];				/* player 1 hit queue */
-__EXTERN__ WORD p2_hitq[HQS];				/* player 2 hit queue */
-__EXTERN__ WORD silhoette;				/* matches sans silhoette */
+__EXTERN__ uint16 perform;				/* human performance vs drone */
+__EXTERN__ uint16 round_num;				/* round # */
+__EXTERN__ uint16 winner_status;			/* 1=player,2=2, 3=finish him */
+__EXTERN__ uint16 *map_start;				/* ptr to mountain map data to use */
+__EXTERN__ uint16 map_position;			/* current position in mountain map */
+__EXTERN__ uint16 battle_num;				/* current battle we are fighting */
+__EXTERN__ uint16 p1_wiar;				/* player 1 wins in a row */
+__EXTERN__ uint16 p2_wiar;				/* player 2 wins in a row */
+__EXTERN__ uint16 p1_rwon;				/* player 1 total rounds won */
+__EXTERN__ uint16 p2_rwon;				/* player 2 total rounds won */
+__EXTERN__ uint16 p1_hitq[HQS];				/* player 1 hit queue */
+__EXTERN__ uint16 p2_hitq[HQS];				/* player 2 hit queue */
+__EXTERN__ uint16 silhoette;				/* matches sans silhoette */
 
-__EXTERN__ WORD c_three;				/* counter: threes */
-__EXTERN__ WORD c_drone_kill;			/* count: drone kill count down */
-__EXTERN__ WORD c_amodeloop;			/* counter: attact mode looper */
-__EXTERN__ WORD c_amode_bio;			/* counter: attract mode biography */
-__EXTERN__ WORD f_secret;
+__EXTERN__ uint16 c_three;				/* counter: threes */
+__EXTERN__ uint16 c_drone_kill;			/* count: drone kill count down */
+__EXTERN__ uint16 c_amodeloop;			/* counter: attact mode looper */
+__EXTERN__ uint16 c_amode_bio;			/* counter: attract mode biography */
+__EXTERN__ uint16 f_secret;
 
 /*
 * time markers for special events
 */
-__EXTERN__ WORD	l_hp[2];					/* p1:p2 last high punch */
-__EXTERN__ WORD	l_lp[2];					/* p1:p2 last low punch */
-__EXTERN__ WORD	l_block[2];				/* p1:p2 block */
-__EXTERN__ WORD	l_hk[2];					/* p1:p2 high kick */
-__EXTERN__ WORD	l_lk[2];					/* p1:p2 low kick */
-__EXTERN__ WORD	l_up[2];					/* p1:p2 up */
-__EXTERN__ WORD	l_down[2];					/* p1:p2 down */
-__EXTERN__ WORD	l_left[2];					/* p1:p2 left */
-__EXTERN__ WORD	l_right[2];					/* p1:p2 right */
-__EXTERN__ WORD	l_run[2];					/* p1:p2 run */
+__EXTERN__ uint16	l_hp[2];					/* p1:p2 last high punch */
+__EXTERN__ uint16	l_lp[2];					/* p1:p2 last low punch */
+__EXTERN__ uint16	l_block[2];				/* p1:p2 block */
+__EXTERN__ uint16	l_hk[2];					/* p1:p2 high kick */
+__EXTERN__ uint16	l_lk[2];					/* p1:p2 low kick */
+__EXTERN__ uint16	l_up[2];					/* p1:p2 up */
+__EXTERN__ uint16	l_down[2];					/* p1:p2 down */
+__EXTERN__ uint16	l_left[2];					/* p1:p2 left */
+__EXTERN__ uint16	l_right[2];					/* p1:p2 right */
+__EXTERN__ uint16	l_run[2];					/* p1:p2 run */
 
 /* combo timers */
-__EXTERN__ WORD	c_hp[2];					/* p1:p2 last high punch */
-__EXTERN__ WORD	c_lp[2];					/* p1:p2 last low punch */
-__EXTERN__ WORD	c_block[2];				/* p1:p2 block */
-__EXTERN__ WORD	c_hk[2];					/* p1:p2 high kick */
-__EXTERN__ WORD	c_lk[2];					/* p1:p2 low kick */
-__EXTERN__ WORD	c_up[2];					/* p1:p2 up */
-__EXTERN__ WORD	c_down[2];					/* p1:p2 down */
-__EXTERN__ WORD	c_left[2];					/* p1:p2 left */
-__EXTERN__ WORD	c_right[2];					/* p1:p2 right */
-__EXTERN__ WORD	c_run[2];					/* p1:p2 run */
+__EXTERN__ uint16	c_hp[2];					/* p1:p2 last high punch */
+__EXTERN__ uint16	c_lp[2];					/* p1:p2 last low punch */
+__EXTERN__ uint16	c_block[2];				/* p1:p2 block */
+__EXTERN__ uint16	c_hk[2];					/* p1:p2 high kick */
+__EXTERN__ uint16	c_lk[2];					/* p1:p2 low kick */
+__EXTERN__ uint16	c_up[2];					/* p1:p2 up */
+__EXTERN__ uint16	c_down[2];					/* p1:p2 down */
+__EXTERN__ uint16	c_left[2];					/* p1:p2 left */
+__EXTERN__ uint16	c_right[2];					/* p1:p2 right */
+__EXTERN__ uint16	c_run[2];					/* p1:p2 run */
 
 
-__EXTERN__ WORD	c_p1p2_fastblk[2];		/* p1:p2 fast block counter */
+__EXTERN__ uint16	c_p1p2_fastblk[2];		/* p1:p2 fast block counter */
 
-__EXTERN__ WORD	c_kahn_dummy;			/* kahn dummy counter */
-__EXTERN__ WORD	c_goro_dummy;			/* goro dummy counter */
-__EXTERN__ WORD	c_sk_taunt;				/* sk taunt counter */
-__EXTERN__ WORD	f_final_act;			/* flag: death blow achieved */
-__EXTERN__ WORD c_1p_tries;				/* counter: 1 player tries */
+__EXTERN__ uint16	c_kahn_dummy;			/* kahn dummy counter */
+__EXTERN__ uint16	c_goro_dummy;			/* goro dummy counter */
+__EXTERN__ uint16	c_sk_taunt;				/* sk taunt counter */
+__EXTERN__ uint16	f_final_act;			/* flag: death blow achieved */
+__EXTERN__ uint16 c_1p_tries;				/* counter: 1 player tries */
 
-__EXTERN__ WORD f_fastrun;				/* flag: skip past fluff stuff for fast start (DEBUGGING) */
-__EXTERN__ WORD f_nopower;
-__EXTERN__ WORD f_colbox;				/* flag: show collision boxes (DEBUGGING) */
+__EXTERN__ uint16 f_fastrun;				/* flag: skip past fluff stuff for fast start (DEBUGGING) */
+__EXTERN__ uint16 f_nopower;
+__EXTERN__ uint16 f_colbox;				/* flag: show collision boxes (DEBUGGING) */
 
-__EXTERN__ WORD f_block;				/* flag: set if strike check detects a block */
+__EXTERN__ uint16 f_block;				/* flag: set if strike check detects a block */
 
-__EXTERN__ WORD p1_bar_view;			/* bar size viewable */
-__EXTERN__ WORD p2_bar_view;			/* bar size viewable */
-__EXTERN__ WORD p2_bar_xpos;			/* right justify pos for bars */
+__EXTERN__ uint16 p1_bar_view;			/* bar size viewable */
+__EXTERN__ uint16 p2_bar_view;			/* bar size viewable */
+__EXTERN__ uint16 p2_bar_xpos;			/* right justify pos for bars */
 
-__EXTERN__ WORD p1_turbo_view;			/* turbo size viewable */
-__EXTERN__ WORD p2_turbo_view;			/* turbo size viewable */
-__EXTERN__ WORD p2_turbo_xpos;			/* right justify pos for turbos */
+__EXTERN__ uint16 p1_turbo_view;			/* turbo size viewable */
+__EXTERN__ uint16 p2_turbo_view;			/* turbo size viewable */
+__EXTERN__ uint16 p2_turbo_xpos;			/* right justify pos for turbos */
 
 __EXTERN__ short clk_tens;				/* clock tens digit */
 __EXTERN__ short clk_ones;				/* clock ones digit */
@@ -677,39 +677,39 @@ __EXTERN__ short clk_ones;				/* clock ones digit */
 __EXTERN__ short p1_shadadj;				/* player 1 shadow y adjustment ! */
 __EXTERN__ short p2_shadadj;				/* player 2 shadow y adjustment ! */
 
-__EXTERN__ WORD displayon;				/* display on or off */
+__EXTERN__ uint16 displayon;				/* display on or off */
 
-__EXTERN__ WORD shadow_clt;				/* clt id for shadows */
+__EXTERN__ uint16 shadow_clt;				/* clt id for shadows */
 
 
-__EXTERN__ WORD f_sans_throws;			// throwing disabled
-__EXTERN__ WORD round_1_jsrp;
-__EXTERN__ WORD round_23_jsrp;
-__EXTERN__ WORD f_sans_block;			// blocking disabled
-__EXTERN__ WORD f_mercy;				// mercy
+__EXTERN__ uint16 f_sans_throws;			// throwing disabled
+__EXTERN__ uint16 round_1_jsrp;
+__EXTERN__ uint16 round_23_jsrp;
+__EXTERN__ uint16 f_sans_block;			// blocking disabled
+__EXTERN__ uint16 f_mercy;				// mercy
 
 /* zeroed every round */
-__EXTERN__ WORD l_sz_decoy[2];			/* p1:p2 last subzero decoy freeze */
-__EXTERN__ WORD l_morph[2];				/* p1:p2 last morph */
-__EXTERN__ WORD l_slide[2];				/* p1:p2 last slide */
+__EXTERN__ uint16 l_sz_decoy[2];			/* p1:p2 last subzero decoy freeze */
+__EXTERN__ uint16 l_morph[2];				/* p1:p2 last morph */
+__EXTERN__ uint16 l_slide[2];				/* p1:p2 last slide */
 
-__EXTERN__ WORD l_liazap[2];
-__EXTERN__ WORD l_net[2];
-__EXTERN__ WORD l_angle[2];
-__EXTERN__ WORD f_aabuse;
-__EXTERN__ WORD f_upcut_rec;
-__EXTERN__ WORD f_unlim_run;
-__EXTERN__ WORD lem4[2];
-__EXTERN__ WORD l_jaxzap2[2];
-__EXTERN__ WORD l_empty6[2];
-__EXTERN__ WORD l_empty7[2];
-__EXTERN__ WORD l_empty8[2];
+__EXTERN__ uint16 l_liazap[2];
+__EXTERN__ uint16 l_net[2];
+__EXTERN__ uint16 l_angle[2];
+__EXTERN__ uint16 f_aabuse;
+__EXTERN__ uint16 f_upcut_rec;
+__EXTERN__ uint16 f_unlim_run;
+__EXTERN__ uint16 lem4[2];
+__EXTERN__ uint16 l_jaxzap2[2];
+__EXTERN__ uint16 l_empty6[2];
+__EXTERN__ uint16 l_empty7[2];
+__EXTERN__ uint16 l_empty8[2];
 
-__EXTERN__ WORD f_dark;
-__EXTERN__ WORD f_smoke;
+__EXTERN__ uint16 f_dark;
+__EXTERN__ uint16 f_smoke;
 //round_zero_end,0,1
 
-__EXTERN__ WORD comboram[6];			// combination lock ram
+__EXTERN__ uint16 comboram[6];			// combination lock ram
 #define combo_1 (comboram[0])			// combination lock ram 1
 #define combo_2 (comboram[1])			// combination lock ram 2
 #define combo_3 (comboram[2])			// combination lock ram 3

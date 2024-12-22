@@ -92,27 +92,27 @@ _raidfly_module:
 ;*********************************
 ;**      MODULE DATA  LEGALS        **
 ;*********************************
-    ALIGN 4
-    include attract\title\legal.mod
-
-    ALIGN 4
-    PUBLIC _legal_module
-
-_legal_module:
-    DW  0   ;NULL_IRQSKYE       ; autoerase color
-    DW  0               ; initial world y
-    DW  0               ; ground y
-    DW  0               ; initial worldx
-    DW  0               ; scroll left limit
-    DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
-    DD  legalmodBMOD
-    DW   - 16,0
-    DD  FORCE_EXIT
-    DD  0
+;    ALIGN 4
+;    include attract\title\legal.mod
+;
+;    ALIGN 4
+;    PUBLIC _legal_module
+;
+;_legal_module:
+;    DW  0   ;NULL_IRQSKYE       ; autoerase color
+;    DW  0               ; initial world y
+;    DW  0               ; ground y
+;    DW  0               ; initial worldx
+;    DW  0               ; scroll left limit
+;    DW  0               ; scroll right limit
+;    DD  _calla_return
+;    DD  _no_scroll           ; scroll table
+;    DD  _dlists_buyin
+;    DD  _bakmods
+;    DD  legalmodBMOD
+;    DW   - 16,0
+;    DD  FORCE_EXIT
+;    DD  0
 
 
 

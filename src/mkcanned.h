@@ -28,11 +28,11 @@
 void new_endurance_guy(void);
 void finish_him(void);
 void dizzy_dude(void);
-void plwins(WORD);
+void plwins(uint16);
 void psel_victory_animation(void);
 void victory_animation(void);
 void collapse_on_ground(void);
-void mframew_2x(WORD,WORD);
+void mframew_2x(uint16,uint16);
 void robo_dizzy_call(void);
 void endurance_trans(void);
 void ending_victory_animation(void);

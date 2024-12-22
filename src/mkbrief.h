@@ -19,7 +19,7 @@
 
 typedef struct bcc
 {
-	LONG b_code;
+	uint32 b_code;
 	JUMPTBL b_func;
 } BCC;
 
@@ -37,7 +37,7 @@ void bc_blocking_disabled(void);
 void bc_jackbot(void);
 void bc_switcheroo(void);
 void bc_dark_fighting(void);
-void stuff_round_123(WORD pa0);
+void stuff_round_123(uint16 pa0);
 
 extern BCC brief_case_codes[];
 

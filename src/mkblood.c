@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -44,9 +39,9 @@ extern void *a_rotate_7[];
 extern void *STAB1[];
 extern void *BIGBLD1[];
 
-extern WORD BLOOD_P[];
-extern WORD OIL_P[];
-extern WORD SHEEBL_P[];
+extern uint16 BLOOD_P[];
+extern uint16 OIL_P[];
+extern uint16 SHEEBL_P[];
 
 JUMPTBL blood_procs[]=
 {
@@ -64,7 +59,7 @@ JUMPTBL blood_procs[]=
 };
 
 /******************************************************************************
- Function: void create_blood_proc(WORD boffset)
+ Function: void create_blood_proc(uint16 boffset)
 
  By: David Schwartz
 
@@ -76,7 +71,7 @@ JUMPTBL blood_procs[]=
 
  Description:	create a blood routine process
 ******************************************************************************/
-void create_blood_proc(WORD boffset)
+void create_blood_proc(uint16 boffset)
 {
 	if (f_no_blood==0 && (sizeof(blood_procs)/sizeof(blood_procs[0]))>boffset) 					// blood turned off?
 		CREATE(PID_BLOOD,blood_procs[boffset])->pdata.p_otherguy=current_proc->pdata.p_otherguy;
@@ -112,10 +107,10 @@ void sawb3(void)
 {
 
 	(OBJECT *)current_proc->a11=current_proc->pa8;
-	(long)current_proc->a0=SCX(0x20000);		// xvel range
-	(long)current_proc->a1=SCX(0x10000);		// xvel min
-	(long)current_proc->a2=SCY(0x50000);		// yvel range
-	(long)current_proc->a3=SCY(0x30000);		// yvel min
+	(sint32)current_proc->a0=SCX(0x20000);		// xvel range
+	(sint32)current_proc->a1=SCX(0x10000);		// xvel min
+	(sint32)current_proc->a2=SCY(0x50000);		// yvel range
+	(sint32)current_proc->a3=SCY(0x30000);		// yvel min
 	current_proc->a4=0x00810001;
 	current_proc->a5=0x00040000;
 	spawn_drip_a10(2);
@@ -157,10 +152,10 @@ void dino_blood(void)
 void dblood3(void)
 {
 	(OBJECT *)current_proc->a11=current_proc->pa8;
-	(long)current_proc->a0=SCX(0x20000);		// xvel range
-	(long)current_proc->a1=SCX(0x10000);		// xvel min
-	(long)current_proc->a2=SCY(0x50000);		// yvel range
-	(long)current_proc->a3=SCY(0x30000);		// yvel min
+	(sint32)current_proc->a0=SCX(0x20000);		// xvel range
+	(sint32)current_proc->a1=SCX(0x10000);		// xvel min
+	(sint32)current_proc->a2=SCY(0x50000);		// yvel range
+	(sint32)current_proc->a3=SCY(0x30000);		// yvel min
 	current_proc->a4=0x00410001;
 	current_proc->a5=0x00040000;
 	spawn_drip_a10(3);
@@ -195,10 +190,10 @@ void dino_right(void)
 void lion_blood(void)
 {
 	(OBJECT *)current_proc->a11=current_proc->pa8;
-	(long)current_proc->a0=SCX(0x20000);		// xvel range
-	(long)current_proc->a1=SCX(0x10000);		// xvel min
-	(long)current_proc->a2=SCY(0x50000);		// yvel range
-	(long)current_proc->a3=SCY(0x30000);		// yvel min
+	(sint32)current_proc->a0=SCX(0x20000);		// xvel range
+	(sint32)current_proc->a1=SCX(0x10000);		// xvel min
+	(sint32)current_proc->a2=SCY(0x50000);		// yvel range
+	(sint32)current_proc->a3=SCY(0x30000);		// yvel min
 	current_proc->a4=0x00710001;
 	current_proc->a5=0x00040000;
 	spawn_drip_a10(3);
@@ -337,7 +332,7 @@ void hatb_drip(void)
 
 	current_proc->a0=8;
 	current_proc->pa9=a_drip;
-	(long)current_proc->a10=SCY(0x6000);
+	(sint32)current_proc->a10=SCY(0x6000);
 	blood_fall_splat_12_die();
 }
 
@@ -382,10 +377,10 @@ void pit_spike_blood(void)
 void upcutted_blood(void)
 {
 	(ADDRESS)current_proc->a11=current_proc->pa8;
-	(long)current_proc->a0=SCX(0x20000);		// xvel range
-	(long)current_proc->a1=SCX(0x10000);		// xvel min
-	(long)current_proc->a2=SCY(0x50000);		// yvel range
-	(long)current_proc->a3=SCY(0x30000);		// yvel min
+	(sint32)current_proc->a0=SCX(0x20000);		// xvel range
+	(sint32)current_proc->a1=SCX(0x10000);		// xvel min
+	(sint32)current_proc->a2=SCY(0x50000);		// yvel range
+	(sint32)current_proc->a3=SCY(0x30000);		// yvel min
 	current_proc->a4=0x00010001;
 	current_proc->a5=0x00040000;
 	spawn_drip_a10(3);
@@ -451,15 +446,15 @@ void lineup_with_a11_offset(short pa0x,short pa0y)
 void roundhouse_blood(void)
 {
 	(ADDRESS)current_proc->a11=current_proc->pa8;
-	(long)current_proc->a0=SCX(0x20000);		// xvel range
-	(long)current_proc->a1=SCX(0x10000);		// xvel min
-	(long)current_proc->a2=SCY(0x50000);		// yvel range
-	(long)current_proc->a3=SCY(0x30000);		// yvel min
+	(sint32)current_proc->a0=SCX(0x20000);		// xvel range
+	(sint32)current_proc->a1=SCX(0x10000);		// xvel min
+	(sint32)current_proc->a2=SCY(0x50000);		// yvel range
+	(sint32)current_proc->a3=SCY(0x30000);		// yvel min
 
-	(long)current_proc->a4=(-SCY(0x0010))<<16;
-	(long)current_proc->a4|=SCX(0x000);
+	(sint32)current_proc->a4=(-SCY(0x0010))<<16;
+	(sint32)current_proc->a4|=SCX(0x000);
 	current_proc->a5=0x00040000;
-	(long)current_proc->a10=3;					// #of drops /2
+	(sint32)current_proc->a10=3;					// #of drops /2
 	spawn_drip_a10(3);
 
 	CREATE(PID_BLOOD,rhouse_right);
@@ -509,10 +504,10 @@ void combo_blood(void)
 	}
 	while(--current_proc->a6>0);
 
-	(long)current_proc->a0=SCX(0x20000);		// xvel range
-	(long)current_proc->a1=SCX(0x30000);		// xvel min
-	(long)current_proc->a2=SCY(0x40000);		// yvel range
-	(long)current_proc->a3=SCY(0x30000);		// yvel min
+	(sint32)current_proc->a0=SCX(0x20000);		// xvel range
+	(sint32)current_proc->a1=SCX(0x30000);		// xvel min
+	(sint32)current_proc->a2=SCY(0x40000);		// yvel range
+	(sint32)current_proc->a3=SCY(0x30000);		// yvel min
 	current_proc->a4=0x00010001;
 	current_proc->a5=0x00060001;
 	spawn_drip_neg;
@@ -545,10 +540,10 @@ void face_blood_2(void)
 	}
 	while(--current_proc->a6>0);
 
-	(long)current_proc->a0=SCX(0x20000);		// xvel range
-	(long)current_proc->a1=SCX(0x30000);		// xvel min
-	(long)current_proc->a2=SCY(0x40000);		// yvel range
-	(long)current_proc->a3=SCY(0x30000);		// yvel min
+	(sint32)current_proc->a0=SCX(0x20000);		// xvel range
+	(sint32)current_proc->a1=SCX(0x30000);		// xvel min
+	(sint32)current_proc->a2=SCY(0x40000);		// yvel range
+	(sint32)current_proc->a3=SCY(0x30000);		// yvel min
 	current_proc->a4=0x00010001;
 	current_proc->a5=0x00060001;
 	spawn_drip_neg;
@@ -629,10 +624,10 @@ void face_punch_blood(void)
 
 	if (random()>0)
 	{
-		(long)current_proc->a0=1;						// xvel range
-		(long)current_proc->a1=SCX(0x30000);		// xvel min
-		(long)current_proc->a2=SCY(0x20000);		// yvel range
-		(long)current_proc->a3=SCY(0x20000);		// yvel min
+		(sint32)current_proc->a0=1;						// xvel range
+		(sint32)current_proc->a1=SCX(0x30000);		// xvel min
+		(sint32)current_proc->a2=SCY(0x20000);		// yvel range
+		(sint32)current_proc->a3=SCY(0x20000);		// yvel min
 		current_proc->a4=SCY(0x0010)<<16|(-SCX(0x10));
 		current_proc->a5=0x00040002;
 		spawn_drip_neg;
@@ -657,7 +652,7 @@ void face_punch_blood(void)
 }
 
 /******************************************************************************
- Function: void spawn_drip_a10(WORD pa10)
+ Function: void spawn_drip_a10(uint16 pa10)
 
  By: David Schwartz
 
@@ -674,7 +669,7 @@ void face_punch_blood(void)
 
  Description:	setup blood objects and process
 ******************************************************************************/
-void spawn_drip_a10(WORD pa10)
+void spawn_drip_a10(uint16 pa10)
 {
 	do
 	{
@@ -723,14 +718,14 @@ void *drip_ani_table[]=
 void tobias_drip_neg(void)
 {
 	tdrip_getobj();
-	set_proj_vel(current_proc->pa8,-((long)current_proc->a0),current_proc->a1);
+	set_proj_vel(current_proc->pa8,-((sint32)current_proc->a0),current_proc->a1);
 	stack_jump(tdrip2);
 }
 
 void tobias_drip(void)
 {
 	tdrip_getobj();
-	set_proj_vel(current_proc->pa8,((long)current_proc->a0),current_proc->a1);
+	set_proj_vel(current_proc->pa8,((sint32)current_proc->a0),current_proc->a1);
 	stack_jump(tdrip2);
 }
 
@@ -752,7 +747,7 @@ void tdrip_getobj(void)
 
 	(current_proc->pa8)->oyvel.pos=-(sint32)(current_proc->pdata.p_store4+randu(current_proc->pdata.p_store3));
 
-	(long)current_proc->a0=current_proc->pdata.p_store2+randu(current_proc->pdata.p_store1);
+	(sint32)current_proc->a0=current_proc->pdata.p_store2+randu(current_proc->pdata.p_store1);
 
 	return;
 }
@@ -783,7 +778,7 @@ void blood_fall(void)
 	{
 		do
 		{
-			obj->oyvel.pos+=(long)current_proc->a10;
+			obj->oyvel.pos+=(sint32)current_proc->a10;
 			next_anirate();
 			process_sleep(1);
 		}
@@ -809,7 +804,7 @@ void blood_fall(void)
 
  Description:	setup a piece of blood
 ******************************************************************************/
-WORD *ochar_blood_palettes[]=
+uint16 *ochar_blood_palettes[]=
 {
 	BLOOD_P,
 	BLOOD_P,
@@ -844,10 +839,10 @@ void gbld3(void *pa5)
 	alloc_cache(pa5,&blood_anims,obj);
 
 	if (ta3->ochar<=FT_SK)
-		(WORD *)current_proc->a0=ochar_blood_palettes[ta3->ochar];
-	else (WORD *)current_proc->a0=ochar_blood_palettes[0];
+		(uint16 *)current_proc->a0=ochar_blood_palettes[ta3->ochar];
+	else (uint16 *)current_proc->a0=ochar_blood_palettes[0];
 
-	if ((WORD *)current_proc->a0!=BLOOD_P)
+	if ((uint16 *)current_proc->a0!=BLOOD_P)
 		swpal((void *)current_proc->a0,obj);			// not normal blood switch
 
 	/* gbld5 */
@@ -876,7 +871,7 @@ void drip_fall(void)
 {
 	current_proc->a0=6;
 	current_proc->pa9=a_drip;
-	(long)current_proc->a10=SCY(0x6000);
+	(sint32)current_proc->a10=SCY(0x6000);
 
 	stack_jump(drip_fall_2);
 }

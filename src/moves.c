@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -47,30 +42,30 @@
 /******************************************************************************/
 
 /* located in mkcombo.s */
-extern WORD scom_robo_zap1[];
-extern WORD scom_robo_zap2[];
-extern WORD scom_robo_net[];
-extern WORD scom_bomb_mid[];
-extern WORD scom_bomb_full[];
-extern WORD scom_robo_tele[];
-extern WORD scom_robo2_tele[];
-extern WORD scom_robo_air_grab[];
-extern WORD scom_fly[];
-extern WORD scom_lia_anglez[];
-extern WORD scom_dash[];
-extern WORD scom_jax_zap2[];
-extern WORD scom_jax_zap1[];
-extern WORD scom_bike[];
-extern WORD scom_ind_charge[];
-extern WORD scom_sonya_zap[];
-extern WORD scom_sky_zap_on[];
-extern WORD scom_sky_zap_behind[];
-extern WORD scom_sky_zap_front[];
-extern WORD scom_sw_zap[];
-extern WORD scom_lao_teleport[];
-extern WORD scom_lao_angle_kick[];
-extern WORD scom_lao_zap[];
-extern WORD scom_axe_up[];
+extern uint16 scom_robo_zap1[];
+extern uint16 scom_robo_zap2[];
+extern uint16 scom_robo_net[];
+extern uint16 scom_bomb_mid[];
+extern uint16 scom_bomb_full[];
+extern uint16 scom_robo_tele[];
+extern uint16 scom_robo2_tele[];
+extern uint16 scom_robo_air_grab[];
+extern uint16 scom_fly[];
+extern uint16 scom_lia_anglez[];
+extern uint16 scom_dash[];
+extern uint16 scom_jax_zap2[];
+extern uint16 scom_jax_zap1[];
+extern uint16 scom_bike[];
+extern uint16 scom_ind_charge[];
+extern uint16 scom_sonya_zap[];
+extern uint16 scom_sky_zap_on[];
+extern uint16 scom_sky_zap_behind[];
+extern uint16 scom_sky_zap_front[];
+extern uint16 scom_sw_zap[];
+extern uint16 scom_lao_teleport[];
+extern uint16 scom_lao_angle_kick[];
+extern uint16 scom_lao_zap[];
+extern uint16 scom_axe_up[];
 
 /* secret move externs */
 extern SMOVE sm_all_ro[];
@@ -792,7 +787,7 @@ void sonya_block_close(void)
 	else process_suicide();
 }
 
-WORD check_st_2_sonya(void)
+uint16 check_st_2_sonya(void)
 {
 	if (button_bit_check(current_proc->pa8,P1B1|P1B2|P1B5,P2B1|P2B2|P2B5)==SYSTEM_CARRY_CLR)
 		return(SYSTEM_CARRY_CLR);
@@ -804,7 +799,7 @@ WORD check_st_2_sonya(void)
 	}
 }
 
-WORD check_sonya_legs(void)
+uint16 check_sonya_legs(void)
 {
 	if (button_bit_check(current_proc->pa8,(P1B1|P1B2),(P2B1|P2B2))==SYSTEM_CARRY_CLR)
 		return(SYSTEM_CARRY_CLR);
@@ -1453,7 +1448,7 @@ void robo2_lk_close(void)
 }
 
 /******************************************************************************
- Function: void check_tsl(WORD xfer_flag,FUNC routine,WORD *movetime,WORD timer)
+ Function: void check_tsl(uint16 xfer_flag,FUNC routine,uint16 *movetime,uint16 timer)
 
  By: David Schwartz
 
@@ -1468,7 +1463,7 @@ void robo2_lk_close(void)
 
  Description:	check time since last move to determine if routine should be executed
 ******************************************************************************/
-void check_tsl(WORD xfer_flag,FUNC routine,WORD *movetime,WORD timer)
+void check_tsl(uint16 xfer_flag,FUNC routine,uint16 *movetime,uint16 timer)
 {
 	if (get_tsl(movetime,current_proc->pa8)<=timer)
 		return;
@@ -1509,7 +1504,7 @@ void check_tsl(WORD xfer_flag,FUNC routine,WORD *movetime,WORD timer)
 }
 
 /******************************************************************************
- Function: WORD button_bit_check(OBJECT *obj,WORD p1_legal,WORD p2_legal)
+ Function: uint16 button_bit_check(OBJECT *obj,uint16 p1_legal,uint16 p2_legal)
 
  By: David Schwartz
 
@@ -1524,7 +1519,7 @@ void check_tsl(WORD xfer_flag,FUNC routine,WORD *movetime,WORD timer)
 
  Description:	routine to see if an illegal buttons was pushed
 ******************************************************************************/
-WORD button_bit_check(OBJECT *obj,WORD p1_legal,WORD p2_legal)
+uint16 button_bit_check(OBJECT *obj,uint16 p1_legal,uint16 p2_legal)
 {
 
 	if (obj==p2_obj)
@@ -1537,7 +1532,7 @@ WORD button_bit_check(OBJECT *obj,WORD p1_legal,WORD p2_legal)
 }
 
 /******************************************************************************
- Function: WORD illegal_button_check(OBJECT *obj,WORD p1_legal,WORD p2_legal)
+ Function: uint16 illegal_button_check(OBJECT *obj,uint16 p1_legal,uint16 p2_legal)
 
  By: David Schwartz
 
@@ -1552,7 +1547,7 @@ WORD button_bit_check(OBJECT *obj,WORD p1_legal,WORD p2_legal)
 
  Description:	routine to see if an illegal buttons was pushed
 ******************************************************************************/
-WORD illegal_button_check(OBJECT *obj,WORD p1_legal,WORD p2_legal)
+uint16 illegal_button_check(OBJECT *obj,uint16 p1_legal,uint16 p2_legal)
 {
 
 	if (obj==p2_obj)
@@ -1565,7 +1560,7 @@ WORD illegal_button_check(OBJECT *obj,WORD p1_legal,WORD p2_legal)
 }
 
 /******************************************************************************
- Function: WORD buttons_in_a2(OBJECT *obj)
+ Function: uint16 buttons_in_a2(OBJECT *obj)
 
  By: David Schwartz
 
@@ -1577,7 +1572,7 @@ WORD illegal_button_check(OBJECT *obj,WORD p1_legal,WORD p2_legal)
 
  Description:	get correct buttons being pushed
 ******************************************************************************/
-WORD buttons_in_a2(OBJECT *obj)
+uint16 buttons_in_a2(OBJECT *obj)
 {
 	if (obj==p1_obj)
 		return(swcurr.u.p1pad & P1_BUTTON_MASK);
@@ -2039,7 +2034,7 @@ void turn_around(void)
 
 #if 0
 /* "turn around" speeds */
-WORD ta_speeds[][2] = {
+uint16 ta_speeds[][2] = {
 	{2,0},				// 0
 	{2,0},				// 1
 	{2,0},				// 2
@@ -2085,7 +2080,7 @@ void duck_turnaround(void)
 }
 
 /******************************************************************************
- Function: void do_jumpup_kick_punch(WORD jtype)
+ Function: void do_jumpup_kick_punch(uint16 jtype)
 
  By: David Schwartz
 
@@ -2097,10 +2092,10 @@ void duck_turnaround(void)
 
  Description:	jump up punch or kick routine
 ******************************************************************************/
-void do_jumpup_kick_punch(WORD jtype)
+void do_jumpup_kick_punch(uint16 jtype)
 {
 	OBJECT *obj=current_proc->pa8;
-	WORD results;
+	uint16 results;
 	POS grav;
 	POS yvel;
 
@@ -2250,7 +2245,7 @@ void do_flip_punch(void)
 }
 
 /******************************************************************************
- Function: WORD air_strike(WORD strkoff,WORD framecnt,WORD anispeed,long gravity,WORD anioff)
+ Function: uint16 air_strike(uint16 strkoff,uint16 framecnt,uint16 anispeed,sint32 gravity,uint16 anioff)
 
  By: David Schwartz
 
@@ -2268,7 +2263,7 @@ void do_flip_punch(void)
 
  Description:	routine for making a strike animation while in the air
 ******************************************************************************/
-WORD air_strike(WORD strkoff,WORD framecnt,WORD anispeed,long gravity,WORD anioff)
+uint16 air_strike(uint16 strkoff,uint16 framecnt,uint16 anispeed,sint32 gravity,uint16 anioff)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -2316,7 +2311,7 @@ AS2:
 
 /******************************************************************************/
 /******************************************************************************
- Function: void mid_air_pause(OBJECT *obj,WORD sleep)
+ Function: void mid_air_pause(OBJECT *obj,uint16 sleep)
 
  By: David Schwartz
 
@@ -2329,7 +2324,7 @@ AS2:
 
  Description:	pause a dude in the air for "sleep" ticks
 ******************************************************************************/
-void mid_air_pause(OBJECT *obj,WORD sleep)
+void mid_air_pause(OBJECT *obj,uint16 sleep)
 {
 	stop_me(obj);
 	process_sleep(sleep);
@@ -2337,7 +2332,7 @@ void mid_air_pause(OBJECT *obj,WORD sleep)
 }
 
 /******************************************************************************
- Function: void flight_call(OBJECT *obj,long initx,long inity,long gravity,short anispeed,long anioffset)
+ Function: void flight_call(OBJECT *obj,sint32 initx,sint32 inity,sint32 gravity,short anispeed,sint32 anioffset)
 
  By: David Schwartz
 
@@ -2356,7 +2351,7 @@ void mid_air_pause(OBJECT *obj,WORD sleep)
 
  Description:	flight routines for people to fly
 ******************************************************************************/
-void flight_call(OBJECT *obj,long initx,long inity,long gravity,short anispeed,long anioffset)
+void flight_call(OBJECT *obj,sint32 initx,sint32 inity,sint32 gravity,short anispeed,sint32 anioffset)
 {
 
 	if (inity != DONT_TOUCH)
@@ -2446,7 +2441,7 @@ void flight_call(OBJECT *obj,long initx,long inity,long gravity,short anispeed,l
 
 /******************************************************************************/
 /******************************************************************************
- Function: void away_x_vel(PROCESS *proc,OBJECT *obj,long initx)
+ Function: void away_x_vel(PROCESS *proc,OBJECT *obj,sint32 initx)
 
  By: David Schwartz
 
@@ -2460,7 +2455,7 @@ void flight_call(OBJECT *obj,long initx,long inity,long gravity,short anispeed,l
 
  Description:	left or right velocity
 ******************************************************************************/
-void away_x_vel(PROCESS *proc,OBJECT *obj,long initx)
+void away_x_vel(PROCESS *proc,OBJECT *obj,sint32 initx)
 {
 	if (is_he_right(proc)==SYSTEM_CARRY_SET)
 		set_x_vel(obj,-initx);
@@ -2468,7 +2463,7 @@ void away_x_vel(PROCESS *proc,OBJECT *obj,long initx)
 }
 
 /******************************************************************************
- Function: void towards_x_vel(PROCESS *proc,OBJECT *obj,long initx)
+ Function: void towards_x_vel(PROCESS *proc,OBJECT *obj,sint32 initx)
 
  By: David Schwartz
 
@@ -2482,7 +2477,7 @@ void away_x_vel(PROCESS *proc,OBJECT *obj,long initx)
 
  Description:	left or right velocity
 ******************************************************************************/
-void towards_x_vel(PROCESS *proc,OBJECT *obj,long initx)
+void towards_x_vel(PROCESS *proc,OBJECT *obj,sint32 initx)
 {
 	if (is_he_right(proc)==SYSTEM_CARRY_CLR)
 		set_x_vel(obj,-initx);
@@ -2596,7 +2591,7 @@ void babality_xfer(FUNC fatal_func)
 }
 
 /******************************************************************************
- Function: void special_xfer(WORD xfertype,FUNC routine)
+ Function: void special_xfer(uint16 xfertype,FUNC routine)
 
  By: David Schwartz
 
@@ -2610,10 +2605,10 @@ void babality_xfer(FUNC fatal_func)
 
  Description:	switch process if conditions are valid
 ******************************************************************************/
-void special_xfer(WORD xfertype,FUNC routine)
+void special_xfer(uint16 xfertype,FUNC routine)
 {
 	PROCESS *ptemp;
-	WORD results;
+	uint16 results;
 
 
 	switch (xfertype)
@@ -2663,7 +2658,7 @@ void special_xfer(WORD xfertype,FUNC routine)
 
 
 /******************************************************************************
- Function: WORD is_my_proj_alive(void)
+ Function: uint16 is_my_proj_alive(void)
 
  By: David Schwartz
 
@@ -2676,7 +2671,7 @@ void special_xfer(WORD xfertype,FUNC routine)
 
  Description:	check to see if my projectile process already exists
 ******************************************************************************/
-WORD is_my_proj_alive(void)
+uint16 is_my_proj_alive(void)
 {
 	if (process_exist(p1p2_pick(current_proc->pa8,PID_PROJ1,PID_PROJ2),-1)==NULL)
 		return(SYSTEM_CARRY_CLR);
@@ -2685,7 +2680,7 @@ WORD is_my_proj_alive(void)
 
 
 /******************************************************************************
- Function: WORD stick_look_lr(WORD p1_legal,WORD p2_legal,WORD *scom)
+ Function: uint16 stick_look_lr(uint16 p1_legal,uint16 p2_legal,uint16 *scom)
 
  By: David Schwartz
 
@@ -2703,13 +2698,13 @@ WORD is_my_proj_alive(void)
  Description:	routine to look and see if a certain joystick combo
                 was made.
 ******************************************************************************/
-WORD stick_look_lr(WORD p1_legal,WORD p2_legal,WORD *scom)
+uint16 stick_look_lr(uint16 p1_legal,uint16 p2_legal,uint16 *scom)
 {
 	OBJECT *obj=current_proc->pa8;
 
-	WORD time,results,swstate,tickv;
-	LONG *que;
-	LONG queind,prevval=0;
+	uint16 time,results,swstate,tickv;
+	uint32 *que;
+	uint32 queind,prevval=0;
 
 	tickv=tick;
 
@@ -2741,14 +2736,14 @@ WORD stick_look_lr(WORD p1_legal,WORD p2_legal,WORD *scom)
 		}
 		else prevval=previous_q_entry(&queind,que); // previous [switch,time]
 	}
-	while (swstate==((WORD)(prevval>>16)));
+	while (swstate==((uint16)(prevval>>16)));
 
 	return(SYSTEM_CARRY_CLR);				// no match, so no combo
 }
 
 /******************************************************************************/
 /******************************************************************************
- Function: LONG previous_q_entry(LONG qindex,LONG *quebase)
+ Function: uint32 previous_q_entry(uint32 qindex,uint32 *quebase)
 
  By: David Schwartz
 
@@ -2761,7 +2756,7 @@ WORD stick_look_lr(WORD p1_legal,WORD p2_legal,WORD *scom)
 
  Description:	returns the previous button/time entry in the past in que
 ******************************************************************************/
-LONG previous_q_entry(LONG *qindex,LONG *quebase)
+uint32 previous_q_entry(uint32 *qindex,uint32 *quebase)
 {
 	*qindex=*qindex-1;
 
@@ -2772,7 +2767,7 @@ LONG previous_q_entry(LONG *qindex,LONG *quebase)
 }
 
 /******************************************************************************
- Function: LONG get_bcq_next_pointer(LONG **quebase)
+ Function: uint32 get_bcq_next_pointer(uint32 **quebase)
 
  By: David Schwartz
 
@@ -2784,14 +2779,14 @@ LONG previous_q_entry(LONG *qindex,LONG *quebase)
 
  Description:	gets next pointer/index into button close queue
 ******************************************************************************/
-LONG get_bcq_next_pointer(LONG **quebase)
+uint32 get_bcq_next_pointer(uint32 **quebase)
 {
 	*quebase=(current_proc->pa8==p1_obj) ? p1_bcq:p2_bcq;
  	return(**quebase);
 }
 
 /******************************************************************************
- Function: LONG get_jcq_next_pointer(LONG **quebase)
+ Function: uint32 get_jcq_next_pointer(uint32 **quebase)
 
  By: David Schwartz
 
@@ -2803,14 +2798,14 @@ LONG get_bcq_next_pointer(LONG **quebase)
 
  Description:	gets next pointer/index into joystick close queue
 ******************************************************************************/
-LONG get_jcq_next_pointer(LONG **quebase)
+uint32 get_jcq_next_pointer(uint32 **quebase)
 {
 	*quebase=(current_proc->pa8==p1_obj) ? p1_jcq:p2_jcq;
  	return(**quebase);
 }
 
 /******************************************************************************
- Function: void shang_morph(WORD pa9)
+ Function: void shang_morph(uint16 pa9)
 
  By: David Schwartz
 
@@ -2893,7 +2888,7 @@ void do_st_2_smoke(void)
 }
 
 
-void shang_morph(WORD pa9)
+void shang_morph(uint16 pa9)
 {
 	OBJECT *obj=current_proc->pa8;
 	OBJECT *other;
@@ -2924,7 +2919,7 @@ void shang_morph(WORD pa9)
 		psxcd_pause();
 
 		character_texture_load(pa9,CHAR_NORMAL,obj->oheap,SYNC_LOAD);
-		if (obj==p1_obj)							// set heap to belong to correct owner
+		if (obj==p1_obj)							// set heap to besint32 to correct owner
 			p1_heap_char=pa9;
 		else p2_heap_char=pa9;
 
@@ -3196,7 +3191,7 @@ void secret_move_search(SMOVE *pa14)
 {
 	while (pa14->s_p1leg!=0)
 	{
-		if (stick_look_lr(pa14->s_p1leg,pa14->s_p2leg,(WORD *)&(pa14->s_time))==SYSTEM_CARRY_SET)
+		if (stick_look_lr(pa14->s_p1leg,pa14->s_p2leg,(uint16 *)&(pa14->s_time))==SYSTEM_CARRY_SET)
 		{
 			if (pa14->s_yes_no!=0)
 			{
@@ -3246,7 +3241,7 @@ void secret_move_search(SMOVE *pa14)
 }
 
 /******************************************************************************
- Function: WORD q_?????(void)
+ Function: uint16 q_?????(void)
 
  By: David Schwartz
 
@@ -3259,74 +3254,74 @@ void secret_move_search(SMOVE *pa14)
 
  Description:	answer a question for various conditions
 ******************************************************************************/
-WORD q_shang_morph_lk(void)
+uint16 q_shang_morph_lk(void)
 {
 	return(q_shang_morph(FT_LK));
 }
 
-WORD q_shang_morph_smoke(void)
+uint16 q_shang_morph_smoke(void)
 {
 	if ( f_smoke==0)
 		return(SYSTEM_CARRY_CLR);
 	else return(q_shang_morph(FT_SMOKE));
 }
 
-WORD q_shang_morph_sg(void)
+uint16 q_shang_morph_sg(void)
 {
 	return(q_shang_morph(FT_SG));
 }
 
-WORD q_shang_morph_lao(void)
+uint16 q_shang_morph_lao(void)
 {
 	return(q_shang_morph(FT_LAO));
 }
 
-WORD q_shang_morph_robo1(void)
+uint16 q_shang_morph_robo1(void)
 {
 	return(q_shang_morph(FT_ROBO1));
 }
 
-WORD q_shang_morph_swat(void)
+uint16 q_shang_morph_swat(void)
 {
 	return(q_shang_morph(FT_SWAT));
 }
 
-WORD q_shang_morph_tusk(void)
+uint16 q_shang_morph_tusk(void)
 {
 	return(q_shang_morph(FT_TUSK));
 }
 
-WORD q_shang_morph_ind(void)
+uint16 q_shang_morph_ind(void)
 {
 	return(q_shang_morph(FT_INDIAN));
 }
 
-WORD q_shang_morph_robo2(void)
+uint16 q_shang_morph_robo2(void)
 {
 	return(q_shang_morph(FT_ROBO2));
 }
 
-WORD q_shang_morph_kano(void)
+uint16 q_shang_morph_kano(void)
 {
 	return(q_shang_morph(FT_KANO));
 }
 
-WORD q_shang_morph_jax(void)
+uint16 q_shang_morph_jax(void)
 {
 	return(q_shang_morph(FT_JAX));
 }
 
-WORD q_shang_morph_sz(void)
+uint16 q_shang_morph_sz(void)
 {
 	return(q_shang_morph(FT_SUBZERO));
 }
 
-WORD q_shang_morph_lia(void)
+uint16 q_shang_morph_lia(void)
 {
 	return(q_shang_morph(FT_LIA));
 }
 
-WORD q_shang_morph(WORD pa0)
+uint16 q_shang_morph(uint16 pa0)
 {
 	if ( process_exist(PID_SUMMON,-1)!=NULL || process_exist(p1p2_pick(current_proc->pa8,PID_PROJ1,PID_PROJ2),-1)!=NULL )
 		q_no;
@@ -3348,41 +3343,41 @@ WORD q_shang_morph(WORD pa0)
 	q_yes;
 }
 
-WORD q_spear_ok(void)
+uint16 q_spear_ok(void)
 {
 	if  (get_his_action(current_proc)==ACT_SPEARED_SD)
 		q_no;
 	else q_yes;
 }
 
-WORD q_smoke_tele(void)
+uint16 q_smoke_tele(void)
 {
 	if (get_his_p_hit(current_proc)>=2 || get_his_action(current_proc)==ACT_ROBO_TELED)
 		q_no;
 	else q_yes;
 }
 
-WORD q_robo_flame_fatal(void)
+uint16 q_robo_flame_fatal(void)
 {
 	return(q_fatal_dist(SCX(0xc0),SCX(0x100)));
 }
 
-WORD q_taser_fatal(void)
+uint16 q_taser_fatal(void)
 {
 	return(q_fatal_dist(SCX(0x100),SCX(0x130)));
 }
 
-WORD q_close_fatal(void)
+uint16 q_close_fatal(void)
 {
 	return(q_fatal_dist(SCX(0x20),SCX(0x50)-7));
 }
 
-WORD q_half_screen_fatal(void)
+uint16 q_half_screen_fatal(void)
 {
 	return(q_fatal_dist(SCX(0x80),SCX(0xb0)));
 }
 
-WORD q_fatal_dist(short pa5,short pa6)
+uint16 q_fatal_dist(short pa5,short pa6)
 {
 	if (get_x_dist<pa5 || get_x_dist>pa6)
 		q_no;
@@ -3390,21 +3385,21 @@ WORD q_fatal_dist(short pa5,short pa6)
 	return(q_fatality_req());
 }
 
-WORD q_fatality_req(void)
+uint16 q_fatality_req(void)
 {
 	if (winner_status!=3)
 		return(SYSTEM_CARRY_CLR);
 	else return(SYSTEM_CARRY_SET);
 }
 
-WORD q_sz_decoy(void)
+uint16 q_sz_decoy(void)
 {
 	if (get_tsl(l_sz_decoy,current_proc->pa8)<(0x40*4) || get_his_action(current_proc)==ACT_FROZEN)
 		q_no;
 	else q_yes;
 }
 
-WORD q_blurred_req(void)
+uint16 q_blurred_req(void)
 {
 	if ((current_proc->pdata.p_otherproc)->pdata.p_hit>1)
 		q_no;
@@ -3429,61 +3424,61 @@ WORD q_blurred_req(void)
 	else q_yes;
 }
 
-WORD q_pounce_ok_now(void)
+uint16 q_pounce_ok_now(void)
 {
 	if (get_his_action(current_proc)==ACT_REACTING)
 		q_no;
 	else q_yes;
 }
 
-WORD q_bike_req(void)
+uint16 q_bike_req(void)
 {
 	if (get_tsl(l_lk,current_proc->pa8)<0x40*2)
 		q_no;
 	else q_yes;
 }
 
-WORD q_lia_scream(void)
+uint16 q_lia_scream(void)
 {
 	if (get_his_p_hit(current_proc)>=3 || q_is_he_a_boss()==SYSTEM_CARRY_SET)
 		q_no;
 	else q_yes;
 }
 
-WORD q_sz_forward_zap(void)
+uint16 q_sz_forward_zap(void)
 {
 	if (get_his_p_hit(current_proc)>=2 || process_exist(p1p2_pick(current_proc->pa8,PID_DECOY1,PID_DECOY2),-1)!=NULL)
 		q_no;
 	else q_yes;
 }
 
-WORD q_kabal_animal(void)
+uint16 q_kabal_animal(void)
 {
 	if (get_tsl(l_hp,current_proc->pa8)<0x40)
 		q_no;
 	else q_yes;
 }
 
-WORD q_eatit_fatal(void)
+uint16 q_eatit_fatal(void)
 {
 	if (button_bit_check(current_proc->pa8,P1B2|P1B5,P2B2|P2B5)==SYSTEM_CARRY_CLR)
 		q_no;
 	else return(q_fatal_dist(SCX(0x70),SCX(0xa0)));
 }
 
-WORD q_bubble_fatal(void)
+uint16 q_bubble_fatal(void)
 {
 	if (button_bit_check(current_proc->pa8,P1B2|P1B5,P2B2|P2B5)==SYSTEM_CARRY_CLR)
 		q_no;
 	else return(q_fatal_dist(SCX(0xd0),SCX(0x140)));
 }
 
-WORD q_earth_fatal(void)
+uint16 q_earth_fatal(void)
 {
 	return(q_fatal_dist(SCX(0xd0),SCX(0x140)));
 }
 
-WORD q_st_spike_fatal(void)
+uint16 q_st_spike_fatal(void)
 {
 	if (get_tsl(l_lp,current_proc->pa8)<0x40)
 		q_no;
@@ -3495,14 +3490,14 @@ WORD q_st_spike_fatal(void)
 	}
 }
 
-WORD q_lk_mk_fatal(void)
+uint16 q_lk_mk_fatal(void)
 {
 	if (button_bit_check(current_proc->pa8,P1B2|P1B5,P2B2|P2B5)==SYSTEM_CARRY_CLR)
 		q_no;
 	else return(q_fatality_req());
 }
 
-WORD q_pit_fatal(void)
+uint16 q_pit_fatal(void)
 {
 	if ((curback==BKGD_PIT_MOD || curback==BKGD_BELL_MOD || curback==BKGD_SUBWAY_MOD) && (f_no_violence==0 && f_no_blood==0) )
 	{
@@ -3513,48 +3508,48 @@ WORD q_pit_fatal(void)
 	else q_no;
 }
 
-WORD q_inflate_fatal(void)
+uint16 q_inflate_fatal(void)
 {
 	if (q_is_he_cornered()==SYSTEM_CARRY_SET)
 		q_no;
 	return(q_fatal_dist(SCX(0x60),SCX(0xe0)));
 }
 
-WORD q_swat_animal(void)
+uint16 q_swat_animal(void)
 {
 	return(q_animal_dist(SCX(0x58),SCX(0x78)));
 }
 
-WORD q_lao_hat_fatal(void)
+uint16 q_lao_hat_fatal(void)
 {
 	return(q_fatal_dist(SCX(0x20),SCX(0x70)));
 }
 
-WORD q_scream_fatal(void)
+uint16 q_scream_fatal(void)
 {
 	if (button_bit_check(current_proc->pa8,P1B2|P1B5,P2B2|P2B5)==SYSTEM_CARRY_CLR)
 		q_no;
 	else return(q_close_fatal());
 }
 
-WORD q_lia_hair_fatal(void)
+uint16 q_lia_hair_fatal(void)
 {
 	return(q_fatal_dist(SCX(0x50),SCX(0x90)));
 }
 
-WORD q_grow_fatal(void)
+uint16 q_grow_fatal(void)
 {
 	return(q_fatal_dist(SCX(0xd0),SCX(0x140)));
 }
 
-WORD q_kano_animal(void)
+uint16 q_kano_animal(void)
 {
 	if (get_tsl(l_hp,current_proc->pa8)<0x40)
 		q_no;
 	else return(q_close_animal());
 }
 
-WORD q_close_animal(void)
+uint16 q_close_animal(void)
 {
 	if (f_mercy==0)
 		q_no;
@@ -3562,52 +3557,52 @@ WORD q_close_animal(void)
 	return(q_close_fatal());
 }
 
-WORD q_sherip_fatal(void)
+uint16 q_sherip_fatal(void)
 {
 	if (get_tsl(l_hk,current_proc->pa8)<0x40)
 		q_no;
 	else return(q_close_fatal());
 }
 
-WORD q_skel_fatal(void)
+uint16 q_skel_fatal(void)
 {
 	if (get_tsl(l_lp,current_proc->pa8)<0x40)
 		q_no;
 	else return(q_close_fatal());
 }
 
-WORD q_ind_axe_fatal(void)
+uint16 q_ind_axe_fatal(void)
 {
 	if (get_tsl(l_lk,current_proc->pa8)<0x40)
 		q_no;
 	else return(q_fatal_dist(SCX(0xa0),SCX(0xe0)));
 }
 
-WORD q_lk_animal(void)
+uint16 q_lk_animal(void)
 {
 	return(q_animal_dist(SCX(0x58),SCX(0x90)));
 }
 
-WORD q_smoke_animal(void)
+uint16 q_smoke_animal(void)
 {
 	return(q_animal_dist(SCX(0xa0),SCX(0x150)));
 }
 
-WORD q_shang_animal(void)
+uint16 q_shang_animal(void)
 {
 	if (get_tsl(l_hp,current_proc->pa8)<0x40)
 		q_no;
 	else return(q_animal_dist(SCX(0x70),SCX(0xa0)));
 }
 
-WORD q_animal_dist(short pa5,short pa6)
+uint16 q_animal_dist(short pa5,short pa6)
 {
 	if (get_x_dist<pa5 || get_x_dist>pa6)
 		q_no;
 	else return(q_animal_req());
 }
 
-WORD q_mercy_req(void)
+uint16 q_mercy_req(void)
 {
 	if (is_master_in_finish()==SYSTEM_CARRY_CLR || f_mercy!=0 || get_x_dist<SCX(0xa0))
 		q_no;
@@ -3621,7 +3616,7 @@ WORD q_mercy_req(void)
 	return(q_fatality_req());
 }
 
-WORD q_dinger_friend(void)
+uint16 q_dinger_friend(void)
 {
 	if (get_x_dist<SCX(0xc0))
 		q_no;
@@ -3631,7 +3626,7 @@ WORD q_dinger_friend(void)
 	}
 }
 
-WORD q_smoke_friend(void)
+uint16 q_smoke_friend(void)
 {
 	if (get_x_dist<SCX(0xd0))
 		q_no;
@@ -3642,7 +3637,7 @@ WORD q_smoke_friend(void)
 }
 
 
-WORD q_ind_friend(void)
+uint16 q_ind_friend(void)
 {
 	if (get_x_dist<SCX(0xa0))
 		q_no;
@@ -3653,7 +3648,7 @@ WORD q_ind_friend(void)
 }
 
 
-WORD q_sonya_friend(void)
+uint16 q_sonya_friend(void)
 {
 	if (is_stick_down(current_proc)==SYSTEM_CARRY_CLR)
 		q_no;
@@ -3663,9 +3658,9 @@ WORD q_sonya_friend(void)
 	}
 }
 
-WORD q_friend(void)
+uint16 q_friend(void)
 {
-	WORD a0;
+	uint16 a0;
 
 	a0=((current_proc->pa8)->oid==OID_P1) ? 0:1;
 
@@ -3674,9 +3669,9 @@ WORD q_friend(void)
 	return(q_fatality_req());
 }
 
-WORD q_babality(void)
+uint16 q_babality(void)
 {
-	WORD a0;
+	uint16 a0;
 
 	a0=((current_proc->pa8)->oid==OID_P1) ? 0:1;
 
@@ -3685,14 +3680,14 @@ WORD q_babality(void)
 	return(q_fatality_req());
 }
 
-WORD q_animal_req(void)
+uint16 q_animal_req(void)
 {
 	if (f_mercy==0)
 		q_no;
 	return(q_fatality_req());
 }
 
-WORD is_master_in_finish(void)
+uint16 is_master_in_finish(void)
 {
 	PROCESS *pa0;
 
@@ -3707,7 +3702,7 @@ WORD is_master_in_finish(void)
 	q_no;
 }
 
-WORD q_floor_blade(void)
+uint16 q_floor_blade(void)
 {
 	if (process_exist(PID_BLADE,-1)!=NULL)
 		q_no;				// blade out there no two
@@ -3718,14 +3713,14 @@ WORD q_floor_blade(void)
 	q_yes;
 }
 
-WORD q_lk_friend(void)
+uint16 q_lk_friend(void)
 {
 	if (button_bit_check(current_proc->pa8,P1B5,P2B5)==SYSTEM_CARRY_CLR)
 		q_no;
 	return(q_friend());
 }
 
-WORD q_robo_crush_fatal(void)
+uint16 q_robo_crush_fatal(void)
 {
 	return(q_fatal_dist(SCX(0x60),SCX(0x90)));
 }
@@ -3742,21 +3737,21 @@ void do_mercy(void)
 }
 
 /******************************************************************************
- Function: home_code_que(WORD swoffset,LONG *bqueue)
+ Function: home_code_que(uint16 swoffset,uint32 *bqueue)
 
  By: David Schwartz
 
  Date: June 1995
 
- Parameters: WORD swoffset - switch offset (0-8)
-			 LONG b_queue - array button queue to queue switch offset
+ Parameters: uint16 swoffset - switch offset (0-8)
+			 uint32 b_queue - array button queue to queue switch offset
 
  Returns: NONE
 
  Description:	adds a switch entry to the current queue and then checks player 1 and player 2 for valid codes
 ******************************************************************************/
 extern SMOVE sm_home_codes[];
-void home_code_que(WORD swoffset,LONG *b_queue)
+void home_code_que(uint16 swoffset,uint32 *b_queue)
 {
 	switch_queue(swoffset,b_queue);
 
@@ -3766,14 +3761,14 @@ void home_code_que(WORD swoffset,LONG *b_queue)
 	process_suicide();
 }
 
-void home_code_check(WORD ptype,SMOVE *pa14)
+void home_code_check(uint16 ptype,SMOVE *pa14)
 {
-	WORD legal;
+	uint16 legal;
 	while (pa14->s_p1leg!=0)
 	{
 		legal=(ptype==0)?pa14->s_p1leg:pa14->s_p2leg;
 
-		if (home_code_eval(ptype,legal,(WORD *)&(pa14->s_time))==SYSTEM_CARRY_SET)
+		if (home_code_eval(ptype,legal,(uint16 *)&(pa14->s_time))==SYSTEM_CARRY_SET)
 		{
 			if (pa14->s_yes_no!=0)
 			{
@@ -3790,11 +3785,11 @@ void home_code_check(WORD ptype,SMOVE *pa14)
 	return;
 }
 
-WORD home_code_eval(WORD ptype,WORD p_legal,WORD *scom)
+uint16 home_code_eval(uint16 ptype,uint16 p_legal,uint16 *scom)
 {
-	WORD time,swstate,tickv;
-	LONG *que;
-	LONG queind,prevval=0;
+	uint16 time,swstate,tickv;
+	uint32 *que;
+	uint32 queind,prevval=0;
 
 	tickv=tick;
 
@@ -3810,7 +3805,7 @@ WORD home_code_eval(WORD ptype,WORD p_legal,WORD *scom)
 			return(SYSTEM_CARRY_CLR);
 	}
 
-	/* using SMOVE SCOM STRUCTURE BUT NO LEFT/RIGHT CODE IS UP TO 12 digits long */
+	/* using SMOVE SCOM STRUCTURE BUT NO LEFT/RIGHT CODE IS UP TO 12 digits sint32 */
 	time=GET_WORD(scom)++;				// time frame allowed
 	if (time==0)
 		return(SYSTEM_CARRY_SET);
@@ -3838,7 +3833,7 @@ WORD home_code_eval(WORD ptype,WORD p_legal,WORD *scom)
 		}
 		else prevval=previous_q_entry(&queind,que); // previous [switch,time]
 	}
-	while (swstate==((WORD)(prevval>>16)));
+	while (swstate==((uint16)(prevval>>16)));
 
 	return(SYSTEM_CARRY_CLR);				// no match, so no combo
 }

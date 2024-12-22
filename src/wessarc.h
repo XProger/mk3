@@ -58,34 +58,34 @@ enum DriverCmd {
 //LCD FILE Structs
 typedef struct
 {
-	unsigned short	patchmap_cnt;	//r*
-	unsigned short	patchmap_idx;	//r*2
+	uint16	patchmap_cnt;	//r*
+	uint16	patchmap_idx;	//r*2
 }patches_header;
 //int i = sizeof(patches_header);
 
 typedef struct
 {
-	unsigned char priority;			//*
-	unsigned char reverb;			//*1
-	unsigned char volume;			//*2
-	unsigned char pan;				//*3
-	unsigned char root_key;			//*4
-	unsigned char fine_adj;			//*5
-	unsigned char note_min;			//*6
-	unsigned char note_max;			//*7
-	unsigned char pitchstep_min;	//*8
-	unsigned char pitchstep_max;	//*9
-	unsigned short sample_id;		//*10
-	unsigned short adsr1;			//*12
-	unsigned short adsr2;			//*14
+	uint8 priority;			//*
+	uint8 reverb;			//*1
+	uint8 volume;			//*2
+	uint8 pan;				//*3
+	uint8 root_key;			//*4
+	uint8 fine_adj;			//*5
+	uint8 note_min;			//*6
+	uint8 note_max;			//*7
+	uint8 pitchstep_min;	//*8
+	uint8 pitchstep_max;	//*9
+	uint16 sample_id;		//*10
+	uint16 adsr1;			//*12
+	uint16 adsr2;			//*14
 }patchmaps_header;
 //int i = sizeof(patchmaps_header);
 
 typedef struct
 {
-	unsigned int	sample_offset;	//r*
-	unsigned int	sample_size;	//r*4
-	unsigned long	sample_pos;		//r*8
+	uint32	sample_offset;	//r*
+	uint32	sample_size;	//r*4
+	uint32	sample_pos;		//r*8
 }patchinfo_header;
 //int i = sizeof(patchinfo_header);
 
@@ -106,35 +106,35 @@ typedef struct
 
 typedef struct
 {
-	unsigned char	voices_type;		//*
-	unsigned char	voices_max;			//*1
-	unsigned char	priority;			//*2
-	unsigned char	lockchannel;		//*3
-	unsigned char	voices_class;		//*4
-	unsigned char	reverb;				//*5
-	unsigned short	initpatchnum;		//*6
-	unsigned short	initpitch_cntrl;	//*8
-	unsigned char	initvolume_cntrl;	//*10
-	unsigned char	initpan_cntrl;		//*11
-	unsigned char	substack_count;		//*12
-	unsigned char	mutebits;			//*13
-	unsigned short	initppq;			//*14
-	unsigned short	initqpm;			//*16
-	unsigned short	labellist_count;	//*18
-	unsigned int	data_size;			//*20
+	uint8	voices_type;		//*
+	uint8	voices_max;			//*1
+	uint8	priority;			//*2
+	uint8	lockchannel;		//*3
+	uint8	voices_class;		//*4
+	uint8	reverb;				//*5
+	uint16	initpatchnum;		//*6
+	uint16	initpitch_cntrl;	//*8
+	uint8	initvolume_cntrl;	//*10
+	uint8	initpan_cntrl;		//*11
+	uint8	substack_count;		//*12
+	uint8	mutebits;			//*13
+	uint16	initppq;			//*14
+	uint16	initqpm;			//*16
+	uint16	labellist_count;	//*18
+	uint32	data_size;			//*20
 }track_header;//size 24 bytes
 
 typedef struct
 {
 	track_header	trk_hdr;
-	unsigned long   *plabellist;//*24
+	uint32   *plabellist;//*24
 	char			*ptrk_data;//*28 ??
 }track_data;//32
 
 typedef struct
 {
-	unsigned short tracks;	//*
-	unsigned short unk1;	//*2
+	uint16 tracks;	//*
+	uint16 unk1;	//*2
 }seq_header;
 
 typedef struct
@@ -155,27 +155,27 @@ typedef struct
 typedef void (*callfunc_t)();
 typedef struct
 {
-	unsigned char	active;				//*
-	unsigned char	type;				//*1
-	unsigned short	curval;				//*2
+	uint8	active;				//*
+	uint8	type;				//*1
+	uint16	curval;				//*2
 	callfunc_t      callfunc;			//*4
 }callback_status;
 
 typedef struct
 {
-	unsigned int	load_flags;			//*
-	unsigned char	patch_id;			//*4
-	unsigned char	hw_voice_limit;		//*5
-	unsigned short	pad1;				//*6
-	unsigned short	patches;			//*8
-	unsigned short	patch_size;			//*10
-	unsigned short	patchmaps;			//*12
-	unsigned short	patchmap_size;		//*14
-	unsigned short	patchinfo;			//*16
-	unsigned short	patchinfo_size;		//*18
-	unsigned short	drummaps;			//*20
-	unsigned short	drummap_size;		//*22
-	unsigned int	extra_data_size;	//*24
+	uint32	load_flags;			//*
+	uint8	patch_id;			//*4
+	uint8	hw_voice_limit;		//*5
+	uint16	pad1;				//*6
+	uint16	patches;			//*8
+	uint16	patch_size;			//*10
+	uint16	patchmaps;			//*12
+	uint16	patchmap_size;		//*14
+	uint16	patchinfo;			//*16
+	uint16	patchinfo_size;		//*18
+	uint16	drummaps;			//*20
+	uint16	drummap_size;		//*22
+	uint32	extra_data_size;	//*24
 }patch_group_header;
 
 typedef struct
@@ -219,14 +219,14 @@ typedef struct
 
 typedef struct
 {
-	unsigned char	flags;			//*
-	unsigned char	playmode;		//*1
-	unsigned short	seq_num;		//*2
-	unsigned char	tracks_active;	//*4
-	unsigned char	tracks_playing;	//*5
-	unsigned char	volume;			//*6
-	unsigned char	pan;			//*7
-	unsigned int	seq_type;		//*8
+	uint8	flags;			//*
+	uint8	playmode;		//*1
+	uint16	seq_num;		//*2
+	uint8	tracks_active;	//*4
+	uint8	tracks_playing;	//*5
+	uint8	volume;			//*6
+	uint8	pan;			//*7
+	uint32	seq_type;		//*8
 	char			*ptrk_indxs;	//*12
 	char			*pgates;		//*16
 	char			*piters;		//*20
@@ -234,54 +234,54 @@ typedef struct
 
 typedef struct
 {
-	unsigned char	flags;	        //*     //0
-	unsigned char	refindx;		//*1
-	unsigned char	seq_owner;		//*2
-	unsigned char	patchtype;		//*3
-	unsigned int	deltatime;		//*4    //1
-	unsigned char	priority;		//*8    //2
-	unsigned char	reverb;			//*9
-	unsigned short	patchnum;		//*10
-	unsigned char	volume_cntrl;	//*12   //3
-	unsigned char	pan_cntrl;		//*13
+	uint8	flags;	        //*     //0
+	uint8	refindx;		//*1
+	uint8	seq_owner;		//*2
+	uint8	patchtype;		//*3
+	uint32	deltatime;		//*4    //1
+	uint8	priority;		//*8    //2
+	uint8	reverb;			//*9
+	uint16	patchnum;		//*10
+	uint8	volume_cntrl;	//*12   //3
+	uint8	pan_cntrl;		//*13
 	short	        pitch_cntrl;	//*14
-	unsigned char	voices_active;	//*16   //4
-	unsigned char	voices_max;		//*17
-	unsigned char	mutemask;		//*18
-	unsigned char	sndclass;		//*19
-	unsigned short	ppq;			//*20   //5
-	unsigned short	qpm;			//*22
-	unsigned short	labellist_count;//*24   //6
-	unsigned short	labellist_max;	//*26
-	unsigned long	ppi;			//*28   //7
-	unsigned long	starppi;		//*32   //8
-	unsigned int	accppi;			//*36   //9
-	unsigned int	totppi;			//*40   //10
-	unsigned int	endppi;			//*44   //11
-	unsigned char	*pstart;		//*48   //12
-	unsigned char	*ppos;			//*52   //13
-	unsigned long   *plabellist;	//*56   //14
-	unsigned long   *psubstack;		//*60   //15
-	unsigned char   **psp;			//*64   //16
-	unsigned long   *pstackend;		//*68   //17
-	unsigned int	data_size;		//*72   //18
-	unsigned int	data_space;		//*76   //19
+	uint8	voices_active;	//*16   //4
+	uint8	voices_max;		//*17
+	uint8	mutemask;		//*18
+	uint8	sndclass;		//*19
+	uint16	ppq;			//*20   //5
+	uint16	qpm;			//*22
+	uint16	labellist_count;//*24   //6
+	uint16	labellist_max;	//*26
+	uint32	ppi;			//*28   //7
+	uint32	starppi;		//*32   //8
+	uint32	accppi;			//*36   //9
+	uint32	totppi;			//*40   //10
+	uint32	endppi;			//*44   //11
+	uint8	*pstart;		//*48   //12
+	uint8	*ppos;			//*52   //13
+	uint32   *plabellist;	//*56   //14
+	uint32   *psubstack;		//*60   //15
+	uint8   **psp;			//*64   //16
+	uint32   *pstackend;		//*68   //17
+	uint32	data_size;		//*72   //18
+	uint32	data_space;		//*76   //19
 }track_status;
 
 typedef struct
 {
-	unsigned char	    flags;			//*     //0
-	unsigned char	    patchtype;		//*1
-	unsigned char	    refindx;		//*2
-	unsigned char	    track;			//*3
-	unsigned char	    priority;		//*4    //1
-	unsigned char	    keynum;			//*5
-	unsigned char	    velnum;			//*6
-	unsigned char	    sndtype;			//*7
+	uint8	    flags;			//*     //0
+	uint8	    patchtype;		//*1
+	uint8	    refindx;		//*2
+	uint8	    track;			//*3
+	uint8	    priority;		//*4    //1
+	uint8	    keynum;			//*5
+	uint8	    velnum;			//*6
+	uint8	    sndtype;			//*7
 	patchmaps_header   *patchmaps;	//*8    //2
 	patchinfo_header   *patchinfo;	//*12   //3
-	unsigned long	    pabstime;		//*16   //4
-	unsigned long	    adsr2;			//*20   //5
+	uint32	    pabstime;		//*16   //4
+	uint32	    adsr2;			//*20   //5
 }voice_status;//size 24 bytes
 
 typedef struct
@@ -333,14 +333,14 @@ typedef master_status_structure pmasterstat;
 extern void (**CmdFuncArr[10])(track_status *);
 
 extern volatile int SeqOn;
-extern volatile unsigned long millicount;
+extern volatile uint32 millicount;
 extern volatile int WessTimerActive;
 
 typedef PsxCd_File Wess_File_IO_Struct;
 typedef PsxCd_File Wess_Data_IO_Struct;
 
 extern short GetIntsPerSec(void);
-extern unsigned long CalcPartsPerInt(short ips,short ppq,short qpm);
+extern uint32 CalcPartsPerInt(short ips,short ppq,short qpm);
 
 extern void init_WessTimer(void);
 extern void exit_WessTimer(void);

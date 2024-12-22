@@ -28,7 +28,7 @@ typedef struct sk_ray
 typedef struct thankx
 {
 	char *txt;
-	WORD sleep;
+	uint16 sleep;
 } THANKX;
 
 typedef struct dteam
@@ -49,7 +49,7 @@ typedef struct dteam
  *	PROTOTYPES
  */
 void show_page_o_the_godz(void);
-void show_ending_story(WORD pa0);
+void show_ending_story(uint16 pa0);
 
 void smoke_page(void);
 void arcade_page(void);
@@ -60,17 +60,17 @@ void count_shape(OBJECT *);
 void smoke_check_button(OBJECT *obj);
 
 void shao_kahn_death_fx(void);
-void sk_die_tower(WORD pa10,WORD pa11h,WORD pa11l);
-void sk_die_pit(WORD pa10,WORD pa11h,WORD pa11l);
-void init_and_multi_plane(WORD pa0);
+void sk_die_tower(uint16 pa10,uint16 pa11h,uint16 pa11l);
+void sk_die_pit(uint16 pa10,uint16 pa11h,uint16 pa11l);
+void init_and_multi_plane(uint16 pa0);
 void shao_kahn_dying2(void);
 void shao_kahn_dying(void);
 void sk_die_setup(void);
-void kahn_flash(WORD pa0,void *pa1);
+void kahn_flash(uint16 pa0,void *pa1);
 void victory_message(void);
 void msg_rise(void);
 void winner_msg_rise(void);
-void set_objlst2_vel(long pa1);
+void set_objlst2_vel(sint32 pa1);
 void sk_ray1(void);
 void sk_ray2(void);
 void sk_ray3(void);

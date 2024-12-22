@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -111,10 +106,10 @@ void portal_zap(void)
 	{
 		current_proc->pa9=a_portal_zap;
 		framew(3);
-		(long)current_proc->a11=obj->oypos.pos;
+		(sint32)current_proc->a11=obj->oypos.pos;
 		obj->oypos.u.intpos=SCY(0x4000);
 		process_sleep(0x30);
-		obj->oypos.pos=(long)current_proc->a11;
+		obj->oypos.pos=(sint32)current_proc->a11;
 	}
 	while(1);
 }

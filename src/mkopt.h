@@ -188,26 +188,26 @@ typedef struct optlst
 {
 	OBJECT *lobj;				// label object
 	OBJECT *cobj;				// choice object
-	WORD *var;					// ptr to varible that will store results
+	uint16 *var;					// ptr to varible that will store results
 	short y;					// line text is located on
 	short xlabel;				// x position of label
 	short xchoice;				// x posiiton of choices
-	WORD lab_index;				// label index into graphics info list
-	BYTE *choicetbl;			// ptr to a list of choices
+	uint16 lab_index;				// label index into graphics info list
+	uint8 *choicetbl;			// ptr to a list of choices
 	FUNC toggle_func;		// toggle function
-	WORD index;					// index into choice table
+	uint16 index;					// index into choice table
 } OPTLIST;
 
 typedef struct optpage
 {
-	BYTE u0,v0;						// offset within tpage (u0 even)
-	BYTE w,h;						// width & height of sprite
+	uint8 u0,v0;						// offset within tpage (u0 even)
+	uint8 w,h;						// width & height of sprite
 } OPTPAGE;
 
 typedef struct optmap
 {
-	WORD b_index;				// button index value  (hardware bit value)
-	WORD *storage;			// variable to store remap
+	uint16 b_index;				// button index value  (hardware bit value)
+	uint16 *storage;			// variable to store remap
 } OPTMAP;
 
 /* color scheme */
@@ -225,11 +225,11 @@ typedef struct optmap
 /*
  *	RAM
  */
-__EXTERN__ WORD option_tpage;
-__EXTERN__ WORD opt_mnum;						// current music #
-__EXTERN__ WORD opt_snum;						// sound #
-__EXTERN__ WORD opt_active;					// (0=none active, 1=music active, 2=sound active)
-__EXTERN__ WORD opt_done;				// flag: option select done
+__EXTERN__ uint16 option_tpage;
+__EXTERN__ uint16 opt_mnum;						// current music #
+__EXTERN__ uint16 opt_snum;						// sound #
+__EXTERN__ uint16 opt_active;					// (0=none active, 1=music active, 2=sound active)
+__EXTERN__ uint16 opt_done;				// flag: option select done
 
 /*
  *	PROTOTYPES
@@ -238,20 +238,20 @@ void opt_main(void);
 void opt_dragon(void);
 void opt_logo(void);
 
-void option_select(WORD scrnindex);
+void option_select(uint16 scrnindex);
 void option_toggle(void);
 void option_exit(void);
-void option_test_toggle(WORD aflag,WORD max);
+void option_test_toggle(uint16 aflag,uint16 max);
 void option_mtest(void);
 void option_stest(void);
 void soundtest_proc(void);
 void option_toggle_sound(void);
 
-WORD init_option_table(OPTLIST *otbl);
-OBJECT *get_option_object(short x,short y,WORD lindex);
-void opt_disp_num(WORD sndnum,WORD x,WORD y,WORD id);
-void opt_pad_setup(OPTMAP *omap, WORD *padmap);
-void opt_pad_remap(OPTMAP *omap, WORD *padmap);
+uint16 init_option_table(OPTLIST *otbl);
+OBJECT *get_option_object(short x,short y,uint16 lindex);
+void opt_disp_num(uint16 sndnum,uint16 x,uint16 y,uint16 id);
+void opt_pad_setup(OPTMAP *omap, uint16 *padmap);
+void opt_pad_remap(OPTMAP *omap, uint16 *padmap);
 void opt_proc(void);
 void opt_p2control(void);
 

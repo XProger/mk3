@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -124,7 +119,7 @@ void profiler(void)
 }
 
 /******************************************************************************
- Function: void draw_collision_box(XYTYPE *tl,XYTYPE *lr,WORD index)
+ Function: void draw_collision_box(XYTYPE *tl,XYTYPE *lr,uint16 index)
 
  By: David Schwartz
 
@@ -138,7 +133,7 @@ void profiler(void)
 
  Description:	draw a collision box
 ******************************************************************************/
-void draw_collision_box(XYTYPE *tl,XYTYPE *lr,WORD index) 
+void draw_collision_box(XYTYPE *tl,XYTYPE *lr,uint16 index) 
 {
 #if COLLISION_BOX
 	OBJECT *obj;

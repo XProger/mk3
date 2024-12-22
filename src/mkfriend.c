@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkobj.h"
@@ -279,9 +274,9 @@ void f_indian(void)
 	wait_forever();
 }
 
-void other_ochar_sound(WORD pa0,WORD pa1)
+void other_ochar_sound(uint16 pa0,uint16 pa1)
 {
-	WORD ta2;
+	uint16 ta2;
 
 	ta2=(current_proc->pa8)->ochar;
 	(current_proc->pa8)->ochar=pa1;
@@ -773,7 +768,7 @@ void f_shang(void)
 
 void bounce(void)
 {
-	long ta11;
+	sint32 ta11;
 
 	ta11=-randu_minimum(SCY(0x40000),SCY(0x40000));
 

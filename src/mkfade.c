@@ -8,11 +8,6 @@
  Mortal Kombat III Fade Functions
 ******************************************************************************/
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -27,11 +22,11 @@
  Fade Tables
 ******************************************************************************/
 
-WORD fadein_tab[]={0,0,8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128,0xffff};
+uint16 fadein_tab[]={0,0,8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128,0xffff};
 
-WORD fadeout_tab[]={120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,0,0xffff};
+uint16 fadeout_tab[]={120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,0,0xffff};
 
-WORD fadeout_mercy_tab[]=
+uint16 fadeout_mercy_tab[]=
 {
 	120,112,104,96,88,80,72,64,
 	64,64,64,64,64,64,64,64,64,64,
@@ -41,23 +36,23 @@ WORD fadeout_mercy_tab[]=
 	64,72,80,88,96,104,112,120,128,0xffff
 };
 
-WORD fadeins_tab[]={0,0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,0xffff};
+uint16 fadeins_tab[]={0,0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,0xffff};
 
-WORD fadeblak_tab[]={0,0xffff};
+uint16 fadeblak_tab[]={0,0xffff};
 
-WORD fast_fade_tab[]={120,104,88,72,56,40,24,8,0,0xffff};
+uint16 fast_fade_tab[]={120,104,88,72,56,40,24,8,0,0xffff};
 
-WORD fast_fadein_tab[]={0,8,24,40,56,72,88,104,128,0xffff};
+uint16 fast_fadein_tab[]={0,8,24,40,56,72,88,104,128,0xffff};
 
-WORD raiden_fade_tab[]={48,0xffff};
+uint16 raiden_fade_tab[]={48,0xffff};
 
-WORD raiden_unfade_tab[]={128,0xffff};
+uint16 raiden_unfade_tab[]={128,0xffff};
 
-WORD join_in_tab1[]={56,0xffff};
+uint16 join_in_tab1[]={56,0xffff};
 
-WORD join_in_tab2[]={48,40,32,24,16,8,0,0xffff};
+uint16 join_in_tab2[]={48,40,32,24,16,8,0,0xffff};
 
-WORD fadein_white_tab[]=
+uint16 fadein_white_tab[]=
 {
 	WTOP-(DTOP*1),
 	WTOP-(DTOP*2),
@@ -116,12 +111,12 @@ WORD fadein_white_tab[]=
 	0xffff
 };
 
-WORD fadewhite_tab[]={WTOP,0xffff};
+uint16 fadewhite_tab[]={WTOP,0xffff};
 
-WORD *all_palettes[]={NULL};
+uint16 *all_palettes[]={NULL};
 #define sans_boonpal all_palettes
 
-WORD *death_fade_excludes[] =
+uint16 *death_fade_excludes[] =
 {
 	bpal_flash1_P,
 	bpal_flash2_P,
@@ -166,7 +161,7 @@ WORD *death_fade_excludes[] =
 };
 
 /******************************************************************************
- Function: void fade_this_pal(WORD pa0,WORD pa5,WORD pa10,WORD *pa11)
+ Function: void fade_this_pal(uint16 pa0,uint16 pa5,uint16 pa10,uint16 *pa11)
 
  By: David Schwartz
 
@@ -181,15 +176,15 @@ WORD *death_fade_excludes[] =
 
  Description: 	setup a single palette fade
 ******************************************************************************/
-void fade_this_pal(WORD pa0,WORD pa5,WORD pa10,WORD *pa11)
+void fade_this_pal(uint16 pa0,uint16 pa5,uint16 pa10,uint16 *pa11)
 {
 	PROCESS *ptemp;
 
 	ptemp=CREATE(PID_FADEPAL,single_pal_fader);
-	(LONG)ptemp->pa9=pa0;
-	(LONG)ptemp->pa8=pa5;
-	(LONG)ptemp->a10=pa10;
-	(WORD *)ptemp->a11=pa11;
+	(uint32)ptemp->pa9=pa0;
+	(uint32)ptemp->pa8=pa5;
+	(uint32)ptemp->a10=pa10;
+	(uint16 *)ptemp->a11=pa11;
 	return;
 }
 
@@ -211,19 +206,19 @@ void fade_this_pal(WORD pa0,WORD pa5,WORD pa10,WORD *pa11)
 ******************************************************************************/
 void single_pal_fader(void)
 {
-	WORD l;
+	uint16 l;
 	PALINFO *palptr;
 
-	l=(((LONG)current_proc->pa9)-GetClut(FORE_CLUT_START_X,FORE_CLUT_START_Y))>>CLUT_ID_SHIFT;
+	l=(((uint32)current_proc->pa9)-GetClut(FORE_CLUT_START_X,FORE_CLUT_START_Y))>>CLUT_ID_SHIFT;
 	if (l>=NUM_PALS) LOCKUP;
 	palptr=palram+l;
 
 	do
 	{
-		newfade((WORD *)(&(current_proc->Stack)),palptr->palid);
+		newfade((uint16 *)(&(current_proc->Stack)),palptr->palid);
 		palset_xfer(FORE_CLUT_START_X+((l%CLUT_FACTOR)<<CLUT_SHIFT_SIZE),
-FORE_CLUT_START_Y+(l/CLUT_FACTOR),(WORD *)(&(current_proc->Stack)));
-		process_sleep((LONG)current_proc->pa8);
+FORE_CLUT_START_Y+(l/CLUT_FACTOR),(uint16 *)(&(current_proc->Stack)));
+		process_sleep((uint32)current_proc->pa8);
 	}
 	while(GET_WORD(current_proc->a11)!=0xffff);
 
@@ -231,7 +226,7 @@ FORE_CLUT_START_Y+(l/CLUT_FACTOR),(WORD *)(&(current_proc->Stack)));
 }
 
 /******************************************************************************
- Function: void newfade(WORD *pa0,WORD *pa1)
+ Function: void newfade(uint16 *pa0,uint16 *pa1)
 
  By: David Schwartz
 
@@ -246,17 +241,17 @@ FORE_CLUT_START_Y+(l/CLUT_FACTOR),(WORD *)(&(current_proc->Stack)));
  Description: 	each color in palette will be mult by a2 then div by 128
 				apply the color mult and do one iteration on the pal
 ******************************************************************************/
-void newfade(WORD *pa0,WORD *pa1)
+void newfade(uint16 *pa0,uint16 *pa1)
 {
-	LONG ta14;
-	LONG ta3,ta5,ta7;
-	WORD high=0x000;
-	WORD ta2;
+	uint32 ta14;
+	uint32 ta3,ta5,ta7;
+	uint16 high=0x000;
+	uint16 ta2;
 
 	ta2=GET_WORD(current_proc->a11);
 
 	ta14=GET_LONG(pa1)++;					// # of entries
-	*((LONG *)pa0)=ta14;					// write count
+	*((uint32 *)pa0)=ta14;					// write count
 	pa0+=2;									// next dest
 
 	do
@@ -291,12 +286,12 @@ void newfade(WORD *pa0,WORD *pa1)
 
 		high=0x8000;
 
-		*pa0=(WORD)ta3;
+		*pa0=(uint16)ta3;
 		pa0++;
 	}
 	while(--ta14>0);
 
-	((WORD *)current_proc->a11)++;
+	((uint16 *)current_proc->a11)++;
 
 	return;
 }
@@ -343,23 +338,23 @@ void white_2_blax(void)
 	process_suicide();
 }
 
-void fadein_white(WORD **pa0)
+void fadein_white(uint16 **pa0)
 {
 	fader(pa0,fadein_white_tab);
 }
 
-void fadewhite(WORD **pa0)
+void fadewhite(uint16 **pa0)
 {
 	fader(pa0,fadewhite_tab);
 }
 
-void fadeout_mercy(WORD **pa0)
+void fadeout_mercy(uint16 **pa0)
 {
 	fader(pa0,fadeout_mercy_tab);
 }
 
 /******************************************************************************
- Function: void fast_fadeout_jsrp(WORD pa10)
+ Function: void fast_fadeout_jsrp(uint16 pa10)
 
  By: David Schwartz
 
@@ -371,12 +366,12 @@ void fadeout_mercy(WORD **pa0)
 
  Description:
 ******************************************************************************/
-void fast_fadeout_jsrp(WORD pa10)
+void fast_fadeout_jsrp(uint16 pa10)
 {
 	PROCESS *ptemp;
 
 	ptemp=CREATE(PID_FADE,skydown);
-	(LONG)ptemp->pa9=0x400;
+	(uint32)ptemp->pa9=0x400;
 	fade_all_fast();
 
 	fade_sleep_a0(pa10);
@@ -385,7 +380,7 @@ void fast_fadeout_jsrp(WORD pa10)
 }
 
 /******************************************************************************
- Function: void fadeout_jsrp(WORD pa10)
+ Function: void fadeout_jsrp(uint16 pa10)
 
  By: David Schwartz
 
@@ -397,7 +392,7 @@ void fast_fadeout_jsrp(WORD pa10)
 
  Description:
 ******************************************************************************/
-void fadeout_jsrp(WORD pa10)
+void fadeout_jsrp(uint16 pa10)
 {
 	fade_all_sky();
 	fade_sleep_a0(pa10);
@@ -405,7 +400,7 @@ void fadeout_jsrp(WORD pa10)
 }
 
 /******************************************************************************
- Function: void fast_fadein_jsrp(WORD pa10)
+ Function: void fast_fadein_jsrp(uint16 pa10)
 
  By: David Schwartz
 
@@ -417,13 +412,13 @@ void fadeout_jsrp(WORD pa10)
 
  Description:
 ******************************************************************************/
-void fast_fadein_jsrp(WORD pa10)
+void fast_fadein_jsrp(uint16 pa10)
 {
 	PROCESS *ptemp;
 
 	fadeblak(all_palettes);
 	ptemp=CREATE(PID_FADE,skyup);
-	(LONG)ptemp->pa9=0x400;
+	(uint32)ptemp->pa9=0x400;
 	ptemp->a10=irqskye;
 	process_sleep(5);					// allow time for process to die out
 
@@ -438,7 +433,7 @@ void fast_fadein_jsrp(WORD pa10)
 }
 
 /******************************************************************************
- Function: void fadein_jsrp(WORD pa10)
+ Function: void fadein_jsrp(uint16 pa10)
 
  By: David Schwartz
 
@@ -450,7 +445,7 @@ void fast_fadein_jsrp(WORD pa10)
 
  Description:
 ******************************************************************************/
-void fadein_jsrp(WORD pa10)
+void fadein_jsrp(uint16 pa10)
 {
 	PROCESS *ptemp;
 
@@ -461,7 +456,7 @@ void fadein_jsrp(WORD pa10)
 	fadein(all_palettes);				// fade in
 
 	ptemp=CREATE(PID_FADE,skyup);
-	(LONG)ptemp->pa9=0x800;
+	(uint32)ptemp->pa9=0x800;
 	ptemp->a10=irqskye;
 
 	process_sleep(2); //WIN95: PREVENT SCREEN FLASH (3) to work!!!!
@@ -474,7 +469,7 @@ void fadein_jsrp(WORD pa10)
 }
 
 /******************************************************************************
- Function: void fade_sleep_a0(WORD pa0)
+ Function: void fade_sleep_a0(uint16 pa0)
 
  By: David Schwartz
 
@@ -486,7 +481,7 @@ void fadein_jsrp(WORD pa10)
 
  Description: 	sleep after a fade has started
 ******************************************************************************/
-void fade_sleep_a0(WORD pa0)
+void fade_sleep_a0(uint16 pa0)
 {
 	if (pa0!=0)	//WIN95: ... just in case 
 		process_sleep(pa0);
@@ -616,7 +611,7 @@ void pause_undimmer(void)
 
 
 /******************************************************************************
- Function: void fadeblak(WORD **pa0)
+ Function: void fadeblak(uint16 **pa0)
 
  By: David Schwartz
 
@@ -628,7 +623,7 @@ void pause_undimmer(void)
 
  Description: 	fade all down to black
 ******************************************************************************/
-void fadeblak(WORD **pa0)
+void fadeblak(uint16 **pa0)
 {
 	fader(pa0,fadeblak_tab);
 
@@ -636,7 +631,7 @@ void fadeblak(WORD **pa0)
 }
 
 /******************************************************************************
- Function: void fadeins(WORD **pa0)
+ Function: void fadeins(uint16 **pa0)
 
  By: David Schwartz
 
@@ -648,7 +643,7 @@ void fadeblak(WORD **pa0)
 
  Description: 	slow version of fadein
 ******************************************************************************/
-void fadeins(WORD **pa0)
+void fadeins(uint16 **pa0)
 {
 	fader(pa0,fadeins_tab);
 
@@ -656,7 +651,7 @@ void fadeins(WORD **pa0)
 }
 
 /******************************************************************************
- Function: void fadein(WORD **pa0)
+ Function: void fadein(uint16 **pa0)
 
  By: David Schwartz
 
@@ -668,7 +663,7 @@ void fadeins(WORD **pa0)
 
  Description: 	fadein
 ******************************************************************************/
-void fadein(WORD **pa0)
+void fadein(uint16 **pa0)
 {
 	fader(pa0,fadein_tab);
 
@@ -676,7 +671,7 @@ void fadein(WORD **pa0)
 }
 
 /******************************************************************************
- Function: void join_in_fade1(WORD **pa0)
+ Function: void join_in_fade1(uint16 **pa0)
 
  By: David Schwartz
 
@@ -688,7 +683,7 @@ void fadein(WORD **pa0)
 
  Description: 	join in fade
 ******************************************************************************/
-void join_in_fade1(WORD **pa0)
+void join_in_fade1(uint16 **pa0)
 {
 	fader(pa0,join_in_tab1);
 
@@ -696,7 +691,7 @@ void join_in_fade1(WORD **pa0)
 }
 
 /******************************************************************************
- Function: void join_in_fade2(WORD **pa0)
+ Function: void join_in_fade2(uint16 **pa0)
 
  By: David Schwartz
 
@@ -708,7 +703,7 @@ void join_in_fade1(WORD **pa0)
 
  Description: 	join in fade 2
 ******************************************************************************/
-void join_in_fade2(WORD **pa0)
+void join_in_fade2(uint16 **pa0)
 {
 	fader(pa0,join_in_tab2);
 
@@ -776,7 +771,7 @@ void fadein_all_fast(void)
 }
 
 /******************************************************************************
- Function: void fadeout(WORD **pa0)
+ Function: void fadeout(uint16 **pa0)
 
  By: David Schwartz
 
@@ -790,7 +785,7 @@ void fadein_all_fast(void)
 ******************************************************************************/
 static void KludgePicFade(void);
 
-void fadeout(WORD **pa0)
+void fadeout(uint16 **pa0)
 {
 #if TODO_EMU
     PROCESS *ptemp;
@@ -800,14 +795,14 @@ void fadeout(WORD **pa0)
 	if(Emu.kludgeflags & KLUDGE_DRAWPIC)
 	{
 		ptemp = CREATE(PID_FADE,KludgePicFade);
-			(WORD *)(ptemp->a11)=fadeout_tab;
+			(uint16 *)(ptemp->a11)=fadeout_tab;
 	}
 #endif
 	return;
 }
 
 /******************************************************************************
- Function: void fader(WORD **pa0,WORD *pa11)
+ Function: void fader(uint16 **pa0,uint16 *pa11)
 
  By: David Schwartz
 
@@ -820,10 +815,10 @@ void fadeout(WORD **pa0)
 
  Description: 	the fader routine
 ******************************************************************************/
-void fader(WORD **pa0,WORD *pa11)
+void fader(uint16 **pa0,uint16 *pa11)
 {
 	short i;
-	WORD **ta7;
+	uint16 **ta7;
 	PROCESS *ptemp;
 
 	/* pallp, walk through all palettes and see */
@@ -846,9 +841,9 @@ void fader(WORD **pa0,WORD *pa11)
 
 			/* skfpalx */
 			ptemp=CREATE(PID_FADE,fadeproc);
-			(WORD *)(ptemp->pa8)=palram[i].palid;
-			(LONG)ptemp->pa9=i;
-			(WORD *)(ptemp->a11)=pa11;
+			(uint16 *)(ptemp->pa8)=palram[i].palid;
+			(uint32)ptemp->pa9=i;
+			(uint16 *)(ptemp->a11)=pa11;
 
 SKIPFADE:
 ;
@@ -876,17 +871,17 @@ SKIPFADE:
 ******************************************************************************/
 void fadeproc(void)
 {
-	WORD ta2;
-	WORD l;
+	uint16 ta2;
+	uint16 l;
 
-	l=(LONG)current_proc->pa9;
+	l=(uint32)current_proc->pa9;
 	/* fadeplp */
 	while ((ta2=GET_WORD(current_proc->a11)++)!=0xffff)
 	{
 		/* use bottom of stack for temp storage area for palettes */
 
-		fadepal((WORD *)(&(current_proc->Stack)),(WORD *)current_proc->pa8,ta2);
-		palset_xfer(FORE_CLUT_START_X+((l%CLUT_FACTOR)<<CLUT_SHIFT_SIZE),FORE_CLUT_START_Y+(l/CLUT_FACTOR),(WORD *)(&(current_proc->Stack)));
+		fadepal((uint16 *)(&(current_proc->Stack)),(uint16 *)current_proc->pa8,ta2);
+		palset_xfer(FORE_CLUT_START_X+((l%CLUT_FACTOR)<<CLUT_SHIFT_SIZE),FORE_CLUT_START_Y+(l/CLUT_FACTOR),(uint16 *)(&(current_proc->Stack)));
 		process_sleep(1);
 	}
 
@@ -898,7 +893,7 @@ static void KludgePicFade(void)
 // fade the palette on the kludgepic
 {
 #if TODO_EMU
-    WORD ta2;
+    uint16 ta2;
     KludgePic *pic;
 
 	while ((ta2=GET_WORD(current_proc->a11)++)!=0xffff)
@@ -917,7 +912,7 @@ static void KludgePicFade(void)
 	process_suicide();
 }
 /******************************************************************************
- Function: void fadepal(WORD *pa0,WORD *pa1,WORD pa2)
+ Function: void fadepal(uint16 *pa0,uint16 *pa1,uint16 pa2)
 
  By: David Schwartz
 
@@ -932,11 +927,11 @@ static void KludgePicFade(void)
  Description: 	each color in palette will be mult by a2 then div by 128
 				apply the color mult and do one iteration on the pal
 ******************************************************************************/
-void fadepal(WORD *pa0,WORD *pa1,WORD pa2)
+void fadepal(uint16 *pa0,uint16 *pa1,uint16 pa2)
 {
-	LONG ta14;
-	LONG ta3,ta5,ta7;
-	WORD high=0x000;
+	uint32 ta14;
+	uint32 ta3,ta5,ta7;
+	uint16 high=0x000;
 
 #ifdef FORCE_IGNORE_BAD_PALLETTES
 if ( pa0 == NULL || pa1 == NULL || pa2 == NULL )
@@ -944,7 +939,7 @@ if ( pa0 == NULL || pa1 == NULL || pa2 == NULL )
 #endif
 
 	ta14=GET_LONG(pa1)++;					// # of entries
-	*((LONG *)pa0)=ta14;					// write count
+	*((uint32 *)pa0)=ta14;					// write count
 	pa0+=2;									// next dest
 
 	do
@@ -972,7 +967,7 @@ if ( pa0 == NULL || pa1 == NULL || pa2 == NULL )
 		ta3|=high;					// 1st entry will be zero all others will have bit sets
 		high=0x8000;
 
-		*pa0=(WORD)ta3;
+		*pa0=(uint16)ta3;
 		pa0++;
 	}
 	while(--ta14>0);
@@ -995,17 +990,17 @@ if ( pa0 == NULL || pa1 == NULL || pa2 == NULL )
 ******************************************************************************/
 void skydown(void)
 {
-	long ta8;
-	WORD ta10=irqskye;
+	sint32 ta8;
+	uint16 ta10=irqskye;
 
 	ta8=0x10000;
 
 	/* skydown1 */
 	do
 	{
-		irqskye=xcolor(ta10,(LONG)ta8);
+		irqskye=xcolor(ta10,(uint32)ta8);
 		process_sleep(1);
-		ta8-=(long)current_proc->pa9;
+		ta8-=(sint32)current_proc->pa9;
 	}
 	while(ta8>0);
 
@@ -1028,14 +1023,14 @@ void skydown(void)
 ******************************************************************************/
 void skyup(void)
 {
-	long ta8=0;
+	sint32 ta8=0;
 
 	/* skup1 */
 	do
 	{
-		irqskye=xcolor((WORD)current_proc->a10,(LONG)ta8);
+		irqskye=xcolor((uint16)current_proc->a10,(uint32)ta8);
 		process_sleep(1);
-		ta8+=(long)current_proc->pa9;
+		ta8+=(sint32)current_proc->pa9;
 	}
 	while(ta8<0x10000);
 
@@ -1043,7 +1038,7 @@ void skyup(void)
 }
 
 /******************************************************************************
- Function: WORD xcolor(WORD pa0,LONG pa1)
+ Function: uint16 xcolor(uint16 pa0,uint32 pa1)
 
  By: David Schwartz
 
@@ -1056,18 +1051,18 @@ void skyup(void)
 
  Description: 	fade up the sky color and die
 ******************************************************************************/
-WORD xcolor(WORD pa0,LONG pa1)
+uint16 xcolor(uint16 pa0,uint32 pa1)
 {
-	LONG ta3;
-	WORD ta4=0;
+	uint32 ta3;
+	uint16 ta4=0;
 
 	ta4=(((pa0 & 0x1f) * pa1) & 0x1f0000);		// red
 
 	ta3=(((pa0 & 0x3e0) * pa1) & 0x1f0000)>>11;		// green
-	ta4|=(WORD)ta3;
+	ta4|=(uint16)ta3;
 
 	ta3=(((pa0 & 0x7c00) * pa1) & 0x1f0000)>>6;		// blue
-	ta4|=(WORD)ta3;
+	ta4|=(uint16)ta3;
 
 	return(ta4);
 }

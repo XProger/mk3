@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkpal.h"
@@ -40,7 +35,7 @@ void init_paltrans_queue(void)
 }
 
 /******************************************************************************
- Function: WORD findpal(WORD *pal_id)
+ Function: uint16 findpal(uint16 *pal_id)
 
  By: David Schwartz
 
@@ -53,9 +48,9 @@ void init_paltrans_queue(void)
 
  Description:	find the color map # to which the given palette is assigned
 ******************************************************************************/
-WORD findpal(WORD *pal_id)
+uint16 findpal(uint16 *pal_id)
 {
-	WORD l;
+	uint16 l;
 
 	for (l=0;l<NUM_PALS;l++)
 		if (palram[l].palid==pal_id)
@@ -156,7 +151,7 @@ void clear_back_pal(void)
 }
 
 /******************************************************************************
- Function: void palset_xfer(WORD,WORD,WORD *)
+ Function: void palset_xfer(uint16,uint16,uint16 *)
 
  By: David Schwartz
 
@@ -170,7 +165,7 @@ void clear_back_pal(void)
 
  Description:	add a palette transfer to queue
 ******************************************************************************/
-void palset_xfer(WORD cx,WORD cy,WORD *clut)
+void palset_xfer(uint16 cx,uint16 cy,uint16 *clut)
 {
 	paltrans_end->csx=cx;
 	paltrans_end->csy=cy;
@@ -186,7 +181,7 @@ void palset_xfer(WORD cx,WORD cy,WORD *clut)
 }
 
 /******************************************************************************
- Function: WORD get_fore_pal(WORD *pal_id)
+ Function: uint16 get_fore_pal(uint16 *pal_id)
 
  By: David Schwartz
 
@@ -198,11 +193,11 @@ void palset_xfer(WORD cx,WORD cy,WORD *clut)
 
  Description:	allocate a palette for the incoming CLUT (FOREGROUNDS)
 ******************************************************************************/
-WORD get_fore_pal(WORD *pal_id)
+uint16 get_fore_pal(uint16 *pal_id)
 {
 	PALINFO *palptr;
 	short l=0;
-	WORD cx,cy;
+	uint16 cx,cy;
 
     FIX_ADDR_PSX(pal_id);
 
@@ -260,7 +255,7 @@ WORD get_fore_pal(WORD *pal_id)
 }
 
 /******************************************************************************
- Function: WORD get_back_pal(WORD *pal_id)
+ Function: uint16 get_back_pal(uint16 *pal_id)
 
  By: David Schwartz
 
@@ -272,13 +267,13 @@ WORD get_fore_pal(WORD *pal_id)
 
  Description:	allocate a palette for the incoming CLUT (BACKGROUNDS)
 ******************************************************************************/
-WORD get_back_pal(WORD *pal_id)
+uint16 get_back_pal(uint16 *pal_id)
 {
 	PALINFO *palptr;
-	WORD l=0;
-	WORD cx,cy;
+	uint16 l=0;
+	uint16 cx,cy;
 
-    ASSERT(((LONG)pal_id & 0x80000000) == 0);
+    ASSERT(((uint32)pal_id & 0x80000000) == 0);
 
 	palptr=palram;
 
@@ -332,7 +327,7 @@ WORD get_back_pal(WORD *pal_id)
 }
 
 /******************************************************************************
- Function: void free_pal(WORD clut_id)
+ Function: void free_pal(uint16 clut_id)
 
  By: David Schwartz
 
@@ -344,7 +339,7 @@ WORD get_back_pal(WORD *pal_id)
 
  Description:	free a palette
 ******************************************************************************/
-void free_pal(WORD clut_id)
+void free_pal(uint16 clut_id)
 {
 	short l;
 	PALINFO *palptr;
@@ -376,7 +371,7 @@ void free_pal(WORD clut_id)
 }
 
 /******************************************************************************
- Function: void unget_pal(WORD clut_id)
+ Function: void unget_pal(uint16 clut_id)
 
  By: David Schwartz
 
@@ -388,7 +383,7 @@ void free_pal(WORD clut_id)
 
  Description:	clears out a palettes allocation count
 ******************************************************************************/
-void unget_pal(WORD clut_id)
+void unget_pal(uint16 clut_id)
 {
 	short l;
 	PALINFO *palptr;
@@ -415,7 +410,7 @@ void unget_pal(WORD clut_id)
 }
 
 /******************************************************************************
- Function: void blow_pal(WORD *pal_id)
+ Function: void blow_pal(uint16 *pal_id)
 
  By: David Schwartz
 
@@ -427,7 +422,7 @@ void unget_pal(WORD clut_id)
 
  Description:	zero out the address and color count of a palette map entry
 ******************************************************************************/
-void blow_pal(WORD *pal_id)
+void blow_pal(uint16 *pal_id)
 {
 	short l=0;
 	PALINFO *palptr=palram;
@@ -467,16 +462,16 @@ void blow_pal(WORD *pal_id)
  Description:	transfers all palettes in queue
 ******************************************************************************/
 
-void LoadMk3Palette(u_short *srcpal,int nelem, int x,int y);
+void LoadMk3Palette(uint16 *srcpal,int nelem, int x,int y);
 
 void transfer_palettes(void)
 {
 	while (paltrans_start != paltrans_end)
 	{
-		if(((u_short)(paltrans_start->count)) > 256)
+		if(((uint16)(paltrans_start->count)) > 256)
 			continue;
 
-		LoadMk3Palette((u_short *)paltrans_start->csrc,paltrans_start->count,
+		LoadMk3Palette((uint16 *)paltrans_start->csrc,paltrans_start->count,
 					   paltrans_start->csx, paltrans_start->csy );
 
 		if ((++paltrans_start)==(paltrans_queue+PALQ_MAX_ENTRY))		/* wrap ptr if needed */

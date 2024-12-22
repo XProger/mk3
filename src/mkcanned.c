@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -95,16 +90,16 @@ void finish_him(void)
 
 	if (current_proc->procid==PID_P1)
 	{
-		(WORD)current_proc->a0=p1_matchw;
-		(WORD)current_proc->a1=p2_matchw;
+		(uint16)current_proc->a0=p1_matchw;
+		(uint16)current_proc->a1=p2_matchw;
 	}
 	else
 	{
-		(WORD)current_proc->a0=p2_matchw;
-		(WORD)current_proc->a1=p1_matchw;
+		(uint16)current_proc->a0=p2_matchw;
+		(uint16)current_proc->a1=p1_matchw;
 	}
 
-	if (((WORD)current_proc->a0) < ((WORD)current_proc->a1))
+	if (((uint16)current_proc->a0) < ((uint16)current_proc->a1))
 	{
 		dizzy_dude();					// more wins for me ?, no --> dizzy
 	}
@@ -257,7 +252,7 @@ void endurance_trans(void)
 }
 
 /******************************************************************************
- Function: void plwins(WORD pid)
+ Function: void plwins(uint16 pid)
 
  By: David Schwartz
 
@@ -269,7 +264,7 @@ void endurance_trans(void)
 
  Description:	perform victory
 ******************************************************************************/
-void plwins(WORD pid)
+void plwins(uint16 pid)
 {
 	if (current_proc->procid!=pid) 			// am i the winner
 	{
@@ -409,7 +404,7 @@ void victory_animation(void)
 			/* LIAV6 */
 			while(1)
 			{
-				obj->ograv.pos=(long)current_proc->a10=SCY(0x2000);			// head down
+				obj->ograv.pos=(sint32)current_proc->a10=SCY(0x2000);			// head down
 
 				/* LIAV3 */
 				do
@@ -421,8 +416,8 @@ void victory_animation(void)
 				process_sleep(0x0d);
 
 				/* power up */
-				(long)current_proc->a10=-(long)current_proc->a10;
-				obj->ograv.pos=(long)current_proc->a10;			// head down
+				(sint32)current_proc->a10=-(sint32)current_proc->a10;
+				obj->ograv.pos=(sint32)current_proc->a10;			// head down
 
 				/* LIAV7 */
 				do
@@ -457,7 +452,7 @@ void victory_animation(void)
 }
 
 /******************************************************************************
- Function: void mframew_2x(WORD anispeed,WORD pause)
+ Function: void mframew_2x(uint16 anispeed,uint16 pause)
 
  By: David Schwartz
 
@@ -470,7 +465,7 @@ void victory_animation(void)
 
  Description:	animate through a list of multipart frames twice
 ******************************************************************************/
-void mframew_2x(WORD anispeed,WORD pause)
+void mframew_2x(uint16 anispeed,uint16 pause)
 {
 	mframew(anispeed);
 

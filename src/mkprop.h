@@ -49,7 +49,7 @@
 /*
  *	PROTOTYPES 
  */
-void do_body_propell(WORD);
+void do_body_propell(uint16);
 void new_float_ani(void);
 void prop_jax_dash_punch(void);
 void dash_hit(OBJECT *);
@@ -74,7 +74,7 @@ void icharge_hit(OBJECT *);
 void prop_do_sz_decoy(void);
 void decoy_proc(void);
 void shake_collision_check(short);
-WORD decoy_collision_check(void);
+uint16 decoy_collision_check(void);
 void decoy9(void);
 
 void prop_do_tele_explode(void);
@@ -95,7 +95,7 @@ void settle_down(OBJECT *);
 void flight_move_ani(OBJECT *);
 void accelerate_x(OBJECT *,long);
 void hover_sleep_1(OBJECT *);
-void set_float_ani(WORD);
+void set_float_ani(uint16);
 void hover_land(OBJECT *);
 
 void prop_do_sonya_square_wave(void);
@@ -105,7 +105,7 @@ void slide_is_over(OBJECT *obj);
 
 void prop_do_sg_quake(void);
 void prop_do_sg_pounce(void);
-void pounce_jsrp(long pa0,FUNC pa11);
+void pounce_jsrp(sint32 pa0,FUNC pa11);
 void blur_catchup(OBJECT *obj);
 void pounce_scan(void);
 void pounce_adjust_him(void);

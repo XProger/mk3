@@ -42,8 +42,8 @@ typedef struct mugs
 	OIMGTBL *m_mug;				// ptr to mug info for character
 	short m_xpos;				// x pos of mug
 	short m_ypos;				// y pos of mug
-	WORD m_char;				// char id of character
-	WORD m_pad;					// padding
+	uint16 m_char;				// char id of character
+	uint16 m_pad;					// padding
 } MUGS;
 
 
@@ -56,39 +56,39 @@ typedef struct mugs
 /*
  *	RAM
  */
-__EXTERN__ volatile WORD f_fighter_load;				/* set when fighter data is loaded */
-__EXTERN__ WORD f_speech;						/* fix double repeat name bug (1=p1 spoken, 2=p2 spoken) */
+__EXTERN__ volatile uint16 f_fighter_load;				/* set when fighter data is loaded */
+__EXTERN__ uint16 f_speech;						/* fix double repeat name bug (1=p1 spoken, 2=p2 spoken) */
 
 /*
  *	PROTOTYPES
  */
-void join_in_during_psel(WORD *);
+void join_in_during_psel(uint16 *);
 void player_select(void);
 void player_joinin(void);
 void psel6(void);
 void create_cursor_procs(void);
-void force_psel_choice(WORD);
+void force_psel_choice(uint16);
 void box_flip_proc(void);
 void p1_select(void);
 void p2_select(void);
 void cmove9(void);
-void curs3(WORD);
-WORD is_move_legal(WORD *);
-void new_cursor_calla(WORD *,short,short);
+void curs3(uint16);
+uint16 is_move_legal(uint16 *);
+void new_cursor_calla(uint16 *,short,short);
 #define new_cursor_position(_tbl,_xoff,_yoff) new_cursor_calla(_tbl,_xoff,_yoff)
-WORD a0_ochar_to_position(WORD ochar);
+uint16 a0_ochar_to_position(uint16 ochar);
 void show_credits(void);
 
 void print_credits(void);
 void psel_drone_1(void);
 void psel_drone_2(void);
-void psd4(WORD);
+void psd4(uint16);
 void select_speech(void);
-void cursor_sound(WORD p1_snd,WORD p2_snd);
+void cursor_sound(uint16 p1_snd,uint16 p2_snd);
 void flash_sleep(void *);
 
 void auto_player_select(void);
-void new_auto_position(WORD *pa2,short pa3,short pa4);
+void new_auto_position(uint16 *pa2,short pa3,short pa4);
 
 void position_badge(void);
 void badge_spinner(void);

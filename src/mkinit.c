@@ -15,12 +15,6 @@ void psxcd_loop_callback();
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-//#include <libgs.h>
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -52,13 +46,13 @@ void psxcd_loop_callback();
 
 #include <windows.h>
 
-extern WORD f_white;
-WORD loading_pal;
-extern WORD LOADING_P[];
+extern uint16 f_white;
+uint16 loading_pal;
+extern uint16 LOADING_P[];
 extern FNTSETUP pf_15point_soff[];
 typedef struct
 {
-	WORD pid;									/* process id */
+	uint16 pid;									/* process id */
 	JUMPTBL proc_func;							/* function to excute */
 } SWTAB;
 
@@ -134,8 +128,8 @@ static SWTAB swtab[64] =
 #if CHECKSUM
 extern ADDRESS *check_start;
 extern ADDRESS *check_end;
-LONG checkinit;
-LONG checkcur;
+uint32 checkinit;
+uint32 checkcur;
 ADDRESS checksum(void)
 {
 	ADDRESS value=0;
@@ -153,8 +147,8 @@ ADDRESS checksum(void)
 #endif
 
 extern void floor_code_setup(void);
-WORD primmax=0;
-extern WORD watchdog;
+uint16 primmax=0;
+extern uint16 watchdog;
 
 //********************
 HWND hWnd;
@@ -382,13 +376,13 @@ void sound_fill(void)
 
 typedef struct _XINPUT_GAMEPAD
 {
-    WORD wButtons;
-    BYTE bLeftTrigger;
-    BYTE bRightTrigger;
-    SHORT sThumbLX;
-    SHORT sThumbLY;
-    SHORT sThumbRX;
-    SHORT sThumbRY;
+    uint16 wButtons;
+    uint8 bLeftTrigger;
+    uint8 bRightTrigger;
+    sint16 sThumbLX;
+    sint16 sThumbLY;
+    sint16 sThumbRX;
+    sint16 sThumbRY;
 } XINPUT_GAMEPAD;
 
 typedef struct _XINPUT_STATE
@@ -399,8 +393,8 @@ typedef struct _XINPUT_STATE
 
 typedef struct _XINPUT_VIBRATION
 {
-    WORD wLeftMotorSpeed;
-    WORD wRightMotorSpeed;
+    uint16 wLeftMotorSpeed;
+    uint16 wRightMotorSpeed;
 } XINPUT_VIBRATION;
 
 #define XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE 7849
@@ -505,7 +499,7 @@ void input_update(void)
 
 void app_messages(void);
 
-LONG PadRead(LONG pad)
+uint32 PadRead(uint32 pad)
 {
     app_messages();
     input_update();
@@ -523,7 +517,7 @@ sint32 wnd_height = WND_HEIGHT;
 
 uint32 SCREEN[BUFFER_WIDTH * BUFFER_HEIGHT];
 
-LRESULT CALLBACK app_proc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
+LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
 {
     switch (msg)
     {
@@ -680,8 +674,8 @@ int Win95_timeGetTime(void)
 ******************************************************************************/
 int main(void)
 {
-	WORD swindex;
-	WORD swpid;
+	uint16 swindex;
+	uint16 swpid;
 	FUNC swproc_func;
 	FUNC disp_func;
 	ADDRESS *display_list;
@@ -825,7 +819,7 @@ int main(void)
 
 //#ifdef MK_EJBBUG
 //		if (current_proc->plink != NULL)
-//			while (TRUE);
+//			while (1);
 //#endif /* MK_EJBBUG */
 
 		/* do sound update */
@@ -921,14 +915,14 @@ int main(void)
 
 			while ((display_list=(*((ADDRESS **)dlists_ptr)++)) != 0)
 			{
-				if ((long)display_list==-1)
+				if ((sint32)display_list==-1)
 				{
 					disp_func=(FUNC)GET_LONG(dlists_ptr)++;			// get func to execute
 					disp_func();
 				}
 				else
 				{
-					disp_world.u.xpos=*((WORD *)(GET_LONG(dlists_ptr)++));
+					disp_world.u.xpos=*((uint16 *)(GET_LONG(dlists_ptr)++));
 
 					display_object_lists(&disp_world,(OBJECT *)display_list);
 				}
@@ -1014,7 +1008,7 @@ int main(void)
 		{                                                                                                                                           
 			if ( abs((int)(time - frametime)) < 69 )                                                                                             
 			{                                                                                                                                       
-				skip_frame = TRUE;                                                                                                                  
+				skip_frame = 1;                                                                                                                  
 				skip_cnt++;                                                                                                                         
 		                                                                                                                                            
 				//**** debuging only                                                                                                                
@@ -1039,7 +1033,7 @@ int main(void)
                 app_messages();
 			}                                                                                                                                       
 		}                                                                                                                                           
-		skip_frame = FALSE;                                                                                                                         
+		skip_frame = 0;                                                                                                                         
 		
 		PutDrawEnv(&cdb->draw); 		/* update drawing environment */
 		PutDispEnv(&cdb->disp); 		/* update display environment */
@@ -1086,7 +1080,7 @@ Win95End:
 }
 
 /******************************************************************************
- Function: void update_bar(WORD *bar,WORD *bar_view,WORD *bram,WORD type)
+ Function: void update_bar(uint16 *bar,uint16 *bar_view,uint16 *bram,uint16 type)
 
  By: David Schwartz
 
@@ -1101,7 +1095,7 @@ Win95End:
 
  Description:	update player's strength bar
 ******************************************************************************/
-void update_bar_common(WORD *bar,WORD *bar_view,WORD *bram,WORD type)
+void update_bar_common(uint16 *bar,uint16 *bar_view,uint16 *bram,uint16 type)
 {
 	if ( f_pause>=PAUSE_OFF )
 		return;
@@ -1197,7 +1191,7 @@ void main_init(void)
 
 //WIN95: Generate a random seed 
 {
-	long time = Win95_timeGetTime();
+	sint32 time = Win95_timeGetTime();
 randomize((short)time,(short)time>>16);
 //randomize(1,1);
 }
@@ -1294,7 +1288,7 @@ void dipinit(void)
 ******************************************************************************/
 void wipeout(void)
 {
-	WORD pa0;
+	uint16 pa0;
 
 	coinflag=on_hstd=0;
 
@@ -1647,7 +1641,7 @@ void p_colbox(void)
 	process_suicide();
 }
 
-WORD *last_switch_ram[]=
+uint16 *last_switch_ram[]=
 {
 	l_hp,c_hp,			// 0
 	l_lp,c_lp,	   		// 1
@@ -1668,10 +1662,10 @@ WORD *last_switch_ram[]=
 
  Date: Aug 8, 1994
 
- Parameters: WORD swoffset - switch offset (0-8) (a0)
-			 LONG *b_queue - array button queue to queue switch offset (a1)
-			 WORD poffset - player offset (0-1) (a2)
-			 WORD swtype - open/close (0/1) (a3)
+ Parameters: uint16 swoffset - switch offset (0-8) (a0)
+			 uint32 *b_queue - array button queue to queue switch offset (a1)
+			 uint16 poffset - player offset (0-1) (a2)
+			 uint16 swtype - open/close (0/1) (a3)
 
  Returns: process will terminate in suicide
 
@@ -1681,10 +1675,10 @@ WORD *last_switch_ram[]=
 				3)	compute jump of switch address and jump
 				4)	if returns then commit suicide
 ******************************************************************************/
-void queue_and_jump(WORD swoffset,LONG *b_queue,WORD poffset,WORD swtype)
+void queue_and_jump(uint16 swoffset,uint32 *b_queue,uint16 poffset,uint16 swtype)
 {
 	PROCESS *ptemp;
-	WORD *pbutton;
+	uint16 *pbutton;
 	JUMPTBL *sw_ptr;
 
 	/* check if player active otherwise ignore input */
@@ -1781,25 +1775,25 @@ void queue_and_jump(WORD swoffset,LONG *b_queue,WORD poffset,WORD swtype)
 }
 
 /******************************************************************************
- Function: switch_queue(WORD swoffset,LONG *bqueue)
+ Function: switch_queue(uint16 swoffset,uint32 *bqueue)
 
  By: David Schwartz
 
  Date: Aug 8, 1994
 
- Parameters: WORD swoffset - switch offset (0-8)
-			 LONG b_queue - array button queue to queue switch offset
+ Parameters: uint16 swoffset - switch offset (0-8)
+			 uint32 b_queue - array button queue to queue switch offset
 
  Returns: NONE
 
  Description:	adds a switch entry to the current queue
 ******************************************************************************/
-void switch_queue(WORD swoffset,LONG *b_queue)
+void switch_queue(uint16 swoffset,uint32 *b_queue)
 {
-	LONG	index;
+	uint32	index;
 
 	index=b_queue[0];								/* next entry */
-	b_queue[index++]=(LONG)((swoffset<<16)|tick);	/* stuff info, [switch,time] */
+	b_queue[index++]=(uint32)((swoffset<<16)|tick);	/* stuff info, [switch,time] */
 
 	if (index>=SQS+1) index=1;						/* update index, if end set to start */
 	b_queue[0]=index;
@@ -1833,7 +1827,7 @@ void shadow_p1p2(void)
 }
 
 /******************************************************************************
- Function: void pdie2(WORD pb0,WORD pb1,WORD pa3)
+ Function: void pdie2(uint16 pb0,uint16 pb1,uint16 pa3)
 
  By: David Schwartz
 
@@ -1847,9 +1841,9 @@ void shadow_p1p2(void)
 
  Description:	routine to die if the player who hit the button is not in game
 ******************************************************************************/
-void pdie2(WORD pb0,WORD pb1,WORD pa3,WORD swoffset)
+void pdie2(uint16 pb0,uint16 pb1,uint16 pa3,uint16 swoffset)
 {
-	WORD *pbutton;
+	uint16 *pbutton;
 
 	if (gstate==GS_UNLOCK_SMOKE)
 		goto VS_SCREEN_BUTTON;

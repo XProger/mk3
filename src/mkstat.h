@@ -47,7 +47,7 @@
 /*
  *	PROTOTYPES 
  */
-void do_stationary(WORD pa0);
+void do_stationary(uint16 pa0);
 void stat_do_babality(void);
 void baby_start_pause(void);
 void turn_into_a_baby(void); 
@@ -60,13 +60,13 @@ void stat_do_duck_kickh(void);
 void stat_do_duck_kickl(void);
 void stat_do_uppercut(void);
 void stat_do_lo_kick(void);
-void kick2(WORD anispeed,WORD actnum,WORD anioff,WORD stkoff);
+void kick2(uint16 anispeed,uint16 actnum,uint16 anioff,uint16 stkoff);
 void stat_do_hi_kick(void);
 
 void stat_do_kano_swipe(void);
 
 void stat_do_leg_throw(void);
-void post_leg_sleep(WORD sleeptime);
+void post_leg_sleep(uint16 sleeptime);
 void r_leg_slammed(void);
 
 void stat_do_inviso(void);
@@ -94,13 +94,13 @@ void scream_wave(void);
 
 void stat_do_fast_axe_up(void);
 void stat_do_axe_up(void);
-void axeup3(WORD pa9hi,WORD pa9lo,WORD pa11);
+void axeup3(uint16 pa9hi,uint16 pa9lo,uint16 pa11);
 
 void stat_do_reflect(void);
 
-void xfer_him_to_a10_r(WORD offset);
+void xfer_him_to_a10_r(uint16 offset);
 
-void retract_strike_act(WORD actnum,WORD sleeptime);
+void retract_strike_act(uint16 actnum,uint16 sleeptime);
 
 /*
  *	MACROS

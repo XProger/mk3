@@ -59,7 +59,7 @@ pheap_loadaddr	dw	group(main_ovl)
 
 *********************/
 #include "loadaddr.h"
-#include "mksony.h"
+#include "system.h"
 
 //WIN95: Used only by check sum
 //void*check_start;
@@ -71,8 +71,8 @@ pheap_loadaddr	dw	group(main_ovl)
 int pheap_beginmark = 0xFFFFFFFF;
 #endif
 
-unsigned char player_heap[PLAYER_HEAP_SIZE];
-unsigned char level_heap[96 * 1024];
+uint8 player_heap[PLAYER_HEAP_SIZE];
+uint8 level_heap[96 * 1024];
 
 #ifndef BLOCK_MEMOVERFLOW_CHECK
 int pheap_endmark   = 0xFFFFFFFF;

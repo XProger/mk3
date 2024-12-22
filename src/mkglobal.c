@@ -12,11 +12,6 @@
 
 
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkinit.h"

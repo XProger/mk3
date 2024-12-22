@@ -59,7 +59,7 @@
 typedef struct r_rocket { 
 	FUNC r_routine;
 	short r_grav;
-	WORD r_accelcnt;
+	uint16 r_accelcnt;
 } RROCKET;
 
 /* 
@@ -76,11 +76,11 @@ void mot_zap_call(void);
 void do_proj_smoke_spear(void);
 void spear_proc(void);
 void spear_blocked(void);
-void stuff_rope_flag(WORD pa0);
+void stuff_rope_flag(uint16 pa0);
 void do_rope_pull(void);
 void lineup_rope_with_him(void);
 void double_shaker(short pa1);
-void set_rope_clip(LONG); 
+void set_rope_clip(uint32); 
 void tugged_in_by_spear(void);
 
 
@@ -113,7 +113,7 @@ void do_lk_zap_air(void);
 void do_proj_lk_zap_lo(void);
 void do_proj_lk_zap_hi(void);
 void lk_zap_entry(void);
-WORD lk_prezap(short pa1x,short pa1y,short pa2x,short pa2y);
+uint16 lk_prezap(short pa1x,short pa1y,short pa2x,short pa2y);
 void make_dragon_explode(void);
 void lk_zap_proc(void);
 void lk_prezap_hit(void);
@@ -122,8 +122,8 @@ void lk_prezap_hit(void);
 void do_proj_st_zap1(void);
 void do_proj_st_zap2(void);
 void do_proj_st_zap3(void);
-void stz1(WORD pa1,WORD pa11);
-void st_zap_jsrp(WORD pa10);
+void stz1(uint16 pa1,uint16 pa11);
+void st_zap_jsrp(uint16 pa10);
 void skull_proc(void);
 
 void do_proj_summon(void);
@@ -153,7 +153,7 @@ void do_proj_lia_anglez(void);
 void angle_zap_proc(void);
 void angle_zap_call(void);
 void angle_zap_explode(OBJECT *);
-void angle_zap_jsrp(OBJECT *,WORD);
+void angle_zap_jsrp(OBJECT *,uint16);
 void angle_zap_hit(OBJECT *obj);
 
 void do_proj_sw_zap(void);
@@ -189,11 +189,11 @@ void do_proj_robo_bomb_mid(void);
 void bomb3(FUNC pa11);
 void robo_bomb_mid(void);
 void robo_bomb_full(void);
-void rbomb4(long pa0);
-long get_bomb_vel(void);
+void rbomb4(sint32 pa0);
+sint32 get_bomb_vel(void);
 
 void robo_bomb_proc(void);
-void bomb_gravity2(OBJECT *obj,long vel);
+void bomb_gravity2(OBJECT *obj,sint32 vel);
 void bomb_gravity(OBJECT *obj);
 void bgrav9(OBJECT *);
 
@@ -204,7 +204,7 @@ void rzap3(FUNC);
 
 void rocket2_proc(void);
 void rocket_hunt(void);
-void rocket_smoke(WORD);
+void rocket_smoke(uint16);
 void rr_up(void);
 void rr_down(void);
 void rr_nothing(void);
@@ -212,32 +212,32 @@ void update_target(void);
 void rocket_explode(OBJECT *);
 void rocket_explode_fx(OBJECT *);
 void delete_target_obj(void);
-WORD point_rocket(OBJECT *);
+uint16 point_rocket(OBJECT *);
 
 void rocket1_proc(void);
 void rocket1_flight_call(void);
 
-void do_zap(WORD);
+void do_zap(uint16);
 OBJECT *get_proj_obj_m(OBJECT *);
-void tell_world_stk(WORD pa0);
+void tell_world_stk(uint16 pa0);
 void setup_proj_obj(OBJECT *);
 void i_am_a_sitting_duck(void);
-void set_proj_vel(OBJECT *,long,WORD);
+void set_proj_vel(OBJECT *,sint32,uint16);
 void delete_proj_and_die(OBJECT *);
-void zap_init(WORD,WORD,WORD,OBJECT *);
-void do_proj_sitting_duck(WORD);
+void zap_init(uint16,uint16,uint16,OBJECT *);
+void do_proj_sitting_duck(uint16);
 PROCESS *create_proj_proc(FUNC);
-WORD projectile_flight_call(OBJECT *,WORD);
+uint16 projectile_flight_call(OBJECT *,uint16);
 void projectile_reflect(OBJECT *);
 void benedict_arnold_projectile(OBJECT *);
-WORD proj_strike_check(OBJECT *,WORD);
-WORD proj_onscreen_test(OBJECT *);
+uint16 proj_strike_check(OBJECT *,uint16);
+uint16 proj_onscreen_test(OBJECT *);
 short get_frontmost_point(OBJECT *);
 void hit_proj_lineup_x(OBJECT *,short);
 void hit_proj_lineup_xy(OBJECT *,short,short);
-WORD is_he_motaro(void);
-WORD q_his_react_flag_set(void);
-WORD local_strike_check_box(WORD stk,short pa0x,short pa0y,short pa1x,short pa1y);
+uint16 is_he_motaro(void);
+uint16 q_his_react_flag_set(void);
+uint16 local_strike_check_box(uint16 stk,short pa0x,short pa0y,short pa1x,short pa1y);
 
 /*
  *	MACROS

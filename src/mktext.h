@@ -63,25 +63,25 @@
 /* font tpage info */
 typedef struct fnttpage
 {
-	BYTE u0,v0;						// offset within tpage (u0 even)
-	BYTE w,h;						// width & height of character
+	uint8 u0,v0;						// offset within tpage (u0 even)
+	uint8 w,h;						// width & height of character
 } FNTTPAGE;
 
 typedef struct fntlookup
 {
-	WORD f_tpage;					// base tpage for font
+	uint16 f_tpage;					// base tpage for font
 	FNTTPAGE *f_ptr;				// ptr to font info
 } FNTLOOKUP;
 
 typedef struct fnt_setup
 {
-	WORD fnt_num;					// fnt number (a11)
-	WORD fnt_spacing;				// fnt spacing (a10)
+	uint16 fnt_num;					// fnt number (a11)
+	uint16 fnt_spacing;				// fnt spacing (a10)
 	short fnt_posx;					// fnt position x (a9)
 	short fnt_posy;					// fnt position y (a9)
-	WORD *fnt_pal;					// fnt palette/color (a5)
-	WORD fnt_routine;				// fnt routine index to execute (a1)
-	WORD fnt_sleep;					// fnt sleep (a0)
+	uint16 *fnt_pal;					// fnt palette/color (a5)
+	uint16 fnt_routine;				// fnt routine index to execute (a1)
+	uint16 fnt_sleep;					// fnt sleep (a0)
 } FNTSETUP;
 
 /*
@@ -90,8 +90,8 @@ typedef struct fnt_setup
 __EXTERN__ FNTSETUP fnt_state;		// current fnt state
 //__EXTERN__ char fnt_buffer[256];	// buffer to draw from for fnt
 #define fnt_buffer ((char*)idcomp_ptr)	// use decompress buffer as temp work area
-__EXTERN__ WORD string_underline;	// clear out underling
-__EXTERN__ WORD string_shadow;		// shadow string
+__EXTERN__ uint16 string_underline;	// clear out underling
+__EXTERN__ uint16 string_shadow;		// shadow string
 __EXTERN__ XYTYPE fnt_spacing;		// fnt spacing sizing info (a6)
 
 
@@ -110,7 +110,7 @@ typedef int hString;
 hString p15_centered(char *pa8,short pa9x,short pa9y);
 hString p15_centered_soff(char *pa8,short pa9x,short pa9y);
 hString p7_centered(char *pa8,short pa9x,short pa9y);
-hString p7_centered_soff(char *pa8,short pa9x,short pa9y,WORD *pal);
+hString p7_centered_soff(char *pa8,short pa9x,short pa9y,uint16 *pal);
 hString pds_centered_soff(char *pa8,short pa9x,short pa9y);
 hString pds_centered(char *pa8,short pa9x,short pa9y);
 hString pds_right(char *pa8,short pa9x,short pa9y);
@@ -119,13 +119,13 @@ hString pds_left(char *pa8,short pa9x,short pa9y);
 
 void setup_text_fonts(void);
 void lm_printf(FNTSETUP *);
-void lm_printf_p1(FNTSETUP *fnt_info,WORD parm1);
-void printf_p1(char *msg,WORD parm1);
+void lm_printf_p1(FNTSETUP *fnt_info,uint16 parm1);
+void printf_p1(char *msg,uint16 parm1);
 void printf_s1(char *msg,char *parm1);
 hString mk_printf(char *);			// equiv to printf in arcade game
 hString stringer(void);
 void spacing(void);
-void justify(WORD);
+void justify(uint16);
 short strnglen(void);
 void copy_obj(OBJECT *,OBJECT *);
 

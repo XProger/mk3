@@ -11,11 +11,6 @@ extern int f_block_flip;
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkgame.h"
@@ -109,7 +104,7 @@ extern void *TXT_WARRIOR[];
 /*******************************************************************************
  MAP ROM TABLES
 *******************************************************************************/
-WORD map_1[]=
+uint16 map_1[]=
 {
 	FT_JAX,
 	FT_TUSK,
@@ -148,7 +143,7 @@ WORD map_1[]=
 	SP_END
 };
 
-WORD map_2[]=
+uint16 map_2[]=
 {
 	FT_SONYA,
 	FT_JAX,
@@ -187,7 +182,7 @@ WORD map_2[]=
 	SP_END
 };
 
-WORD map_3[]=
+uint16 map_3[]=
 {
 	FT_INDIAN,
 	FT_TUSK,
@@ -226,7 +221,7 @@ WORD map_3[]=
 	SP_END
 };
 
-WORD map_4[]=
+uint16 map_4[]=
 {
 	FT_KANO,
 	FT_SONYA,
@@ -265,7 +260,7 @@ WORD map_4[]=
 	SP_END
 };
 
-WORD map_5[]=
+uint16 map_5[]=
 {
 	FT_LK,
 	FT_ST,
@@ -304,7 +299,7 @@ WORD map_5[]=
 	SP_END
 };
 
-WORD map_6[]=
+uint16 map_6[]=
 {
 	FT_LIA,
 	FT_ROBO2,
@@ -344,7 +339,7 @@ WORD map_6[]=
 };
 
 
-WORD *rom_maps_tbl[]=
+uint16 *rom_maps_tbl[]=
 {
 	map_1,
 	map_2,
@@ -370,14 +365,14 @@ short mhe_close_ladder_y[]=
    -SCY(0x200)
 };
 
-long mhe_x_vels[]=
+sint32 mhe_x_vels[]=
 {
 	SCX(0x20000),
 	SCX(0),
 	-SCX(0x20000)
 };
 
-long mhe_y_vels[]=
+sint32 mhe_y_vels[]=
 {
 		-SCY(0x10000),
 		SCY(0),
@@ -501,7 +496,7 @@ ADDRESS *ladder_perm_vram_list[]=
  Description:	The cool ladder screen
 ******************************************************************************/
 //WIN95: FIX_REMOVED_EXECESS_HEAPS
-//extern BYTE sel_ladder_heap[]; // __attribute__ ((aligned(4)));
+//extern uint8 sel_ladder_heap[]; // __attribute__ ((aligned(4)));
 void mk_ladder(void)
 {
 	murder_myoinit_score();
@@ -515,7 +510,7 @@ void mk_ladder(void)
 
 	/* set decomp base  */
 //WIN95: FIX_REMOVED_EXECESS_HEAPS 
-//	idcomp_base=(LONG *)sel_ladder_heap;						/* pt to player 2 area */
+//	idcomp_base=(uint32 *)sel_ladder_heap;						/* pt to player 2 area */
 
 	if ( map_start==NULL )
 		play_generic_tune(TRK_LADDER_STRT);				// only play when selecting new ladder
@@ -575,10 +570,10 @@ void mk_ladder(void)
 //WIN95 MOVED HIGHER UP 
 //WIN95	file_load_message(4);
 //WIN95	process_sleep(2);
-	f_block_flip = TRUE;
+	f_block_flip = 1;
 	freeze_2_pages();
 	murder_myoinit_score();
-	f_block_flip = FALSE;
+	f_block_flip = 0;
 #endif
 
 	return;
@@ -599,7 +594,7 @@ void mk_ladder(void)
 ******************************************************************************/
 void setup_close_ladder(void)
 {
-	long ta1;
+	sint32 ta1;
 	OBJECT *oa1;
 	OBJECT *obj;
 
@@ -749,7 +744,7 @@ void setup_distant_ladder(void)
 ******************************************************************************/
 void build_middle_tower(void)
 {
-	WORD *ta7;
+	uint16 *ta7;
 
 	ta7=ladder_base+LAST_HARD_ENTRY;
 
@@ -788,7 +783,7 @@ void build_middle_tower(void)
 ******************************************************************************/
 void build_left_tower(void)
 {
-	WORD *ta7;
+	uint16 *ta7;
 
 	ta7=ladder_base+LAST_MED_ENTRY;
 	current_proc->a10=ENTRIES_MED-1;			// # of entries
@@ -827,7 +822,7 @@ void build_left_tower(void)
 ******************************************************************************/
 void build_right_tower(void)
 {
-	WORD *ta7;
+	uint16 *ta7;
 
 	ta7=ladder_base+LAST_EASY_ENTRY;
 	current_proc->a10=ENTRIES_EASY-1;			// # of entries
@@ -866,7 +861,7 @@ void build_right_tower(void)
 ******************************************************************************/
 void ladder_switch_scan(void)
 {
-	WORD *pa3;
+	uint16 *pa3;
 
 	current_proc->a11=2;				// start pos = center
 	current_proc->a10=0;				// debounce
@@ -1355,7 +1350,7 @@ void base_insert(void)
 ******************************************************************************/
 void ladder_irq(void)
 {
-	long ta10,ta11,ta3;
+	sint32 ta10,ta11,ta3;
 	MHE_ORD *ta0;
 
 	ladder_y.pos+=ladder_y_vel.pos;			// y vel if any
@@ -1372,9 +1367,9 @@ void ladder_irq(void)
 	ta3=SCX(0x19e)<<8;
 	ta3=ta3/ladder_scale.u.xpos;
 
-	(long)current_proc->a3=ta3;
-	(long)current_proc->a11=ta11;
-	(long)current_proc->a10=ta10;
+	(sint32)current_proc->a3=ta3;
+	(sint32)current_proc->a11=ta11;
+	(sint32)current_proc->a10=ta10;
 
 	ta0=mhe_ladder_order[ladder_order];
 	(short)current_proc->a2=ladder_x.u.intpos;
@@ -1444,7 +1439,7 @@ void process_a_ladder(MHE_ORD *pa0,short pa2)
 }
 
 /******************************************************************************
- Function: void get_a_brick(WORD pa7,OBJECT **olist)
+ Function: void get_a_brick(uint16 pa7,OBJECT **olist)
 
  By: David Schwartz
 
@@ -1457,7 +1452,7 @@ void process_a_ladder(MHE_ORD *pa0,short pa2)
 
  Description:	draw a brick
 ******************************************************************************/
-void get_a_brick(WORD pa7,OBJECT **olist)
+void get_a_brick(uint16 pa7,OBJECT **olist)
 {
 	OBJECT *obj;
 	OBJECT *obj1;
@@ -1493,7 +1488,7 @@ void get_a_brick(WORD pa7,OBJECT **olist)
 ******************************************************************************/
 void easy_to_hard(void)
 {
-	(long)current_proc->a2=(ladder_x.pos>>16)-((short)current_proc->a3);
+	(sint32)current_proc->a2=(ladder_x.pos>>16)-((short)current_proc->a3);
 	return;
 }
 
@@ -1512,7 +1507,7 @@ void easy_to_hard(void)
 ******************************************************************************/
 void med_to_hard(void)
 {
-	(long)current_proc->a2=(ladder_x.pos>>16)+((short)current_proc->a3);
+	(sint32)current_proc->a2=(ladder_x.pos>>16)+((short)current_proc->a3);
 	return;
 }
 
@@ -1552,7 +1547,7 @@ void set_match_1_diff(void)
 ******************************************************************************/
 void init_map_start(void)
 {
-	WORD *ta0;
+	uint16 *ta0;
 
 	if ((ta0=ladder_base)==NULL)
 		ta0=map_1;							// safety net

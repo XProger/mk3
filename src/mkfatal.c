@@ -12,11 +12,6 @@ int gCyrax;
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkobj.h"
@@ -99,7 +94,7 @@ JUMPTBL ochar_fatalities2[]=
 	smoke_arm
 };
 
-static BYTE fataltype;						// fatality #1 or #2
+static uint8 fataltype;						// fatality #1 or #2
 /******************************************************************************
  Function: void do_fatality_1(void)
 
@@ -292,7 +287,7 @@ extern void *misc_anims[];
 //extern void *a_earth[];
 void smoke_blowup_earth(void)
 {
-	WORD ta0;
+	uint16 ta0;
 	OBJECT *obj;
 	OBJECT *ta8=current_proc->pa8;
 	void *ta9=current_proc->pa9;
@@ -406,7 +401,7 @@ void earth_bomb(void)
 	process_suicide();
 }
 
-void fbomb_gravity2(OBJECT *pa8,long pa0)
+void fbomb_gravity2(OBJECT *pa8,sint32 pa0)
 {
 	pa8->oyvel.pos=pa0;
 	process_sleep(1);
@@ -747,7 +742,7 @@ void sg_pound(void)
 	local_victory_animation;
 }
 
-void chop_off_his_height(WORD pa6)
+void chop_off_his_height(uint16 pa6)
 {
 	OBJECT *pa0=current_proc->pdata.p_otherguy;
 	PROCESS *ptemp;
@@ -773,7 +768,7 @@ void chop_off_his_height(WORD pa6)
 //*******************************************************************************
 // Sheeva Fatality #2
 //*******************************************************************************
-WORD flesh_lineups[]=
+uint16 flesh_lineups[]=
 {
  	SCX(0x00),
  	SCX(0x10),
@@ -999,7 +994,7 @@ void face_and_head_ani(void)
 	return;
 }
 
-void face_ani(WORD pa0)
+void face_ani(uint16 pa0)
 {
 	OBJECT *ta8;
 	void *ta9;
@@ -1034,23 +1029,23 @@ void next_head_ani(void)
 }
 
 
-extern WORD	KNSCAR_P[];
-extern WORD	SBSCAR_P[];
-extern WORD	JXSCAR_P[];
-extern WORD	INSCAR_P[];
-extern WORD	SZSCAR_P[];
-extern WORD	OBSCAR_P[];
-extern WORD	LIASCAR_P[];
-extern WORD	SMSCAR_P[];
-extern WORD	CYSCAR_P[];
-extern WORD	KLSCAR_P[];
-extern WORD	TRSCAR1_P[];
-extern WORD	SHSCAR_P[];
-extern WORD	TSSCAR_P[];
-extern WORD	TSSCAR_P[];
-extern WORD	SMSCAR_P[];
+extern uint16	KNSCAR_P[];
+extern uint16	SBSCAR_P[];
+extern uint16	JXSCAR_P[];
+extern uint16	INSCAR_P[];
+extern uint16	SZSCAR_P[];
+extern uint16	OBSCAR_P[];
+extern uint16	LIASCAR_P[];
+extern uint16	SMSCAR_P[];
+extern uint16	CYSCAR_P[];
+extern uint16	KLSCAR_P[];
+extern uint16	TRSCAR1_P[];
+extern uint16	SHSCAR_P[];
+extern uint16	TSSCAR_P[];
+extern uint16	TSSCAR_P[];
+extern uint16	SMSCAR_P[];
 
-WORD *ochar_scared_pals[]=
+uint16 *ochar_scared_pals[]=
 {
 	KNSCAR_P,
 	SBSCAR_P,
@@ -1281,7 +1276,7 @@ void slice_speed_set(void)
 	return;
 }
 
-void slice_on_by(WORD pa0)
+void slice_on_by(uint16 pa0)
 {
 	flip_multi(current_proc->pa8);
 	slice_speed_set();
@@ -1379,19 +1374,19 @@ void lop_a_piece_off(void)
 
 void lopped_piece(void)
 {
-	(long)current_proc->a11>>=1;
-	(current_proc->pa8)->oxvel.pos=(long)current_proc->a11;
+	(sint32)current_proc->a11>>=1;
+	(current_proc->pa8)->oxvel.pos=(sint32)current_proc->a11;
 	gravity_ani_ysize(0,SCY(0x6000));
 
-	(long)current_proc->a11>>=1;
-	(current_proc->pa8)->oxvel.pos=(long)current_proc->a11;
+	(sint32)current_proc->a11>>=1;
+	(current_proc->pa8)->oxvel.pos=(sint32)current_proc->a11;
 	gravity_ani_ysize(-SCY(0x20000),SCY(0x6000));
 	rsnd_stab();
 	process_suicide();
 }
 
 /******************************************************************************
- Function: void gravity_ani_ysize(long pa1,long pa10)
+ Function: void gravity_ani_ysize(sint32 pa1,sint32 pa10)
 
  By: David Schwartz
 
@@ -1404,7 +1399,7 @@ void lopped_piece(void)
 
  Description:	gravity drop routine
 ******************************************************************************/
-void gravity_ani_ysize(long pa1,long pa10)
+void gravity_ani_ysize(sint32 pa1,sint32 pa10)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -1457,14 +1452,14 @@ void tornado_sucked(void)
 {
 	player_normpal();
 	me_in_back();
-	(long)current_proc->a10=SCX(0x4000);
+	(sint32)current_proc->a10=SCX(0x4000);
 
 	/* sucked3 */
 	do
 	{
 		process_sleep(1);
-		((long)current_proc->a10)+=SCX(0x2000);
-		towards_x_vel(current_proc,current_proc->pa8,(long)current_proc->a10);
+		((sint32)current_proc->a10)+=SCX(0x2000);
+		towards_x_vel(current_proc,current_proc->pa8,(sint32)current_proc->a10);
 	}
 	while(get_x_dist>SCX(8));
 	set_inviso(current_proc->pa8);
@@ -1532,7 +1527,7 @@ void cyrax_helecopter(void)
 	stop_me(obj);
 
 //BFK
-gCyrax = TRUE;
+gCyrax = 1;
 
 	obj->oxpos.u.intpos=(current_proc->pdata.p_otherguy)->oxpos.u.intpos;
 	flip_multi_v(obj);
@@ -1572,7 +1567,7 @@ gCyrax = TRUE;
 	while(distance_off_ground(current_proc,obj)>-(SCY(0x12a)+56));
 
 //BFK
-gCyrax = FALSE;
+gCyrax = 0;
 
 	/* kill heli sound, sony problem to fix */
 	wess_seq_stop(FT_ROBO_WHIRL);						// kill all sounds for that group
@@ -1597,7 +1592,7 @@ void hele_cutup(void)
 	void *animframe;
 	void *ta0;
 	OBJECT *obj;
-	WORD timer;
+	uint16 timer;
 
 	shake_a11(0x6,0x20);
 
@@ -1734,7 +1729,7 @@ void cyrax_self_destruct(void)
 	wait_forever();
 }
 
-void animate_a11(WORD pa0)
+void animate_a11(uint16 pa0)
 {
 	current_proc->pa9=(void *)current_proc->a11;
 	mframew(pa0);
@@ -1802,8 +1797,8 @@ void jax_grow(void)
 
 	multi_adjust_xy(objhim,-SCX(0x20),0);
 
-	(long)current_proc->pa9=ground_y-objhim->osize.u.ypos;
-	objhim->oypos.u.intpos=(long)current_proc->pa9-(SCRBOT-SCY(0x20)-32);
+	(sint32)current_proc->pa9=ground_y-objhim->osize.u.ypos;
+	objhim->oypos.u.intpos=(sint32)current_proc->pa9-(SCRBOT-SCY(0x20)-32);
 
 	takeover_him(r_jax_stomp);
 
@@ -1813,9 +1808,9 @@ void jax_grow(void)
 	{
 		process_sleep(1);
 	}
-	while(objhim->oypos.u.intpos<(long)current_proc->pa9);
+	while(objhim->oypos.u.intpos<(sint32)current_proc->pa9);
 	stop_a8(objhim);
-	objhim->oypos.u.intpos=(long)current_proc->pa9;
+	objhim->oypos.u.intpos=(sint32)current_proc->pa9;
 
 	ochar_sound(8);
 	ochar_sound(9);
@@ -1863,10 +1858,10 @@ void grow_victum(void)
 
 void ground_scaled_jax(OIMGTBL *pa5)
 {
-	long ta1,ta3;
+	sint32 ta1,ta3;
 
 	ta1=pa5->size.u.ypos<<8;
-	ta3=(((LONG)current_proc->pa9) & 0xffff0000)>>16;
+	ta3=(((uint32)current_proc->pa9) & 0xffff0000)>>16;
 	ta1/=ta3;
 	(current_proc->pa8)->oypos.u.intpos=ground_y-ta1+24;
 	return;
@@ -1874,10 +1869,10 @@ void ground_scaled_jax(OIMGTBL *pa5)
 
 short get_scaled_x_size(OIMGTBL *pa5)
 {
-	long ta11,ta3;
+	sint32 ta11,ta3;
 
 	ta11=pa5->size.u.xpos<<8;
-	ta3=((LONG)current_proc->pa9) &0xffff;
+	ta3=((uint32)current_proc->pa9) &0xffff;
 
 	if ( (current_proc->pa8)->oflags & M_FLIPH )
 		return(-(ta11/ta3));
@@ -1927,12 +1922,12 @@ void get_sliced_up(void)
 	/* slice1 */
 	do
 	{
-		(long)current_proc->a0=-SCY(0x20000);
+		(sint32)current_proc->a0=-SCY(0x20000);
 
 		/* slice2 */
 		do
 		{
-			(current_proc->pa8)->oyvel.pos=(long)current_proc->a0;
+			(current_proc->pa8)->oyvel.pos=(sint32)current_proc->a0;
 			process_sleep(1);
 			if (--current_proc->a11==0)
 			{
@@ -2020,10 +2015,10 @@ void slice_fall(void)
 	wait_forever();
 }
 
-extern WORD JX2CUT_P[];
-extern WORD SMCUT_P[];
-extern WORD KL2CUT_P[];
-extern WORD CYCUT_P[];
+extern uint16 JX2CUT_P[];
+extern uint16 SMCUT_P[];
+extern uint16 KL2CUT_P[];
+extern uint16 CYCUT_P[];
 /* current_proc->a10 = orig guy */
 void cutup_correct_pal(void)
 {
@@ -2915,24 +2910,24 @@ void sonya_kiss(void)
 void kiss_orb(void)
 {
 	OBJECT *obj;
-	long ta3,ta5;
+	sint32 ta3,ta5;
 
 	obj=current_proc->pa8=(OBJECT *)current_proc->a10;
 	current_proc->pa9=(void*)current_proc->a11;
 
 	if (is_he_right(current_proc)==SYSTEM_CARRY_SET)
 	{
-		(long)current_proc->a5=SCX(0x60000);
-		(long)current_proc->a11=-SCX(0x8000);
+		(sint32)current_proc->a5=SCX(0x60000);
+		(sint32)current_proc->a11=-SCX(0x8000);
 	}
 	else
 	{
-		(long)current_proc->a5=-SCX(0x60000);
-		(long)current_proc->a11=SCX(0x8000);
+		(sint32)current_proc->a5=-SCX(0x60000);
+		(sint32)current_proc->a11=SCX(0x8000);
 	}
 
 	/* kflame4 */
-	obj->oxvel.pos=(long)current_proc->a5;
+	obj->oxvel.pos=(sint32)current_proc->a5;
 	process_sleep(4);
 
 	obj->oyvel.pos=-SCY(0x70000);
@@ -2941,7 +2936,7 @@ void kiss_orb(void)
 	do
 	{
 		orb_sleep_1();
-		obj->oxvel.pos+=(long)current_proc->a11;
+		obj->oxvel.pos+=(sint32)current_proc->a11;
 		obj->oyvel.pos+=SCY(0x4000);
 	}
 	while(obj->oyvel.pos<0);
@@ -2951,7 +2946,7 @@ void kiss_orb(void)
 	do
 	{
 		orb_sleep_1();
-		obj->oxvel.pos+=(long)current_proc->a11;
+		obj->oxvel.pos+=(sint32)current_proc->a11;
 		obj->oyvel.pos+=SCY(0x8000);
 	}
 	while(--current_proc->a11>0);
@@ -3161,7 +3156,7 @@ void kano_lazer(void)
 {
 	PROCESS *ptemp;
 	OBJECT *obj=current_proc->pa8;
-	WORD ta10;
+	uint16 ta10;
 
 	fatality_start_pause();
 
@@ -3200,7 +3195,7 @@ void kano_lazer(void)
 	local_victory_animation;
 }
 
-WORD test_fade_tab[]={1,2,4,6,8,10,12,14,16,18,20,0xffff};
+uint16 test_fade_tab[]={1,2,4,6,8,10,12,14,16,18,20,0xffff};
 short ochar_laser_lineups[][2]=
 {
 	{-SCX(0xb8),SCY(0x00)},
@@ -3412,7 +3407,7 @@ void adjust_top_and_bottom(short pa0,short pa1)
 }
 
 /******************************************************************************
- Function: void crush_him_more(short pa1,WORD pa9frm,short pa9off);
+ Function: void crush_him_more(short pa1,uint16 pa9frm,short pa9off);
 
  By: David Schwartz
 
@@ -3426,7 +3421,7 @@ void adjust_top_and_bottom(short pa0,short pa1)
 
  Description:	adjust top and bottom part of robot crusher
 ******************************************************************************/
-void crush_him_more(short pa1,WORD pa9frm,short pa9off)
+void crush_him_more(short pa1,uint16 pa9frm,short pa9off)
 {
 	PROCESS *ptemp;
 
@@ -3436,7 +3431,7 @@ void crush_him_more(short pa1,WORD pa9frm,short pa9off)
 	adjust_piece(current_proc->pdata.p_store2,-pa1);			// top piece
 
 
-	if ((LONG)current_proc->pa9!=0)
+	if ((uint32)current_proc->pa9!=0)
 	{
 		/* calla_for_him */
 		ptemp=current_proc;
@@ -3556,8 +3551,8 @@ void a10_frame_a9(void)
 }
 
 //extern void *a_kano_shocked[];
-extern WORD BUZZER[];
-void shocker_shaker(WORD pa11)
+extern uint16 BUZZER[];
+void shocker_shaker(uint16 pa11)
 {
 	void *ta10;
 	void *heap;
@@ -3643,7 +3638,7 @@ void fatality_start_pause(void)
 }
 
 /******************************************************************************
- Function: void init_death_blow(WORD pa1)
+ Function: void init_death_blow(uint16 pa1)
 
  By: David Schwartz
 
@@ -3655,7 +3650,7 @@ void fatality_start_pause(void)
 
  Description:	start spilling blood and guts
 ******************************************************************************/
-void init_death_blow(WORD pa1)
+void init_death_blow(uint16 pa1)
 {
 	/* should not need this code, secret move code should filter  */
 	//if (f_no_violence)
@@ -3676,13 +3671,13 @@ void init_death_blow(WORD pa1)
 	return;
 }
 
-extern WORD *death_fade_excludes[];
+extern uint16 *death_fade_excludes[];
 void death_blow_fader(void)
 {
 	dallprc(PID_CYCLE);			// kill any color cycle
 
 	f_fade=1;
-	(LONG)(CREATE(PID_FADE,skydown))->pa9=0x800;
+	(uint32)(CREATE(PID_FADE,skydown))->pa9=0x800;
 	fadeout(death_fade_excludes);
 	process_sleep(7);
 
@@ -3703,7 +3698,7 @@ void make_db_tone(void)
 
 void death_blow_complete(void)
 {
-	WORD pa1;
+	uint16 pa1;
 
 	pa1=f_death;
 	f_death=-1;

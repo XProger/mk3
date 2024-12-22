@@ -8,11 +8,6 @@
  Mortal Kombat III Operating System Routines
 ******************************************************************************/
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkgame.h"
@@ -65,7 +60,7 @@ int loop;
 }
 
 /******************************************************************************
- Function: process_create(WORD procid,void(*func_ptr)())
+ Function: process_create(uint16 procid,void(*func_ptr)())
 
  By: David Schwartz
 
@@ -80,7 +75,7 @@ int loop;
 				into the active list.  If there are no available processes then
 				the function returns with no new process created.
 ******************************************************************************/
-PROCESS *process_create(WORD procid,void (*func)(void))
+PROCESS *process_create(uint16 procid,void (*func)(void))
 {
 	PROCESS *new_proc=NULL;
 
@@ -188,7 +183,7 @@ void process_kill(PROCESS *kill_proc)
 }
 
 /******************************************************************************
- Function: process_kill_class(WORD killid,WORD mask)
+ Function: process_kill_class(uint16 killid,uint16 mask)
 
  By: David Schwartz
 
@@ -203,7 +198,7 @@ void process_kill(PROCESS *kill_proc)
 				 and place them on the free list.  This routine will not kill
 				 the currently active process.
 ******************************************************************************/
-void process_kill_class(WORD killid,WORD mask)
+void process_kill_class(uint16 killid,uint16 mask)
 {
 	PROCESS *proc_ptr;
 	PROCESS *proc_prev;
@@ -238,7 +233,7 @@ void process_kill_class(WORD killid,WORD mask)
 }
 
 /******************************************************************************
- Function: PROCESS *process_exist(WORD existid,WORD mask)
+ Function: PROCESS *process_exist(uint16 existid,uint16 mask)
 
  By: David Schwartz
 
@@ -251,7 +246,7 @@ void process_kill_class(WORD killid,WORD mask)
 
  Description:	 This routine will find one calling process, other than the current process
 ******************************************************************************/
-PROCESS *process_exist(WORD existid,WORD mask)
+PROCESS *process_exist(uint16 existid,uint16 mask)
 {
 	PROCESS *proc_ptr;
 
@@ -419,7 +414,7 @@ void process_dispatch()
 }
 
 /******************************************************************************
- Function: process_sleep(WORD sleep_time)
+ Function: process_sleep(uint16 sleep_time)
 
  By: David Schwartz
 
@@ -432,7 +427,7 @@ void process_dispatch()
  Description:	 This routine will set a process's sleep time and then context switch
 				 back to the dispatch routine.
 ******************************************************************************/
-void process_sleep(WORD sleep_time)
+void process_sleep(uint16 sleep_time)
 {
 #if PAL_VERSION==1
 	current_proc->ptime=(sleep_time*50)/60;			/* set sleep time */

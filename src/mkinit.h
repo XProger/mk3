@@ -11,7 +11,7 @@
 #ifndef __mk_init_h__
 #define __mk_init_h__
 
-#include "stdstuff.h"
+#include "system.h"
 
 /*
  *	DEFINITIONS
@@ -21,15 +21,15 @@
 /*
  *	RAM
  */
-__EXTERN__ WORD f_load;
-__EXTERN__ LONG system_marker;					// set to coded # to indicate initialized system */
+__EXTERN__ uint16 f_load;
+__EXTERN__ uint32 system_marker;					// set to coded # to indicate initialized system */
 __EXTERN__ volatile JOYPAD swcurr;				// current switch value (P2:P1) */
 __EXTERN__ JOYPAD swtemp1;						// previous switch state(P2:P1) */
 __EXTERN__ JOYPAD swtemp2;						// previous previous switch state (P2:P1) */
-__EXTERN__ WORD *swstack;						// ptr to current switch stack entry */
-__EXTERN__ WORD swstmn[SWSTCK_SIZE];			// switch stack memory */
-__EXTERN__ WORD f_gridon;						// flag to turn grid on
-__EXTERN__ WORD f_profile;						// flag: turn on profile
+__EXTERN__ uint16 *swstack;						// ptr to current switch stack entry */
+__EXTERN__ uint16 swstmn[SWSTCK_SIZE];			// switch stack memory */
+__EXTERN__ uint16 f_gridon;						// flag to turn grid on
+__EXTERN__ uint16 f_profile;						// flag: turn on profile
 
 __EXTERN__ XYTYPE disp_world;					// current position for world during display
 __EXTERN__ void *dlists_ptr;					// current entry in dlists to process
@@ -51,15 +51,15 @@ void main_init(void);
 void dipinit(void);
 void wipeout(void);
 
-void queue_and_jump(WORD,LONG *,WORD,WORD);
-void player_die_check(WORD);
-void switch_queue(WORD,LONG *);
-void update_bar_common(WORD *,WORD *,WORD *,WORD);
+void queue_and_jump(uint16,uint32 *,uint16,uint16);
+void player_die_check(uint16);
+void switch_queue(uint16,uint32 *);
+void update_bar_common(uint16 *,uint16 *,uint16 *,uint16);
 void shadow_p1p2(void);
 
 char *GetKeyString(int keyval);
 void ClearKeyBuffer();
-u_int GetKeyNowait();
+uint32 GetKeyNowait();
 
 void p1_button0_open(void);
 void p1_button1_open(void);
@@ -98,10 +98,10 @@ void p2_joy_left(void);
 void p_grid(void);
 void p_profile(void);
 void p_colbox(void);
-void pdie2(WORD pb0,WORD pb1,WORD pa3,WORD);
+void pdie2(uint16 pb0,uint16 pb1,uint16 pa3,uint16);
 void p1_start_open(void);
 void p2_start_open(void);
-extern WORD *last_switch_ram[];
+extern uint16 *last_switch_ram[];
 /*
  *	MACROS
  */

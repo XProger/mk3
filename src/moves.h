@@ -45,26 +45,26 @@
 /* secret move header */
 /* NOTE, WHEN ADDING TABLES FROM ARCADE MAKE SURE FORMAT IS CORRECT */
 typedef struct smove {
-	WORD s_p1leg;			// p1 requirements, format change long->word
-	WORD s_p2leg;			// p2 requirements, format change long->word
-	LONG s_xfer;			// xfer type index, format change word->long
-	LONG s_yes_no;			// yes/no routine
+	uint16 s_p1leg;			// p1 requirements, format change long->word
+	uint16 s_p2leg;			// p2 requirements, format change long->word
+	uint32 s_xfer;			// xfer type index, format change word->long
+	uint32 s_yes_no;			// yes/no routine
 	FUNC s_routine;			// address of secret move
 
-	WORD s_time;			// time for move
-	WORD s_r1;				// move right 1
-	WORD s_r2;				// move right 2
-	WORD s_r3;				// move right 3
-	WORD s_r4;				// move right 4
-	WORD s_r5;				// move right 5
-	WORD s_r6;				// move right 6
-	WORD s_l1;				// move left 1
-	WORD s_l2;				// move left 2
-	WORD s_l3;				// move left 3
-	WORD s_l4;				// move left 4
-	WORD s_l5;				// move left 5
-	WORD s_l6;				// move left 6
-	WORD s_pad;				// padding added to keep alignment
+	uint16 s_time;			// time for move
+	uint16 s_r1;				// move right 1
+	uint16 s_r2;				// move right 2
+	uint16 s_r3;				// move right 3
+	uint16 s_r4;				// move right 4
+	uint16 s_r5;				// move right 5
+	uint16 s_r6;				// move right 6
+	uint16 s_l1;				// move left 1
+	uint16 s_l2;				// move left 2
+	uint16 s_l3;				// move left 3
+	uint16 s_l4;				// move left 4
+	uint16 s_l5;				// move left 5
+	uint16 s_l6;				// move left 6
+	uint16 s_pad;				// padding added to keep alignment
 } SMOVE;
 
 
@@ -149,8 +149,8 @@ void sonya_hk_close(void);
 void sonya_hp_close(void);
 void sonya_lp_close(void);
 void sonya_block_close(void);
-WORD check_st_2_sonya(void);
-WORD check_sonya_legs(void);
+uint16 check_st_2_sonya(void);
+uint16 check_sonya_legs(void);
 
 void lia_up_close(void);
 void lia_block_close(void);
@@ -219,10 +219,10 @@ void robo1_up(void);
 void robo1_lk_close(void);
 void robo2_lk_close(void);
 
-void check_tsl(WORD xfer_flag,FUNC routine,WORD *movetime,WORD timer);
-WORD button_bit_check(OBJECT *obj,WORD p1_legal,WORD p2_legal);
-WORD illegal_button_check(OBJECT *obj,WORD p1_legal,WORD p2_legal);
-WORD buttons_in_a2(OBJECT *obj);
+void check_tsl(uint16 xfer_flag,FUNC routine,uint16 *movetime,uint16 timer);
+uint16 button_bit_check(OBJECT *obj,uint16 p1_legal,uint16 p2_legal);
+uint16 illegal_button_check(OBJECT *obj,uint16 p1_legal,uint16 p2_legal);
+uint16 buttons_in_a2(OBJECT *obj);
 
 void do_baby(void);
 void do_roundhouse(void);
@@ -303,26 +303,26 @@ void do_unblock_hi(void);
 void do_block_hi(void);
 void turn_around(void);
 void duck_turnaround(void);
-void do_jumpup_kick_punch(WORD jtype);
+void do_jumpup_kick_punch(uint16 jtype);
 void do_flip_kick(void);
 void do_flip_punch(void);
-WORD air_strike(WORD strkoff,WORD framecnt,WORD anispeed,long gravity,WORD anioff);
-void mid_air_pause(OBJECT *obj,WORD sleep);
-void flight_call(OBJECT *obj,long initx,long inity,long gravity,short anispeed,long anioffset);
+uint16 air_strike(uint16 strkoff,uint16 framecnt,uint16 anispeed,sint32 gravity,uint16 anioff);
+void mid_air_pause(OBJECT *obj,uint16 sleep);
+void flight_call(OBJECT *obj,sint32 initx,sint32 inity,sint32 gravity,short anispeed,sint32 anioffset);
 void flight_loop(OBJECT *obj);
-void away_x_vel(PROCESS *proc,OBJECT *obj,long initx);
-void towards_x_vel(PROCESS *proc,OBJECT *obj,long initx);
+void away_x_vel(PROCESS *proc,OBJECT *obj,sint32 initx);
+void towards_x_vel(PROCESS *proc,OBJECT *obj,sint32 initx);
 void fatality_xfer_range(short xmin,short xmax,FUNC fatal_func);
 void fatality_xfer(FUNC fatal_func);
 void close_animality_xfer(FUNC anim_func);
 void animality_xfer(FUNC anim_func);
 void babality_xfer(FUNC fatal_func);
-void special_xfer(WORD xfertype,FUNC routine);
-WORD is_my_proj_alive(void);
-WORD stick_look_lr(WORD p1_legal,WORD p2_legal,WORD *scom);
-LONG previous_q_entry(LONG *qindex,LONG *quebase);
-LONG get_bcq_next_pointer(LONG **quebase);
-LONG get_jcq_next_pointer(LONG **quebase);
+void special_xfer(uint16 xfertype,FUNC routine);
+uint16 is_my_proj_alive(void);
+uint16 stick_look_lr(uint16 p1_legal,uint16 p2_legal,uint16 *scom);
+uint32 previous_q_entry(uint32 *qindex,uint32 *quebase);
+uint32 get_bcq_next_pointer(uint32 **quebase);
+uint32 get_jcq_next_pointer(uint32 **quebase);
 
 void do_st_2_kano(void);
 void do_st_2_sonya(void);
@@ -337,7 +337,7 @@ void do_st_2_lao(void);
 void do_st_2_tusk(void);
 void do_st_2_sg(void);
 void do_st_2_lk(void);
-void shang_morph(WORD pa9);
+void shang_morph(uint16 pa9);
 
 void init_special(OBJECT *obj);
 void air_init_special(OBJECT *obj);
@@ -350,69 +350,69 @@ void allow_moves(void);
 void secret_move_search(SMOVE *pa14);
 void do_mercy(void);
 
-WORD q_smoke_tele(void);
-WORD q_spear_ok(void);
-WORD q_robo_flame_fatal(void);
-WORD q_taser_fatal(void);
-WORD q_close_fatal(void);
-WORD q_half_screen_fatal(void);
-WORD q_fatal_dist(short pa5,short pa6);
-WORD q_fatality_req(void);
-WORD q_sz_decoy(void);
-WORD q_blurred_req(void);
-WORD q_pounce_ok_now(void);
-WORD q_bike_req(void);
-WORD q_lia_scream(void);
-WORD q_sz_forward_zap(void);
-WORD q_kabal_animal(void);
-WORD q_eatit_fatal(void);
-WORD q_bubble_fatal(void);
-WORD q_earth_fatal(void);
-WORD q_st_spike_fatal(void);
-WORD q_pit_fatal(void);
-WORD q_inflate_fatal(void);
-WORD q_swat_animal(void);
-WORD q_lao_hat_fatal(void);
-WORD q_scream_fatal(void);
-WORD q_lia_hair_fatal(void);
-WORD q_grow_fatal(void);
-WORD q_kano_animal(void);
-WORD q_close_animal(void);
-WORD q_sherip_fatal(void);
-WORD q_skel_fatal(void);
-WORD q_ind_axe_fatal(void);
-WORD q_lk_animal(void);
-WORD q_smoke_animal(void);
-WORD q_shang_animal(void);
-WORD q_animal_dist(short pa5,short pa6);
-WORD is_master_in_finish(void);
-WORD q_mercy_req(void);
-WORD q_dinger_friend(void);
-WORD q_smoke_friend(void);
-WORD q_ind_friend(void);
-WORD q_sonya_friend(void);
-WORD q_friend(void);
-WORD q_babality(void);
-WORD q_animal_req(void);
-WORD q_floor_blade(void);
-WORD q_lk_friend(void);
-WORD q_robo_crush(void);
-WORD q_shang_morph_lk(void);
-WORD q_shang_morph_sg(void);
-WORD q_shang_morph_lao(void);
-WORD q_shang_morph_robo1(void);
-WORD q_shang_morph_swat(void);
-WORD q_shang_morph_tusk(void);
-WORD q_shang_morph_ind(void);
-WORD q_shang_morph_robo2(void);
-WORD q_shang_morph_kano(void);
-WORD q_shang_morph_jax(void);
-WORD q_shang_morph_sz(void);
-WORD q_shang_morph_lia(void);
-WORD q_shang_morph(WORD pa0);
-WORD home_code_eval(WORD ptype,WORD p_legal,WORD *scom);
-void home_code_check(WORD ptype,SMOVE *pa14);
-void home_code_que(WORD swoffset,LONG *b_queue);
+uint16 q_smoke_tele(void);
+uint16 q_spear_ok(void);
+uint16 q_robo_flame_fatal(void);
+uint16 q_taser_fatal(void);
+uint16 q_close_fatal(void);
+uint16 q_half_screen_fatal(void);
+uint16 q_fatal_dist(short pa5,short pa6);
+uint16 q_fatality_req(void);
+uint16 q_sz_decoy(void);
+uint16 q_blurred_req(void);
+uint16 q_pounce_ok_now(void);
+uint16 q_bike_req(void);
+uint16 q_lia_scream(void);
+uint16 q_sz_forward_zap(void);
+uint16 q_kabal_animal(void);
+uint16 q_eatit_fatal(void);
+uint16 q_bubble_fatal(void);
+uint16 q_earth_fatal(void);
+uint16 q_st_spike_fatal(void);
+uint16 q_pit_fatal(void);
+uint16 q_inflate_fatal(void);
+uint16 q_swat_animal(void);
+uint16 q_lao_hat_fatal(void);
+uint16 q_scream_fatal(void);
+uint16 q_lia_hair_fatal(void);
+uint16 q_grow_fatal(void);
+uint16 q_kano_animal(void);
+uint16 q_close_animal(void);
+uint16 q_sherip_fatal(void);
+uint16 q_skel_fatal(void);
+uint16 q_ind_axe_fatal(void);
+uint16 q_lk_animal(void);
+uint16 q_smoke_animal(void);
+uint16 q_shang_animal(void);
+uint16 q_animal_dist(short pa5,short pa6);
+uint16 is_master_in_finish(void);
+uint16 q_mercy_req(void);
+uint16 q_dinger_friend(void);
+uint16 q_smoke_friend(void);
+uint16 q_ind_friend(void);
+uint16 q_sonya_friend(void);
+uint16 q_friend(void);
+uint16 q_babality(void);
+uint16 q_animal_req(void);
+uint16 q_floor_blade(void);
+uint16 q_lk_friend(void);
+uint16 q_robo_crush(void);
+uint16 q_shang_morph_lk(void);
+uint16 q_shang_morph_sg(void);
+uint16 q_shang_morph_lao(void);
+uint16 q_shang_morph_robo1(void);
+uint16 q_shang_morph_swat(void);
+uint16 q_shang_morph_tusk(void);
+uint16 q_shang_morph_ind(void);
+uint16 q_shang_morph_robo2(void);
+uint16 q_shang_morph_kano(void);
+uint16 q_shang_morph_jax(void);
+uint16 q_shang_morph_sz(void);
+uint16 q_shang_morph_lia(void);
+uint16 q_shang_morph(uint16 pa0);
+uint16 home_code_eval(uint16 ptype,uint16 p_legal,uint16 *scom);
+void home_code_check(uint16 ptype,SMOVE *pa14);
+void home_code_que(uint16 swoffset,uint32 *b_queue);
 void hc_free_play(void);
 void hc_smoke(void);
 void hc_cheat(void);
@@ -422,7 +422,7 @@ void hc_cheat1(void);
 /* switch tables */
 extern JUMPTBL *switch_close_jumps[];
 extern JUMPTBL *switch_open_jumps[];
-extern WORD ta_speeds[][2];
+extern uint16 ta_speeds[][2];
 
 /*
  *	MACROS

@@ -132,48 +132,48 @@ void switcheroo_wake(void);
 void joy_proc(void);
 void angle_abuse_check(void);
 
-WORD am_i_him(LONG);
-void stuff_buttons(OBJECT *,WORD *);
-WORD am_i_facing_him(void);
-WORD check_block_bit(void);
-WORD check_his_block_bit(void);
+uint16 am_i_him(uint32);
+void stuff_buttons(OBJECT *,uint16 *);
+uint16 am_i_facing_him(void);
+uint16 check_block_bit(void);
+uint16 check_his_block_bit(void);
 void check_winner_status(void);
 void stop_me(OBJECT *);
-void set_x_vel(OBJECT *,long);
+void set_x_vel(OBJECT *obj, sint32 vel);
 void walk_flip_check(void);
 int angle_scan(void);
 int look_for_angle(void);
 void do_backup(void);
 void do_duck(void);
 void do_duck_block(void);
-void do_flip(WORD,WORD,long,long);
+void do_flip(uint16 ani_1, uint16 ani_2, sint32 wxvel, sint32 rxvel);
 void angle_jump_call(void);
 void next_flip_whoosh(void);
 void me_in_front(void);
 void me_in_back(void);
-WORD is_stick_toward(PROCESS *ptemp);
-WORD is_stick_away(PROCESS *);
-WORD isa5(PROCESS *,WORD);
-short punch_strike_check(WORD pa0);
-WORD punch_sleep(WORD,long);
-LONG get_last_button(void);
-WORD strike_check(STRKTBL *,WORD);
-WORD strike_check_box(OBJECT *obj,WORD pa0,short pa1x,short pa1y,short pa2x,short pa2y);
-WORD bar_reducer(WORD,WORD*);
-void ochar_xlate_damage(WORD,WORD *);
+uint16 is_stick_toward(PROCESS *ptemp);
+uint16 is_stick_away(PROCESS *);
+uint16 isa5(PROCESS *,uint16);
+short punch_strike_check(uint16 pa0);
+uint16 punch_sleep(uint16,long);
+uint32 get_last_button(void);
+uint16 strike_check(STRKTBL *,uint16);
+uint16 strike_check_box(OBJECT *obj,uint16 pa0,short pa1x,short pa1y,short pa2x,short pa2y);
+uint16 bar_reducer(uint16,uint16*);
+void ochar_xlate_damage(uint16,uint16 *);
 void react_xfer_him(JUMPTBL);
-WORD elbow_check(void);
-void cbox_squeeze(XYTYPE *tl,XYTYPE *lr,short pa4,WORD pa6);
-WORD striker(WORD,WORD,WORD,WORD,WORD,WORD);
-WORD toss_check(OBJECT *,WORD);
+uint16 elbow_check(void);
+void cbox_squeeze(XYTYPE *tl,XYTYPE *lr,short pa4,uint16 pa6);
+uint16 striker(uint16,uint16,uint16,uint16,uint16,uint16);
+uint16 toss_check(OBJECT *,uint16);
 void toss_drone_check(OBJECT *);
-WORD knee_check(void);
-WORD is_run_pressed(OBJECT *obj);
+uint16 knee_check(void);
+uint16 is_run_pressed(OBJECT *obj);
 void run_setup(void);
-WORD reduce_turbo_bar(void);
+uint16 reduce_turbo_bar(void);
 void zero_turbo_bar(void);
 void turbo_bar_setup(void);
-void draw_collision_box(XYTYPE *,XYTYPE *,WORD);
+void draw_collision_box(XYTYPE *,XYTYPE *,uint16);
 void game_over(void);
 void drone_reverse_toss(void);
 #define joy_toss drone_reverse_toss
@@ -181,11 +181,11 @@ void drone_reverse_toss(void);
 void ochar_begin_calls(void);
 
 /* externs */
-extern WORD bt_null[];
-extern WORD bt_angle_jump[];
-extern WORD bt_duck[];
-extern WORD bt_stance[];
-extern WORD bt_jump[];
+extern uint16 bt_null[];
+extern uint16 bt_angle_jump[];
+extern uint16 bt_duck[];
+extern uint16 bt_stance[];
+extern uint16 bt_jump[];
 
 /*
  *	MACROS
@@ -197,7 +197,7 @@ extern WORD bt_jump[];
 
 #define JOYSTICK_IN_A0(_p) (*((_p)->pdata.p_joyport))			// returns current joystick values
 
-#define MASK_JOYSTICK(_p) ((_p)->pdata.p_store4 & JOYSTICK_IN_A0(_p))	// TRUE, if mask==current joyvalue
+#define MASK_JOYSTICK(_p) ((_p)->pdata.p_store4 & JOYSTICK_IN_A0(_p))	// 1, if mask==current joyvalue
 
 #define inc_downcount(_p) (_p)->pdata.p_downcount++
 

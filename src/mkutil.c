@@ -9,11 +9,6 @@
 ******************************************************************************/
 
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -127,7 +122,7 @@ void advance_him(void)
 }
 
 /******************************************************************************
- Function: void add_combo_damage(WORD pa14)
+ Function: void add_combo_damage(uint16 pa14)
 
  By: David Schwartz
 
@@ -139,7 +134,7 @@ void advance_him(void)
 
  Description:   add combo damage to other player
 ******************************************************************************/
-void add_combo_damage(WORD pa14)
+void add_combo_damage(uint16 pa14)
 {
 	PROCESS *pa0=current_proc->pdata.p_otherproc;
 
@@ -283,15 +278,15 @@ Format of Palette:
 void boonpal_stuff(void)
 {
 	void *fl_ptr;
-	WORD *pal;
+	uint16 *pal;
 	void *fl_top;
-	WORD sleep;
-	WORD palid;
+	uint16 sleep;
+	uint16 palid;
 
 	(ADDRESS)fl_ptr=current_proc->a11;
 
 	/* nrgbs0 */
-	(LONG)pal=GET_LONG(fl_ptr)++;           // get palette addr
+	(uint32)pal=GET_LONG(fl_ptr)++;           // get palette addr
 	sleep=GET_WORD(fl_ptr)++;                       // get sleep time
 
 	if ((palid=findpal(pal))==UNKNOWN_PAL)
@@ -301,7 +296,7 @@ void boonpal_stuff(void)
 	fl_top=fl_ptr;
 
 	/* nrgbs2 */
-	while (TRUE)
+	while (1)
 	{
 		/* nrgbs3 */
 		do
@@ -318,7 +313,7 @@ void boonpal_stuff(void)
 			process_sleep(sleep);
 
 		}
-		while(*((WORD *)fl_ptr)!=END_STUFF);
+		while(*((uint16 *)fl_ptr)!=END_STUFF);
 
 		fl_ptr=fl_top;                  // start over again
 	}
@@ -363,7 +358,7 @@ void slave_inviso(void)
 }
 
 /******************************************************************************
- Function: long get_rough_hypotenuse(long xval,long yval)
+ Function: sint32 get_rough_hypotenuse(sint32 xval,sint32 yval)
 
  By: David Schwartz
 
@@ -376,7 +371,7 @@ void slave_inviso(void)
 
  Description:    returns a rouch estimate of a hyoptenuse (a14)
 ******************************************************************************/
-long get_rough_hypotenuse(long xval,long yval)
+sint32 get_rough_hypotenuse(sint32 xval,sint32 yval)
 {
 	xval=abs(xval);
 	yval=abs(yval);
@@ -406,7 +401,7 @@ void center_about_x(OBJECT *obj,short xpos)
 }
 
 /******************************************************************************
- Function: PROCESS *exprc_er(WORD pid)
+ Function: PROCESS *exprc_er(uint16 pid)
 
  By: David Schwartz
 
@@ -418,7 +413,7 @@ void center_about_x(OBJECT *obj,short xpos)
 
  Description:   find a process with the correct id
 ******************************************************************************/
-PROCESS *exprc_er(WORD pid)
+PROCESS *exprc_er(uint16 pid)
 {
 	PROCESS *ptemp;
 
@@ -465,14 +460,14 @@ void no_edge_limits(void)
 
  Description:   get distances from either edge
 ******************************************************************************/
-WORD closest_edge_a5(void)
+uint16 closest_edge_a5(void)
 {
 	get_my_dfe();
 
 	if (current_proc->a5>current_proc->a6)
 		current_proc->a5=current_proc->a6;
 
-	return((WORD)current_proc->a5);
+	return((uint16)current_proc->a5);
 }
 
 /******************************************************************************
@@ -498,7 +493,7 @@ void get_my_dfe(void)
 }
 
 /******************************************************************************
- Function: long edge_pick_a0(long pa0)
+ Function: sint32 edge_pick_a0(sint32 pa0)
 
  By: David Schwartz
 
@@ -510,7 +505,7 @@ void get_my_dfe(void)
 
  Description:   set value depending on which edge
 ******************************************************************************/
-long edge_pick_a0(long pa0)
+sint32 edge_pick_a0(sint32 pa0)
 {
 	if (current_proc->a6>current_proc->a5)
 		return(pa0);
@@ -518,7 +513,7 @@ long edge_pick_a0(long pa0)
 }
 
 /******************************************************************************
- Function: WORD is_he_blocking(WORD *duckflag,WORD sflags)
+ Function: uint16 is_he_blocking(uint16 *duckflag,uint16 sflags)
 
  By: David Schwartz
 
@@ -532,7 +527,7 @@ long edge_pick_a0(long pa0)
 
  Description:   answers the question: is the other dude trying to block this punch?
 ******************************************************************************/
-WORD is_he_blocking(WORD *duckflag,WORD sflags)
+uint16 is_he_blocking(uint16 *duckflag,uint16 sflags)
 {
 	*duckflag=0;                                                                    // assume "no blocking"
 
@@ -578,7 +573,7 @@ WORD is_he_blocking(WORD *duckflag,WORD sflags)
 }
 
 /******************************************************************************
- Function: WORD is_he_joy(void)
+ Function: uint16 is_he_joy(void)
 
  By: David Schwartz
 
@@ -591,7 +586,7 @@ WORD is_he_blocking(WORD *duckflag,WORD sflags)
 
  Description:   answers the question: is the other dude joystick controlled
 ******************************************************************************/
-WORD is_he_joy(void)
+uint16 is_he_joy(void)
 {
 	if ((current_proc->pdata.p_otherproc)->pdata.p_flags & PM_JOY)
 		return(SYSTEM_CARRY_SET);
@@ -599,7 +594,7 @@ WORD is_he_joy(void)
 }
 
 /******************************************************************************
- Function: WORD am_i_joy(void)
+ Function: uint16 am_i_joy(void)
 
  By: David Schwartz
 
@@ -612,7 +607,7 @@ WORD is_he_joy(void)
 
  Description:   answers the question: is the other current fighter joystick controlled
 ******************************************************************************/
-WORD am_i_joy(void)
+uint16 am_i_joy(void)
 {
 	if (current_proc->pdata.p_flags & PM_JOY)
 		return(SYSTEM_CARRY_SET);
@@ -620,7 +615,7 @@ WORD am_i_joy(void)
 }
 
 /******************************************************************************
- Function: WORD am_i_facing_him(void)
+ Function: uint16 am_i_facing_him(void)
 
  By: David Schwartz
 
@@ -633,9 +628,9 @@ WORD am_i_joy(void)
 
  Description:   answers the question with a carry, is the current proc facing the other fighter?
 ******************************************************************************/
-WORD am_i_facing_him(void)
+uint16 am_i_facing_him(void)
 {
-	WORD mask=0;
+	uint16 mask=0;
 
 	if (is_he_right(current_proc)==SYSTEM_CARRY_CLR)                // assume: no flip needed if other to right
 		mask=M_FLIPH;
@@ -646,7 +641,7 @@ WORD am_i_facing_him(void)
 }
 
 /******************************************************************************
- Function: WORD is_he_airborn(void)
+ Function: uint16 is_he_airborn(void)
 
  By: David Schwartz
 
@@ -659,7 +654,7 @@ WORD am_i_facing_him(void)
 
  Description:   answers the question: is the other dude in the air
 ******************************************************************************/
-WORD is_he_airborn(void)
+uint16 is_he_airborn(void)
 {
 	OBJECT *odude;
 
@@ -826,7 +821,7 @@ void wait_for_landing(void)
 }
 
 /******************************************************************************
- Function: void wait_for_his_dog(long dog)
+ Function: void wait_for_his_dog(sint32 dog)
 
  By: David Schwartz
 
@@ -838,7 +833,7 @@ void wait_for_landing(void)
 
  Description:   wait until other player is within dog parameter
 ******************************************************************************/
-void wait_for_his_dog(long dog)
+void wait_for_his_dog(sint32 dog)
 {
 	PROCESS *ptemp=current_proc->pdata.p_otherproc;
 	OBJECT *otemp=ptemp->pa8;
@@ -853,7 +848,7 @@ void wait_for_his_dog(long dog)
 }
 
 /******************************************************************************
- Function: void update_tsl(WORD *tsl,OBJECT *obj)
+ Function: void update_tsl(uint16 *tsl,OBJECT *obj)
 
  By: David Schwartz
 
@@ -866,7 +861,7 @@ void wait_for_his_dog(long dog)
 
  Description:   update fighters last tick for current button op
 ******************************************************************************/
-void update_tsl(WORD *tsl,OBJECT *obj)
+void update_tsl(uint16 *tsl,OBJECT *obj)
 {
 	if (obj->oid!=PID_P1)                                                           // not p1 so point to p2 ram
 		tsl++;
@@ -877,7 +872,7 @@ void update_tsl(WORD *tsl,OBJECT *obj)
 }
 
 /******************************************************************************
- Function: WORD am_i_short(void)
+ Function: uint16 am_i_short(void)
 
  By: David Schwartz
 
@@ -890,7 +885,7 @@ void update_tsl(WORD *tsl,OBJECT *obj)
 
  Description:   determines if I am short or not
 ******************************************************************************/
-WORD am_i_short(void)
+uint16 am_i_short(void)
 {
 	if (get_my_height()<SCY(0x67))
 		return(SYSTEM_CARRY_SET);
@@ -898,7 +893,7 @@ WORD am_i_short(void)
 }
 
 /******************************************************************************
- Function: WORD is_he_short(void)
+ Function: uint16 is_he_short(void)
 
  By: David Schwartz
 
@@ -911,11 +906,11 @@ WORD am_i_short(void)
 
  Description:   determines if I am short or not
 ******************************************************************************/
-WORD is_he_short(void)
+uint16 is_he_short(void)
 {
 	PROCESS *ta13;
 	OBJECT *ta8;
-	WORD results;
+	uint16 results;
 
 	ta13=current_proc;
 	ta8=ta13->pa8;
@@ -927,7 +922,7 @@ WORD is_he_short(void)
 }
 
 /******************************************************************************
- Function: WORD am_i_close_to_edge(PROCESS *mproc)
+ Function: uint16 am_i_close_to_edge(PROCESS *mproc)
 
  By: David Schwartz
 
@@ -940,7 +935,7 @@ WORD is_he_short(void)
 
  Description:   check to see if I am close to the edge
 ******************************************************************************/
-WORD am_i_close_to_edge(PROCESS *mproc)
+uint16 am_i_close_to_edge(PROCESS *mproc)
 {
 
 	get_my_dfe();
@@ -948,7 +943,7 @@ WORD am_i_close_to_edge(PROCESS *mproc)
 	if (is_he_right(mproc)==SYSTEM_CARRY_CLR)
 		current_proc->a5=current_proc->a6;
 
-	(long)current_proc->a0=0x40000;                                 // create faster stumbles
+	(sint32)current_proc->a0=0x40000;                                 // create faster stumbles
 
 	if (current_proc->a5<CLOSE_TO_EDGE)
 		return(SYSTEM_CARRY_SET);
@@ -990,7 +985,7 @@ void killfx(void)
 ******************************************************************************/
 void face_opponent(OBJECT *obj)
 {
-	WORD flag=M_FLIPH;
+	uint16 flag=M_FLIPH;
 
 	if (is_he_right(current_proc)==SYSTEM_CARRY_SET)        // attacker to the right of me ??
 		flag=0;                                                         // yes, i should not be flipped
@@ -1000,7 +995,7 @@ void face_opponent(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: WORD is_he_right(PROCESS *ptemp)
+ Function: uint16 is_he_right(PROCESS *ptemp)
 
  By: David Schwartz
 
@@ -1013,7 +1008,7 @@ void face_opponent(OBJECT *obj)
 
  Description:   answers question: is the other dude to the right of me?
 ******************************************************************************/
-WORD is_he_right(PROCESS *ptemp)
+uint16 is_he_right(PROCESS *ptemp)
 {
 
 	if ((ptemp->pdata.p_otherguy)->oxpos.pos > (ptemp->pa8->oxpos.pos))
@@ -1022,7 +1017,7 @@ WORD is_he_right(PROCESS *ptemp)
 }
 
 /******************************************************************************
- Function: WORD is_he_left(PROCESS *ptemp)
+ Function: uint16 is_he_left(PROCESS *ptemp)
 
  By: David Schwartz
 
@@ -1035,7 +1030,7 @@ WORD is_he_right(PROCESS *ptemp)
 
  Description:   answers question: is the other dude to the left of me?
 ******************************************************************************/
-WORD is_he_left(PROCESS *ptemp)
+uint16 is_he_left(PROCESS *ptemp)
 {
 	if (is_he_right(ptemp)==SYSTEM_CARRY_SET)
 		return(SYSTEM_CARRY_CLR);
@@ -1082,8 +1077,8 @@ void delete_slave(void)
 
  Description:   Calls murder_myoinit and then set the second palette to the vogel score palette
 ******************************************************************************/
-extern WORD LOADING_P[];
-extern WORD loading_pal;
+extern uint16 LOADING_P[];
+extern uint16 loading_pal;
 void murder_myoinit_score(void)
 {
 	murder_myoinit();
@@ -1148,7 +1143,7 @@ void fastxfer(PROCESS *pxfer,JUMPTBL jumpptr)
 }
 
 /******************************************************************************
- Function: PROCESS *create_and_kill(WORD pid,FUNC routine)
+ Function: PROCESS *create_and_kill(uint16 pid,FUNC routine)
 
  By: David Schwartz
 
@@ -1161,14 +1156,14 @@ void fastxfer(PROCESS *pxfer,JUMPTBL jumpptr)
 
  Description:   creates a process and kills any old ones with the same id
 ******************************************************************************/
-PROCESS *create_and_kill(WORD pid,FUNC routine)
+PROCESS *create_and_kill(uint16 pid,FUNC routine)
 {
 	dallprc(pid);
 	return(CREATE(pid,routine));
 }
 
 /******************************************************************************
- Function: PROCESS *create_if_gone(WORD pid,FUNC routine)
+ Function: PROCESS *create_if_gone(uint16 pid,FUNC routine)
 
  By: David Schwartz
 
@@ -1181,7 +1176,7 @@ PROCESS *create_and_kill(WORD pid,FUNC routine)
 
  Description:   creates a process if it's id does not already exist
 ******************************************************************************/
-PROCESS *create_if_gone(WORD pid,FUNC routine)
+PROCESS *create_if_gone(uint16 pid,FUNC routine)
 {
 	PROCESS *ptemp;
 
@@ -1193,7 +1188,7 @@ PROCESS *create_if_gone(WORD pid,FUNC routine)
 }
 
 /******************************************************************************
- Function: void kill_ocp(WORD id,WORD mask)
+ Function: void kill_ocp(uint16 id,uint16 mask)
 
  By: David Schwartz
 
@@ -1206,7 +1201,7 @@ PROCESS *create_if_gone(WORD pid,FUNC routine)
 
  Description:   traverse the three object lists and kill a class of objects
 ******************************************************************************/
-void kill_ocp(WORD id,WORD mask)
+void kill_ocp(uint16 id,uint16 mask)
 {
 	koc2(&objlst,id,mask);                                                  // traverse object list 1
 	koc2(&objlst2,id,mask);                                                 // traverse object list 2
@@ -1216,7 +1211,7 @@ void kill_ocp(WORD id,WORD mask)
 }
 
 /******************************************************************************
- Function: void koc2(OBJECT **olist,WORD id,WORD mask)
+ Function: void koc2(OBJECT **olist,uint16 id,uint16 mask)
 
  By: David Schwartz
 
@@ -1231,10 +1226,10 @@ void kill_ocp(WORD id,WORD mask)
  Description:   kill a class of objects and delete then from the pallete count they were on
 ******************************************************************************/
 #if DEBUG
-extern WORD objcnt;
+extern uint16 objcnt;
 #endif
 
-void koc2(OBJECT **olist,WORD id,WORD mask)
+void koc2(OBJECT **olist,uint16 id,uint16 mask)
 {
 	OBJECT *obj_ptr;
 	OBJECT *obj_prev;
@@ -1268,7 +1263,7 @@ void koc2(OBJECT **olist,WORD id,WORD mask)
 }
 
 /******************************************************************************
- Function: void change_oid_list(OBJECT **olist,WORD oldid,WORD newid)
+ Function: void change_oid_list(OBJECT **olist,uint16 oldid,uint16 newid)
 
  By: David Schwartz
 
@@ -1282,7 +1277,7 @@ void koc2(OBJECT **olist,WORD id,WORD mask)
 
  Description:   change all oldid's to newid's in the specified list
 ******************************************************************************/
-void change_oid_list(OBJECT **olist,WORD oldid,WORD newid)
+void change_oid_list(OBJECT **olist,uint16 oldid,uint16 newid)
 {
 	OBJECT *obj_ptr;
 
@@ -1316,7 +1311,7 @@ void change_oid_list(OBJECT **olist,WORD oldid,WORD newid)
 void swpal(void *charpal,OBJECT *obj)
 {
 	delpal(obj);
-	if ((obj->opal=get_fore_pal((WORD *)charpal))==0)
+	if ((obj->opal=get_fore_pal((uint16 *)charpal))==0)
 		ermac(8);
 }
 
@@ -1345,7 +1340,7 @@ void wait_forever(void)
 }
 
 /******************************************************************************
- Function: void shake2(OBJECT *obj,WORD xpixel,WORD ypixel,WORD shakes,WORD sleep)
+ Function: void shake2(OBJECT *obj,uint16 xpixel,uint16 ypixel,uint16 shakes,uint16 sleep)
 
  By: David Schwartz
 
@@ -1361,7 +1356,7 @@ void wait_forever(void)
 
  Description:   shake specified dude up
 ******************************************************************************/
-void shake2(OBJECT *obj,WORD xpixel,WORD ypixel,WORD shakes,WORD sleep)
+void shake2(OBJECT *obj,uint16 xpixel,uint16 ypixel,uint16 shakes,uint16 sleep)
 {
 	do
 	{
@@ -1391,7 +1386,7 @@ void shake2(OBJECT *obj,WORD xpixel,WORD ypixel,WORD shakes,WORD sleep)
 
  Description:   routine to do the chores of taking over someone
 ******************************************************************************/
-void takeover_him_routine(WORD th_index,JUMPTBL xferpt)
+void takeover_him_routine(uint16 th_index,JUMPTBL xferpt)
 {
 	PROCESS *ptemp;
 
@@ -1423,7 +1418,7 @@ void takeover_him_routine(WORD th_index,JUMPTBL xferpt)
 
 
 /******************************************************************************
- Function: WORD get_tsl(WORD *mtime,OBJECT *obj)
+ Function: uint16 get_tsl(uint16 *mtime,OBJECT *obj)
 
  By: David Schwartz
 
@@ -1437,7 +1432,7 @@ void takeover_him_routine(WORD th_index,JUMPTBL xferpt)
  Description:   get the amount of time (ticks) that has elapsed
 		since the last time we updated this ram.
 ******************************************************************************/
-WORD get_tsl(WORD *mtime,OBJECT *obj)
+uint16 get_tsl(uint16 *mtime,OBJECT *obj)
 {
 	if (obj->oid==PID_P2)
 		mtime++;                                        // point to player 2 ram
@@ -1448,7 +1443,7 @@ WORD get_tsl(WORD *mtime,OBJECT *obj)
 }
 
 /******************************************************************************
- Function: void damage_to_me(WORD damage,OBJECT *obj)
+ Function: void damage_to_me(uint16 damage,OBJECT *obj)
 
  By: David Schwartz
 
@@ -1461,7 +1456,7 @@ WORD get_tsl(WORD *mtime,OBJECT *obj)
 
  Description:   dude call this routine to give away awards to other player
 ******************************************************************************/
-void damage_to_me(WORD damage,OBJECT *obj)
+void damage_to_me(uint16 damage,OBJECT *obj)
 {
 	if (obj==p1_obj)
 		bar_reducer(PLAYER1_TYPE,&damage);
@@ -1498,7 +1493,7 @@ void half_x_vel(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: ADDRESS get_his_char_ani(WORD anitab,short animnum)
+ Function: ADDRESS get_his_char_ani(uint16 anitab,short animnum)
 
  By: David Schwartz
 
@@ -1511,7 +1506,7 @@ void half_x_vel(OBJECT *obj)
 
  Description:   set the other dudes animation
 ******************************************************************************/
-ADDRESS get_his_char_ani(WORD anitab,short animnum)
+ADDRESS get_his_char_ani(uint16 anitab,short animnum)
 {
 	PROCESS *ptemp;
 	ADDRESS animptr;
@@ -1622,7 +1617,7 @@ void match_me_with_him(void)
 ******************************************************************************/
 PROCESS *gmo_proc(void *heapptr)
 {
-	LONG animframe;
+	uint32 animframe;
 #if !MULTI_OFF
 	PROCESS *ptemp;
 
@@ -1632,7 +1627,7 @@ PROCESS *gmo_proc(void *heapptr)
 #endif
 
 	animframe=GET_LONG(current_proc->pa9);
-	animframe=(LONG)COMPUTE_ADDR(heapptr,animframe);
+	animframe=(uint32)COMPUTE_ADDR(heapptr,animframe);
 
 #if MULTI_OFF
 	get_multi_obj((ADDRESS *)animframe,0,heapptr,PFLAG_PALLOAD);
@@ -1658,14 +1653,14 @@ PROCESS *gmo_proc(void *heapptr)
 ******************************************************************************/
 void multi_dummy_proc(void)
 {
-	while (TRUE)
+	while (1)
 	{
 		process_sleep(0x1000);
 	}
 }
 
 /******************************************************************************
- Function: OBJECT *get_multi_obj(ADDRESS *framelist,void *mram,void *heapptr,WORD getpal)
+ Function: OBJECT *get_multi_obj(ADDRESS *framelist,void *mram,void *heapptr,uint16 getpal)
 
  By: David Schwartz
 
@@ -1682,13 +1677,13 @@ void multi_dummy_proc(void)
 
  Description -  get a multipart object
 ******************************************************************************/
-OBJECT *get_multi_obj(ADDRESS *framelist,void *mram,void *heapptr,WORD getpal)
+OBJECT *get_multi_obj(ADDRESS *framelist,void *mram,void *heapptr,uint16 getpal)
 {
 	OBJECT *obj;
-	LONG frame;
+	uint32 frame;
 
 	frame=GET_LONG(framelist);
-	frame=(LONG)COMPUTE_ADDR(heapptr,frame);
+	frame=(uint32)COMPUTE_ADDR(heapptr,frame);
 
 	current_proc->pa8=obj=object_setup((OIMGTBL *)frame,mram,getpal & PFLAG_PALLOAD);
 	obj->oheap=heapptr;
@@ -1715,7 +1710,7 @@ OBJECT *get_multi_obj(ADDRESS *framelist,void *mram,void *heapptr,WORD getpal)
 }
 
 /******************************************************************************
- Function: OBJECT *get_single_obj(LONG frame,void *heapptr,void *pal,WORD palflag)
+ Function: OBJECT *get_single_obj(uint32 frame,void *heapptr,void *pal,uint16 palflag)
 
  By: David Schwartz
 
@@ -1730,7 +1725,7 @@ OBJECT *get_multi_obj(ADDRESS *framelist,void *mram,void *heapptr,WORD getpal)
 
  Description -  get a single object
 ******************************************************************************/
-OBJECT *get_single_obj(LONG frame,void *heapptr,void *pal,WORD palflag)
+OBJECT *get_single_obj(uint32 frame,void *heapptr,void *pal,uint16 palflag)
 {
 	OBJECT *obj;
 
@@ -1740,15 +1735,15 @@ OBJECT *get_single_obj(LONG frame,void *heapptr,void *pal,WORD palflag)
 
 //WIN95: FIX_HARD_SONY_MEMORY_ADDRESSES
 //	if (frame<0x80000000)                                                   // only compute address if value is an offset
-//		frame=(LONG)COMPUTE_ADDR(heapptr,frame);
+//		frame=(uint32)COMPUTE_ADDR(heapptr,frame);
 	if (frame<0x400000)
-		frame=(LONG)COMPUTE_ADDR(heapptr,frame);
+		frame=(uint32)COMPUTE_ADDR(heapptr,frame);
 
 	obj=object_setup((OIMGTBL *)frame,pal,palflag & PFLAG_PALLOAD);         // flag: get a  pal
 
 	obj->oheap=heapptr;
 
-	(LONG)obj->oimg=frame;
+	(uint32)obj->oimg=frame;
 
 	obj->osag=((OIMGTBL *)frame)->isagptr;                  // pass sag
 	obj->osize.yx=((OIMGTBL *)frame)->size.yx;              // pass size
@@ -1757,7 +1752,7 @@ OBJECT *get_single_obj(LONG frame,void *heapptr,void *pal,WORD palflag)
 }
 #include "MKGUYS.H"
 /******************************************************************************
- Function: OBJECT *object_setup(OIMGTBL *frame,void *mram,WORD getpal)
+ Function: OBJECT *object_setup(OIMGTBL *frame,void *mram,uint16 getpal)
 
 
  By: David Schwartz
@@ -1774,7 +1769,7 @@ OBJECT *get_single_obj(LONG frame,void *heapptr,void *pal,WORD palflag)
  Description -  setup object
 ******************************************************************************/
 
-OBJECT *object_setup(OIMGTBL *frame,void *palram,WORD getpal)
+OBJECT *object_setup(OIMGTBL *frame,void *palram,uint16 getpal)
 {
 	OBJECT *obj;
 
@@ -1788,12 +1783,12 @@ OBJECT *object_setup(OIMGTBL *frame,void *palram,WORD getpal)
 #if SONY_PSX
 #endif
 //WIN95: FIX_HARD_SONY_MEMORY_ADDRESSES
-//		if ((long)((frame+1)->isagptr)<0)
+//		if ((sint32)((frame+1)->isagptr)<0)
 //			palram=(frame+1)->isagptr;
 		if (palram == 0)
 			palram=(frame+1)->isagptr;
 
-		obj->opal=get_fore_pal((WORD *)palram);
+		obj->opal=get_fore_pal((uint16 *)palram);
 	}
 
 	/* gobj8 */
@@ -1832,12 +1827,12 @@ OBJECT *gbo_dmawnz(OIMGTBL *frame,void *heapptr,void *palram)
 #if SONY_PSX
 #endif
 //WIN95: FIX_HARD_SONY_MEMORY_ADDRESSES
-//	if ((long)((frame+1)->isagptr)<0)
+//	if ((sint32)((frame+1)->isagptr)<0)
 //		palram=(frame+1)->isagptr;
 	if (palram == 0)
 		palram=(frame+1)->isagptr;
 
-	obj->opal=get_back_pal((WORD *)palram);
+	obj->opal=get_back_pal((uint16 *)palram);
 
 	obj->ozval=0;                                                   // initial z
 	obj->oimg=(void *)frame;
@@ -1850,7 +1845,7 @@ OBJECT *gbo_dmawnz(OIMGTBL *frame,void *heapptr,void *palram)
 }
 
 /******************************************************************************
- Function: void get_his_a11_ani(WORD animnum)
+ Function: void get_his_a11_ani(uint16 animnum)
 
  By: David Schwartz
 
@@ -1864,7 +1859,7 @@ OBJECT *gbo_dmawnz(OIMGTBL *frame,void *heapptr,void *palram)
 
  Description:   setup the other guys animation
 ******************************************************************************/
-void get_his_a11_ani(WORD animnum)
+void get_his_a11_ani(uint16 animnum)
 {
 	ADDRESS animtemp;
 
@@ -1924,7 +1919,7 @@ void grab_screen(void)
 ******************************************************************************/
 void sync_wait_dma_q(void)
 {
-	WORD curtick=irq_timer;
+	uint16 curtick=irq_timer;
 
 //	while (curtick==irq_timer);             // wait until next vblank
 
@@ -2064,7 +2059,7 @@ void lineup_on_a9(short pa9)
 
 	new_scroll_init();
 	ptemp=CREATE(PID_SCROLL,scroll_a9);
-	((long)ptemp->pa9)=(long)pa9;
+	((sint32)ptemp->pa9)=(sint32)pa9;
 	return;
 }
 
@@ -2140,7 +2135,7 @@ void start_shadows(void)
 }
 
 /******************************************************************************
- Function: void gravity_ani(WORD anispeed,long inity,long gravity)
+ Function: void gravity_ani(uint16 anispeed,sint32 inity,sint32 gravity)
 
  By: David Schwartz
 
@@ -2157,7 +2152,7 @@ void start_shadows(void)
 
  Description:   gravity animation loop
 ******************************************************************************/
-void gravity_ani(WORD anispeed,long inity,long gravity)
+void gravity_ani(uint16 anispeed,sint32 inity,sint32 gravity)
 {
 	OBJECT *obj=current_proc->pa8;
 	short done;
@@ -2231,7 +2226,7 @@ void gravity_ani(WORD anispeed,long inity,long gravity)
 }
 
 /******************************************************************************
- Function: WORD hit_ground_yet(OBJECT *obj)
+ Function: uint16 hit_ground_yet(OBJECT *obj)
 
  By: David Schwartz
 
@@ -2244,7 +2239,7 @@ void gravity_ani(WORD anispeed,long inity,long gravity)
 
  Description:   hit the ground yet
 ******************************************************************************/
-WORD hit_ground_yet(OBJECT *obj)
+uint16 hit_ground_yet(OBJECT *obj)
 {
 	if ((obj->oypos.u.intpos+obj->osize.u.ypos)<current_proc->pdata.p_ganiy-8)
 		return(SYSTEM_CARRY_CLR);
@@ -2277,7 +2272,7 @@ short nrand(void)
 }
 
 /******************************************************************************
- Function: long random(void)
+ Function: sint32 random(void)
 
  By: David Schwartz
 
@@ -2289,7 +2284,7 @@ short nrand(void)
 
  Description:   generate a random number
 ******************************************************************************/
-long random(void)
+sint32 random(void)
 {
 	//rand_num=rand()*rand();
 	rand_num=nrand()*nrand();
@@ -2298,7 +2293,7 @@ long random(void)
 }
 
 /******************************************************************************
- Function: WORD randu(LONG range)
+ Function: uint16 randu(uint32 range)
 
  By: David Schwartz
 
@@ -2310,7 +2305,7 @@ long random(void)
 
  Description:   ranged random #
 ******************************************************************************/
-WORD randu(LONG range)
+uint16 randu(uint32 range)
 {
 	uint32 rnd;
 	uint32 result;
@@ -2318,14 +2313,14 @@ WORD randu(LONG range)
 	if ( range==0 )
 		return(0);
 
-	rnd=(LONG)random();
+	rnd=(uint32)random();
 
 	result=(rnd % range)+1;
-	return((WORD)result);
+	return((uint16)result);
 }
 
 /******************************************************************************
- Function: long srandarc(LONG pa0)
+ Function: sint32 srandarc(uint32 pa0)
 
  By: David Schwartz
 
@@ -2337,17 +2332,17 @@ WORD randu(LONG range)
 
  Description:   signed ranged random # +-range
 ******************************************************************************/
-long srandarc(LONG pa0)
+sint32 srandarc(uint32 pa0)
 {
-	long a0;
+	sint32 a0;
 
 	a0=randu(pa0<<1);
-	a0-=(long)pa0;
+	a0-=(sint32)pa0;
 	return(a0);
 }
 
 /******************************************************************************
- Function: WORD randper(WORD prob)
+ Function: uint16 randper(uint16 prob)
 
  By: David Schwartz
 
@@ -2360,12 +2355,12 @@ long srandarc(LONG pa0)
 
  Description:   random percent routine
 ******************************************************************************/
-WORD randper(WORD prob)
+uint16 randper(uint16 prob)
 {
-	LONG rnd;
-	LONG result;
+	uint32 rnd;
+	uint32 result;
 
-	rnd=(LONG)random();
+	rnd=(uint32)random();
 
 	//result=rnd*1000;
 	//result=((result & 0x0000ffff));
@@ -2441,7 +2436,7 @@ void back_to_shang_check(void)
 }
 
 /******************************************************************************
- Function: WORD am_i_shang(OBJECT *pa8)
+ Function: uint16 am_i_shang(OBJECT *pa8)
 
  By: David Schwartz
 
@@ -2454,7 +2449,7 @@ void back_to_shang_check(void)
 
  Description:   check to see if it is time to revert to shang
 ******************************************************************************/
-WORD am_i_shang(OBJECT *pa8)
+uint16 am_i_shang(OBJECT *pa8)
 {
 	if (p1_obj==pa8 && p1_char==FT_ST)              // check if orig ST
 		return(SYSTEM_CARRY_SET);
@@ -2490,7 +2485,7 @@ extern short ochar_ground_offsets[];
 void back_to_shang_form(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	WORD ochar;
+	uint16 ochar;
 	void *animframe;
 	PROCESS *ptemp;
 
@@ -2530,7 +2525,7 @@ void back_to_shang_form(void)
 			PsxSoundLoadFighter1(FT_ST);
 		else PsxSoundLoadFighter2(FT_ST);
 
-		if (obj==p1_obj)                                                        // set heap to belong to correct owner
+		if (obj==p1_obj)                                                        // set heap to besint32 to correct owner
 			p1_heap_char=FT_ST;
 		else p2_heap_char=FT_ST;
 
@@ -2608,7 +2603,7 @@ void lower_dragon(void)
 }
 
 /******************************************************************************
- Function: WORD is_he_facing_me(void)
+ Function: uint16 is_he_facing_me(void)
 
  By: David Schwartz
 
@@ -2621,10 +2616,10 @@ void lower_dragon(void)
 
  Description:   is other dude facing me
 ******************************************************************************/
-WORD is_he_facing_me(void)
+uint16 is_he_facing_me(void)
 {
 	PROCESS *pa13;
-	WORD result;
+	uint16 result;
 
 	pa13=current_proc;
 
@@ -2754,7 +2749,7 @@ void immune_mpp(void)
 	return;
 }
 
-WORD get_my_matchw(void)
+uint16 get_my_matchw(void)
 {
 	if (current_proc->pa8==p1_obj)
 		return(p1_matchw);
@@ -2764,7 +2759,7 @@ WORD get_my_matchw(void)
 	}
 }
 
-WORD get_his_matchw(void)
+uint16 get_his_matchw(void)
 {
 	if (current_proc->pa8!=p1_obj)
 		return(p1_matchw);
@@ -2775,7 +2770,7 @@ WORD get_his_matchw(void)
 }
 
 /******************************************************************************
- Function: OBJECT *make_solid_object(WORD pa0,WORD pa3x,WORD pa3y)
+ Function: OBJECT *make_solid_object(uint16 pa0,uint16 pa3x,uint16 pa3y)
 
  By: David Schwartz
 
@@ -2788,7 +2783,7 @@ WORD get_his_matchw(void)
 
  Description:   create a solid color object
 ******************************************************************************/
-OBJECT *make_solid_object(WORD pa0,WORD pa3x,WORD pa3y)
+OBJECT *make_solid_object(uint16 pa0,uint16 pa3x,uint16 pa3y)
 {
 	OBJECT *obj;
 

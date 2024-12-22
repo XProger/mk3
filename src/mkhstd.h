@@ -19,7 +19,7 @@
 typedef struct hscore
 {
 	char hinit[4];			// initials
-	WORD wiar;					// # of wins in a row
+	uint16 wiar;					// # of wins in a row
 } HSCORE;
 
 #define ENTRIES_PER_PAGE	10
@@ -46,11 +46,11 @@ typedef struct hscore
 void enter_initials(void);
 void print_1_character(char ta0,short ta2x,short ta2y);
 void get_initial_proc(void);
-WORD check_for_rub(void);
+uint16 check_for_rub(void);
 
 void high_score_background(void);
 void high_score_text(void);
-OBJECT *get_one_initial(WORD *pa2x,WORD *pa2y,WORD letnum);
+OBJECT *get_one_initial(uint16 *pa2x,uint16 *pa2y,uint16 letnum);
 void button_wait(void);
 void box_entry(void);
 void boxme(RECT_PSX *box);
@@ -58,8 +58,8 @@ void valid_move(void);
 void erasebox(void);
 void insert_entry(void);
 void print_rankings(void);
-void print_line(WORD i);
-WORD does_a0_cut_it(WORD pa0);
+void print_line(uint16 i);
+uint16 does_a0_cut_it(uint16 pa0);
 
 /*
  *	MACROS

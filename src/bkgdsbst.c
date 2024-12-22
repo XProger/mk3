@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -41,7 +36,7 @@ typedef struct sub_lite {
 	void *spal;
 	short sypos;
 	short sxpos;
-	LONG sflip;
+	uint32 sflip;
 } SLITE;
 
 void calla_street(void);
@@ -297,7 +292,7 @@ SLITE lit_object_table[] =
 	{0,0,0,0,0}
 };
 
-WORD train_table[] =
+uint16 train_table[] =
 {
 	1,TRAINX,1,
 	2,SCX(0x51)-1,1,
@@ -458,7 +453,7 @@ void light_proc(void)
 	gleam_list=baklst1;				// oa9 -> gleam object list
 
 	/* lproc2 */
-	while (TRUE)
+	while (1)
 	{
 		loop=5;
 
@@ -524,7 +519,7 @@ OBJECT *get_lit_list(SLITE *table)
 
 	(OBJECT *)current_proc->a0=obj_free;
 	oa9=NULL;
-	while (TRUE)
+	while (1)
 	{
 		(ADDRESS)img=current_proc->a5=(ADDRESS)table->simg;		// get img
 		if (current_proc->a5==0)
@@ -574,8 +569,8 @@ OBJECT *get_lit_list(SLITE *table)
 ******************************************************************************/
 void train_proc(void)
 {
-	WORD *tableptr;
-	WORD x;
+	uint16 *tableptr;
+	uint16 x;
 	OBJECT *prev_train,*obj;
 	OIMGTBL *train_frame;
 
@@ -589,15 +584,15 @@ void train_proc(void)
 	tableptr=train_table;
 TRAIN3:
 	current_proc->a5=GET_WORD(tableptr)++;		// grab image offset
-	if ((WORD)current_proc->a5==0)
+	if ((uint16)current_proc->a5==0)
 	{
 		tableptr=NULL;
 		goto TRAIN5;
 	}
 
 //TRAIN2:
-	//gso_dmawnz_ns(obj,(ADDRESS)train_frame=(ADDRESS)train_pieces[(WORD)current_proc->a5-1],&bkgd_subway_anims,0);
-	obj=gbo_dmawnz(train_frame=(OIMGTBL *)train_pieces[(WORD)current_proc->a5-1],&bkgd_subway_anims,0);
+	//gso_dmawnz_ns(obj,(ADDRESS)train_frame=(ADDRESS)train_pieces[(uint16)current_proc->a5-1],&bkgd_subway_anims,0);
+	obj=gbo_dmawnz(train_frame=(OIMGTBL *)train_pieces[(uint16)current_proc->a5-1],&bkgd_subway_anims,0);
 	set_noscroll(obj);
 	obj->oid=OID_FX;						// mark train as an effect so that we can kill it later
 	obj->oflags2|=M_YLOCK;

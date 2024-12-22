@@ -220,7 +220,7 @@ void PsxSoundLoadFighter2Fatality(int lcdnum)
 	LoadLCD(lcdfatallist_arr[lcdnum]);
 }
 
-unsigned long PsxSoundInit(char *ptrtowmd)
+uint32 PsxSoundInit(char *ptrtowmd)
 {
     LoadWMD(WMD_NAME);
     return 0;

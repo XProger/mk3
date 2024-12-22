@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -63,7 +58,7 @@ JUMPTBL propell_table [] =
 };
 
 /******************************************************************************
- Function: void do_body_propell(WORD pindex)
+ Function: void do_body_propell(uint16 pindex)
 
  By: David Schwartz
 
@@ -75,7 +70,7 @@ JUMPTBL propell_table [] =
 
  Description:	initiate a body propell move
 ******************************************************************************/
-void do_body_propell(WORD pindex)
+void do_body_propell(uint16 pindex)
 {
 	if (pindex>= (sizeof(propell_table)/sizeof(propell_table[0])))
 	{
@@ -313,7 +308,7 @@ short ochar_zoom_lineups[][2]=
 ******************************************************************************/
 void zoom_hit(OBJECT *pa8)
 {
-	LONG *idptr;
+	uint32 *idptr;
 
 	if (d_front_me_a5()<SCX(0xe0))
 		set_his_noedge;			// avoid corner bs
@@ -594,19 +589,19 @@ void prop_do_lao_tele(void)
 void prop_do_tele_explode(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	long a5,a6;
+	sint32 a5,a6;
 
-	a5=(long)current_proc->a5=obj->oxvel.pos;
-	a6=(long)current_proc->a6=obj->oyvel.pos;
+	a5=(sint32)current_proc->a5=obj->oxvel.pos;
+	a6=(sint32)current_proc->a6=obj->oyvel.pos;
 
 	current_proc->pdata.p_action=ACT_TELE_EXPLODE;
 	air_init_special(current_proc->pa8);
 
-	(long)current_proc->a5=a5;
-	(long)current_proc->a6=a6;
+	(sint32)current_proc->a5=a5;
+	(sint32)current_proc->a6=a6;
 
-	obj->oxvel.pos=(long)current_proc->a5;
-	obj->oyvel.pos=(long)current_proc->a6;
+	obj->oxvel.pos=(sint32)current_proc->a5;
+	obj->oyvel.pos=(sint32)current_proc->a6;
 
 	animate2_a9(0x0003,ANIM_ROBO_TELE_EXP);
 
@@ -617,7 +612,7 @@ void prop_do_tele_explode(void)
 	do
 	{
 		get_char_ani(ANIM_TABLE2,ANIM_ROBO_TELE_EXP);
-		find_part_a14((WORD)current_proc->a11);
+		find_part_a14((uint16)current_proc->a11);
 
 		gso_dmawnz_np(obj,GET_LONG(current_proc->pa9),obj->oheap,0);
 		obj->ochar=((OBJECT*)current_proc->a10)->ochar;
@@ -697,7 +692,7 @@ void cyrax_implode(void)
 	return;
 }
 
-long limb_speeds[]=
+sint32 limb_speeds[]=
 {
 	-SCX(LSPEED),-SCY(LSPEED),		// LEFT ARM
  	0,-SCY(LSPEED),					// HEAD
@@ -723,8 +718,8 @@ long limb_speeds[]=
 ******************************************************************************/
 void robo_limb_in(void)
 {
-	long *lptr;
-	long xpos,ypos;
+	sint32 *lptr;
+	sint32 xpos,ypos;
 	OBJECT *obj=current_proc->pa8;
 
 	current_proc->pdata.p_store1=(ADDRESS)current_proc->pa9;		// save frame 1
@@ -791,8 +786,8 @@ void robo_limb_in(void)
 ******************************************************************************/
 void robo_limb_out(void)
 {
-	long *lptr;
-	long temp;
+	sint32 *lptr;
+	sint32 temp;
 	OBJECT *obj=current_proc->pa8;
 
 	current_proc->a11-=2;
@@ -830,7 +825,7 @@ void robo_limb_out(void)
 void prop_do_robo_air_grab(void)
 {
 	short loop;
-	long xval,yval,hypo;
+	sint32 xval,yval,hypo;
 	OBJECT *obj=current_proc->pa8;
 
 	current_proc->pdata.p_action=ACT_ROBO_AIRGRAB;
@@ -1227,7 +1222,7 @@ void prop_jax_dash_punch(void)
 	}
 	while(--loop>0);
 
-	current_proc->pdata.p_store1=(LONG)obj->oxvel.pos;			// save vel
+	current_proc->pdata.p_store1=(uint32)obj->oxvel.pos;			// save vel
 
 	/* slow down */
 
@@ -1237,14 +1232,14 @@ void prop_jax_dash_punch(void)
 	{
 		process_sleep(1);
 
-		(long)current_proc->a0=(obj->oxvel.pos);
-		(long)current_proc->a6=(obj->oxvel.pos)>>31;
-		(long)current_proc->a5=((long)current_proc->pdata.p_store1)>>31;
+		(sint32)current_proc->a0=(obj->oxvel.pos);
+		(sint32)current_proc->a6=(obj->oxvel.pos)>>31;
+		(sint32)current_proc->a5=((sint32)current_proc->pdata.p_store1)>>31;
 
 		if (current_proc->a5!=current_proc->a6)
 			current_proc->a0=0;
 
-		set_x_vel(obj,((long)current_proc->a0)-(((long)current_proc->a0)>>5));
+		set_x_vel(obj,((sint32)current_proc->a0)-(((sint32)current_proc->a0)>>5));
 
 		if (strike_check_a0(obj,0x10)==SYSTEM_CARRY_SET)
 			dash_hit(obj);
@@ -1409,7 +1404,7 @@ void bike_hit(OBJECT *obj)
 	}
 	else
 	{
-		shake_a11(0x0003,0x0030);			// start a long shake
+		shake_a11(0x0003,0x0030);			// start a sint32 shake
 
 		animtemp=(ADDRESS)current_proc->pa9;
 
@@ -1741,7 +1736,7 @@ void shake_collision_check(short loop)
 }
 
 /******************************************************************************
- Function: WORD decoy_collision_check(void)
+ Function: uint16 decoy_collision_check(void)
 
  By: David Schwartz
 
@@ -1754,7 +1749,7 @@ void shake_collision_check(short loop)
 
  Description:	collision routine for decoy, determines if collision and sets other guy reaction if hit
 ******************************************************************************/
-WORD decoy_collision_check(void)
+uint16 decoy_collision_check(void)
 {
 	XYTYPE tl_attack,lr_attack;					// attackers box pos
 	XYTYPE tl_defend,lr_defend;					// defenders box pos
@@ -1874,7 +1869,7 @@ void prop_do_lia_fly(void)
 	local_ochar_sound(5);
 
 	obj->ograv.pos=-SCY(0x6000);			// init upwards accel
-	(long)current_proc->a10=SCY(0x60000);	// max speed (a10)
+	(sint32)current_proc->a10=SCY(0x60000);	// max speed (a10)
 	current_proc->a11=SCX(0xd0);
 
 	/* hover0 */
@@ -1944,14 +1939,14 @@ void main_hover_loop(void)
 	OBJECT *obj=current_proc->pa8;
 
 	/* MAIN_HOVER_LOOP */
-	while (TRUE)
+	while (1)
 	{
 		(short)current_proc->a5=distance_from_ground(obj);
 
 		/* left / right movement */
 		if (is_stick_right(current_proc)==SYSTEM_CARRY_SET)
 		{
-			accelerate_x(obj,((long)current_proc->a11=SCX(0x8000)));			// stick left ---> accelerate left
+			accelerate_x(obj,((sint32)current_proc->a11=SCX(0x8000)));			// stick left ---> accelerate left
 			flight_move_ani(obj);
 			goto XDAMP9;
 		}
@@ -1959,7 +1954,7 @@ void main_hover_loop(void)
 		/* hover2 */
 		if (is_stick_left(current_proc)==SYSTEM_CARRY_SET)
 		{
-			accelerate_x(obj,((long)current_proc->a11=-SCX(0x8000)));			// stick right ---> accelerate right
+			accelerate_x(obj,((sint32)current_proc->a11=-SCX(0x8000)));			// stick right ---> accelerate right
 			flight_move_ani(obj);
 			goto XDAMP9;
 		}
@@ -1967,11 +1962,11 @@ void main_hover_loop(void)
 		/* xdamp1 */
 		if (obj->oxvel.pos!=0)
 		{
-			(long)current_proc->a1=obj->oxvel.pos>>4;
+			(sint32)current_proc->a1=obj->oxvel.pos>>4;
 
-			if ((long)current_proc->a1==0 || (long)current_proc->a1==-1)
+			if ((sint32)current_proc->a1==0 || (sint32)current_proc->a1==-1)
 				set_x_vel(obj,0);			// case damp to small, so stop
-			else set_x_vel(obj,(obj->oxvel.pos-(long)current_proc->a1));
+			else set_x_vel(obj,(obj->oxvel.pos-(sint32)current_proc->a1));
 		}
 
 		/* xdamp7 */
@@ -1988,7 +1983,7 @@ void main_hover_loop(void)
 		}
 
 XDAMP9:
-		(long)current_proc->a6=SCY(0x4000);		// stick not up gravity
+		(sint32)current_proc->a6=SCY(0x4000);		// stick not up gravity
 		if (is_stick_up(current_proc)==SYSTEM_CARRY_CLR)
 		{
 			/* hover3, heading down -->pull up */
@@ -1999,23 +1994,23 @@ XDAMP9:
 					goto HOVERS;
 				else
 				{
-					(long)current_proc->a6=SCY(0x2000);
+					(sint32)current_proc->a6=SCY(0x2000);
 				}
 			}
 			else
 			{
-				(long)current_proc->a6=-SCY(0x3000);
+				(sint32)current_proc->a6=-SCY(0x3000);
 
 			}
 		}
 		else
 		{
 			/* stick = up */
-			(long)current_proc->a6=((short)current_proc->a5<=SCY(0xe0)) ? -SCY(0xc000):SCY(0x2000);
+			(sint32)current_proc->a6=((short)current_proc->a5<=SCY(0xe0)) ? -SCY(0xc000):SCY(0x2000);
 		}
 
 		/* hoverd */
-		obj->ograv.pos=(long)current_proc->a6;
+		obj->ograv.pos=(sint32)current_proc->a6;
 
 		if (obj->oyvel.pos>SCY(0x30000))
 			obj->oyvel.pos=SCY(0x30000);
@@ -2087,7 +2082,7 @@ void flight_move_ani(OBJECT *obj)
 
 	current_proc->a0=1;				// 1 - charge forward
 
-	if ((long)current_proc->a11<0)
+	if ((sint32)current_proc->a11<0)
 	{
 		if (is_he_left(current_proc)==SYSTEM_CARRY_CLR)
 			current_proc->a0=2;		// 2 - backoff
@@ -2106,7 +2101,7 @@ void flight_move_ani(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: void accelerate_x(OBJECT *obj,long accel)
+ Function: void accelerate_x(OBJECT *obj,sint32 accel)
 
  By: David Schwartz
 
@@ -2119,9 +2114,9 @@ void flight_move_ani(OBJECT *obj)
 
  Description:	accel x
 ******************************************************************************/
-void accelerate_x(OBJECT *obj,long accel)
+void accelerate_x(OBJECT *obj,sint32 accel)
 {
-	long vel;
+	sint32 vel;
 
 	vel=obj->oxvel.pos+accel;
 
@@ -2166,7 +2161,7 @@ void hover_sleep_1(OBJECT *obj)
 	return;
 }
 
-WORD float_ani_speeds[] =
+uint16 float_ani_speeds[] =
 {
 	6,			// 0 - up
 	3,			// 1 - forward
@@ -2176,7 +2171,7 @@ WORD float_ani_speeds[] =
 };
 
 /******************************************************************************
- Function: void set_float_ani(WORD offset)
+ Function: void set_float_ani(uint16 offset)
 
  By: David Schwartz
 
@@ -2188,7 +2183,7 @@ WORD float_ani_speeds[] =
 
  Description:	set animation info
 ******************************************************************************/
-void set_float_ani(WORD offset)
+void set_float_ani(uint16 offset)
 {
 
 	current_proc->pdata.p_store3=offset;
@@ -2481,7 +2476,7 @@ void prop_do_sg_pounce(void)
 	get_char_ani(ANIM_TABLE2,ANIM_SG_POUNCE);
 	do_next_a9_frame(obj);
 
-	(long)current_proc->a11=(current_proc->pdata.p_otherguy)->oxpos.pos;		// save his x
+	(sint32)current_proc->a11=(current_proc->pdata.p_otherguy)->oxpos.pos;		// save his x
 
 	obj->oyvel.pos=-SCY(0x80000);
 	obj->ograv.pos=-SCY(0x10000);			// neg gravity
@@ -2493,7 +2488,7 @@ void prop_do_sg_pounce(void)
 	}
 	while(distance_off_ground(current_proc,obj)<SCY(0xe8));
 
-	obj->oxpos.pos=(long)current_proc->a11;				// where he was when I took off
+	obj->oxpos.pos=(sint32)current_proc->a11;				// where he was when I took off
 
 	get_char_ani(ANIM_TABLE2,ANIM_SG_POUNCE);
 	((ADDRESS *)current_proc->pa9)+=2;
@@ -2532,7 +2527,7 @@ void prop_do_sg_pounce(void)
 }
 
 /******************************************************************************
- Function: void pounce_jsrp(long pa0,FUNC pa11)
+ Function: void pounce_jsrp(sint32 pa0,FUNC pa11)
 
  By: David Schwartz
 
@@ -2545,7 +2540,7 @@ void prop_do_sg_pounce(void)
 
  Description:	pounce subroutine
 ******************************************************************************/
-void pounce_jsrp(long pa0,FUNC pa11)
+void pounce_jsrp(sint32 pa0,FUNC pa11)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -2719,7 +2714,7 @@ void pounce_ground_him(OBJECT *pa8)
 ******************************************************************************/
 void prop_do_super_kang(void)
 {
-	long ta3,ta1;
+	sint32 ta3,ta1;
 
 	OBJECT *obj=current_proc->pa8;
 
@@ -2743,7 +2738,7 @@ void prop_do_super_kang(void)
 		ta3=1;				// no neg
 
 	/* supfly1 */
-	(long)current_proc->a11=ta3;
+	(sint32)current_proc->a11=ta3;
 	ta1=SCY(0x200000)/ta3;			// dist we want to travel up
 
 	if (ta1>SCY(0x40000))
@@ -2855,7 +2850,7 @@ void prop_do_lk_bike(void)
 	local_ochar_sound(4);
 
 	away_x_vel(current_proc,obj,-SCX(0x90000));
-	(long)current_proc->a11=-SCX(0x90000);
+	(sint32)current_proc->a11=-SCX(0x90000);
 
 	current_proc->a6=(ADDRESS)bike_call;
 	current_proc->a11=6;

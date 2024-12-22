@@ -13,11 +13,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -37,12 +32,12 @@
 #include "valloc.h"
 
 //WIN95: Compressed temple hack
-extern BYTE *back_uncompress_image(BYTE *src);
+extern uint8 *back_uncompress_image(uint8 *src);
 
 typedef struct stable
 {
-	long scrl_value;
-    void (*scrl_func)(WORD);                            /* void function(WORD) */
+	sint32 scrl_value;
+    void (*scrl_func)(uint16);                            /* void function(uint16) */
 } STABLE;
 
 static STABLE scrolls_table[] =
@@ -60,7 +55,7 @@ static STABLE scrolls_table[] =
 };
 
 /******************************************************************************
- Function: void do_background(WORD background)
+ Function: void do_background(uint16 background)
 
  By: David Schwartz
 
@@ -75,7 +70,7 @@ static STABLE scrolls_table[] =
 	2)      Load the background data into VRAM
 	3)      Setup all neccessary background structures/tables/variables
 ******************************************************************************/
-void do_background(WORD background_mod)
+void do_background(uint16 background_mod)
 {
 	load_bkgd=background_mod;                       // set correct load background module #
 
@@ -133,13 +128,13 @@ void background_clear(void)
 }
 
 /* Format:
-	WORD    TPAGE X START,# of DYN TPAGE
-	WORD    x,y dyn tpage
-	WORD    x,y dyn tpage
-	WORD    x,y dyn tpage
+	uint16    TPAGE X START,# of DYN TPAGE
+	uint16    x,y dyn tpage
+	uint16    x,y dyn tpage
+	uint16    x,y dyn tpage
 */
 
-WORD bkgd_vmem_list[] =
+uint16 bkgd_vmem_list[] =
 {
 	BACK_TEXTURE_BASE_X,3,
 	0,256,
@@ -147,7 +142,7 @@ WORD bkgd_vmem_list[] =
 	256,256
 };
 
-WORD mock_vmem_list[] =
+uint16 mock_vmem_list[] =
 {
 	BACK_TEXTURE_BASE_X+128,4,
 	0,256,
@@ -156,7 +151,7 @@ WORD mock_vmem_list[] =
 	256+128,256
 };
 
-WORD vs_vmem_list[] =
+uint16 vs_vmem_list[] =
 {
 	BACK_TEXTURE_BASE_X+128+128,5,
 	0,256,
@@ -167,7 +162,7 @@ WORD vs_vmem_list[] =
 };
 
 #if 0
-WORD sel_vmem_list[] =
+uint16 sel_vmem_list[] =
 {
 	BACK_TEXTURE_BASE_X-128,2,
 	0,256,
@@ -245,10 +240,10 @@ void sony_graphics_setup(void)
 ******************************************************************************/
 void init_background_module(void *module_ptr)
 {
-	WORD rgb;
-	WORD section_flag;
-	LONG temp;
-	//WORD clt_mode,clt_size;
+	uint16 rgb;
+	uint16 section_flag;
+	uint32 temp;
+	//uint16 clt_mode,clt_size;
 	POS *world_ptr;
 	FUNC init_func;
 	ADDRESS **bakmod_ptr;
@@ -268,7 +263,7 @@ void init_background_module(void *module_ptr)
 	/* word #2 = worldtly/ceiling_y */
 	ceiling_y=GET_WORD(module_ptr)++;                       /* set ceiling y position */
 
-	worldtly.pos=(LONG)ceiling_y<<16;
+	worldtly.pos=(uint32)ceiling_y<<16;
 
 	/* word #3 = ground y offset */
 	ground_y=(GET_WORD(module_ptr)++)+ceiling_y;                    /* set ground y position */
@@ -278,7 +273,7 @@ void init_background_module(void *module_ptr)
 
 	if ((short)temp!=CENTER_X)      // this bgnd centered, if so skip
 	{
-		(long)temp=(long)temp<<16;
+		(sint32)temp=(sint32)temp<<16;
 
 		/* set_all_worldtlx */
 		worldtlx1.pos=worldtlx.pos=worldtlx2.pos=worldtlx3.pos=worldtlx4.pos=temp;
@@ -295,7 +290,7 @@ void init_background_module(void *module_ptr)
 	init_func();
 
 	/* word 9 & 10 = scroll table */
-	scrtab=(long *)(GET_LONG(module_ptr)++);                /* set scroll table */
+	scrtab=(sint32 *)(GET_LONG(module_ptr)++);                /* set scroll table */
 
 	/* word 11 & 12 = display lists */
 	dlists=(void *)(GET_LONG(module_ptr)++);                /* set display lists */
@@ -303,7 +298,7 @@ void init_background_module(void *module_ptr)
 	bakmod_ptr=(ADDRESS **)(GET_LONG(module_ptr)++);        /* starting bak?mod to fill */
 	section_flag=0;                                                                 /* start with load mods(0), then center x(1) */
 
-	while (TRUE)
+	while (1)
 	{
 //IBAK3:
 		temp=GET_LONG(module_ptr)++;
@@ -324,7 +319,7 @@ void init_background_module(void *module_ptr)
 					break;
 				default:
 					*bakmod_ptr++=((ADDRESS *)module_ptr)-1;                        /* store ptr to background plane information (module ptr, x,y)*/
-					((LONG *)module_ptr)++;                                         /* skip past x,y init pos */
+					((uint32 *)module_ptr)++;                                         /* skip past x,y init pos */
 					break;
 			}
 		}
@@ -352,7 +347,7 @@ void init_background_module(void *module_ptr)
 }
 
 /******************************************************************************
- Function: void bkgd_texture_load(WORD tsx,WORD tsy)
+ Function: void bkgd_texture_load(uint16 tsx,uint16 tsy)
 
  By: David Schwartz
 
@@ -368,10 +363,10 @@ void init_background_module(void *module_ptr)
  Description:   Load a list of 256 x 256 (8 bit) textures into the frame starting at tsx,tsy.
 				The routine will only load if the current level loaded does not match the load_bkgd level
 ******************************************************************************/
-void bkgd_texture_load(WORD tsx,WORD tsy)
+void bkgd_texture_load(uint16 tsx,uint16 tsy)
 {
-	WORD results;
-	LONG entry;
+	uint16 results;
+	uint32 entry;
 
 	if (table_o_levels[load_bkgd]!=load_level && table_o_levels[load_bkgd]!=LVL_NONE)
 	{
@@ -419,7 +414,7 @@ HACK:
 }
 
 /******************************************************************************
- Function: void vram_texture_load(WORD tsx,WORD tsy,ADDRESS *text_tbl)
+ Function: void vram_texture_load(uint16 tsx,uint16 tsy,ADDRESS *text_tbl)
 
  By: David Schwartz
 
@@ -434,12 +429,12 @@ HACK:
  Description:   Load a list of 256 x 256 (8 bit) textures into the frame starting at tsx,tsy.
 				The routine will only load if the current level loaded does not match the curback's level
 ******************************************************************************/
-void vram_texture_load(WORD tsx,WORD tsy,ADDRESS *text_tbl)
+void vram_texture_load(uint16 tsx,uint16 tsy,ADDRESS *text_tbl)
 {
-	WORD l;
+	uint16 l;
 	RECT_PSX frame;
 	void *text_info;
-	LONG text_tbl_size;
+	uint32 text_tbl_size;
 	void *text_heap=text_tbl;
 	void *idcomp_temp=idcomp_ptr;                                   // save value
 
@@ -462,8 +457,8 @@ void vram_texture_load(WORD tsx,WORD tsy,ADDRESS *text_tbl)
 		//#if BACKGROUND_COMPRESS
 		//if ( load_bkgd == 8)
 		{
-			(BYTE *)idcomp_ptr=(l & 1)?(BYTE *)(&player_heap[PLAYER_HEAP_SIZE]-75*1024):(BYTE *)(&player_heap[PLAYER_HEAP_SIZE]-75*1024*2); // use last 75K Pages
-			text_info=(void*)back_uncompress_image((BYTE *)text_info);
+			(uint8 *)idcomp_ptr=(l & 1)?(uint8 *)(&player_heap[PLAYER_HEAP_SIZE]-75*1024):(uint8 *)(&player_heap[PLAYER_HEAP_SIZE]-75*1024*2); // use last 75K Pages
+			text_info=(void*)back_uncompress_image((uint8 *)text_info);
 		}
 		//#endif
 
@@ -498,22 +493,22 @@ void vram_texture_load(WORD tsx,WORD tsy,ADDRESS *text_tbl)
  Description:   setup floor info parameters
 ******************************************************************************/
 
-extern BYTE *subflor_addr;
+extern uint8 *subflor_addr;
 void setup_floor_info(void *modptr)
 {
-	BYTE *srcfloor;
-	WORD *temp;
+	uint8 *srcfloor;
+	uint16 *temp;
 
 	/* #1 - sag */
-	srcfloor=(BYTE *)GET_LONG(modptr)++;                    // centered
+	srcfloor=(uint8 *)GET_LONG(modptr)++;                    // centered
 
 	if ( load_bkgd==BKGD_STREET_MOD)                                        // hack to make floor space less for SBST module
 	{
 		if ( f_street==0 )
 		{
-			temp=(WORD*)subflor_addr;
+			temp=(uint16*)subflor_addr;
 			unbetterSimpleRLE(srcfloor,&subflor_addr);
-			subflor_addr=srcfloor=(BYTE*)temp;
+			subflor_addr=srcfloor=(uint8*)temp;
 			f_street=1;
 		}
 		else
@@ -523,7 +518,7 @@ void setup_floor_info(void *modptr)
 	}
 
 	/* #2 - set const:pal */
-	(LONG)temp=GET_LONG(modptr)++;
+	(uint32)temp=GET_LONG(modptr)++;
 	skew_constpal=get_fore_pal(temp);
 
 	skew_oc=0;                                                                                              // off center = 0
@@ -655,7 +650,7 @@ void check_only_t(void)
 void background_routine(void)
 {
 	current_proc->a10=BACKGROUND_SLEEP_TIME;
-	while (TRUE)
+	while (1)
 	{
 		multi_plane();
 		process_sleep(current_proc->a10);
@@ -691,7 +686,7 @@ void multi_plane(void)
 
 	int l;
 	PLANETBL *plane;
-	LONG bmod;
+	uint32 bmod;
 	XYTYPE disptl,displr;
 	//OMODULE *mod_ptr;
 	//XYTYPE mod_xysize;
@@ -699,7 +694,7 @@ void multi_plane(void)
 	for (l=0;l<(sizeof(plane_table_info)/sizeof(plane_table_info[0]));l++)
 	{
 		plane=&plane_table_info[l];
-		bmod=(LONG)(*((LONG *)plane->mod_ptr));
+		bmod=(uint32)(*((uint32 *)plane->mod_ptr));
 
 		if (bmod==DUMB_BACKGROUND)                      /* if DUMB BACKGROUND , end list processing */
 			break;
@@ -745,7 +740,7 @@ void multi_plane(void)
 
 ******************************************************************************/
 #if DEBUG
-extern WORD objcnt;
+extern uint16 objcnt;
 #endif
 
 void display_delete(OBJECT **baklst,XYTYPE *tl,XYTYPE *lr)
@@ -765,7 +760,7 @@ void display_delete(OBJECT **baklst,XYTYPE *tl,XYTYPE *lr)
 		   (current_obj->oxpos.u.intpos+current_obj->header.t_width<tl->u.xpos) ||
 		   (current_obj->oypos.u.intpos+current_obj->header.t_height<tl->u.ypos))
 		{
-			*((LONG *)current_obj->oplink) &=~current_obj->oblockmask;      /* clear block bit, not in display list */
+			*((uint32 *)current_obj->oplink) &=~current_obj->oblockmask;      /* clear block bit, not in display list */
 
 			if (current_obj->opal !=0)                                      /* free up palette that object uses */
 				free_pal(current_obj->opal);
@@ -786,7 +781,7 @@ void display_delete(OBJECT **baklst,XYTYPE *tl,XYTYPE *lr)
 }
 
 /******************************************************************************
- Function: void display_modify(OBJECT **baklst,void *bak_info,LONG *bakbit,XYTYPE *tl,XYTYPE *lr)
+ Function: void display_modify(OBJECT **baklst,void *bak_info,uint32 *bakbit,XYTYPE *tl,XYTYPE *lr)
 
  By: David Schwartz
 
@@ -803,13 +798,13 @@ void display_delete(OBJECT **baklst,XYTYPE *tl,XYTYPE *lr)
  Description:   Scan a module lists to find out which modules contain blocks
 				which need to be checked for addition to the display list.
 ******************************************************************************/
-void display_modify(OBJECT **baklst,void *bak_info,LONG *bakbit,XYTYPE *tl,XYTYPE *lr)
+void display_modify(OBJECT **baklst,void *bak_info,uint32 *bakbit,XYTYPE *tl,XYTYPE *lr)
 {
 	OMODULE *mod_ptr;
 	XYTYPE mod_xysize;
 	XYTYPE mod_start,mod_end;
 	XYTYPE topl,lowerr;
-	//long ytemp;
+	//sint32 ytemp;
 
 	mod_ptr=(OMODULE *)(GET_LONG(bak_info)++);
 	mod_xysize.yx=GET_LONG(mod_ptr);
@@ -852,7 +847,7 @@ void display_modify(OBJECT **baklst,void *bak_info,LONG *bakbit,XYTYPE *tl,XYTYP
 }
 
 /******************************************************************************
- Function: void display_add(OBJECT **baklst,OMODULE *bakmod,LONG *bakbit,XYTYPE *tl,XYTYPE *lr,XYTYPE *start)
+ Function: void display_add(OBJECT **baklst,OMODULE *bakmod,uint32 *bakbit,XYTYPE *tl,XYTYPE *lr,XYTYPE *start)
 
  By: David Schwartz
 
@@ -870,9 +865,9 @@ void display_modify(OBJECT **baklst,void *bak_info,LONG *bakbit,XYTYPE *tl,XYTYP
  Description:   parse through module block list and adds any modules that are not
 				on display list that fit on active screen area.
 ******************************************************************************/
-void display_add(OBJECT **baklst,OMODULE *bakmod,LONG *bakbit,XYTYPE *tl,XYTYPE *lr,XYTYPE *start)
+void display_add(OBJECT **baklst,OMODULE *bakmod,uint32 *bakbit,XYTYPE *tl,XYTYPE *lr,XYTYPE *start)
 {
-	static LONG bit_mask_table [] =
+	static uint32 bit_mask_table [] =
 	{
 		0x00000001,0x00000002,0x00000004,0x00000008,
 		0x00000010,0x00000020,0x00000040,0x00000080,
@@ -884,12 +879,12 @@ void display_add(OBJECT **baklst,OMODULE *bakmod,LONG *bakbit,XYTYPE *tl,XYTYPE 
 		0x10000000,0x20000000,0x40000000,0x80000000
 	};
 
-	WORD done=FALSE;
+	uint16 done = 0;
 	short xpos;
-    WORD block_num = 0;
-	LONG blk_mask;
-	WORD blk_index;
-	WORD blk_cnt;
+    uint16 block_num = 0;
+	uint32 blk_mask;
+	uint16 blk_index;
+	uint16 blk_cnt;
 	OBLOCK *blk_ptr;
 	OHEADER *hdr_ptr,*hdr_info;
 
@@ -903,7 +898,7 @@ void display_add(OBJECT **baklst,OMODULE *bakmod,LONG *bakbit,XYTYPE *tl,XYTYPE 
 	while (!done && block_num<blk_cnt)
 	{
 		if ((short)blk_ptr->xoffset >= xpos)
-			done=TRUE;
+			done=1;
 		else
 		{
 			blk_ptr++;
@@ -973,7 +968,7 @@ void display_add(OBJECT **baklst,OMODULE *bakmod,LONG *bakbit,XYTYPE *tl,XYTYPE 
 }
 
 /******************************************************************************
- Function: int add_block(OBJECT **baklst,LONG *bakbit,OBLOCK bakblk,OHEADER *hdr_info,XYTYPE *start,LONG blkmask,WORD **blkclt)
+ Function: int add_block(OBJECT **baklst,uint32 *bakbit,OBLOCK bakblk,OHEADER *hdr_info,XYTYPE *start,uint32 blkmask,uint16 **blkclt)
 
  By: David Schwartz
 
@@ -987,22 +982,22 @@ void display_add(OBJECT **baklst,OMODULE *bakmod,LONG *bakbit,XYTYPE *tl,XYTYPE 
 			 blkmask = bit mask to set block is on display list
 			 blkclt = ptr to clut tables
 
- Returns: TRUE = object not allocated
-		  FALSE = object allocated
+ Returns: 1 = object not allocated
+		  0 = object allocated
 
  Description:   This routine does the following:
-				1) retrive an object block, returns TRUE if no available
+				1) retrive an object block, returns 1 if no available
 				2) updates object block with info
 				3) adds object block onto display list
 ******************************************************************************/
-int add_block(OBJECT **baklst,LONG *bakbit,OBLOCK *bakblk,OHEADER *hdr_info,XYTYPE *start,LONG blkmask,WORD **blkclt)
+int add_block(OBJECT **baklst,uint32 *bakbit,OBLOCK *bakblk,OHEADER *hdr_info,XYTYPE *start,uint32 blkmask,uint16 **blkclt)
 {
 	OBJECT *obj;
 
 	if ((obj=get_object())==NULL)
-		return(TRUE);
+		return(1);
 
-	(LONG *)obj->oplink=bakbit;                             /* set oplink to be ptr to display list bit */
+	(uint32 *)obj->oplink=bakbit;                             /* set oplink to be ptr to display list bit */
 	*bakbit |=blkmask;                                      /* set display bit to on */
 
 	obj->oblockmask=blkmask;                        /* set mask */
@@ -1028,7 +1023,7 @@ int add_block(OBJECT **baklst,LONG *bakbit,OBLOCK *bakblk,OHEADER *hdr_info,XYTY
 	/* insert object onto display list ZY sort*/
 	insert_object(obj,baklst);
 
-	return(FALSE);
+	return(0);
 }
 
 void *bgnd_move_table[]=
@@ -1237,7 +1232,7 @@ void background_blast(void)
 	}
 
 	/* blast4, both player objects --> objlst */
-	worldtly_t.pos=worldtly.pos;                            // pass along y
+	worldtly_t.pos=worldtly.pos;                            // pass asint32 y
 
 	p2_obj->olink=NULL;
 	p1_obj->olink=p2_obj;
@@ -1316,7 +1311,7 @@ void background_blast(void)
 	update_win_counters();
 //***********
 
-	curback=(WORD)current_proc->pdata.p_store6;                     // new current background
+	curback=(uint16)current_proc->pdata.p_store6;                     // new current background
 
 	blist=table_o_mods[curback];            // reset edge limits
 	left_edge=(short)(*((short *)blist+4));
@@ -1422,7 +1417,7 @@ void calla_return(void)
 }
 
 /******************************************************************************
- Function: void skew_7(long scroll)
+ Function: void skew_7(sint32 scroll)
 
  By: David Schwartz
 
@@ -1434,7 +1429,7 @@ void calla_return(void)
 
  Description:   skew adjust for floor scroll/128
 ******************************************************************************/
-void skew_7(long scroll)
+void skew_7(sint32 scroll)
 {
 	skew_dx.pos-=(scroll>>7);                               // dx per line adjust with scroll
 	return;
@@ -1495,17 +1490,17 @@ void garbage_loop(void)
 		paper_start_position();
 		paper_glide();
 
-		(long)current_proc->a10=-SCY(0x2800);           // dy
+		(sint32)current_proc->a10=-SCY(0x2800);           // dy
 		/* ploop2 */
 		do
 		{
 			ta1.pos=-SCX(0x4000);           // dx
 
 			if (abs(obj->oxvel.pos)<=SCX(0x8000))
-				(long)current_proc->a10=SCY(0x5000);            // reached peak --> head downwards
+				(sint32)current_proc->a10=SCY(0x5000);            // reached peak --> head downwards
 
 			/* ploop3 */
-			ta2.pos=(long)current_proc->a10;
+			ta2.pos=(sint32)current_proc->a10;
 			paper_loop_sleep(&ta1.pos,&ta2.pos);
 		}
 		while(ta1.pos>-SCX(0x20000));
@@ -1526,7 +1521,7 @@ void garbage_loop(void)
 
 		paper_fly_offscreen(SCX(0x3000),-SCY(0x2000));
 	}
-	while(TRUE);
+	while(1);
 }
 
 /******************************************************************************
@@ -1545,7 +1540,7 @@ void garbage_loop(void)
 ******************************************************************************/
 void paper_fly_offscreen(short pa1,short pa2)
 {
-	long ta1,ta2;
+	sint32 ta1,ta2;
 
 	do
 	{
@@ -1560,7 +1555,7 @@ void paper_fly_offscreen(short pa1,short pa2)
 }
 
 /******************************************************************************
- Function: void paper_loop_sleep(long *pa1,long *pa2)
+ Function: void paper_loop_sleep(sint32 *pa1,sint32 *pa2)
 
  By: David Schwartz
 
@@ -1574,7 +1569,7 @@ void paper_fly_offscreen(short pa1,short pa2)
 
  Description:   sleep and affect speed routine for flying papers
 ******************************************************************************/
-void paper_loop_sleep(long *pa1,long *pa2)
+void paper_loop_sleep(sint32 *pa1,sint32 *pa2)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -1668,7 +1663,7 @@ void paper_start_position(void)
 {
 	a4_to_world_coord(-0x10,(short)randu_minimum(SCY(0x40),SCY(0x80)));
 
-	(current_proc->pa8)->oxvel.pos=(long)randu_minimum(SCX(0x40000),SCX(0x40000));
+	(current_proc->pa8)->oxvel.pos=(sint32)randu_minimum(SCX(0x40000),SCX(0x40000));
 
 	return;
 }
@@ -1711,7 +1706,7 @@ void a4_to_world_coord(short pa0,short pa1)
 void wind_sound(void)
 {
 	process_sleep(8);                   // make sure sound data is loaded before we start
-	while (TRUE)
+	while (1)
 	{
 		tsound(5);                      // wind sound
 		process_sleep(0xc8);
@@ -1777,7 +1772,7 @@ void stop_scrolling(void)
 ******************************************************************************/
 void scroll_a9(void)
 {
-	LONG pa9;
+	uint32 pa9;
 
 	scrolly.pos=0;
 	worldtly.pos=ceiling_y<<16;
@@ -1798,7 +1793,7 @@ void scroll_to_x_a9(void)
 {
 	short ta9;
 
-	ta9=(short)((long)current_proc->pa9);
+	ta9=(short)((sint32)current_proc->pa9);
 
 	if (abs(ta9-worldtlx.u.intpos)<6)
 		stop_scrolling();
@@ -1842,7 +1837,7 @@ void scroll_center(void)
 		keep_centered_on_a8();
 		process_sleep(1);
 	}
-	while(TRUE);
+	while(1);
 }
 
 /******************************************************************************
@@ -1935,7 +1930,7 @@ void scroller(void)
 
 	stop_scrolling();
 
-	while (TRUE)
+	while (1)
 	{
 		/* determine left/right position of two fighters */
 		if (p2_obj->oxpos.pos>p1_obj->oxpos.pos)
@@ -1963,13 +1958,13 @@ void scroller(void)
 				if (centerscrn>leftpos.u.intpos)
 				{
 					if (worldtlx.u.intpos>left_edge)                        /* scroll to far left */
-						scroll_choose(TRUE);
+						scroll_choose(1);
 					else stop_scrolling();
 				}
 				else
 				{
 					if (worldtlx.u.intpos<right_edge)                       /* scroll to far right */
-						scroll_choose(FALSE);
+						scroll_choose(0);
 					else stop_scrolling();
 				}
 			else stop_scrolling();
@@ -1980,7 +1975,7 @@ void scroller(void)
 			if (leftpos.u.intpos < (worldtlx.u.intpos+SCROLL_GRACE_SIZE))
 			{
 					if (worldtlx.u.intpos>left_edge)                        /* scroll to far left */
-						scroll_choose(TRUE);
+						scroll_choose(1);
 					else stop_scrolling();
 			}
 			else
@@ -1988,7 +1983,7 @@ void scroller(void)
 				if (rightpos.u.intpos > (worldtlx.u.intpos+SCRRGT-SCROLL_GRACE_SIZE))
 				{
 					if (worldtlx.u.intpos<right_edge)                       /* scroll to far right */
-						scroll_choose(FALSE);
+						scroll_choose(0);
 					else stop_scrolling();
 				}
 				else stop_scrolling();
@@ -2044,7 +2039,7 @@ void scroller(void)
 }
 
 /******************************************************************************
- Function: void scroll_choose(WORD neg_flag)
+ Function: void scroll_choose(uint16 neg_flag)
 
  By: David Schwartz
 
@@ -2057,10 +2052,10 @@ void scroller(void)
  Description:   This routine will decide which scroll routine to execute and then
 				execute that routine.
 ******************************************************************************/
-void scroll_choose(WORD neg_flag)
+void scroll_choose(uint16 neg_flag)
 {
-	long high_vel;
-	long done;
+	sint32 high_vel;
+	sint32 done;
 	STABLE *stbl_ptr;
 
 	high_vel = (abs(p1_xvel.pos) > abs(p2_xvel.pos)) ? abs(p1_xvel.pos): abs(p2_xvel.pos);          /* get fastest moving dude */
@@ -2068,20 +2063,20 @@ void scroll_choose(WORD neg_flag)
 	if (high_vel != 0)
 	{
 		stbl_ptr=scrolls_table;
-		done=FALSE;
+		done=0;
 		while (!done)
 		{
 			/* scrr3 */
 			if (stbl_ptr->scrl_value==0)                    /* player speed to fast, big problem */
 			{
 				stbl_ptr--;                                     // last entry = use fastest scroll speed
-				done=TRUE;
+				done=1;
 			}
 			else
 			{
 				/* scrr7 */
 				if (stbl_ptr->scrl_value>=high_vel)     /* find scroll routine thats speed is faster then players */
-					done=TRUE;
+					done=1;
 				else stbl_ptr++;
 			}
 		};
@@ -2095,7 +2090,7 @@ void scroll_choose(WORD neg_flag)
 }
 
 /******************************************************************************
- Function: ss_10000(WORD neg_flag)
+ Function: ss_10000(uint16 neg_flag)
 
  By: David Schwartz
 
@@ -2107,9 +2102,9 @@ void scroll_choose(WORD neg_flag)
 
  Description: move by 1/2 table values
 ******************************************************************************/
-void ss_10000(WORD neg_flag)
+void ss_10000(uint16 neg_flag)
 {
-	long *scrtab_ptr;
+	sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2141,7 +2136,7 @@ void ss_10000(WORD neg_flag)
 }
 
 /******************************************************************************
- Function: ss_20000(WORD neg_flag)
+ Function: ss_20000(uint16 neg_flag)
 
  By: David Schwartz
 
@@ -2153,9 +2148,9 @@ void ss_10000(WORD neg_flag)
 
  Description:   move by table values
 ******************************************************************************/
-void ss_20000(WORD neg_flag)
+void ss_20000(uint16 neg_flag)
 {
-	long *scrtab_ptr;
+	sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2187,7 +2182,7 @@ void ss_20000(WORD neg_flag)
 }
 
 /******************************************************************************
- Function: ss_28000(WORD neg_flag)
+ Function: ss_28000(uint16 neg_flag)
 
  By: David Schwartz
 
@@ -2199,9 +2194,9 @@ void ss_20000(WORD neg_flag)
 
  Description:   move by 5/4 table values
 ******************************************************************************/
-void ss_28000(WORD neg_flag)
+void ss_28000(uint16 neg_flag)
 {
-	long *scrtab_ptr;
+	sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2232,7 +2227,7 @@ void ss_28000(WORD neg_flag)
 }
 
 /******************************************************************************
- Function: ss_30000(WORD neg_flag)
+ Function: ss_30000(uint16 neg_flag)
 
  By: David Schwartz
 
@@ -2244,9 +2239,9 @@ void ss_28000(WORD neg_flag)
 
  Description:   move by 3/2 table values
 ******************************************************************************/
-void ss_30000(WORD neg_flag)
+void ss_30000(uint16 neg_flag)
 {
-	long *scrtab_ptr;
+	sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2278,7 +2273,7 @@ void ss_30000(WORD neg_flag)
 }
 
 /******************************************************************************
- Function: ss_40000(WORD neg_flag)
+ Function: ss_40000(uint16 neg_flag)
 
  By: David Schwartz
 
@@ -2290,9 +2285,9 @@ void ss_30000(WORD neg_flag)
 
  Description:   move by 2 times table value
 ******************************************************************************/
-void ss_40000(WORD neg_flag)
+void ss_40000(uint16 neg_flag)
 {
-	long *scrtab_ptr;
+	sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2324,7 +2319,7 @@ void ss_40000(WORD neg_flag)
 }
 
 /******************************************************************************
- Function: ss_60000(WORD neg_flag)
+ Function: ss_60000(uint16 neg_flag)
 
  By: David Schwartz
 
@@ -2336,9 +2331,9 @@ void ss_40000(WORD neg_flag)
 
  Description:   move by 3 times table values
 ******************************************************************************/
-void ss_60000(WORD neg_flag)
+void ss_60000(uint16 neg_flag)
 {
-	long *scrtab_ptr;
+	sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2369,7 +2364,7 @@ void ss_60000(WORD neg_flag)
 }
 
 /******************************************************************************
- Function: ss_70000(WORD neg_flag)
+ Function: ss_70000(uint16 neg_flag)
 
  By: David Schwartz
 
@@ -2381,9 +2376,9 @@ void ss_60000(WORD neg_flag)
 
  Description:   move by 7/2 tables values
 ******************************************************************************/
-void ss_70000(WORD neg_flag)
+void ss_70000(uint16 neg_flag)
 {
-	long *scrtab_ptr;
+	sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2414,7 +2409,7 @@ void ss_70000(WORD neg_flag)
 }
 
 /******************************************************************************
- Function: ss_a0000(WORD neg_flag)
+ Function: ss_a0000(uint16 neg_flag)
 
  By: David Schwartz
 
@@ -2426,9 +2421,9 @@ void ss_70000(WORD neg_flag)
 
  Description:   move by 5 times table values
 ******************************************************************************/
-void ss_a0000(WORD neg_flag)
+void ss_a0000(uint16 neg_flag)
 {
-	long *scrtab_ptr;
+	sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2460,7 +2455,7 @@ void ss_a0000(WORD neg_flag)
 }
 
 /******************************************************************************
- Function: ss_80000(WORD neg_flag)
+ Function: ss_80000(uint16 neg_flag)
 
  By: David Schwartz
 
@@ -2472,9 +2467,9 @@ void ss_a0000(WORD neg_flag)
 
  Description:   move by 4 times table values
 ******************************************************************************/
-void ss_80000(WORD neg_flag)
+void ss_80000(uint16 neg_flag)
 {
-	long *scrtab_ptr;
+	sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)

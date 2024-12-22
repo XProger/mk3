@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkobj.h"
@@ -59,33 +54,33 @@ short read_player_1_joystick(void);
 short read_player_2_joystick(void);
 short read_player_1_button(void);
 short read_player_2_button(void);
-WORD are_we_hitting_player(void);
+uint16 are_we_hitting_player(void);
 void kill_player(void);
 OBJECT *kilj1(OBJECT *pa8);
 void toast(void);
 void restart_player_1(void);
 void restart_player_2(void);
-WORD are_we_shot(void);
-WORD are_we_shot_by_p1(void);
-WORD are_we_shot_by_p2(void);
-WORD dooc(void);
+uint16 are_we_shot(void);
+uint16 are_we_shot_by_p1(void);
+uint16 are_we_shot_by_p2(void);
+uint16 dooc(void);
 void awsp11(OBJECT *pa9);
-WORD do_objects_collide(OBJECT *pa9);
+uint16 do_objects_collide(OBJECT *pa9);
 void create_enemy_dispatchers(void);
 void move_wave(void);
-WORD follow_path_11(PATHPTR *pa10);
-WORD follow_path(long pa0,long pa1,PATHPTR *pa10);
-WORD fp_9d(void);
+uint16 follow_path_11(PATHPTR *pa10);
+uint16 follow_path(sint32 pa0,sint32 pa1,PATHPTR *pa10);
+uint16 fp_9d(void);
 void dispatch_grunts(void);
 void create_baiters(void);
 void baiter_enemy(void);
-void be_9(WORD flag);
+void be_9(uint16 flag);
 short move_to_point(short pa0,short pa1,short pa2);
 void create_explosionb_a4(short pa4x,short pa4y);
 void ce4b(void);
 void create_explosions_a4(short pa4x,short pa4y);
 void ce4s(void);
-long safe32mult(long pa0,long pa1);
+sint32 safe32mult(sint32 pa0,sint32 pa1);
 void make_stars(void);
 OBJECT *makestar(void);
 
@@ -109,7 +104,7 @@ extern OIMGTBL expld7;
 extern OIMGTBL expld8;
 extern OIMGTBL star;
 
-WORD missile_count;
+uint16 missile_count;
 /******************************************************************************
  Function: void hidden_game(void)
 
@@ -126,7 +121,7 @@ WORD missile_count;
 extern char txt_space_game_intro[];
 void hidden_game(void)
 {
-	WORD ta10,ta11;
+	uint16 ta10,ta11;
 
 //*******************************************************************************
 //*******************************************************************************
@@ -589,9 +584,9 @@ short read_player_2_button(void)
 	return(ta0);
 }
 
-WORD are_we_hitting_player(void)
+uint16 are_we_hitting_player(void)
 {
-	WORD ta11=0;
+	uint16 ta11=0;
 
 	if (player_1_ship!=NULL)
 	{
@@ -613,7 +608,7 @@ WORD are_we_hitting_player(void)
 
 void kill_player(void)
 {
-	WORD ta11=current_proc->a0;
+	uint16 ta11=current_proc->a0;
 
 	if (ta11 & 1)
 	{
@@ -686,14 +681,14 @@ void restart_player_2(void)
 	process_suicide();
 }
 
-WORD are_we_shot(void)
+uint16 are_we_shot(void)
 {
 	if (are_we_shot_by_p1()==SYSTEM_CARRY_SET || are_we_shot_by_p2()==SYSTEM_CARRY_SET)
 		return(SYSTEM_CARRY_SET);
 	else return(SYSTEM_CARRY_CLR);
 }
 
-WORD are_we_shot_by_p1(void)
+uint16 are_we_shot_by_p1(void)
 {
 	current_proc->a10=(ADDRESS)&player_1_missile;
 	if (dooc()==SYSTEM_CARRY_SET)
@@ -714,7 +709,7 @@ WORD are_we_shot_by_p1(void)
 	return(SYSTEM_CARRY_CLR);
 }
 
-WORD are_we_shot_by_p2(void)
+uint16 are_we_shot_by_p2(void)
 {
 	current_proc->a10=(ADDRESS)&player_2_missile;
 	if (dooc()==SYSTEM_CARRY_SET)
@@ -736,7 +731,7 @@ WORD are_we_shot_by_p2(void)
 }
 
 /* current_proc->a10 - ptr to missile obj addr */
-WORD dooc(void)
+uint16 dooc(void)
 {
 	OBJECT **ta10=(OBJECT **)current_proc->a10;
 
@@ -764,7 +759,7 @@ void awsp11(OBJECT *pa9)
 
 /* current_proc->pa8 - obj 1, pa9 - obj 2*/
 /* SYSTEM_CARRY_SET =hit SYSTEM_CARRY_CLR - miss */
-WORD do_objects_collide(OBJECT *pa9)
+uint16 do_objects_collide(OBJECT *pa9)
 {
 	XYTYPE o1tl,o1br;
 	XYTYPE o2tl,o2br;
@@ -823,7 +818,7 @@ void move_wave(void)
 	while(1);
 }
 
-WORD follow_path_11(PATHPTR *pa10)
+uint16 follow_path_11(PATHPTR *pa10)
 {
 	return(follow_path(0x10000,0x10000,pa10));
 }
@@ -833,7 +828,7 @@ WORD follow_path_11(PATHPTR *pa10)
 	pa1 - scale factor for y speed
 	pa10 - address of path
 */
-WORD follow_path(long pa0,long pa1,PATHPTR *pa10)
+uint16 follow_path(sint32 pa0,sint32 pa1,PATHPTR *pa10)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -890,7 +885,7 @@ WORD follow_path(long pa0,long pa1,PATHPTR *pa10)
 	while(1);
 }
 
-WORD fp_9d(void)
+uint16 fp_9d(void)
 {
 	delobj(current_proc->pa8);
 	return(SYSTEM_CARRY_SET);
@@ -1055,7 +1050,7 @@ void baiter_enemy(void)
 	while(1);
 }
 
-void be_9(WORD flag)
+void be_9(uint16 flag)
 {
 	if (flag)
 	{
@@ -1118,7 +1113,7 @@ void create_explosionb_a4(short pa4x,short pa4y)
 	ptemp=CREATE(PID_PONG_SPEED,ce4b);
 	temp.u.xpos=pa4x;
 	temp.u.ypos=pa4y;
-	(LONG)ptemp->pa9=temp.yx;
+	(uint32)ptemp->pa9=temp.yx;
 	return;
 }
 
@@ -1129,7 +1124,7 @@ void ce4b(void)
 
 	gso_dmawnz(obj,(ADDRESS)&expld1,hidden_anims,0);
 	alloc_cache(&expld1,&hidden_anims,obj);
-	temp.yx=(LONG)current_proc->pa9;
+	temp.yx=(uint32)current_proc->pa9;
 	set_xy_coordinates(obj,temp.u.xpos+2,temp.u.ypos+5);
 	insert_object(obj,&objlst);
 	process_sleep(2);
@@ -1159,7 +1154,7 @@ void create_explosions_a4(short pa4x,short pa4y)
 	ptemp=CREATE(PID_PONG_SPEED,ce4s);
 	temp.u.xpos=pa4x;
 	temp.u.ypos=pa4y;
-	(LONG)ptemp->pa9=temp.yx;
+	(uint32)ptemp->pa9=temp.yx;
 	return;
 }
 
@@ -1170,7 +1165,7 @@ void ce4s(void)
 
 	gso_dmawnz(obj,(ADDRESS)&expld6,hidden_anims,0);
 	alloc_cache(&expld1,&hidden_anims,obj);
-	temp.yx=(LONG)current_proc->pa9;
+	temp.yx=(uint32)current_proc->pa9;
 	set_xy_coordinates(obj,temp.u.xpos,temp.u.ypos);
 	insert_object(obj,&objlst);
 	process_sleep(2);
@@ -1185,12 +1180,12 @@ void ce4s(void)
 	process_suicide();
 }
 
-long safe32mult(long pa0,long pa1)
+sint32 safe32mult(sint32 pa0,sint32 pa1)
 {
-	LONG sign;
-	LONG a0_i,a0_f;
-	LONG a1_i,a1_f;
-	long result;
+	uint32 sign;
+	uint32 a0_i,a0_f;
+	uint32 a1_i,a1_f;
+	sint32 result;
 
 	sign=(pa0 & 0x80000000) ^ (pa1 & 0x80000000);
 
@@ -1213,7 +1208,7 @@ long safe32mult(long pa0,long pa1)
 void make_stars(void)
 {
 	OBJECT *obj;
-	WORD ta4;
+	uint16 ta4;
 
 	last_star=makestar();
 	last_star->oslink=NULL;

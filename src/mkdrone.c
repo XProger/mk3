@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -149,7 +144,7 @@ void drone_entry(void)
 
  Description:	drone attack time
 ******************************************************************************/
-WORD rpt_cornered[]={100,100,100,250,333,400,450,600,700,750};
+uint16 rpt_cornered[]={100,100,100,250,333,400,450,600,700,750};
 void d_attack(void)
 {
 	if (q_am_i_cornered()==SYSTEM_CARRY_SET)
@@ -273,7 +268,7 @@ FUNC dtbl_ac[]=
 	d_propell_attack
 };
 
-WORD rpt_anti_kano[]={100,100,350,500,600,650,750,750,750,750};
+uint16 rpt_anti_kano[]={100,100,350,500,600,650,750,750,750,750};
 
 void d_attack_close(void)
 {
@@ -336,9 +331,9 @@ void d_attack_very_close(void)
 	}
 }
 
-WORD rpt_counter_airborns[]={100,100,100,250,333,550,600,700,750,750};
+uint16 rpt_counter_airborns[]={100,100,100,250,333,550,600,700,750,750};
 
-WORD q_airborn_counter(void)
+uint16 q_airborn_counter(void)
 {
 	if (is_he_airborn()==SYSTEM_CARRY_CLR)
 		q_no;
@@ -366,7 +361,7 @@ FUNC dtbl_w4c[]=
 
 void d_walk_in_4_combos(void)
 {
-	WORD ta10;
+	uint16 ta10;
 
 	ta10=0x30;
 	if (d_stalk_a11(&ta10,SCX(0x4a))==SYSTEM_ZERO_SET)
@@ -375,7 +370,7 @@ void d_walk_in_4_combos(void)
 }
 
 /******************************************************************************
- Function: WORD d_stalk_a11(WORD *pa10,short pa11)
+ Function: uint16 d_stalk_a11(uint16 *pa10,short pa11)
 
  By: David Schwartz
 
@@ -389,7 +384,7 @@ void d_walk_in_4_combos(void)
 
  Description:	stalk until reach point or run out of time
 ******************************************************************************/
-WORD d_stalk_a11(WORD *pa10,short pa11)
+uint16 d_stalk_a11(uint16 *pa10,short pa11)
 {
 	face_opponent(current_proc->pa8);
 	d_walkf_setup();
@@ -415,7 +410,7 @@ WORD d_stalk_a11(WORD *pa10,short pa11)
 }
 
 /******************************************************************************
- Function: WORD d_run_a11(WORD pa10,short pa11)
+ Function: uint16 d_run_a11(uint16 pa10,short pa11)
 
  By: David Schwartz
 
@@ -429,7 +424,7 @@ WORD d_stalk_a11(WORD *pa10,short pa11)
 
  Description:	run until reach point or run out of time
 ******************************************************************************/
-WORD d_run_a11(WORD pa10,short pa11)
+uint16 d_run_a11(uint16 pa10,short pa11)
 {
 	run_setup();
 
@@ -455,7 +450,7 @@ WORD d_run_a11(WORD pa10,short pa11)
 }
 
 /******************************************************************************
- Function: WORD d_retreat_a11(WORD pa10,short pa11)
+ Function: uint16 d_retreat_a11(uint16 pa10,short pa11)
 
  By: David Schwartz
 
@@ -469,7 +464,7 @@ WORD d_run_a11(WORD pa10,short pa11)
 
  Description:	retreat
 ******************************************************************************/
-WORD d_retreat_a11(WORD pa10,short pa11)
+uint16 d_retreat_a11(uint16 pa10,short pa11)
 {
 	face_opponent(current_proc->pa8);
 	d_walkb_setup();
@@ -498,7 +493,7 @@ WORD d_retreat_a11(WORD pa10,short pa11)
 }
 
 /******************************************************************************
- Function: WORD dist_retp(void)
+ Function: uint16 dist_retp(void)
 
  By: David Schwartz
 
@@ -510,7 +505,7 @@ WORD d_retreat_a11(WORD pa10,short pa11)
 
  Description:	distance return
 ******************************************************************************/
-WORD dist_retp(void)
+uint16 dist_retp(void)
 {
 	d_stop_me(current_proc->pa8);
 	return(SYSTEM_ZERO_SET);
@@ -574,7 +569,7 @@ void d_backoff_a_bit(void)
 ******************************************************************************/
 void stalk_in_close(void)
 {
-	WORD ta10;
+	uint16 ta10;
 
 	ta10=0x40*100;
 	d_stalk_a11(&ta10,SCX(0x40));
@@ -648,7 +643,7 @@ void run_in_close(void)
 
 void run_in_close_now(void)
 {
-	WORD dflag;
+	uint16 dflag;
 
 	d_run_a11(0x40,SCX(0x40));
 	nr_kano_abuser_check();
@@ -725,7 +720,7 @@ void d_propell_attack(void)
 
 	if ((short)current_proc->a0 < 0)
 		stalk_in_close();
-	else d_body_propell((WORD)current_proc->a0);
+	else d_body_propell((uint16)current_proc->a0);
 }
 
 
@@ -788,10 +783,10 @@ void d_zap_now(void)
 
 	if ((short)current_proc->a0 <0)
 		stalk_in_close();
-	else do_zap((WORD)current_proc->a0);
+	else do_zap((uint16)current_proc->a0);
 }
 
-WORD is_throwing_allowed(void)
+uint16 is_throwing_allowed(void)
 {
 	if (diff<2)
 		q_no;
@@ -943,7 +938,7 @@ void d_bflip_scan_jsrp(void)
 	/* dflip3 */
 	current_proc->a6=ta6;
 	current_proc->pdata.p_store1=ta6;			// drone routine to call
-	do_flip(current_proc->a0,current_proc->a1,(long)current_proc->a11,(long)current_proc->a6);
+	do_flip(current_proc->a0,current_proc->a1,(sint32)current_proc->a11,(sint32)current_proc->a6);
 }
 
 /******************************************************************************
@@ -987,7 +982,7 @@ void d_fflip_scan_jsrp(void)
 	/* dflip3 */
 	//current_proc->a6=ta6;
 	current_proc->pdata.p_store1=ta6;			// drone routine to call
-	do_flip(current_proc->a0,current_proc->a1,(long)current_proc->a11,(long)current_proc->a6);
+	do_flip(current_proc->a0,current_proc->a1,(sint32)current_proc->a11,(sint32)current_proc->a6);
 }
 
 /******************************************************************************
@@ -1079,15 +1074,15 @@ void frontflip_setup(void)
 {
 	if (is_he_right(current_proc)==SYSTEM_CARRY_SET)
 	{
-		(long)current_proc->a11=SCX(0x40000);			// walk angle jump x vel
-		(long)current_proc->a6=SCX(0x70000);			// run angle jump x vel
+		(sint32)current_proc->a11=SCX(0x40000);			// walk angle jump x vel
+		(sint32)current_proc->a6=SCX(0x70000);			// run angle jump x vel
 		current_proc->a1=ANIM_FFLIP;					// forward flip
 		current_proc->a0=ANIM_BFLIP;					// backward flip
 	}
 	else
 	{
-		(long)current_proc->a11=-SCX(0x40000);			// walk angle jump x vel
-		(long)current_proc->a6=-SCX(0x70000);			// run angle jump x vel
+		(sint32)current_proc->a11=-SCX(0x40000);			// walk angle jump x vel
+		(sint32)current_proc->a6=-SCX(0x70000);			// run angle jump x vel
 		current_proc->a0=ANIM_FFLIP;					// forward flip
 		current_proc->a1=ANIM_BFLIP;					// backward flip
 	}
@@ -1112,15 +1107,15 @@ void backflip_setup(void)
 {
 	if (is_he_right(current_proc)==SYSTEM_CARRY_CLR)
 	{
-		(long)current_proc->a11=SCX(0x40000);			// walk angle jump x vel
-		(long)current_proc->a6=SCX(0x70000);			// run angle jump x vel
+		(sint32)current_proc->a11=SCX(0x40000);			// walk angle jump x vel
+		(sint32)current_proc->a6=SCX(0x70000);			// run angle jump x vel
 		current_proc->a1=ANIM_FFLIP;					// forward flip
 		current_proc->a0=ANIM_BFLIP;					// backward flip
 	}
 	else
 	{
-		(long)current_proc->a11=-SCX(0x40000);			// walk angle jump x vel
-		(long)current_proc->a6=-SCX(0x70000);			// run angle jump x vel
+		(sint32)current_proc->a11=-SCX(0x40000);			// walk angle jump x vel
+		(sint32)current_proc->a6=-SCX(0x70000);			// run angle jump x vel
 		current_proc->a0=ANIM_FFLIP;					// forward flip
 		current_proc->a1=ANIM_BFLIP;					// backward flip
 	}
@@ -1128,7 +1123,7 @@ void backflip_setup(void)
 	return;
 }
 
-void stalk_wait_yes(WORD pa10,FUNCW pa11)
+void stalk_wait_yes(uint16 pa10,FUNCW pa11)
 {
 	face_opponent(current_proc->pa8);
 	d_walkf_setup();
@@ -1152,7 +1147,7 @@ void stalk_wait_yes(WORD pa10,FUNCW pa11)
 	return;
 }
 
-void retreat_wait_yes(WORD pa10,FUNCW pa11)
+void retreat_wait_yes(uint16 pa10,FUNCW pa11)
 {
 	face_opponent(current_proc->pa8);
 	d_walkb_setup();
@@ -1200,7 +1195,7 @@ void d_hang_out(void)
 }
 
 /******************************************************************************
- Function: void d_stance_pause(WORD pa10)
+ Function: void d_stance_pause(uint16 pa10)
 
  By: David Schwartz
 
@@ -1212,7 +1207,7 @@ void d_hang_out(void)
 
  Description:	hang in stance and wait, pay attention to da world
 ******************************************************************************/
-void d_stance_pause(WORD pa10)
+void d_stance_pause(uint16 pa10)
 {
 	d_stance_setup();
 
@@ -1236,7 +1231,7 @@ void d_stance_pause(WORD pa10)
 }
 
 /******************************************************************************
- Function: WORD stance_wait_yes(WORD pa10,FUNCW pa11)
+ Function: uint16 stance_wait_yes(uint16 pa10,FUNCW pa11)
 
  By: David Schwartz
 
@@ -1249,7 +1244,7 @@ void d_stance_pause(WORD pa10)
 
  Description:	wait in stance until routine oks continueing
 ******************************************************************************/
-WORD stance_wait_yes(WORD pa10,FUNCW pa11)
+uint16 stance_wait_yes(uint16 pa10,FUNCW pa11)
 {
 	d_stance_setup();
 
@@ -1270,7 +1265,7 @@ WORD stance_wait_yes(WORD pa10,FUNCW pa11)
 }
 
 /******************************************************************************
- Function: WORD stance_wait_no(WORD pa10,FUNCW pa11)
+ Function: uint16 stance_wait_no(uint16 pa10,FUNCW pa11)
 
  By: David Schwartz
 
@@ -1283,7 +1278,7 @@ WORD stance_wait_yes(WORD pa10,FUNCW pa11)
 
  Description:	wait in stance until routine oks continueing
 ******************************************************************************/
-WORD stance_wait_no(WORD pa10,FUNCW pa11)
+uint16 stance_wait_no(uint16 pa10,FUNCW pa11)
 {
 	d_stance_setup();
 
@@ -1340,7 +1335,7 @@ void stw_proj_proc_gone(void)
 }
 
 /******************************************************************************
- Function: WORD still_wait_yes(WORD pa10,FUNCW pa11)
+ Function: uint16 still_wait_yes(uint16 pa10,FUNCW pa11)
 
  By: David Schwartz
 
@@ -1352,7 +1347,7 @@ void stw_proj_proc_gone(void)
 
  Description:
 ******************************************************************************/
-WORD still_wait_yes(WORD pa10,FUNCW pa11)
+uint16 still_wait_yes(uint16 pa10,FUNCW pa11)
 {
 	do
 	{
@@ -1598,7 +1593,7 @@ void d_lo_kick(void)
 ******************************************************************************/
 void d_stalk_crossk(void)
 {
-	WORD ta10;
+	uint16 ta10;
 
 	ta10=0x40*1;
 	d_stalk_a11(&ta10,SCX(0x40));
@@ -1849,7 +1844,7 @@ void d_rapid_hi(void)
 }
 
 /******************************************************************************
- Function: void drone_rfp(WORD pa0,WORD pa1,WORD pa2,WORD pa9)
+ Function: void drone_rfp(uint16 pa0,uint16 pa1,uint16 pa2,uint16 pa9)
 
  By: David Schwartz
 
@@ -1864,7 +1859,7 @@ void d_rapid_hi(void)
 
  Description:   drone rapid punch routine
 ******************************************************************************/
-void drone_rfp(WORD pa0,WORD pa1,WORD pa2,WORD pa9)
+void drone_rfp(uint16 pa0,uint16 pa1,uint16 pa2,uint16 pa9)
 {
 	OBJECT *pa8=current_proc->pa8;
 
@@ -1908,7 +1903,7 @@ void drone_rfp(WORD pa0,WORD pa1,WORD pa2,WORD pa9)
 }
 
 /******************************************************************************
- Function: WORD ask_mr_diff(WORD *pa0)
+ Function: uint16 ask_mr_diff(uint16 *pa0)
 
  By: David Schwartz
 
@@ -1923,7 +1918,7 @@ void drone_rfp(WORD pa0,WORD pa1,WORD pa2,WORD pa9)
  Description: magical routine which asks mr diff if i can perform
                 a certain act.
 ******************************************************************************/
-WORD ask_mr_diff(WORD *pa0)
+uint16 ask_mr_diff(uint16 *pa0)
 {
 	if (diff>9)
 		return(randper(*(pa0+7)));		// diff is fucked up use 7
@@ -1946,9 +1941,9 @@ WORD ask_mr_diff(WORD *pa0)
 ******************************************************************************/
 void random_do(FUNC *pa0)
 {
-	WORD ta0;
+	uint16 ta0;
 
-	ta0=*((WORD *)pa0);
+	ta0=*((uint16 *)pa0);
 	ta0=randu(ta0);
 
 	(*(pa0+ta0))();
@@ -2003,7 +1998,7 @@ void drone_post_duck_hit(void)
 }
 
 /******************************************************************************
- Function: void d_wait_nonattack(WORD pa10)
+ Function: void d_wait_nonattack(uint16 pa10)
 
  By: David Schwartz
 
@@ -2015,9 +2010,9 @@ void drone_post_duck_hit(void)
 
  Description: what for an attack or time out
 ******************************************************************************/
-void d_wait_nonattack(WORD pa10)
+void d_wait_nonattack(uint16 pa10)
 {
-	WORD results;
+	uint16 results;
 	do
 	{
 		process_sleep(1);
@@ -2148,7 +2143,7 @@ void d_getup(void)
 	d_get_char_ani(ANIM_GETUP);
 
 	/* dgu4 */
-	current_proc->a0=*(((WORD *)current_proc->a11)+(current_proc->pa8)->ochar);
+	current_proc->a0=*(((uint16 *)current_proc->a11)+(current_proc->pa8)->ochar);
 	init_anirate(current_proc->a0);
 
 	/* dgu5 */
@@ -2351,7 +2346,7 @@ void nr_uppercut_if_u_can(void)
 }
 
 /******************************************************************************
- Function: void if_u_can(WORD pa0,FUNC pa10)
+ Function: void if_u_can(uint16 pa0,FUNC pa10)
 
  By: David Schwartz
 
@@ -2364,7 +2359,7 @@ void nr_uppercut_if_u_can(void)
 
  Description: if attack will hit then run routine
 ******************************************************************************/
-void if_u_can(WORD pa0,FUNC pa10)
+void if_u_can(uint16 pa0,FUNC pa10)
 {
 	if (d_strike_check_a0_test(current_proc->pa8,pa0)==SYSTEM_CARRY_CLR)
 		d_rets;
@@ -2527,7 +2522,7 @@ void d_walkb_setup(void)
 
 	/* dwset3 */
 	init_anirate(current_proc->a0);
-	set_x_vel(current_proc->pa8,(long)current_proc->a1);
+	set_x_vel(current_proc->pa8,(sint32)current_proc->a1);
 	d_get_char_ani((short)current_proc->a2);
 
 	return;
@@ -2552,14 +2547,14 @@ void d_walkf_setup(void)
 
 	/* dwset3 */
 	init_anirate(current_proc->a0);
-	set_x_vel(current_proc->pa8,(long)current_proc->a1);
+	set_x_vel(current_proc->pa8,(sint32)current_proc->a1);
 	d_get_char_ani((short)current_proc->a2);
 
 	return;
 }
 
 /******************************************************************************
- Function: LONG d_either_edge_a5(void)
+ Function: uint32 d_either_edge_a5(void)
 
  By: David Schwartz
 
@@ -2571,7 +2566,7 @@ void d_walkf_setup(void)
 
  Description: get distance from closest edge
 ******************************************************************************/
-LONG d_either_edge_a5(void)
+uint32 d_either_edge_a5(void)
 {
 	get_my_dfe();
 
@@ -2583,7 +2578,7 @@ LONG d_either_edge_a5(void)
 }
 
 /******************************************************************************
- Function: LONG d_front_me_a5(void)
+ Function: uint32 d_front_me_a5(void)
 
  By: David Schwartz
 
@@ -2595,9 +2590,9 @@ LONG d_either_edge_a5(void)
 
  Description:
 ******************************************************************************/
-LONG d_front_me_a5(void)
+uint32 d_front_me_a5(void)
 {
-	LONG temp;
+	uint32 temp;
 
 	d_get_my_dfe();
 	temp=current_proc->a5;
@@ -2612,7 +2607,7 @@ LONG d_front_me_a5(void)
 }
 
 /******************************************************************************
- Function: LONG d_behind_me_a5(void)
+ Function: uint32 d_behind_me_a5(void)
 
  By: David Schwartz
 
@@ -2624,7 +2619,7 @@ LONG d_front_me_a5(void)
 
  Description:
 ******************************************************************************/
-LONG d_behind_me_a5(void)
+uint32 d_behind_me_a5(void)
 {
 	d_get_my_dfe();
 
@@ -2639,13 +2634,13 @@ LONG d_behind_me_a5(void)
 				FAQ
 ********************************************************/
 
-long get_his_y_vel(void)
+sint32 get_his_y_vel(void)
 {
-	return((long)current_proc->a0=(current_proc->pdata.p_otherguy)->oyvel.pos);
+	return((sint32)current_proc->a0=(current_proc->pdata.p_otherguy)->oyvel.pos);
 }
 
 /******************************************************************************
- Function: WORD q_my_back_to_him(void)
+ Function: uint16 q_my_back_to_him(void)
 
  By: David Schwartz
 
@@ -2658,13 +2653,13 @@ long get_his_y_vel(void)
 
  Description: question: is my back to him
 ******************************************************************************/
-WORD q_my_back_to_him(void)
+uint16 q_my_back_to_him(void)
 {
 	return(yes_means_no(am_i_facing_him));
 }
 
 /******************************************************************************
- Function: WORD q_is_he_dropping(void)
+ Function: uint16 q_is_he_dropping(void)
 
  By: David Schwartz
 
@@ -2677,7 +2672,7 @@ WORD q_my_back_to_him(void)
 
  Description: question: is the otherguy falling
 ******************************************************************************/
-WORD q_is_he_dropping(void)
+uint16 q_is_he_dropping(void)
 {
 	OBJECT *ta0=current_proc->pdata.p_otherguy;
 
@@ -2687,7 +2682,7 @@ WORD q_is_he_dropping(void)
 }
 
 /******************************************************************************
- Function: WORD q_is_he_a_boss(void)
+ Function: uint16 q_is_he_a_boss(void)
 
  By: David Schwartz
 
@@ -2700,7 +2695,7 @@ WORD q_is_he_dropping(void)
 
  Description: question: is the otherguy the boss
 ******************************************************************************/
-WORD q_is_he_a_boss(void)
+uint16 q_is_he_a_boss(void)
 {
 	if ((((current_proc->pdata.p_otherguy)->ochar)==FT_MOTARO) || (((current_proc->pdata.p_otherguy)->ochar)==FT_SK))
 		q_yes;
@@ -2708,7 +2703,7 @@ WORD q_is_he_a_boss(void)
 }
 
 /******************************************************************************
- Function: WORD q_am_i_a_boss(void)
+ Function: uint16 q_am_i_a_boss(void)
 
  By: David Schwartz
 
@@ -2721,7 +2716,7 @@ WORD q_is_he_a_boss(void)
 
  Description: question: is the otherguy the boss
 ******************************************************************************/
-WORD q_am_i_a_boss(void)
+uint16 q_am_i_a_boss(void)
 {
 	if ((((current_proc->pa8)->ochar)==FT_MOTARO) || (((current_proc->pa8)->ochar)==FT_SK))
 		q_yes;
@@ -2729,7 +2724,7 @@ WORD q_am_i_a_boss(void)
 }
 
 /******************************************************************************
- Function: WORD q_square_lower(void)
+ Function: uint16 q_square_lower(void)
 
  By: David Schwartz
 
@@ -2742,13 +2737,13 @@ WORD q_am_i_a_boss(void)
 
  Description: question: is the otherguy lower then square
 ******************************************************************************/
-WORD q_square_lower(void)
+uint16 q_square_lower(void)
 {
 	 return(q_is_he_lower(SCY(0x50)));
 }
 
 /******************************************************************************
- Function: WORD q_is_he_lower(short pa7)
+ Function: uint16 q_is_he_lower(short pa7)
 
  By: David Schwartz
 
@@ -2761,7 +2756,7 @@ WORD q_square_lower(void)
 
  Description: question: is the otherguy lower
 ******************************************************************************/
-WORD q_is_he_lower(short pa7)
+uint16 q_is_he_lower(short pa7)
 {
 	OBJECT *ta0=current_proc->pdata.p_otherguy;
 
@@ -2774,7 +2769,7 @@ WORD q_is_he_lower(short pa7)
 }
 
 /******************************************************************************
- Function: WORD q_is_he_below_ground(void)
+ Function: uint16 q_is_he_below_ground(void)
 
  By: David Schwartz
 
@@ -2787,7 +2782,7 @@ WORD q_is_he_lower(short pa7)
 
  Description: question: is the otherguy below ground
 ******************************************************************************/
-WORD q_is_he_below_ground(void)
+uint16 q_is_he_below_ground(void)
 {
 	(short)current_proc->a0=(current_proc->pdata.p_otherguy)->oypos.u.intpos;
 	if ((short)current_proc->a0<0)
@@ -2799,7 +2794,7 @@ WORD q_is_he_below_ground(void)
 	else q_no;
 }
 /******************************************************************************
- Function: WORD q_is_he_reacting(void)
+ Function: uint16 q_is_he_reacting(void)
 
  By: David Schwartz
 
@@ -2812,7 +2807,7 @@ WORD q_is_he_below_ground(void)
 
  Description: question: is the otherguy reacting
 ******************************************************************************/
-WORD q_is_he_reacting(void)
+uint16 q_is_he_reacting(void)
 {
 	if (d_get_his_action(current_proc)==ACT_REACTING)
 		q_yes;
@@ -2820,7 +2815,7 @@ WORD q_is_he_reacting(void)
 }
 
 /******************************************************************************
- Function: WORD q_is_he_dizzy(void)
+ Function: uint16 q_is_he_dizzy(void)
 
  By: David Schwartz
 
@@ -2833,7 +2828,7 @@ WORD q_is_he_reacting(void)
 
  Description: question: is the otherguy dizzy
 ******************************************************************************/
-WORD q_is_he_dizzy(void)
+uint16 q_is_he_dizzy(void)
 {
 	if ((current_proc->pdata.p_otherproc)->p_comp_flag==PC_DIZZY)
 		q_yes;
@@ -2841,7 +2836,7 @@ WORD q_is_he_dizzy(void)
 }
 
 /******************************************************************************
- Function: WORD is_he_attacking(void)
+ Function: uint16 is_he_attacking(void)
 
  By: David Schwartz
 
@@ -2854,9 +2849,9 @@ WORD q_is_he_dizzy(void)
 
  Description:	question: is the other dude attacking
 ******************************************************************************/
-WORD is_he_attacking(void)
+uint16 is_he_attacking(void)
 {
-	WORD action;
+	uint16 action;
 
 	action=d_get_his_action(current_proc) & 0xff00;
 
@@ -2866,7 +2861,7 @@ WORD is_he_attacking(void)
 }
 
 /******************************************************************************
- Function: WORD is_he_him(WORD ochar)
+ Function: uint16 is_he_him(uint16 ochar)
 
  By: David Schwartz
 
@@ -2879,7 +2874,7 @@ WORD is_he_attacking(void)
 
  Description:	question: is the other dude me
 ******************************************************************************/
-WORD is_he_him(WORD ochar)
+uint16 is_he_him(uint16 ochar)
 {
 	if ((current_proc->pdata.p_otherguy)->ochar==ochar)
 		return(SYSTEM_CARRY_SET);
@@ -2887,7 +2882,7 @@ WORD is_he_him(WORD ochar)
 }
 
 /******************************************************************************
- Function: WORD is_towards_me(void)
+ Function: uint16 is_towards_me(void)
 
  By: David Schwartz
 
@@ -2900,9 +2895,9 @@ WORD is_he_him(WORD ochar)
 
  Description:	question: is the other dude moving towards me
 ******************************************************************************/
-WORD is_towards_me(void)
+uint16 is_towards_me(void)
 {
-	long xvel;
+	sint32 xvel;
 
 	//xvel=(current_proc->pdata.p_otherguy)->oxvel.pos;
 	xvel=(p1_obj==current_proc->pdata.p_otherguy)?p1_xvel.pos:p2_xvel.pos;
@@ -2927,7 +2922,7 @@ WORD is_towards_me(void)
 }
 
 /******************************************************************************
- Function: WORD q_will_he_reach_me(void)
+ Function: uint16 q_will_he_reach_me(void)
 
  By: David Schwartz
 
@@ -2940,11 +2935,11 @@ WORD is_towards_me(void)
 
  Description:	question: will the otherdude reach me
 ******************************************************************************/
-WORD q_will_he_reach_me(void)
+uint16 q_will_he_reach_me(void)
 {
 	OBJECT *ta8;
 	PROCESS *ta13;
-	WORD results;
+	uint16 results;
 
 	ta13=current_proc;
 	ta8=ta13->pa8;
@@ -2959,7 +2954,7 @@ WORD q_will_he_reach_me(void)
 }
 
 /******************************************************************************
- Function: WORD is_propell_close(void)
+ Function: uint16 is_propell_close(void)
 
  By: David Schwartz
 
@@ -2972,7 +2967,7 @@ WORD q_will_he_reach_me(void)
 
  Description:	question: is he close during propell
 ******************************************************************************/
-WORD is_propell_close(void)
+uint16 is_propell_close(void)
 {
 	if (is_he_body_propell()==SYSTEM_CARRY_CLR)
 		q_yes;
@@ -2983,7 +2978,7 @@ WORD is_propell_close(void)
 }
 
 /******************************************************************************
- Function: WORD is_flyk_close(void)
+ Function: uint16 is_flyk_close(void)
 
  By: David Schwartz
 
@@ -2996,7 +2991,7 @@ WORD is_propell_close(void)
 
  Description:	question: is he close during flyk
 ******************************************************************************/
-WORD is_flyk_close(void)
+uint16 is_flyk_close(void)
 {
 	if (is_he_body_propell()==SYSTEM_CARRY_CLR)
 		q_yes;
@@ -3007,7 +3002,7 @@ WORD is_flyk_close(void)
 }
 
 /******************************************************************************
- Function: WORD q_is_he_cornered(void)
+ Function: uint16 q_is_he_cornered(void)
 
  By: David Schwartz
 
@@ -3020,11 +3015,11 @@ WORD is_flyk_close(void)
 
  Description:	question: is he cornered
 ******************************************************************************/
-WORD q_is_he_cornered(void)
+uint16 q_is_he_cornered(void)
 {
 	OBJECT *ta8;
 	PROCESS *ta13;
-	WORD results;
+	uint16 results;
 
 	ta13=current_proc;
 	ta8=ta13->pa8;
@@ -3039,7 +3034,7 @@ WORD q_is_he_cornered(void)
 }
 
 /******************************************************************************
- Function: WORD q_his_action_0(void)
+ Function: uint16 q_his_action_0(void)
 
  By: David Schwartz
 
@@ -3052,7 +3047,7 @@ WORD q_is_he_cornered(void)
 
  Description:	question: is his action 0
 ******************************************************************************/
-WORD q_his_action_0(void)
+uint16 q_his_action_0(void)
 {
 	if (d_get_his_action(current_proc)==0)
 		q_yes;
@@ -3060,7 +3055,7 @@ WORD q_his_action_0(void)
 }
 
 /******************************************************************************
- Function: WORD yes_mean_no(FUNCW pa0)
+ Function: uint16 yes_mean_no(FUNCW pa0)
 
  By: David Schwartz
 
@@ -3073,7 +3068,7 @@ WORD q_his_action_0(void)
 
  Description:	question: answers the passed in question in the opposite
 ******************************************************************************/
-WORD yes_means_no(FUNCW pa0)
+uint16 yes_means_no(FUNCW pa0)
 {
 	if (pa0()==SYSTEM_CARRY_SET)
 		q_no;
@@ -3081,7 +3076,7 @@ WORD yes_means_no(FUNCW pa0)
 }
 
 /******************************************************************************
- Function: WORD q_am_i_cornered(void)
+ Function: uint16 q_am_i_cornered(void)
 
  By: David Schwartz
 
@@ -3094,7 +3089,7 @@ WORD yes_means_no(FUNCW pa0)
 
  Description:	question: answers the question am i cornered
 ******************************************************************************/
-WORD q_am_i_cornered(void)
+uint16 q_am_i_cornered(void)
 {
 	if (d_behind_me_a5()>SCX(0x90))
 		q_no;
@@ -3102,7 +3097,7 @@ WORD q_am_i_cornered(void)
 }
 
 /******************************************************************************
- Function: void drone_long_jump(WORD pa0)
+ Function: void drone_long_jump(uint16 pa0)
 
  By: David Schwartz
 
@@ -3126,7 +3121,7 @@ JUMPTBL drone_longs[]=
 	wait_forever	// 7
 };
 
-void drone_long_jump(WORD pa0)
+void drone_long_jump(uint16 pa0)
 {
 	stack_jump(drone_longs[pa0]);
 }
@@ -3377,7 +3372,7 @@ void fatality_align(short pa0)
 }
 
 /* pa10=time, pa11 = distance */
-WORD fatality_stalk_a11(WORD pa10,short pa11)
+uint16 fatality_stalk_a11(uint16 pa10,short pa11)
 {
 	face_opponent(current_proc->pa8);
 	d_walkf_setup();
@@ -3663,8 +3658,8 @@ JUMPTBL **ochar_cat_tables[]=
 ******************************************************************************/
 void d_beware(void)
 {
-	WORD ta2;
-	WORD ta1;
+	uint16 ta2;
+	uint16 ta1;
 	JUMPTBL **tbl;
 	JUMPTBL *tblptr;
 
@@ -3701,7 +3696,7 @@ void d_beware(void)
 	return;
 }
 
-WORD rpt_angle[]={100,100,100,150,200,400,450,600,700,750};
+uint16 rpt_angle[]={100,100,100,150,200,400,450,600,700,750};
 void c_angle_jump(void)
 {
 	if (diff!=0)
@@ -3751,13 +3746,13 @@ void zap_close_away_flipper(void)
 	d_zap();
 }
 
-void d_lk_hi_zap_jump(WORD pa0)
+void d_lk_hi_zap_jump(uint16 pa0)
 {
 	do_zap(ZAP_LK_HI);
 	d_reaction_exit();
 }
 
-void d_zap_jump(WORD pa0)
+void d_zap_jump(uint16 pa0)
 {
 	do_zap(pa0);
 	d_reaction_exit();
@@ -3828,7 +3823,7 @@ void caj_towards_me(void)
 
 void caj_corner(void)
 {
-	WORD ta10;
+	uint16 ta10;
 
 	if (get_x_dist<SCX(0x48))
 	{
@@ -3861,7 +3856,7 @@ void caj_corner(void)
 	}
 }
 
-WORD q_corner_backf_land(void)
+uint16 q_corner_backf_land(void)
 {
 	if (abs(get_his_y_vel())>SCY(0x20000))
 		q_no;
@@ -3999,7 +3994,7 @@ void tusk_jump_up_zap(void)
 	d_reaction_exit();
 }
 
-WORD tusk_jup_scan(void)
+uint16 tusk_jup_scan(void)
 {
 	if (distance_off_ground(current_proc,current_proc->pa8)<SCX(0x40))
 		q_no;
@@ -4027,7 +4022,7 @@ void robo2_delayed_net(void)
 	stack_jump(d_zap);
 }
 
-WORD q_is_he_net_close(void)
+uint16 q_is_he_net_close(void)
 {
 	if (abs(get_his_y_vel())>SCY(0x10000))
 		q_no;
@@ -4053,7 +4048,7 @@ void d_backup_zap(void)
 	stack_jump(d_zap);
 }
 
-WORD q_backup_zap(void)
+uint16 q_backup_zap(void)
 {
 	if (get_his_y_vel()<0)
 		q_no;
@@ -4083,7 +4078,7 @@ void lia_delayed_scream(void)
 	d_reaction_exit();
 }
 
-WORD q_is_he_scream_close(void)
+uint16 q_is_he_scream_close(void)
 {
 	if (d_get_x_dist>SCX(0xb0))
 		q_no;
@@ -4148,7 +4143,7 @@ void ind_delayed_axe(void)
 	d_reaction_exit();
 }
 
-WORD q_is_he_axe_close(void)
+uint16 q_is_he_axe_close(void)
 {
 	if (d_get_x_dist>SCX(0x70))
 		q_no;
@@ -4183,7 +4178,7 @@ void jax_delayed_quake(void)
 	d_reaction_exit();
 }
 
-WORD q_jax_smash(void)
+uint16 q_jax_smash(void)
 {
 	if (get_his_y_vel()<0)
 		q_no;
@@ -4211,7 +4206,7 @@ void sonya_delayed_bike(void)
 	d_reaction_exit();
 }
 
-WORD q_is_he_bike_close(void)
+uint16 q_is_he_bike_close(void)
 {
 	if (d_get_x_dist>SCX(0x80))
 		q_no;
@@ -4453,7 +4448,7 @@ void c_tracker_rocket(void)
 	stack_jump(run_in_close);
 }
 
-WORD q_is_tracker_close(void)
+uint16 q_is_tracker_close(void)
 {
 	PROCESS *pa0;
 
@@ -4635,14 +4630,14 @@ void c_floor_blade(void)
 	d_jumpup_nocall();
 }
 
-WORD q_does_blade_exist(void)
+uint16 q_does_blade_exist(void)
 {
 	if (((PROCESS *)current_proc->a0=process_exist(PID_BLADE,-1))==NULL)
 		q_no;
 	else q_yes;
 }
 
-WORD q_is_blade_close(void)
+uint16 q_is_blade_close(void)
 {
 	PROCESS *ptemp;
 
@@ -4759,7 +4754,7 @@ void duck_under_mproj(void)
 	d_backup_jump();
 }
 
-WORD q_is_proj_gone(void)
+uint16 q_is_proj_gone(void)
 {
 	if (get_his_proj_proc()==NULL)
 		q_yes;
@@ -4831,10 +4826,10 @@ void wait_proj_pass(void)
 			return;
 
 		ta5=ta0->pa8;										// a5 = proj obj
-		(WORD *)current_proc->a0=ta0->pdata.p_joyport;		// a0 = stk table
+		(uint16 *)current_proc->a0=ta0->pdata.p_joyport;		// a0 = stk table
 		current_proc->a3=ta5->oxpos.u.intpos;
-		current_proc->a2=*((WORD *)current_proc->a0);		// a2 = x offset (stk table)
-		current_proc->a4=*((WORD *)(((WORD *)current_proc->a0)+2));		// a4 = x size (stk table)
+		current_proc->a2=*((uint16 *)current_proc->a0);		// a2 = x offset (stk table)
+		current_proc->a4=*((uint16 *)(((uint16 *)current_proc->a0)+2));		// a4 = x size (stk table)
 		if (ta5->oflags & M_FLIPH)
 		{
 			(short)current_proc->a2=-((short)current_proc->a2);
@@ -4937,7 +4932,7 @@ void d_flipk_over_proj(void)
 }
 
 /******************************************************************************
- Function: WORD q_his_proj_proc(void)
+ Function: uint16 q_his_proj_proc(void)
 
  By: David Schwartz
 
@@ -4949,7 +4944,7 @@ void d_flipk_over_proj(void)
 
  Description:
 ******************************************************************************/
-WORD q_his_proj_proc(void)
+uint16 q_his_proj_proc(void)
 {
 	if (get_his_proj_proc()==NULL)
 		q_no;
@@ -4957,7 +4952,7 @@ WORD q_his_proj_proc(void)
 }
 
 /******************************************************************************
- Function: WORD q_proj_jclose(void)
+ Function: uint16 q_proj_jclose(void)
 
  By: David Schwartz
 
@@ -4969,7 +4964,7 @@ WORD q_his_proj_proc(void)
 
  Description:
 ******************************************************************************/
-WORD q_proj_jclose(void)
+uint16 q_proj_jclose(void)
 {
 	if (abs(his_proj_front_x()-(current_proc->pa8)->oxpos.u.intpos)>SCX(0x90))
 		q_no;
@@ -4993,7 +4988,7 @@ short his_proj_front_x(void)
 {
 	PROCESS *ta7;
 	OBJECT *ta5;
-	WORD *ta0;
+	uint16 *ta0;
 
 	ta7=get_his_proj_proc();
 
@@ -5142,7 +5137,7 @@ void c_tusk_blur_sd(void)
 ******************************************************************************/
 void c_lk_bike_sd(void)
 {
-	WORD ta10=0x30;
+	uint16 ta10=0x30;
 
 	d_stalk_a11(&ta10,SCX(0x48));
 	nr_uppercut_if_u_can();
@@ -5164,7 +5159,7 @@ void c_lk_bike_sd(void)
 ******************************************************************************/
 void c_screamed(void)
 {
-	WORD ta10=0x30;
+	uint16 ta10=0x30;
 
 	d_stalk_a11(&ta10,SCX(0x45));
 	stance_wait_no(0x30,q_is_he_airborn);
@@ -5195,7 +5190,7 @@ void c_proj_sd(void)
 
 void c_caught_net(void)
 {
-	WORD ta10=0x30;
+	uint16 ta10=0x30;
 
 	d_stalk_a11(&ta10,SCX(0x40));
 	if (q_is_he_airborn()==SYSTEM_CARRY_SET)
@@ -5208,7 +5203,7 @@ void c_caught_net(void)
 
 void c_frozen(void)
 {
-	WORD ta10=0x30;
+	uint16 ta10=0x30;
 
 	if (d_get_x_dist>=SCX(0xe0))
 	{
@@ -5325,14 +5320,14 @@ void c_leg_sd(void)
 ******************************************************************************/
 void willy_go_round(void)
 {
-	WORD ta10=0x30;
+	uint16 ta10=0x30;
 
 	d_stalk_a11(&ta10,SCX(0x40));
 	stance_wait_yes(0x30,q_willy_uppercut);
 	stack_jump(d_uppercut);
 }
 
-WORD q_willy_uppercut(void)
+uint16 q_willy_uppercut(void)
 {
 	if (distance_off_ground(current_proc->pdata.p_otherproc,current_proc->pdata.p_otherguy)>SCY(0x40))
 		q_no;
@@ -5340,7 +5335,7 @@ WORD q_willy_uppercut(void)
 }
 
 /******************************************************************************
- Function: WORD nr_attack_sd(void)
+ Function: uint16 nr_attack_sd(void)
 
  By: David Schwartz
 
@@ -5353,7 +5348,7 @@ WORD q_willy_uppercut(void)
 
  Description:	MOD FROM ARCADE SINCE WE NEED THE C LANG TO FALL BACK TO BEWARE ROUTINES
 ******************************************************************************/
-WORD nr_attack_sd(void)
+uint16 nr_attack_sd(void)
 {
 	if (should_i_promove()==SYSTEM_CARRY_CLR)
 		return(SYSTEM_CARRY_SET);
@@ -5435,7 +5430,7 @@ void decoy_wait(void)
 	d_reaction_exit();
 }
 
-WORD q_is_decoy_alive(void)
+uint16 q_is_decoy_alive(void)
 {
 	if (process_exist(p1p2_pick(current_proc->pa8,PID_DECOY2,PID_DECOY1),-1)==NULL)
 		q_no;
@@ -5643,7 +5638,7 @@ void av_lao_angle(void)
 }
 
 /******************************************************************************
- Function: WORD lao_angle_wait(void)
+ Function: uint16 lao_angle_wait(void)
 
  By: David Schwartz
 
@@ -5656,7 +5651,7 @@ void av_lao_angle(void)
 
  Description:	answer is angle kick a threat
 ******************************************************************************/
-WORD lao_angle_wait(void)
+uint16 lao_angle_wait(void)
 {
 	if (d_get_his_action(current_proc)!=ACT_LAO_ANGLE)
 		q_yes;
@@ -6028,7 +6023,7 @@ void av_flyattack(void)
 }
 
 /******************************************************************************
- Function: WORD is_he_body_propell(void)
+ Function: uint16 is_he_body_propell(void)
 
  By: David Schwartz
 
@@ -6041,7 +6036,7 @@ void av_flyattack(void)
 
  Description:	question: is he attacking with a body propell move
 ******************************************************************************/
-WORD is_he_body_propell(void)
+uint16 is_he_body_propell(void)
 {
 	if ((d_get_his_action(current_proc) & 0xff00) == ACT_BODY_PROPELL)
 		return(SYSTEM_CARRY_SET);
@@ -6237,7 +6232,7 @@ void c_knee(void)
 	react_jump_table_act(cav_knee);
 }
 
-WORD rpt_elbow_knee[]={100,100,200,400,450,500,600,650,700,750};
+uint16 rpt_elbow_knee[]={100,100,200,400,450,500,600,650,700,750};
 
 void d_avoid_elbow_knee(void)
 {
@@ -6398,7 +6393,7 @@ void c_lopunch(void)
 }
 
 /******************************************************************************
- Function: void cpch3(WORD pa1)
+ Function: void cpch3(uint16 pa1)
 
  By: David Schwartz
 
@@ -6415,7 +6410,7 @@ JUMPTBL cav_punch[]=
 	d_sweep_kick,
 	d_sweep_kick
 };
-void cpch3(WORD pa1)
+void cpch3(uint16 pa1)
 {
 	if (d_get_x_dist>SCX(0x60))
 		return_to_beware_4get;
@@ -6521,7 +6516,7 @@ void c_lokick(void)
 }
 
 /******************************************************************************
- Function: void ckik3(WORD pa1)
+ Function: void ckik3(uint16 pa1)
 
  By: David Schwartz
 
@@ -6538,7 +6533,7 @@ JUMPTBL cav_kick[]=
 	d_block,
 	ct_kicks
 };
-void ckik3(WORD pa1)
+void ckik3(uint16 pa1)
 {
 	if (q_will_he_reach_me()==SYSTEM_CARRY_SET)
 		react_jump_table(pa1,cav_kick);
@@ -6634,7 +6629,7 @@ void c_laospin(void)
 
 void ct_laospin(void)
 {
-	WORD ta10;
+	uint16 ta10;
 
 	if (diff<=3)
 	{
@@ -6776,7 +6771,7 @@ void d_land(void)
 }
 
 /******************************************************************************
- Function: void d_beware_mframew(WORD pa0)
+ Function: void d_beware_mframew(uint16 pa0)
 
  By: David Schwartz
 
@@ -6788,7 +6783,7 @@ void d_land(void)
 
  Description:	beware check and mframew animation
 ******************************************************************************/
-void d_beware_mframew(WORD pa0)
+void d_beware_mframew(uint16 pa0)
 {
 	current_proc->pdata.p_otheract=0;
 	init_anirate(pa0);
@@ -6829,7 +6824,7 @@ void nr_kano_abuser_check(void)
 	return;
 }
 
-WORD q_is_kano_charging(void)
+uint16 q_is_kano_charging(void)
 {
 	OBJECT *obj=current_proc->pa8;
 	OBJECT *oa0=current_proc->pdata.p_otherguy;
@@ -6854,13 +6849,13 @@ WORD q_is_kano_charging(void)
 	else q_yes;
 }
 
-WORD get_last_kano_charge(OBJECT *pa8)
+uint16 get_last_kano_charge(OBJECT *pa8)
 {
 	return(get_tsl(l_lk,pa8));
 }
 
 /******************************************************************************
- Function: WORD should_i_promove(void)
+ Function: uint16 should_i_promove(void)
 
  By: David Schwartz
 
@@ -6873,13 +6868,13 @@ WORD get_last_kano_charge(OBJECT *pa8)
 
  Description:
 ******************************************************************************/
-WORD should_i_promove(void)
+uint16 should_i_promove(void)
 {
 	return(ask_mr_diff(rpt_counter));
 }
 
 /******************************************************************************
- Function: void react_jump_table(WORD pa1,FUNC pa2)
+ Function: void react_jump_table(uint16 pa1,FUNC pa2)
 
  By: David Schwartz
 
@@ -6893,15 +6888,15 @@ WORD should_i_promove(void)
 
  Description:	react to given move
 ******************************************************************************/
-WORD rpt_promoves[] = {100,200,300,700,750,775,785,795,800,850};
+uint16 rpt_promoves[] = {100,200,300,700,750,775,785,795,800,850};
 
-WORD rpt_counter[] = {100,350,550,600,700,750,800,800,800,900};
+uint16 rpt_counter[] = {100,350,550,600,700,750,800,800,800,900};
 
-WORD d_randpers[] = {150,175,300,400,550,600,650,700,750,750};
+uint16 d_randpers[] = {150,175,300,400,550,600,650,700,750,750};
 
-WORD repeat_table[] = {3,3,3,2,2,2,2,1,1,1};
+uint16 repeat_table[] = {3,3,3,2,2,2,2,1,1,1};
 
-void react_jump_table(WORD pa1,FUNC *pa2)
+void react_jump_table(uint16 pa1,FUNC *pa2)
 {
 	count_q_repeats(pa1);				// current_proc->a3 = # of hits so far
 	if (repeat_table[diff]>current_proc->a3)
@@ -6927,7 +6922,7 @@ HDR7:
 }
 
 /******************************************************************************
- Function: WORD count_q_repeats(WORD pa1)
+ Function: uint16 count_q_repeats(uint16 pa1)
 
  By: David Schwartz
 
@@ -6940,7 +6935,7 @@ HDR7:
 
  Description:	count number of matches with current action
 ******************************************************************************/
-WORD count_q_repeats(WORD pa1)
+uint16 count_q_repeats(uint16 pa1)
 {
 	get_my_hitq(&pa1);				// a0 = my hit queue // TODO_FIX added &pa1
 	current_proc->a3=0;
@@ -6957,7 +6952,7 @@ WORD count_q_repeats(WORD pa1)
 }
 
 /******************************************************************************
- Function: void scan_1_entry(WORD pa1)
+ Function: void scan_1_entry(uint16 pa1)
 
  By: David Schwartz
 
@@ -6969,12 +6964,12 @@ WORD count_q_repeats(WORD pa1)
 
  Description:	scan and check for a match
 ******************************************************************************/
-void scan_1_entry(WORD pa1)
+void scan_1_entry(uint16 pa1)
 {
-	if (*((WORD *)current_proc->a0) == pa1)
+	if (*((uint16 *)current_proc->a0) == pa1)
 		current_proc->a3++;
 
-	((WORD *)current_proc->a0)++;
+	((uint16 *)current_proc->a0)++;
 
 	return;
 }
@@ -7023,7 +7018,7 @@ void d_reaction_exit(void)
 }
 
 /******************************************************************************
- Function: void boss_branch(WORD pa0)
+ Function: void boss_branch(uint16 pa0)
 
  By: David Schwartz
 
@@ -7035,7 +7030,7 @@ void d_reaction_exit(void)
 
  Description:	boss branch routine
 ******************************************************************************/
-void boss_branch(WORD pa0)
+void boss_branch(uint16 pa0)
 {
 	if ((current_proc->pa8)->ochar==FT_MOTARO)
 	{

@@ -16,12 +16,12 @@
 /* 
  *	Format of Module Table 
 
- *	WORD	autoerase color
- *	WORD	ground y position
- *	WORD	initial world y coord
- *	WORD	initial world x coord
- *	WORD	scroll left limit
- *	WORD	scroll right limit
+ *	uint16	autoerase color
+ *	uint16	ground y position
+ *	uint16	initial world y coord
+ *	uint16	initial world x coord
+ *	uint16	scroll left limit
+ *	uint16	scroll right limit
  *	PTR	ptr to a function that will initiate various processes for the background module 
  *	PTR	ptr to a table of longs used to specify scroll rates
  *	PTR	ptr to a table of two longs per record. [object list for module, worldtlx variable to use]
@@ -155,46 +155,46 @@
 
 /* background block */
 typedef struct o_block {
-	WORD xoffset;						/* x offset within module */
-	WORD yoffset;						/* y offset within module */
-	WORD zdepth;						/* z priority within module */
-	WORD flags;							/* block flags, bit 0 = hflip, bit 1 = v flip, upper byte=CLUT offset*/
-	WORD hdr_index;						/* index into header array, indexes correct header (tile) */
+	uint16 xoffset;						/* x offset within module */
+	uint16 yoffset;						/* y offset within module */
+	uint16 zdepth;						/* z priority within module */
+	uint16 flags;							/* block flags, bit 0 = hflip, bit 1 = v flip, upper byte=CLUT offset*/
+	uint16 hdr_index;						/* index into header array, indexes correct header (tile) */
 } OBLOCK;
 
 /* background header/tile */
 typedef struct o_header {
-	WORD tpage;							/* texture page */
-	WORD t_xoffset;						/* x offset within texture page */
-	WORD t_yoffset;						/* y offset within texture page */
-	WORD t_width;						/* texture width */
-	WORD t_height;						/* texture height */
+	uint16 tpage;							/* texture page */
+	uint16 t_xoffset;						/* x offset within texture page */
+	uint16 t_yoffset;						/* y offset within texture page */
+	uint16 t_width;						/* texture width */
+	uint16 t_height;						/* texture height */
 } OHEADER;
 
 /* background animation header */
 typedef struct obg_header {
-	WORD tpage;							/* texture page */
-	WORD t_xoffset;						/* x offset within texture page */
-	WORD t_yoffset;						/* y offset within texture page */
-	WORD padding;
+	uint16 tpage;							/* texture page */
+	uint16 t_xoffset;						/* x offset within texture page */
+	uint16 t_yoffset;						/* y offset within texture page */
+	uint16 padding;
 } OBGHEADER;
 
 /* layout for player multipart ram */
 typedef struct p_ram {
 	ADDRESS prsagptr;							// address to image data
 	XYTYPE prsize;							// image size info Y:X
-	WORD prflags;								// flip flags and other stuff (bits 0=hflip, bits1=vflip), padded
+	uint16 prflags;								// flip flags and other stuff (bits 0=hflip, bits1=vflip), padded
 	XYTYPE prpos;							// y:x delta offsets from object position for image
 } P_RAM;
 
 /* background module header definition */
 typedef struct o_module {
-	WORD xsize;							/* width of module */
-	WORD ysize;							/* height of module */
-	LONG blockcnt;						/* # of blocks in module */
+	uint16 xsize;							/* width of module */
+	uint16 ysize;							/* height of module */
+	uint32 blockcnt;						/* # of blocks in module */
 	OBLOCK *block_ptr;					/* ptr to array of blocks */
 	OHEADER *header_ptr;				/* ptr to array of headers */
-	WORD **clut_ptr;					/* ptr to table of cluts */
+	uint16 **clut_ptr;					/* ptr to table of cluts */
 } OMODULE;
 
 typedef struct oimgtbl {
@@ -202,14 +202,14 @@ typedef struct oimgtbl {
 	XYTYPE size;				/* x,y size of object */
 	short anixoff;				/* animation x offset */
 	short aniyoff;				/* animation y offset */
-//	WORD iflags;				/* image flags */
+//	uint16 iflags;				/* image flags */
 } OIMGTBL;
 
 /* object init table definition */
 typedef struct oinit_tbl {
 	OIMGTBL *oimgptr;				/* ptr to image data */
 	void *opalptr;				/* ptr to palette data */
-	WORD oid;					/* object id */
+	uint16 oid;					/* object id */
 	short oxoff;				/* x offset */
 	short oyoff;				/* y offset */
 	short ozdepth;				/* z depth */
@@ -217,7 +217,7 @@ typedef struct oinit_tbl {
 
 /* dumb animator w init table struct */
 typedef struct dtbl_init {
-	WORD ani_speed;
+	uint16 ani_speed;
 	void *img;
 	short x;
 	short y;
@@ -227,7 +227,7 @@ typedef struct dtbl_init {
 
 /* dumb animator init table struct */
 typedef struct dtbl_inita {
-	WORD ani_speed;
+	uint16 ani_speed;
 	short x;
 	short y;
 	void *a_list;
@@ -248,19 +248,19 @@ typedef struct object {
 	POS oxpos;						/* x position of object (16.16) */
 	POS oypos;						/* y position of object (16.16) */
 	short ozval;					/* z position of object (16.0) (priority with list) */
-	LONG oblockmask;				/* mask to access correct bit with block bit array */
-	LONG oflags2;					/* game flags, A7 */
+	uint32 oblockmask;				/* mask to access correct bit with block bit array */
+	uint32 oflags2;					/* game flags, A7 */
 	OHEADER header;					/* object display information */
-	WORD oid;						/* object id */
+	uint16 oid;						/* object id */
 	ADDRESS *oshape;				/* multipart shape */
-	WORD ochar;						/* character id */
+	uint16 ochar;						/* character id */
 	void *oimg;						/* pointer to image data table	*/
-	WORD opal;						/* palette id #, A8 */
-	WORD stringid;					/* id for string object */
+	uint16 opal;						/* palette id #, A8 */
+	uint16 stringid;					/* id for string object */
 	XYTYPE osize;					/* size of object y:x, A9 */
 	XYTYPE oscale;					/* scale factor y:x */
-	WORD oflags;					/* DMA control, flip stuff, A11 */
-	WORD ovcache;					/* entry in vcache */
+	uint16 oflags;					/* DMA control, flip stuff, A11 */
+	uint16 ovcache;					/* entry in vcache */
 	void *osag;						/* ptr to source address, A12 */
 	void *oheap;					/* ptr to start of heap for object */
 #if MULTI_OFF
@@ -270,7 +270,7 @@ typedef struct object {
 
 /* plane table information structure */
 typedef struct plane_tbl {
-	LONG *bakbit;						/* ptr to LONG array of object display bits */
+	uint32 *bakbit;						/* ptr to uint32 array of object display bits */
 	OBJECT **baklst;					/* ptr to a ptr to bakground list for plane */
 	POS *world_y;						/* ptr to world y variable for plane */
 	POS *world_x;						/* ptr to world x variable for plane */
@@ -278,46 +278,46 @@ typedef struct plane_tbl {
 } PLANETBL;
 
 /* floor call */
-typedef void (*FLRCALL)(long);
+typedef void (*FLRCALL)(sint32);
 
 /*
  *	RAM
  */
-__EXTERN__ WORD f_street;					/* indicate street floor uncompressed */
-__EXTERN__ WORD load_bkgd;				/* current bkgd # to load */
-__EXTERN__ WORD bkgd_base_x;
+__EXTERN__ uint16 f_street;					/* indicate street floor uncompressed */
+__EXTERN__ uint16 load_bkgd;				/* current bkgd # to load */
+__EXTERN__ uint16 bkgd_base_x;
 __EXTERN__ short f_only_t;				/* flag: only show background list _t's */
 __EXTERN__ short ground_y;				/* ground level y coord */
 __EXTERN__ short ceiling_y;				/* ceiling level y coord */
 __EXTERN__ short left_edge;				/* left scroll limit */
 __EXTERN__ short right_edge;				/* right scroll limit */
-__EXTERN__ long *scrtab;				/* ptr to scroll tables */
+__EXTERN__ sint32 *scrtab;				/* ptr to scroll tables */
 __EXTERN__ void *dlists;				/* ptr to display lists tables */
 __EXTERN__ void *bakmods[8];			/* array of ptrs to background modules */
-__EXTERN__ WORD irqskye;				/* default background color */
+__EXTERN__ uint16 irqskye;				/* default background color */
 __EXTERN__ void *dark_dlist;
 
 /* skewing floor related ram */
-__EXTERN__ WORD f_skew;				// flag: skew the ground
+__EXTERN__ uint16 f_skew;				// flag: skew the ground
 __EXTERN__ POS skew_dx;
-__EXTERN__ long skew_oc;			// how far off (and direction) center
+__EXTERN__ sint32 skew_oc;			// how far off (and direction) center
 __EXTERN__ short skew_y; 			// starting y position of floor
 __EXTERN__ short skew_height;		// floor height
-__EXTERN__ WORD skew_stack;			// # of times to stack floor
-__EXTERN__ WORD skew_constpal;		// skew: const:pal
+__EXTERN__ uint16 skew_stack;			// # of times to stack floor
+__EXTERN__ uint16 skew_constpal;		// skew: const:pal
 __EXTERN__ FLRCALL skew_calla;			// skew calla
-__EXTERN__ BYTE *skew_sag;		// skew ground image pointer
+__EXTERN__ uint8 *skew_sag;		// skew ground image pointer
 __EXTERN__ ADDRESS *skew_scroll;	// pointer to which scroller skew uses
 
 
 /*
  *	PROTOTYPES
  */
-void do_background(WORD background);
+void do_background(uint16 background);
 void background_clear(void);
 void init_background_module(void *);
-void bkgd_texture_load(WORD tsx,WORD tsy);
-void vram_texture_load(WORD tsx,WORD tsy,ADDRESS *text_tbl);
+void bkgd_texture_load(uint16 tsx,uint16 tsy);
+void vram_texture_load(uint16 tsx,uint16 tsy,ADDRESS *text_tbl);
 void setup_floor_info(void *modptr);
 void use_next_y(void);
 void use_worldtly(void);
@@ -326,18 +326,18 @@ void check_only_t(void);
 void background_routine(void);
 void multi_plane(void);
 void display_delete(OBJECT **baklst,XYTYPE *tl,XYTYPE *lr);
-void display_modify(OBJECT **baklst,void *bak_info,LONG *bakbit,XYTYPE *tl,XYTYPE *lr);
-void display_add(OBJECT **baklst,OMODULE *bakmod,LONG *bakbit,XYTYPE *tl,XYTYPE *lr,XYTYPE *start);
-int add_block(OBJECT **baklst,LONG *bakbit,OBLOCK *bakblk,OHEADER *hdr_info,XYTYPE *start,LONG blkmask,WORD **blkclt);
+void display_modify(OBJECT **baklst,void *bak_info,uint32 *bakbit,XYTYPE *tl,XYTYPE *lr);
+void display_add(OBJECT **baklst,OMODULE *bakmod,uint32 *bakbit,XYTYPE *tl,XYTYPE *lr,XYTYPE *start);
+int add_block(OBJECT **baklst,uint32 *bakbit,OBLOCK *bakblk,OHEADER *hdr_info,XYTYPE *start,uint32 blkmask,uint16 **blkclt);
 void background_blast(void);
 OBJECT *gcb3(void *frame);
 void calla_return(void);
-void skew_7(long scroll);
+void skew_7(sint32 scroll);
 void wind_sound(void);
 void garbage_straight(void);
 void garbage_loop(void);
 void paper_fly_offscreen(short pa1,short pa2);
-void paper_loop_sleep(long *pa1,long *pa2);
+void paper_loop_sleep(sint32 *pa1,sint32 *pa2);
 void paper_glide(void);
 void get_paper_object(void);
 void paper_start_position(void);
@@ -351,28 +351,28 @@ void keep_centered_on_a8(void);
 void kcen_right(void);
 void kcen_left(void);
 void scroller(void);
-void scroll_choose(WORD neg_flag);
-void ss_10000(WORD neg_flag);
-void ss_20000(WORD neg_flag);
-void ss_28000(WORD neg_flag);
-void ss_30000(WORD neg_flag);
-void ss_40000(WORD neg_flag);
-void ss_60000(WORD neg_flag);
-void ss_70000(WORD neg_flag);
-void ss_a0000(WORD neg_flag);
-void ss_80000(WORD neg_flag);
+void scroll_choose(uint16 neg_flag);
+void ss_10000(uint16 neg_flag);
+void ss_20000(uint16 neg_flag);
+void ss_28000(uint16 neg_flag);
+void ss_30000(uint16 neg_flag);
+void ss_40000(uint16 neg_flag);
+void ss_60000(uint16 neg_flag);
+void ss_70000(uint16 neg_flag);
+void ss_a0000(uint16 neg_flag);
+void ss_80000(uint16 neg_flag);
 void create_dumb_animators_w(DTBL_INIT *tbl,void *heap);
 void create_dumb_animators(DTBL_INITA *tbl,void *heap);
 
 void pit_scroll_proc(void);
-void bridge_list_scroll(OBJECT **pa0,long pa1);
+void bridge_list_scroll(OBJECT **pa0,sint32 pa1);
 void bridge_list_fixed(OBJECT **pa0,short pa5);
 void saw_spin_proc(void);
 void build_pit_saw(void);
 
 /* IN FILE MKBT.S */
 extern void *table_o_mods[];
-extern BYTE table_o_levels[];
+extern uint8 table_o_levels[];
 
 /* external display list setups */
 extern void *dlists_bogus[];

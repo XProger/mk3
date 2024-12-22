@@ -72,7 +72,7 @@
 
 typedef struct gexplode
 {
-	WORD g_cnt;			// how many pieces
+	uint16 g_cnt;			// how many pieces
 	short g_x;			// x coord offset of dude
 	short g_y;			// y coord offset of dude
 	short g_grav;		// gravity
@@ -82,13 +82,13 @@ typedef struct gexplode
 	short g_xvmin;		// x vel min (sll 8)
 	short g_yvrange;	// y vel range (sll 8)
 	short g_yvmin;		// y vel min (sll 8)
-	WORD g_aspeed;		// animation speed
-	WORD g_land;		// land routine
+	uint16 g_aspeed;		// animation speed
+	uint16 g_land;		// land routine
 } GEXPLODE;
 
 typedef struct gsexplode
 {
-	WORD g_cnt;			// how many pieces
+	uint16 g_cnt;			// how many pieces
 	short g_x;			// x coord offset of dude
 	short g_y;			// y coord offset of dude
 	short g_grav;		// gravity
@@ -97,8 +97,8 @@ typedef struct gsexplode
 	short g_xvmin;		// x vel min (sll 8)
 	short g_yvrange;	// y vel range (sll 8)
 	short g_yvmin;		// y vel min (sll 8)
-	WORD g_aspeed;		// animation speed
-	WORD g_land;		// land routine
+	uint16 g_aspeed;		// animation speed
+	uint16 g_land;		// land routine
 } GSEXPLODE;
 
 /*
@@ -108,8 +108,8 @@ typedef struct gsexplode
 /*
  *	PROTOTYPES
  */
-PROCESS *create_fx(WORD);
-void shake_a11(WORD,WORD);
+PROCESS *create_fx(uint16);
+void shake_a11(uint16,uint16);
 void es_sub(void);
 
 void cyrax_copter_guts(void);
@@ -118,7 +118,7 @@ void sonya_crush_explode(void);
 
 void fx_babality(void);
 void baby_letter(void);
-void baby_fall(long pa0);
+void baby_fall(sint32 pa0);
 
 void fx_friendship(void);
 void ship_proc(void);
@@ -126,7 +126,7 @@ void fani3(void *pa9);
 void friendship_speech(void);
 
 void subway_rox(void);
-void do_rox(WORD pa0,WORD pa6,void *pa11);
+void do_rox(uint16 pa0,uint16 pa6,void *pa11);
 void subway_rock_fall(void);
 
 void inflate_boom(void);
@@ -175,12 +175,12 @@ void smoke_a_1(void);
 void puff_ani2(void);
 
 void fx_forden_a11(void);
-void forden_peek(WORD pa11);
+void forden_peek(uint16 pa11);
 
 void fx_inviso_poof(void);
 
 void sonya_proj_globs(void);
-void get_glob_obj(long,long,long,long);
+void get_glob_obj(sint32 xvel_range, sint32 xvel_add, sint32 yvel_range, sint32 yvel_add);
 void glob_fly(void);
 void glob_away(void);
 void glob_toward(void);
@@ -188,14 +188,14 @@ void glob_toward(void);
 void trail_proc(void);
 short get_jc_pid(void);
 void shadow_dummy_proc(void);
-WORD get_trail_pid(OBJECT *pa11); 
-WORD get_shadow_oid(OBJECT *pa11); 
+uint16 get_trail_pid(OBJECT *pa11); 
+uint16 get_shadow_oid(OBJECT *pa11); 
 
 void floor_explode(void);
 void gravity_explode(GEXPLODE *,void *);
-void spawn_1_piece(GEXPLODE *,short,short,WORD,void *);
+void spawn_1_piece(GEXPLODE *,short,short,uint16,void *);
 void special_gravity_explode(GSEXPLODE *);
-void special_spawn_1_piece(GSEXPLODE *,short,short,WORD);
+void special_spawn_1_piece(GSEXPLODE *,short,short,uint16);
 
 void gravity_piece(void);
 void do_land_routine(void);
@@ -205,9 +205,9 @@ void blast_shaker(void);
 void land_small_rock(void);
 #define land_med_rock land_small_rock
 void land_large_rock(void);
-void rock_bounce(long,long);
-void rock_bounce_nosound(long min,long range);
-void single_flight(long,long,long,WORD);
+void rock_bounce(sint32 min,sint32 range);
+void rock_bounce_nosound(sint32 min,sint32 range);
+void single_flight(sint32 xvel,sint32 yvel,sint32 grav,uint16 anis);
 void split_bounce(void);
 void spit_in_half(void);
 void rock_crumble(void);
@@ -230,14 +230,14 @@ void dave_explode(void);
 void rocket_puff(void);
 void one_dizzy_bolt(void);
 void robo_dizzy_abort(void);
-WORD is_robo_still_dizzy(void);
+uint16 is_robo_still_dizzy(void);
 
 void fx_fight_intro(void);
 void fx_finish_him(void);
 void fx_finish_her(void);
-void grow_in_grow_out(WORD pa0,OIMGTBL *pa5);
-void grow_in_spin_out(WORD pa0,OIMGTBL *pa5,void *pa9);
-void center_scale(OBJECT *obj,long pa9);
+void grow_in_grow_out(uint16 pa0,OIMGTBL *pa5);
+void grow_in_spin_out(uint16 pa0,OIMGTBL *pa5,void *pa9);
+void center_scale(OBJECT *obj,sint32 pa9);
 
 void lineup_explode(void);
 
@@ -245,12 +245,12 @@ void white_flash_proc(void);
 void white_flash(void);
 
 void jax_zap_puff(void);
-OBJECT *puff_init(WORD zval);
+OBJECT *puff_init(uint16 zval);
 
 void fx_combo(void);
 void hits_msg(void);
-void setup_combo_message(short pa4x,short pa4y,void *pa5,WORD pa6,WORD pa11);
-OBJECT *a3_combo_number_obj(WORD pa3,short pa4x,short pa4y,void *pa5);
+void setup_combo_message(short pa4x,short pa4y,void *pa5,uint16 pa6,uint16 pa11);
+OBJECT *a3_combo_number_obj(uint16 pa3,short pa4x,short pa4y,void *pa5);
 void slide_combo_msg(void);
 
 void fx_charge_bars(void);
@@ -265,8 +265,8 @@ void danger_y_adjust(short pa1);
 void robo_crunch_limbs(void);
 void squeeze_out_left(void);
 void squeeze_out_right(void);
-void sol4(long pa0);
-OBJECT *get_a_limb(WORD pa0);
+void sol4(sint32 pa0);
+OBJECT *get_a_limb(uint16 pa0);
 
 
 /*

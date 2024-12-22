@@ -8,14 +8,9 @@
  Mortal Kombat III SONY SPECIFIC ROUTINES
 ******************************************************************************/
 
-#include "system.h"
-#include "mksony.h"
-
-#include "loadaddr.h"
-
 /* INCLUDES */
 #include "system.h"
-#include "mksony.h"
+#include "loadaddr.h"
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -35,7 +30,7 @@
 /*
  * MODULE PROTOTYPES
  */
-void stack_switch_bits(LONG,WORD);
+void stack_switch_bits(uint32,uint16);
 
 /******************************************************************************
  Function: void init_sony_system(void)
@@ -94,8 +89,8 @@ void init_sony_system(void)
 	cdb->ot_ptr=cdb->ot+1;						/* set ot ptr */
 
 	/* set auto clear false for draw buffer */
-	db[0].draw.isbg=FALSE;
-	db[1].draw.isbg=FALSE;
+	db[0].draw.isbg=0;
+	db[1].draw.isbg=0;
 
 	/* setup clear primitives */
 	SetBlockFill(&db[0].clear);					/* setup & and CLEAR primitive, buf 0*/
@@ -224,7 +219,7 @@ void init_sony_system(void)
 				3) screen drawing and switching stuff
 				4) coin handling processing (MIGHT BE ARCADE SPECIFIC ONLY)
 ******************************************************************************/
-static WORD irq_tick;
+static uint16 irq_tick;
 extern short or1;
 
 void mk_vblank_int(void)
@@ -275,7 +270,7 @@ void mk_vblank_int(void)
 		stack_switch_bits(swstate.padvalue,SW_STACK_OPEN_OFFSET);
 	}
 
-	//-NOTE- routines that belong here gravity & scroll are with mkos.c
+	//-NOTE- routines that besint32 here gravity & scroll are with mkos.c
 
 	/* handle coin processing */
 
@@ -283,7 +278,7 @@ void mk_vblank_int(void)
 }
 
 /******************************************************************************
- Function: void stack_switch_bits(LONG swstate,WORD swoffset)
+ Function: void stack_switch_bits(uint32 swstate,uint16 swoffset)
 
  By: David Schwartz
 
@@ -298,10 +293,10 @@ void mk_vblank_int(void)
 				bit set in the swstate.  These switches are then retrieved in the
 				exec(main) loop and joystick processes are setup.
 ******************************************************************************/
-void stack_switch_bits(LONG swstate,WORD swoffset)
+void stack_switch_bits(uint32 swstate,uint16 swoffset)
 {
-	LONG sw0;
-	WORD i=0;
+	uint32 sw0;
+	uint16 i=0;
 
 	while (swstate)
 	{
@@ -323,7 +318,7 @@ void stack_switch_bits(LONG swstate,WORD swoffset)
 }
 
 /******************************************************************************
- Function: void ermac(WORD error)
+ Function: void ermac(uint16 error)
 
  By: David Schwartz
 
@@ -353,7 +348,7 @@ void stack_switch_bits(LONG swstate,WORD swoffset)
  15 = alloc_vram_perm, cant alloc cache entry for perm image (mkutil.c)
  16 = no more process left to allocate, (mkos.c)
 ******************************************************************************/
-void ermac(WORD error)
+void ermac(uint16 error)
 {
 	int wait=0;
 
@@ -418,7 +413,7 @@ void ermac(WORD error)
 }
 
 /******************************************************************************
- Function: WORD joy_remap(WORD input,WORD *tbl)
+ Function: uint16 joy_remap(uint16 input,uint16 *tbl)
 
  By: David Schwartz
 
@@ -431,10 +426,10 @@ void ermac(WORD error)
 
  Description:	This routine will remap the joystick values, based on the user selctions
 ******************************************************************************/
-WORD joy_remap(WORD input,WORD *tbl)
+uint16 joy_remap(uint16 input,uint16 *tbl)
 {
 	short i;
-	WORD output=0;
+	uint16 output=0;
 
 	for (i=0;i<MAP_TBL_ENTRIES;i++)
 	{
@@ -451,7 +446,7 @@ WORD joy_remap(WORD input,WORD *tbl)
 }
 
 /******************************************************************************
- Function: BYTE *uncompress_image(BYTE *src)
+ Function: uint8 *uncompress_image(uint8 *src)
 
  By: David Schwartz
 
@@ -468,33 +463,33 @@ WORD joy_remap(WORD input,WORD *tbl)
  Description:	This routine will uncompress data via the correct routine.  The results
 				will be dumped to the current decompress buffer
 ******************************************************************************/
-BYTE *back_uncompress_image(BYTE *src)
+uint8 *back_uncompress_image(uint8 *src)
 {
-BYTE *dest;
-BYTE *start;
+uint8 *dest;
+uint8 *start;
 
     start = NULL;
 
 //	switch ((*(char *)src) & 0x03f)  // little endian PK 
-	switch (((*( (LONG *)src)) >>24)&0x3f)
+	switch (((*( (uint32 *)src)) >>24)&0x3f)
 	{
 		case 0:		// no compression
-			start=src+sizeof(LONG);
+			start=src+sizeof(uint32);
 			break;
 		case 1:		// 64 color comp
-			start=dest=(BYTE *)idcomp_ptr;
+			start=dest=(uint8 *)idcomp_ptr;
 			unsonyRLE(src,&dest);
-			idcomp_ptr=(LONG *)(((LONG)(dest+3)) & (~3));
+			idcomp_ptr=(uint32 *)(((uint32)(dest+3)) & (~3));
    			break;
 		case 2:		// 256 color comp
-			start=dest=(BYTE *)idcomp_ptr;
+			start=dest=(uint8 *)idcomp_ptr;
 			expand_simpleRLE(src,&dest);
-			idcomp_ptr=(LONG *)(((LONG)(dest+3)) & (~3));
+			idcomp_ptr=(uint32 *)(((uint32)(dest+3)) & (~3));
 			break;
 		case 3:
-			start=dest=(BYTE *)idcomp_ptr;
+			start=dest=(uint8 *)idcomp_ptr;
 			back_unbetterSimpleRLE(src,&dest);
-			idcomp_ptr=(LONG *)(((LONG)(dest+3)) & (~3));
+			idcomp_ptr=(uint32 *)(((uint32)(dest+3)) & (~3));
 			break;
 	}
 
@@ -510,32 +505,32 @@ BYTE *start;
 	return(start);
 }
 
-BYTE *uncompress_image(BYTE *src)
+uint8 *uncompress_image(uint8 *src)
 {
-BYTE *dest;
-BYTE *start;
+uint8 *dest;
+uint8 *start;
 
     start = NULL;
 
-	switch (((*( (LONG *)src)) >>24)&0x3f)
+	switch (((*( (uint32 *)src)) >>24)&0x3f)
 	{
 		case 0:		// no compression
-			start=src+sizeof(LONG);
+			start=src+sizeof(uint32);
 			break;
 		case 1:		// 64 color comp
-			start=dest=(BYTE *)idcomp_ptr;
+			start=dest=(uint8 *)idcomp_ptr;
 			unsonyRLE(src,&dest);
-			idcomp_ptr=(LONG *)(((LONG)(dest+3)) & (~3));
+			idcomp_ptr=(uint32 *)(((uint32)(dest+3)) & (~3));
    			break;
 		case 2:		// 256 color comp
-			start=dest=(BYTE *)idcomp_ptr;
+			start=dest=(uint8 *)idcomp_ptr;
 			expand_simpleRLE(src,&dest);
-			idcomp_ptr=(LONG *)(((LONG)(dest+3)) & (~3));
+			idcomp_ptr=(uint32 *)(((uint32)(dest+3)) & (~3));
 			break;
 		case 3:
-			start=dest=(BYTE *)idcomp_ptr;
+			start=dest=(uint8 *)idcomp_ptr;
 			unbetterSimpleRLE(src,&dest);
-			idcomp_ptr=(LONG *)(((LONG)(dest+3)) & (~3));
+			idcomp_ptr=(uint32 *)(((uint32)(dest+3)) & (~3));
 			break;
 	}
 
@@ -552,7 +547,7 @@ BYTE *start;
 }
 
 /******************************************************************************
- Function: void unsonyRLE(BYTE *src, BYTE **dst)
+ Function: void unsonyRLE(uint8 *src, uint8 **dst)
 
  By: David Schwartz
 
@@ -565,15 +560,15 @@ BYTE *start;
 
  Description:	This routine will uncompression a src image into a decomp buffer (256 color)
 ******************************************************************************/
-void expand_simpleRLE(BYTE *src, BYTE **dst)
+void expand_simpleRLE(uint8 *src, uint8 **dst)
 {
 	int i;
-	signed char *s, *d, ch;
-	long srcBytes;
+	sint8 *s, *d, ch;
+	sint32 srcBytes;
 
-	s = (signed char *)src + sizeof(long);
-	d = (signed char *)(*dst);
-	srcBytes = (*(long *)src & 0x00FFFFFF) - sizeof(long);
+	s = (sint8 *)src + sizeof(sint32);
+	d = (sint8 *)(*dst);
+	srcBytes = (*(sint32 *)src & 0x00FFFFFF) - sizeof(sint32);
 	while (srcBytes > 0)
 		if ((i = *s++) < 0)
 		{               					/* if < 0 then zero based count */
@@ -589,7 +584,7 @@ void expand_simpleRLE(BYTE *src, BYTE **dst)
 }  /* expand_simpleRLE */
 
 /******************************************************************************
- Function: void unsonyRLE(BYTE *src, BYTE **dst)
+ Function: void unsonyRLE(uint8 *src, uint8 **dst)
 
  By: David Schwartz
 
@@ -602,13 +597,13 @@ void expand_simpleRLE(BYTE *src, BYTE **dst)
 
  Description:	This routine will uncompression a src image into a decomp buffer (64 color)
 ******************************************************************************/
-void unsonyRLE(BYTE *src, BYTE **dst)
+void unsonyRLE(uint8 *src, uint8 **dst)
 {
 	short someshort;
-	long Lrunlen;
+	sint32 Lrunlen;
 	int complete, partial;
-	BYTE *packdata, *packlen;
-	WORD *buffer;
+	uint8 *packdata, *packlen;
+	uint16 *buffer;
 
 /*	static void *table[32] = {&&case2, &&case4, &&case6, &&case8, &&case10, &&case12,
 							  &&case14, &&case16, &&case18, &&case20, &&case22, &&case24,
@@ -619,10 +614,10 @@ void unsonyRLE(BYTE *src, BYTE **dst)
 
 	packdata = src;
 	packlen = packdata + (*((long*)packdata) & 0x00FFFFFF);
-	buffer = (WORD *)(*dst);
+	buffer = (uint16 *)(*dst);
 
 	for (packdata += 4; packdata < packlen; ) {
-		someshort = *(((WORD *)packdata)++);
+		someshort = *(((uint16 *)packdata)++);
 
 		if (someshort & 0x8000) {
 			Lrunlen = someshort & 0x01FF;
@@ -706,51 +701,51 @@ void unsonyRLE(BYTE *src, BYTE **dst)
 
 			//goto *table[(partial >> 1) - 1];
 
-			case64:	*(((WORD *)buffer)++) = someshort;
-			case62:	*(((WORD *)buffer)++) = someshort;
-			case60:	*(((WORD *)buffer)++) = someshort;
-			case58:	*(((WORD *)buffer)++) = someshort;
-			case56:	*(((WORD *)buffer)++) = someshort;
-			case54:	*(((WORD *)buffer)++) = someshort;
-			case52:	*(((WORD *)buffer)++) = someshort;
-			case50:	*(((WORD *)buffer)++) = someshort;
-			case48:	*(((WORD *)buffer)++) = someshort;
-			case46:	*(((WORD *)buffer)++) = someshort;
-			case44:	*(((WORD *)buffer)++) = someshort;
-			case42:	*(((WORD *)buffer)++) = someshort;
-			case40:	*(((WORD *)buffer)++) = someshort;
-			case38:	*(((WORD *)buffer)++) = someshort;
-			case36:	*(((WORD *)buffer)++) = someshort;
-			case34:	*(((WORD *)buffer)++) = someshort;
-			case32:	*(((WORD *)buffer)++) = someshort;
-			case30:	*(((WORD *)buffer)++) = someshort;
-			case28:	*(((WORD *)buffer)++) = someshort;
-			case26:	*(((WORD *)buffer)++) = someshort;
-			case24:	*(((WORD *)buffer)++) = someshort;
-			case22:	*(((WORD *)buffer)++) = someshort;
-			case20:	*(((WORD *)buffer)++) = someshort;
-			case18:	*(((WORD *)buffer)++) = someshort;
-			case16:	*(((WORD *)buffer)++) = someshort;
-			case14:	*(((WORD *)buffer)++) = someshort;
-			case12:	*(((WORD *)buffer)++) = someshort;
-			case10:	*(((WORD *)buffer)++) = someshort;
-			case8:	*(((WORD *)buffer)++) = someshort;
-			case6:	*(((WORD *)buffer)++) = someshort;
-			case4:	*(((WORD *)buffer)++) = someshort;
-			case2:	*(((WORD *)buffer)++) = someshort;
+			case64:	*(((uint16 *)buffer)++) = someshort;
+			case62:	*(((uint16 *)buffer)++) = someshort;
+			case60:	*(((uint16 *)buffer)++) = someshort;
+			case58:	*(((uint16 *)buffer)++) = someshort;
+			case56:	*(((uint16 *)buffer)++) = someshort;
+			case54:	*(((uint16 *)buffer)++) = someshort;
+			case52:	*(((uint16 *)buffer)++) = someshort;
+			case50:	*(((uint16 *)buffer)++) = someshort;
+			case48:	*(((uint16 *)buffer)++) = someshort;
+			case46:	*(((uint16 *)buffer)++) = someshort;
+			case44:	*(((uint16 *)buffer)++) = someshort;
+			case42:	*(((uint16 *)buffer)++) = someshort;
+			case40:	*(((uint16 *)buffer)++) = someshort;
+			case38:	*(((uint16 *)buffer)++) = someshort;
+			case36:	*(((uint16 *)buffer)++) = someshort;
+			case34:	*(((uint16 *)buffer)++) = someshort;
+			case32:	*(((uint16 *)buffer)++) = someshort;
+			case30:	*(((uint16 *)buffer)++) = someshort;
+			case28:	*(((uint16 *)buffer)++) = someshort;
+			case26:	*(((uint16 *)buffer)++) = someshort;
+			case24:	*(((uint16 *)buffer)++) = someshort;
+			case22:	*(((uint16 *)buffer)++) = someshort;
+			case20:	*(((uint16 *)buffer)++) = someshort;
+			case18:	*(((uint16 *)buffer)++) = someshort;
+			case16:	*(((uint16 *)buffer)++) = someshort;
+			case14:	*(((uint16 *)buffer)++) = someshort;
+			case12:	*(((uint16 *)buffer)++) = someshort;
+			case10:	*(((uint16 *)buffer)++) = someshort;
+			case8:	*(((uint16 *)buffer)++) = someshort;
+			case6:	*(((uint16 *)buffer)++) = someshort;
+			case4:	*(((uint16 *)buffer)++) = someshort;
+			case2:	*(((uint16 *)buffer)++) = someshort;
 
 			if (complete--)
 				goto case64;
 
 		}
-		else *(((WORD *)buffer)++) = someshort;
+		else *(((uint16 *)buffer)++) = someshort;
 	}
 
-	*dst=(BYTE *)buffer;
+	*dst=(uint8 *)buffer;
 }  /* unsonyRLE */
 
 /******************************************************************************
- Function: void unbetterSimpleRLE(BYTE *src, BYTE **dst)
+ Function: void unbetterSimpleRLE(uint8 *src, uint8 **dst)
 
  By: David Schwartz
 
@@ -784,16 +779,16 @@ switch (state++) {      \
 		break;                                  \
 }
 
-void unbetterSimpleRLE(BYTE *src, BYTE **dst)
+void unbetterSimpleRLE(uint8 *src, uint8 **dst)
 {
 	int i, state;
-	BYTE ch, c1, c2, c3;
-	long srcBytes;
-	BYTE *buffer;
+	uint8 ch, c1, c2, c3;
+	sint32 srcBytes;
+	uint8 *buffer;
 
-	srcBytes = (*(long *)src & 0x00FFFFFF) - (sizeof(long));
+	srcBytes = (*(sint32 *)src & 0x00FFFFFF) - (sizeof(sint32));
 	srcBytes = srcBytes + (srcBytes / 3) - (src[3] >> 6);
-	src += sizeof(long);
+	src += sizeof(sint32);
 	buffer = *dst;
 	state = 0;
 	while (srcBytes > 0)
@@ -816,16 +811,16 @@ void unbetterSimpleRLE(BYTE *src, BYTE **dst)
 	*dst=buffer;
 }  /* unbetterSimpleRLE */
 
-void back_unbetterSimpleRLE(BYTE *src, BYTE **dst)
+void back_unbetterSimpleRLE(uint8 *src, uint8 **dst)
 {
 	int i, state;
-	BYTE ch, c1, c2, c3;
-	long srcBytes;
-	BYTE *buffer;
+	uint8 ch, c1, c2, c3;
+	sint32 srcBytes;
+	uint8 *buffer;
 
-	srcBytes = (*(long *)src & 0x00FFFFFF) - (sizeof(long));
+	srcBytes = (*(sint32 *)src & 0x00FFFFFF) - (sizeof(sint32));
 	srcBytes = srcBytes + (srcBytes / 3) - (src[3] >> 6);
-	src += sizeof(long);
+	src += sizeof(sint32);
 	buffer = *dst;
 	state = 0;
 	while (srcBytes > 0)
@@ -851,9 +846,9 @@ void back_unbetterSimpleRLE(BYTE *src, BYTE **dst)
 
 
 #if DEBUG==1
-u_short DLoadTPage(u_long *pix, int tp, int abr, int x, int y, int w, int h)
+uint16 DLoadTPage(u_sint32 *pix, int tp, int abr, int x, int y, int w, int h)
 {
-	volatile WORD wait;
+	volatile uint16 wait;
 
 	if ((ADDRESS)pix<0x80000000 || (ADDRESS)pix>0x807d0000)
 	{
@@ -872,9 +867,9 @@ u_short DLoadTPage(u_long *pix, int tp, int abr, int x, int y, int w, int h)
 	}
 }
 
-int DLoadImage(RECT *rect, u_long *p)
+int DLoadImage(RECT *rect, u_sint32 *p)
 {
-	volatile WORD wait;
+	volatile uint16 wait;
 
 	if ((ADDRESS)p<0x80000000 || (ADDRESS)p>0x807d0000)
 	{
@@ -943,7 +938,7 @@ sint32 draw_tpage;
 
 uint32 pad_state;
 
-void PadInit(LONG pad)
+void PadInit(uint32 pad)
 {
     pad_state = 0;
 }
@@ -1289,7 +1284,7 @@ uint16 LoadTPage(uint32 *pix, int tp, int abr, int x, int y, int w, int h)
     return GetTPage(tp, abr, x, y);
 }
 
-void LoadMk3Palette(u_short *srcpal,int nelem, int x,int y)
+void LoadMk3Palette(uint16 *srcpal,int nelem, int x,int y)
 {
     RECT_PSX rect;
     rect.x = x;
@@ -1359,17 +1354,17 @@ void update_kpic_clut(KludgePic *pic)
     //
 }
 
-u_int JoyGetNative(int which)
+uint32 JoyGetNative(int which)
 {
     return 0;
 }
 
-int SetBitButtons(int bitix,u_int buttons)
+int SetBitButtons(int bitix,uint32 buttons)
 {
     return 0;
 }
 
-u_int GetBitButtons(int bitix)
+uint32 GetBitButtons(int bitix)
 {
     return 0;
 }
@@ -1378,7 +1373,7 @@ void SetDefaultButtonmap(void)
 {
 }
 
-u_int GetKeyNowait()
+uint32 GetKeyNowait()
 {
     return 0;
 }
@@ -1399,13 +1394,13 @@ char* MapStartKeyToString(int player)
 }
 
 // PSX SPU
-unsigned long end_of_sram;
+uint32 end_of_sram;
 
 void psxspu_init(void)
 {
 }
 
-void psxspu_init_reverb(long  rev_mode, short depthleft, short depthright, long  delay, long  feedback)
+void psxspu_init_reverb(sint32  rev_mode, short depthleft, short depthright, sint32  delay, sint32  feedback)
 {
 }
 
@@ -1488,13 +1483,13 @@ int psxcd_waiting_for_pause(void)
 
 int           cdl_insetmode;
 int           cdl_intr;
-unsigned char cdl_stat;
-unsigned char cdl_com;
+uint8 cdl_stat;
+uint8 cdl_com;
 
 int           cdl_errcount;
 int           cdl_errintr;
-unsigned char cdl_errstat;
-unsigned char cdl_errcom;
+uint8 cdl_errstat;
+uint8 cdl_errcom;
 int readcount;
 int playcount;
 
@@ -1542,7 +1537,7 @@ int psxcd_seek(PsxCd_File *fileptr, int seekpos, int seekmode)
     return 0;
 }
 
-unsigned long psxcd_tell(PsxCd_File *fileptr)
+uint32 psxcd_tell(PsxCd_File *fileptr)
 {
     return 0;
 }

@@ -10,11 +10,6 @@
 #include "mk3snd.h"
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkobj.h"
@@ -35,7 +30,7 @@
 /* local extern info */
 extern char txt_tie[];
 extern char txt_single_flawless[];
-WORD g_marker;
+uint16 g_marker;
 
 /******************************************************************************
  Function: void bonus_count(void)
@@ -53,7 +48,7 @@ WORD g_marker;
 char txt_tie[]="DRAW";
 char txt_single_flawless[]="FLAWLESS VICTORY";
 
-BYTE fatality_animations[][2]=
+uint8 fatality_animations[][2]=
 {
 	{FX_FATAL_DRIP,FX_FATAL_LOAD},
 	{FX_FATAL_DRIP,FX_FATAL_LOAD},
@@ -69,7 +64,7 @@ BYTE fatality_animations[][2]=
 short fatal_wait[]={87,87,164,174,201,87,87};
 
 // NOTE: THESE ARE ALSO USED AS OFFSETS INTO A SINGLE COMPOSITE REDBOOK TRACK
-WORD winner_wait[]=
+uint16 winner_wait[]=
 {
 	2+30*75,		// kano
 	2+130*75,		// sonya
@@ -93,11 +88,11 @@ WORD winner_wait[]=
 
 void bonus_count(void)
 {
-	WORD *pa4;
-	WORD *pa5;
-	WORD *pbar;
+	uint16 *pa4;
+	uint16 *pa5;
+	uint16 *pbar;
 	ADDRESS ta11;
-	WORD count;
+	uint16 count;
 	PROCESS *ptemp;
 
 	gstate=GS_BONUS;					// game state = bonus
@@ -442,7 +437,7 @@ char *get_winner_text(void)
 
  Description:	wait for shao kahn voice to finish
 ******************************************************************************/
-void wait_for_bonusv(WORD sector)
+void wait_for_bonusv(uint16 sector)
 {
 	current_proc->a10=0x44*5;
 	/* wfb3 */

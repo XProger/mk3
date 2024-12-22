@@ -10,17 +10,12 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkgame.h"
 #include "mkrepell.h"
 
-WORD b4;						// reg b4
+uint16 b4;						// reg b4
 
 /******************************************************************************
  Function: void stuff_a6a7(void)
@@ -46,11 +41,11 @@ void stuff_a6a7(void)
 		{
 			/* stuff5 */
 			/* layouts is: p1 - p2 */
-			if ((long)current_proc->a7>0)
-				(long)current_proc->a7=0;		// p2 on right --> can't move right
+			if ((sint32)current_proc->a7>0)
+				(sint32)current_proc->a7=0;		// p2 on right --> can't move right
 
-			if ((long)current_proc->a6<0)
-				(long)current_proc->a6=0;		// p1 on left --> can't move left
+			if ((sint32)current_proc->a6<0)
+				(sint32)current_proc->a6=0;		// p1 on left --> can't move left
 
 			/* stuff7, if too far apart --> adjust */
 			if ((short)current_proc->a5>3)
@@ -69,11 +64,11 @@ void stuff_a6a7(void)
 		else
 		{
 			/* layouts is: p2 - p1 */
-			if ((long)current_proc->a7<0)
-				(long)current_proc->a7=0;		// p2 on left --> can't move left
+			if ((sint32)current_proc->a7<0)
+				(sint32)current_proc->a7=0;		// p2 on left --> can't move left
 
-			if ((long)current_proc->a6>0)
-				(long)current_proc->a6=0;		// p1 on right --> can't move right
+			if ((sint32)current_proc->a6>0)
+				(sint32)current_proc->a6=0;		// p1 on right --> can't move right
 
 			/* stuff8 */
 			if ((short)current_proc->a5>3)
@@ -91,8 +86,8 @@ void stuff_a6a7(void)
 	}
 
 	/* stuff_velocities */
-	p1_obj->oxvel.pos=(long)current_proc->a6;
-	p2_obj->oxvel.pos=(long)current_proc->a7;
+	p1_obj->oxvel.pos=(sint32)current_proc->a6;
+	p2_obj->oxvel.pos=(sint32)current_proc->a7;
 
 	return;
 }
@@ -112,7 +107,7 @@ void stuff_a6a7(void)
 ******************************************************************************/
 void repell(void)
 {
-	while (TRUE)
+	while (1)
 	{
 REPELL:
 		process_sleep(1);
@@ -136,8 +131,8 @@ REPELL:
 		{
 			 /* player_above_player */
 			 get_player_anis();
-			 (long)current_proc->a6=p1_xvel.pos;
-			 (long)current_proc->a7=p2_xvel.pos;
+			 (sint32)current_proc->a6=p1_xvel.pos;
+			 (sint32)current_proc->a7=p2_xvel.pos;
 			 stuff_a6a7();
 		}
 		else
@@ -146,7 +141,7 @@ REPELL:
 
 			if (b4==0)
 			{
-				/* super close check --> repell now if TRUE and repell is not disabled */
+				/* super close check --> repell now if 1 and repell is not disabled */
 				if ((short)current_proc->a5 < (REPELL_DISTANCE-3))
 				{
 					/* repell_now */
@@ -155,14 +150,14 @@ REPELL:
 
 					if (p2_obj->oxpos.u.intpos >= p1_obj->oxpos.u.intpos)
 					{
-						(long)current_proc->a7=0x30000;
-						(long)current_proc->a6=-0x30000;		// p1 on left
+						(sint32)current_proc->a7=0x30000;
+						(sint32)current_proc->a6=-0x30000;		// p1 on left
 						stuff_a6a7();
 					}
 					else
 					{
-						(long)current_proc->a7=-0x30000;
-						(long)current_proc->a6=0x30000;			// p2 on left
+						(sint32)current_proc->a7=-0x30000;
+						(sint32)current_proc->a6=0x30000;			// p2 on left
 						stuff_a6a7();
 					}
 
@@ -171,9 +166,9 @@ REPELL:
 			}
 
 			/* rep2, process player 1 velocity, if far apart or repell disabled or no movement */
-			if ((((long)current_proc->a6=p1_xvel.pos) != 0) && ((short)current_proc->a5 < REPELL_DISTANCE) && (b4 == 0))
+			if ((((sint32)current_proc->a6=p1_xvel.pos) != 0) && ((short)current_proc->a5 < REPELL_DISTANCE) && (b4 == 0))
 			{
-				if ((long)current_proc->a6 >=0)
+				if ((sint32)current_proc->a6 >=0)
 				{
 					/* check moving right/he's to the left */
 					if (p2_obj->oxpos.u.intpos > p1_obj->oxpos.u.intpos)
@@ -181,7 +176,7 @@ REPELL:
 						if (p2_xvel.pos>=0)
 						{
 							/* REP5 insert */
-							(long)current_proc->a7=(long)current_proc->a6=(long)(current_proc->a6)>>1;	//	push at half speed)
+							(sint32)current_proc->a7=(sint32)current_proc->a6=(sint32)(current_proc->a6)>>1;	//	push at half speed)
 							stuff_a6a7();
 							goto REPELL;
 						}
@@ -207,7 +202,7 @@ REPELL:
 						else
 						{
 							/* REP5 insert */
-							(long)current_proc->a7=(long)current_proc->a6=(long)(current_proc->a6)>>1;	//	push at half speed)
+							(sint32)current_proc->a7=(sint32)current_proc->a6=(sint32)(current_proc->a6)>>1;	//	push at half speed)
 							stuff_a6a7();
 							goto REPELL;
 						}
@@ -217,9 +212,9 @@ REPELL:
 
 
 			/* rep6, process player 2 velocity, if far apart or repell disabled or no movement */
-			if ((((long)current_proc->a7=p2_xvel.pos)!=0) && ((short)current_proc->a5<REPELL_DISTANCE) && (b4==0))
+			if ((((sint32)current_proc->a7=p2_xvel.pos)!=0) && ((short)current_proc->a5<REPELL_DISTANCE) && (b4==0))
 			{
-				if ((long)current_proc->a7 >= 0)
+				if ((sint32)current_proc->a7 >= 0)
 				{
 					/* i'm moveing toward from him --> not ok */
 					if (p1_obj->oxpos.u.intpos > p2_obj->oxpos.u.intpos)
@@ -233,7 +228,7 @@ REPELL:
 						else
 						{
 							/* REP8 insert */
-							(long)current_proc->a7=(long)current_proc->a6=(long)(current_proc->a7)>>1;	//	push at half speed)
+							(sint32)current_proc->a7=(sint32)current_proc->a6=(sint32)(current_proc->a7)>>1;	//	push at half speed)
 							stuff_a6a7();
 							goto REPELL;
 						}
@@ -253,7 +248,7 @@ REPELL:
 						else
 						{
 							/* REP8 insert */
-							(long)current_proc->a7=(long)current_proc->a6=(long)(current_proc->a7)>>1;	//	push at half speed)
+							(sint32)current_proc->a7=(sint32)current_proc->a6=(sint32)(current_proc->a7)>>1;	//	push at half speed)
 							stuff_a6a7();
 							goto REPELL;
 						}

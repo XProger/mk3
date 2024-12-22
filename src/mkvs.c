@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkgame.h"
@@ -103,7 +98,7 @@ void vs_or_ladder(void)
 	character_texture_load(p2_char,CHAR_VS,p2_heap,SYNC_LOAD);
 
 	/* set decomp base to p2 data area */
-	idcomp_base=(LONG *)(&player_heap[PLAYER_HEAP_SIZE]-200000);
+	idcomp_base=(uint32 *)(&player_heap[PLAYER_HEAP_SIZE]-200000);
 
 	//play_generic_stream(TRK_VS);			// SCA3(0x35), mortal sans!!
 
@@ -222,7 +217,7 @@ void mk_vs(void)
 void mk_battle(void)
 {
 	OBJECT *obj;
-	WORD b0,b1,b2;
+	uint16 b0,b1,b2;
 
 	gso_dmawnz_ns(obj,(ADDRESS)BATTLE,vs_anims,0);
 	obj->oypos.u.intpos=10+4;
@@ -294,7 +289,7 @@ void mk_battle(void)
 	process_suicide();
 }
 
-void do_mk_number(WORD pa0)
+void do_mk_number(uint16 pa0)
 {
 	OBJECT *obj;
 
@@ -582,7 +577,7 @@ void combination_proc(void)
 
 		current_proc->a6+=19;				// next symbol to the right
 
-		(LONG)obj->oslink=0;
+		(uint32)obj->oslink=0;
 
 		/* soff3 */
 		insert_object(obj,&objlst);
@@ -628,7 +623,7 @@ void combination_proc(void)
 }
 
 
-WORD *button_ram_spots[]=
+uint16 *button_ram_spots[]=
 {
 	l_hp,		// symbol #1
 	l_hk,	//l_block,		// symbol #2
@@ -639,7 +634,7 @@ WORD *button_ram_spots[]=
 };
 
 /******************************************************************************
- Function: inline setup_direction(LONG pa4)
+ Function: inline setup_direction(uint32 pa4)
 
  By: David Schwartz
 
@@ -651,9 +646,9 @@ WORD *button_ram_spots[]=
 
  Description:	setup direction
 ******************************************************************************/
-void setup_direction(LONG pa4)
+void setup_direction(uint32 pa4)
 {
-	(long)current_proc->a3=(swcurr.padvalue & pa4) ? -1:1;
+	(sint32)current_proc->a3=(swcurr.padvalue & pa4) ? -1:1;
 
 	return;
 }
@@ -693,8 +688,8 @@ void start_off_screen(OBJECT *obj)
 ******************************************************************************/
 void check_button(OBJECT *obj)
 {
-	WORD *ta0,*ta2;
-	long offset;
+	uint16 *ta0,*ta2;
+	sint32 offset;
 
 	current_proc->pa8=obj;
 
@@ -704,13 +699,13 @@ void check_button(OBJECT *obj)
 	{
 		ta2=&combo_1+current_proc->a0;		// a2 ---> combo ram to change
 
-		offset=(long)obj->oslink+(long)current_proc->a3;
+		offset=(sint32)obj->oslink+(sint32)current_proc->a3;
 		if (offset<0)
 			offset=9;
 		if (offset>9)
 			offset=0;
 
-		(long)obj->oslink=offset;
+		(sint32)obj->oslink=offset;
 		*ta2=offset;					// stuff intro combo ram as well
 
 		switch (offset)		// stuff new offset into ram
@@ -783,7 +778,7 @@ void cd_preload_p1(void)
 
 void cd_preload_bkgd(void)
 {
-	WORD save_curback;
+	uint16 save_curback;
 	/* bkgd preload */
 	if (p1_char==FT_MOTARO || p2_char==FT_MOTARO)
 	{

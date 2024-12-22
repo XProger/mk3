@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -74,7 +69,7 @@ JUMPTBL projectile_jumps [] =
 };
 
 /******************************************************************************
- Function: void do_zap(WORD zindex)
+ Function: void do_zap(uint16 zindex)
 
  By: David Schwartz
 
@@ -86,7 +81,7 @@ JUMPTBL projectile_jumps [] =
 
  Description:	all purpose zap routine
 ******************************************************************************/
-void do_zap(WORD zindex)
+void do_zap(uint16 zindex)
 {
 	if (zindex>= (sizeof(projectile_jumps)/sizeof(projectile_jumps[0])))
 	{
@@ -291,7 +286,7 @@ void spear_blocked(void)
 	delete_proj_and_die(current_proc->pa8);
 }
 
-void stuff_rope_flag(WORD pa0)
+void stuff_rope_flag(uint16 pa0)
 {
 	if ( pa0==0 )
 	{
@@ -398,7 +393,7 @@ void double_shaker(short pa1)
 }
 
 #if 0
-void set_rope_clip(LONG pa10)
+void set_rope_clip(uint32 pa10)
 {
 	return;
 }
@@ -1236,7 +1231,7 @@ void robo_bomb_full(void)
 }
 
 /******************************************************************************
- Function: void rbomb4(long pa0)
+ Function: void rbomb4(sint32 pa0)
 
  By: David Schwartz
 
@@ -1248,13 +1243,13 @@ void robo_bomb_full(void)
 
  Description:	robo bomb process
 ******************************************************************************/
-void rbomb4(long pa0)
+void rbomb4(sint32 pa0)
 {
 	OBJECT *obj=current_proc->pa8;
 
 	current_proc->procid=PID_ROBO_BOMB;		// set id
 
-	set_proj_vel(obj,pa0,(WORD)pa0);
+	set_proj_vel(obj,pa0,(uint16)pa0);
 
 	current_proc->pdata.p_ganiy=ground_y-SCY(0x15);	// set ground pos
 
@@ -1270,7 +1265,7 @@ void rbomb4(long pa0)
 }
 
 /******************************************************************************
- Function: void bomb_gravity2(OBJECT *obj,long vel)
+ Function: void bomb_gravity2(OBJECT *obj,sint32 vel)
 
  By: David Schwartz
 
@@ -1282,7 +1277,7 @@ void rbomb4(long pa0)
 
  Description:	robo bomb gravity double time
 ******************************************************************************/
-void bomb_gravity2(OBJECT *obj,long vel)
+void bomb_gravity2(OBJECT *obj,sint32 vel)
 {
 	obj->oyvel.pos=vel;		// up again
 	obj->oxvel.pos>>=1;		// half speed
@@ -1326,7 +1321,7 @@ void bomb_gravity(OBJECT *obj)
 
 	local_ochar_sound(current_proc->a0);
 
-	if ((long)current_proc->a11<0)
+	if ((sint32)current_proc->a11<0)
 		bgrav9(obj);
 
 	return;
@@ -1389,7 +1384,7 @@ void bgrav9(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: long get_bomb_vel(void)
+ Function: sint32 get_bomb_vel(void)
 
  By: David Schwartz
 
@@ -1401,9 +1396,9 @@ void bgrav9(OBJECT *obj)
 
  Description:	compute robot bomb velocity
 ******************************************************************************/
-long get_bomb_vel(void)
+sint32 get_bomb_vel(void)
 {
-	long xdist;
+	sint32 xdist;
 	OBJECT *obj=current_proc->pa8;
 
 	xdist=abs(obj->oxpos.u.intpos-((current_proc->pdata.p_otherguy)->oxpos.u.intpos));
@@ -1543,7 +1538,7 @@ void rocket1_proc(void)
 void rocket1_flight_call(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	long temp;
+	sint32 temp;
 
 	rocket_smoke(3);
 
@@ -1553,7 +1548,7 @@ void rocket1_flight_call(void)
 	if (temp>SCX(0xe0000))
 		temp=SCX(0xe0000);
 
-	set_proj_vel(obj,temp,(WORD)(obj->oxvel.pos>>4));
+	set_proj_vel(obj,temp,(uint16)(obj->oxvel.pos>>4));
 
 	return;
 }
@@ -1634,7 +1629,7 @@ void rocket2_proc(void)
 			(rocket_routines[current_proc->pdata.p_store2].r_routine)();	// call aceel routine
 		}
 	}
-	while(TRUE);
+	while(1);
 }
 
 
@@ -1662,7 +1657,7 @@ void rocket_hunt(void)
 {
 	OBJECT *obj=current_proc->pa8;
 	OBJECT *obj_other=current_proc->pdata.p_otherguy;
-	long xval,yval,hypo;
+	sint32 xval,yval,hypo;
 
 	do
 	{
@@ -1749,7 +1744,7 @@ void update_target(void)
 }
 
 /******************************************************************************
- Function: void rocket_smoke(WORD soffset)
+ Function: void rocket_smoke(uint16 soffset)
 
  By: David Schwartz
 
@@ -1761,7 +1756,7 @@ void update_target(void)
 
  Description:	rocket smoke routine
 ******************************************************************************/
-void rocket_smoke(WORD soffset)
+void rocket_smoke(uint16 soffset)
 {
 	PROCESS *ptemp;
 
@@ -1792,9 +1787,9 @@ void rocket_smoke(WORD soffset)
 void rr_up(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	long temp;
+	sint32 temp;
 
-	temp=((long)(rocket_routines[current_proc->pdata.p_store2].r_grav)) & 0xffff;
+	temp=((sint32)(rocket_routines[current_proc->pdata.p_store2].r_grav)) & 0xffff;
 	obj->oyvel.pos-=temp;
 	return;
 }
@@ -1815,9 +1810,9 @@ void rr_up(void)
 void rr_down(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	long temp;
+	sint32 temp;
 
-	temp=((long)(rocket_routines[current_proc->pdata.p_store2].r_grav)) & 0xffff;
+	temp=((sint32)(rocket_routines[current_proc->pdata.p_store2].r_grav)) & 0xffff;
 	obj->oyvel.pos+=temp;
 
 	return;
@@ -1932,7 +1927,7 @@ void rocket_explode_fx(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: WORD point_rocket(OBJECT *obj)
+ Function: uint16 point_rocket(OBJECT *obj)
 
  By: David Schwartz
 
@@ -1944,10 +1939,10 @@ void rocket_explode_fx(OBJECT *obj)
 
  Description:	point the rocket
 ******************************************************************************/
-WORD point_rocket(OBJECT *obj)
+uint16 point_rocket(OBJECT *obj)
 {
-	WORD flags;
-	long temp;
+	uint16 flags;
+	sint32 temp;
 
 	flags=M_FLIPH;					// neg = we want flipped
 	if (obj->oxvel.pos>0)
@@ -1956,25 +1951,25 @@ WORD point_rocket(OBJECT *obj)
 	if ((obj->oflags & M_FLIPH)!=flags)	// are we faciong correct direction
 		flip_multi(obj);			// no reverse
 
-	(long)current_proc->a0=abs(obj->oxvel.pos);	// grab current vel
-	(long)current_proc->a1=abs(obj->oyvel.pos);
+	(sint32)current_proc->a0=abs(obj->oxvel.pos);	// grab current vel
+	(sint32)current_proc->a1=abs(obj->oyvel.pos);
 
 	/* 12 o'clock ??? */
 	current_proc->a5=0;
-	temp=(long)current_proc->a0;
+	temp=(sint32)current_proc->a0;
 	temp=(((temp<<1)+temp)+(temp<<2))>>1;		// x*7/2
-	if ((long)current_proc->a1<temp)			// y <=x*7/2, keep checking
+	if ((sint32)current_proc->a1<temp)			// y <=x*7/2, keep checking
 	{
 		/* 1 o'clock */
 		current_proc->a5++;
-		if ((long)current_proc->a1<(long)current_proc->a0) 		// y<=x, keep checking
+		if ((sint32)current_proc->a1<(sint32)current_proc->a0) 		// y<=x, keep checking
 		{
 			/* 2 o'clock */
 			current_proc->a5++;
 
-			temp=(long)current_proc->a1;
+			temp=(sint32)current_proc->a1;
 			temp=(((temp<<1)+temp)+(temp<<2))>>1;		// y*7/2
-			if ((long)current_proc->a0>temp) 		// x<=y*7/2 ---> keep checking
+			if ((sint32)current_proc->a0>temp) 		// x<=y*7/2 ---> keep checking
 			{
 				/* 3 o'clock */
 				current_proc->a5++;
@@ -2000,7 +1995,7 @@ WORD point_rocket(OBJECT *obj)
 		current_proc->a10=current_proc->a7;
 	}
 
-	return((WORD)current_proc->a5);
+	return((uint16)current_proc->a5);
 }
 
 /******************************************************************************
@@ -2266,7 +2261,7 @@ void do_proj_lk_zap_hi(void)
 void lk_zap_entry(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	WORD results;
+	uint16 results;
 
 	current_proc->pa8=current_proc->pdata.p_slave;
 	results=local_strike_check_box(0x11,SCX(0x39),SCY(0x0009),SCX(0x0029),SCY(0x20));
@@ -2346,7 +2341,7 @@ void lk_zap_proc(void)
 }
 
 /******************************************************************************
- Function: WORD lk_prezap(short pa1x,short pa1x,short pa2x,short pa2y)
+ Function: uint16 lk_prezap(short pa1x,short pa1x,short pa2x,short pa2y)
 
  By: David Schwartz
 
@@ -2360,10 +2355,10 @@ void lk_zap_proc(void)
 
  Description:	prezap routine
 ******************************************************************************/
-WORD lk_prezap(short pa1x,short pa1y,short pa2x,short pa2y)
+uint16 lk_prezap(short pa1x,short pa1y,short pa2x,short pa2y)
 {
 	OBJECT *obj=current_proc->pa8;
-	WORD results;
+	uint16 results;
 
 	do_next_a9_frame(obj);
 	process_sleep(4);
@@ -2477,7 +2472,7 @@ void do_proj_st_zap3(void)
 }
 
 /******************************************************************************
- Function: void stz1(WORD pa1,WORD pa11)
+ Function: void stz1(uint16 pa1,uint16 pa11)
 
  By: David Schwartz
 
@@ -2490,7 +2485,7 @@ void do_proj_st_zap3(void)
 
  Description:	shang tsu zap common routine
 ******************************************************************************/
-void stz1(WORD pa1,WORD pa11)
+void stz1(uint16 pa1,uint16 pa11)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -2525,7 +2520,7 @@ void stz1(WORD pa1,WORD pa11)
 }
 
 /******************************************************************************
- Function: void st_zap_jsrp(WORD pa10)
+ Function: void st_zap_jsrp(uint16 pa10)
 
  By: David Schwartz
 
@@ -2537,7 +2532,7 @@ void stz1(WORD pa1,WORD pa11)
 
  Description:	shang tsu zap fire routine
 ******************************************************************************/
-void st_zap_jsrp(WORD pa10)
+void st_zap_jsrp(uint16 pa10)
 {
 	local_ochar_sound(3);
 	get_char_ani(ANIM_TABLE1,ANIM_ZAP);
@@ -2666,13 +2661,13 @@ void master_summon_proc(void)
 
 	if (is_he_right(current_proc)==SYSTEM_CARRY_SET)
 	{
-		(long)current_proc->a11=SCRRGT-SCX(0x70)+obj->oxpos.u.intpos;
-		(long)current_proc->a10=-SCX(0x60);
+		(sint32)current_proc->a11=SCRRGT-SCX(0x70)+obj->oxpos.u.intpos;
+		(sint32)current_proc->a10=-SCX(0x60);
 	}
 	else
 	{
-		(long)current_proc->a11=-(SCRRGT-SCX(0x70))+(obj->oxpos.u.intpos);
-		(long)current_proc->a10=SCX(0x60);
+		(sint32)current_proc->a11=-(SCRRGT-SCX(0x70))+(obj->oxpos.u.intpos);
+		(sint32)current_proc->a10=SCX(0x60);
 	}
 
 	summon_spawn();
@@ -2701,7 +2696,7 @@ void summon_spawn(void)
 	ptemp=CREATE(PID_SUMMON,summon_proc);
 	stuff_others_a0(ptemp);
 	process_sleep(0x12);
-	(long)current_proc->a11+=(long)current_proc->a10;
+	(sint32)current_proc->a11+=(sint32)current_proc->a10;
 	return;
 }
 
@@ -3062,7 +3057,7 @@ void ind_zap_proc(void)
 void do_proj_lia_anglez(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	WORD tp_action;
+	uint16 tp_action;
 
 	tp_action=current_proc->pdata.p_action;
 
@@ -3179,7 +3174,7 @@ void angle_zap_explode(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: void angle_zap_jsrp(OBJECT *obj,WORD strkoff)
+ Function: void angle_zap_jsrp(OBJECT *obj,uint16 strkoff)
 
  By: David Schwartz
 
@@ -3192,7 +3187,7 @@ void angle_zap_explode(OBJECT *obj)
 
  Description:	angle zap collision routine
 ******************************************************************************/
-void angle_zap_jsrp(OBJECT *obj,WORD strkoff)
+void angle_zap_jsrp(OBJECT *obj,uint16 strkoff)
 {
 	short loop=4;
 
@@ -3652,8 +3647,8 @@ void do_proj_jax_zap2(void)
 void do_proj_sky_ice_behind(void)
 {
 	if (is_he_right(current_proc)==SYSTEM_CARRY_SET)
-		(long)current_proc->a11=SCX(0x60);
-	else (long)current_proc->a11=-SCX(0x60);
+		(sint32)current_proc->a11=SCX(0x60);
+	else (sint32)current_proc->a11=-SCX(0x60);
 
 	doice5();
 }
@@ -3674,8 +3669,8 @@ void do_proj_sky_ice_behind(void)
 void do_proj_sky_ice_front(void)
 {
 	if (is_he_right(current_proc)==SYSTEM_CARRY_CLR)
-		(long)current_proc->a11=SCX(0x60);
-	else (long)current_proc->a11=-SCX(0x60);
+		(sint32)current_proc->a11=SCX(0x60);
+	else (sint32)current_proc->a11=-SCX(0x60);
 
 	doice5();
 }
@@ -3821,7 +3816,7 @@ void do_proj_jax_zap1(void)
 }
 
 /******************************************************************************
- Function: void zap_init(WORD zindex,WORD actnum,WORD mflip,OBJECT *obj)
+ Function: void zap_init(uint16 zindex,uint16 actnum,uint16 mflip,OBJECT *obj)
 
  By: David Schwartz
 
@@ -3836,7 +3831,7 @@ void do_proj_jax_zap1(void)
 
  Description:	general zap init routine
 ******************************************************************************/
-void zap_init(WORD zindex,WORD actnum,WORD mflip,OBJECT *obj)
+void zap_init(uint16 zindex,uint16 actnum,uint16 mflip,OBJECT *obj)
 {
 	switch (zindex)
 	{
@@ -3897,7 +3892,7 @@ void jax_zap_jsrp(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: void do_proj_sitting_duck(WORD sleeptime)
+ Function: void do_proj_sitting_duck(uint16 sleeptime)
 
  By: David Schwartz
 
@@ -3909,7 +3904,7 @@ void jax_zap_jsrp(OBJECT *obj)
 
  Description:	sitting duck after projectile routine
 ******************************************************************************/
-void do_proj_sitting_duck(WORD sleeptime)
+void do_proj_sitting_duck(uint16 sleeptime)
 {
 	current_proc->pdata.p_action=ACT_PROJ_SD;			// set I am a sitting duck
 	process_sleep(sleeptime);
@@ -4047,7 +4042,7 @@ void jax_proj_calla(void)
 }
 
 /******************************************************************************
- Function: void set_proj_vel(OBJECT *obj,long vel,WORD anirate)
+ Function: void set_proj_vel(OBJECT *obj,sint32 vel,uint16 anirate)
 
  By: David Schwartz
 
@@ -4061,7 +4056,7 @@ void jax_proj_calla(void)
 
  Description:	set a projectiles velocity
 ******************************************************************************/
-void set_proj_vel(OBJECT *obj,long vel,WORD anirate)
+void set_proj_vel(OBJECT *obj,sint32 vel,uint16 anirate)
 {
 	if (obj->oflags & M_FLIPH)
 		obj->oxvel.pos=-vel;
@@ -4073,7 +4068,7 @@ void set_proj_vel(OBJECT *obj,long vel,WORD anirate)
 }
 
 /******************************************************************************
- Function: WORD projectile_flight_call(OBJECT *obj,WORD strkoff);
+ Function: uint16 projectile_flight_call(OBJECT *obj,uint16 strkoff);
 
  By: David Schwartz
 
@@ -4086,9 +4081,9 @@ void set_proj_vel(OBJECT *obj,long vel,WORD anirate)
 
  Description:	fly a projectile until offscreen or hit
 ******************************************************************************/
-WORD projectile_flight_call(OBJECT *obj,WORD strkoff)
+uint16 projectile_flight_call(OBJECT *obj,uint16 strkoff)
 {
-	WORD results;
+	uint16 results;
 
 	(ADDRESS)current_proc->pdata.p_store1=current_proc->a6;
 	tell_world_stk(strkoff);
@@ -4226,7 +4221,7 @@ void delete_proj_and_die(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: void tell_world_stk(WORD pa0)
+ Function: void tell_world_stk(uint16 pa0)
 
  By: David Schwartz
 
@@ -4238,9 +4233,9 @@ void delete_proj_and_die(OBJECT *obj)
 
  Description:	inform which strike is going to happen
 ******************************************************************************/
-void tell_world_stk(WORD pa0)
+void tell_world_stk(uint16 pa0)
 {
-	current_proc->pdata.p_joyport=(WORD *)get_char_stk(current_proc->pa8,pa0);
+	current_proc->pdata.p_joyport=(uint16 *)get_char_stk(current_proc->pa8,pa0);
 	return;
 }
 
@@ -4296,7 +4291,7 @@ void i_am_a_sitting_duck(void)
 }
 
 /******************************************************************************
- Function: WORD proj_strike_check(OBJECT *obj,WORD strkoff)
+ Function: uint16 proj_strike_check(OBJECT *obj,uint16 strkoff)
 
  By: David Schwartz
 
@@ -4310,7 +4305,7 @@ void i_am_a_sitting_duck(void)
 
  Description:	check to see if a projectile hit
 ******************************************************************************/
-WORD proj_strike_check(OBJECT *obj,WORD strkoff)
+uint16 proj_strike_check(OBJECT *obj,uint16 strkoff)
 {
 	if (is_he_motaro()==SYSTEM_CARRY_SET)
 		return(SYSTEM_CARRY_CLR);
@@ -4318,7 +4313,7 @@ WORD proj_strike_check(OBJECT *obj,WORD strkoff)
 }
 
 /******************************************************************************
- Function: WORD proj_onscreen_test(OBJECT *obj)
+ Function: uint16 proj_onscreen_test(OBJECT *obj)
 
  By: David Schwartz
 
@@ -4332,7 +4327,7 @@ WORD proj_strike_check(OBJECT *obj,WORD strkoff)
 
  Description:	check to see if a projectile is on screen
 ******************************************************************************/
-WORD proj_onscreen_test(OBJECT *obj)
+uint16 proj_onscreen_test(OBJECT *obj)
 {
 	if (obj->oflags2 & M_MULTIPART)
 	{
@@ -4374,7 +4369,7 @@ WORD proj_onscreen_test(OBJECT *obj)
 
 
 #if 0
-WORD ochar_proj_oids[][2] =
+uint16 ochar_proj_oids[][2] =
 {
 	{PID_PROJ1,PID_PROJ2},
 	{PID_PROJ1,PID_PROJ2},
@@ -4483,7 +4478,7 @@ void hit_proj_lineup_xy(OBJECT *obj,short xadj,short yadj)
 }
 
 /******************************************************************************
- Function: WORD is_he_motaro(void)
+ Function: uint16 is_he_motaro(void)
 
  By: David Schwartz
 
@@ -4496,7 +4491,7 @@ void hit_proj_lineup_xy(OBJECT *obj,short xadj,short yadj)
 
  Description:	check to see if other dude is motaro
 ******************************************************************************/
-WORD is_he_motaro(void)
+uint16 is_he_motaro(void)
 {
 	if ((current_proc->pdata.p_otherguy)->ochar==FT_MOTARO)
 		return(SYSTEM_CARRY_SET);
@@ -4504,7 +4499,7 @@ WORD is_he_motaro(void)
 }
 
 /******************************************************************************
- Function: WORD q_his_react_flag_set(void)
+ Function: uint16 q_his_react_flag_set(void)
 
  By: David Schwartz
 
@@ -4517,7 +4512,7 @@ WORD is_he_motaro(void)
 
  Description:	check to see if other dude is reacting
 ******************************************************************************/
-WORD q_his_react_flag_set(void)
+uint16 q_his_react_flag_set(void)
 {
 	if ((current_proc->pdata.p_otherproc)->pdata.p_flags & PM_REACTING)
 		return(SYSTEM_CARRY_SET);
@@ -4525,7 +4520,7 @@ WORD q_his_react_flag_set(void)
 }
 
 /******************************************************************************
- Function: WORD local_strike_check_box(WORD stk,short pa0x,pa0y,pa1x,pa1y)
+ Function: uint16 local_strike_check_box(uint16 stk,short pa0x,pa0y,pa1x,pa1y)
 
  By: David Schwartz
 
@@ -4540,7 +4535,7 @@ WORD q_his_react_flag_set(void)
 
  Description:	check to see if proj hit
 ******************************************************************************/
-WORD local_strike_check_box(WORD stk,short pa0x,short pa0y,short pa1x,short pa1y)
+uint16 local_strike_check_box(uint16 stk,short pa0x,short pa0y,short pa1x,short pa1y)
 {
 	if (is_he_motaro()==SYSTEM_CARRY_SET)
 		return(SYSTEM_CARRY_CLR);

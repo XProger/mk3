@@ -18,7 +18,7 @@
  */
 
 typedef struct dchance {
-	WORD d_prop;		// prob of event to happen
+	uint16 d_prop;		// prob of event to happen
 	FUNC d_routine;		// if event routine to jump to
 } DCHANCE;
 
@@ -29,7 +29,7 @@ typedef struct dchance {
 /*
  *	RAM
  */
-__EXTERN__ WORD dv_hangout;
+__EXTERN__ uint16 dv_hangout;
 
 /*
  *	PROTOTYPES
@@ -45,12 +45,12 @@ void d_attack_very_close(void);
 void d_attack_close(void);
 void d_attack_far(void);
 void d_attack_very_far(void);
-WORD q_airborn_counter(void);
+uint16 q_airborn_counter(void);
 void d_hang_out(void);
 void hangout_check(void);
-void d_stance_pause(WORD pa10);
-WORD stance_wait_yes(WORD pa10,FUNCW pa11);
-WORD stance_wait_no(WORD pa10,FUNCW pa11);
+void d_stance_pause(uint16 pa10);
+uint16 stance_wait_yes(uint16 pa10,FUNCW pa11);
+uint16 stance_wait_no(uint16 pa10,FUNCW pa11);
 void d_bflip_jump(void);
 void d_bflip_jsrp(void);
 void d_jumpup_nocall(void);
@@ -70,7 +70,7 @@ void run_in_close_now(void);
 void run_in_close_hard(void);
 void d_zap(void);
 void d_zap_now(void);
-WORD is_throwing_allowed(void);
+uint16 is_throwing_allowed(void);
 void stalk_in_close(void);
 void perhaps_flipk(void);
 void d_flip_punch_jump(void);
@@ -81,17 +81,17 @@ void diff_no_zap(void);
 #define diff_no_propell diff_no_zap
 void d_walk_in_4_combos(void);
 void backflip_setup(void);
-void stalk_wait_yes(WORD pa10,FUNCW pa11);
-void retreat_wait_yes(WORD pa10,FUNCW pa11);
+void stalk_wait_yes(uint16 pa10,FUNCW pa11);
+void retreat_wait_yes(uint16 pa10,FUNCW pa11);
 void frontflip_setup(void);
 void stw_proj_proc(void);
 void stw_proj_proc_gone(void);
-WORD still_wait_yes(WORD pa10,FUNCW pa11);
+uint16 still_wait_yes(uint16 pa10,FUNCW pa11);
 
-WORD d_stalk_a11(WORD *pa10,short pa11);
-WORD d_run_a11(WORD pa10,short pa11);
-WORD d_retreat_a11(WORD pa10,short pa11);
-WORD dist_retp(void);
+uint16 d_stalk_a11(uint16 *pa10,short pa11);
+uint16 d_run_a11(uint16 pa10,short pa11);
+uint16 d_retreat_a11(uint16 pa10,short pa11);
+uint16 dist_retp(void);
 
 /* Drone Versions of Normal Routines */
 void d_backup_jump(void);
@@ -113,12 +113,12 @@ void d_uppercut(void);
 void d_hi_kick(void);
 void d_rapid_lo(void);
 void d_rapid_hi(void);
-void drone_rfp(WORD pa0,WORD pa1,WORD pa2,WORD pa9);
-WORD ask_mr_diff(WORD *pa0);
+void drone_rfp(uint16 pa0,uint16 pa1,uint16 pa2,uint16 pa9);
+uint16 ask_mr_diff(uint16 *pa0);
 void random_do(FUNC *pa0);
 void chance_do(DCHANCE *pa0);
 void drone_post_duck_hit(void);
-void d_wait_nonattack(WORD pa10);
+void d_wait_nonattack(uint16 pa10);
 void d_post_block(void);
 void d_turnaround(void);
 void d_turnaround_jsrp(void);
@@ -133,7 +133,7 @@ void d_duck_fast(void);
 void nr_hikick_if_u_can(void);
 void nr_sweep_if_u_can(void);
 void nr_uppercut_if_u_can(void);
-void if_u_can(WORD pa0,FUNC pa10);
+void if_u_can(uint16 pa0,FUNC pa10);
 
 /* Drone Versions of external routines */
 void d_block(void);
@@ -143,33 +143,33 @@ void d_to_normal(void);
 void d_stance_setup(void);
 void d_walkb_setup(void);
 void d_walkf_setup(void);
-LONG d_either_edge_a5(void);
-LONG d_front_me_a5(void);
-LONG d_behind_me_a5(void);
+uint32 d_either_edge_a5(void);
+uint32 d_front_me_a5(void);
+uint32 d_behind_me_a5(void);
 
 /* FAQ */
-long get_his_y_vel(void);
-WORD q_my_back_to_him(void);
-WORD q_is_he_dropping(void);
-WORD q_am_i_a_boss(void);
-WORD q_is_he_a_boss(void);
-WORD q_square_lower(void);
-WORD q_is_he_lower(short pa7);
-WORD q_is_he_below_ground(void);
-WORD q_is_he_reacting(void);
-WORD q_is_he_dizzy(void);
-WORD is_he_attacking(void);
-WORD is_he_him(WORD);
-WORD is_towards_me(void);
-WORD q_will_he_reach_me(void);
-WORD is_propell_close(void);
-WORD is_flyk_close(void);
-WORD q_is_he_cornered(void);
-WORD q_his_action_0(void);
-WORD yes_means_no(FUNCW pa0);
-WORD q_am_i_cornered(void);
+sint32 get_his_y_vel(void);
+uint16 q_my_back_to_him(void);
+uint16 q_is_he_dropping(void);
+uint16 q_am_i_a_boss(void);
+uint16 q_is_he_a_boss(void);
+uint16 q_square_lower(void);
+uint16 q_is_he_lower(short pa7);
+uint16 q_is_he_below_ground(void);
+uint16 q_is_he_reacting(void);
+uint16 q_is_he_dizzy(void);
+uint16 is_he_attacking(void);
+uint16 is_he_him(uint16);
+uint16 is_towards_me(void);
+uint16 q_will_he_reach_me(void);
+uint16 is_propell_close(void);
+uint16 is_flyk_close(void);
+uint16 q_is_he_cornered(void);
+uint16 q_his_action_0(void);
+uint16 yes_means_no(FUNCW pa0);
+uint16 q_am_i_cornered(void);
 
-void drone_long_jump(WORD pa0);
+void drone_long_jump(uint16 pa0);
 void d_finish_him(void);
 void d_upcut_finish(void);
 void d_background_fatal(void);
@@ -179,7 +179,7 @@ void drone_animality(void);
 void drone_execute_fatality(void);
 void d_get_close_2_u(void);
 void fatality_align(short pa0);
-WORD fatality_stalk_a11(WORD pa10,short pa11);
+uint16 fatality_stalk_a11(uint16 pa10,short pa11);
 void fatality_retreat_a11(void);
 void d_fatality_abort(void);
 #define d_fatality_cornered d_fatality_abort
@@ -192,12 +192,12 @@ void d_init(void);
 void d_beware(void);
 void c_angle_jump(void);
 void zap_close_away_flipper(void);
-void d_lk_hi_zap_jump(WORD pa0);
-void d_zap_jump(WORD pa0);
+void d_lk_hi_zap_jump(uint16 pa0);
+void d_zap_jump(uint16 pa0);
 
 void caj_towards_me(void);
 void caj_corner(void);
-WORD q_corner_backf_land(void);
+uint16 q_corner_backf_land(void);
 
 void st_delayed_whatever(void);
 void st2ind(void);
@@ -208,21 +208,21 @@ void st2lia(void);
 void sg_delayed_quake(void);
 void tusk_jump_up_zap(void);
 #define lk_jump_up_zap tusk_jump_up_zap
-WORD tusk_jup_scan(void);
+uint16 tusk_jup_scan(void);
 void robo2_delayed_net(void);
-WORD q_is_he_net_close(void);
+uint16 q_is_he_net_close(void);
 void d_backup_zap(void);
-WORD q_backup_zap(void);
+uint16 q_backup_zap(void);
 void lia_delayed_scream(void);
-WORD q_is_he_scream_close(void);
+uint16 q_is_he_scream_close(void);
 void swat_zap_hi(void);
 void sz_sky_zap(void);
 void ind_delayed_axe(void);
-WORD q_is_he_axe_close(void);
+uint16 q_is_he_axe_close(void);
 void jax_delayed_quake(void);
-WORD q_jax_smash(void);
+uint16 q_jax_smash(void);
 void sonya_delayed_bike(void);
-WORD q_is_he_bike_close(void);
+uint16 q_is_he_bike_close(void);
 
 
 void c_tusk_blur(void);
@@ -244,7 +244,7 @@ void c_net(void);
 
 void c_robo_zap2(void);
 void c_tracker_rocket(void);
-WORD q_is_tracker_close(void);
+uint16 q_is_tracker_close(void);
 
 void c_lia_anglez(void);
 void c_lia_zap(void);
@@ -258,8 +258,8 @@ void c_sky_ice(void);
 void c_sky_pro(void);
 
 void c_floor_blade(void);
-WORD q_does_blade_exist(void);
-WORD q_is_blade_close(void);
+uint16 q_does_blade_exist(void);
+uint16 q_is_blade_close(void);
 
 void c_jax_zap2(void);
 
@@ -279,7 +279,7 @@ void ckzap1(void);
 
 void duck_under_proj(void);
 void duck_under_mproj(void);
-WORD q_is_proj_gone(void);
+uint16 q_is_proj_gone(void);
 
 void wait_proj_spawn(void);
 void wait_proj_pass(void);
@@ -288,8 +288,8 @@ PROCESS *get_his_proj_proc(void);
 void nr_jump_over_proj(void);
 void d_flipk_over_proj(void);
 
-WORD q_his_proj_proc(void);
-WORD q_proj_jclose(void);
+uint16 q_his_proj_proc(void);
+uint16 q_proj_jclose(void);
 short his_proj_front_x(void);
 void c_floor_zap(void);
 
@@ -310,14 +310,14 @@ void c_leg_sd(void);
 #define c_kswipe_sd c_leg_sd
 #define counter_grounded_sd c_leg_sd
 void willy_go_round(void);
-WORD q_willy_uppercut(void);
-WORD nr_attack_sd(void);
+uint16 q_willy_uppercut(void);
+uint16 nr_attack_sd(void);
 
 void c_sz_decoy(void);
 void counter_decoy(void);
 void decoy_zap_wait(void);
 void decoy_wait(void);
-WORD q_is_decoy_alive(void);
+uint16 q_is_decoy_alive(void);
 
 void c_lao_tele(void);
 
@@ -331,7 +331,7 @@ void swait_land_jsrp(void);
 
 void c_lao_angle(void);
 void av_lao_angle(void);
-WORD lao_angle_wait(void);
+uint16 lao_angle_wait(void);
 
 void c_tele_explode(void);
 void av_tele_explode(void);
@@ -358,7 +358,7 @@ void c_flykick(void);
 #define c_flypunch c_flykick
 void av_flyattack(void);
 
-WORD is_he_body_propell(void);
+uint16 is_he_body_propell(void);
 
 void c_swat_stick(void);
 void ct_stick_sweep(void);
@@ -388,14 +388,14 @@ void c_lia_scream(void);
 
 void c_hipunch(void);
 void c_lopunch(void);
-void cpch3(WORD pa1);
+void cpch3(uint16 pa1);
 
 void c_noogy(void);
 void c_shake(void);
 void c_rhouse(void);
 void c_hikick(void);
 void c_lokick(void);
-void ckik3(WORD pa1);
+void ckik3(uint16 pa1);
 void ct_kicks(void);
 
 void c_laospin(void);
@@ -414,22 +414,22 @@ void c_leg_grab(void);
 void ct_leg(void);
 
 void d_land(void);
-void d_beware_mframew(WORD pa0);
+void d_beware_mframew(uint16 pa0);
 
 void nr_kano_abuser_check(void);
-WORD q_is_kano_charging(void);
-WORD get_last_kano_charge(OBJECT *pa8);
+uint16 q_is_kano_charging(void);
+uint16 get_last_kano_charge(OBJECT *pa8);
 
 
-WORD should_i_promove(void);
+uint16 should_i_promove(void);
 
-void react_jump_table(WORD pa1,FUNC *pa2);
-extern WORD rpt_promoves[];
-extern WORD rpt_counter[];
-extern WORD d_randpers[];
-extern WORD repeat_table[];
-WORD count_q_repeats(WORD pa1);
-void scan_1_entry(WORD pa1);
+void react_jump_table(uint16 pa1,FUNC *pa2);
+extern uint16 rpt_promoves[];
+extern uint16 rpt_counter[];
+extern uint16 d_randpers[];
+extern uint16 repeat_table[];
+uint16 count_q_repeats(uint16 pa1);
+void scan_1_entry(uint16 pa1);
 
 /* drone external references */
 void d_flip_kick_jump(FUNC pa6);
@@ -444,7 +444,7 @@ void d_reaction_exit(void);
 #define d_get_x_dist get_x_dist
 #define d_get_char_ani(_la9) get_char_ani(ANIM_TABLE1,(_la9))
 #define d_do_next_a9_frame(_la8) do_next_a9_frame(_la8)
-void boss_branch(WORD pa0);
+void boss_branch(uint16 pa0);
 
 
 /*
@@ -454,7 +454,7 @@ void boss_branch(WORD pa0);
 /* stalk macros */
 //WIN95: ERROR this macro dosen't work 
 //#define d_stalk_a11_ntl(_la11) \
-//			current_proc->a10=0x40*500, d_stalk_a11(&(*((WORD *)current_proc->a10)),(_la11))
+//			current_proc->a10=0x40*500, d_stalk_a11(&(*((uint16 *)current_proc->a10)),(_la11))
 
 /* return macros */
 #define d_rets return

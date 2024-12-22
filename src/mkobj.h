@@ -91,17 +91,17 @@
  *	RAM
  */
 
-__EXTERN__ WORD scrntlx;						/* screen top left (y:x) */
-__EXTERN__ WORD scrntl2x;						/* screen top left (y:x) */
+__EXTERN__ uint16 scrntlx;						/* screen top left (y:x) */
+__EXTERN__ uint16 scrntl2x;						/* screen top left (y:x) */
 
-__EXTERN__ WORD scrntly;						/* screen top left (y:x) */
-__EXTERN__ WORD scrntl2y;						/* screen top left (y:x) */
+__EXTERN__ uint16 scrntly;						/* screen top left (y:x) */
+__EXTERN__ uint16 scrntl2y;						/* screen top left (y:x) */
 
-__EXTERN__ WORD scrnlrx; 						/* screen bottom left (y:x) */
-__EXTERN__ WORD scrnlr2x;						/* screen bottom left (y:x) */
+__EXTERN__ uint16 scrnlrx; 						/* screen bottom left (y:x) */
+__EXTERN__ uint16 scrnlr2x;						/* screen bottom left (y:x) */
 
-__EXTERN__ WORD scrnlry;						/* screen bottom left (y:x) */
-__EXTERN__ WORD scrnlr2y;						/* screen bottom left (y:x) */
+__EXTERN__ uint16 scrnlry;						/* screen bottom left (y:x) */
+__EXTERN__ uint16 scrnlr2y;						/* screen bottom left (y:x) */
 
 #if !MULTIOFF
 __EXTERN__ ADDRESS p1_ram[20];					/* player 1 multipart ram */
@@ -125,24 +125,24 @@ __EXTERN__ OBJECT *baklst3;						/* background list #3 */
 __EXTERN__ OBJECT *baklst2;						/* background list #2 */
 __EXTERN__ OBJECT *baklst1;						/* background list #1 */
 
-__EXTERN__ LONG bakbit8[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #8 */
-__EXTERN__ LONG bakbit7[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #7 */
-__EXTERN__ LONG bakbit6[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #6 */
-__EXTERN__ LONG bakbit5[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #5 */
-__EXTERN__ LONG bakbit4[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #4 */
-__EXTERN__ LONG bakbit3[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #3 */
-__EXTERN__ LONG bakbit2[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #2 */
-__EXTERN__ LONG bakbit1[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #1 */
+__EXTERN__ uint32 bakbit8[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #8 */
+__EXTERN__ uint32 bakbit7[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #7 */
+__EXTERN__ uint32 bakbit6[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #6 */
+__EXTERN__ uint32 bakbit5[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #5 */
+__EXTERN__ uint32 bakbit4[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #4 */
+__EXTERN__ uint32 bakbit3[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #3 */
+__EXTERN__ uint32 bakbit2[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #2 */
+__EXTERN__ uint32 bakbit1[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #1 */
 
 /* floor ram */
-//__EXTERN__ BYTE floor_src_buffer[FLOOR_X*FLOOR_Y] __attribute__ ((aligned (4)));				// src buffer area for floor
+//__EXTERN__ uint8 floor_src_buffer[FLOOR_X*FLOOR_Y] __attribute__ ((aligned (4)));				// src buffer area for floor
 #if ONE_FLOOR_BUFFER==0
-__EXTERN__ BYTE floor_draw_bufr[FLR_BUFFER_X*FLR_BUFFER_Y];// __attribute__ ((aligned (4)));		// draw buffer left half
+__EXTERN__ uint8 floor_draw_bufr[FLR_BUFFER_X*FLR_BUFFER_Y];// __attribute__ ((aligned (4)));		// draw buffer left half
 #endif
-__EXTERN__ BYTE floor_draw_buf[FLR_BUFFER_X*FLR_BUFFER_Y]; // __attribute__ ((aligned (4)));		// draw buffer right half
+__EXTERN__ uint8 floor_draw_buf[FLR_BUFFER_X*FLR_BUFFER_Y]; // __attribute__ ((aligned (4)));		// draw buffer right half
 
 /* display stuff */
-__EXTERN__ WORD noflip;						/* if set no page flipping needed */
+__EXTERN__ uint16 noflip;						/* if set no page flipping needed */
 __EXTERN__ FUNC call_every_tick;			/* call routine every tick */
 
 __EXTERN__ POS scrolly;						/* y scroll value */
@@ -208,13 +208,13 @@ OBJECT *get_object(void);
 void insert_object(OBJECT *,OBJECT **);
 void display_object_lists(XYTYPE *,OBJECT *);
 void del_loop(OBJECT *,OBJECT **);
-void kilgen(WORD,WORD,OBJECT **);
+void kilgen(uint16,uint16,OBJECT **);
 void gravity_n_bounds(OBJECT *,short,short);
 void yzsort(void);
 void sort_list(OBJECT **);
 void shadow_code(OBJECT *,short);
 void floor_code(void);
-WORD scrtst(OBJECT *);
+uint16 scrtst(OBJECT *);
 
 void SetUVWH(POLY_FT4 *ft4, int u0, int v0, int w, int h);
 

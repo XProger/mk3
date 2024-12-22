@@ -11,10 +11,6 @@
 /* INCLUDES */
 #include <string.h>
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -125,7 +121,7 @@ extern void *HDKANGD_P[];
 extern void *psel_module[];
 extern void *ladder_module[];
 /******************************************************************************
- Function: void join_in_during_psel(WORD *pstate)
+ Function: void join_in_during_psel(uint16 *pstate)
 
  By: David Schwartz
 
@@ -137,7 +133,7 @@ extern void *ladder_module[];
 
  Description:	Other player jumps in during play select, setup him up
 ******************************************************************************/
-void join_in_during_psel(WORD *pstate)
+void join_in_during_psel(uint16 *pstate)
 {
 	PROCESS *ptemp;
 
@@ -347,7 +343,7 @@ void player_select(void)
 		((OBJECT *)current_proc->pa9)=obj;
 		set_xy_coordinates(obj,mptr->m_xpos,mptr->m_ypos);
 
-		(void *)obj->oshape=(void  *)((LONG)(mptr->m_char));				// char id
+		(void *)obj->oshape=(void  *)((uint32)(mptr->m_char));				// char id
 
 		alloc_cache(mptr->m_mug,&psel_anims,obj);
 
@@ -564,7 +560,7 @@ void create_cursor_procs(void)
 }
 
 /******************************************************************************
- Function: inline void force_psel_choice(WORD pid)
+ Function: inline void force_psel_choice(uint16 pid)
 
  By: David Schwartz
 
@@ -576,7 +572,7 @@ void create_cursor_procs(void)
 
  Description: force process id to pick a player
 ******************************************************************************/
-void force_psel_choice(WORD pid)
+void force_psel_choice(uint16 pid)
 {
 	PROCESS *ptemp;
 
@@ -638,8 +634,8 @@ void p1_select(void)
 
 	current_proc->pdata.p_joyport=&swcurr.u.p1pad;			// look at p1 controls
 
-	(WORD *)(current_proc->pdata.p_mychar)=&p1_char;	// pointer to my char
-	(WORD *)(current_proc->pdata.p_hischar)=&p2_char;	// pointer to his char
+	(uint16 *)(current_proc->pdata.p_mychar)=&p1_char;	// pointer to my char
+	(uint16 *)(current_proc->pdata.p_hischar)=&p2_char;	// pointer to his char
 
 	current_proc->pdata.p_store4=OID_CURSOR1;
 
@@ -671,20 +667,20 @@ void p2_select(void)
 
 	current_proc->pdata.p_joyport=&swcurr.u.p2pad;			// look at p1 controls
 
-	(WORD *)(current_proc->pdata.p_mychar)=&p2_char;	// pointer to my char
-	(WORD *)(current_proc->pdata.p_hischar)=&p1_char;	// pointer to his char
+	(uint16 *)(current_proc->pdata.p_mychar)=&p2_char;	// pointer to my char
+	(uint16 *)(current_proc->pdata.p_hischar)=&p1_char;	// pointer to his char
 
 	current_proc->pdata.p_store4=OID_CURSOR2;
 
 	curs3(4);
 }
 
-WORD upsans[]={0,1,2,3,4};
-WORD dnsans[]={10,11,12,13,14};
-WORD lfsans[]={0,5,10,10,10};
-WORD rtsans[]={4,9,14,14,14};
+uint16 upsans[]={0,1,2,3,4};
+uint16 dnsans[]={10,11,12,13,14};
+uint16 lfsans[]={0,5,10,10,10};
+uint16 rtsans[]={4,9,14,14,14};
 
-WORD up_change[]=
+uint16 up_change[]=
 {
 	0,		// 0 -
 	1,		// 1 -
@@ -703,7 +699,7 @@ WORD up_change[]=
 	9		// 14 -
 };
 
-WORD down_change[]=
+uint16 down_change[]=
 {
 	5,	    // 0 -
 	6,		// 1 -
@@ -722,7 +718,7 @@ WORD down_change[]=
 	14		// 14 -
 };
 
-WORD left_change[]=
+uint16 left_change[]=
 {
 	0,		// 0 -
 	0,		// 1 -
@@ -741,7 +737,7 @@ WORD left_change[]=
 	13		// 14 -
 };
 
-WORD right_change[]=
+uint16 right_change[]=
 {
 	1,		// 0 -
 	2,		// 1 -
@@ -761,7 +757,7 @@ WORD right_change[]=
 };
 
 /******************************************************************************
- Function: void curs3(WORD mug_index)
+ Function: void curs3(uint16 mug_index)
 
  By: David Schwartz
 
@@ -773,22 +769,22 @@ WORD right_change[]=
 
  Description: setup cursors
 ******************************************************************************/
-void curs3(WORD mug_index)
+void curs3(uint16 mug_index)
 {
 	OBJECT *obj;
 	FNTTPAGE *fptr;
-	WORD jpad;
+	uint16 jpad;
 
 	/* curs2 */
-	*((WORD *)current_proc->pdata.p_mychar)=mug_shot_table[mug_index].m_char;
+	*((uint16 *)current_proc->pdata.p_mychar)=mug_shot_table[mug_index].m_char;
 
 	(OBJECT *)current_proc->pa9=obj_free;
 	(OBJECT *)current_proc->a10=obj_free;
 
 	/* curs4 */
 	if (current_proc->pdata.p_store4==OID_CURSOR1)		// sony fix to deal with differnt method of flashing
-		obj=get_single_obj((LONG)SCURSOR,&psel_anims,bpal_flash1_P,1);
-	else obj=get_single_obj((LONG)SCURSOR,&psel_anims,bpal_flash2_P,1);
+		obj=get_single_obj((uint32)SCURSOR,&psel_anims,bpal_flash1_P,1);
+	else obj=get_single_obj((uint32)SCURSOR,&psel_anims,bpal_flash2_P,1);
 
 	alloc_cache(SCURSOR,&psel_anims,obj);
 
@@ -853,7 +849,7 @@ void curs3(WORD mug_index)
 	current_proc->a10=0;			// joy debounce
 
 	/* cmove3 */
-	while (TRUE)
+	while (1)
 	{
 		current_proc->p_comp_flag=PC_CURSOR_LOOP;
 		process_sleep(1);
@@ -883,7 +879,7 @@ void curs3(WORD mug_index)
 		if ((jpad=JOYSTICK_IN_A0(current_proc))!=0 && current_proc->a10==0) 	// any joy movement and debounce speed
 		{
 			current_proc->a10=12;					// debounce speed
-			current_proc->a1=*((WORD *)(current_proc->pdata.p_mychar));	// get current ochar
+			current_proc->a1=*((uint16 *)(current_proc->pdata.p_mychar));	// get current ochar
 
 			/* joystick up */
 			if ((jpad & MASK_JUP) && is_move_legal(upsans)==SYSTEM_CARRY_SET)
@@ -954,8 +950,8 @@ void cmove9(void)
 {
 	PROCESS *ptemp=NULL;
 
-	(WORD *)current_proc->a2=((WORD *)current_proc->pdata.p_mychar);		// my choice
-	current_proc->a0=*((WORD *)current_proc->a2);		// my choice
+	(uint16 *)current_proc->a2=((uint16 *)current_proc->pdata.p_mychar);		// my choice
+	current_proc->a0=*((uint16 *)current_proc->a2);		// my choice
 
 	if (current_proc->procid==PID_P1SEL)
 	{
@@ -979,7 +975,7 @@ void cmove9(void)
 	ptemp=exprc_er(PID_MASTER);			// a0=master process else
 	current_proc->a1=ptemp->pdata.p_store1;		// a1= 1st mugshot object
 
-	current_proc->a0=current_proc->pdata.p_store1=*((WORD *)current_proc->a2);
+	current_proc->a0=current_proc->pdata.p_store1=*((uint16 *)current_proc->a2);
 
 	current_proc->a2=current_proc->a1;
 	/* cmovea */
@@ -1085,7 +1081,7 @@ void flash_sleep(void *pal)
 }
 
 /******************************************************************************
- Function: WORD is_move_legal(WORD *dirtbl)
+ Function: uint16 is_move_legal(uint16 *dirtbl)
 
  By: David Schwartz
 
@@ -1099,9 +1095,9 @@ void flash_sleep(void *pal)
 
  Description: determine if a joystick move is legal
 ******************************************************************************/
-WORD is_move_legal(WORD *dirtbl)
+uint16 is_move_legal(uint16 *dirtbl)
 {
-	WORD ochar;
+	uint16 ochar;
 	ochar=a0_ochar_to_position(current_proc->a1);
 
 	if ((GET_WORD(dirtbl)++)==ochar)		// tbl entry 0
@@ -1119,7 +1115,7 @@ WORD is_move_legal(WORD *dirtbl)
 }
 
 /******************************************************************************
- Function: WORD a0_ochar_to_position(WORD ochar)
+ Function: uint16 a0_ochar_to_position(uint16 ochar)
 
  By: David Schwartz
 
@@ -1131,7 +1127,7 @@ WORD is_move_legal(WORD *dirtbl)
 
  Description: determine character position in mugshot table
 ******************************************************************************/
-WORD a0_ochar_to_position(WORD ochar)
+uint16 a0_ochar_to_position(uint16 ochar)
 {
 	short loop=-1;
 
@@ -1141,7 +1137,7 @@ WORD a0_ochar_to_position(WORD ochar)
 }
 
 /******************************************************************************
- Function: void new_cursor_calla(WORD *tbl,short xoff,short yoff)
+ Function: void new_cursor_calla(uint16 *tbl,short xoff,short yoff)
 
  By: David Schwartz
 
@@ -1155,7 +1151,7 @@ WORD a0_ochar_to_position(WORD ochar)
 
  Description: handle moving cursor to a new position
 ******************************************************************************/
-void new_cursor_calla(WORD *tbl,short xoff,short yoff)
+void new_cursor_calla(uint16 *tbl,short xoff,short yoff)
 {
 	OBJECT *obj;
 
@@ -1197,7 +1193,7 @@ void new_cursor_calla(WORD *tbl,short xoff,short yoff)
 	}
 
 	/* ncp3, position --> ochar */
-	*((WORD *)current_proc->pdata.p_mychar)=mug_shot_table[current_proc->a1].m_char;
+	*((uint16 *)current_proc->pdata.p_mychar)=mug_shot_table[current_proc->a1].m_char;
 
 	cursor_sound(0xc,0xd);
 
@@ -1284,7 +1280,7 @@ void print_credits(void)
 ******************************************************************************/
 void psel_drone_2(void)
 {
-	WORD temp;
+	uint16 temp;
 	PROCESS *ptemp;
 
 #if SONY_PSX
@@ -1349,7 +1345,7 @@ void psel_drone_2(void)
 ******************************************************************************/
 void psel_drone_1(void)
 {
-	WORD temp;
+	uint16 temp;
 	PROCESS *ptemp;
 
 #if SONY_PSX
@@ -1401,7 +1397,7 @@ void psel_drone_1(void)
 }
 
 /******************************************************************************
- Function: void psd4(WORD pchar)
+ Function: void psd4(uint16 pchar)
 
  By: David Schwartz
 
@@ -1413,7 +1409,7 @@ void psel_drone_1(void)
 
  Description: display fighter that cursor currently on, removing any old processes in the process
 ******************************************************************************/
-void psd4(WORD pchar)
+void psd4(uint16 pchar)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -1425,7 +1421,7 @@ void psd4(WORD pchar)
 	current_proc->pdata.p_ganiy=obj->oypos.u.intpos;
 
 	/* psel_drone_loop */
-	while (TRUE)
+	while (1)
 	{
 		process_sleep(1);
 
@@ -1495,7 +1491,7 @@ SELSP1:
 }
 
 /******************************************************************************
- Function: void cursor_sound(WORD p1_snd,WORD p2_snd)
+ Function: void cursor_sound(uint16 p1_snd,uint16 p2_snd)
 
  By: David Schwartz
 
@@ -1508,7 +1504,7 @@ SELSP1:
 
  Description: make a cursor sound
 ******************************************************************************/
-void cursor_sound(WORD p1_snd,WORD p2_snd)
+void cursor_sound(uint16 p1_snd,uint16 p2_snd)
 {
 	if (current_proc->procid==PID_P1SEL)
 		triple_sound(p1_snd);
@@ -1519,39 +1515,39 @@ void cursor_sound(WORD p1_snd,WORD p2_snd)
 
 /******************************************************************************
 ******************************************************************************/
-BYTE p1_kano[]={A_RIGHT,A_DOWN,A_LEFT,A_RIGHT,A_UP,A_RIGHT,A_RIGHT,0};
-BYTE p1_sonya[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_DOWN,A_LEFT,A_LEFT,A_LEFT,A_UP,0};
-BYTE p1_jax[]={A_RIGHT,A_RIGHT,A_RIGHT,A_RIGHT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,0};
-BYTE p1_ind[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_RIGHT,A_LEFT,A_LEFT,0};
-BYTE p1_sz[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,0};
-BYTE p1_swat[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_LEFT,A_UP,0};
-BYTE p1_lia[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_DOWN,A_LEFT,A_LEFT,A_UP,A_UP,0};
-BYTE p1_robo1[]={A_RIGHT,A_RIGHT,A_LEFT,A_LEFT,A_DOWN,A_DOWN,0};
-BYTE p1_robo2[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_RIGHT,0};
-BYTE p1_lao[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_RIGHT,0};
-BYTE p1_tusk[]={A_RIGHT,A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_LEFT,A_DOWN,A_RIGHT,0};
-BYTE p1_sg[]={A_RIGHT,A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_LEFT,0};
-BYTE p1_st[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_LEFT,A_UP,A_UP,A_LEFT,0};
-BYTE p1_lk[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_UP,A_RIGHT,0};
+uint8 p1_kano[]={A_RIGHT,A_DOWN,A_LEFT,A_RIGHT,A_UP,A_RIGHT,A_RIGHT,0};
+uint8 p1_sonya[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_DOWN,A_LEFT,A_LEFT,A_LEFT,A_UP,0};
+uint8 p1_jax[]={A_RIGHT,A_RIGHT,A_RIGHT,A_RIGHT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,0};
+uint8 p1_ind[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_RIGHT,A_LEFT,A_LEFT,0};
+uint8 p1_sz[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,0};
+uint8 p1_swat[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_LEFT,A_UP,0};
+uint8 p1_lia[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_DOWN,A_LEFT,A_LEFT,A_UP,A_UP,0};
+uint8 p1_robo1[]={A_RIGHT,A_RIGHT,A_LEFT,A_LEFT,A_DOWN,A_DOWN,0};
+uint8 p1_robo2[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_RIGHT,0};
+uint8 p1_lao[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_RIGHT,0};
+uint8 p1_tusk[]={A_RIGHT,A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_LEFT,A_DOWN,A_RIGHT,0};
+uint8 p1_sg[]={A_RIGHT,A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_LEFT,0};
+uint8 p1_st[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_LEFT,A_UP,A_UP,A_LEFT,0};
+uint8 p1_lk[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_UP,A_RIGHT,0};
 
-BYTE p2_kano[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_RIGHT,A_RIGHT,0};
-BYTE p2_sonya[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_DOWN,A_LEFT,0};
-BYTE p2_jax[]={A_DOWN,A_DOWN,A_LEFT,A_UP,A_UP,A_LEFT,A_LEFT,A_RIGHT,0};
-BYTE p2_ind[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_DOWN,A_DOWN,0};
-BYTE p2_sz[]={A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_UP,A_RIGHT,A_RIGHT,A_DOWN,0};
-BYTE p2_swat[]={A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_UP,A_DOWN,0};
-BYTE p2_lia[]={A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_LEFT,A_RIGHT,A_LEFT,0};
-BYTE p2_robo1[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_DOWN,0};
-BYTE p2_robo2[]={A_LEFT,A_DOWN,A_RIGHT,A_DOWN,A_UP,A_DOWN,A_UP,0};
-BYTE p2_lao[]={A_DOWN,A_DOWN,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_RIGHT,0};
-BYTE p2_tusk[]={A_LEFT,A_LEFT,A_RIGHT,A_RIGHT,A_DOWN,A_DOWN,0};
-BYTE p2_sg[]={A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_DOWN,A_RIGHT,0};
-BYTE p2_st[]={A_LEFT,A_DOWN,A_UP,A_LEFT,A_LEFT,A_LEFT,0};
-BYTE p2_lk[]={A_LEFT,A_DOWN,A_DOWN,A_LEFT,A_RIGHT,A_RIGHT,A_UP,A_UP,0};
-BYTE p1_smoke[]={A_RIGHT,A_DOWN,A_RIGHT,A_DOWN,A_UP,0};
-BYTE p2_smoke[]={A_LEFT,A_DOWN,A_LEFT,A_DOWN,A_UP,0};
+uint8 p2_kano[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_RIGHT,A_RIGHT,0};
+uint8 p2_sonya[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_DOWN,A_LEFT,0};
+uint8 p2_jax[]={A_DOWN,A_DOWN,A_LEFT,A_UP,A_UP,A_LEFT,A_LEFT,A_RIGHT,0};
+uint8 p2_ind[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_DOWN,A_DOWN,0};
+uint8 p2_sz[]={A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_UP,A_RIGHT,A_RIGHT,A_DOWN,0};
+uint8 p2_swat[]={A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_UP,A_DOWN,0};
+uint8 p2_lia[]={A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_LEFT,A_RIGHT,A_LEFT,0};
+uint8 p2_robo1[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_DOWN,0};
+uint8 p2_robo2[]={A_LEFT,A_DOWN,A_RIGHT,A_DOWN,A_UP,A_DOWN,A_UP,0};
+uint8 p2_lao[]={A_DOWN,A_DOWN,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_RIGHT,0};
+uint8 p2_tusk[]={A_LEFT,A_LEFT,A_RIGHT,A_RIGHT,A_DOWN,A_DOWN,0};
+uint8 p2_sg[]={A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_DOWN,A_RIGHT,0};
+uint8 p2_st[]={A_LEFT,A_DOWN,A_UP,A_LEFT,A_LEFT,A_LEFT,0};
+uint8 p2_lk[]={A_LEFT,A_DOWN,A_DOWN,A_LEFT,A_RIGHT,A_RIGHT,A_UP,A_UP,0};
+uint8 p1_smoke[]={A_RIGHT,A_DOWN,A_RIGHT,A_DOWN,A_UP,0};
+uint8 p2_smoke[]={A_LEFT,A_DOWN,A_LEFT,A_DOWN,A_UP,0};
 
-BYTE *p1_movements[]=
+uint8 *p1_movements[]=
 {
 	p1_kano,
 	p1_sonya,
@@ -1570,7 +1566,7 @@ BYTE *p1_movements[]=
 	p1_smoke
 };
 
-BYTE *p2_movements[]=
+uint8 *p2_movements[]=
 {
 	p2_kano,
 	p2_sonya,
@@ -1635,15 +1631,15 @@ void auto_player_select(void)
 
 	current_proc->a0=(f_smoke==0) ?14 : 15;
 
-	(BYTE *)current_proc->a11=(current_proc->procid==PID_P1SEL) ? p1_movements[randu(current_proc->a0)-1] : p2_movements[randu(current_proc->a0)-1];
+	(uint8 *)current_proc->a11=(current_proc->procid==PID_P1SEL) ? p1_movements[randu(current_proc->a0)-1] : p2_movements[randu(current_proc->a0)-1];
 
 	/* aps3 */
-	while (TRUE)
+	while (1)
 	{
-		(BYTE)current_proc->a0=*((BYTE *)current_proc->a11);
-		((BYTE *)current_proc->a11)++;
+		(uint8)current_proc->a0=*((uint8 *)current_proc->a11);
+		((uint8 *)current_proc->a11)++;
 
-		switch ((BYTE)current_proc->a0)
+		switch ((uint8)current_proc->a0)
 		{
 			case 0:
 				process_sleep(9);
@@ -1667,7 +1663,7 @@ void auto_player_select(void)
 }
 
 /******************************************************************************
- Function: void new_auto_position(WORD *pa2,short pa3,short pa4)
+ Function: void new_auto_position(uint16 *pa2,short pa3,short pa4)
 
  By: David Schwartz
 
@@ -1681,9 +1677,9 @@ void auto_player_select(void)
 
  Description: select new position
 ******************************************************************************/
-void new_auto_position(WORD *pa2,short pa3,short pa4)
+void new_auto_position(uint16 *pa2,short pa3,short pa4)
 {
-	current_proc->a1=*((WORD *)current_proc->pdata.p_mychar);		// a1 = my current ochar
+	current_proc->a1=*((uint16 *)current_proc->pdata.p_mychar);		// a1 = my current ochar
 	new_cursor_calla(pa2,pa3,pa4);
 	process_sleep(0x0a);
 
@@ -1709,7 +1705,7 @@ void new_auto_position(WORD *pa2,short pa3,short pa4)
 void position_badge(void)
 {
 	OBJECT *obj;
-	WORD *ta7;
+	uint16 *ta7;
 
 	if (winner_status==0)
 		return;
@@ -1808,8 +1804,8 @@ extern FNTSETUP pf_bk_setup[];
 void select_background(void)
 {
 	OBJECT *obj;
-	WORD jpad;
-	WORD oldback=0xffff;
+	uint16 jpad;
+	uint16 oldback=0xffff;
 
 	/* setup joy */
 	dallobj(OID_TEXT);			// remove old text

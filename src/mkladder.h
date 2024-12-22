@@ -45,7 +45,7 @@ __EXTERN__ POS ladder_x_vel;
 __EXTERN__ short ladder_left_x;
 __EXTERN__ short ladder_right_x;
 __EXTERN__ short ladder_order;
-__EXTERN__ WORD *ladder_base;
+__EXTERN__ uint16 *ladder_base;
 
 /*
  *	PROTOTYPES 
@@ -72,7 +72,7 @@ void base_offset_obj(ADDRESS pa5,short pa6,short pa7);
 void base_insert(void);
 void ladder_irq(void);
 void process_a_ladder(MHE_ORD *pa0,short pa2);
-void get_a_brick(WORD pa7,OBJECT **olist);
+void get_a_brick(uint16 pa7,OBJECT **olist);
 
 void easy_to_hard(void);
 #define hard_to_med easy_to_hard

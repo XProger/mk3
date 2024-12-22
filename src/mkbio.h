@@ -28,7 +28,7 @@
  *	PROTOTYPES
  */
 void mk3_bio(void);
-void mk3_gradient(WORD pa0);
+void mk3_gradient(uint16 pa0);
 
 /*
  *	MACROS

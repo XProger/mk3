@@ -11,11 +11,6 @@ extern int iWinDisableESC;
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -46,10 +41,10 @@ extern void *FRAME01[];
 extern FNTSETUP pf_dave_smallc[];
 extern FNTSETUP pf_15point[];
 
-extern WORD YELLOW_p[];
-extern WORD WHITE_p[];
-extern WORD BLUE_p[];
-extern WORD optextbg_PAL[];
+extern uint16 YELLOW_p[];
+extern uint16 WHITE_p[];
+extern uint16 BLUE_p[];
+extern uint16 optextbg_PAL[];
 
 extern void *options_module[];
 extern void *optcoin_module[];
@@ -236,7 +231,7 @@ current_proc->pdata.p_store1 = OPT_CREDIT;
 
 		pcube=CREATE(PID_OPTION,opt_logo);
 		pcube->a10=OPT_START;					// current cube face
-		pcube->a11=FALSE;						// cube not spinning
+		pcube->a11=0;						// cube not spinning
 
 		/* setup and create spinning dragon */
 		gso_dmawnz_ns(obj,(ADDRESS)POLE01,options_anims,PFLAG_CLEAR);
@@ -337,7 +332,7 @@ current_proc->pdata.p_store1 = OPT_CREDIT;
 			case OPT_START:			// ready to start playing
 				gstate=current_proc->pdata.p_store5;
 				murder_myoinit_score();
-				remap_input = TRUE;
+				remap_input = 1;
 //WIN95: CD just to make sure it's really stoped
 if ( !f_music )
 	psxcd_stop();
@@ -360,14 +355,14 @@ else
 
 				break;
 			case OPT_CONTROL:		// joystick configuration
-iWinDisableESC = TRUE;
+iWinDisableESC = 1;
 				murder_myoinit_score();
 				opt_pad_setup(opt_p1bridge,pad1_map_tbl);
 				opt_pad_setup(opt_p2bridge,pad2_map_tbl);
 				option_select(OPT_SCRN_CONTROLS);
 				opt_pad_remap(opt_p1bridge,pad1_map_tbl);
 				opt_pad_remap(opt_p2bridge,pad2_map_tbl);
-iWinDisableESC = FALSE;
+iWinDisableESC = 0;
 				break;
 			case OPT_CREDIT:
 				murder_myoinit_score();
@@ -464,7 +459,7 @@ void opt_logo(void)
 	obj->oxpos.u.intpos=OPT_CUBE_X;			// start at left edge
 	obj->oypos.u.intpos=OPT_CUBE_Y;
 
-	while (TRUE)
+	while (1)
 	{
 		if (current_proc->a10==current_proc->pdata.p_store1)
 			process_sleep(1);						// no change do nada
@@ -508,7 +503,7 @@ void opt_logo(void)
 }
 
 /******************************************************************************
- Function: void option_select(WORD scrnindex)
+ Function: void option_select(uint16 scrnindex)
 
  By: David Schwartz
 
@@ -535,19 +530,19 @@ static char *opt_screen_list[]=
 	cheats_title
 };
 
-static BYTE opt_dis_en[]={OIND_DISABLED,OIND_ENABLED,OIND_END};
-static BYTE opt_en_dis[]={OIND_ENABLED,OIND_DISABLED,OIND_END};
-static BYTE opt_off[]={OIND_OFF,OIND_END};
-static BYTE opt_off_on[]={OIND_OFF,OIND_ON,OIND_END};
-static BYTE opt_on_off[]={OIND_ON,OIND_OFF,OIND_END};
-static BYTE opt_diff[]={OIND_VEASY,OIND_EASY,OIND_MED,OIND_HARD,OIND_VHARD,OIND_END};
-//BYTE opt_mtype[]={OIND_NTSC,OIND_RGB,OIND_END};
-//WIN95: BYTE opt_music[]={OIND_SILENT,OIND_QUIET,OIND_ROCKIN,OIND_KRANKED,OIND_END};
-static BYTE opt_music[]={OIND_OFF,OIND_ON,OIND_END};
-static BYTE opt_control[]={OIND_HP,OIND_LP,OIND_HK,OIND_LK,OIND_RUN,OIND_BLOCK,OIND_NOTASSIGN,OIND_END};
-static WORD opt_hard_log[]={MASK_JHIP,MASK_JLOP,MASK_JHIK,MASK_JLOK,MASK_JRUN,MASK_JBLOCK,0x0000};
-static BYTE opt_pan[]={OIND_OFF,OIND_LR,OIND_RL,OIND_END};
-static BYTE opt_shang[]={OIND_DISABLED,OIND_OPPONENT,OIND_ALL,OIND_END};
+static uint8 opt_dis_en[]={OIND_DISABLED,OIND_ENABLED,OIND_END};
+static uint8 opt_en_dis[]={OIND_ENABLED,OIND_DISABLED,OIND_END};
+static uint8 opt_off[]={OIND_OFF,OIND_END};
+static uint8 opt_off_on[]={OIND_OFF,OIND_ON,OIND_END};
+static uint8 opt_on_off[]={OIND_ON,OIND_OFF,OIND_END};
+static uint8 opt_diff[]={OIND_VEASY,OIND_EASY,OIND_MED,OIND_HARD,OIND_VHARD,OIND_END};
+//uint8 opt_mtype[]={OIND_NTSC,OIND_RGB,OIND_END};
+//WIN95: uint8 opt_music[]={OIND_SILENT,OIND_QUIET,OIND_ROCKIN,OIND_KRANKED,OIND_END};
+static uint8 opt_music[]={OIND_OFF,OIND_ON,OIND_END};
+static uint8 opt_control[]={OIND_HP,OIND_LP,OIND_HK,OIND_LK,OIND_RUN,OIND_BLOCK,OIND_NOTASSIGN,OIND_END};
+static uint16 opt_hard_log[]={MASK_JHIP,MASK_JLOP,MASK_JHIK,MASK_JLOK,MASK_JRUN,MASK_JBLOCK,0x0000};
+static uint8 opt_pan[]={OIND_OFF,OIND_LR,OIND_RL,OIND_END};
+static uint8 opt_shang[]={OIND_DISABLED,OIND_OPPONENT,OIND_ALL,OIND_END};
 
 static OPTLIST game_opts[]=
 {
@@ -760,26 +755,26 @@ int GetButtonMapkey(int buttonix);
 int SetButtonMapkey(int buttonix, int mapchar);
 void update_kpic_clut(KludgePic *pic);
 static char unassigned_key_text[] = "NO KEY";
-u_int JoyGetNative(int which);
-int SetBitButtons(int bitix,u_int buttons);
-u_int GetBitButtons(int bitix);
+uint32 JoyGetNative(int which);
+int SetBitButtons(int bitix,uint32 buttons);
+uint32 GetBitButtons(int bitix);
 void SetDefaultButtonmap(void);
 
 
 typedef struct tag_KontrolOptData {
-	u_byte key_sel; // current keyboard selection
-	u_byte lastkey; // last key acted upon
-	u_short hilite_color; // hilite color from kludgepic
-	u_short key_normal_color; // hilighted entries color in cludgepic
+	uint8 key_sel; // current keyboard selection
+	uint8 lastkey; // last key acted upon
+	uint16 hilite_color; // hilite color from kludgepic
+	uint16 key_normal_color; // hilighted entries color in cludgepic
 } KontrolOptData;
 
 typedef struct tag_ButtonOptData {
 	int clut0;
 	KontrolTexts *ktexts;
-	u_short hilite_color;
-	u_short normal_color;
-	u_byte b_sel;
-	u_byte btime; // button acceptance timer
+	uint16 hilite_color;
+	uint16 normal_color;
+	uint8 b_sel;
+	uint8 btime; // button acceptance timer
 } ButtonOptData;
 
 static ButtonOptData Bo[2] = {
@@ -788,7 +783,7 @@ static ButtonOptData Bo[2] = {
 };
 static KontrolOptData Ko;
 
-static char *get_buttons_string(u_int buttons)
+static char *get_buttons_string(uint32 buttons)
 {
 static char buff[10]; // more static memory!
 char *pstr;
@@ -816,12 +811,12 @@ int bnum = '1';
 	*pstr = 0;
 	return(buff);
 }
-static long Only2Buttons(long buttons)
+static sint32 Only2Buttons(sint32 buttons)
 // 	look for first two buttons and mask out all others sets high bit if two
 //  button bits set
 {
-	long mask = 0x01;
-	long out = 0;
+	sint32 mask = 0x01;
+	sint32 out = 0;
 
 	while(mask)
 	{
@@ -963,10 +958,10 @@ int retval;
 						if(ShiftKeyState())	// only remap arrow keys if "shift"
 							goto remap_key;
 
-						set_key_text(&ktexts[Ko.key_sel],FALSE);
+						set_key_text(&ktexts[Ko.key_sel],0);
 						kt = &ktexts[temp];
 						Ko.key_sel = temp;
-						set_key_text(kt,TRUE);
+						set_key_text(kt,1);
 						check_hilite_exit();
 						++do_sound;
 					 	break;
@@ -1008,11 +1003,11 @@ int retval;
 						{				
 							if(kttemp->buttonix == temp && kttemp->y)
 							{
-								set_key_text(kttemp,FALSE);
+								set_key_text(kttemp,0);
 							}
 							if(CheckForDefautNoKeys(kttemp->buttonix))
 							{
-								set_key_text(kttemp,FALSE);
+								set_key_text(kttemp,0);
 							}
 						}
 
@@ -1020,7 +1015,7 @@ int retval;
 							break;
 
 						// replace string hilit in button
-						KontrolText(kt,str,TRUE);
+						KontrolText(kt,str,1);
 					}
 		  		}
 			}
@@ -1064,8 +1059,8 @@ int retval;
 			
 			move_joycursor:
 
-				set_button_text(&bod->ktexts[bod->b_sel],FALSE);
-				set_button_text(&bod->ktexts[temp],TRUE);
+				set_button_text(&bod->ktexts[bod->b_sel],0);
+				set_button_text(&bod->ktexts[temp],1);
 				bod->b_sel = temp;
 				check_hilite_exit();
 
@@ -1143,7 +1138,7 @@ int retval;
 		if(retval & 0x80000000) // two buttons are down
 			bod->btime = 12;
 
-		set_button_text(kt,TRUE);
+		set_button_text(kt,1);
 	}
 	 
 done:
@@ -1201,10 +1196,10 @@ OBJECT *obj;
 			obj->oid=newid;
 	}
 }
-extern long CoinModObjCount;
-extern long CoinModNologoObjCount;
-extern long CoinModNormalObjCount;
-void option_select(WORD scrnindex)
+extern sint32 CoinModObjCount;
+extern sint32 CoinModNologoObjCount;
+extern sint32 CoinModNormalObjCount;
+void option_select(uint16 scrnindex)
 {
 	load_bkgd=BKGD_MK3_COINOPT;
 	
@@ -1501,7 +1496,7 @@ void option_toggle(void)
 }
 
 /******************************************************************************
- Function: WORD init_option_table(OPTLIST *otbl)
+ Function: uint16 init_option_table(OPTLIST *otbl)
 
  By: David Schwartz
 
@@ -1514,10 +1509,10 @@ void option_toggle(void)
  Description:	setup a screen for options
 	Option table must be terminated by using NULL in 'var' field
 ******************************************************************************/
-WORD init_option_table(OPTLIST *otbl)
+uint16 init_option_table(OPTLIST *otbl)
 {
 	OBJECT *obj;		// temp obj ptr
-	WORD index=0;
+	uint16 index=0;
 
 	while (otbl->lab_index!=OIND_EXIT)
 	{
@@ -1557,7 +1552,7 @@ WORD init_option_table(OPTLIST *otbl)
 }
 
 /******************************************************************************
- Function: OBJECT *get_option_object(short x, short y, WORD lindex)
+ Function: OBJECT *get_option_object(short x, short y, uint16 lindex)
 
  By: David Schwartz
 
@@ -1570,7 +1565,7 @@ WORD init_option_table(OPTLIST *otbl)
 
  Description:	setup a text object for the option screens
 ******************************************************************************/
-OBJECT *get_option_object(short x,short y,WORD lindex)
+OBJECT *get_option_object(short x,short y,uint16 lindex)
 {
 	OBJECT *obj;
 
@@ -1631,7 +1626,7 @@ void option_stest(void)
 }
 
 /******************************************************************************
- Function: void option_test_toggle(WORD aflag,WORD max)
+ Function: void option_test_toggle(uint16 aflag,uint16 max)
 
  By: David Schwartz
 
@@ -1643,7 +1638,7 @@ void option_stest(void)
 
  Description:	sound test
 ******************************************************************************/
-void option_test_toggle(WORD aflag,WORD max)
+void option_test_toggle(uint16 aflag,uint16 max)
 {
 	OPTLIST *opt,*opt_table;
 
@@ -1705,10 +1700,10 @@ void option_test_toggle(WORD aflag,WORD max)
 ******************************************************************************/
 void soundtest_proc(void)
 {
-	WORD *sndsrc;
+	uint16 *sndsrc;
 	OBJECT *obj;
 
-	sndsrc=(WORD *)current_proc->a14;
+	sndsrc=(uint16 *)current_proc->a14;
 	current_proc->pdata.p_store1=*sndsrc;
 
 	/* print current snd num */
@@ -1716,7 +1711,7 @@ void soundtest_proc(void)
 
 	while ( 1 )
 	{
-		sndsrc=(WORD *)current_proc->a14;
+		sndsrc=(uint16 *)current_proc->a14;
 
 		if ( (*sndsrc)!=current_proc->pdata.p_store1 )
 		{
@@ -1729,10 +1724,10 @@ void soundtest_proc(void)
 		obj=(OBJECT *)&objlst2;
 
 		/* set text color, hilite or normal depending on activity */
-		(WORD *)current_proc->a0=OPT_NORMAL_COLOR;
+		(uint16 *)current_proc->a0=OPT_NORMAL_COLOR;
 		if ( opt_active==current_proc->procid )
 		{
-			(WORD *)current_proc->a0=OPT_HILITE_COLOR;
+			(uint16 *)current_proc->a0=OPT_HILITE_COLOR;
 			opt_active=OPT_ACTIVE_NONE;
 		}
 
@@ -1743,7 +1738,7 @@ void soundtest_proc(void)
 			 if ( obj->oid==current_proc->procid )
 			 {
 				 delpal(obj);
-				 obj->opal=get_fore_pal((WORD *)current_proc->a0);
+				 obj->opal=get_fore_pal((uint16 *)current_proc->a0);
 			 }
 		}
 
@@ -1755,7 +1750,7 @@ void soundtest_proc(void)
 #endif
 
 /******************************************************************************
- Function: void opt_disp_num(WORD sndnum,WORD x,WORD y,WORD id)
+ Function: void opt_disp_num(uint16 sndnum,uint16 x,uint16 y,uint16 id)
 
  By: David Schwartz
 
@@ -1769,7 +1764,7 @@ void soundtest_proc(void)
 
  Description:	display the current sound effect/music that we are going to play
 ******************************************************************************/
-void opt_disp_num(WORD sndnum,WORD x,WORD y,WORD id)
+void opt_disp_num(uint16 sndnum,uint16 x,uint16 y,uint16 id)
 {
 	OBJECT *obj;
 
@@ -1795,7 +1790,7 @@ void opt_disp_num(WORD sndnum,WORD x,WORD y,WORD id)
 #endif
 
 /******************************************************************************
- Function: void opt_pad_setup(OPTMAP *omap, WORD *padmap)
+ Function: void opt_pad_setup(OPTMAP *omap, uint16 *padmap)
 
  By: David Schwartz
 
@@ -1811,9 +1806,9 @@ void opt_disp_num(WORD sndnum,WORD x,WORD y,WORD id)
 
  pad?_map_table[X] -> logical hardware value -> display object index
 ******************************************************************************/
-void opt_pad_setup(OPTMAP *omap, WORD *padmap)
+void opt_pad_setup(OPTMAP *omap, uint16 *padmap)
 {
-	WORD log_hard_val;
+	uint16 log_hard_val;
 
 	while ( omap->storage!=NULL )
 	{
@@ -1852,7 +1847,7 @@ void opt_pad_setup(OPTMAP *omap, WORD *padmap)
 }
 
 /******************************************************************************
- Function: void opt_pad_remap(OPTMAP *omap, WORD *padmap)
+ Function: void opt_pad_remap(OPTMAP *omap, uint16 *padmap)
 
  By: David Schwartz
 
@@ -1867,9 +1862,9 @@ void opt_pad_setup(OPTMAP *omap, WORD *padmap)
 
  display object index -> logical hardware value -> pad?_map_table[X]
 ******************************************************************************/
-void opt_pad_remap(OPTMAP *omap, WORD *padmap)
+void opt_pad_remap(OPTMAP *omap, uint16 *padmap)
 {
-	WORD log_hard_val;
+	uint16 log_hard_val;
 
 	while ( omap->storage!=NULL )
 	{

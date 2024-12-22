@@ -14,9 +14,9 @@ patchmaps_header *lcd_ppat_data_patchmaps;//L800758FC
 patchinfo_header *lcd_ppat_data_patchinfo;//L80075900
 char *lcd_ppat_data_track;//L80075904
 patch_group_data *lcd_ppat_info;//L80075908;
-unsigned long lcd_sample_pos;//L8007590C
-unsigned int lcd_sectorbuf_pos;//L80075910
-unsigned int lcd_totaltogo;//L80075914
+uint32 lcd_sample_pos;//L8007590C
+uint32 lcd_sectorbuf_pos;//L80075910
+uint32 lcd_totaltogo;//L80075914
 
 extern int lcd_cd_status; //L80075920
 
@@ -77,17 +77,17 @@ void wess_dig_set_sample_position(int samplenum, char *samplepos)//80048D3C
 	if (lcd_ppat_data_patchinfo)
 	{
 		patchinfo = lcd_ppat_data_patchinfo + samplenum;
-		patchinfo->sample_pos = (unsigned long)samplepos;
+		patchinfo->sample_pos = (uint32)samplepos;
 	}
 }
 
 
-int wess_dig_lcd_data_read(unsigned char *buffer,void *destptr, SampleBlock *sampblk, int override)//80048DDC
+int wess_dig_lcd_data_read(uint8 *buffer,void *destptr, SampleBlock *sampblk, int override)//80048DDC
 {
 #if 0
     patchinfo_header *patchinfo;
-	unsigned int samplenum, totaltogo, readbytes, totaltogo_tmp;
-	unsigned long spuptr;
+	uint32 samplenum, totaltogo, readbytes, totaltogo_tmp;
+	uint32 spuptr;
 
 	spuptr = 0;
 	readbytes = 0;
@@ -128,7 +128,7 @@ int wess_dig_lcd_data_read(unsigned char *buffer,void *destptr, SampleBlock *sam
             lcd_totaltogo = patchinfo->sample_size;
             lcd_sample_pos = (uint8*)destptr - (uint8*)lcd_buf + spuptr;
 
-            //if (((end_of_sram - (unsigned long)destptr) + spuptr) < patchinfo->sample_size)
+            //if (((end_of_sram - (uint32)destptr) + spuptr) < patchinfo->sample_size)
             //{
             //    lcd_totaltogo = 0;
             //    return readbytes;

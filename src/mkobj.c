@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -94,7 +89,7 @@ int loop;
 	object_ram[NUM_OBJECTS-1].olink=NULL;
 }
 
-extern WORD WHITE_p[];
+extern uint16 WHITE_p[];
 /******************************************************************************
  Function: void object_initialize(void)
 
@@ -115,7 +110,7 @@ void object_initialize(void)
 #endif
 	zero_word_init();				/* initialze all word values */
 
-	zero_long_init();				/* initialze all long values */
+	zero_long_init();				/* initialze all sint32 values */
 
 	swtemp1.padvalue=swtemp2.padvalue=0;				/* all previous switches are opened */
 
@@ -323,8 +318,8 @@ void display_object_lists(XYTYPE *world,OBJECT *object_ptr)
 {
 XYTYPE objpos;
 P_RAM *pram_ptr;
-WORD oflags2;
-LONG scx,scy;
+uint16 oflags2;
+uint32 scx,scy;
 
 	while (object_ptr->olink !=NULL)
 	{
@@ -624,7 +619,7 @@ OBJECT *obj_prev;
 }
 
 /******************************************************************************
- Function: void kilgen(WORD id,WORD mask,OBJECT **olist)
+ Function: void kilgen(uint16 id,uint16 mask,OBJECT **olist)
 
  By: David Schwartz
 
@@ -638,7 +633,7 @@ OBJECT *obj_prev;
 
  Description:	 Remove any objects of a certain id and mask
 ******************************************************************************/
-void kilgen(WORD id,WORD mask,OBJECT **olist)
+void kilgen(uint16 id,uint16 mask,OBJECT **olist)
 {
 	OBJECT *obj_ptr;
 	OBJECT *obj_prev;
@@ -739,7 +734,7 @@ void yzsort(void)
 void sort_list(OBJECT **obj_list)
 {
 	short lowz=0x7fff;
-	long lowy=0x7fffffff;
+	sint32 lowy=0x7fffffff;
 
 	OBJECT *prev_obj;				// A4
 	OBJECT *cur_obj;				// A2
@@ -909,16 +904,16 @@ void shadow_code(OBJECT *obj,short sadj)
 void floor_code_setup(void)
 {
 	RECT_PSX rect;
-	BYTE *buffer;
-	BYTE *src,*start;
-	long soc;
+	uint8 *buffer;
+	uint8 *src,*start;
+	sint32 soc;
 	short flrcnt;						// b4
 
 	if (f_skew==0)						// skew ground check
 		return;
 
 	/* scroll the floor */
-	soc=(long)(*skew_scroll);			// a9
+	soc=(sint32)(*skew_scroll);			// a9
 	skew_oc-=soc;					// a10, scroll offcenter indicator
 
 	skew_calla(soc);				// a11 = skew_dx
@@ -966,7 +961,7 @@ void floor_code_setup(void)
 	flrcnt=skew_height+12;					// b4 = # of lines to DMA out
 	start=skew_sag;
 	buffer=floor_draw_buf;				// ptr to buffer
-	//buffer=dbr=(BYTE *)idcomp_ptr;
+	//buffer=dbr=(uint8 *)idcomp_ptr;
 	soc=skew_oc;
 
 	/* floor6 */
@@ -1057,10 +1052,10 @@ void floor_code(void)
 	sprt=&(cdb->floor[0]);
 	sprt->clut=skew_constpal;
 
-	sprt->u0=(BYTE)(FLR_L_BASE_X%128)/2;
-	sprt->v0=(BYTE)(FLR_L_BASE_Y%256);
-	sprt->w=(BYTE)(FLR_BUFFER_X);
-	sprt->h=(BYTE)(skew_height-1+12);
+	sprt->u0=(uint8)(FLR_L_BASE_X%128)/2;
+	sprt->v0=(uint8)(FLR_L_BASE_Y%256);
+	sprt->w=(uint8)(FLR_BUFFER_X);
+	sprt->h=(uint8)(skew_height-1+12);
 	sprt->x0=0;
 	sprt->y0=(skew_y-worldtly.u.intpos);
 	cdb->primcnt++;
@@ -1070,10 +1065,10 @@ void floor_code(void)
 	sprt=&(cdb->floor[1]);
 	sprt->clut=skew_constpal;
 
-	sprt->u0=(BYTE)(FLR_R_BASE_X%128)/2;
-	sprt->v0=(BYTE)(FLR_R_BASE_Y%256);
-	sprt->w=(BYTE)(FLR_BUFFER_X);
-	sprt->h=(BYTE)(skew_height-1+12);
+	sprt->u0=(uint8)(FLR_R_BASE_X%128)/2;
+	sprt->v0=(uint8)(FLR_R_BASE_Y%256);
+	sprt->w=(uint8)(FLR_BUFFER_X);
+	sprt->h=(uint8)(skew_height-1+12);
 	sprt->x0=160;
 	sprt->y0=(skew_y-worldtly.u.intpos);
 	cdb->primcnt++;
@@ -1086,7 +1081,7 @@ void floor_code(void)
 
 
 /******************************************************************************
- Function: WORD scrtst(OBJECT *obj)
+ Function: uint16 scrtst(OBJECT *obj)
 
  By: David Schwartz
 
@@ -1099,7 +1094,7 @@ void floor_code(void)
 
  Description:	determine if an object is still on the screen
 ******************************************************************************/
-WORD scrtst(OBJECT *obj)
+uint16 scrtst(OBJECT *obj)
 {
 	short x,y;
 

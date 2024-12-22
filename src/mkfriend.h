@@ -35,7 +35,7 @@ void f_jax(void);
 void end_friend_proc(void);
 
 void f_indian(void);
-void other_ochar_sound(WORD pa0,WORD pa1);
+void other_ochar_sound(uint16 pa0,uint16 pa1);
 
 void f_sz(void);
 

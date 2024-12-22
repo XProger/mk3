@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -100,7 +95,7 @@ void temple_calla(void)
 	alloc_vram_perm_bg_list((ADDRESS *)temple_perm_list,&temple_anims);
 
 	current_proc->a10=10;
-	(long)current_proc->a11=-1;
+	(sint32)current_proc->a11=-1;
 
 	do
 	{
@@ -121,7 +116,7 @@ void temple_calla(void)
 		obj->oypos.u.intpos=((OBJECT *)current_proc->pa9)->oypos.u.intpos-SCY(12);
 
 		CREATE(PID_BANI,candle_flame);
-		(long)current_proc->a11+=SCX(0x96);
+		(sint32)current_proc->a11+=SCX(0x96);
 	}
 	while(--current_proc->a10>0);
 

@@ -35,7 +35,7 @@ void eat_this_shit(void);
 
 void smoke_blowup_earth(void);
 void earth_bomb(void);
-void fbomb_gravity2(OBJECT *pa8,long pa0);
+void fbomb_gravity2(OBJECT *pa8,sint32 pa0);
 void bgrav3(OBJECT *pa8);
 #define fbomb_gravity(_la8) bgrav3(_la8)
 
@@ -56,7 +56,7 @@ void st_spiked(void);
 void appearing_spikes(void);
 
 void sg_pound(void);
-void chop_off_his_height(WORD pa6);
+void chop_off_his_height(uint16 pa6);
 
 void sg_flesh_rip(void);
 void about_2b_ripped(void);
@@ -66,7 +66,7 @@ void ripped_skeleton(void);
 void kabal_scare(void);
 void sacred_2_death(void);
 void face_and_head_ani(void);
-void face_ani(WORD pa0);
+void face_ani(uint16 pa0);
 void next_head_ani(void);
 void my_ghost(void);
 
@@ -76,7 +76,7 @@ void pumped(void);
 void lao_slicer(void);
 void slice_hat_proc(void);
 void slice_speed_set(void);
-void slice_on_by(WORD pa0);
+void slice_on_by(uint16 pa0);
 void sob3(void);
 void hat_sliced_xfer(void);
 void lop_a_piece_off(void);
@@ -94,7 +94,7 @@ void hele_sleep(void);
 void hele_sound(void);
 
 void cyrax_self_destruct(void);
-void animate_a11(WORD pa0);
+void animate_a11(uint16 pa0);
 
 void jax_grow(void);
 void r_jax_stomp(void);
@@ -170,21 +170,21 @@ void local_r_laser(void);
 
 void fat_robo_crush(void);
 void adjust_top_and_bottom(short pa0,short pa1);
-void crush_him_more(short pa1,WORD pa9frm,short pa9off);
+void crush_him_more(short pa1,uint16 pa9frm,short pa9off);
 void crush_sleep_5(void);
 void create_arm_obj(void);
 void a10_frame_a9(void);
 
-void shocker_shaker(WORD pa11);
+void shocker_shaker(uint16 pa11);
 void fatal_offset(OBJECT *obj,short pa0,short pa1);
 void sans_repell_for_good(void);
 void fatality_start_pause(void);
-void init_death_blow(WORD pa1);
+void init_death_blow(uint16 pa1);
 void death_blow_fader(void);
 void make_db_tone(void);
 void death_blow_complete(void);
 void do_pit_fatality(void);
-void gravity_ani_ysize(long pa1,long pa10);
+void gravity_ani_ysize(sint32 pa1,sint32 pa10);
 void make_him_face_me(void);
 
 /*

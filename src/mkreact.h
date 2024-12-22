@@ -24,7 +24,7 @@
 /*
  *	RAM
  */
-__EXTERN__ WORD f_blast;
+__EXTERN__ uint16 f_blast;
 
 /*
  *	PROTOTYPES
@@ -38,7 +38,7 @@ void r_zoom_flipped(void);
 void r_scream(void);
 void r_net(void);
 void net_sleep(void);
-WORD if_shao_then_pass(WORD pa6);
+uint16 if_shao_then_pass(uint16 pa6);
 void r_jax_dash(void);
 void r_axe_up(void);
 void r_hi_kick(void);
@@ -72,8 +72,8 @@ void pit_fall_scan(void);
 void fall_on_trax(void);
 void train_sound_proc(void);
 
-void blast_entry(long pa4,void *pa5,void *pa6,long pa7);
-void blast_init(long pa4,void *pa5,void *pa6,long pa7);
+void blast_entry(sint32 pa4,void *pa5,void *pa6,sint32 pa7);
+void blast_init(sint32 pa4,void *pa5,void *pa6,sint32 pa7);
 void smoke_if_smoke(void);
 
 void r_combo5(void);
@@ -106,7 +106,7 @@ void onback3(void);
 void r_hi_punch(void);
 void r_lo_punch(void);
 void r_airpunch(void);
-void avoid_corner_trap(WORD pa1);
+void avoid_corner_trap(uint16 pa1);
 void r_kano_roll(void);
 void r_roundhouse(void);
 void r_square(void);
@@ -131,12 +131,12 @@ void r_lk_zap(void);
 void r_skull(void);
 void r_sg_zap(void);
 void zap_stumble(void);
-void update_his_hit_queue(WORD pa7);
+void update_his_hit_queue(uint16 pa7);
 
 
 void cc_hi_punch(void);
 void cc_lo_punch(void);
-void ccp3(WORD,WORD);
+void ccp3(uint16,uint16);
 void cc_block_sweep(void);
 void cc_block_avoid_corner(void);
 void b_boss_hit1(void);
@@ -144,7 +144,7 @@ void cc_ken_masters(void);
 #define cc_duck_kickh cc_ken_masters
 #define cc_block_weak cc_ken_masters
 void ken_masters_xfer(void);
-void reaction_start(WORD,FUNC,WORD,FUNC);
+void reaction_start(uint16,FUNC,uint16,FUNC);
 void r_airborn_duck_kick(void);
 void generic_airborn_hit(void);
 void combo_airborn_hit(void);
@@ -184,28 +184,28 @@ void b_duck_hit_soft(void);
 void b_duck_hit_hard(void);
 void b_punch(void);
 void cc_punch(void);
-void avoid_corner_trap_b(WORD pa1);
+void avoid_corner_trap_b(uint16 pa1);
 void b_scream(void);
 void b_sweep(void);
-void block_shake_n_exit(WORD,WORD);
-void block_shake_ani(WORD pa0);
+void block_shake_n_exit(uint16,uint16);
+void block_shake_ani(uint16 pa0);
 void block_exit(void);
-WORD get_block_ani_off(void);
-void block_shake(WORD,WORD,WORD);
+uint16 get_block_ani_off(void);
+void block_shake(uint16,uint16,uint16);
 void reaction_land(void);
 void land_on_my_back(void);
-void gup2(WORD);
-void repell_one_of_us(long,long,JUMPTBL);
+void gup2(uint16);
+void repell_one_of_us(sint32 vel_me, sint32 vel_him, JUMPTBL xferpt);
 void check_stay_down(void);
 void shake_n_sound(void);
-void reverse_ani(WORD,WORD);
-void shake_on_my_back(WORD,WORD);
+void reverse_ani(uint16,uint16);
+void shake_on_my_back(uint16,uint16);
 void back_to_the_fight(void);
 void fall_on_my_back(void);
 void move_slave_too(void);
 void suspend_wait_action(void);
 void suspend_wait_action_jsrp(void);
-WORD *get_my_hitq(OBJECT *pa8);
+uint16 *get_my_hitq(OBJECT *pa8);
 
 
 extern JUMPTBL block_xfers[];
@@ -221,7 +221,7 @@ extern JUMPTBL reaction_tables[];
 
 /* stumble back routine, set a0 to correct vel */
 #define stumble_back { \
-			((long)current_proc->a0=SCX(0x30000));	\
+			((sint32)current_proc->a0=SCX(0x30000));	\
 			stumble_back_vel(); \
 			}
 

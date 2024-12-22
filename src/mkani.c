@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -69,13 +64,13 @@ void st_tumble_sound(void)
 
 void morph_swpal(void)
 {
-	LONG animframe;
+	uint32 animframe;
 	OBJECT *obj=current_proc->pa8;
 
 	animframe=GET_LONG(current_proc->pa9);		// grab img which has pal
-	animframe=(LONG)((ADDRESS*)COMPUTE_ADDR(obj->oheap,animframe));
+	animframe=(uint32)((ADDRESS*)COMPUTE_ADDR(obj->oheap,animframe));
 	animframe=GET_LONG(animframe);
-	animframe=(LONG)((OIMGTBL*)COMPUTE_ADDR(obj->oheap,animframe)+1);
+	animframe=(uint32)((OIMGTBL*)COMPUTE_ADDR(obj->oheap,animframe)+1);
 	player_swpal(current_proc,(void *)(GET_LONG(animframe)),obj);
 	return;
 }
@@ -208,7 +203,7 @@ void find_part2(void)
 }
 
 /******************************************************************************
- Function: void find_part_a14(WORD acount)
+ Function: void find_part_a14(uint16 acount)
 
  By: David Schwartz
 
@@ -220,7 +215,7 @@ void find_part2(void)
 
  Description:	find the acount part of an animation
 ******************************************************************************/
-void find_part_a14(WORD acount)
+void find_part_a14(uint16 acount)
 {
 	while (--acount>0)
 		find_part2();
@@ -280,13 +275,13 @@ void find_last_frame(void)
 			 the obj parameter can have current_proc->pa8 and obj to use set to two different
 			 things.
 ******************************************************************************/
-extern BYTE *soflor_addr;
+extern uint8 *soflor_addr;
 void animate2(OBJECT *obj,ADDRESS *framelist)
 {
 	OIMGTBL *frame;
 	P_RAM *pram_ptr;
 	RECT_PSX frame_info;
-	BYTE *temp;
+	uint8 *temp;
 
 
 	pram_ptr=(P_RAM *)obj->oimg;
@@ -294,10 +289,10 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
 	obj->oshape=framelist;						// define current shape
 
 #if !MULTI_OFF
-	while (((LONG)frame=GET_LONG(framelist)) != 0)
+	while (((uint32)frame=GET_LONG(framelist)) != 0)
 	{
 #else
-	(LONG)frame=GET_LONG(framelist);
+	(uint32)frame=GET_LONG(framelist);
 #endif
 
 		frame=(OIMGTBL *)COMPUTE_ADDR(obj->oheap,frame);
@@ -353,13 +348,13 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
 			if ( obj->ochar==FT_MOTARO && gstate!=GS_BUYIN)
 			{
 				temp=soflor_addr;
-				unbetterSimpleRLE((BYTE*)pram_ptr->prsagptr,&soflor_addr);
+				unbetterSimpleRLE((uint8*)pram_ptr->prsagptr,&soflor_addr);
 				soflor_addr=temp;
 				pram_ptr->prsagptr=(ADDRESS)soflor_addr;
 			}
 			else
 			{
-				pram_ptr->prsagptr=(ADDRESS)uncompress_image((BYTE *)(pram_ptr->prsagptr));
+				pram_ptr->prsagptr=(ADDRESS)uncompress_image((uint8 *)(pram_ptr->prsagptr));
 			}
 /*************************************************
 	COMPRESSION CODE
@@ -419,7 +414,7 @@ void do_first_a9_frame(short animnum)
 }
 
 /******************************************************************************
- Function: WORD do_next_a9_frame(OBJECT *obj)
+ Function: uint16 do_next_a9_frame(OBJECT *obj)
 
  By: David Schwartz
 
@@ -435,12 +430,12 @@ void do_first_a9_frame(short animnum)
  Description:	standard "advance to next frame" routine
 
  		ANIMATION COMMANDS MUST BE #'S THAT COULD NEVER BE OFFSETS INTO TABLES
-		AS LONG AS THE COMMANDS ARE LESS THEN 20, THINGS WILL BE OK.  THIS IS THE
+		AS uint32 AS THE COMMANDS ARE LESS THEN 20, THINGS WILL BE OK.  THIS IS THE
 		CASE BECAUSE THE FIRST 20 BYTES (AT LEAST) IS THE ANIMATION TABLE PTR LIST
 ******************************************************************************/
-WORD do_next_a9_frame(OBJECT *obj)
+uint16 do_next_a9_frame(OBJECT *obj)
 {
-	LONG animframe;
+	uint32 animframe;
 	short offset,offset1;
 	PROCESS *ptemp;
 	OBJECT *objslave;
@@ -549,9 +544,9 @@ WORD do_next_a9_frame(OBJECT *obj)
 
 			case ANI_SWPAL:			// animation script switch to next img pal
 				animframe=GET_LONG(current_proc->pa9);		// grab img which has pal
-				animframe=(LONG)((ADDRESS*)COMPUTE_ADDR(obj->oheap,animframe));
+				animframe=(uint32)((ADDRESS*)COMPUTE_ADDR(obj->oheap,animframe));
 				animframe=GET_LONG(animframe);
-				animframe=(LONG)((OIMGTBL*)COMPUTE_ADDR(obj->oheap,animframe)+1);
+				animframe=(uint32)((OIMGTBL*)COMPUTE_ADDR(obj->oheap,animframe)+1);
 				player_swpal(current_proc,(void *)(GET_LONG(animframe)),obj);
 				break;
 
@@ -570,7 +565,7 @@ WORD do_next_a9_frame(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: void animate_a9(WORD anispeed,WORD animnum)
+ Function: void animate_a9(uint16 anispeed,uint16 animnum)
 
  By: David Schwartz
 
@@ -583,7 +578,7 @@ WORD do_next_a9_frame(OBJECT *obj)
 
  Description:	animate throught a given sequence
 ******************************************************************************/
-void animate_a9(WORD anispeed,WORD animnum)
+void animate_a9(uint16 anispeed,uint16 animnum)
 {
 	get_char_ani(ANIM_TABLE1,animnum);
 	mframew(anispeed);
@@ -591,7 +586,7 @@ void animate_a9(WORD anispeed,WORD animnum)
 }
 
 /******************************************************************************
- Function: void animate2_a9(WORD anispeed,WORD animnum)
+ Function: void animate2_a9(uint16 anispeed,uint16 animnum)
 
  By: David Schwartz
 
@@ -604,7 +599,7 @@ void animate_a9(WORD anispeed,WORD animnum)
 
  Description:	animate throught a given sequence
 ******************************************************************************/
-void animate2_a9(WORD anispeed,WORD animnum)
+void animate2_a9(uint16 anispeed,uint16 animnum)
 {
 	get_char_ani(ANIM_TABLE2,animnum);
 	mframew(anispeed);
@@ -612,7 +607,7 @@ void animate2_a9(WORD anispeed,WORD animnum)
 }
 
 /******************************************************************************
- Function: void pose_a9(WORD offset,WORD animnum)
+ Function: void pose_a9(uint16 offset,uint16 animnum)
 
  By: David Schwartz
 
@@ -625,7 +620,7 @@ void animate2_a9(WORD anispeed,WORD animnum)
 
  Description:	animate throught a given sequence
 ******************************************************************************/
-void pose_a9(WORD offset,WORD animnum)
+void pose_a9(uint16 offset,uint16 animnum)
 {
 	get_char_ani(ANIM_TABLE1,animnum);
 	((ADDRESS *)current_proc->pa9)+=offset;
@@ -634,7 +629,7 @@ void pose_a9(WORD offset,WORD animnum)
 }
 
 /******************************************************************************
- Function: void pose_him_a9(WORD offset,WORD animnum)
+ Function: void pose_him_a9(uint16 offset,uint16 animnum)
 
  By: David Schwartz
 
@@ -647,7 +642,7 @@ void pose_a9(WORD offset,WORD animnum)
 
  Description:	animate him throught a given sequence
 ******************************************************************************/
-void pose_him_a9(WORD offset,WORD animnum)
+void pose_him_a9(uint16 offset,uint16 animnum)
 {
 	PROCESS *ta13;
 
@@ -660,7 +655,7 @@ void pose_him_a9(WORD offset,WORD animnum)
 }
 
 /******************************************************************************
- Function: void pose2_a9(WORD offset,WORD animnum)
+ Function: void pose2_a9(uint16 offset,uint16 animnum)
 
  By: David Schwartz
 
@@ -673,7 +668,7 @@ void pose_him_a9(WORD offset,WORD animnum)
 
  Description:	animate throught a given sequence
 ******************************************************************************/
-void pose2_a9(WORD offset,WORD animnum)
+void pose2_a9(uint16 offset,uint16 animnum)
 {
 	get_char_ani(ANIM_TABLE2,animnum);
 	((ADDRESS *)current_proc->pa9)+=offset;
@@ -682,7 +677,7 @@ void pose2_a9(WORD offset,WORD animnum)
 }
 
 /******************************************************************************
- Function: void pose_him(WORD animnum)
+ Function: void pose_him(uint16 animnum)
 
  By: David Schwartz
 
@@ -694,7 +689,7 @@ void pose2_a9(WORD offset,WORD animnum)
 
  Description:	pose the other fighter
 ******************************************************************************/
-void pose_him_a0(WORD animnum)
+void pose_him_a0(uint16 animnum)
 {
 	PROCESS *ptemp;
 
@@ -711,7 +706,7 @@ void pose_him_a0(WORD animnum)
 }
 
 /******************************************************************************
- Function: void mframew(WORD sleeptime)
+ Function: void mframew(uint16 sleeptime)
 
  By: David Schwartz
 
@@ -725,10 +720,10 @@ void pose_him_a0(WORD animnum)
 
  Description:	animate through a list of multipart frames
 ******************************************************************************/
-void mframew(WORD sleeptime)
+void mframew(uint16 sleeptime)
 {
 	OBJECT *obj=current_proc->pa8;
-	WORD carry;
+	uint16 carry;
 	while (((carry=do_next_a9_frame(obj)) & SYSTEM_ZERO_MASK) != SYSTEM_ZERO_SET)
 	{
 		if ((carry & SYSTEM_CARRY_MASK) == SYSTEM_CARRY_CLR)
@@ -737,7 +732,7 @@ void mframew(WORD sleeptime)
 }
 
 /******************************************************************************
- Function: void double_mframew(WORD sleeptime)
+ Function: void double_mframew(uint16 sleeptime)
 
  By: David Schwartz
 
@@ -753,14 +748,14 @@ void mframew(WORD sleeptime)
 
  Description:	animate through a list of multipart frames for two objects
 ******************************************************************************/
-void double_mframew(WORD sleeptime)
+void double_mframew(uint16 sleeptime)
 {
 	while ((double_next_a9() & SYSTEM_ZERO_MASK) != SYSTEM_ZERO_SET)
 			process_sleep(sleeptime);
 }
 
 /******************************************************************************
- Function: void mframew_him(WORD sleeptime)
+ Function: void mframew_him(uint16 sleeptime)
 
  By: David Schwartz
 
@@ -773,7 +768,7 @@ void double_mframew(WORD sleeptime)
 
  Description:	animate through a list of multipart frames for the other guy
 ******************************************************************************/
-void mframew_him(WORD sleeptime)
+void mframew_him(uint16 sleeptime)
 {
 	ADDRESS animtemp;
 	OBJECT *obj=current_proc->pa8;
@@ -804,7 +799,7 @@ void mframew_him(WORD sleeptime)
 ******************************************************************************/
 void ground_multi(OBJECT *obj)
 {
-	long pos;
+	sint32 pos;
 
 	pos=ground_y-lowest_mpart(obj);			// lowest multipart obj
 
@@ -1043,7 +1038,7 @@ int rightmost_mpart(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: void backwards_ani(WORD sleeptime,WORD animnum)
+ Function: void backwards_ani(uint16 sleeptime,uint16 animnum)
 
  By: David Schwartz
 
@@ -1056,7 +1051,7 @@ int rightmost_mpart(OBJECT *obj)
 
  Description:	start animation & animate backwards through a list of multipart frames
 ******************************************************************************/
-void backwards_ani(WORD sleeptime,WORD animnum)
+void backwards_ani(uint16 sleeptime,uint16 animnum)
 {
 	if ((short)animnum>=0)
 		get_char_ani(ANIM_TABLE1,animnum);
@@ -1064,7 +1059,7 @@ void backwards_ani(WORD sleeptime,WORD animnum)
 }
 
 /******************************************************************************
- Function: void backwards_ani2(WORD sleeptime,WORD animnum)
+ Function: void backwards_ani2(uint16 sleeptime,uint16 animnum)
 
  By: David Schwartz
 
@@ -1077,7 +1072,7 @@ void backwards_ani(WORD sleeptime,WORD animnum)
 
  Description:	start animation & animate backwards through a list of multipart frames
 ******************************************************************************/
-void backwards_ani2(WORD sleeptime,WORD animnum)
+void backwards_ani2(uint16 sleeptime,uint16 animnum)
 {
 	if ((short)animnum>=0)
 		get_char_ani(ANIM_TABLE2,animnum);
@@ -1085,7 +1080,7 @@ void backwards_ani2(WORD sleeptime,WORD animnum)
 }
 
 /******************************************************************************
- Function: void bani2(OBJECT *obj,WORD sleeptime)
+ Function: void bani2(OBJECT *obj,uint16 sleeptime)
 
  By: David Schwartz
 
@@ -1097,7 +1092,7 @@ void backwards_ani2(WORD sleeptime,WORD animnum)
 
  Description:	animate backwards through a list of multipart frames
 ******************************************************************************/
-void bani2(OBJECT *obj,WORD sleeptime)
+void bani2(OBJECT *obj,uint16 sleeptime)
 {
 	(ADDRESS *)current_proc->a10=(ADDRESS *)current_proc->pa9;
 
@@ -1108,7 +1103,7 @@ void bani2(OBJECT *obj,WORD sleeptime)
 	/* animate backwards */
 	do
 	{
-		--((LONG *)current_proc->pa9);
+		--((uint32 *)current_proc->pa9);
 		animate2(obj,(ADDRESS *)COMPUTE_ADDR(current_proc->pa8->oheap,GET_LONG(current_proc->pa9)));
 		process_sleep(sleeptime);
 	}
@@ -1116,7 +1111,7 @@ void bani2(OBJECT *obj,WORD sleeptime)
 }
 
 /******************************************************************************
- Function: void animate_a0_frames(WORD sleep,WORD frames)
+ Function: void animate_a0_frames(uint16 sleep,uint16 frames)
 
  By: David Schwartz
 
@@ -1129,7 +1124,7 @@ void bani2(OBJECT *obj,WORD sleeptime)
 
  Description:	walks an animation script according to sleep and frames
 ******************************************************************************/
-void animate_a0_frames(WORD sleep,WORD frames)
+void animate_a0_frames(uint16 sleep,uint16 frames)
 {
 	do
 	{
@@ -1142,7 +1137,7 @@ void animate_a0_frames(WORD sleep,WORD frames)
 }
 
 /******************************************************************************
- Function: void init_anirate(WORD anispeed)
+ Function: void init_anirate(uint16 anispeed)
 
  By: David Schwartz
 
@@ -1155,7 +1150,7 @@ void animate_a0_frames(WORD sleep,WORD frames)
  Description: 	init p_anirate and zero p_anicount so we will animate
 				on first call of next_anirate
 ******************************************************************************/
-void init_anirate(WORD anispeed)
+void init_anirate(uint16 anispeed)
 {
 	current_proc->pdata.p_anirate=anispeed;			// set speed
 
@@ -1196,7 +1191,7 @@ void next_anirate(void)
 }
 
 /******************************************************************************
- Function: WORD frame_a9(OBJECT *obj)
+ Function: uint16 frame_a9(OBJECT *obj)
 
  By: David Schwartz
 
@@ -1212,11 +1207,11 @@ void next_anirate(void)
 ******************************************************************************/
 //-NOTE- THIS ROUTINE WAS OPTIMIZED, ASSUMES THAT FRAME1 CODE WAS NEVER EXECUTED!!
 //		ROUTINE WILL ERROR IF FRAME 1 CODE IS SUPPOSE TO EXECUTE
-WORD frame_a9(OBJECT *obj)
+uint16 frame_a9(OBJECT *obj)
 {
-	LONG animframe;
-	WORD newflags;
-	//WORD wait;
+	uint32 animframe;
+	uint16 newflags;
+	//uint16 wait;
 
 	newflags=obj->oflags;									// get flags
 
@@ -1226,7 +1221,7 @@ WORD frame_a9(OBJECT *obj)
 	if (animframe==ANI_SWPAL)
 	{
 		animframe=GET_LONG(current_proc->pa9);		// grab img which has pal
-		animframe=(LONG)((ADDRESS*)COMPUTE_ADDR(obj->oheap,animframe));
+		animframe=(uint32)((ADDRESS*)COMPUTE_ADDR(obj->oheap,animframe));
 		((OIMGTBL *)animframe)++;
 		swpal((void *)(GET_LONG(animframe)),obj);
 
@@ -1252,7 +1247,7 @@ WORD frame_a9(OBJECT *obj)
 		return(SYSTEM_CARRY_SET);
 
 	if (animframe==ANI_JUMP)							// jump command so redirect
-		(ADDRESS *)current_proc->pa9=(ADDRESS *)COMPUTE_ADDR(obj->oheap,GET_LONG(((LONG *)current_proc->pa9+1)));	// get new animation ptr
+		(ADDRESS *)current_proc->pa9=(ADDRESS *)COMPUTE_ADDR(obj->oheap,GET_LONG(((uint32 *)current_proc->pa9+1)));	// get new animation ptr
 
 	return(SYSTEM_CARRY_CLR);
 }
@@ -1300,7 +1295,7 @@ void flip_multi_v(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: WORD double_next_a9(void)
+ Function: uint16 double_next_a9(void)
 
  By: David Schwartz
 
@@ -1319,11 +1314,11 @@ void flip_multi_v(OBJECT *obj)
 
  Description:	double object animation routine
 ******************************************************************************/
-WORD double_next_a9(void)
+uint16 double_next_a9(void)
 {
 	ADDRESS animtemp,animframe;
 	PROCESS *ptemp;
-	WORD results;
+	uint16 results;
 
 	do_next_a9_frame(current_proc->pa8);
 
@@ -1346,7 +1341,7 @@ WORD double_next_a9(void)
 }
 
 /******************************************************************************
- Function: void ganiof(OIMGTBL *img,WORD flags)
+ Function: void ganiof(OIMGTBL *img,uint16 flags)
 
  By: David Schwartz
 
@@ -1360,25 +1355,25 @@ WORD double_next_a9(void)
 
  Description:	get animation offset
 ******************************************************************************/
-void ganiof(OIMGTBL *img,WORD flags)
+void ganiof(OIMGTBL *img,uint16 flags)
 {
 	switch ((flags & (M_FLIPH+M_FLIPV))>>4)
 	{
 		case 0:		// no flips
-			(long)current_proc->a6=(img->anixoff)<<16;
-			(long)current_proc->a7=(img->aniyoff)<<16;
+			(sint32)current_proc->a6=(img->anixoff)<<16;
+			(sint32)current_proc->a7=(img->aniyoff)<<16;
 			break;
 		case 1:		// h flip
-			(long)current_proc->a6=(img->size.u.xpos-img->anixoff-1)<<16;
-			(long)current_proc->a7=(img->aniyoff)<<16;
+			(sint32)current_proc->a6=(img->size.u.xpos-img->anixoff-1)<<16;
+			(sint32)current_proc->a7=(img->aniyoff)<<16;
 			break;
 		case 2:		// v flip
-			(long)current_proc->a6=(img->anixoff)<<16;
-			(long)current_proc->a7=(img->size.u.ypos-img->aniyoff-1)<<16;
+			(sint32)current_proc->a6=(img->anixoff)<<16;
+			(sint32)current_proc->a7=(img->size.u.ypos-img->aniyoff-1)<<16;
 			break;
 		case 3:		// h & v flip
-			(long)current_proc->a6=(img->size.u.xpos-img->anixoff-1)<<16;
-			(long)current_proc->a7=(img->size.u.ypos-img->aniyoff-1)<<16;
+			(sint32)current_proc->a6=(img->size.u.xpos-img->anixoff-1)<<16;
+			(sint32)current_proc->a7=(img->size.u.ypos-img->aniyoff-1)<<16;
 			break;
 	}
 }
@@ -1404,7 +1399,7 @@ void flip_single(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: void framew(WORD anisleep)
+ Function: void framew(uint16 anisleep)
 
  By: David Schwartz
 
@@ -1416,7 +1411,7 @@ void flip_single(OBJECT *obj)
 
  Description:  walk through a table of frames sleeping the same
 ******************************************************************************/
-void framew(WORD anisleep)
+void framew(uint16 anisleep)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -1434,7 +1429,7 @@ FWDONE:
 }
 
 /******************************************************************************
- Function: void animate(WORD aniindex,OIMGTBL *frame,WORD newflag)
+ Function: void animate(uint16 aniindex,OIMGTBL *frame,uint16 newflag)
 
  By: David Schwartz
 
@@ -1448,11 +1443,11 @@ FWDONE:
 
  Description:	single object animation subroutine
 ******************************************************************************/
-void animate(WORD aniindex,OIMGTBL *frame,WORD newflags)
+void animate(uint16 aniindex,OIMGTBL *frame,uint16 newflags)
 {
-	WORD oldflags;
+	uint16 oldflags;
 	OIMGTBL *oldimg;
-	long oldx,oldy;
+	sint32 oldx,oldy;
 	OBJECT *obj=current_proc->pa8;
 	ADDRESS ta6,ta7;
 
@@ -1469,8 +1464,8 @@ void animate(WORD aniindex,OIMGTBL *frame,WORD newflags)
 
 	/* anig1 */
 	ganiof(oldimg,oldflags);			// get old animation offset (a6,a7)
-	oldx=(long)current_proc->a6;
-	oldy=(long)current_proc->a7;
+	oldx=(sint32)current_proc->a6;
+	oldy=(sint32)current_proc->a7;
 
 	gsagof(frame,obj->osize.yx,obj->osag);				// set size, sag ptr
 	ganiof(frame,newflags);
@@ -1480,8 +1475,8 @@ void animate(WORD aniindex,OIMGTBL *frame,WORD newflags)
 
 	(OIMGTBL *)obj->oimg=frame;
 
-	obj->oxpos.pos+=(oldx-(long)current_proc->a6);	// adjust for new pos
-	obj->oypos.pos+=(oldy-(long)current_proc->a7);	// adjust for new pos
+	obj->oxpos.pos+=(oldx-(sint32)current_proc->a6);	// adjust for new pos
+	obj->oypos.pos+=(oldy-(sint32)current_proc->a7);	// adjust for new pos
 
 	/* vcache mem manager */
 	alloc_cache(frame,obj->oheap,obj);

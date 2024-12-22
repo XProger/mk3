@@ -45,10 +45,10 @@ void kabal_skeleton(void);
 void dino_bucked(void);
 
 void sektor_bat(void);
-WORD q_bat_4(void);
-WORD q_bat_3(void);
-WORD q_bat_2(void);
-WORD q_bat_1(void);
+uint16 q_bat_4(void);
+uint16 q_bat_3(void);
+uint16 q_bat_2(void);
+uint16 q_bat_1(void);
 void r_bat_bite(void);
 void animate_till_a11_stop(FUNCW pa11);
 void animate_till_a11(FUNCW pa11);
@@ -75,11 +75,11 @@ void lion_mauled(void);
 
 void indian_wolf(void);
 
-void next_anirate_a10(WORD pa10);
-PROCESS *create_fx_for_him(WORD pa0);
+void next_anirate_a10(uint16 pa10);
+PROCESS *create_fx_for_him(uint16 pa0);
 
 void unmorph_and_exit(void);
-void animal_morph(WORD pa10);
+void animal_morph(uint16 pa10);
 void animality_tune(void);
 void animality_complete(void);
 

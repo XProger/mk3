@@ -6,7 +6,7 @@
     */
     /*------------------------------------------------------------------*/
 
-#define BLOCK_SOUND_WESS
+//#define BLOCK_SOUND_WESS
 #ifndef BLOCK_SOUND_WESS
 
 
@@ -17,12 +17,12 @@
 //undeclared SONY prototypes
 //WIN95:extern void EnterCriticalSection(void);
 //WIN95:extern void ExitCriticalSection(void);
-extern long EnableEvent(unsigned long event);
-extern long DisableEvent(unsigned long event);
-extern long OpenEvent(unsigned long desc,long spec,long mode,long (*func)(void));
-extern long CloseEvent(unsigned long event);
-extern long SetRCnt(unsigned long spec,unsigned long target,long mode);
-extern long StartRCnt(unsigned long spec);
+extern sint32 EnableEvent(uint32 event);
+extern sint32 DisableEvent(uint32 event);
+extern sint32 OpenEvent(uint32 desc,sint32 spec,sint32 mode,sint32 (*func)(void));
+extern sint32 CloseEvent(uint32 event);
+extern sint32 SetRCnt(uint32 spec,uint32 target,sint32 mode);
+extern sint32 StartRCnt(uint32 spec);
 
 //#include "wessarc.h"
 //#include "wessseq.h"
@@ -43,16 +43,16 @@ void (**CmdFuncArr[10])(track_status *) = {
     };
 
 short         GetIntsPerSec(void);
-unsigned long CalcPartsPerInt(short ips,short ppq,short qpm);
-static long WessInterruptHandler(void);
+uint32 CalcPartsPerInt(short ips,short ppq,short qpm);
+static sint32 WessInterruptHandler(void);
 
 int SeqOn = 0;
-unsigned long millicount = 0;
+uint32 millicount = 0;
 
 int WessTimerActive = 0;
 
 int                     T2counter = 0;
-static unsigned long    EV2 = 0;                /* interrupt event var */
+static uint32    EV2 = 0;                /* interrupt event var */
 
 // module loader stuff
 
@@ -60,8 +60,8 @@ static Wess_File_IO_Struct module_fileref;
 
 // data loader stuff
 
-static unsigned long addr;
-static unsigned long size;
+static uint32 addr;
+static uint32 size;
 
 #define MALLOC_MAX 1
 char spu_malloc_rec [SPU_MALLOC_RECSIZ * (MALLOC_MAX + 1)];
@@ -84,14 +84,14 @@ short GetIntsPerSec(void)
     return(120);
 }
 
-unsigned long CalcPartsPerInt(short ips,short ppq,short qpm)
+uint32 CalcPartsPerInt(short ips,short ppq,short qpm)
 {
-    unsigned long ppi;
-	ppi = ((((unsigned long)qpm*0x10000)+((unsigned long)ips*30)+30)/((unsigned long)ips*60))*(unsigned long)ppq;
+    uint32 ppi;
+	ppi = ((((uint32)qpm*0x10000)+((uint32)ips*30)+30)/((uint32)ips*60))*(uint32)ppq;
 	return(ppi);
 }
 
-static long WessInterruptHandler(void)
+static sint32 WessInterruptHandler(void)
 {
     T2counter++;
     psxspu_fadeengine();
@@ -173,7 +173,7 @@ int module_seek(Wess_File_IO_Struct *fileptr,int seekpos,int seekmode)
     return(psxcd_seek(fileptr,seekpos,seekmode));
 }
 
-unsigned long module_tell(Wess_File_IO_Struct *fileptr)
+uint32 module_tell(Wess_File_IO_Struct *fileptr)
 {
     return(psxcd_tell(fileptr));
 }
@@ -202,10 +202,10 @@ Wess_Data_IO_Struct *data_open(char *filename)
 int data_read(Wess_Data_IO_Struct *fileptr,void *destptr,int readbytes,int filepos)
 {
     int totaltogo;
-    unsigned long spuptr;
+    uint32 spuptr;
 
     totaltogo = readbytes;
-    spuptr = (unsigned long)destptr;
+    spuptr = (uint32)destptr;
 
     if((END_O_SRAM - spuptr)<readbytes)
     {
@@ -270,7 +270,7 @@ int module_seek(Wess_File_IO_Struct *fileptr,int seekpos,int seekmode)
     return(0);
 }
 
-unsigned long module_tell(Wess_File_IO_Struct *fileptr)
+uint32 module_tell(Wess_File_IO_Struct *fileptr)
 {
     return(PClseek(*fileptr, 0, SEEK_CUR));
 }
@@ -294,10 +294,10 @@ Wess_Data_IO_Struct *data_open(char *filename)
 int data_read(Wess_Data_IO_Struct *fileptr,void *destptr,int readbytes,int filepos)
 {
     int totaltogo;
-    unsigned long spuptr;
+    uint32 spuptr;
 
     totaltogo = readbytes;
-    spuptr = (unsigned long)destptr;
+    spuptr = (uint32)destptr;
 
     if((END_O_SRAM - spuptr)<readbytes)
     {

@@ -12,9 +12,9 @@
 #define SAMPLE_RECORD_SIZE 100
 
 typedef struct SampleBlock {
-    unsigned short numsamps;
-    unsigned short sampindx[SAMPLE_RECORD_SIZE];
-    unsigned short samppos[SAMPLE_RECORD_SIZE];
+    uint16 numsamps;
+    uint16 sampindx[SAMPLE_RECORD_SIZE];
+    uint16 samppos[SAMPLE_RECORD_SIZE];
 }SampleBlock;
 
 extern int wess_dig_lcd_loader_init(void *input_pm_stat);

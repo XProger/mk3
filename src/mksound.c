@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkobj.h"
@@ -258,7 +253,7 @@ short ochar_voice_groups[]=
 };
 
 /******************************************************************************
- Function: void group_sound(WORD offset)
+ Function: void group_sound(uint16 offset)
 
  By: David Schwartz
 
@@ -270,7 +265,7 @@ short ochar_voice_groups[]=
 
  Description:
 ******************************************************************************/
-void group_sound(WORD offset)
+void group_sound(uint16 offset)
 {
 	short *stbl;
 	OBJECT *obj=current_proc->pa8;
@@ -299,7 +294,7 @@ void group_sound(WORD offset)
 }
 
 /******************************************************************************
- Function: void kill_group_sound(WORD offset,OBJECT *obj)
+ Function: void kill_group_sound(uint16 offset,OBJECT *obj)
 
  By: David Schwartz
 
@@ -312,7 +307,7 @@ void group_sound(WORD offset)
 
  Description:
 ******************************************************************************/
-void kill_group_sound(WORD offset,OBJECT *obj)
+void kill_group_sound(uint16 offset,OBJECT *obj)
 {
 	short *stbl;
 
@@ -340,7 +335,7 @@ void kill_group_sound(WORD offset,OBJECT *obj)
 }
 
 /******************************************************************************
- Function: void his_group_sound(WORD offset)
+ Function: void his_group_sound(uint16 offset)
 
  By: David Schwartz
 
@@ -352,7 +347,7 @@ void kill_group_sound(WORD offset,OBJECT *obj)
 
  Description:
 ******************************************************************************/
-void his_group_sound(WORD offset)
+void his_group_sound(uint16 offset)
 {
 	OBJECT *ta8;
 
@@ -780,7 +775,7 @@ short triple_sndtab[]=
 short *triple_end = triple_sndtab+sizeof(triple_sndtab);
 
 /******************************************************************************
- Function: void next_table_sound(LONG pa0,short *pa1)
+ Function: void next_table_sound(uint32 pa0,short *pa1)
 
  By: David Schwartz
 
@@ -794,9 +789,9 @@ short *triple_end = triple_sndtab+sizeof(triple_sndtab);
  Description:	rnd pick a sound effect call from the supplied table
 ******************************************************************************/
 #if DEBUG
-WORD f_david_test=0;
+uint16 f_david_test=0;
 #endif
-void next_table_sound(LONG pa0,short *pa1)
+void next_table_sound(uint32 pa0,short *pa1)
 {
 	short *sndptr;
 
@@ -809,7 +804,7 @@ void next_table_sound(LONG pa0,short *pa1)
 	tsnd0(sndptr,sound_pan_value());
 }
 
-void triple_sound(LONG pa0)
+void triple_sound(uint32 pa0)
 {
 	short *sndptr;
 	//short snd;
@@ -826,7 +821,7 @@ void triple_sound(LONG pa0)
 	return;
 }
 
-void tsnd0(short *pa0,WORD pan)
+void tsnd0(short *pa0,uint16 pan)
 {
 	TriggerPlayAttr trigger;
 	trigger.mask=TRIGGER_PAN;
@@ -838,7 +833,7 @@ void tsnd0(short *pa0,WORD pan)
 }
 
 /******************************************************************************
- Function: void psound_for_him(WORD offset)
+ Function: void psound_for_him(uint16 offset)
 
  By: David Schwartz
 
@@ -851,7 +846,7 @@ void tsnd0(short *pa0,WORD pan)
  Description:	lets a player make a sound call for another player by pretending he
 				is him for an instance
 ******************************************************************************/
-void psound_for_him(WORD offset)
+void psound_for_him(uint16 offset)
 {
 	PROCESS *pa13;
 
@@ -883,7 +878,7 @@ void nosounds(void)
 }
 
 /******************************************************************************
- Function: void send_code_a3(WORD pa3)
+ Function: void send_code_a3(uint16 pa3)
 
  By: David Schwartz
 
@@ -895,7 +890,7 @@ void nosounds(void)
 
  Description:	play a sound effect directly or shut up the system
 ******************************************************************************/
-void send_code_a3(WORD pa3)
+void send_code_a3(uint16 pa3)
 {
 	//if (f_nosound || f_no_sfx)
 
@@ -913,7 +908,7 @@ void send_code_a3(WORD pa3)
 }
 
 /******************************************************************************
- Function: void play_generic_tune(WORD trk)
+ Function: void play_generic_tune(uint16 trk)
 
  By: David Schwartz
 
@@ -933,7 +928,7 @@ short cd_vol_tbl[]=
 	0x3cff
 };
 
-void play_generic_tune(WORD trk)
+void play_generic_tune(uint16 trk)
 {
 	//if (f_nosound || f_music==0)
 
@@ -944,7 +939,7 @@ void play_generic_tune(WORD trk)
 }
 
 /* used for 'Sound Effects' */
-void play_generic_stream(WORD trk)
+void play_generic_stream(uint16 trk)
 {
 	/* start da tune */
 	if ( f_no_sfx )
@@ -954,7 +949,7 @@ void play_generic_stream(WORD trk)
 }
 
 /******************************************************************************
- Function: void hob_ochar_sound(WORD hit_off,WORD block_off)
+ Function: void hob_ochar_sound(uint16 hit_off,uint16 block_off)
 
  By: David Schwartz
 
@@ -967,7 +962,7 @@ void play_generic_stream(WORD trk)
 
  Description:
 ******************************************************************************/
-void hob_ochar_sound(WORD hit_off,WORD block_off)
+void hob_ochar_sound(uint16 hit_off,uint16 block_off)
 {
 	if (f_block)
 		ochar_sound(block_off);
@@ -978,7 +973,7 @@ void hob_ochar_sound(WORD hit_off,WORD block_off)
 }
 
 /******************************************************************************
- Function: void hit_or_blocked_sound(WORD hit_off,WORD block_off)
+ Function: void hit_or_blocked_sound(uint16 hit_off,uint16 block_off)
 
  By: David Schwartz
 
@@ -991,7 +986,7 @@ void hob_ochar_sound(WORD hit_off,WORD block_off)
 
  Description:
 ******************************************************************************/
-void hit_or_blocked_sound(WORD hit_off,WORD block_off)
+void hit_or_blocked_sound(uint16 hit_off,uint16 block_off)
 {
 	if (f_block)
 		triple_sound(block_off);
@@ -1258,7 +1253,7 @@ short *ochar_sound_tables[]=
 };
 
 /******************************************************************************
- Function: void ochar_sound(LONG offset)
+ Function: void ochar_sound(uint32 offset)
 
  By: David Schwartz
 
@@ -1270,7 +1265,7 @@ short *ochar_sound_tables[]=
 
  Description:	play a character specific sound effect #
 ******************************************************************************/
-void ochar_sound(LONG offset)
+void ochar_sound(uint32 offset)
 {
 	short *stbl;
 
@@ -1284,7 +1279,7 @@ void ochar_sound(LONG offset)
 	return;
 }
 
-void ochar_sound_stop(LONG offset)
+void ochar_sound_stop(uint32 offset)
 {
 	short *stbl;
 
@@ -1299,7 +1294,7 @@ void ochar_sound_stop(LONG offset)
 }
 
 /******************************************************************************
- Function: void his_ochar_sound(LONG offset)
+ Function: void his_ochar_sound(uint32 offset)
 
  By: David Schwartz
 
@@ -1311,9 +1306,9 @@ void ochar_sound_stop(LONG offset)
 
  Description:	act as the otherdude to get the correct sound
 ******************************************************************************/
-void his_ochar_sound(LONG offset)
+void his_ochar_sound(uint32 offset)
 {
-	WORD ta1;
+	uint16 ta1;
 
 	ta1=(current_proc->pa8)->ochar;
 	(current_proc->pa8)->ochar=(current_proc->pdata.p_otherguy)->ochar;
@@ -1323,7 +1318,7 @@ void his_ochar_sound(LONG offset)
 }
 
 /******************************************************************************
- Function: void rsnd_ochar_sound(WORD pa0l,WORD pa0h)
+ Function: void rsnd_ochar_sound(uint16 pa0l,uint16 pa0h)
 
  By: David Schwartz
 
@@ -1336,13 +1331,13 @@ void his_ochar_sound(LONG offset)
 
  Description:	play a rnd sound effect for a character in the correct range
 ******************************************************************************/
-void rsnd_ochar_sound(WORD pa0l,WORD pa0h)
+void rsnd_ochar_sound(uint16 pa0l,uint16 pa0h)
 {
 	ochar_sound(pa0h+randu(pa0l)-1);
 }
 
 /******************************************************************************
- Function: void borrow_ochar_sound(WORD pa0,WORD pa1)
+ Function: void borrow_ochar_sound(uint16 pa0,uint16 pa1)
 
  By: David Schwartz
 
@@ -1355,9 +1350,9 @@ void rsnd_ochar_sound(WORD pa0l,WORD pa0h)
 
  Description:	borrow sound effect from other dude
 ******************************************************************************/
-void borrow_ochar_sound(WORD pa0,WORD pa1)
+void borrow_ochar_sound(uint16 pa0,uint16 pa1)
 {
-	WORD ta1;
+	uint16 ta1;
 
 	ta1=(current_proc->pa8)->ochar;
 	(current_proc->pa8)->ochar=pa1;
@@ -1379,7 +1374,7 @@ void borrow_ochar_sound(WORD pa0,WORD pa1)
 
  Description:	Load Sound Select Module
 ******************************************************************************/
-WORD bkgd_sound_mod[]=
+uint16 bkgd_sound_mod[]=
 {
 	SOUNDLOADDATA_SKTRAIN,
 	SOUNDLOADDATA_SKSTREET,
@@ -1437,7 +1432,7 @@ void sound_module_fight(void)
 
  Description:	Load Sound Module
 ******************************************************************************/
-BYTE module_table[]=
+uint8 module_table[]=
 {
 	SOUNDLOADDATA_SELECT,
 	0,
@@ -1452,7 +1447,7 @@ BYTE module_table[]=
 	SOUNDLOADDATA_LOGO
 };
 
-void sound_module_load(WORD mod)
+void sound_module_load(uint16 mod)
 {
 	//if (snd_module_status != mod && !f_nosound)
 	if (snd_module_status != mod)
@@ -1479,7 +1474,7 @@ void sound_module_load(WORD mod)
 
  Description:	Compute the pan value (1-127) - 64 centered, base on pa8->center position
 ******************************************************************************/
-WORD sound_pan_value(void)
+uint16 sound_pan_value(void)
 {
 	OBJECT *obj=current_proc->pa8;
 	short pos;
@@ -1495,7 +1490,7 @@ WORD sound_pan_value(void)
 	if (pos>SCRRGT)
 		pos=SCRRGT;
 
-	return((WORD)32+((128*pos) / (SCRRGT/2) ) /4);	
+	return((uint16)32+((128*pos) / (SCRRGT/2) ) /4);	
 	/*	  pan value
 	32---------64---------96
 	left     center		 right

@@ -42,11 +42,11 @@ void mk_battle(void);
 void mk_bat_signal_f(void);
 void mk_bat_signal(void);
 
-void do_mk_number(WORD pa0);
+void do_mk_number(uint16 pa0);
 
 void combination_proc(void);
 void slide_in_huge_players();
-void setup_direction(LONG pa4);
+void setup_direction(uint32 pa4);
 void start_off_screen(OBJECT *);
 void check_button(OBJECT *obj);
 

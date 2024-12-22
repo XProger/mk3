@@ -22,8 +22,7 @@
         will not have any delays see comments in "psxspu.h"
     */
 
-#include <sys/types.h>
-#include "mksony.h"
+#include "system.h"
 
 //WIN95: Set all of these to zero 
 #define _CD_VERSION_  0
@@ -36,10 +35,10 @@
 
 #define CdlMAXTOC	100
 struct CdlPos {
-	unsigned char minute;
-	unsigned char second;
-	unsigned char sector;
-	unsigned char track;
+	uint8 minute;
+	uint8 second;
+	uint8 sector;
+	uint8 track;
 };
 typedef struct CdlPos CdlLOC;
 
@@ -55,15 +54,15 @@ typedef struct {
 typedef struct PsxCd_File {
     CdlFILE       file;
     CdlLOC        new_io_loc;
-    unsigned long io_block_offset;
-    unsigned char io_result[8];
+    uint32 io_block_offset;
+    uint8 io_result[8];
 }PsxCd_File;
 
 #if _CD_ABS_OPEN_ == 1
 
 typedef struct PsxCd_MapTbl {
     int           abs;
-    u_long        size;
+    u_sint32        size;
 }PsxCd_MapTbl;
 
 extern PsxCd_MapTbl cdmaptbl[];
@@ -121,13 +120,13 @@ extern int           psxcd_waiting_for_pause(void);
 
 extern int           cdl_insetmode;
 extern int           cdl_intr;
-extern unsigned char cdl_stat;
-extern unsigned char cdl_com;
+extern uint8 cdl_stat;
+extern uint8 cdl_com;
 
 extern int           cdl_errcount;
 extern int           cdl_errintr;
-extern unsigned char cdl_errstat;
-extern unsigned char cdl_errcom;
+extern uint8 cdl_errstat;
+extern uint8 cdl_errcom;
 extern int readcount;
 extern int playcount;
 
@@ -153,7 +152,7 @@ extern int           psxcd_read(void *destptr,int readbytes,PsxCd_File *fileptr)
 
 extern int           psxcd_seek(PsxCd_File *fileptr,int seekpos,int seekmode);
 
-extern unsigned long psxcd_tell(PsxCd_File *fileptr);
+extern uint32 psxcd_tell(PsxCd_File *fileptr);
 
 extern void          psxcd_close(PsxCd_File *fileptr);
 

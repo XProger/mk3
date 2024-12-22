@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -243,7 +238,7 @@ void moon_proc(void)
 {
 	while (1)
 	{
-		process_sleep((WORD)randu_minimum(0x40,0x40));
+		process_sleep((uint16)randu_minimum(0x40,0x40));
 
 		current_proc->pa9=a_moon;
 		framew(8);

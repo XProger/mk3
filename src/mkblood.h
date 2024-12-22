@@ -35,7 +35,7 @@
 /*
  *	PROTOTYPES 
  */
-void create_blood_proc(WORD);
+void create_blood_proc(uint16);
 
 void saw_blood(void);
 void sawb3(void);
@@ -74,7 +74,7 @@ void face_blood(void);
 
 void face_punch_blood(void);
 
-void spawn_drip_a10(WORD pa10);
+void spawn_drip_a10(uint16 pa10);
 void spawnd3(void);
 
 void tobias_drip_neg(void);

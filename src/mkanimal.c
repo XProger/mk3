@@ -12,11 +12,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkobj.h"
@@ -347,7 +342,7 @@ void sheeva_scorpion(void)
 	stack_jump(animality_complete);
 }
 
-WORD scorp_fade_tab[]={1,2,4,6,8,10,12,14,16,18,20,0xffff};
+uint16 scorp_fade_tab[]={1,2,4,6,8,10,12,14,16,18,20,0xffff};
 
 void stung_by_scorpion(void)
 {
@@ -460,7 +455,7 @@ void sektor_bat(void)
 	animate_till_a11(q_bat_2);
 
 	takeover_him(r_bat_bite);
-	(long)(current_proc->pdata.p_otherproc)->pdata.p_store1=(current_proc->pa8)->oxvel.pos;
+	(sint32)(current_proc->pdata.p_otherproc)->pdata.p_store1=(current_proc->pa8)->oxvel.pos;
 	animate_till_a11(q_bat_3);
 	process_sleep(0x40);
 
@@ -478,28 +473,28 @@ void sektor_bat(void)
 	stack_jump(unmorph_and_exit);
 }
 
-WORD q_bat_4(void)
+uint16 q_bat_4(void)
 {
 	if (distance_off_ground(current_proc,current_proc->pa8)>3)
 		q_no;
 	else q_yes;
 }
 
-WORD q_bat_3(void)
+uint16 q_bat_3(void)
 {
 	if (get_x_dist<SCX(0x100)+35)
 		q_no;
 	else q_yes;
 }
 
-WORD q_bat_2(void)
+uint16 q_bat_2(void)
 {
 	if (get_x_dist>SCX(0x20))
 		q_no;
 	else q_yes;
 }
 
-WORD q_bat_1(void)
+uint16 q_bat_1(void)
 {
 	if (get_x_dist<SCX(0x100)+25)
 		q_no;
@@ -554,7 +549,7 @@ void r_bat_bite(void)
 	/* posts5 */
 	obj=current_proc->pa8=(OBJECT*)current_proc->pdata.p_store2;
 	obj->ozval+=FRONT_Z;
-	obj->oxvel.pos=((long)current_proc->pdata.p_store1)>>1;
+	obj->oxvel.pos=((sint32)current_proc->pdata.p_store1)>>1;
 	gravity_ani_ysize(-SCY(0x20000),SCY(0x6000));
 	rsnd_stab();
 
@@ -671,7 +666,7 @@ void hit_by_bull(void)
 //extern void *a_wasp[];
 void sindel_wasp(void)
 {
-	LONG *hackptr;
+	uint32 *hackptr;
 
 	animality_tune();
 	sans_repell_for_good();
@@ -1131,7 +1126,7 @@ void indian_wolf(void)
 }
 
 /******************************************************************************
- Function: void next_anirate_a10(WORD pa10)
+ Function: void next_anirate_a10(uint16 pa10)
 
  By: David Schwartz
 
@@ -1143,7 +1138,7 @@ void indian_wolf(void)
 
  Description:   animate
 ******************************************************************************/
-void next_anirate_a10(WORD pa10)
+void next_anirate_a10(uint16 pa10)
 {
 	do
 	{
@@ -1156,7 +1151,7 @@ void next_anirate_a10(WORD pa10)
 }
 
 /******************************************************************************
- Function: void create_fx_for_him(WORD pa0)
+ Function: void create_fx_for_him(uint16 pa0)
 
  By: David Schwartz
 
@@ -1168,7 +1163,7 @@ void next_anirate_a10(WORD pa10)
 
  Description:   set other dude fx
 ******************************************************************************/
-PROCESS *create_fx_for_him(WORD pa0)
+PROCESS *create_fx_for_him(uint16 pa0)
 {
 	OBJECT *ta8=current_proc->pa8;
 	PROCESS *ptemp;
@@ -1200,7 +1195,7 @@ void unmorph_and_exit(void)
 }
 
 /******************************************************************************
- Function: void animal_morph(WORD pa10)
+ Function: void animal_morph(uint16 pa10)
 
  By: David Schwartz
 
@@ -1213,7 +1208,7 @@ void unmorph_and_exit(void)
  Description:   change into the beast within
 ******************************************************************************/
 //extern void *animality_anims[];
-void animal_morph(WORD pa10)
+void animal_morph(uint16 pa10)
 {
 	ADDRESS *animframe;
 	OBJECT *obj=current_proc->pa8;

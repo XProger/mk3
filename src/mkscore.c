@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkutil.h"
@@ -134,7 +129,7 @@ short p2_powerbar_names[][3] =
 	{P2_NAME_SPEC,SCY(0x1a),SCX(0x0127)-2}
 };
 
-BYTE score_nums_tbl[]=
+uint8 score_nums_tbl[]=
 {
 	X_SHADNUM0,
 	X_SHADNUM1,
@@ -148,7 +143,7 @@ BYTE score_nums_tbl[]=
 	X_SHADNUM9
 };
 
-BYTE clock_nums[] =
+uint8 clock_nums[] =
 {
 	COUNTDOWN_0,
 	COUNTDOWN_1,
@@ -289,7 +284,7 @@ void update_win_counters(void)
 }
 
 /******************************************************************************
- Function: void uwc_stuff(WORD pwiar,CPENTRY *sr_ptr,WORD xpos,WORD ypos)
+ Function: void uwc_stuff(uint16 pwiar,CPENTRY *sr_ptr,uint16 xpos,uint16 ypos)
 
  By: David Schwartz
 
@@ -304,10 +299,10 @@ void update_win_counters(void)
 
  Description:	setup ram entry for wins counter stuff
 ******************************************************************************/
-void uwc_stuff(WORD pwiar,CPENTRY *sr_ptr,WORD xpos,WORD ypos)
+void uwc_stuff(uint16 pwiar,CPENTRY *sr_ptr,uint16 xpos,uint16 ypos)
 {
 	short h_flag=0;
-	WORD digit;
+	uint16 digit;
 	short adjust;
 
 	/* clear ones, tens, hundreds digit display */
@@ -352,7 +347,7 @@ void uwc_stuff(WORD pwiar,CPENTRY *sr_ptr,WORD xpos,WORD ypos)
 }
 
 /******************************************************************************
- Function: void update_clock_digit(CPENTRY *sr_ptr,WORD xpos,WORD ypos,WORD digit)
+ Function: void update_clock_digit(CPENTRY *sr_ptr,uint16 xpos,uint16 ypos,uint16 digit)
 
  By: David Schwartz
 
@@ -367,7 +362,7 @@ void uwc_stuff(WORD pwiar,CPENTRY *sr_ptr,WORD xpos,WORD ypos)
 
  Description:	update a clock digit
 ******************************************************************************/
-void update_clock_digit(CPENTRY *sr_ptr,WORD xpos,WORD ypos,WORD digit)
+void update_clock_digit(CPENTRY *sr_ptr,uint16 xpos,uint16 ypos,uint16 digit)
 {
 	short adjust;
 
@@ -504,7 +499,7 @@ void update_pmsg(void)
 }
 
 /******************************************************************************
- Function: WORD start_or_insertcoin(void)
+ Function: uint16 start_or_insertcoin(void)
 
  By: David Schwartz
 
@@ -516,10 +511,10 @@ void update_pmsg(void)
 
  Description:	determine which message to display based on # of credits
 ******************************************************************************/
-WORD start_or_insertcoin(void)
+uint16 start_or_insertcoin(void)
 {
 #if 0
-	if (cr_strtp()==FALSE)
+	if (cr_strtp()==0)
 		return(INSERT_COIN);
 	else return(PUSHSTART);
 #endif
@@ -622,7 +617,7 @@ void update_control_panel(void)
 					cp=control_panel_info+ENERGY_FILL_BAR;
 //WIN95 COMPENSATE FOR PLAYSTATION ALIGN BUG
 //WIN95					setXYWH(cdb->curr_prim,sr_ptr->x0+2,sr_ptr->y0+1,(p1_bar_view*80/100)-1,POWERBAR_Y_SIZE);
-					setXYWH(cdb->curr_prim,sr_ptr->x0+1,sr_ptr->y0+1,(p1_bar_view*80/100),POWERBAR_Y_SIZE);
+					setXYWH(cdb->curr_prim,sr_ptr->x0+1,sr_ptr->y0+1,SCX(p1_bar_view),POWERBAR_Y_SIZE);
 					cdb->curr_prim->clut=score_pal;
 					cdb->curr_prim->tpage=control_floor_tpage;
 					setUVWH(cdb->curr_prim,cp->u0,cp->v0,cp->w,cp->h);
@@ -636,7 +631,7 @@ void update_control_panel(void)
 					cp=control_panel_info+ENERGY_FILL_BAR;
 //WIN95 COMPENSATE FOR PLAYSTATION ALIGN BUG
 //WIN95					setXYWH(cdb->curr_prim,sr_ptr->x0+1-(p2_bar_view*80/100),sr_ptr->y0+1,(p2_bar_view*80/100)-1,POWERBAR_Y_SIZE);
-					setXYWH(cdb->curr_prim,sr_ptr->x0-(p2_bar_view*80/100),sr_ptr->y0+1,(p2_bar_view*80/100),POWERBAR_Y_SIZE);
+					setXYWH(cdb->curr_prim,sr_ptr->x0-SCX(p2_bar_view),sr_ptr->y0+1,SCX(p2_bar_view),POWERBAR_Y_SIZE);
 					cdb->curr_prim->clut=score_pal;
 					cdb->curr_prim->tpage=control_floor_tpage;
 					setUVWH(cdb->curr_prim,cp->u0,cp->v0,cp->w,cp->h);
@@ -648,7 +643,7 @@ void update_control_panel(void)
 
 				case P1_TURBO_SPEC:
 					cp=control_panel_info+TURBO_FILL_BAR;
-					setXYWH(cdb->curr_prim,sr_ptr->x0,sr_ptr->y0,(p1_turbo_view*80/100),TURBOBAR_Y_SIZE);
+					setXYWH(cdb->curr_prim,sr_ptr->x0,sr_ptr->y0,SCX(p1_turbo_view),TURBOBAR_Y_SIZE);
 					cdb->curr_prim->clut=score_pal;
 					cdb->curr_prim->tpage=control_floor_tpage;
 					setUVWH(cdb->curr_prim,cp->u0,cp->v0,cp->w,cp->h);
@@ -660,7 +655,7 @@ void update_control_panel(void)
 
 				case P2_TURBO_SPEC:
 					cp=control_panel_info+TURBO_FILL_BAR;
-					setXYWH(cdb->curr_prim,sr_ptr->x0-(p2_turbo_view*80/100),sr_ptr->y0,(p2_turbo_view*80/100),TURBOBAR_Y_SIZE);
+					setXYWH(cdb->curr_prim,sr_ptr->x0-SCX(p2_turbo_view),sr_ptr->y0,SCX(p2_turbo_view),TURBOBAR_Y_SIZE);
 					cdb->curr_prim->clut=score_pal;
 					cdb->curr_prim->tpage=control_floor_tpage;
 					setUVWH(cdb->curr_prim,cp->u0,cp->v0,cp->w,cp->h);
@@ -804,7 +799,7 @@ ADDRESS *misc_perm_list[]=
 
 void load_control_page(void)
 {
-	WORD pchar;
+	uint16 pchar;
 
 	load_p1_name();
 	load_p2_name();
@@ -828,7 +823,7 @@ void load_control_page(void)
 
 void load_p1_name(void)
 {
-	WORD pchar;
+	uint16 pchar;
 	ADDRESS *src;
 	RECT_PSX img;
 	/* load p1 Name */
@@ -837,13 +832,13 @@ void load_p1_name(void)
 		pchar=0;
 	setRECT(&img,CP_TEXT_X+P1_NAME_TXT_X/2,(CP_TEXT_Y+P1_NAME_TXT_Y),((name_wh[pchar][0]+3)&(~3))/2,name_wh[pchar][1]);
 
-	src=(ADDRESS*)uncompress_image((BYTE *)(name_anim_imgs[pchar]));
+	src=(ADDRESS*)uncompress_image((uint8 *)(name_anim_imgs[pchar]));
 	LOADIMAGE(&img,src);
 }
 
 void load_p2_name(void)
 {
-	WORD pchar;
+	uint16 pchar;
 	ADDRESS *src;
 	RECT_PSX img;
 	/* load p2 Name */
@@ -852,6 +847,6 @@ void load_p2_name(void)
 		pchar=0;
 	setRECT(&img,CP_TEXT_X+P2_NAME_TXT_X/2,(CP_TEXT_Y+P2_NAME_TXT_Y),((name_wh[pchar][0]+3)&(~3))/2,name_wh[pchar][1]);
 
-	src=(ADDRESS*)uncompress_image((BYTE *)(name_anim_imgs[pchar]));
+	src=(ADDRESS*)uncompress_image((uint8 *)(name_anim_imgs[pchar]));
 	LoadImage(&img,src);
 }

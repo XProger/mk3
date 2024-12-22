@@ -277,16 +277,16 @@ void get_player_palette(void *);
 void make_player_1_obj(void);
 void make_player_2_obj(void);
 void set_x_woff(OBJECT *pa8);
-OBJECT *make_player_obj(WORD,WORD,WORD,void *,void *);
-void *get_char_ani(WORD,short);
+OBJECT *make_player_obj(uint16,uint16,uint16,void *,void *);
+void *get_char_ani(uint16,short);
 void ground_ochar(void);
 void player_normpal(void);
 void stance_setup(void);
-LONG get_walk_info_b(void);
-LONG get_walk_info_f(void);
+uint32 get_walk_info_b(void);
+uint32 get_walk_info_f(void);
 void player_swpal_a0_image(void *);
 void player_froze_pal(void);
-WORD q_nice_pal(void);
+uint16 q_nice_pal(void);
 
 /* robo stuff */
 void shock_init(void);
@@ -359,136 +359,136 @@ extern void *lk_anitab2[];
 #define mot_anitab2 lk_anitab2
 
 /* shadow pal */
-extern WORD SHADOW_P[];
+extern uint16 SHADOW_P[];
 
 /* lia pal */
-extern WORD LPRP_P[];
-extern WORD LBLU_P[];
-extern WORD BLUESCR_P[];
-extern WORD SPARK_P[];
-extern WORD LSKUL_P[];
-extern WORD SHOCK_P[];
-extern WORD LIFLASH_P[];
-extern WORD LIASPIT_P[];
-extern WORD LIXPLOD_P[];
+extern uint16 LPRP_P[];
+extern uint16 LBLU_P[];
+extern uint16 BLUESCR_P[];
+extern uint16 SPARK_P[];
+extern uint16 LSKUL_P[];
+extern uint16 SHOCK_P[];
+extern uint16 LIFLASH_P[];
+extern uint16 LIASPIT_P[];
+extern uint16 LIXPLOD_P[];
 
 /* jax pal */
-extern WORD JAXPRP_P[];
-extern WORD JZXGRN_P[];
-extern WORD JAXGRN_P[];
-extern WORD JQAK_P[];
-extern WORD JAXPOW_P[];
-extern WORD JXPROJT_P[];
-extern WORD JXPREXP_P[];
-extern WORD JAXPOW_P[];
+extern uint16 JAXPRP_P[];
+extern uint16 JZXGRN_P[];
+extern uint16 JAXGRN_P[];
+extern uint16 JQAK_P[];
+extern uint16 JAXPOW_P[];
+extern uint16 JXPROJT_P[];
+extern uint16 JXPREXP_P[];
+extern uint16 JAXPOW_P[];
 
 /* sonya pal */
-extern WORD SBGREEN_P[];
-extern WORD sbENG_p[];
-extern WORD sbzap_p[];
-extern WORD dROP_p[];
-extern WORD SPARKIS_P[];
-extern WORD KISSORB_P[];
-extern WORD SBLTBLU_P[];
-extern WORD sbENG2_p[];
+extern uint16 SBGREEN_P[];
+extern uint16 sbENG_p[];
+extern uint16 sbzap_p[];
+extern uint16 dROP_p[];
+extern uint16 SPARKIS_P[];
+extern uint16 KISSORB_P[];
+extern uint16 SBLTBLU_P[];
+extern uint16 sbENG2_p[];
 
 /* lao pal */
-extern WORD KUNG_P[];
-extern WORD LHATGLO_P[];
-extern WORD LAHAT_P[];
-extern WORD KUNGBLU_P[];
+extern uint16 KUNG_P[];
+extern uint16 LHATGLO_P[];
+extern uint16 LAHAT_P[];
+extern uint16 KUNGBLU_P[];
 
 /* kano pal */
-extern WORD KANOBLU_P[];
-extern WORD KANORED_P[];
-extern WORD SABER_P[];
+extern uint16 KANOBLU_P[];
+extern uint16 KANORED_P[];
+extern uint16 SABER_P[];
 
 /* indian pal */
-extern WORD INBLU_P[];
-extern WORD INYEL_P[];
-extern WORD GRNFLM_P[];
-extern WORD UPAXE_P[];
-extern WORD ind_shadow_p[];
+extern uint16 INBLU_P[];
+extern uint16 INYEL_P[];
+extern uint16 GRNFLM_P[];
+extern uint16 UPAXE_P[];
+extern uint16 ind_shadow_p[];
 
 /* subzero pal */
-extern WORD SZBLU_P[];
-extern WORD SZBLUGR_P[];
-extern WORD FRZBLST_P[];
-extern WORD IC013P[];
+extern uint16 SZBLU_P[];
+extern uint16 SZBLUGR_P[];
+extern uint16 FRZBLST_P[];
+extern uint16 IC013P[];
 
 /* freeze palettes */
-extern WORD SBFROZN_P[];
-extern WORD INFROZN_P[];
-extern WORD LIFROZN_P[];
-extern WORD OBFROZN_P[];
-extern WORD KLFROZN_P[];
-extern WORD JXFROZN_P[];
-extern WORD RBFROZN_P[];
-extern WORD SZFROZN_P[];
-extern WORD KNFROZN_P[];
-extern WORD SHFROZN_P[];
-extern WORD TRFROZN_P[];
-extern WORD TSFROZN_P[];
-extern WORD LUFROZN_P[];
-extern WORD white_froze_p[];
-extern WORD sk_shadow_p[];
+extern uint16 SBFROZN_P[];
+extern uint16 INFROZN_P[];
+extern uint16 LIFROZN_P[];
+extern uint16 OBFROZN_P[];
+extern uint16 KLFROZN_P[];
+extern uint16 JXFROZN_P[];
+extern uint16 RBFROZN_P[];
+extern uint16 SZFROZN_P[];
+extern uint16 KNFROZN_P[];
+extern uint16 SHFROZN_P[];
+extern uint16 TRFROZN_P[];
+extern uint16 TSFROZN_P[];
+extern uint16 LUFROZN_P[];
+extern uint16 white_froze_p[];
+extern uint16 sk_shadow_p[];
 
 /* swat pal */
-extern WORD OBRED_P[];
-extern WORD OLTBLU_P[];
-extern WORD CPBLAST_P[];
+extern uint16 OBRED_P[];
+extern uint16 OLTBLU_P[];
+extern uint16 CPBLAST_P[];
 #define OBBLU_P OLTBLU_P
 
 /* robo1 pal */
-extern WORD ROBO_P[];
-extern WORD MECARM_P[];
-extern WORD ROCKET_P[];
-extern WORD TARGET_P[];
-extern WORD NET_P[];
-extern WORD ROBSHKB_P[];
-extern WORD ROBOMB_P[];
+extern uint16 ROBO_P[];
+extern uint16 MECARM_P[];
+extern uint16 ROCKET_P[];
+extern uint16 TARGET_P[];
+extern uint16 NET_P[];
+extern uint16 ROBSHKB_P[];
+extern uint16 ROBOMB_P[];
 
-extern WORD R1PAL1_P[];
-extern WORD R1PAL2_P[];
+extern uint16 R1PAL1_P[];
+extern uint16 R1PAL2_P[];
 
 /* robo2 pal */
-extern WORD ROBO3_P[];
-extern WORD ROBOGLD_P[];
+extern uint16 ROBO3_P[];
+extern uint16 ROBOGLD_P[];
 
-extern WORD R2PAL1_P[];
-extern WORD R2PAL2_P[];
+extern uint16 R2PAL1_P[];
+extern uint16 R2PAL2_P[];
 
 /* tusk palette */
-extern WORD TSKTAN_P[];
-extern WORD TSBLU_P[];
+extern uint16 TSKTAN_P[];
+extern uint16 TSBLU_P[];
 
 /* she goro palette */
-extern WORD FGRED_P[];
-extern WORD FGGREEN_P[];
-extern WORD FGBLUE_P[];
+extern uint16 FGRED_P[];
+extern uint16 FGGREEN_P[];
+extern uint16 FGBLUE_P[];
 
 /* shang tsu palette */
-extern WORD TSRED_P[];
-extern WORD TSYEL_P[];
-extern WORD GLOW_P[];
-extern WORD FIRE_P[];
+extern uint16 TSRED_P[];
+extern uint16 TSYEL_P[];
+extern uint16 GLOW_P[];
+extern uint16 FIRE_P[];
 
 /* liu kang palette */
-extern WORD LKRED_P[];
-extern WORD LKYELO_P[];
+extern uint16 LKRED_P[];
+extern uint16 LKYELO_P[];
 
 /* motaro palettes */
-extern WORD MOTARO_P[];
+extern uint16 MOTARO_P[];
 
 /* shao kahn palette */
-extern WORD BGPAL1_P[];
+extern uint16 BGPAL1_P[];
 
 /* noob saibot palette */
-extern WORD noob_p[];
+extern uint16 noob_p[];
 
 /* smoke palette */
-extern WORD SMOKE1_P[];
-extern WORD SMOKE2_P[];
+extern uint16 SMOKE1_P[];
+extern uint16 SMOKE2_P[];
 
 /*
  *	MACROS

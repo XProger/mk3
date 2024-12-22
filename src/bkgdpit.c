@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -91,10 +86,10 @@ void build_pit_saw(void)
 	get_my_dfe();
 
 	ta7=-SCX(0xa0);
-	if ( (long)current_proc->a5>=SCX(0x70) )
+	if ( (sint32)current_proc->a5>=SCX(0x70) )
 	{
 		ta7=-SCX(0x100);
-		if ( (long)current_proc->a6<=SCX(0x70) )
+		if ( (sint32)current_proc->a6<=SCX(0x70) )
 		{
 			ta7=-SCX(0x180);
 		}
@@ -258,7 +253,7 @@ PITS5:
 }
 
 /* pa0 - list, a1 - scroll value to stuff */
-void bridge_list_scroll(OBJECT **pa0,long pa1)
+void bridge_list_scroll(OBJECT **pa0,sint32 pa1)
 {
 	OBJECT *obj=(OBJECT *)pa0;
 
@@ -303,7 +298,7 @@ void bridge_list_fixed(OBJECT **pa0,short pa5)
 void fall_down_pit(void)
 {
 	PROCESS *ptemp;
-	long ta0;
+	sint32 ta0;
 
 	group_sound(9);			// death scream
 
@@ -329,7 +324,7 @@ void fall_down_pit(void)
 
 	/* continue falling ! */
 	(current_proc->pa8)->oyvel.pos=(0x130000);
-	(current_proc->pa8)->oxvel.pos=(long)current_proc->a11;
+	(current_proc->pa8)->oxvel.pos=(sint32)current_proc->a11;
 
 	/* fdp4 */
 	do
@@ -344,7 +339,7 @@ void fall_down_pit(void)
 	process_sleep(0x20);									// pause for dramatic effect
 	clear_inviso(current_proc->pa8);
 
-	flight(current_proc->pa8,(long)current_proc->a11,SCY(0x130000),SCY(0x6000),5,ANIM_KDOWN);
+	flight(current_proc->pa8,(sint32)current_proc->a11,SCY(0x130000),SCY(0x6000),5,ANIM_KDOWN);
 
 	create_fx(FX_PIT_MULCH);
 
@@ -388,9 +383,9 @@ void bone_grind_sound(void)
 
 void pit_fall_scan(void)
 {
-	long ta0;
+	sint32 ta0;
 
-	(long)current_proc->a11=(current_proc->pa8)->oxvel.pos;
+	(sint32)current_proc->a11=(current_proc->pa8)->oxvel.pos;
 	ta0=(current_proc->pa8)->oyvel.pos;
 	if (ta0>SCY(0x130000))
 	{

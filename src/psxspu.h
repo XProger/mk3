@@ -53,15 +53,15 @@
 #define PSXSPU_REV_MODE_DELAY      8
 #define PSXSPU_REV_MODE_PIPE       9
 
-extern unsigned long end_of_sram;
+extern uint32 end_of_sram;
 
 extern void psxspu_init(void);
 
-extern void psxspu_init_reverb(long  rev_mode,
+extern void psxspu_init_reverb(sint32  rev_mode,
                                short depthleft,
                                short depthright,
-                               long  delay,
-                               long  feedback);
+                               sint32  delay,
+                               sint32  feedback);
 
 extern void psxspu_set_reverb_depth(short depthleft,
                                     short depthright);

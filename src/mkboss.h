@@ -55,9 +55,9 @@
 
 typedef struct boss_ainfo
 {
-	WORD b_ani;			// animation
-	WORD b_stk;			// strike
-	WORD b_speed;		// speed
+	uint16 b_ani;			// animation
+	uint16 b_stk;			// strike
+	uint16 b_speed;		// speed
 } BOSS_AINFO;
 
 /*
@@ -111,7 +111,7 @@ void boss_counter_angle(void);
 void boss_ease_back(void);
 
 void motaro_hop(void);
-void mhop7(long pa0,long pa1,short pa9);
+void mhop7(sint32 pa0,sint32 pa1,short pa9);
 
 void motaro_hip_jump(void);
 void motaro_hip_jsrp(void);
@@ -131,15 +131,15 @@ void skc_zap(void);
 void sk_block_zap(void);
 void skc_stationary(void);
 void skc_dizzy(void);
-WORD qb_is_he_dizzy(void);
-WORD q_boss_stupid(void);
-WORD sk_counter_joke(void);
-WORD sk_randper(void);
-WORD sk_counter_randper(void);
-WORD q_is_this_a_joke(void);
-WORD q_am_i_losing(void);
-WORD q_am_i_way_ahead(void);
-WORD q_am_i_stronger(void);
+uint16 qb_is_he_dizzy(void);
+uint16 q_boss_stupid(void);
+uint16 sk_counter_joke(void);
+uint16 sk_randper(void);
+uint16 sk_counter_randper(void);
+uint16 q_is_this_a_joke(void);
+uint16 q_am_i_losing(void);
+uint16 q_am_i_way_ahead(void);
+uint16 q_am_i_stronger(void);
 
 void mc_fk_sd(void);
 void mc_dizzy(void);
@@ -149,7 +149,7 @@ void mc_sg_pounce(void);
 void mc_propell_ls(void);
 void mc_hover(void);
 void mc_stationary(void);
-WORD motaro_randper(void);
+uint16 motaro_randper(void);
 void b_block(void);
 
 void motaro_flip_kicked(void);
@@ -164,7 +164,7 @@ void motaro_comboed(void);
 void motaro_hard_comboed(void);
 void motaro_stumble(void);
 void motaro_collapse(void);
-WORD q_ok_motaro_sweep(void);
+uint16 q_ok_motaro_sweep(void);
 
 void sk_collapse(void);
 void sk_uppcutted(void);
@@ -178,7 +178,7 @@ void motaro_slided(void);
 void sk_comboed(void);
 void sk_airborn_check(void);
 
-WORD q_is_he_car(void);
+uint16 q_is_he_car(void);
 
 
 

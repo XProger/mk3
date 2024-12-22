@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 
@@ -203,7 +198,7 @@ void init_p_others(void)
 
 void setup_player_1(void)
 {
-	WORD tid;
+	uint16 tid;
 
 	tid=current_proc->procid;
 	current_proc->procid=PID_P1;
@@ -233,7 +228,7 @@ void setup_player_1(void)
 
 void setup_player_2(void)
 {
-	WORD tid;
+	uint16 tid;
 
 	tid=current_proc->procid;
 	current_proc->procid=PID_P2;
@@ -284,7 +279,7 @@ void get_player_palette(void *paltbl)
 {
 	OBJECT *obj=current_proc->pa8;
 
-	obj->opal=get_fore_pal( (WORD *) (*((ADDRESS *)paltbl+obj->ochar)));
+	obj->opal=get_fore_pal( (uint16 *) (*((ADDRESS *)paltbl+obj->ochar)));
 
 	return;
 }
@@ -304,7 +299,7 @@ void get_player_palette(void *paltbl)
 ******************************************************************************/
 void make_player_1_obj(void)
 {
-	WORD ltype;
+	uint16 ltype;
 
 	ltype=(gstate==GS_GAMEOVER && p1_char==FT_SK)?CHAR_FATAL1:CHAR_NORMAL;
 
@@ -364,9 +359,9 @@ void make_player_1_obj(void)
 ******************************************************************************/
 void make_player_2_obj(void)
 {
-	LONG *compptr;
+	uint32 *compptr;
 
-	WORD ltype;
+	uint16 ltype;
 
 	ltype=(gstate==GS_GAMEOVER && p1_char==FT_SK)?CHAR_FATAL1:CHAR_NORMAL;
 
@@ -414,7 +409,7 @@ void make_player_2_obj(void)
 }
 
 /******************************************************************************
- Function: OBJECT *make_player_obj(WORD pchar,WORD f_shad,WORD player,void *heap,void *mram)
+ Function: OBJECT *make_player_obj(uint16 pchar,uint16 f_shad,uint16 player,void *heap,void *mram)
 
  By: David Schwartz
 
@@ -430,12 +425,12 @@ void make_player_2_obj(void)
 
  Description:	create a player object
 ******************************************************************************/
-OBJECT *make_player_obj(WORD pchar,WORD f_shad,WORD player,void *heap,void *mram)
+OBJECT *make_player_obj(uint16 pchar,uint16 f_shad,uint16 player,void *heap,void *mram)
 {
-	WORD obj_flags=0;
+	uint16 obj_flags=0;
 	OBJECT *obj;
 	ADDRESS *animframe;
-	WORD palflag;
+	uint16 palflag;
 
 	palflag=(player==0) ? PFLAG_FIGHTER:(PFLAG_FIGHTER|PFLAG_FIGHTER2);
 
@@ -524,7 +519,7 @@ void ochar_bank_bit(OBJECT *pa8)
 }
 
 /******************************************************************************
- Function: void *get_char_ani(WORD tableindex,short animnum)
+ Function: void *get_char_ani(uint16 tableindex,short animnum)
 
  By: David Schwartz
 
@@ -540,7 +535,7 @@ void ochar_bank_bit(OBJECT *pa8)
 
  Description:	finds the first frame to display of a character
 ******************************************************************************/
-void *get_char_ani(WORD tableindex,short animnum)
+void *get_char_ani(uint16 tableindex,short animnum)
 {
 	ADDRESS *animtab;
 
@@ -632,7 +627,7 @@ void player_normpal(void)
 ******************************************************************************/
 void stance_setup(void)
 {
-static BYTE stance_speeds[] = {
+static uint8 stance_speeds[] = {
 	6,   					// 0 - kano
 	6,						// 1 - sonya
 	6,						// 2 - jax
@@ -691,7 +686,7 @@ static BYTE stance_speeds[] = {
 }
 
 /******************************************************************************
- Function: LONG get_walk_info_f(void);
+ Function: uint32 get_walk_info_f(void);
 
  By: David Schwartz
 
@@ -706,7 +701,7 @@ static BYTE stance_speeds[] = {
 
  Description:	returns the walk forward info
 ******************************************************************************/
-LONG get_walk_info_f(void)
+uint32 get_walk_info_f(void)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -732,15 +727,15 @@ LONG get_walk_info_f(void)
 		{3,SCX(0x5000)}		// 17 - noob saibot
 	};
 
-	(LONG)current_proc->a0=walk_forward_info[obj->ochar][0];
+	(uint32)current_proc->a0=walk_forward_info[obj->ochar][0];
 
-	(long)current_proc->a1=(obj->oflags & M_FLIPH) ? -((long)(walk_forward_info[obj->ochar][1]<<4)):((long)(walk_forward_info[obj->ochar][1]<<4));
+	(sint32)current_proc->a1=(obj->oflags & M_FLIPH) ? -((sint32)(walk_forward_info[obj->ochar][1]<<4)):((sint32)(walk_forward_info[obj->ochar][1]<<4));
 
-	return((LONG)current_proc->a2=ANIM_WALKF);
+	return((uint32)current_proc->a2=ANIM_WALKF);
 }
 
 /******************************************************************************
- Function: LONG get_walk_info_b(void);
+ Function: uint32 get_walk_info_b(void);
 
  By: David Schwartz
 
@@ -755,7 +750,7 @@ LONG get_walk_info_f(void)
 
  Description:	returns the walk backward info
 ******************************************************************************/
-LONG get_walk_info_b(void)
+uint32 get_walk_info_b(void)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -781,11 +776,11 @@ LONG get_walk_info_b(void)
 		{4,SCX(0x4000)}		// 17 - noob saibot
 	};
 
-	(LONG)current_proc->a0=walk_backward_info[obj->ochar][0];
+	(uint32)current_proc->a0=walk_backward_info[obj->ochar][0];
 
-	(long)current_proc->a1=(obj->oflags & M_FLIPH) ? ((long)(walk_backward_info[obj->ochar][1]<<4)):-((long)(walk_backward_info[obj->ochar][1]<<4));
+	(sint32)current_proc->a1=(obj->oflags & M_FLIPH) ? ((sint32)(walk_backward_info[obj->ochar][1]<<4)):-((sint32)(walk_backward_info[obj->ochar][1]<<4));
 
-	return((LONG)current_proc->a2=ANIM_WALKB);
+	return((uint32)current_proc->a2=ANIM_WALKB);
 }
 
 void *ochar_froze_pals[] =
@@ -835,7 +830,7 @@ void player_froze_pal(void)
 }
 
 /******************************************************************************
- Function: WORD q_nice_pal(void)
+ Function: uint16 q_nice_pal(void)
 
  By: David Schwartz
 
@@ -848,7 +843,7 @@ void player_froze_pal(void)
 
  Description:	determine if both guys are same, if so then use ugly palette
 ******************************************************************************/
-WORD q_nice_pal(void)
+uint16 q_nice_pal(void)
 {
 	if (current_proc->pa8==p1_obj)
 	{
@@ -960,7 +955,7 @@ void shock_init(void)
 ******************************************************************************/
 void shock_check(void)
 {
-	WORD temp;
+	uint16 temp;
 	if ((temp=(current_proc->pdata.p_store1-1))==0)
 	{
 		current_proc->pdata.p_anirate=3;		// only show this for 2 ticks
@@ -973,7 +968,7 @@ void shock_check(void)
 		player_swpal_a0_image(ROBSHKB_P);
 		((ADDRESS *)(current_proc->pa9))-=3;		// counter 2 lines ahead
 
-		temp=(WORD)randu(4);
+		temp=(uint16)randu(4);
 	}
 
 	current_proc->pdata.p_store1=temp;

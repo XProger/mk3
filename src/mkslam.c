@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkobj.h"
@@ -76,7 +71,7 @@ JUMPTBL body_slam_jumps[] =
 };
 
 
-WORD ochar_slam_damage[] =
+uint16 ochar_slam_damage[] =
 {
 	0x18,	// 0 - kano
 	0x18,
@@ -660,7 +655,7 @@ void jax_slam(void)
 
 	throw_voice();
 
-	while (TRUE)
+	while (1)
 	{
 		do
 		{
@@ -717,7 +712,7 @@ void jax_slam(void)
 }
 
 /******************************************************************************
- Function: void jax_multi_slam_pose(WORD offset)
+ Function: void jax_multi_slam_pose(uint16 offset)
 
  By: David Schwartz
 
@@ -729,7 +724,7 @@ void jax_slam(void)
 
  Description:	mutli slam pose for jax
 ******************************************************************************/
-void jax_multi_slam_pose(WORD offset)
+void jax_multi_slam_pose(uint16 offset)
 {
 
 	current_proc->a11=get_his_char_ani(ANIM_TABLE1,ANIM_FB_JAX);	// a11 - his ani (flipped by me)
@@ -750,7 +745,7 @@ void jax_multi_slam_pose(WORD offset)
 }
 
 /******************************************************************************
- Function: void jax_slam_sleep(WORD sleep)
+ Function: void jax_slam_sleep(uint16 sleep)
 
  By: David Schwartz
 
@@ -762,7 +757,7 @@ void jax_multi_slam_pose(WORD offset)
 
  Description:	sleep and check still pressing hi punch (only)
 ******************************************************************************/
-void jax_slam_sleep(WORD sleep)
+void jax_slam_sleep(uint16 sleep)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -781,7 +776,7 @@ void jax_slam_sleep(WORD sleep)
 }
 
 /******************************************************************************
- Function: inline WORD read_lp_tick_state(OBJECT *obj)
+ Function: inline uint16 read_lp_tick_state(OBJECT *obj)
 
  By: David Schwartz
 
@@ -793,9 +788,9 @@ void jax_slam_sleep(WORD sleep)
 
  Description:	reads last lp tick state
 ******************************************************************************/
-WORD read_lp_tick_state(OBJECT *obj)
+uint16 read_lp_tick_state(OBJECT *obj)
 {
-	WORD result;
+	uint16 result;
 
 	result=(obj->oid==PID_P1)? l_lp[PLAYER1_TYPE]: l_lp[PLAYER2_TYPE];
 	return(result);
@@ -901,7 +896,7 @@ void thrown_by_lia(void)
 }
 
 /******************************************************************************
- Function: void comman_slam(WORD damage)
+ Function: void comman_slam(uint16 damage)
 
  By: David Schwartz
 
@@ -929,7 +924,7 @@ void ground_slammed_init(void)
 }
 
 /******************************************************************************
- Function: void comman_slam(WORD damage)
+ Function: void comman_slam(uint16 damage)
 
  By: David Schwartz
 
@@ -941,7 +936,7 @@ void ground_slammed_init(void)
 
  Description:	common slam routine for all
 ******************************************************************************/
-void common_slam(WORD damage)
+void common_slam(uint16 damage)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -1424,7 +1419,7 @@ void xfer_to_thrown(FUNC routine)
 }
 
 /******************************************************************************
- Function: void xfer_him_to_flipped_pause(WORD actnum)
+ Function: void xfer_him_to_flipped_pause(uint16 actnum)
 
  By: David Schwartz
 
@@ -1436,7 +1431,7 @@ void xfer_to_thrown(FUNC routine)
 
  Description:	setup my action and xfer other player to flipped pause
 ******************************************************************************/
-void xfer_him_to_flipped_pause(WORD actnum)
+void xfer_him_to_flipped_pause(uint16 actnum)
 {
 	current_proc->pdata.p_action=actnum;				// define my action
 
@@ -1474,7 +1469,7 @@ void flipped_pause(void)
 }
 
 /******************************************************************************
- Function: void grab_animation(WORD sleeptime)
+ Function: void grab_animation(uint16 sleeptime)
 
  By: David Schwartz
 
@@ -1486,7 +1481,7 @@ void flipped_pause(void)
 
  Description:	grab an animation
 ******************************************************************************/
-void grab_animation(WORD sleeptime)
+void grab_animation(uint16 sleeptime)
 {
 	get_char_ani(ANIM_TABLE1,ANIM_THROW);
 	mframew(sleeptime);
@@ -1507,7 +1502,7 @@ void grab_animation(WORD sleeptime)
 
  Description:	init for a body slam
 ******************************************************************************/
-WORD ochar_slammed_anis[]=
+uint16 ochar_slammed_anis[]=
 {
 	ANIM_FB_KANO,			// 0x26
 	ANIM_FB_SONYA,
@@ -1577,7 +1572,7 @@ void body_slam_init(OBJECT *obj)
 
  Description:	init for an airslam
 ******************************************************************************/
-void air_slam_init(OBJECT *obj,WORD aninum_thrower,WORD aninum_throwee)
+void air_slam_init(OBJECT *obj,uint16 aninum_thrower,uint16 aninum_throwee)
 {
 	ADDRESS animframe;
 

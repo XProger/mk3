@@ -6,7 +6,7 @@
     */
     /*----------------------------------------------------------------*/
 
-#include "stdstuff.h"
+#include "system.h"
 
 #include "wessarc.h"
 #include "wessapi.h"
@@ -54,7 +54,7 @@ static void err(int code) {
     }
 }
 
-static void zeroset(char *pdest, unsigned long size)
+static void zeroset(char *pdest, uint32 size)
 {
     while(size--) *pdest++ = 0;
 }
@@ -267,8 +267,8 @@ int conditional_read(int    readflag,
         #if _ALIGN4_ == 1
             //force align to word boundary because previous
             //pmem adjust may wind up with odd address
-            *ptrtomem += (unsigned int)*ptrtomem & 1;
-            *ptrtomem += (unsigned int)*ptrtomem & 2;
+            *ptrtomem += (uint32)*ptrtomem & 1;
+            *ptrtomem += (uint32)*ptrtomem & 2;
         #endif
 
     } else {
@@ -295,7 +295,7 @@ int wess_load_module (char *wmd_filename,
     char max_tracks_inseq,max_voices_intrk,max_substack_intrk;
     char *pdest;
     char *pmem;
-    unsigned long patfpos,trkinfosize;
+    uint32 patfpos,trkinfosize;
     mem_limit = memory_allowance;
 
     if(module_loaded)
@@ -436,8 +436,8 @@ int wess_load_module (char *wmd_filename,
     #if _ALIGN4_ == 1
         //force align to word boundary because previous pmem adjust
         //may wind up with odd address
-        pmem += (unsigned int)pmem & 1;
-        pmem += (unsigned int)pmem & 2;
+        pmem += (uint32)pmem & 1;
+        pmem += (uint32)pmem & 2;
     #endif
 
     pdest = pm_stat->pmaster_volume;
@@ -716,7 +716,7 @@ int wess_load_module (char *wmd_filename,
             {
 
                 trkinfosize += sizeof(*pm_stat->pmod_info->pseq_info->ptrk_info) +
-                        (scratch_trk_hdr.labellist_count*sizeof(long)) +
+                        (scratch_trk_hdr.labellist_count*sizeof(sint32)) +
                         scratch_trk_hdr.data_size;
                 #if _ALIGN4_ == 1
                     //force align to word boundary because previous size adjust
@@ -745,7 +745,7 @@ int wess_load_module (char *wmd_filename,
             }
 
             if(module_os_seek(fp_wmd_file,
-                   (scratch_trk_hdr.labellist_count*sizeof(long)) +
+                   (scratch_trk_hdr.labellist_count*sizeof(sint32)) +
                    scratch_trk_hdr.data_size,
                    SEEK_CUR))
             {
@@ -810,8 +810,8 @@ int wess_load_module (char *wmd_filename,
         #if _ALIGN4_ == 1
             //force align to word boundary because previous pmem adjust
             //may wind up with odd address
-            pmem += (unsigned int)pmem & 1;
-            pmem += (unsigned int)pmem & 2;
+            pmem += (uint32)pmem & 1;
+            pmem += (uint32)pmem & 2;
         #endif
 
 
@@ -821,8 +821,8 @@ int wess_load_module (char *wmd_filename,
         #if _ALIGN4_ == 1
             //force align to word boundary because previous pmem adjust
             //may wind up with odd address
-            pmem += (unsigned int)pmem & 1;
-            pmem += (unsigned int)pmem & 2;
+            pmem += (uint32)pmem & 1;
+            pmem += (uint32)pmem & 2;
         #endif
 
 
@@ -832,8 +832,8 @@ int wess_load_module (char *wmd_filename,
         #if _ALIGN4_ == 1
             //force align to word boundary because previous pmem adjust
             //may wind up with odd address
-            pmem += (unsigned int)pmem & 1;
-            pmem += (unsigned int)pmem & 2;
+            pmem += (uint32)pmem & 1;
+            pmem += (uint32)pmem & 2;
         #endif
 
         while(j--)
@@ -856,10 +856,10 @@ int wess_load_module (char *wmd_filename,
     for(i=0;i<pm_stat->pmod_info->mod_hdr.trk_work_areas;i++)
     {
         (pm_stat->ptrkstattbl+i)->refindx = i;
-        (pm_stat->ptrkstattbl+i)->psubstack = (unsigned long *)pmem;
+        (pm_stat->ptrkstattbl+i)->psubstack = (uint32 *)pmem;
         /* (pm_stat->ptrkstattbl+i)->psp is set when sequence is triggered */
-        pmem += sizeof(long) * pm_stat->max_substack_pertrk;
-        (pm_stat->ptrkstattbl+i)->pstackend = (unsigned long *)pmem;
+        pmem += sizeof(sint32) * pm_stat->max_substack_pertrk;
+        (pm_stat->ptrkstattbl+i)->pstackend = (uint32 *)pmem;
     }
 
     /* load the drivers here */
@@ -889,8 +889,8 @@ int wess_load_module (char *wmd_filename,
     #if _ALIGN4_ == 1
         //force align to word boundary because previous pmem adjust
         //may wind up with odd address
-        pmem += (unsigned int)pmem & 1;
-        pmem += (unsigned int)pmem & 2;
+        pmem += (uint32)pmem & 1;
+        pmem += (uint32)pmem & 2;
     #endif
     wmd_end = pmem;
     module_loaded = 1;
@@ -1007,7 +1007,7 @@ void assigntrackstat(track_status *ptk_stat, track_data *ptk_info)
     */
     /*------------------------------------------------------------------*/
 
-extern BYTE lcd_buf[512 * 1024];
+extern uint8 lcd_buf[512 * 1024];
 
 extern patches_header *lcd_ppat_data_patches;//L800758F8
 extern patchmaps_header *lcd_ppat_data_patchmaps;//L800758FC

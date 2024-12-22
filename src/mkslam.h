@@ -28,13 +28,13 @@
 void do_air_slam(void);
 void do_body_slam(void);
 
-void common_slam(WORD);
-void xfer_him_to_flipped_pause(WORD);
+void common_slam(uint16);
+void xfer_him_to_flipped_pause(uint16);
 void flipped_pause(void);
 void xfer_to_thrown(FUNC);
-void grab_animation(WORD);
+void grab_animation(uint16);
 void body_slam_init(OBJECT *);
-void air_slam_init(OBJECT *,WORD,WORD);
+void air_slam_init(OBJECT *,uint16,uint16);
 void stick_him_with_me(OBJECT *);
 
 void smoke_air_slam(void);
@@ -59,9 +59,9 @@ void lao_slam(void);
 #define thrown_by_lao thrown_by_lia 
 
 void jax_slam(void);
-void jax_multi_slam_pose(WORD);
-void jax_slam_sleep(WORD);
-WORD read_lp_tick_state(OBJECT *);
+void jax_multi_slam_pose(uint16);
+void jax_slam_sleep(uint16);
+uint16 read_lp_tick_state(OBJECT *);
 void thrown_by_jax(void);
 
 void indian_slam(void);

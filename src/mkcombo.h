@@ -41,12 +41,12 @@
 #define M_LAST_OPTION	LAST_OPTION
 
 typedef struct combohdr {
-	WORD	c_time;
-	WORD	c_attack;		// attack animation
-	WORD 	c_speed;		// anim speed, button #
-	WORD	c_retr;			// retract ani: [offset,p#]
-	WORD	c_stk;			// strike offset
-	WORD	c_pad;			// padding for alignment
+	uint16	c_time;
+	uint16	c_attack;		// attack animation
+	uint16 	c_speed;		// anim speed, button #
+	uint16	c_retr;			// retract ani: [offset,p#]
+	uint16	c_stk;			// strike offset
+	uint16	c_pad;			// padding for alignment
 	JUMPTBL c_next;			// success ptr to next combo table entry
 } COMBO;
 
@@ -83,17 +83,17 @@ typedef struct combohdr {
  */
 void do_knee(void);
 void do_elbow(void);
-void knee_elbow_blocked(WORD pa0);
+void knee_elbow_blocked(uint16 pa0);
 
 void process_combo_table(COMBO *);
-WORD combo_scan_a11(COMBO **ctbl);
-void a9_combo_ani(WORD);
+uint16 combo_scan_a11(COMBO **ctbl);
+void a9_combo_ani(uint16);
 void clear_combo_butn(void);
-WORD check_axe_up_combo(void);
-WORD combo_is_stick_away(void);
-WORD combo_is_stick_down(void);
-WORD combo_is_stick_toward(void);
-WORD set_his_half_damage(void);
+uint16 check_axe_up_combo(void);
+uint16 combo_is_stick_away(void);
+uint16 combo_is_stick_down(void);
+uint16 combo_is_stick_toward(void);
+uint16 set_his_half_damage(void);
 
 /* combo tables externs (mkscombo.s) */
 extern COMBO ct_kano_elbow2[];

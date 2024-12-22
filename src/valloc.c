@@ -10,11 +10,6 @@
 
 /*** C Include files ***/
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "valloc.h"
@@ -27,7 +22,7 @@ static short dyn_page_count;
 static short dyn_start_page;				// round robin variable, used to start search on different page each call (speed opt)
 
 /******************************************************************************
- Function: WORD valloc_init(WORD *free_mem)
+ Function: uint16 valloc_init(uint16 *free_mem)
 
  By: David Schwartz
 
@@ -44,7 +39,7 @@ static short dyn_start_page;				// round robin variable, used to start search on
  must be at the upper left hand corner of a valid tpage.  If not unpredictable results
  will happen when you use the various valloc/vfree functions
 ******************************************************************************/
-WORD valloc_init(WORD *free_mem)
+uint16 valloc_init(uint16 *free_mem)
 {
 	short i,j,k;
 
@@ -92,7 +87,7 @@ WORD valloc_init(WORD *free_mem)
 }
 
 /******************************************************************************
- Function: WORD valloc_rect(WORD width,WORD height,WORD *x_off,WORD *y_off)
+ Function: uint16 valloc_rect(uint16 width,uint16 height,uint16 *x_off,uint16 *y_off)
 
  By: David Schwartz
 
@@ -107,7 +102,7 @@ WORD valloc_init(WORD *free_mem)
 
  Description:
 ******************************************************************************/
-WORD valloc_rect(WORD width,WORD height,WORD *x_off,WORD *y_off)
+uint16 valloc_rect(uint16 width,uint16 height,uint16 *x_off,uint16 *y_off)
 {
 	short i;
 	short page=-1;
@@ -141,7 +136,7 @@ WORD valloc_rect(WORD width,WORD height,WORD *x_off,WORD *y_off)
 }
 
 /******************************************************************************
- Function: short vscan_page(VPAGEINFO *vptr,WORD width,WORD height,WORD *x_off,WORD *y_off)
+ Function: short vscan_page(VPAGEINFO *vptr,uint16 width,uint16 height,uint16 *x_off,uint16 *y_off)
 
  By: David Schwartz
 
@@ -157,7 +152,7 @@ WORD valloc_rect(WORD width,WORD height,WORD *x_off,WORD *y_off)
 
  Description: 	scan an entire page to see if the requested block will fit
 ******************************************************************************/
-short vscan_page(VPAGEINFO *vpptr,WORD width,WORD height,WORD *x_off,WORD *y_off)
+short vscan_page(VPAGEINFO *vpptr,uint16 width,uint16 height,uint16 *x_off,uint16 *y_off)
 {
 	short xcount;
 	short xstart,ystart;
@@ -210,7 +205,7 @@ short vscan_page(VPAGEINFO *vpptr,WORD width,WORD height,WORD *x_off,WORD *y_off
 }
 
 /******************************************************************************
- Function: short vsearch_rect(VMEMINFO *vmptr,WORD width,WORD height);
+ Function: short vsearch_rect(VMEMINFO *vmptr,uint16 width,uint16 height);
 
  By: David Schwartz
 
@@ -227,9 +222,9 @@ short vscan_page(VPAGEINFO *vpptr,WORD width,WORD height,WORD *x_off,WORD *y_off
 				of where a block was used.  This will allow us to skip that amount of searches
 				since that rectangle is invalid.
 ******************************************************************************/
-short vsearch_rect(VMEMINFO *vmptr,WORD width,WORD height)
+short vsearch_rect(VMEMINFO *vmptr,uint16 width,uint16 height)
 {
-	WORD i,j;
+	uint16 i,j;
 
 	for (j=0;j<height;j++)
 	{
@@ -244,7 +239,7 @@ short vsearch_rect(VMEMINFO *vmptr,WORD width,WORD height)
 }
 
 /******************************************************************************
- Function: void vmark_rect(VMEMINFO *vmptr,WORD width,WORD height);
+ Function: void vmark_rect(VMEMINFO *vmptr,uint16 width,uint16 height);
 
  By: David Schwartz
 
@@ -259,13 +254,15 @@ short vsearch_rect(VMEMINFO *vmptr,WORD width,WORD height)
  Description: 	This routine marks memory to indicate that it is in use.  It marks
 			    the memory by supplying the xy dim of the allocated block
 ******************************************************************************/
-void vmark_rect(VMEMINFO *vmptr,WORD width,WORD height)
+void vmark_rect(VMEMINFO *vmptr,uint16 width,uint16 height)
 {
-	short i,j;
+	sint32 i,j;
 	VMEMINFO mark;
 
-	mark.u.v_x=width;				// set mark info
-	mark.u.v_y=height;
+    ASSERT(width <= 255 && height <= 255);
+
+	mark.u.v_x=(uint8)width;				// set mark info
+	mark.u.v_y=(uint8)height;
 
 	/* mark memory */
 	for (j=0;j<height;j++)
@@ -280,7 +277,7 @@ void vmark_rect(VMEMINFO *vmptr,WORD width,WORD height)
 }
 
 /******************************************************************************
- Function: WORD vfree_rect(WORD tpage,WORD x_off,WORD y_off)
+ Function: uint16 vfree_rect(uint16 tpage,uint16 x_off,uint16 y_off)
 
  By: David Schwartz
 
@@ -298,7 +295,7 @@ void vmark_rect(VMEMINFO *vmptr,WORD width,WORD height)
 				and x & y offsets, the routine will retrieve clear the marker area in
 				vram_memory.
 ******************************************************************************/
-WORD vfree_rect(WORD tpage,WORD x_off,WORD y_off)
+uint16 vfree_rect(uint16 tpage,uint16 x_off,uint16 y_off)
 {
 	short xs,ys;
 	short i,j;
@@ -353,7 +350,7 @@ WORD vfree_rect(WORD tpage,WORD x_off,WORD y_off)
 
 #if VRAM_DEBUG
 /******************************************************************************
- Function: void vram_debug(WORD error)
+ Function: void vram_debug(uint16 error)
 
  By: David Schwartz
 
@@ -365,7 +362,7 @@ WORD vfree_rect(WORD tpage,WORD x_off,WORD y_off)
 
  Description: 	debug error messages
 ******************************************************************************/
-void vram_debug(WORD error)
+void vram_debug(uint16 error)
 {
 	volatile short wait;
 
@@ -401,7 +398,7 @@ void vram_debug(WORD error)
  *********************************************************************/
 
 /******************************************************************************
- Function: void init_vram_cache(WORD *vmem_list)
+ Function: void init_vram_cache(uint16 *vmem_list)
 
  By: David Schwartz
 
@@ -413,7 +410,7 @@ void vram_debug(WORD error)
 
  Description: 	resets vram cache manager & inits memory manager
 ******************************************************************************/
-void init_vram_cache(WORD *vmem_list)
+void init_vram_cache(uint16 *vmem_list)
 {
 	int i;
 
@@ -427,7 +424,7 @@ void init_vram_cache(WORD *vmem_list)
 }
 
 /******************************************************************************
- Function: WORD alloc_vram_mem(void *img,OHEADER *tinfo)
+ Function: uint16 alloc_vram_mem(void *img,OHEADER *tinfo)
 
  By: David Schwartz
 
@@ -453,13 +450,13 @@ void init_vram_cache(WORD *vmem_list)
 
 NOTE: if there is not enough cache entries, function will TRAP!
 ******************************************************************************/
-WORD alloc_vram_mem(void *img,OHEADER *tinfo,WORD ventry)
+uint16 alloc_vram_mem(void *img,OHEADER *tinfo,uint16 ventry)
 {
-	WORD i=0;
-	WORD vx,vy;
+	uint16 i=0;
+	uint16 vx,vy;
 	ADDRESS *vptr;
 	VRAMMEM *vmem;
-	WORD vfind=VCACHE_FAILED;			// find first available vmem, in case img not already loaded
+	uint16 vfind=VCACHE_FAILED;			// find first available vmem, in case img not already loaded
 
 	while (i<MAX_VRAMMEM)
 	{
@@ -522,7 +519,7 @@ WORD alloc_vram_mem(void *img,OHEADER *tinfo,WORD ventry)
 /*************************************************
 	COMPRESSION CODE
 *************************************************/
-		vptr=(ADDRESS *)uncompress_image((BYTE *)(img));
+		vptr=(ADDRESS *)uncompress_image((uint8 *)(img));
 /*************************************************
 	COMPRESSION CODE
 *************************************************/
@@ -535,7 +532,7 @@ WORD alloc_vram_mem(void *img,OHEADER *tinfo,WORD ventry)
 }
 
 /******************************************************************************
- Function: void dealloc_vram_mem(WORD vcache_entry)
+ Function: void dealloc_vram_mem(uint16 vcache_entry)
 
  By: David Schwartz
 
@@ -549,7 +546,7 @@ WORD alloc_vram_mem(void *img,OHEADER *tinfo,WORD ventry)
 				if cnt goes to zero, unallocates block if not
 				perm
 ******************************************************************************/
-void dealloc_vram_mem(WORD vcache_entry)
+void dealloc_vram_mem(uint16 vcache_entry)
 {
 	VRAMMEM *vmem;
 	OHEADER *vhead;
@@ -624,7 +621,7 @@ void flush_vram_mem(void)
 }
 
 /******************************************************************************
- Function: WORD alloc_vram_perm(OIMGTBL *permimg,void *heapptr,WORD vx,WORD vy)
+ Function: uint16 alloc_vram_perm(OIMGTBL *permimg,void *heapptr,uint16 vx,uint16 vy)
 
  By: David Schwartz
 
@@ -642,7 +639,7 @@ void flush_vram_mem(void)
 
 NOTE: if there is not enough cache entries, function will TRAP!
 ******************************************************************************/
-WORD alloc_vram_perm(OIMGTBL *permimg,void *heapptr,WORD vx,WORD vy)
+uint16 alloc_vram_perm(OIMGTBL *permimg,void *heapptr,uint16 vx,uint16 vy)
 {
 	short i=0;
 	VRAMMEM *vmem;
@@ -660,7 +657,7 @@ WORD alloc_vram_perm(OIMGTBL *permimg,void *heapptr,WORD vx,WORD vy)
 			vmem->v_cnt=VRAM_PERM;					// set entry as permanent
 
 			/* setup header info */
-			(ADDRESS *)(vmem->v_imgptr)=frame=(ADDRESS *)COMPUTE_ADDR(heapptr,(LONG)(permimg->isagptr));		// get img ptr
+			(ADDRESS *)(vmem->v_imgptr)=frame=(ADDRESS *)COMPUTE_ADDR(heapptr,(uint32)(permimg->isagptr));		// get img ptr
 			vtinfo->t_width=permimg->size.u.xpos;				   // set width of image
 			vtinfo->t_height=permimg->size.u.ypos;				   // set height of image
 			vtinfo->t_xoffset=(vx%128)*2;						   // set x offset within tpage
@@ -706,7 +703,7 @@ void alloc_vram_perm_bg_list(ADDRESS *bglist,void *heap)
 }
 
 /******************************************************************************
- Function: WORD alloc_vram_perm_bg(OIMGTBL *permimg,void *heapptr)
+ Function: uint16 alloc_vram_perm_bg(OIMGTBL *permimg,void *heapptr)
 
  By: David Schwartz
 
@@ -742,7 +739,7 @@ void alloc_vram_perm_bg_list(ADDRESS *bglist,void *heap)
 
 NOTE: if there is not enough cache entries, function will TRAP!
 ******************************************************************************/
-WORD alloc_vram_perm_bg(OIMGTBL *permimg,void *heapptr)
+uint16 alloc_vram_perm_bg(OIMGTBL *permimg,void *heapptr)
 {
 	short i=0;
 	VRAMMEM *vmem;
@@ -760,7 +757,7 @@ WORD alloc_vram_perm_bg(OIMGTBL *permimg,void *heapptr)
 			vmem->v_cnt=VRAM_PERM;					// set entry as permanent
 
 			/* setup header info */
-			(ADDRESS *)(vmem->v_imgptr)=(ADDRESS *)bghead=(ADDRESS *)COMPUTE_ADDR(heapptr,(LONG)(permimg->isagptr));
+			(ADDRESS *)(vmem->v_imgptr)=(ADDRESS *)bghead=(ADDRESS *)COMPUTE_ADDR(heapptr,(uint32)(permimg->isagptr));
 			vtinfo->t_width=permimg->size.u.xpos;				   // set width of image
 			vtinfo->t_height=permimg->size.u.ypos;				   // set height of image
 

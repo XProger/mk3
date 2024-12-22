@@ -133,7 +133,6 @@
     <ClInclude Include="mkscore.h" />
     <ClInclude Include="mksel.h" />
     <ClInclude Include="mkslam.h" />
-    <ClInclude Include="mksony.h" />
     <ClInclude Include="mksound.h" />
     <ClInclude Include="mkstat.h" />
     <ClInclude Include="mktext.h" />
@@ -148,7 +147,6 @@
     <ClInclude Include="psxspu.h" />
     <ClInclude Include="seqload.h" />
     <ClInclude Include="sndlst.h" />
-    <ClInclude Include="stdstuff.h" />
     <ClInclude Include="system.h" />
     <ClInclude Include="valloc.h" />
     <ClInclude Include="wessapi.h" />

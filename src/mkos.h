@@ -42,33 +42,33 @@
 #define PC_INIT_DONE		0x0015				// initials done
 /* Process strorage */
 typedef struct ps_data {
-	WORD *p_joyport;				/* points to joystick switch port location */
+	uint16 *p_joyport;				/* points to joystick switch port location */
 	struct object *p_otherguy;				/* ptr to other guys object */
 	struct process *p_otherproc;		/* other guys process */
 	OBJECT *p_slave;				/* slave object */
 	ADDRESS *p_anitab;					/* current animation table */
-	ADDRESS p_store1;					/* long storage #1 */
-	ADDRESS p_store2;					/* long storage #2 */
-	ADDRESS p_store3;					/* long storage #3 */
-	ADDRESS p_store4;					/* long storage #4 */
-	ADDRESS p_store5;					/* long storage #5 */
-	ADDRESS p_store6;					/* long storage #6 */
-	ADDRESS p_store7;					/* long storage #7 */
-	ADDRESS p_store8;					/* long storage #8 */
-	LONG p_dronevar1;					/* drone variable 1 */
-	WORD p_otheract;				/* drone info: other dudes last action */
-	WORD p_anirate;					/* animation speed */
-	WORD p_anicount;				/* animation count */
-	WORD p_action;					/* current action */
+	ADDRESS p_store1;					/* sint32 storage #1 */
+	ADDRESS p_store2;					/* sint32 storage #2 */
+	ADDRESS p_store3;					/* sint32 storage #3 */
+	ADDRESS p_store4;					/* sint32 storage #4 */
+	ADDRESS p_store5;					/* sint32 storage #5 */
+	ADDRESS p_store6;					/* sint32 storage #6 */
+	ADDRESS p_store7;					/* sint32 storage #7 */
+	ADDRESS p_store8;					/* sint32 storage #8 */
+	uint32 p_dronevar1;					/* drone variable 1 */
+	uint16 p_otheract;				/* drone info: other dudes last action */
+	uint16 p_anirate;					/* animation speed */
+	uint16 p_anicount;				/* animation count */
+	uint16 p_action;					/* current action */
 	short p_ganiy;					/* grounded animation point y */
-	WORD p_flags;					/* more flags */
-	WORD p_downcount;				/* # of ticks i have been ducking */
-	WORD p_stk;							/* strike table i am using */
-	WORD p_hitby;						/* i was "hit by" this last */
-	WORD p_damage;					// (16) - damage (for combo message)
-	WORD p_power;					// (8)  - power (for invincibilities)
-	WORD p_block;					// (8)  - block count
-	WORD p_hit;						// (8)  - hit count
+	uint16 p_flags;					/* more flags */
+	uint16 p_downcount;				/* # of ticks i have been ducking */
+	uint16 p_stk;							/* strike table i am using */
+	uint16 p_hitby;						/* i was "hit by" this last */
+	uint16 p_damage;					// (16) - damage (for combo message)
+	uint16 p_power;					// (8)  - power (for invincibilities)
+	uint16 p_block;					// (8)  - block count
+	uint16 p_hit;						// (8)  - hit count
 } PDATA;
 
 /* Process Structure */
@@ -80,10 +80,10 @@ typedef struct process {
 	ADDRESS StackTop[2];			// Top of Stack with pad
 
 	PDATA pdata;					/* process data */
-	WORD procid;					/* process ID */
-	WORD ptime;						/* sleep timer */
-	WORD joyindex;					/* joy jump table index */
-	WORD p_comp_flag;				/* used in place of looking if a process is at a code point */
+	uint16 procid;					/* process ID */
+	uint16 ptime;						/* sleep timer */
+	uint16 joyindex;					/* joy jump table index */
+	uint16 p_comp_flag;				/* used in place of looking if a process is at a code point */
 
 	struct object *pa8;				/* ptr to object */
 	void *pa9;						/* ptr to animation table */
@@ -114,25 +114,25 @@ __EXTERN__ PROCESS *free_head;				/* ptr to head of available process list */
 __EXTERN__ PROCESS *current_proc;			/* ptr to the ptr of the current process */
 __EXTERN__ PROCESS process_ram[NUM_PROCESS];	/* memory allocation for all processes */
 __EXTERN__ CONTEXT_PSX main_context;			/* storage for main context switcher */
-__EXTERN__ volatile WORD irq_timer;						/* irq timer */
-__EXTERN__ volatile WORD tick;							/* game clock tick counter */
+__EXTERN__ volatile uint16 irq_timer;						/* irq timer */
+__EXTERN__ volatile uint16 tick;							/* game clock tick counter */
 
 #if MK_EJBBUG
-__EXTERN__ WORD pcount;
-__EXTERN__ WORD pmax;
+__EXTERN__ uint16 pcount;
+__EXTERN__ uint16 pmax;
 #endif
 
 /*
  *	PROTOTYPES
  */
 void process_initialize(void);
-PROCESS *process_create(WORD,void (*func)(void));
+PROCESS *process_create(uint16,void (*func)(void));
 void process_kill(PROCESS *);
-void process_kill_class(WORD,WORD);
-PROCESS *process_exist(WORD,WORD);
+void process_kill_class(uint16,uint16);
+PROCESS *process_exist(uint16,uint16);
 void process_suicide(void);
 void process_dispatch(void);
-void process_sleep(WORD);
+void process_sleep(uint16);
 void timer_interrupt(void);
 
 // in context.asm  note the "int" return types.  This hopefully wil flag the MSVC compiler that EAX is trashed

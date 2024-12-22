@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -34,7 +29,7 @@
 #include "mkcanned.h"
 #include "mksound.h"
 
-WORD bt_null[] =
+uint16 bt_null[] =
 {
 	JI_JOY_IGNORE,			// 0
 	JI_JOY_IGNORE,			// 1
@@ -48,7 +43,7 @@ WORD bt_null[] =
 	JI_JOY_IGNORE			// 9
 };
 
-WORD bt_angle_jump[] =
+uint16 bt_angle_jump[] =
 {
 	JI_JOY_FLIP_PUNCH,		// 0
 	JI_JOY_FLIP_PUNCH,		// 1
@@ -62,7 +57,7 @@ WORD bt_angle_jump[] =
 	JI_JOY_IGNORE			// 9
 };
 
-WORD bt_duck[] =
+uint16 bt_duck[] =
 {
 	JI_JOY_UPPERCUT,		// 0
 	JI_JOY_DUCK_PUNCH,		// 1
@@ -76,7 +71,7 @@ WORD bt_duck[] =
 	JI_JOY_IGNORE			// 9
 };
 
-WORD bt_stance[] =
+uint16 bt_stance[] =
 {
 	JI_JOY_HI_PUNCH,		// 0
 	JI_JOY_LO_PUNCH,		// 1
@@ -90,7 +85,7 @@ WORD bt_stance[] =
 	JI_JOY_IGNORE			// 9
 };
 
-WORD bt_jump[] =
+uint16 bt_jump[] =
 {
 	JI_JUMPUP_PUNCH,		// 0
 	JI_JUMPUP_PUNCH,		// 1
@@ -193,7 +188,7 @@ void switcheroo_wake(void)
 
 	PROCESS *ptemp;
 #if 0
-	WORD new_char;
+	uint16 new_char;
 	/* switch to other guy */
 	while ((new_char=randu(14)-1)==(current_proc->pa8)->ochar);			// dont pick same dude
 	if (p1_obj==current_proc->pa8)
@@ -276,8 +271,8 @@ void switcheroo_wake(void)
 ******************************************************************************/
 void joy_proc(void)
 {
-	WORD results;
-	long joytemp;
+	uint16 results;
+	sint32 joytemp;
 	OBJECT *obj=current_proc->pa8;
 
 /*	static void *jumptbl[] =
@@ -306,7 +301,7 @@ void joy_proc(void)
 		&&JOY_BLOCK_LOOP
 	}; */
 
-	WORD jumpindex;
+	uint16 jumpindex;
 
 	jumpindex=current_proc->joyindex;
 	current_proc->joyindex=0;
@@ -387,7 +382,7 @@ JOYE4:
  * STANCE JOYSTICK 					*
  ************************************/
 //JOY_STANCE_LOOP:
-	while (TRUE)
+	while (1)
 	{
 		if (am_i_facing_him()==SYSTEM_CARRY_CLR)
 		{
@@ -437,15 +432,15 @@ JOY_RIGHT:
 JOYR2:
 	current_proc->pdata.p_action=0;						// no more stance
 
-	(LONG)current_proc->pa9=ANIM_WALKF;
+	(uint32)current_proc->pa9=ANIM_WALKF;
 
 	if (current_proc->a4!=0) 							// get walk info
-		(LONG)current_proc->pa9=get_walk_info_b();
+		(uint32)current_proc->pa9=get_walk_info_b();
 	else
 	{
 		if (is_run_pressed(obj)==SYSTEM_CARRY_SET)
 			goto JOY_RUN;
-		else (LONG)current_proc->pa9=get_walk_info_f();
+		else (uint32)current_proc->pa9=get_walk_info_f();
 	}
 
 	/* JOYR4 */
@@ -453,9 +448,9 @@ JOYR2:
 
 	set_x_vel(obj,current_proc->a1);
 
-	current_proc->pdata.p_store1=(LONG)current_proc->pa9;		// store walk ani offset here
+	current_proc->pdata.p_store1=(uint32)current_proc->pa9;		// store walk ani offset here
 
-	current_proc->pdata.p_anitab=(ADDRESS *)get_char_ani(ANIM_TABLE1,(LONG)current_proc->pa9);
+	current_proc->pdata.p_anitab=(ADDRESS *)get_char_ani(ANIM_TABLE1,(uint32)current_proc->pa9);
 
 //JOYR6:
 	do
@@ -464,7 +459,7 @@ JOYR2:
 //WALKWAKE:
 		check_winner_status();
 
-		if ((LONG)current_proc->pdata.p_store1==ANIM_WALKF && is_run_pressed(obj)==SYSTEM_CARRY_SET)
+		if ((uint32)current_proc->pdata.p_store1==ANIM_WALKF && is_run_pressed(obj)==SYSTEM_CARRY_SET)
 			goto JOY_RUN;
 
 //JOYR8:
@@ -492,13 +487,13 @@ JOYR2:
 
 	/* joystick was released */
 
-	(long)current_proc->a0=abs((long)(current_proc->pdata.p_anitab-(ADDRESS *)current_proc->pa9));
+	(sint32)current_proc->a0=abs((sint32)(current_proc->pdata.p_anitab-(ADDRESS *)current_proc->pa9));
 
-	if ((long)current_proc->a0<3)	// walk frame # on, skip or stop
+	if ((sint32)current_proc->a0<3)	// walk frame # on, skip or stop
 	{
 //		/* skip */
-//		(LONG)current_proc->pa9=(LONG)current_proc->pdata.p_store1+1;
-//		get_char_ani(ANIM_TABLE1,(LONG)current_proc->pa9);			// skip animation offset
+//		(uint32)current_proc->pa9=(uint32)current_proc->pdata.p_store1+1;
+//		get_char_ani(ANIM_TABLE1,(uint32)current_proc->pa9);			// skip animation offset
 //		(ADDRESS *)current_proc->pa9=(ADDRESS *)current_proc->pa9+current_proc->a0;		// spot to finish off skip ani
 //
 //		animate_a0_frames(6,2);						// slower skip now!! & finish skip ani
@@ -536,19 +531,19 @@ JRUN3:
 		goto JOYR7;
 
 
-	(long)current_proc->a5=-SCX(0x80000);
+	(sint32)current_proc->a5=-SCX(0x80000);
 	if (JOYSTICK_IN_A0(current_proc) & MASK_JRIGHT)		// right
 		goto JRUN5;
 
 	if (JOYSTICK_IN_A0(current_proc) & MASK_JLEFT) 		// left
 	{
-		(long)current_proc->a5=-(long)current_proc->a5;
+		(sint32)current_proc->a5=-(sint32)current_proc->a5;
 		goto JRUN5;
 	}
 	else goto JOYR7;					// neither = abort
 
 JRUN5:
-	if (obj->oxvel.pos==(long)current_proc->a5)			// we are heading in wrong direction, exit
+	if (obj->oxvel.pos==(sint32)current_proc->a5)			// we are heading in wrong direction, exit
 		goto JOYR7;
 
 	if (MASK_JOYSTICK(current_proc))
@@ -576,7 +571,7 @@ JOY_UP:
 
 	stuff_buttons(obj,bt_jump);
 
-	current_proc->a10=(long)distance_from_ground(obj);
+	current_proc->a10=(sint32)distance_from_ground(obj);
 
 	do_jump_up(NULL);
 
@@ -589,7 +584,7 @@ JOY_DUCK_ENTRY:
 	get_char_ani(ANIM_TABLE1,ANIM_DUCK);
 
 	/* set to duck frame */
-	(LONG *)current_proc->pa9=((LONG *)current_proc->pa9)+2;
+	(uint32 *)current_proc->pa9=((uint32 *)current_proc->pa9)+2;
 
 	do_next_a9_frame(obj);
 	goto JOYD3;
@@ -739,7 +734,7 @@ JOY_HI_PUNCH:
 	get_char_ani(ANIM_TABLE1,ANIM_HIPUNCH);
 
 JHP4:
-	(LONG)current_proc->pdata.p_store3=get_last_button();
+	(uint32)current_proc->pdata.p_store3=get_last_button();
 
 	current_proc->pdata.p_stk=2;
 
@@ -760,7 +755,7 @@ JHP4:
 	if ((joytemp=punch_sleep(5,joytemp))==SYSTEM_CARRY_CLR)
 		goto JOY_UN_HI_PUNCH1;
 
-	if ((((LONG)(current_proc->a0))>>16)==SW_LO_PUNCH)
+	if ((((uint32)(current_proc->a0))>>16)==SW_LO_PUNCH)
 	{
 		/* JOY_PUNCH_HTM1 */							// interupted by med punch!!
 		find_ani_part2(ANIM_HIPUNCH);					// pa9 --> part 2
@@ -771,11 +766,11 @@ JHP4:
 		goto JMP5;
 	}
 
-	if ((((LONG)(current_proc->a0))>>16)!=SW_HI_PUNCH)
+	if ((((uint32)(current_proc->a0))>>16)!=SW_HI_PUNCH)
 		goto JOY_UN_HI_PUNCH1;					// non-hi-punch ---> finish punch
 
 JHP5:
-	(LONG)current_proc->pdata.p_store3=get_last_button();
+	(uint32)current_proc->pdata.p_store3=get_last_button();
 
 	group_sound(0);					// group speech: quick attack
 	rsnd_whoosh();
@@ -797,7 +792,7 @@ JHP5:
 	if ((joytemp=punch_sleep(5,joytemp))==SYSTEM_CARRY_CLR)
 		goto JOY_UN_HI_PUNCH2;
 
-	if ((((LONG)(current_proc->a0))>>16)==SW_LO_PUNCH)
+	if ((((uint32)(current_proc->a0))>>16)==SW_LO_PUNCH)
 	{
 		/* JOY_PUNCH_HTM2 */					// interupted by med punch!!
 		find_ani_part2(ANIM_HIPUNCH);					// pa9 --> part 2
@@ -809,7 +804,7 @@ JHP5:
 		goto JMP4;
 	}
 
-	if ((((LONG)(current_proc->a0))>>16)==SW_HI_PUNCH)
+	if ((((uint32)(current_proc->a0))>>16)==SW_HI_PUNCH)
 		goto JHP4;								// non-hi-punch --> finish punch
 
 JOY_UN_HI_PUNCH2:
@@ -850,7 +845,7 @@ JOY_LO_PUNCH:
 
 	get_char_ani(ANIM_TABLE1,ANIM_LOPUNCH);
 JMP4:
-	(LONG)current_proc->pdata.p_store3=get_last_button();
+	(uint32)current_proc->pdata.p_store3=get_last_button();
 
 	current_proc->pdata.p_stk=3;
 
@@ -873,7 +868,7 @@ JMP4:
 	if ((joytemp=punch_sleep(5,joytemp))==SYSTEM_CARRY_CLR)
 		goto JOY_UN_LO_PUNCH1;
 
-	if ((((LONG)(current_proc->a0))>>16)==SW_HI_PUNCH)
+	if ((((uint32)(current_proc->a0))>>16)==SW_HI_PUNCH)
 	{
 		/* JOY_PUNCH_MTH1 */							// interupted by hi punch!!
 		find_ani_part2(ANIM_LOPUNCH);					// pa9 --> part 2
@@ -884,12 +879,12 @@ JMP4:
 		goto JHP5;
 	}
 
-	if ((((LONG)(current_proc->a0))>>16)!=SW_LO_PUNCH)
+	if ((((uint32)(current_proc->a0))>>16)!=SW_LO_PUNCH)
 		goto JOY_UN_LO_PUNCH1;					// non-med-punch ---> finish punch
 
 
 JMP5:
-	(LONG)current_proc->pdata.p_store3=get_last_button();
+	(uint32)current_proc->pdata.p_store3=get_last_button();
 
 	current_proc->pdata.p_stk=3;
 
@@ -911,7 +906,7 @@ JMP5:
 	if ((joytemp=punch_sleep(5,joytemp))==SYSTEM_CARRY_CLR)
 		goto JOY_UN_LO_PUNCH2;
 
-	if ((((LONG)(current_proc->a0))>>16)==SW_HI_PUNCH)
+	if ((((uint32)(current_proc->a0))>>16)==SW_HI_PUNCH)
 	{
 		/* JOY_PUNCH_MTH2 */					// interupted by hi punch!!
 		find_ani_part2(ANIM_LOPUNCH);					// pa9 --> part 2
@@ -923,7 +918,7 @@ JMP5:
 		goto JHP4;
 	}
 
-	if ((((LONG)(current_proc->a0))>>16)==SW_LO_PUNCH)
+	if ((((uint32)(current_proc->a0))>>16)==SW_LO_PUNCH)
 		goto JMP4;								// non-med-punch --> finish punch
 
 
@@ -1101,7 +1096,7 @@ void angle_abuse_check(void)
 }
 
 /******************************************************************************
- Function: WORD am_i_him(LONG char_check)
+ Function: uint16 am_i_him(uint32 char_check)
 
  By: David Schwartz
 
@@ -1114,7 +1109,7 @@ void angle_abuse_check(void)
 
  Description:	answers the question" am i the person (char_check)
 ******************************************************************************/
-WORD am_i_him(LONG char_check)
+uint16 am_i_him(uint32 char_check)
 {
 	if (current_proc->pa8->ochar==char_check)
 		return(SYSTEM_CARRY_SET);
@@ -1122,7 +1117,7 @@ WORD am_i_him(LONG char_check)
 }
 
 /******************************************************************************
- Function: WORD am_i_him(LONG char_check)
+ Function: uint16 am_i_him(uint32 char_check)
 
  By: David Schwartz
 
@@ -1135,7 +1130,7 @@ WORD am_i_him(LONG char_check)
 
  Description:	answers the question" am i the person (char_check)
 ******************************************************************************/
-short punch_strike_check(WORD pa0)
+short punch_strike_check(uint16 pa0)
 {
 	if (strike_check_a0(current_proc->pa8,pa0)==SYSTEM_CARRY_CLR)	// strike: hipunch #1
 		return(pa0);
@@ -1143,7 +1138,7 @@ short punch_strike_check(WORD pa0)
 }
 
 /******************************************************************************
- Function: void stuff_buttons(OBJECT *obj,WORD *vector)
+ Function: void stuff_buttons(OBJECT *obj,uint16 *vector)
 
  By: David Schwartz
 
@@ -1156,7 +1151,7 @@ short punch_strike_check(WORD pa0)
 
  Description:	stuff a new button vector into p?_button
 ******************************************************************************/
-void stuff_buttons(OBJECT *obj,WORD *vector)
+void stuff_buttons(OBJECT *obj,uint16 *vector)
 {
 	if (obj==p1_obj)
 		p1_button=vector;
@@ -1166,7 +1161,7 @@ void stuff_buttons(OBJECT *obj,WORD *vector)
 }
 
 /******************************************************************************
- Function: WORD check_block_bit(void)
+ Function: uint16 check_block_bit(void)
 
  By: David Schwartz
 
@@ -1179,7 +1174,7 @@ void stuff_buttons(OBJECT *obj,WORD *vector)
 
  Description:	answers the question with a carry, is the fighter currently blocking
 ******************************************************************************/
-WORD check_block_bit(void)
+uint16 check_block_bit(void)
 {
 	if (JOYSTICK_IN_A0(current_proc) & MASK_JBLOCK)
 		return(SYSTEM_CARRY_SET);
@@ -1187,7 +1182,7 @@ WORD check_block_bit(void)
 }
 
 /******************************************************************************
- Function: WORD check_block_bit(void)
+ Function: uint16 check_block_bit(void)
 
  By: David Schwartz
 
@@ -1200,7 +1195,7 @@ WORD check_block_bit(void)
 
  Description:	answers the question with a carry, is the other fighter currently blocking
 ******************************************************************************/
-WORD check_his_block_bit(void)
+uint16 check_his_block_bit(void)
 {
 	if (*((current_proc->pdata.p_otherproc)->pdata.p_joyport) & MASK_JBLOCK)
 		return(SYSTEM_CARRY_SET);
@@ -1275,7 +1270,7 @@ void stop_me(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: void set_x_vel(OBJECT *obj,long vel);
+ Function: void set_x_vel(OBJECT *obj,sint32 vel);
 
  By: David Schwartz
 
@@ -1287,7 +1282,7 @@ void stop_me(OBJECT *obj)
 
  Description:	set a players x velocity based on the current obj
 ******************************************************************************/
-void set_x_vel(OBJECT *obj,long vel)
+void set_x_vel(OBJECT *obj,sint32 vel)
 {
 	if (obj==p1_obj)
 	{
@@ -1436,7 +1431,7 @@ void do_duck_block(void)
 }
 
 /******************************************************************************
- Function: void do_flip(WORD ani_1,WORD ani_2,long wxvel,long rxvel)
+ Function: void do_flip(uint16 ani_1,uint16 ani_2,sint32 wxvel,sint32 rxvel)
 
  By: David Schwartz
 
@@ -1451,9 +1446,9 @@ void do_duck_block(void)
 
  Description:	joy/drone angle jump routine
 ******************************************************************************/
-void do_flip(WORD ani_1,WORD ani_2,long wxvel,long rxvel)
+void do_flip(uint16 ani_1,uint16 ani_2,sint32 wxvel,sint32 rxvel)
 {
-	WORD ani_flip;
+	uint16 ani_flip;
 	OBJECT *obj=current_proc->pa8;
 
 	/* determine run or walk jump velocity */
@@ -1562,7 +1557,7 @@ void next_flip_whoosh(void)
 }
 
 /******************************************************************************
- Function: WORD am_i_airborn(OBJECT *obj)
+ Function: uint16 am_i_airborn(OBJECT *obj)
 
  By: David Schwartz
 
@@ -1575,7 +1570,7 @@ void next_flip_whoosh(void)
 
  Description:	answers the questin am i airborn
 ******************************************************************************/
-WORD am_i_airborn(OBJECT *obj)
+uint16 am_i_airborn(OBJECT *obj)
 {
 	if (obj->oyvel.pos!=0 || obj->oypos.u.intpos!=current_proc->pdata.p_ganiy)
 		return(SYSTEM_CARRY_SET);
@@ -1583,7 +1578,7 @@ WORD am_i_airborn(OBJECT *obj)
 }
 
 /******************************************************************************
- Function: WORD is_stick_toward(PROCESS *ptemp)
+ Function: uint16 is_stick_toward(PROCESS *ptemp)
 
  By: David Schwartz
 
@@ -1596,13 +1591,13 @@ WORD am_i_airborn(OBJECT *obj)
 
  Description:	answers the questin "is my joystick moving away from the other dude"
 ******************************************************************************/
-WORD is_stick_toward(PROCESS *ptemp)
+uint16 is_stick_toward(PROCESS *ptemp)
 {
 	return(isa5(ptemp,(is_he_right(ptemp)==SYSTEM_CARRY_SET) ? MASK_JRIGHT: MASK_JLEFT));
 }
 
 /******************************************************************************
- Function: WORD is_stick_away(PROCESS *ptemp)
+ Function: uint16 is_stick_away(PROCESS *ptemp)
 
  By: David Schwartz
 
@@ -1615,13 +1610,13 @@ WORD is_stick_toward(PROCESS *ptemp)
 
  Description:	answers the questin "is my joystick moving away from the other dude"
 ******************************************************************************/
-WORD is_stick_away(PROCESS *ptemp)
+uint16 is_stick_away(PROCESS *ptemp)
 {
 	return(isa5(ptemp,(is_he_right(ptemp)==SYSTEM_CARRY_SET) ? MASK_JLEFT: MASK_JRIGHT));
 }
 
 /******************************************************************************
- Function: WORD isa5(PROCESS *ptemp,WORD joymask)
+ Function: uint16 isa5(PROCESS *ptemp,uint16 joymask)
 
  By: David Schwartz
 
@@ -1635,7 +1630,7 @@ WORD is_stick_away(PROCESS *ptemp)
 
  Description:	answers the questin "is my joystick moving away from the other dude, based on the mask", common routine
 ******************************************************************************/
-WORD isa5(PROCESS *ptemp,WORD joymask)
+uint16 isa5(PROCESS *ptemp,uint16 joymask)
 {
 	if (joymask & JOYSTICK_IN_A0(ptemp))
 		return(SYSTEM_CARRY_SET);
@@ -1683,7 +1678,7 @@ void me_in_back(void)
 }
 
 /******************************************************************************
- Function: void punch_sleep(WORD sleeptime,long strkoff)
+ Function: void punch_sleep(uint16 sleeptime,sint32 strkoff)
 
  By: David Schwartz
 
@@ -1698,7 +1693,7 @@ void me_in_back(void)
 
  Description:	sleep used after a punch has been made (and hit)
 ******************************************************************************/
-WORD punch_sleep(WORD sleeptime,long strkoff)
+uint16 punch_sleep(uint16 sleeptime,sint32 strkoff)
 {
 #if PAL_VERSION
 	sleeptime=(sleeptime*50)/60;
@@ -1715,7 +1710,7 @@ WORD punch_sleep(WORD sleeptime,long strkoff)
 
 		/* check old state with current state, if different leave right now */
 
-		if (((LONG)current_proc->a0=get_last_button()) != ((LONG)current_proc->pdata.p_store3))
+		if (((uint32)current_proc->a0=get_last_button()) != ((uint32)current_proc->pdata.p_store3))
 			return(am_i_facing_him());			// allow repeats only if im facing him
 	}
 	while(--sleeptime>0);
@@ -1724,7 +1719,7 @@ WORD punch_sleep(WORD sleeptime,long strkoff)
 }
 
 /******************************************************************************
- Function: LONG get_last_button(void)
+ Function: uint32 get_last_button(void)
 
  By: David Schwartz
 
@@ -1736,17 +1731,17 @@ WORD punch_sleep(WORD sleeptime,long strkoff)
 
  Description:	returns last button/time combo
 ******************************************************************************/
-LONG get_last_button(void)
+uint32 get_last_button(void)
 {
-	LONG *queue;
-	LONG queindex;
+	uint32 *queue;
+	uint32 queindex;
 
 	queindex=get_bcq_next_pointer(&queue);
 	return(previous_q_entry(&queindex,queue));
 }
 
 /******************************************************************************
- Function: WORD strike_check_box(OBJECT *obj,WORD pa0,short pa1x,short pa1y,short pa2x,short pa2y)
+ Function: uint16 strike_check_box(OBJECT *obj,uint16 pa0,short pa1x,short pa1y,short pa2x,short pa2y)
 
  By: David Schwartz
 
@@ -1766,7 +1761,7 @@ LONG get_last_button(void)
 
  Description:	looks for collisions on "strike" routines
 ******************************************************************************/
-WORD strike_check_box(OBJECT *obj,WORD pa0,short pa1x,short pa1y,short pa2x,short pa2y)
+uint16 strike_check_box(OBJECT *obj,uint16 pa0,short pa1x,short pa1y,short pa2x,short pa2y)
 {
 	short damage;
 	short temp,bar_reduce,duck_flag;
@@ -1860,7 +1855,7 @@ WORD strike_check_box(OBJECT *obj,WORD pa0,short pa1x,short pa1y,short pa2x,shor
 }
 
 /******************************************************************************
- Function: WORD strike_check(STRKTBL *strkinfo,WORD testflag)
+ Function: uint16 strike_check(STRKTBL *strkinfo,uint16 testflag)
 
  By: David Schwartz
 
@@ -1876,7 +1871,7 @@ WORD strike_check_box(OBJECT *obj,WORD pa0,short pa1x,short pa1y,short pa2x,shor
 
  Description:	looks for collisions on "strike" routines
 ******************************************************************************/
-WORD strike_check(STRKTBL *strkinfo,WORD testflag)
+uint16 strike_check(STRKTBL *strkinfo,uint16 testflag)
 {
 	short damage;
 	short temp,bar_reduce,duck_flag;
@@ -2000,7 +1995,7 @@ void react_xfer_him(JUMPTBL jumpptr)
 }
 
 /******************************************************************************
- Function: WORD bar_reducer(WORD ptype,WORD *damage)
+ Function: uint16 bar_reducer(uint16 ptype,uint16 *damage)
 
  By: David Schwartz
 
@@ -2014,9 +2009,9 @@ void react_xfer_him(JUMPTBL jumpptr)
 
  Description:	add to players drop ram while is subtracted from his power
 ******************************************************************************/
-WORD bar_reducer(WORD ptype,WORD *damage)
+uint16 bar_reducer(uint16 ptype,uint16 *damage)
 {
-	WORD *pbar;
+	uint16 *pbar;
 	OBJECT *ta1;
 
 	if (p1_bar==0 || p2_bar==0)
@@ -2062,7 +2057,7 @@ WORD bar_reducer(WORD ptype,WORD *damage)
 }
 
 /******************************************************************************
- Function: void ochar_xlate_damage(WORD pchar,WORD *damage)
+ Function: void ochar_xlate_damage(uint16 pchar,uint16 *damage)
 
  By: David Schwartz
 
@@ -2076,10 +2071,10 @@ WORD bar_reducer(WORD ptype,WORD *damage)
 
  Description:	add to players drop ram while is subtracted from his power
 ******************************************************************************/
-void ochar_xlate_damage(WORD pchar,WORD *damage)
+void ochar_xlate_damage(uint16 pchar,uint16 *damage)
 {
 
-	WORD ta2=*damage;
+	uint16 ta2=*damage;
 
 	if (pchar==FT_SK || pchar==FT_MOTARO)
 		ta2=(ta2>>1)+(ta2>>2);
@@ -2090,7 +2085,7 @@ void ochar_xlate_damage(WORD pchar,WORD *damage)
 }
 
 /******************************************************************************
- Function: void cbox_squeeze(XYTYPE *tl,XYTYPE *lr,short pa4,WORD pa6)
+ Function: void cbox_squeeze(XYTYPE *tl,XYTYPE *lr,short pa4,uint16 pa6)
 
  By: David Schwartz
 
@@ -2105,7 +2100,7 @@ void ochar_xlate_damage(WORD pchar,WORD *damage)
 
  Description:	squeeze the colliison box
 ******************************************************************************/
-void cbox_squeeze(XYTYPE *tl,XYTYPE *lr,short pa4,WORD pa6)
+void cbox_squeeze(XYTYPE *tl,XYTYPE *lr,short pa4,uint16 pa6)
 {
 	short temp;
 
@@ -2134,7 +2129,7 @@ void cbox_squeeze(XYTYPE *tl,XYTYPE *lr,short pa4,WORD pa6)
 }
 
 /******************************************************************************
- Function: WORD elbow_check(void)
+ Function: uint16 elbow_check(void)
 
  By: David Schwartz
 
@@ -2148,7 +2143,7 @@ void cbox_squeeze(XYTYPE *tl,XYTYPE *lr,short pa4,WORD pa6)
  Description:	answers the question: are the dudes real close together and if so
 			    then do a elbow
 ******************************************************************************/
-WORD elbow_check(void)
+uint16 elbow_check(void)
 {
 	if (is_he_airborn()==SYSTEM_CARRY_SET || get_x_dist>SCX(0x4a))
 		return(SYSTEM_CARRY_CLR);
@@ -2156,7 +2151,7 @@ WORD elbow_check(void)
 }
 
 /******************************************************************************
- Function: WORD knee_check(void)
+ Function: uint16 knee_check(void)
 
  By: David Schwartz
 
@@ -2170,7 +2165,7 @@ WORD elbow_check(void)
  Description:	answers the question: are the dudes real close together and if so
 			    then do a knee
 ******************************************************************************/
-WORD knee_check(void)
+uint16 knee_check(void)
 {
 	if (is_he_airborn()==SYSTEM_CARRY_SET || get_x_dist>SCX(0x4a))
 		return(SYSTEM_CARRY_CLR);
@@ -2178,7 +2173,7 @@ WORD knee_check(void)
 }
 
 /******************************************************************************
- Function: WORD toss_check(OBJECT *obj,WORD toss_dist)
+ Function: uint16 toss_check(OBJECT *obj,uint16 toss_dist)
 
  By: David Schwartz
 
@@ -2192,7 +2187,7 @@ WORD knee_check(void)
 
  Description:	answers the question: are the dudes close enough for me to toss the other
 ******************************************************************************/
-WORD toss_check(OBJECT *obj,WORD toss_dist)
+uint16 toss_check(OBJECT *obj,uint16 toss_dist)
 {
 	int edgedist;
 
@@ -2242,10 +2237,10 @@ WORD toss_check(OBJECT *obj,WORD toss_dist)
 	else return(SYSTEM_CARRY_SET);						// joy is not away --> ok to flip
 }
 
-WORD rt_drone_reverse[] ={0,100,200,300,400,500,700,700,800,900};
+uint16 rt_drone_reverse[] ={0,100,200,300,400,500,700,700,800,900};
 
 /******************************************************************************
- Function: WORD toss_drone_check(OBJECT *obj)
+ Function: uint16 toss_drone_check(OBJECT *obj)
 
  By: David Schwartz
 
@@ -2306,7 +2301,7 @@ void drone_reverse_toss(void)
  **************************************************************************/
 
 /******************************************************************************
- Function: WORD striker(WORD strkindex,WORD anispeed,WORD actnum,WORD anioff,WORD framecnt,WORD strkoff)
+ Function: uint16 striker(uint16 strkindex,uint16 anispeed,uint16 actnum,uint16 anioff,uint16 framecnt,uint16 strkoff)
 
  By: David Schwartz
 
@@ -2324,7 +2319,7 @@ void drone_reverse_toss(void)
 
  Description:	general purpose attack routine
 ******************************************************************************/
-WORD striker(WORD strkindex,WORD anispeed,WORD actnum,WORD anioff,WORD framecnt,WORD strkoff)
+uint16 striker(uint16 strkindex,uint16 anispeed,uint16 actnum,uint16 anioff,uint16 framecnt,uint16 strkoff)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -2376,7 +2371,7 @@ ATTK2:
 }
 
 /******************************************************************************
- Function: WORD is_run_pressed(OBJECT *obj)
+ Function: uint16 is_run_pressed(OBJECT *obj)
 
  By: David Schwartz
 
@@ -2389,10 +2384,10 @@ ATTK2:
 
  Description:	answers the question: is the current fighters run button pressed
 ******************************************************************************/
-WORD is_run_pressed(OBJECT *obj)
+uint16 is_run_pressed(OBJECT *obj)
 {
-	WORD *joyport;
-	WORD *pturbo;
+	uint16 *joyport;
+	uint16 *pturbo;
 
 	if (current_proc->procid==PID_P1)
 		joyport=&swcurr.u.p1pad;
@@ -2429,7 +2424,7 @@ WORD is_run_pressed(OBJECT *obj)
 ******************************************************************************/
 void run_setup(void)
 {
-static BYTE run_speeds[] = {
+static uint8 run_speeds[] = {
 	3,   					// 0 - kano
 	3,						// 1 - sonya
 	6,						// 2 - jax
@@ -2476,13 +2471,13 @@ void zero_turbo_bar(void)
 		return;						// unlimited run!!
 
 	turbo_bar_setup();
-	*((WORD *)current_proc->a6)=TURBO_RAISE_DELAY;		// dont raise this bar for a few ticks
-	*((WORD *)current_proc->a5)=0;			// stuff updated value
+	*((uint16 *)current_proc->a6)=TURBO_RAISE_DELAY;		// dont raise this bar for a few ticks
+	*((uint16 *)current_proc->a5)=0;			// stuff updated value
 	return;
 }
 
 /******************************************************************************
- Function: WORD reduce_turbo_bar(void)
+ Function: uint16 reduce_turbo_bar(void)
 
  By: David Schwartz
 
@@ -2495,7 +2490,7 @@ void zero_turbo_bar(void)
 
  Description:	reduce the turbo bar
 ******************************************************************************/
-WORD reduce_turbo_bar(void)
+uint16 reduce_turbo_bar(void)
 {
 
 	if (f_unlim_run)
@@ -2504,12 +2499,12 @@ WORD reduce_turbo_bar(void)
 	turbo_bar_setup();
 
 	/* rtb5 */
-	*((WORD *)current_proc->a6)=TURBO_RAISE_DELAY;
+	*((uint16 *)current_proc->a6)=TURBO_RAISE_DELAY;
 
-	if (*((WORD *)current_proc->a5)==0)
+	if (*((uint16 *)current_proc->a5)==0)
 		return(SYSTEM_ZERO_SET);
 
-	(*((WORD *)current_proc->a5))--;
+	(*((uint16 *)current_proc->a5))--;
 	return(SYSTEM_ZERO_CLR);
 }
 
@@ -2530,13 +2525,13 @@ void turbo_bar_setup(void)
 {
 	if (p1_obj==current_proc->pa8)
 	{
-		(WORD *)current_proc->a5=&p1_turbo;
-		(WORD *)current_proc->a6=&p1_dont_raise;
+		(uint16 *)current_proc->a5=&p1_turbo;
+		(uint16 *)current_proc->a6=&p1_dont_raise;
 	}
 	else
 	{
-		(WORD *)current_proc->a5=&p2_turbo;
-		(WORD *)current_proc->a6=&p2_dont_raise;
+		(uint16 *)current_proc->a5=&p2_turbo;
+		(uint16 *)current_proc->a6=&p2_dont_raise;
 	}
 }
 

@@ -9,11 +9,6 @@
 ******************************************************************************/
 
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -213,7 +208,7 @@ void motaro_far_easy(void)
 //***************************************************************
 void boss_close(void)
 {
-	WORD ta10;
+	uint16 ta10;
 
 	ta10=0x40*3;
 	if (q_is_this_a_joke()==SYSTEM_CARRY_SET)
@@ -345,7 +340,7 @@ void motaro_tele(void)
 /*******************/
 void sk_stalk(void)
 {
-	WORD ta10;
+	uint16 ta10;
 
 	if (q_boss_stupid()==SYSTEM_CARRY_SET)
 		sk_stupid();
@@ -568,7 +563,7 @@ void sk_charge(void)
 			current_proc->a0-=((current_proc->a0)>>2);
 			current_proc->a0-=((current_proc->a0)>>3);
 
-			towards_x_vel(current_proc,current_proc->pa8,(long)current_proc->a0);
+			towards_x_vel(current_proc,current_proc->pa8,(sint32)current_proc->a0);
 			process_sleep(1);
 		}
 		while(--current_proc->a11>0);
@@ -647,7 +642,7 @@ void sk_air_charge(void)
 			current_proc->a0-=((current_proc->a0)>>2);
 			current_proc->a0-=((current_proc->a0)>>3);
 
-			towards_x_vel(current_proc,current_proc->pa8,(long)current_proc->a0);
+			towards_x_vel(current_proc,current_proc->pa8,(sint32)current_proc->a0);
 			process_sleep(1);
 		}
 		while(--current_proc->a11>0);
@@ -784,9 +779,9 @@ void boss_counter_angle(void)
 ******************************************************************************/
 void boss_ease_back(void)
 {
-	(LONG)current_proc->pa9=get_walk_info_b();
-	set_x_vel(current_proc->pa8,(LONG)current_proc->a1);
-	get_char_ani(ANIM_TABLE1,(LONG)current_proc->pa9);
+	(uint32)current_proc->pa9=get_walk_info_b();
+	set_x_vel(current_proc->pa8,(uint32)current_proc->a1);
+	get_char_ani(ANIM_TABLE1,(uint32)current_proc->pa9);
 	init_anirate(current_proc->a0);
 
 	current_proc->a10=0x60;
@@ -843,7 +838,7 @@ void motaro_hop(void)
 	mhop7(-SCX(0xa0000),-SCY(0x70000),-1);
 }
 
-void mhop7(long pa0,long pa1,short pa9)
+void mhop7(sint32 pa0,sint32 pa1,short pa9)
 {
 	flight(current_proc->pa8,pa0,pa1,SCY(0x8000),4,pa9);
 	shake_n_sound();
@@ -1299,14 +1294,14 @@ void skc_dizzy(void)
 	b_reaction_exit();
 }
 
-WORD qb_is_he_dizzy(void)
+uint16 qb_is_he_dizzy(void)
 {
 	if (get_his_action(current_proc)==ACT_DIZZY)
 		q_yes;
 	else q_no;
 }
 
-WORD q_boss_stupid(void)
+uint16 q_boss_stupid(void)
 {
 	if (q_is_this_a_joke()==SYSTEM_CARRY_SET)
 	{
@@ -1331,14 +1326,14 @@ WORD q_boss_stupid(void)
 	}
 }
 
-WORD sk_counter_joke(void)
+uint16 sk_counter_joke(void)
 {
 	skrp(75);
 }
 
-WORD mhe_sk_randpers[]={700,775,600};
+uint16 mhe_sk_randpers[]={700,775,600};
 
-WORD sk_randper(void)
+uint16 sk_randper(void)
 {
 	if (q_is_this_a_joke()==SYSTEM_CARRY_SET)
 		return(sk_counter_joke());
@@ -1348,13 +1343,13 @@ WORD sk_randper(void)
 	}
 }
 
-WORD mhe_sk_counter_randpers[]={700,850,600};
-WORD sk_counter_randper(void)
+uint16 mhe_sk_counter_randpers[]={700,850,600};
+uint16 sk_counter_randper(void)
 {
 	skrp(mhe_sk_counter_randpers[get_mhe_word]);
 }
 
-WORD q_is_this_a_joke(void)
+uint16 q_is_this_a_joke(void)
 {
 	if (get_my_matchw()==0)			// no wins = i am not way ahead
 		q_no;
@@ -1373,10 +1368,10 @@ WORD q_is_this_a_joke(void)
 	}
 }
 
-WORD q_am_i_losing(void)
+uint16 q_am_i_losing(void)
 {
 	PROCESS *ptemp;
-	WORD result;
+	uint16 result;
 
 	ptemp=current_proc;
 	current_proc=current_proc->pdata.p_otherproc;
@@ -1385,7 +1380,7 @@ WORD q_am_i_losing(void)
 	return(result);
 }
 
-WORD q_am_i_way_ahead(void)
+uint16 q_am_i_way_ahead(void)
 {
 	if (get_my_matchw()==0 || get_his_matchw!=0 || q_am_i_stronger()==SYSTEM_CARRY_CLR)
 		q_no;
@@ -1395,7 +1390,7 @@ WORD q_am_i_way_ahead(void)
 	}
 }
 
-WORD q_am_i_stronger(void)
+uint16 q_am_i_stronger(void)
 {
 	if (get_my_strength(current_proc->pa8)<get_my_strength(current_proc->pdata.p_otherguy))
 		q_no;
@@ -1723,7 +1718,7 @@ void mc_stationary(void)
 	}
 }
 
-WORD motaro_randper(void)
+uint16 motaro_randper(void)
 {
 	if (q_is_this_a_joke()==SYSTEM_CARRY_SET)
 	{
@@ -1952,7 +1947,7 @@ void motaro_collapse(void)
 }
 
 /******************************************************************************
- Function: WORD q_ok_motaro_sweep(void)
+ Function: uint16 q_ok_motaro_sweep(void)
 
  By: David Schwartz
 
@@ -1965,7 +1960,7 @@ void motaro_collapse(void)
 
  Description:  can motaro sweep kick
 *******************************************************************************/
-WORD q_ok_motaro_sweep(void)
+uint16 q_ok_motaro_sweep(void)
 {
 	if (b_get_x_dist>SCX(0xd0) || b_get_x_dist<SCX(0x80) || is_he_airborn()==SYSTEM_CARRY_SET)
 		q_no;
@@ -2069,7 +2064,7 @@ void sk_airborn_check(void)
 	return;
 }
 
-WORD q_is_he_car(void)
+uint16 q_is_he_car(void)
 {
 	if (q_is_he_cornered()==SYSTEM_CARRY_CLR)
 		q_no;

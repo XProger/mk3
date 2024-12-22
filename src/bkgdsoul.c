@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -129,7 +124,7 @@ void calla_soul(void)
 ******************************************************************************/
 void soul_na_do(void)
 {
-	while (TRUE)
+	while (1)
 	{
 		current_proc->pa9=a_soul_na_do;
 		framew(4);

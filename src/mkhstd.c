@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -172,7 +167,7 @@ void print_1_character(char ta0,short ta2x,short ta2y)
 RECT_PSX box;
 void get_initial_proc(void)
 {
-	WORD ta2x,ta2y;
+	uint16 ta2x,ta2y;
 	OBJECT *letlist[2];
 
 	current_proc->pdata.p_store8=(current_proc->pdata.p_flags==0)? P1_BMASK:P2_BMASK;
@@ -229,7 +224,7 @@ geti2:
 
 /* pa2x,y - pos to print select letter, letnum - which letter we are getting */
 /* returns - new created letter object */
-OBJECT *get_one_initial(WORD *pa2x,WORD *pa2y,WORD letnum)
+OBJECT *get_one_initial(uint16 *pa2x,uint16 *pa2y,uint16 letnum)
 {
 	OBJECT *obj;
 
@@ -272,7 +267,7 @@ void button_wait(void)
 }
 
 /* determine if rub character has been selected */
-WORD check_for_rub(void)
+uint16 check_for_rub(void)
 {
 	if ( current_proc->a11==26 )
 	{
@@ -286,7 +281,7 @@ WORD check_for_rub(void)
 /* box -> box size and position */
 void box_entry(void)
 {
-	WORD ta8,ta10,ta3;
+	uint16 ta8,ta10,ta3;
 	XYTYPE boxsize;
 
 	boxsize.u.xpos=SCX(0x1a);					// set size of box
@@ -469,7 +464,7 @@ void erasebox(void)
 
 //**********************************************************************
 //**********************************************************************
-extern WORD *all_palettes[];
+extern uint16 *all_palettes[];
 void print_rankings(void)
 {
 	DISPLAY_OFF;
@@ -511,7 +506,7 @@ void high_score_text(void)
 char txt_rank_num[]="%d.";
 char txt_rank1[]="%s";
 extern char txt_rank_wiar[];
-void print_line(WORD i)
+void print_line(uint16 i)
 {
 	/* print rank num */
 	lm_setup(pf_dave_smalll_soff);
@@ -534,7 +529,7 @@ void print_line(WORD i)
 	return;
 }
 
-WORD does_a0_cut_it(WORD pa0)
+uint16 does_a0_cut_it(uint16 pa0)
 {
 	if ( factory_initials[ENTRIES_PER_PAGE-1].wiar<=pa0 ) 		// if WIAR>=factory then new inits
 		return(SYSTEM_CARRY_SET);
@@ -565,10 +560,10 @@ void insert_entry(void)
 	}
 
 	/* insert to new entry */
-	factory_initials[i].hinit[0]=(char)(((BYTE)current_proc->a0)+'A');
-	factory_initials[i].hinit[1]=(char)(((BYTE)current_proc->a1)+'A');
-	factory_initials[i].hinit[2]=(char)(((BYTE)current_proc->a2)+'A');
-	factory_initials[i].wiar=(WORD)current_proc->a3;
+	factory_initials[i].hinit[0]=(char)(((uint8)current_proc->a0)+'A');
+	factory_initials[i].hinit[1]=(char)(((uint8)current_proc->a1)+'A');
+	factory_initials[i].hinit[2]=(char)(((uint8)current_proc->a2)+'A');
+	factory_initials[i].wiar=(uint16)current_proc->a3;
 
 	return;
 }

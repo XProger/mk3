@@ -43,84 +43,84 @@ typedef struct s_strktbl {
 	short syoff;							// lower right yoffset of collision box
 	short sxsize;							// x size of collision box
 	short sysize;							// y size of collision box
-	WORD sroutine;							// strike routine
-	WORD sdamage;							// damage
-	WORD sflags;							// various flags for strike
+	uint16 sroutine;							// strike routine
+	uint16 sdamage;							// damage
+	uint16 sflags;							// various flags for strike
 } STRKTBL;
 
 /*
  *	RAM
  */
-__EXTERN__ WORD	timecnt;					/* # of timer ticks */
-__EXTERN__ long rand_num;					/* random # */
+__EXTERN__ uint16	timecnt;					/* # of timer ticks */
+__EXTERN__ sint32 rand_num;					/* random # */
 
 /*
  *	PROTOTYPES
  */
 void back_to_normal(void);
 void advance_him(void);
-void add_combo_damage(WORD pa14);
+void add_combo_damage(uint16 pa14);
 void decp3(PROCESS *pa0);
 void inc_his_p_hit(void);
 
 void sans_repell_3(void);
 void clr_scrn(void);
-long get_rough_hypotenuse(long,long);
+sint32 get_rough_hypotenuse(sint32 xval, sint32 yval);
 void boonpal_stuff(void);
 void slave_inviso(void);
 void slave_viso(void);
 void center_about_x(OBJECT *,short);
-PROCESS *exprc_er(WORD);
+PROCESS *exprc_er(uint16);
 void no_edge_limits(void);
-WORD closest_edge_a5(void);
+uint16 closest_edge_a5(void);
 void get_my_dfe(void);
-long edge_pick_a0(long pa0);
+sint32 edge_pick_a0(sint32 pa0);
 void screen_a5(OBJECT *);
 void world_a5(OBJECT *);
 void get_screen_coordinates(OBJECT *,short *,short *);
 int get_my_height(void);
 void no_edge_both_players(void);
 void wait_for_start(void);
-void wait_for_his_dog(long);
-void update_tsl(WORD *,OBJECT *);
-WORD am_i_short(void);
-WORD is_he_short(void);
-WORD is_he_airborn(void);
-WORD is_he_joy(void);
-WORD am_i_airborn(OBJECT *);
-WORD is_he_blocking(WORD *,WORD);
-WORD am_i_joy(void);
-WORD am_i_close_to_edge(PROCESS *);
+void wait_for_his_dog(sint32);
+void update_tsl(uint16 *,OBJECT *);
+uint16 am_i_short(void);
+uint16 is_he_short(void);
+uint16 is_he_airborn(void);
+uint16 is_he_joy(void);
+uint16 am_i_airborn(OBJECT *);
+uint16 is_he_blocking(uint16 *,uint16);
+uint16 am_i_joy(void);
+uint16 am_i_close_to_edge(PROCESS *);
 void killfx(void);
 void face_opponent(OBJECT *);
-WORD is_he_right(PROCESS *);
-WORD is_he_left(PROCESS *);
+uint16 is_he_right(PROCESS *);
+uint16 is_he_left(PROCESS *);
 void delete_slave(void);
 void murder_myoinit_score(void);
 void murder_myoinit(void);
 void fastxfer(PROCESS *,JUMPTBL);
-PROCESS *create_and_kill(WORD,FUNC);
-PROCESS *create_if_gone(WORD,FUNC);
-void kill_ocp(WORD,WORD);
-void change_oid_list(OBJECT **olist,WORD oldid,WORD newid);
-void koc2(OBJECT **,WORD,WORD);
+PROCESS *create_and_kill(uint16,FUNC);
+PROCESS *create_if_gone(uint16,FUNC);
+void kill_ocp(uint16,uint16);
+void change_oid_list(OBJECT **olist,uint16 oldid,uint16 newid);
+void koc2(OBJECT **,uint16,uint16);
 void swpal(void *,OBJECT *);
 void wait_forever(void);
-void shake2(OBJECT *,WORD,WORD,WORD,WORD);
-void takeover_him_routine(WORD,JUMPTBL);
-WORD get_tsl(WORD *,OBJECT *);
-void damage_to_me(WORD,OBJECT *);
+void shake2(OBJECT *,uint16,uint16,uint16,uint16);
+void takeover_him_routine(uint16,JUMPTBL);
+uint16 get_tsl(uint16 *,OBJECT *);
+void damage_to_me(uint16,OBJECT *);
 void half_x_vel(OBJECT *);
-ADDRESS get_his_char_ani(WORD,short);
+ADDRESS get_his_char_ani(uint16,short);
 void adjust_him_xy(short,short);
 void match_him_with_me_f();
 void match_him_with_me();
 void match_me_with_him(void);
-void get_his_a11_ani(WORD);
+void get_his_a11_ani(uint16);
 PROCESS *gmo_proc(void *);
 void multi_dummy_proc(void);
-OBJECT *get_multi_obj(ADDRESS *,void *,void *,WORD);
-OBJECT *object_setup(OIMGTBL *,void *,WORD);
+OBJECT *get_multi_obj(ADDRESS *,void *,void *,uint16);
+OBJECT *object_setup(OIMGTBL *,void *,uint16);
 OBJECT *gbo_dmawnz(OIMGTBL *frame,void *heapptr,void *palram);
 void grab_screen(void);
 void sync_wait_dma_q(void);
@@ -131,33 +131,33 @@ void center_around_me(void);
 void new_scroll_init(void);
 void start_shadows(void);
 void lineup_1pwm(OBJECT *,OBJECT *);
-void gravity_ani(WORD,long,long);
-WORD hit_ground_yet(OBJECT *);
-OBJECT *get_single_obj(LONG,void *,void *,WORD);
+void gravity_ani(uint16 anispeed, sint32 inity, sint32 gravity);
+uint16 hit_ground_yet(OBJECT *);
+OBJECT *get_single_obj(uint32,void *,void *,uint16);
 void immune_mpp(void);
 void unimmune_mpp(void);
 void randomize(short,short);
 short nrand(void);
-long random(void);
-WORD randu(LONG);
-long srandarc(LONG);
-WORD randper(WORD);
-WORD is_he_facing_me(void);
+sint32 random(void);
+uint16 randu(uint32);
+sint32 srandarc(uint32);
+uint16 randper(uint16);
+uint16 is_he_facing_me(void);
 
 void freeze_2_pages(void);
 void slave_in_front(void);
 
 void wait_for_landing(void);
 void back_to_shang_check(void);
-WORD am_i_shang(OBJECT *pa8);
+uint16 am_i_shang(OBJECT *pa8);
 void back_to_shang_form(void);
 
 void air_dragon(void);
 void lower_dragon(void);
 
-WORD get_my_matchw(void);
-WORD get_his_matchw(void);
-OBJECT *make_solid_object(WORD pa0,WORD pa3x,WORD pa3y);
+uint16 get_my_matchw(void);
+uint16 get_his_matchw(void);
+OBJECT *make_solid_object(uint16 pa0,uint16 pa3x,uint16 pa3y);
 
 void player_heap_adj(void);
 

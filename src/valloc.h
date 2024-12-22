@@ -34,26 +34,26 @@
 
 /* structure for each square in the tpage map */
 typedef union vmeminfo {
-	WORD v_xyinfo;				// y:x
+	uint16 v_xyinfo;				// y:x
 	struct {
-		BYTE v_x;				// width of allocated block this piece is containted int
-		BYTE v_y;				// height of allocated block this piece is containted int
+		uint8 v_x;				// width of allocated block this piece is containted int
+		uint8 v_y;				// height of allocated block this piece is containted int
 	} u;
 } VMEMINFO;
 
 /* structure for each tpage entry */
 typedef struct vpageinfo {
 	VMEMINFO *vptr;				// ptr to an arry for the tpage
-	WORD vtpage;				// base tpage info
-	WORD vbasex;				// base x pos in vram
-	WORD vbasey;				// base y pos in vram
+	uint16 vtpage;				// base tpage info
+	uint16 vbasex;				// base x pos in vram
+	uint16 vbasey;				// base y pos in vram
 } VPAGEINFO;
 
 
 /* VRAM memory allocation structure */
 typedef struct v_vrammem {
 	void *v_imgptr;							// ptr to start addr of image
-	WORD v_cnt;								// to # objects using entry (-1 = permanent)
+	uint16 v_cnt;								// to # objects using entry (-1 = permanent)
 	OHEADER v_textinfo;						// texture info for image
 } VRAMMEM;
 
@@ -69,20 +69,20 @@ __EXTERN__ VRAMMEM vram_cache[MAX_VRAMMEM];	/* cache of entries in vram memory m
 /*
  *	PROTOTYPES
  */
-WORD valloc_init(WORD *free_mem);
-WORD valloc_rect(WORD width,WORD height,WORD *x_off,WORD *y_off);
-WORD vfree_rect(WORD tpage,WORD x_off,WORD y_off);
-void vram_debug(WORD);
-short vscan_page(VPAGEINFO *vptr,WORD width,WORD height,WORD *x_off,WORD *y_off);
-short vsearch_rect(VMEMINFO *vmptr,WORD width,WORD height);
-void vmark_rect(VMEMINFO *vmptr,WORD width,WORD height);
+uint16 valloc_init(uint16 *free_mem);
+uint16 valloc_rect(uint16 width,uint16 height,uint16 *x_off,uint16 *y_off);
+uint16 vfree_rect(uint16 tpage,uint16 x_off,uint16 y_off);
+void vram_debug(uint16);
+short vscan_page(VPAGEINFO *vptr,uint16 width,uint16 height,uint16 *x_off,uint16 *y_off);
+short vsearch_rect(VMEMINFO *vmptr,uint16 width,uint16 height);
+void vmark_rect(VMEMINFO *vmptr,uint16 width,uint16 height);
 
 /* vram cache prototypes */
-void init_vram_cache(WORD *);
-WORD alloc_vram_mem(void *,OHEADER *,WORD);
-void dealloc_vram_mem(WORD);
-WORD alloc_vram_perm(OIMGTBL *,void *,WORD,WORD);
-WORD alloc_vram_perm_bg(OIMGTBL *,void *);
+void init_vram_cache(uint16 *);
+uint16 alloc_vram_mem(void *,OHEADER *,uint16);
+void dealloc_vram_mem(uint16);
+uint16 alloc_vram_perm(OIMGTBL *,void *,uint16,uint16);
+uint16 alloc_vram_perm_bg(OIMGTBL *,void *);
 void alloc_vram_perm_bg_list(ADDRESS *,void *);
 void flush_vram_mem(void);
 
@@ -92,7 +92,7 @@ void flush_vram_mem(void);
 #define alloc_cache(_img,_heap,_obj) \
 		(_obj)->header.t_width=((OIMGTBL *)(_img))->size.u.xpos, \
 		(_obj)->header.t_height=((OIMGTBL *)(_img))->size.u.ypos, \
-		(_obj)->ovcache=alloc_vram_mem((void *)COMPUTE_ADDR((_heap),(LONG)(((OIMGTBL *)(_img))->isagptr)),&((_obj)->header),(_obj)->ovcache)
+		(_obj)->ovcache=alloc_vram_mem((void *)COMPUTE_ADDR((_heap),(uint32)(((OIMGTBL *)(_img))->isagptr)),&((_obj)->header),(_obj)->ovcache)
 
 #endif /* __mk_valloc_h__ */
 

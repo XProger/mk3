@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -104,9 +99,9 @@ void fall_down_bell_tower(void)
 
 	dallprc(PID_REPELL);
 
-	(long)current_proc->a0=((SCX(600)-(current_proc->pa8)->oxpos.u.intpos)<<16)/0x50;
+	(sint32)current_proc->a0=((SCX(600)-(current_proc->pa8)->oxpos.u.intpos)<<16)/0x50;
 	(FUNC)current_proc->a6=bell_fall_scan;
-	flight_call(current_proc->pa8,(long)current_proc->a0,-SCY(0x120000),SCY(0x6000),5,ANIM_KDOWN);
+	flight_call(current_proc->pa8,(sint32)current_proc->a0,-SCY(0x120000),SCY(0x6000),5,ANIM_KDOWN);
 	stop_a8(current_proc->pa8);
 	wait_forever();
 }
@@ -115,7 +110,7 @@ void fall_down_bell_tower(void)
 extern void *bell2_module[];
 void bell_fall_scan(void)
 {
-	long a0,a1,a2,a3,a4,a5,a6,a7;
+	sint32 a0,a1,a2,a3,a4,a5,a6,a7;
 	OBJECT *oa8,*oa0;
 	OBJECT *obj=current_proc->pa8;
 
@@ -182,8 +177,8 @@ void bell_fall_scan(void)
 	while((OBJECT *)a0!=NULL);
 
 	/* tack on xtra pieces to bottom of floor */
-	(long)current_proc->a7=a7;
-	(long)current_proc->a6=worldtlx.u.intpos;
+	(sint32)current_proc->a7=a7;
+	(sint32)current_proc->a6=worldtlx.u.intpos;
 	current_proc->a3=0;
 	floor_piece();
 	broken_floor_a();
@@ -323,7 +318,7 @@ OBJECT *make_a_spike(void)
 void fix_broken_pieces(OBJECT *pa8)
 {
 	OBJECT *oa7;
-	WORD ta10;
+	uint16 ta10;
 
 	do
 	{

@@ -10,12 +10,12 @@
 #include "loadaddr.h"
 
 #if 0
-extern long sonyab_data[];
-extern long sonya_data[];
-extern long sonyaa_data[];
-extern long sonyas_data[];
-extern long sonyaf_data[];
-extern long sonyf1_data[];
+extern sint32 sonyab_data[];
+extern sint32 sonya_data[];
+extern sint32 sonyaa_data[];
+extern sint32 sonyas_data[];
+extern sint32 sonyaf_data[];
+extern sint32 sonyf1_data[];
 #endif
 
 
@@ -24,11 +24,6 @@ extern long sonyf1_data[];
 #define SONY_CD_HACK 0                  // needed to deal with SONY sometimes loaded a bad sector at random times, not fix at this time and product needs to ship!!!
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkfile.h"
 #include "mkbkgd.h"
 #include "mkos.h"
@@ -36,11 +31,11 @@ extern long sonyf1_data[];
 
 #include "mkpal.h"
 
-extern LONG system_marker;
-extern WORD f_load;
-extern WORD p1_bar;
-extern WORD p2_bar;
-extern WORD g_marker;
+extern uint32 system_marker;
+extern uint16 f_load;
+extern uint16 p1_bar;
+extern uint16 p2_bar;
+extern uint16 g_marker;
 
 void FlushCacheRam(void);
 
@@ -211,7 +206,7 @@ int module_os_close(File_IO_Struct *fileptr)
  Routines used by code to load in files at various times
 ******************************************************************************/
 /* indexed by load_bkgd variable */
-BYTE table_o_levels[]=
+uint8 table_o_levels[]=
 {
 	LVL_SUBWAY_STREET,                      // 0, subway & street
 	LVL_SUBWAY_STREET,                      // 1, subway & street
@@ -288,7 +283,7 @@ BYTE table_o_levels[]=
 };
 
 /******************************************************************************
- Function: int texture_level_load(WORD level)
+ Function: int texture_level_load(uint16 level)
 
  By: David Schwartz
 
@@ -512,7 +507,7 @@ char *level_texture_filename[]=
 #endif
 
 #ifdef USE_OVERLAY_LOADER
-int texture_level_load(WORD level,WORD sync)
+int texture_level_load(uint16 level,uint16 sync)
 {
 	char *path;
 
@@ -527,7 +522,7 @@ int texture_level_load(WORD level,WORD sync)
 	return(-1);
 }
 #else
-int texture_level_load(WORD level,WORD sync)
+int texture_level_load(uint16 level,uint16 sync)
 {
 	File_IO_Struct *pfile;
 	int length;
@@ -586,7 +581,7 @@ int texture_level_load(WORD level,WORD sync)
 #endif
 
 /******************************************************************************
- Function: int character_texture_load(WORD pchar,WORD type,void *dest,WORD sync)
+ Function: int character_texture_load(uint16 pchar,uint16 type,void *dest,uint16 sync)
 
  By: David Schwartz
 
@@ -715,15 +710,15 @@ char *char_lia_rip[]=
 };
 
 #endif
-int character_texture_load(WORD pchar,WORD type,void *dest,WORD sync)
+int character_texture_load(uint16 pchar,uint16 type,void *dest,uint16 sync)
 {
 #ifdef USE_OVERLAY_LOADER // windows 95 overlays
-	long size;
+	sint32 size;
 	char *fname;
 
 	fname = char_texture_filename[pchar][type];
 
-	switch((LONG)fname)
+	switch((uint32)fname)
 	{
 		case NO_FILE:
 			return(0);
@@ -750,8 +745,8 @@ int character_texture_load(WORD pchar,WORD type,void *dest,WORD sync)
 		length = SizeOverlay(fname);
 
 		/* set correct dest ptr */
-		((BYTE *)dest)-=length;                                 // set dest ptr back length
-		(long)dest-=(long)((LONG)dest & 0x3);               // make sure we are LONG aligned
+		((uint8 *)dest)-=length;                                 // set dest ptr back length
+		(sint32)dest-=(sint32)((uint32)dest & 0x3);               // make sure we are uint32 aligned
 		finish_heap_ptr=dest;                                   // set finish to correct position
 	}
 
@@ -764,7 +759,7 @@ int character_texture_load(WORD pchar,WORD type,void *dest,WORD sync)
 	int length;
 
 	/* pick correct case */
-	switch ((LONG)char_texture_filename[pchar][type])
+	switch ((uint32)char_texture_filename[pchar][type])
 	{
 		case NO_FILE:
 			return(0);
@@ -791,8 +786,8 @@ int character_texture_load(WORD pchar,WORD type,void *dest,WORD sync)
 	if ( sync & FATAL_LOAD)
 	{
 		/* set correct dest ptr */
-		((BYTE *)dest)-=length;                                                 // set dest ptr back length
-		(long)dest-=(long)((LONG)dest & 0x3);                                               // make sure we are LONG aligned
+		((uint8 *)dest)-=length;                                                 // set dest ptr back length
+		(sint32)dest-=(sint32)((uint32)dest & 0x3);                                               // make sure we are uint32 aligned
 		finish_heap_ptr=dest;                                                   // set finish to correct position
 	}
 
@@ -814,7 +809,7 @@ int character_texture_load(WORD pchar,WORD type,void *dest,WORD sync)
 }
 
 /******************************************************************************
- Function: int special_fx_load(WORD fxtype)
+ Function: int special_fx_load(uint16 fxtype)
 
  By: David Schwartz
 
@@ -847,13 +842,13 @@ char *texture_fx[]=
 
 
 #ifdef USE_OVERLAY_LOADER // WIN95
-BYTE *special_fx_load(WORD fxtype)
+uint8 *special_fx_load(uint16 fxtype)
 {
-BYTE *dest;
-long length;
+uint8 *dest;
+sint32 length;
 
 	/* place art at end of loser buffer */
-	if ((LONG *)finish_heap_ptr>=(LONG *)p2_heap)
+	if ((uint32 *)finish_heap_ptr>=(uint32 *)p2_heap)
 	{
 		/* player 1 lost, stick at end of his heap */
 		dest=p2_heap; // place at end of p1 heap minus size of data to load
@@ -872,18 +867,18 @@ long length;
 	return(dest);
 }
 #else // NOT windows95
-BYTE *special_fx_load(WORD fxtype)
+uint8 *special_fx_load(uint16 fxtype)
 {
 
 	File_IO_Struct *pfile;
 	int length;
-	BYTE *dest;
+	uint8 *dest;
 
 	/* retrieve file bin data */
 	pfile=module_os_open(texture_fx[fxtype]);
 	length=module_os_size(pfile);
 	/* place art at end of loser buffer */
-	if ((LONG *)finish_heap_ptr>=(LONG *)p2_heap)
+	if ((uint32 *)finish_heap_ptr>=(uint32 *)p2_heap)
 	{
 		/* player 1 lost, stick at end of his heap */
 		dest=p2_heap-length;                            // place at end of p1 heap minus size of data to load
@@ -894,7 +889,7 @@ BYTE *special_fx_load(WORD fxtype)
 		dest=&player_heap[PLAYER_HEAP_SIZE]-length;                             // place at end of heap minus size of data
 	}
 
-	dest-=((LONG)dest & 0x3);                                               // make sure we are LONG aligned
+	dest-=((uint32)dest & 0x3);                                               // make sure we are uint32 aligned
 
 	/* load up art */
 #if _CD_VERSION_
@@ -919,7 +914,7 @@ BYTE *special_fx_load(WORD fxtype)
 #endif // win95
 
 /******************************************************************************
- Function: int generic_overlay_load(WORD overnum)
+ Function: int generic_overlay_load(uint16 overnum)
 
  By: David Schwartz
 
@@ -953,7 +948,7 @@ OVL goverlay_table[]=
 	{&level_loadaddr,(char *)_BKGDS_BKGDMARK_OVL}                           // ovl 2 - 'space invaders'
 };
 #endif
-int generic_overlay_load(WORD overnum)
+int generic_overlay_load(uint16 overnum)
 {
 #ifdef USE_LINKED_DATA
 	return(0);
@@ -990,7 +985,7 @@ int generic_overlay_load(WORD overnum)
 #endif
 }
 
-int async_overlay_load(WORD overnum)
+int async_overlay_load(uint16 overnum)
 {
 #ifdef USE_LINKED_DATA
 	return(0);
@@ -1009,7 +1004,7 @@ int async_overlay_load(WORD overnum)
 }
 
 /******************************************************************************
- Function: int level_overlay_load(WORD level)
+ Function: int level_overlay_load(uint16 level)
 
  By: David Schwartz
 
@@ -1227,7 +1222,7 @@ char *level_overlay_table[]=
 };
 #endif
 
-int level_overlay_load(WORD level)
+int level_overlay_load(uint16 level)
 {
 //WIN95: FIX_OVERLAY_LOADER
 #ifdef USE_LINKED_DATA
@@ -1284,9 +1279,9 @@ int level_overlay_load(WORD level)
 #endif 
 }
 
-extern WORD displayon;
-extern WORD LOADING_P[];
-void file_load_message(WORD load_num)
+extern uint16 displayon;
+extern uint16 LOADING_P[];
+void file_load_message(uint16 load_num)
 {
 	if (system_marker==SYSTEM_INIT_MARKER)
 	{

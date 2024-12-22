@@ -36,7 +36,7 @@
 
 extern int sram_pos;
 
-unsigned long PsxSoundInit(char *ptrtowmd);
+uint32 PsxSoundInit(char *ptrtowmd);
 void PsxSoundExit(void);
 
 void PsxSoundLoadClear(void);

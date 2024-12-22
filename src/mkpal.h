@@ -37,16 +37,16 @@
 #define END_STUFF 0x0000						// ending flptr stuff, (0000 should never be a color used */
 
 typedef struct p_palqent {
-	WORD csx;										/* dest x addr */
-	WORD csy;										/* dest y addr */
-	WORD count;										/* # of entries */
+	uint16 csx;										/* dest x addr */
+	uint16 csy;										/* dest y addr */
+	uint16 count;										/* # of entries */
 	ADDRESS *csrc;									/* src address of clut */
 } PALQENT;
 
 typedef struct p_palinfo {
-	WORD *palid;										/* palette id (unique identifier palette data) */
+	uint16 *palid;										/* palette id (unique identifier palette data) */
 	short palcnt;									/* palette allocation count (# of objs using pal) */
-	WORD paltime;									/* @tick value when this palette was deleted */
+	uint16 paltime;									/* @tick value when this palette was deleted */
 } PALINFO;
 
 /* 
@@ -59,45 +59,45 @@ __EXTERN__ PALQENT *paltrans_end;					/* end ptr in transfer que */
 __EXTERN__ PALINFO palram[NUM_F_PALS+NUM_B_PALS];
 
 #if DEBUG
-__EXTERN__ WORD usefpcnt;							/* # of fore pals being used */
-__EXTERN__ WORD usebpcnt;							/* # of back pals being used */
+__EXTERN__ uint16 usefpcnt;							/* # of fore pals being used */
+__EXTERN__ uint16 usebpcnt;							/* # of back pals being used */
 #endif
 
 /*
  *	PROTOTYPES 
  */
 void init_paltrans_queue(void);
-WORD findpal(WORD*);
+uint16 findpal(uint16*);
 void clear_pal(void);
 void clear_fore_pal(void);
 void clear_back_pal(void);
-WORD get_fore_pal(WORD *);
-WORD get_back_pal(WORD *);
-void palset_xfer(WORD,WORD,WORD *);
-void free_pal(WORD);
-void unget_pal(WORD);
-void blow_pal(WORD*);
+uint16 get_fore_pal(uint16 *);
+uint16 get_back_pal(uint16 *);
+void palset_xfer(uint16,uint16,uint16 *);
+void free_pal(uint16);
+void unget_pal(uint16);
+void blow_pal(uint16*);
 void transfer_palettes(void);
 
 /* perm pals located in imgpal.s, if add update mkchar.inc */
-extern WORD bpal_black_P[];
-//extern WORD bpal_red_P[];
+extern uint16 bpal_black_P[];
+//extern uint16 bpal_red_P[];
 //extern void *bpal_blue_P[];
-extern WORD bpal_white_P[];
-//extern WORD *bpal_grey_P[];
-//extern WORD *bpal_yellow_P[];
-//extern WORD *bpal_green_P[];
-//extern WORD *bpal_dark_blue_P[];
-extern WORD bpal_flash1_P[];
-extern WORD bpal_flash2_P[];
-extern WORD bpal_flash3_P[];
-//extern WORD *boonpal[];
-extern WORD SCORE_P[];
-extern WORD BLOOD_P[];
-extern WORD OIL_P[];
-extern WORD SHEEBL_P[];
-extern WORD WHITE_p[];
-extern WORD YELLOW_p[];
+extern uint16 bpal_white_P[];
+//extern uint16 *bpal_grey_P[];
+//extern uint16 *bpal_yellow_P[];
+//extern uint16 *bpal_green_P[];
+//extern uint16 *bpal_dark_blue_P[];
+extern uint16 bpal_flash1_P[];
+extern uint16 bpal_flash2_P[];
+extern uint16 bpal_flash3_P[];
+//extern uint16 *boonpal[];
+extern uint16 SCORE_P[];
+extern uint16 BLOOD_P[];
+extern uint16 OIL_P[];
+extern uint16 SHEEBL_P[];
+extern uint16 WHITE_p[];
+extern uint16 YELLOW_p[];
 
 /*
  *	MACROS

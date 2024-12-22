@@ -44,24 +44,24 @@
 /* briefcase code structure */
 typedef struct bcc
 {
-	LONG b_code;
+	uint32 b_code;
 	JUMPTBL b_func;
 } BCC;
 
 /*
  *	RAM
  */
-__EXTERN__ WORD f_play3;					// set when at PLAY3 label
+__EXTERN__ uint16 f_play3;					// set when at PLAY3 label
 __EXTERN__ FUNC play3_pa14;				// if set then return to this point instead of continue (nasty hack for C)
-__EXTERN__ WORD round_results;
-__EXTERN__ volatile WORD f_sync;						// semaphore type var
-__EXTERN__ WORD f_victory_start;
+__EXTERN__ uint16 round_results;
+__EXTERN__ volatile uint16 f_sync;						// semaphore type var
+__EXTERN__ uint16 f_victory_start;
 
 /*
  *	PROTOTYPES
  */
-void start_entry(WORD *,WORD);
-void start_a_game(WORD *pstate,WORD poffset);
+void start_entry(uint16 *,uint16);
+void start_a_game(uint16 *pstate,uint16 poffset);
 void game_loop(void);
 void round_loop(void);
 void game_init(void);
@@ -70,17 +70,17 @@ void set_winner_status(void);
 void game_over(void);
 void init_player_variables(void);
 void master_proc_mercy(void);
-WORD count_active_players(void);
-WORD set_drone_ochar(void);
-WORD *drone_char_point_a6(void);
-WORD current_drone_a0(void);
-WORD who_is_alone(void);
-WORD play_1_round(void);
+uint16 count_active_players(void);
+uint16 set_drone_ochar(void);
+uint16 *drone_char_point_a6(void);
+uint16 current_drone_a0(void);
+uint16 who_is_alone(void);
+uint16 play_1_round(void);
 void play3(void);
-WORD master_mercy_entry(void);
-void restore_power(WORD *pa5,WORD *pa6);
+uint16 master_mercy_entry(void);
+void restore_power(uint16 *pa5,uint16 *pa6);
 void mercy_start(void);
-void results_of_round(WORD);
+void results_of_round(uint16);
 void match_init(void);
 void round_init(void);
 void round_intro_fx(void);
@@ -91,8 +91,8 @@ void print_round_num(void);
 void zero_round_init_words(void);
 void zero_round_init_longs(void);
 void inc_winners_wiar(void);
-WORD fatality_wait(WORD);
-WORD is_finish_him_allowed(void);
+uint16 fatality_wait(uint16);
+uint16 is_finish_him_allowed(void);
 void finish_him_sequence(void);
 void loser_in_buyin(void);
 void print_timeout_msg(void);
@@ -111,15 +111,15 @@ void check_enter_initials1(void);
 void check_enter_initials2(void);
 void barge_in_message(void);
 void advance_curback(void);
-short get_adj(WORD);
+short get_adj(uint16);
 short get_adj_diff(void);
 void reset_map_variables(void);
 
 void player_heap_adj(void);
 
-void pause_setup(WORD poffset);
-void pause_hold(WORD poffset);
-WORD get_background_tune(void);
+void pause_setup(uint16 poffset);
+void pause_hold(uint16 poffset);
+uint16 get_background_tune(void);
 void play_background_tune(void);
 void play_finish_tune(void);
 void play_ending_chord(void);
@@ -153,7 +153,7 @@ void bc_p2_handicap(void);
 void bc_p1_handicap(void);
 void bc_blocking_disabled(void);
 void bc_throwing_disabled(void);
-void stuff_round_123(WORD pa0);
+void stuff_round_123(uint16 pa0);
 
 void hidden_game_load(void);
 

@@ -28,7 +28,7 @@
 void bonus_count(void);
 void kill_lingerings(void);
 char *get_winner_text(void);
-void wait_for_bonusv(WORD sector);
+void wait_for_bonusv(uint16 sector);
 
 /*
  *	MACROS

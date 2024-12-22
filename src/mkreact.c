@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -370,7 +365,7 @@ void r_net(void)
 {
 	OBJECT *obj=current_proc->pa8;
 	short loop;
-	long vel;
+	sint32 vel;
 
 	reaction_start(REACT_START,NULL,if_shao_then_pass(1),NULL);
 	dec_my_p_hit;
@@ -446,7 +441,7 @@ void net_sleep(void)
 }
 
 /******************************************************************************
- Function: WORD if_shao_then_pass(WORD pa6)
+ Function: uint16 if_shao_then_pass(uint16 pa6)
 
  By: David Schwartz
 
@@ -458,7 +453,7 @@ void net_sleep(void)
 
  Description:	shao kahn treated like every other dude
 ******************************************************************************/
-WORD if_shao_then_pass(WORD pa6)
+uint16 if_shao_then_pass(uint16 pa6)
 {
 	if ((current_proc->pa8)->ochar==FT_SK)
 		return(0);
@@ -1566,7 +1561,7 @@ void r_airpunch(void)
 }
 
 /******************************************************************************
- Function: void avoid_corner_trap(WORD pa1)
+ Function: void avoid_corner_trap(uint16 pa1)
 
  By: David Schwartz
 
@@ -1578,7 +1573,7 @@ void r_airpunch(void)
 
  Description:	avoid caught in corner trap, prevent multi hits in corner after thrshold
 ******************************************************************************/
-void avoid_corner_trap(WORD pa1)
+void avoid_corner_trap(uint16 pa1)
 {
 	if (am_i_close_to_edge(current_proc)==SYSTEM_CARRY_SET && current_proc->pdata.p_hit>=pa1)
 	{
@@ -1722,7 +1717,7 @@ void r_kano_swipe(void)
 	away_x_vel(current_proc,current_proc->pa8,SCX(0x60000));
 	process_sleep(8);
 
-	(LONG)current_proc->a0=SCX(0x40000);
+	(uint32)current_proc->a0=SCX(0x40000);
 	stumble_back_vel();
 }
 
@@ -1789,7 +1784,7 @@ void cc_lo_punch(void)
 }
 
 /******************************************************************************
- Function: void ccp3(WORD hold,WORD pull_away)
+ Function: void ccp3(uint16 hold,uint16 pull_away)
 
  By: David Schwartz
 
@@ -1802,7 +1797,7 @@ void cc_lo_punch(void)
 
  Description:	check to see if player should stumble when hit
 ******************************************************************************/
-void ccp3(WORD hold,WORD pull_away)
+void ccp3(uint16 hold,uint16 pull_away)
 {
 	if (am_i_joy()==SYSTEM_CARRY_SET && is_stick_away(current_proc)==SYSTEM_CARRY_CLR)
 		pull_away=hold;
@@ -1813,7 +1808,7 @@ void ccp3(WORD hold,WORD pull_away)
 		/* separate_us */
 		if (am_i_close_to_edge(current_proc)==SYSTEM_CARRY_CLR)
 		{
-			(LONG)current_proc->a0=SCX(0x30000);
+			(uint32)current_proc->a0=SCX(0x30000);
 			stumble_back_vel();
 		}
 		else
@@ -2013,7 +2008,7 @@ JUMPTBL ochar_react_start_calls[] =
 };
 
 /******************************************************************************
- Function: void reaction_start(WORD rid,FUNC airroutine,WORD boss_offset,FUNC ccroutine)
+ Function: void reaction_start(uint16 rid,FUNC airroutine,uint16 boss_offset,FUNC ccroutine)
 
  By: David Schwartz
 
@@ -2034,9 +2029,9 @@ JUMPTBL ochar_react_start_calls[] =
 extern JUMPTBL motaro_branches[];
 extern JUMPTBL sk_branches[];
 
-void reaction_start(WORD rid,FUNC airroutine,WORD boss_offset,FUNC ccroutine)
+void reaction_start(uint16 rid,FUNC airroutine,uint16 boss_offset,FUNC ccroutine)
 {
-	WORD air_react=0;
+	uint16 air_react=0;
 
 	switch (rid)
 	{
@@ -2082,7 +2077,7 @@ void reaction_start(WORD rid,FUNC airroutine,WORD boss_offset,FUNC ccroutine)
 }
 
 /******************************************************************************
- Function: void update_his_hit_queue(WORD pa7)
+ Function: void update_his_hit_queue(uint16 pa7)
 
  By: David Schwartz
 
@@ -2094,7 +2089,7 @@ void reaction_start(WORD rid,FUNC airroutine,WORD boss_offset,FUNC ccroutine)
 
  Description: update other dudes hit queu
 ******************************************************************************/
-void update_his_hit_queue(WORD pa7)
+void update_his_hit_queue(uint16 pa7)
 {
 	PROCESS *pa13;
 
@@ -2197,7 +2192,7 @@ void r_tusk_blur(void)
 	void *ta9;
 	void *ta10;
 	PROCESS *ta13;
-	WORD ta0,ta1;
+	uint16 ta0,ta1;
 	void *shape;
 
 	reaction_start(REACT_START,NULL,if_shao_then_pass(1),NULL);
@@ -2566,7 +2561,7 @@ void r_jax_zap(void)
 
 	reaction_start(REACT_START,airborn_hit_no_sound,1,NULL);
 
-	(long)current_proc->a0=SCX(0x40000);
+	(sint32)current_proc->a0=SCX(0x40000);
 	stumble_back_vel();
 }
 
@@ -2629,7 +2624,7 @@ void r_hat(void)
 ******************************************************************************/
 void stumble_back_vel(void)
 {
-	away_x_vel(current_proc,current_proc->pa8,(long)current_proc->a0);
+	away_x_vel(current_proc,current_proc->pa8,(sint32)current_proc->a0);
 
 	animate_a9(0x0004,ANIM_STUMBLE);
 
@@ -2696,7 +2691,7 @@ void reaction_start_chores(void)
 ******************************************************************************/
 void update_hit_queue(void)
 {
-	WORD *hitque;
+	uint16 *hitque;
 
 	if (current_proc->pa8==p1_obj)									// set correct hit queue
 		hitque=p1_hitq;
@@ -2762,7 +2757,7 @@ void b_boss_hit1(void)
 
 	block_shake(ANIM_STANDBLOCK,3,2);
 
-	(long)current_proc->a0=SCX(0x40000);
+	(sint32)current_proc->a0=SCX(0x40000);
 	stumble_back_vel();
 }
 
@@ -2934,7 +2929,7 @@ void b_sweep(void)
 }
 
 /******************************************************************************
- Function: void block_shake_n_exit(WORD scnt,WORD sleep)
+ Function: void block_shake_n_exit(uint16 scnt,uint16 sleep)
 
  By: David Schwartz
 
@@ -2947,7 +2942,7 @@ void b_sweep(void)
 
  Description:	shake and exit for blocking a hit routine
 ******************************************************************************/
-void block_shake_n_exit(WORD scnt,WORD sleep)
+void block_shake_n_exit(uint16 scnt,uint16 sleep)
 {
 	block_shake(get_block_ani_off(),scnt,sleep);
 	block_exit();
@@ -2992,7 +2987,7 @@ void block_exit(void)
 }
 
 /******************************************************************************
- Function: WORD get_block_ani_off(void)
+ Function: uint16 get_block_ani_off(void)
 
  By: David Schwartz
 
@@ -3004,7 +2999,7 @@ void block_exit(void)
 
  Description:	determine which block animation to display
 ******************************************************************************/
-WORD get_block_ani_off(void)
+uint16 get_block_ani_off(void)
 {
 	void *start,*ta9;
 
@@ -3030,7 +3025,7 @@ WORD get_block_ani_off(void)
 }
 
 /******************************************************************************
- Function: void block_shake(WORD anioff,WORD scnt,WORD sleep)
+ Function: void block_shake(uint16 anioff,uint16 scnt,uint16 sleep)
 
  By: David Schwartz
 
@@ -3044,7 +3039,7 @@ WORD get_block_ani_off(void)
 
  Description:	Handy routine to shake someone who is blocking
 ******************************************************************************/
-void block_shake(WORD anioff,WORD scnt,WORD sleep)
+void block_shake(uint16 anioff,uint16 scnt,uint16 sleep)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -3065,7 +3060,7 @@ void block_shake(WORD anioff,WORD scnt,WORD sleep)
 	return;
 }
 
-void block_shake_ani(WORD pa0)
+void block_shake_ani(uint16 pa0)
 {
 	do_next_a9_frame(current_proc->pa8);
 	current_proc->p_comp_flag=PC_BLOCK_SHAKE_WAKE;
@@ -3074,7 +3069,7 @@ void block_shake_ani(WORD pa0)
 	return;
 }
 /******************************************************************************
- Function: void fall_on_my_back(short pa0,short pa1,long pa2,WORD pa3)
+ Function: void fall_on_my_back(short pa0,short pa1,sint32 pa2,uint16 pa3)
 
  By: David Schwartz
 
@@ -3143,10 +3138,10 @@ void land_on_my_back(void)
 	getup_local_reaction_exit;
 }
 
-WORD getup_speeds[]= {4,4,4,4,4,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4};
+uint16 getup_speeds[]= {4,4,4,4,4,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4};
 
 /******************************************************************************
- Function: void gup2(WORD ani)
+ Function: void gup2(uint16 ani)
 
  By: David Schwartz
 
@@ -3160,11 +3155,11 @@ WORD getup_speeds[]= {4,4,4,4,4,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4};
 	sweepup_local_reaction_exit
 	getup_local_reaction_exit
 ******************************************************************************/
-void gup2(WORD ani)
+void gup2(uint16 ani)
 {
-	WORD *speedtbl=getup_speeds;
+	uint16 *speedtbl=getup_speeds;
 
-	(WORD *)current_proc->a11=getup_speeds;		// set for drone process
+	(uint16 *)current_proc->a11=getup_speeds;		// set for drone process
 
 	check_stay_down();				// should I even get up at all ?
 	check_winner_status();
@@ -3226,7 +3221,7 @@ void gup2(WORD ani)
 }
 
 /******************************************************************************
- Function: void repell_one_of_us(long vel_me,long vel_him,JUMPTBL xferpt)
+ Function: void repell_one_of_us(sint32 vel_me,sint32 vel_him,JUMPTBL xferpt)
 
  By: David Schwartz
 
@@ -3240,7 +3235,7 @@ void gup2(WORD ani)
 
  Description:	Repells one of us based on our position on the scr
 ******************************************************************************/
-void repell_one_of_us(long vel_me,long vel_him,JUMPTBL xferpt)
+void repell_one_of_us(sint32 vel_me,sint32 vel_him,JUMPTBL xferpt)
 {
 	if (am_i_close_to_edge(current_proc)==SYSTEM_CARRY_SET)
 	{
@@ -3305,7 +3300,7 @@ void shake_n_sound(void)
 }
 
 /******************************************************************************
- Function: void reverse_ani(WORD sleeptime,WORD anioff)
+ Function: void reverse_ani(uint16 sleeptime,uint16 anioff)
 
  By: David Schwartz
 
@@ -3319,7 +3314,7 @@ void shake_n_sound(void)
  Description:	 Walk backwards through an animation starting at the
                   2nd to last frame
 ******************************************************************************/
-void reverse_ani(WORD sleeptime,WORD anioff)
+void reverse_ani(uint16 sleeptime,uint16 anioff)
 {
 	get_char_ani(ANIM_TABLE1,anioff);
 	current_proc->a10=(ADDRESS)(((ADDRESS *)current_proc->pa9)-1);
@@ -3338,7 +3333,7 @@ void reverse_ani(WORD sleeptime,WORD anioff)
 }
 
 /******************************************************************************
- Function: void shake_on_my_back(WORD anispeed,WORD scount)
+ Function: void shake_on_my_back(uint16 anispeed,uint16 scount)
 
  By: David Schwartz
 
@@ -3351,7 +3346,7 @@ void reverse_ani(WORD sleeptime,WORD anioff)
 
  Description:	do the "shake on my back" animation given:
 ******************************************************************************/
-void shake_on_my_back(WORD anispeed,WORD scount)
+void shake_on_my_back(uint16 anispeed,uint16 scount)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -3370,7 +3365,7 @@ void shake_on_my_back(WORD anispeed,WORD scount)
 }
 
 /******************************************************************************
- Function: void blast_entry(long pa4,void *pa5,void *pa6,long pa7)
+ Function: void blast_entry(sint32 pa4,void *pa5,void *pa6,sint32 pa7)
 
  By: David Schwartz
 
@@ -3385,7 +3380,7 @@ void shake_on_my_back(WORD anispeed,WORD scount)
 
  Description:	blast player through roof
 ******************************************************************************/
-void blast_entry(long pa4,void *pa5,void *pa6,long pa7)
+void blast_entry(sint32 pa4,void *pa5,void *pa6,sint32 pa7)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -3440,7 +3435,7 @@ void smoke_if_smoke(void)
 	return;
 }
 
-void blast_init(long pa4,void *pa5,void *pa6,long pa7)
+void blast_init(sint32 pa4,void *pa5,void *pa6,sint32 pa7)
 {
 	PROCESS *pa0;
 
@@ -4210,7 +4205,7 @@ void cc_punch(void)
 }
 
 /******************************************************************************
- Function: void avoid_corner_trap_b(WORD pa1)
+ Function: void avoid_corner_trap_b(uint16 pa1)
 
  By: David Schwartz
 
@@ -4222,9 +4217,9 @@ void cc_punch(void)
 
  Description:	avoid corner trap
 ******************************************************************************/
-void avoid_corner_trap_b(WORD pa1)
+void avoid_corner_trap_b(uint16 pa1)
 {
-	WORD ta0;
+	uint16 ta0;
 
 	ta0=current_proc->pdata.p_hit;
 
@@ -4250,7 +4245,7 @@ void avoid_corner_trap_b(WORD pa1)
 ******************************************************************************/
 void b_scream(void)
 {
-	(LONG)current_proc->a0=SCX(0x40000);
+	(uint32)current_proc->a0=SCX(0x40000);
 	stumble_back_vel();
 }
 
@@ -4306,7 +4301,7 @@ void suspend_wait_action_jsrp(void)
 
 
 /******************************************************************************
- Function: WORD *get_my_hitq(OBJECT *pa8)
+ Function: uint16 *get_my_hitq(OBJECT *pa8)
 
  By: David Schwartz
 
@@ -4318,10 +4313,10 @@ void suspend_wait_action_jsrp(void)
 
  Description:	get a pointer to a hit queue
 ******************************************************************************/
-WORD *get_my_hitq(OBJECT *pa8)
+uint16 *get_my_hitq(OBJECT *pa8)
 {
 	if (p1_obj==pa8)
-		return((WORD *)current_proc->a0=p1_hitq);
-	else return((WORD *)current_proc->a0=p2_hitq);
+		return((uint16 *)current_proc->a0=p1_hitq);
+	else return((uint16 *)current_proc->a0=p2_hitq);
 }
 

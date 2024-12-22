@@ -68,7 +68,7 @@ enum HandleFlag {NoHandle,YesHandle};
           to programmers for timing measurements
     */
 
-extern volatile unsigned long millicount;
+extern volatile uint32 millicount;
 
     /*------------------------------------------------------------------*/
     /*
@@ -206,15 +206,15 @@ extern char *wess_get_wmd_end (void);
 #define TRIGGER_REVERB   (0x1L<< 8)
 
 typedef struct  {
-                    unsigned long   mask;
-                    unsigned char   volume;   /* 0-127 */
-                    unsigned char   pan;      /* 0-127, 64 center */
+                    uint32   mask;
+                    uint8   volume;   /* 0-127 */
+                    uint8   pan;      /* 0-127, 64 center */
                     short           patch;    /* 0-32767 */
                     short           pitch;    /* -8192 to 8191 */
-                    unsigned char   mutemode; /* 0-7 */
-                    unsigned char   reverb;
-                    unsigned short  tempo;
-                    unsigned long   timeppq;
+                    uint8   mutemode; /* 0-7 */
+                    uint8   reverb;
+                    uint16  tempo;
+                    uint32   timeppq;
                 } TriggerPlayAttr;
 
     /* the basic sequence trigger call */

@@ -35,15 +35,15 @@
 /* diagcoin, coinage */
 //void p_start(void);
 //void p_cont(void);
-//WORD cr_strtp(void);
-//WORD cr_contp(void);
-//WORD get_credits(void);
+//uint16 cr_strtp(void);
+//uint16 cr_contp(void);
+//uint16 get_credits(void);
 
 /* diagcmos, audits */
 short get_adj_diff_word(short *);
 
 /* diagdtst, dip switch/memory card */
-WORD read_dip(void);
+uint16 read_dip(void);
 
 
 /*

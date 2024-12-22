@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -119,7 +114,7 @@ void mk3_bio(void)
 }
 
 /******************************************************************************
- Function: void mk3_gradient(WORD pa0)
+ Function: void mk3_gradient(uint16 pa0)
 
  By: David Schwartz
 
@@ -132,7 +127,7 @@ void mk3_bio(void)
  Description:  display fighter gradients
 ******************************************************************************/
 extern void *gradient_txt[];
-void mk3_gradient(WORD pa0)
+void mk3_gradient(uint16 pa0)
 {
 	load_bkgd=BKGD_MK3_RGRAD+pa0;								// load correct gradient
 	init_background_module(table_o_mods[load_bkgd]);

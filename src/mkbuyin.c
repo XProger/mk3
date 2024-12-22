@@ -11,11 +11,6 @@ extern int f_block_flip;
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -53,7 +48,7 @@ extern char txt_prepare[];
 
 
 extern void *buyin_module[];
-extern WORD WHITE_p[];
+extern uint16 WHITE_p[];
 /******************************************************************************
  Function: void do_buyin(void)
 
@@ -254,7 +249,7 @@ COINS_WERE_ADDED:
 }
 
 /******************************************************************************
- Function: void amenu2(WORD aindex,OBJECT **olst)
+ Function: void amenu2(uint16 aindex,OBJECT **olst)
 
  By: David Schwartz
 
@@ -266,10 +261,10 @@ COINS_WERE_ADDED:
 
  Description:	adjust menu display stuff up or down
 ******************************************************************************/
-void amenu2(WORD aindex,OBJECT **olst)
+void amenu2(uint16 aindex,OBJECT **olst)
 {
 	OBJECT *obj;
-	long vel,pos;
+	sint32 vel,pos;
 
 	switch (aindex)
 	{
@@ -340,7 +335,7 @@ void eliminate_buyins(void)
 }
 
 /******************************************************************************
- Function: void elim2(WORD *pstate,WORD *pwiar)
+ Function: void elim2(uint16 *pstate,uint16 *pwiar)
 
  By: David Schwartz
 
@@ -353,7 +348,7 @@ void eliminate_buyins(void)
 
  Description:	common routine for eliminate_buyins
 ******************************************************************************/
-void elim2(WORD *pstate,WORD *pwiar)
+void elim2(uint16 *pstate,uint16 *pwiar)
 {
 	if (*pstate==PS_BUYIN)
 	{
@@ -365,7 +360,7 @@ void elim2(WORD *pstate,WORD *pwiar)
 }
 
 /******************************************************************************
- Function: char *get_buyin_msg(FNTSETUP *fptr,WORD pstate,WORD player)
+ Function: char *get_buyin_msg(FNTSETUP *fptr,uint16 pstate,uint16 player)
 
  By: David Schwartz
 
@@ -379,7 +374,7 @@ void elim2(WORD *pstate,WORD *pwiar)
 
  Description:	get correct message to display
 ******************************************************************************/
-char *get_buyin_msg(FNTSETUP *fptr,WORD pstate,WORD player)
+char *get_buyin_msg(FNTSETUP *fptr,uint16 pstate,uint16 player)
 {
 	char *cptr;
 
@@ -443,10 +438,10 @@ char *get_buyin_msg(FNTSETUP *fptr,WORD pstate,WORD player)
 ******************************************************************************/
 char *get_ctc_msg(void)
 {
-	WORD count;
+	uint16 count;
 	char *cptr;
 
-	if (cr_strtp()==TRUE)
+	if (cr_strtp()==1)
 		cptr=txt_start_to_continue;
 	else
 	{
@@ -550,7 +545,7 @@ void buyin_pick(short *x,short *y)
 }
 
 /******************************************************************************
- Function: void shape_buyin_num(WORD num,OBJECT *obj_num)
+ Function: void shape_buyin_num(uint16 num,OBJECT *obj_num)
 
  By: David Schwartz
 
@@ -563,7 +558,7 @@ void buyin_pick(short *x,short *y)
 
  Description:	display current countdown value and shadow
 ******************************************************************************/
-void shape_buyin_num(WORD num,OBJECT *obj_num)
+void shape_buyin_num(uint16 num,OBJECT *obj_num)
 {
 	FNTTPAGE *fptr;
 

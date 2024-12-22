@@ -10,11 +10,6 @@
 #define FASTSHAO 1
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkos.h"
 #include "mkobj.h"
@@ -46,7 +41,7 @@
 
 #include "mkvs.h"
 
-//extern BYTE mock_heap[];// __attribute__ ((aligned(4)));
+//extern uint8 mock_heap[];// __attribute__ ((aligned(4)));
 
 void trick_buttons(int,int);
 
@@ -124,7 +119,7 @@ void show_page_o_the_godz(void)
 	return;
 }
 /******************************************************************************
- Function: void show_ending_story(WORD pa0)
+ Function: void show_ending_story(uint16 pa0)
 
  By: David Schwartz
 
@@ -138,7 +133,7 @@ void show_page_o_the_godz(void)
 ******************************************************************************/
 extern void *dlists_end1[];
 extern void *dlists_end2[];
-void show_ending_story(WORD pa0)
+void show_ending_story(uint16 pa0)
 {
 	murder_myoinit_score();
 	DISPLAY_OFF;
@@ -188,7 +183,7 @@ char txt_arcade1[]="ULTIMATE MK3 ARCADE KODE";
 char txt_end_gameover[]="GAME OVER";
 extern void *ultimate_anims[];
 extern void *smoke_symbol_table[];
-LONG arcade_codes[]=
+uint32 arcade_codes[]=
 {
 	0x227227,						// top of table most frequennt codes
 	0x050050,
@@ -201,9 +196,9 @@ LONG arcade_codes[]=
 void arcade_page(void)
 {
 	OBJECT *obj;
-	WORD i;
-	LONG sindex;
-	LONG showcode;
+	uint16 i;
+	uint32 sindex;
+	uint32 showcode;
 
 	gstate=GS_UNLOCK_SMOKE;
 
@@ -267,8 +262,8 @@ void arcade_page(void)
 }
 
 //WIN95:
-extern WORD *all_palettes[];
-void KLUGE_fadein_jsrp(WORD pa10)
+extern uint16 *all_palettes[];
+void KLUGE_fadein_jsrp(uint16 pa10)
 {
 	PROCESS *ptemp;
 
@@ -279,7 +274,7 @@ void KLUGE_fadein_jsrp(WORD pa10)
 	fadein(all_palettes);				// fade in
 
 	ptemp=CREATE(PID_FADE,skyup);
-	(LONG)ptemp->pa9=0x800;
+	(uint32)ptemp->pa9=0x800;
 	ptemp->a10=irqskye;
 
 	process_sleep(1); //WIN95: PREVENT SCREEN FLASH (3) to work!!!!
@@ -309,9 +304,9 @@ char txt_from_this[]="FROM THIS POINT ON....";
 char txt_smoke_is_act[]="SMOKE IS AT YOUR CONTROL";
 extern char txt_smoke1[];
 #if FINAL_BRIEF==0
-WORD the_code[]={1,1,1,1,1,1,0xffff};
+uint16 the_code[]={1,1,1,1,1,1,0xffff};
 #else
-WORD the_code[]={0,1,0,6,9,6,0xffff};
+uint16 the_code[]={0,1,0,6,9,6,0xffff};
 #endif
 extern void *smoke_symbol_table[];
 extern void *ultimate_anims[];
@@ -319,7 +314,7 @@ void smoke_page(void)
 {
 	OBJECT *obj;
 	OBJECT **ta3;
-	WORD *ta5;
+	uint16 *ta5;
 	OBJECT *sym[10];
 	int cmask;
 	int pmask;
@@ -354,7 +349,7 @@ void smoke_page(void)
 
 	ta3=sym;			// a3 --> 1st symbol object
 
-	(LONG)current_proc->pa9=6;
+	(uint32)current_proc->pa9=6;
 	/* smoke 3 */
 	do
 	{
@@ -367,9 +362,9 @@ void smoke_page(void)
 		(short)current_proc->a11+=(2+obj->osize.u.xpos);
 		*ta3=obj;			// save object here
 		ta3++;
-		(LONG)obj->oslink=0;			// symbol offset
+		(uint32)obj->oslink=0;			// symbol offset
 	}
-	while(--((LONG)current_proc->pa9)>0 );
+	while(--((uint32)current_proc->pa9)>0 );
 
 	//pds_centered(txt_end_gameover,SCX(0xc8),SCY(0x10)+16);
 
@@ -381,7 +376,7 @@ void smoke_page(void)
 	/* ultimate_scan */
 	CREATE(PID_SMOKE_TIMER,count_down_timer);
 
-	(LONG)current_proc->pdata.p_joyport=tick;
+	(uint32)current_proc->pdata.p_joyport=tick;
 
 	c_hp[0]=c_hp[1]=0;
 	c_lp[0]=c_lp[1]=0;
@@ -424,7 +419,7 @@ void smoke_page(void)
 	do
 	{
 		obj=(OBJECT*)(*ta3);
-		if (*ta5!=(LONG)obj->oslink)
+		if (*ta5!=(uint32)obj->oslink)
 			break;
 		ta5++;
 		ta3++;
@@ -458,7 +453,7 @@ void ultimate_exit(void)
 
 void smoke_jackpot(void)
 {
-	WORD ta10;
+	uint16 ta10;
 
 	tsound(0x7e);			// outstanding!
 
@@ -536,7 +531,7 @@ void count_shape(OBJECT *obj)
 
  Description:	start offscreen
 ******************************************************************************/
-WORD *ultimate_button_ram_spots[]=
+uint16 *ultimate_button_ram_spots[]=
 {
 	l_hp,		// symbol #1
 	l_lp,		// symbol #2
@@ -563,7 +558,7 @@ int mask_table[]=
 void trick_buttons(int curr,int prev)
 {
 	int i;
-	WORD *ta0;
+	uint16 *ta0;
 
 	for ( i=0;i<6;i++)
 	{
@@ -577,8 +572,8 @@ void trick_buttons(int curr,int prev)
 
 void smoke_check_button(OBJECT *obj)
 {
-	WORD *ta0,*ta2;
-	long offset;
+	uint16 *ta0,*ta2;
+	sint32 offset;
 
 	current_proc->pa8=obj;
 
@@ -588,13 +583,13 @@ void smoke_check_button(OBJECT *obj)
 	{
 		ta2=&combo_1+current_proc->a0;		// a2 ---> combo ram to change
 
-		offset=(long)obj->oslink+(long)current_proc->a3;
+		offset=(sint32)obj->oslink+(sint32)current_proc->a3;
 		if (offset<0)
 			offset=9;
 		if (offset>9)
 			offset=0;
 
-		(long)obj->oslink=offset;
+		(sint32)obj->oslink=offset;
 		*ta2=offset;					// stuff intro combo ram as well
 
 		switch (offset)		// stuff new offset into ram
@@ -655,7 +650,7 @@ void smoke_check_button(OBJECT *obj)
 void shao_kahn_death_fx(void)
 {
 	ADDRESS ta1,ta2,ta3,ta4,ta5,ta6,ta7;
-	WORD winchar;
+	uint16 winchar;
 
 	p1_obj->oid|=0x8000;
 	p2_obj->oid|=0x8000;
@@ -880,7 +875,7 @@ nosounds();
 	stack_jump(game_over);
 }
 
-void sk_die_tower(WORD pa10,WORD pa11h,WORD pa11l)
+void sk_die_tower(uint16 pa10,uint16 pa11h,uint16 pa11l)
 {
 	init_and_multi_plane(BKGD_SKDIE1_MOD);
 	shake_a11(pa11h,pa11l);
@@ -888,7 +883,7 @@ void sk_die_tower(WORD pa10,WORD pa11h,WORD pa11l)
 	return;
 }
 
-void sk_die_pit(WORD pa10,WORD pa11h,WORD pa11l)
+void sk_die_pit(uint16 pa10,uint16 pa11h,uint16 pa11l)
 {
 	init_and_multi_plane(BKGD_SKPIT_MOD);
 	CREATE(PID_FX,shao_kahn_dying2);
@@ -897,7 +892,7 @@ void sk_die_pit(WORD pa10,WORD pa11h,WORD pa11l)
 	return;
 }
 
-void init_and_multi_plane(WORD pa0)
+void init_and_multi_plane(uint16 pa0)
 {
 	murder_myoinit_score();
 	load_bkgd=pa0;
@@ -906,7 +901,7 @@ void init_and_multi_plane(WORD pa0)
 
 	/* change to mock heap so we dont run out of memory */
 //WIN95: FIX_REMOVED_EXECESS_HEAPS 
-//	idcomp_base=(LONG *)mock_heap;
+//	idcomp_base=(uint32 *)mock_heap;
 
 	return;
 }
@@ -954,7 +949,7 @@ void rayman(void)
 {
 	OBJECT *obj;
 	OBJECT *oa11=current_proc->pa8;
-	WORD aninum=current_proc->a11;
+	uint16 aninum=current_proc->a11;
 	void *animframe;
 	short *tbl;
 
@@ -1006,7 +1001,7 @@ void sk_die_setup(void)
 	return;
 }
 
-void kahn_flash(WORD pa0,void *pa1)
+void kahn_flash(uint16 pa0,void *pa1)
 {
 	irqskye=pa0;
 	swpal(pa1,p1_obj);
@@ -1062,7 +1057,7 @@ void sk_ray_setup(void)
 	OBJECT *obj;
 	OBJECT *oa11=current_proc->pa8;
 	void *animframe;
-	WORD aninum=current_proc->a11;
+	uint16 aninum=current_proc->a11;
 
 	/* setup first death ray animation */
 	get_char_ani(ANIM_TABLE1,aninum);
@@ -1153,7 +1148,7 @@ void winner_msg_rise(void)
 	return;
 }
 
-void set_objlst2_vel(long pa1)
+void set_objlst2_vel(sint32 pa1)
 {
 	OBJECT *oa0;
 
@@ -1188,7 +1183,7 @@ extern void *cast_table[];
 void mk3_cast_o_characters(void)
 {
 	void *ta11;
-	WORD ta11_p1,ta11_p2;
+	uint16 ta11_p1,ta11_p2;
 	OBJECT *obj1=NULL,*obj2=NULL;
 	PROCESS *p1,*p2;
 
@@ -1214,8 +1209,8 @@ void mk3_cast_o_characters(void)
 		while (GET_LONG(ta11)!=0)
 		{
 			(ADDRESS)current_proc->pa8=GET_LONG(ta11)++;		// get txt
-			(WORD)current_proc->a0=GET_WORD(ta11)++;			// get x pos
-			(WORD)current_proc->a1=GET_WORD(ta11)++;			// get y pos
+			(uint16)current_proc->a0=GET_WORD(ta11)++;			// get x pos
+			(uint16)current_proc->a1=GET_WORD(ta11)++;			// get y pos
 			pds_centered((char*)current_proc->pa8,(short)current_proc->a0,(short)current_proc->a1);
 		}
 
@@ -1312,7 +1307,7 @@ void take_a_bow(void)
 	ground_ochar();
 	current_proc->pdata.p_ganiy=obj->oypos.u.intpos;
 	obj->oypos.u.intpos+=0x90;
-	obj->oxpos.u.intpos=worldtlx.u.intpos+(WORD)current_proc->a11;
+	obj->oxpos.u.intpos=worldtlx.u.intpos+(uint16)current_proc->a11;
 
 	get_char_ani(ANIM_TABLE1,ANIM_JUMPUP);
 	((ADDRESS *)current_proc->pa9)++;
@@ -1365,12 +1360,12 @@ void run_away(void)
 	/* tab3 */
 	if (obj->oxpos.u.intpos>=(worldtlx.u.intpos+SCRRGT/2))
 	{
-		(long)current_proc->a11=SCX(0x80000);
+		(sint32)current_proc->a11=SCX(0x80000);
 		flip_multi(obj);
 	}
 	else
 	{
-		(long)current_proc->a11=-SCX(0x80000);
+		(sint32)current_proc->a11=-SCX(0x80000);
 	}
 
 	/* rleft, exit stage right or left */
@@ -1381,7 +1376,7 @@ void run_away(void)
 	do
 	{
 		process_sleep(1);
-		obj->oxvel.pos=(long)current_proc->a11;
+		obj->oxvel.pos=(sint32)current_proc->a11;
 		next_anirate();
 	}
 	while(--current_proc->a10>0);
@@ -1582,7 +1577,7 @@ extern OIMGTBL T_TOBIAS;
 extern void *FACES_anims[];
 char txt_mk3_dteam[]="MK3 SONY DEVELOPMENT TEAM";
 char txt_mk_design[]="MORTAL KOMBAT 3 DESIGN TEAM";
-WORD team_fade_in[]={0,0,8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128,0xffff};
+uint16 team_fade_in[]={0,0,8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128,0xffff};
 DTEAM sony_team_table[]=
 {
 	{txt_markm,160,SCY(0xdd)+20},
@@ -1660,7 +1655,7 @@ void sony_graphics_setup(void);
 void mk3_design_team(DTEAM *dptr)
 {
 	OBJECT *oa0;
-	WORD *pal;
+	uint16 *pal;
 	PROCESS *ptemp;
 
 	clr_scrn();
@@ -1712,10 +1707,10 @@ void mk3_design_team(DTEAM *dptr)
 			ptemp=CREATE(PID_FADE,fadeproc);
 			pal=dptr->t1;
 			((OIMGTBL *)pal)++;
-			pal=(WORD *)GET_LONG(pal);
-			(WORD *)ptemp->a11=team_fade_in;
-			(LONG)ptemp->pa9=findpal(pal);
-			(WORD *)ptemp->pa8=pal;              // palette local
+			pal=(uint16 *)GET_LONG(pal);
+			(uint16 *)ptemp->a11=team_fade_in;
+			(uint32)ptemp->pa9=findpal(pal);
+			(uint16 *)ptemp->pa8=pal;              // palette local
 
 			dptr++;
 		};

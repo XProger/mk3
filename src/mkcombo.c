@@ -9,11 +9,6 @@
 ******************************************************************************/
 
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -36,7 +31,7 @@
 /******************************************************************************/
 
 /* located in mkcombo.s */
-extern WORD scom_axe_up[];
+extern uint16 scom_axe_up[];
 /******************************************************************************/
 
 COMBO *ochar_elbow_combos[]=
@@ -100,7 +95,7 @@ COMBO *ochar_knee_combos[]=
 ******************************************************************************/
 void do_knee(void)
 {
-	WORD result;
+	uint16 result;
 
 	OBJECT *obj=current_proc->pa8;
 
@@ -122,7 +117,7 @@ void do_knee(void)
 	return;
 }
 
-void knee_elbow_blocked(WORD pa0)
+void knee_elbow_blocked(uint16 pa0)
 {
 	process_sleep(0x10);
 	retract_strike(pa0);
@@ -246,14 +241,14 @@ COMB8:
 #if SONY_PSX
 		/* -SONY- conv note code spcae is 0x8000000 or greater */
 #endif
-//WIN95	if ((LONG)ctbl->c_next >= 0x80000000)
-		if ((LONG)ctbl->c_next >= 0x400000)
+//WIN95	if ((uint32)ctbl->c_next >= 0x80000000)
+		if ((uint32)ctbl->c_next >= 0x400000)
 		{
 			ctbl=(COMBO *)(ctbl->c_next);
 			goto COMB0;					// neg = process it
 		}
 
-		process_sleep((WORD)(ctbl->c_next));
+		process_sleep((uint16)(ctbl->c_next));
 		goto COMB9;
 	}
 	else
@@ -284,7 +279,7 @@ FUNCW requirement_table[]=
 };
 
 /******************************************************************************
- Function: WORD combo_scan_a11(COMBO **ctbl)
+ Function: uint16 combo_scan_a11(COMBO **ctbl)
 
  By: David Schwartz
 
@@ -297,10 +292,10 @@ FUNCW requirement_table[]=
 
  Description:	scan a combo table and detrmine if valid combo started
 ******************************************************************************/
-WORD combo_scan_a11(COMBO **ctbl)
+uint16 combo_scan_a11(COMBO **ctbl)
 {
 	COMBO *ta11=*ctbl;
-	WORD *cbutton;
+	uint16 *cbutton;
 
 	/* cscan1 */
 	do
@@ -362,7 +357,7 @@ COMBOF:
 }
 
 /******************************************************************************
- Function: inline void a9_combo_ani(WORD pa9)
+ Function: inline void a9_combo_ani(uint16 pa9)
 
  By: David Schwartz
 
@@ -374,7 +369,7 @@ COMBOF:
 
  Description:	combo anim setup
 ******************************************************************************/
-void a9_combo_ani(WORD pa9)
+void a9_combo_ani(uint16 pa9)
 {
 	find_ani_part_a14(pa9>>8,pa9 & 0xff);
 
@@ -408,7 +403,7 @@ void clear_combo_butn(void)
 }
 
 /******************************************************************************
- Function: WORD check_axe_up_combo(void)
+ Function: uint16 check_axe_up_combo(void)
 
  By: David Schwartz
 
@@ -421,7 +416,7 @@ void clear_combo_butn(void)
 
  Description:	see if combo is performed
 ******************************************************************************/
-WORD check_axe_up_combo(void)
+uint16 check_axe_up_combo(void)
 {
 	(PROCESS *)current_proc->pdata.p_store4=current_proc;		// this is assumed
 
@@ -432,22 +427,22 @@ WORD check_axe_up_combo(void)
  COMBO STUB FOR CORRECT ROUTINES
 ************************************************/
 
-WORD combo_is_stick_away(void)
+uint16 combo_is_stick_away(void)
 {
 	return(is_stick_away(current_proc));
 }
 
-WORD combo_is_stick_down(void)
+uint16 combo_is_stick_down(void)
 {
 	return(is_stick_down(current_proc));
 }
 
-WORD combo_is_stick_toward(void)
+uint16 combo_is_stick_toward(void)
 {
 	return(is_stick_toward(current_proc));
 }
 
-WORD set_his_half_damage(void)
+uint16 set_his_half_damage(void)
 {
 	if ((current_proc->pdata.p_otherproc)->pdata.p_hit>=3)
 		set_half_damage(current_proc->pdata.p_otherguy);

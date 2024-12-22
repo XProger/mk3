@@ -11,11 +11,6 @@
 /* INCLUDES */
 #include <stdio.h>
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -37,7 +32,7 @@ extern FNTSETUP pf_dave_smallc_soff[];
 extern FNTSETUP pf_dave_smallc[];
 extern FNTSETUP pf_dave_smallr[];
 extern FNTSETUP pf_dave_smalll[];
-extern WORD YELLOW_p[];
+extern uint16 YELLOW_p[];
 /* 7 Point Italics */
 FNTTPAGE font7_panel_info[]=
 {
@@ -312,7 +307,7 @@ hString p7_centered(char *pa8,short pa9x,short pa9y)
 	fnt_state.fnt_posy=pa9y;
 	return(mk_printf(pa8));
 }
-hString p7_centered_soff(char *pa8,short pa9x,short pa9y,WORD *pal)
+hString p7_centered_soff(char *pa8,short pa9x,short pa9y,uint16 *pal)
 {
 	lm_setup_pal(pf_7point_soff,pal);
 	fnt_state.fnt_posx=pa9x;
@@ -467,7 +462,7 @@ void lm_printf(FNTSETUP *fnt_info)
 }
 
 /******************************************************************************
- Function: void lm_printf_p1(FNTSETUP *fnt_info,WORD parm1)
+ Function: void lm_printf_p1(FNTSETUP *fnt_info,uint16 parm1)
 
  By: David Schwartz
 
@@ -480,7 +475,7 @@ void lm_printf(FNTSETUP *fnt_info)
 
  Description:	setup the fnt state and print out the string has 1 parameter to stick into the string
 ******************************************************************************/
-void lm_printf_p1(FNTSETUP *fnt_info,WORD parm1)
+void lm_printf_p1(FNTSETUP *fnt_info,uint16 parm1)
 {
 	lm_setup(fnt_info);
 	fnt_info++;					// move to string
@@ -494,7 +489,7 @@ void lm_printf_p1(FNTSETUP *fnt_info,WORD parm1)
 }
 
 /******************************************************************************
- Function: void printf_p1(char *msg,WORD parm1)
+ Function: void printf_p1(char *msg,uint16 parm1)
 
  By: David Schwartz
 
@@ -507,7 +502,7 @@ void lm_printf_p1(FNTSETUP *fnt_info,WORD parm1)
 
  Description:	print out the string has 1 parameter to stick into the string
 ******************************************************************************/
-void printf_p1(char *msg,WORD parm1)
+void printf_p1(char *msg,uint16 parm1)
 {
 	/* convert info */
 	sprintf(fnt_buffer,msg,parm1);
@@ -587,9 +582,9 @@ hString mk_printf(char *cptr)
 
 hString stringer(void)
 {
-static u_short stringid = 0;
+static uint16 stringid = 0;
 
-	LONG str_flags;
+	uint32 str_flags;
 	short b2;				// emul b2 register
 	XYTYPE initpos;		// a3
 	char cur_char;
@@ -659,7 +654,7 @@ static u_short stringid = 0;
 					((char *)(current_proc->pa8))++;					// next char
 					break;
 				case NEW_SPACING:
-					fnt_state.fnt_spacing=(WORD)(*((char *)(current_proc->pa8)));
+					fnt_state.fnt_spacing=(uint16)(*((char *)(current_proc->pa8)));
 					((char *)(current_proc->pa8))++;					// next char
 					break;
 				case ASCII_CR:
@@ -699,7 +694,7 @@ static u_short stringid = 0;
 			}
 
 			/* strnchar, legal character draw time */
-			fptr=(font_lists[fnt_state.fnt_num].f_ptr)+((WORD)cur_char-0x21);		// get ptr to correct character
+			fptr=(font_lists[fnt_state.fnt_num].f_ptr)+((uint16)cur_char-0x21);		// get ptr to correct character
 
 			if ((obj=get_object())!=NULL)
 			{
@@ -843,7 +838,7 @@ void spacing(void)
 }
 
 /******************************************************************************
- Function: void justify(WORD jindex)
+ Function: void justify(uint16 jindex)
 
  By: David Schwartz
 
@@ -863,7 +858,7 @@ void spacing(void)
 
  Description:	justify the string position
 ******************************************************************************/
-void justify(WORD jindex)
+void justify(uint16 jindex)
 {
 	switch (jindex)
 	{
@@ -879,7 +874,7 @@ void justify(WORD jindex)
 }
 
 /*number of argument bytes for control character (1-1f) */
-BYTE control_tab[] =
+uint8 control_tab[] =
 {
 	2,2,2,4,4,4,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 };
@@ -915,7 +910,7 @@ short strnglen(void)
 	{
 		if (*fptr<0x20)
 		{
-			fptr+=control_tab[(WORD)*fptr];		// skip past control command args
+			fptr+=control_tab[(uint16)*fptr];		// skip past control command args
 		}
 		else
 		{
@@ -926,7 +921,7 @@ short strnglen(void)
 			{
 				if (*fptr=='1')
 					fontsize+=(fntptr+'2'-0x21)->w;
-				else fontsize+=(fntptr+(WORD)(*fptr)-0x21)->w;
+				else fontsize+=(fntptr+(uint16)(*fptr)-0x21)->w;
 			}
 
 			fontsize+=fnt_state.fnt_spacing;		// add in space between chars

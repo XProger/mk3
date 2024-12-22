@@ -9,11 +9,6 @@
 ******************************************************************************/
 
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "mkos.h"
@@ -189,7 +184,7 @@ void psycho_score_onoff(void)
 	while(1);
 }
 
-WORD pso3(void)
+uint16 pso3(void)
 {
 	if (winner_status!=0)
 	{
@@ -672,7 +667,7 @@ void p2_hadicap_proc(void)
 }
 
 /******************************************************************************
- Function: void hand2(WORD pa11,WORD pa10)
+ Function: void hand2(uint16 pa11,uint16 pa10)
 
  By: David Schwartz
 
@@ -685,7 +680,7 @@ void p2_hadicap_proc(void)
 
  Description:	deal with handicap
 ******************************************************************************/
-void hand2(WORD pa11,WORD pa10)
+void hand2(uint16 pa11,uint16 pa10)
 {
 	PROCESS *ptemp;
 
@@ -782,7 +777,7 @@ void flash_r1(int t)
 
 void msg_round1(void)
 {
-	WORD t;
+	uint16 t;
 
 	flash_r1(1);				// premove message off screen
 
@@ -853,7 +848,7 @@ void switcheroo_proc(void)
 void switcheroo_check(ADDRESS *pa11)
 {
 	PROCESS *a13=current_proc;
-	long a0;
+	sint32 a0;
 
 	a0=*pa11;
 
@@ -1135,7 +1130,7 @@ void post_wf_motaro(void)
 	postw2(FT_MOTARO);
 }
 
-void postw2(WORD pa0)
+void postw2(uint16 pa0)
 {
 	results_of_round(round_results);
 	f_thatsall=1;					// flag: enough fighting already
@@ -1185,7 +1180,7 @@ void postw2(WORD pa0)
 
 void special_game_init(void)
 {
-	WORD a1,a2;
+	uint16 a1,a2;
 
 	a1=p1_state;
 	a2=p2_state;

@@ -10,11 +10,6 @@
 
 /* INCLUDES */
 #include "system.h"
-
-#ifdef SONY_PSX
-#include "mksony.h"
-#endif /* SONY_PSX */
-
 #include "mkbkgd.h"
 #include "mkobj.h"
 #include "psxcd.h"
@@ -58,7 +53,7 @@ extern FNTSETUP pf_entered[];
 extern FNTSETUP pf_round_num[];
 extern void *fl_entered[];
 extern void *fl_finish[];
-extern WORD LOADING_P[];
+extern uint16 LOADING_P[];
 
 void force_char(void)
 {
@@ -96,7 +91,7 @@ void WriteHighScores(int fileno)
 }
 */
 /******************************************************************************
- Function: void start_entry(WORD *pstate,WORD poffset)
+ Function: void start_entry(uint16 *pstate,uint16 poffset)
 
  By: David Schwartz
 
@@ -114,7 +109,7 @@ void WriteHighScores(int fileno)
 				3) do nothing
 				4) auto select player
 ******************************************************************************/
-void start_entry(WORD *pstate,WORD poffset)
+void start_entry(uint16 *pstate,uint16 poffset)
 {
 	f_start_pressed=1;					/* flag: start button pressed !! */
 
@@ -213,7 +208,7 @@ void start_entry(WORD *pstate,WORD poffset)
 
 					current_proc->a1=((PROCESS *)current_proc->a0)->pdata.p_store6;				// p_mychar
 
-					if (*((WORD *)(current_proc->a1))!=current_proc->a6)						// is it at the original spot
+					if (*((uint16 *)(current_proc->a1))!=current_proc->a6)						// is it at the original spot
 						process_suicide();
 
 					if (swcurr.padvalue & current_proc->a5)
@@ -270,12 +265,12 @@ void start_entry(WORD *pstate,WORD poffset)
 	SHOULD ONLY GET TO THIS CODE FROM ONE OF THE ABOVE CASES
 	NOTHING SHOULD FALL THROUGH TO THIS POINT!!!
 */
-	while (TRUE);
+	while (1);
 }
 
-void start_a_game(WORD *pstate,WORD poffset)
+void start_a_game(uint16 *pstate,uint16 poffset)
 {
-	WORD *pstate_tmp;
+	uint16 *pstate_tmp;
 
 	idcomp_base=image_dcomp_buffer;			// reset buffer
 	call_every_tick=NULL;					// dont call anything
@@ -332,7 +327,7 @@ void game_loop(void)
 
 void round_loop(void)
 {
-	WORD pcount;
+	uint16 pcount;
 
 	check_battle_milestone();
 
@@ -369,7 +364,7 @@ void round_loop(void)
 
 void play3(void)
 {
-	WORD pcount;
+	uint16 pcount;
 
 	results_of_round(round_results);
 	f_play3=0;
@@ -630,7 +625,7 @@ void init_player_variables(void)
 }
 
 /******************************************************************************
- Function: WORD play_1_round(void)
+ Function: uint16 play_1_round(void)
 
  By: David Schwartz
 
@@ -648,7 +643,7 @@ void init_player_variables(void)
 	Note: Due to the arcade assembly code making this code reentrant at multiple spots
 		  we have split the code up into small chunks so that we can keep the correct flow
 ******************************************************************************/
-WORD play_1_round(void)
+uint16 play_1_round(void)
 {
 	call_every_tick=NULL;				//qwerty;
 
@@ -777,7 +772,7 @@ WORD play_1_round(void)
 	return(master_mercy_entry());
 }
 
-WORD master_mercy_entry(void)
+uint16 master_mercy_entry(void)
 {
 	f_start=1;								/* flag: start fighting !! */
 
@@ -789,7 +784,7 @@ WORD master_mercy_entry(void)
 
 	clk_ones=clk_tens=CLOCK_INIT_DIGIT;					/* set clock */
 
-	while (TRUE)
+	while (1)
 	{
 //CLOCK3:
 		update_clock_ones(entry_12,clk_ones);
@@ -799,7 +794,7 @@ WORD master_mercy_entry(void)
 //CLOCK5:
 		if (clk_ones+clk_tens!=0)
 		{
-			(LONG)current_proc->pa8=CLOCK_SPEED;					/* clock speed counter */
+			(uint32)current_proc->pa8=CLOCK_SPEED;					/* clock speed counter */
 			do
 			{
 //CLOCK4:
@@ -818,7 +813,7 @@ WORD master_mercy_entry(void)
 						return(ROUND_P1_WON);
 					else return(ROUND_P2_WON);
 				}
-			} while (--((LONG)current_proc->pa8) !=0);
+			} while (--((uint32)current_proc->pa8) !=0);
 
 			if (!f_no_clock)
 				clk_ones--;
@@ -847,7 +842,7 @@ WORD master_mercy_entry(void)
 }
 
 /******************************************************************************
- Function: void results_of_round(WORD results)
+ Function: void results_of_round(uint16 results)
 
  By: David Schwartz
 
@@ -864,7 +859,7 @@ WORD master_mercy_entry(void)
 			2 - tied
 			3 - timeout (clock hit zero)
 ******************************************************************************/
-void results_of_round(WORD results)
+void results_of_round(uint16 results)
 {
 	if (results==ROUND_TIMEOUT)
 	{
@@ -992,7 +987,7 @@ void master_proc_mercy(void)
 	stack_jump(play3);
 }
 
-void restore_power(WORD *pa5,WORD *pa6)
+void restore_power(uint16 *pa5,uint16 *pa6)
 {
 	if (*pa5==0)
 	{
@@ -1108,15 +1103,15 @@ void round_init(void)
 		c_three=1;
 
 	/* initialize switch queue ram */
-	p1_bcq[0]=(LONG)(1);					/* set ptr to first entry */
-	p1_jcq[0]=(LONG)(1);					/* set ptr to first entry */
-	p1_boq[0]=(LONG)(1);					/* set ptr to first entry */
-	p1_joq[0]=(LONG)(1);					/* set ptr to first entry */
+	p1_bcq[0]=(uint32)(1);					/* set ptr to first entry */
+	p1_jcq[0]=(uint32)(1);					/* set ptr to first entry */
+	p1_boq[0]=(uint32)(1);					/* set ptr to first entry */
+	p1_joq[0]=(uint32)(1);					/* set ptr to first entry */
 
-	p2_bcq[0]=(LONG)(1);					/* set ptr to first entry */
-	p2_jcq[0]=(LONG)(1);					/* set ptr to first entry */
-	p2_boq[0]=(LONG)(1);					/* set ptr to first entry */
-	p2_joq[0]=(LONG)(1);					/* set ptr to first entry */
+	p2_bcq[0]=(uint32)(1);					/* set ptr to first entry */
+	p2_jcq[0]=(uint32)(1);					/* set ptr to first entry */
+	p2_boq[0]=(uint32)(1);					/* set ptr to first entry */
+	p2_joq[0]=(uint32)(1);					/* set ptr to first entry */
 
 	for (loop=1;loop<=SQS;loop++)
 	{
@@ -1314,7 +1309,7 @@ void print_round_num(void)
 ******************************************************************************/
 void check_battle_milestone(void)
 {
-	WORD ta0,ta1;
+	uint16 ta0,ta1;
 
 	if (count_active_players()==2 && battle_num==100 && round_num==0)
 	{
@@ -1366,7 +1361,7 @@ void weed_out_cheaters(void)
 
  Returns: None
 
- Description:	initializes vars for a round to 0 (WORD type only)
+ Description:	initializes vars for a round to 0 (uint16 type only)
 ******************************************************************************/
 void zero_round_init_words(void)
 {
@@ -1407,7 +1402,7 @@ void zero_round_init_words(void)
 
  Returns: None
 
- Description:	initializes vars for a round to 0 (LONG type only)
+ Description:	initializes vars for a round to 0 (uint32 type only)
 ******************************************************************************/
 void zero_round_init_longs(void)
 {
@@ -1428,7 +1423,7 @@ void zero_round_init_longs(void)
 }
 
 /******************************************************************************
- Function: WORD count_active_players(void)
+ Function: uint16 count_active_players(void)
 
  By: David Schwartz
 
@@ -1440,9 +1435,9 @@ void zero_round_init_longs(void)
 
  Description:	Determines number of human players in game
 ******************************************************************************/
-WORD count_active_players(void)
+uint16 count_active_players(void)
 {
-	WORD i=0;
+	uint16 i=0;
 
 	if (p1_state==PS_ACTIVE)
 		i++;
@@ -1454,7 +1449,7 @@ WORD count_active_players(void)
 }
 
 /******************************************************************************
- Function: WORD set_drone_ochar(void)
+ Function: uint16 set_drone_ochar(void)
 
  By: David Schwartz
 
@@ -1468,10 +1463,10 @@ WORD count_active_players(void)
  Description:	Determines who is the next drone opponent based on the player
 				up's map position
 ******************************************************************************/
-WORD set_drone_ochar(void)
+uint16 set_drone_ochar(void)
 {
-	WORD *pchar;
-	WORD ta0;
+	uint16 *pchar;
+	uint16 ta0;
 
 	pchar=drone_char_point_a6();
 	ta0=current_drone_a0();
@@ -1484,7 +1479,7 @@ WORD set_drone_ochar(void)
 }
 
 
-WORD *drone_char_point_a6(void)
+uint16 *drone_char_point_a6(void)
 {
 	if (who_is_alone()==1)
 	{
@@ -1496,7 +1491,7 @@ WORD *drone_char_point_a6(void)
 	}
 }
 
-WORD current_drone_a0(void)
+uint16 current_drone_a0(void)
 {
 	if (map_start==NULL)
 		return(0);
@@ -1508,7 +1503,7 @@ WORD current_drone_a0(void)
 }
 
 /******************************************************************************
- Function: WORD who_is_alone(void)
+ Function: uint16 who_is_alone(void)
 
  By: David Schwartz
 
@@ -1521,12 +1516,12 @@ WORD current_drone_a0(void)
 
  Description:	Determines which player is human
 ******************************************************************************/
-WORD who_is_alone(void)
+uint16 who_is_alone(void)
 {
 	if (p1_state==PS_ACTIVE)
 	{
 		if (p2_state==PS_ACTIVE)					/* error if player 2 active */
-			while (TRUE);
+			while (1);
 		return(1);
 	}
 	else if (p2_state==PS_ACTIVE)
@@ -1550,7 +1545,7 @@ WORD who_is_alone(void)
 ******************************************************************************/
 void inc_winners_wiar(void)
 {
-	WORD *pstate,*pwiar;
+	uint16 *pstate,*pwiar;
 
 	if ((winner_status-1)!=0)
 	{
@@ -1582,7 +1577,7 @@ void inc_winners_wiar(void)
 
  Description:	handle things for FINISH HIM
 ******************************************************************************/
-WORD is_finish_him_allowed(void)
+uint16 is_finish_him_allowed(void)
 {
 	switch (p1_char)
 	{
@@ -1623,7 +1618,7 @@ WORD is_finish_him_allowed(void)
 ******************************************************************************/
 void finish_him_sequence(void)
 {
-	WORD fatal_timer;
+	uint16 fatal_timer;
 
 	if (is_finish_him_allowed()==SYSTEM_CARRY_CLR)
 		return;
@@ -1659,7 +1654,7 @@ void finish_him_sequence(void)
 }
 
 /******************************************************************************
- Function: WORD fatality_wait(WORD waittime)
+ Function: uint16 fatality_wait(uint16 waittime)
 
  By: David Schwartz
 
@@ -1672,7 +1667,7 @@ void finish_him_sequence(void)
 
  Description:	wait around for the FATALITY to start
 ******************************************************************************/
-WORD fatality_wait(WORD waittime)
+uint16 fatality_wait(uint16 waittime)
 {
 	do
 	{
@@ -1745,7 +1740,7 @@ void end_of_match_chores(void)
 ******************************************************************************/
 void loser_in_buyin(void)
 {
-	WORD *pstate;
+	uint16 *pstate;
 
 	pstate=(winner_status==1)? &p2_state:&p1_state;
 
@@ -1829,7 +1824,7 @@ void reset_map_variables(void)
 ******************************************************************************/
 void adv_winner_map(void)
 {
-	WORD winner;
+	uint16 winner;
 
 	if (count_active_players()!=2) 						// both human players -->skip
 	{
@@ -1897,13 +1892,13 @@ short *diff_min_tables[] = {diff_min_1,diff_min_2,diff_min_3,diff_min_4,diff_min
 
  Description:	end of round adjustment of the variable @diff
 ******************************************************************************/
-WORD mhe_minimums_1[]={0,1,0};
-WORD mhe_minimums_2[]={1,2,0};
-WORD mhe_minimums_3[]={1,3,0};
-WORD mhe_minimums_4[]={3,4,2};
-WORD mhe_minimums_5[]={4,5,3};
+uint16 mhe_minimums_1[]={0,1,0};
+uint16 mhe_minimums_2[]={1,2,0};
+uint16 mhe_minimums_3[]={1,3,0};
+uint16 mhe_minimums_4[]={3,4,2};
+uint16 mhe_minimums_5[]={4,5,3};
 
-WORD *game_adjustment_minimums[]=
+uint16 *game_adjustment_minimums[]=
 {
 	mhe_minimums_1,
 	mhe_minimums_2,
@@ -1914,7 +1909,7 @@ WORD *game_adjustment_minimums[]=
 
 void diff_adjust(void)
 {
-	WORD *pstate;
+	uint16 *pstate;
 	short *adjtbl;
 
 	pstate=(winner_status==1) ? &p1_state:&p2_state;
@@ -1988,8 +1983,8 @@ short get_adj_diff_word(short *difftbl)
 ******************************************************************************/
 void amode_demo_game(void)
 {
-	WORD ta1;
-	WORD ta2;
+	uint16 ta1;
+	uint16 ta2;
 
 	ta1=f_nosound;
 	ta2=curback;
@@ -2072,10 +2067,10 @@ void flash_pmsg(void)
 ******************************************************************************/
 void flash_pmsg2(void)
 {
-	BYTE da10,da11;
+	uint8 da10,da11;
 
 	/* pmsg_blink_loop */
-	while (TRUE)
+	while (1)
 	{
 		da10=entry_6->disp_flag;
 		da11=entry_5->disp_flag;
@@ -2118,7 +2113,7 @@ void flash_pmsg2(void)
 ******************************************************************************/
 void finish_him_or_her(void)
 {
-	WORD *pchar;
+	uint16 *pchar;
 
 	pchar=(p1_bar==0)? &p1_char : &p2_char;
 
@@ -2179,7 +2174,7 @@ short get_adj_diff(void)
 }
 
 /******************************************************************************
- Function: short get_adj(WORD offset)
+ Function: short get_adj(uint16 offset)
 
  By: David Schwartz
 
@@ -2191,7 +2186,7 @@ short get_adj_diff(void)
 
  Description:	gets an adjustment value
 ******************************************************************************/
-short get_adj(WORD offset)
+short get_adj(uint16 offset)
 {
 	return(3);
 }
@@ -2265,7 +2260,7 @@ void barge_in_message(void)
 			4)	print pause message
 ******************************************************************************/
 char txt_paused[]="PAUSED";
-void pause_setup(WORD poffset)
+void pause_setup(uint16 poffset)
 {
 	PROCESS *proc_ptr;
 
@@ -2295,7 +2290,7 @@ void pause_setup(WORD poffset)
 }
 
 /******************************************************************************
- Function: void pause_hold(WORD poffset)
+ Function: void pause_hold(uint16 poffset)
 
  By: David Schwartz
 
@@ -2310,9 +2305,9 @@ void pause_setup(WORD poffset)
 			2) undim screen
 			3) clear pause flag
 ******************************************************************************/
-void pause_hold(WORD poffset)
+void pause_hold(uint16 poffset)
 {
-	LONG mask;
+	uint32 mask;
 
 	lights_on_hit();				// turn lights on to see pause message
 
@@ -2375,7 +2370,7 @@ void pause_hold(WORD poffset)
 
  Description:	start a background tune playing
 ******************************************************************************/
-BYTE round_1_tunes[]=
+uint8 round_1_tunes[]=
 {
 	TRK_SUBWAY,				// 0 -
 	TRK_STREET,				// 1 -
@@ -2390,7 +2385,7 @@ BYTE round_1_tunes[]=
 	TRK_PIT,				// A -
 };
 
-BYTE round_23_tunes[]=
+uint8 round_23_tunes[]=
 {
 	TRK_SUBWAY,				// 0 -
 	TRK_STREET,				// 1 -
@@ -2406,7 +2401,7 @@ BYTE round_23_tunes[]=
 };
 
 #if 0
-BYTE finish_tunes[]=
+uint8 finish_tunes[]=
 {
 	TRK_SUBWAY_FIN,				// 0 -
 	TRK_STREET_FIN,				// 1 -
@@ -2432,7 +2427,7 @@ BYTE finish_tunes[]=
 };
 #endif
 
-WORD winner_tunes[]=
+uint16 winner_tunes[]=
 {
 	TUNE_END_TRAIN,
 	TUNE_END_STREET,
@@ -2448,7 +2443,7 @@ WORD winner_tunes[]=
 	TUNE_END_FRENZY
 };
 
-WORD get_background_tune(void)
+uint16 get_background_tune(void)
 {
 	/* start da tune */
 	if ( curback==BKGD_MOCKPIT_MOD )
@@ -2483,7 +2478,7 @@ void play_finish_tune(void)
 
 void play_ending_chord(void)
 {
-	WORD song;
+	uint16 song;
 	/* music on */
 	if (f_death!=-1)			 // if death blow = let gloom linger
 	{
@@ -2501,7 +2496,7 @@ void play_ending_chord(void)
 
 void start_tune(void)
 {
-	WORD results;
+	uint16 results;
 
 		current_proc->p_comp_flag=999;				// quick hack before airport to prevent music during babality after mercy??????
 
@@ -2610,7 +2605,7 @@ BCC brief_case_codes[]=
 ******************************************************************************/
 void try_briefcase(void)
 {
-	LONG ta5=0;						// a5-players attempt to open
+	uint32 ta5=0;						// a5-players attempt to open
 	BCC *ta0;
 
 	ta5|=(combo_6<<(4*0));
@@ -2796,7 +2791,7 @@ void bc_throwing_disabled(void)
 }
 
 /******************************************************************************
- Function: void stuff_round_123(WORD pa0)
+ Function: void stuff_round_123(uint16 pa0)
 
  By: David Schwartz
 
@@ -2808,7 +2803,7 @@ void bc_throwing_disabled(void)
 
  Description:  setup for speical codes
 ******************************************************************************/
-void stuff_round_123(WORD pa0)
+void stuff_round_123(uint16 pa0)
 {
 	round_1_jsrp=pa0;
 	round_23_jsrp=pa0;
@@ -2880,9 +2875,9 @@ void player_heap_adj(void)
 	if (p1_obj->oheap==p2_obj->oheap)				// heap ptrs are different, no problem will exists
 	{
 		freeheap=(obj->oheap==p1_heap)?p2_heap:p1_heap;		// determine which heap not being used
-		(BYTE *)finish_heap_ptr=((BYTE *)freeheap)+PLAYER_HEAP_SIZE/2;
+		(uint8 *)finish_heap_ptr=((uint8 *)freeheap)+PLAYER_HEAP_SIZE/2;
 	}
-	else (BYTE *)finish_heap_ptr=((BYTE *)obj->oheap)+PLAYER_HEAP_SIZE/2;
+	else (uint8 *)finish_heap_ptr=((uint8 *)obj->oheap)+PLAYER_HEAP_SIZE/2;
 
 	return;
 }
