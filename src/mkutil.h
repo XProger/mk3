@@ -88,7 +88,7 @@ uint16 is_he_short(void);
 uint16 is_he_airborn(void);
 uint16 is_he_joy(void);
 uint16 am_i_airborn(OBJECT *);
-uint16 is_he_blocking(uint16 *,uint16);
+uint16 is_he_blocking(sint16 *,uint16);
 uint16 am_i_joy(void);
 uint16 am_i_close_to_edge(PROCESS *);
 void killfx(void);
@@ -109,12 +109,12 @@ void wait_forever(void);
 void shake2(OBJECT *,uint16,uint16,uint16,uint16);
 void takeover_him_routine(uint16,JUMPTBL);
 uint16 get_tsl(uint16 *,OBJECT *);
-void damage_to_me(uint16,OBJECT *);
+void damage_to_me(sint16 damage,OBJECT *obj);
 void half_x_vel(OBJECT *);
 ADDRESS get_his_char_ani(uint16,short);
-void adjust_him_xy(short,short);
-void match_him_with_me_f();
-void match_him_with_me();
+void adjust_him_xy(sint16,sint16);
+void match_him_with_me_f(void);
+void match_him_with_me(void);
 void match_me_with_him(void);
 void get_his_a11_ani(uint16);
 PROCESS *gmo_proc(void *);
@@ -126,7 +126,7 @@ void grab_screen(void);
 void sync_wait_dma_q(void);
 void move_object_list(OBJECT **,OBJECT **);
 void delolist(OBJECT **);
-void lineup_on_a9(short pa9);
+void lineup_on_a9(sint16 pa9);
 void center_around_me(void);
 void new_scroll_init(void);
 void start_shadows(void);
@@ -199,10 +199,10 @@ extern STRKTBL *combo_strike_table[];
 #define clear_half_damage(_pa8) ((_pa8)->oflags2&=(~M_HALF_DAMAGE))
 
 /* delete every process with id, no masking */
-#define dallprc(_id) process_kill_class(_id,-1)
+#define dallprc(_id) process_kill_class(_id,0xFFFF)
 
 /* delete all objects with id (check all object lists), no masking */
-#define dallobj(_id) kill_ocp(_id,-1)
+#define dallobj(_id) kill_ocp(_id,0xFFFF)
 
 /* get other players action */
 #define get_his_action(_proc) (((_proc)->pdata.p_otherproc)->pdata.p_action)
@@ -276,10 +276,10 @@ extern STRKTBL *combo_strike_table[];
 #define damage_to_him(_damage,_obj) damage_to_me((_damage),(_obj))
 
 /* adjust_him_a0 */
-#define adjust_him_a0(_a0) adjust_him_xy((_a0)&0xffff,((_a0)&0xffff0000)>>16)
+#define adjust_him_a0(_a0) adjust_him_xy((sint16)((_a0)&0xffff),(sint16)(((_a0)&0xffff0000)>>16))
 
 /* adjust_him_x */
-#define adjust_him_x(_a0) adjust_him_xy((_a0)&0xffff,0)
+#define adjust_him_x(_a0) adjust_him_xy((sint16)((_a0)&0xffff),0)
 
 /* xfer_otherguy */
 #define xfer_otherguy(_func) fastxfer(current_proc->pdata.p_otherproc,(_func))
@@ -362,7 +362,7 @@ extern STRKTBL *combo_strike_table[];
 #define a5_back_minus_1(_obj) (_obj)->ozval=BACK_Z-1
 
 /* exprc */
-#define exprc(_id) process_exist((_id),-1)
+#define exprc(_id) process_exist((_id),0xFFFF)
 
 /* zero my p hit */
 #define zero_my_p_hit(_a13) (_a13)->pdata.p_hit=0

@@ -236,7 +236,7 @@ COMB8:
 	{
 		zero_turbo_bar();		// avoid sprint abuse
 
-		(COMBO *)current_proc->a7=ctbl;
+		current_proc->a7=(ADDRESS)ctbl;
 
 #if SONY_PSX
 		/* -SONY- conv note code spcae is 0x8000000 or greater */
@@ -248,7 +248,7 @@ COMB8:
 			goto COMB0;					// neg = process it
 		}
 
-		process_sleep((uint16)(ctbl->c_next));
+		process_sleep((uint16)(ADDRESS)(ctbl->c_next));
 		goto COMB9;
 	}
 	else
@@ -418,7 +418,7 @@ void clear_combo_butn(void)
 ******************************************************************************/
 uint16 check_axe_up_combo(void)
 {
-	(PROCESS *)current_proc->pdata.p_store4=current_proc;		// this is assumed
+	current_proc->pdata.p_store4=(ADDRESS)current_proc;		// this is assumed
 
 	return(stick_look_lr(P1B0,P2B0,scom_axe_up));
 }

@@ -434,7 +434,7 @@ extern uint16 ta_speeds[][2];
 
 /* flight */
 #define flight(_obj,_initx,_inity,_gravity,_anispeed,_anioffset) \
-			current_proc->a6=NULL,flight_call(_obj,_initx,_inity,_gravity,_anispeed,_anioffset)
+			current_proc->a6=0,flight_call(_obj,_initx,_inity,_gravity,_anispeed,_anioffset)
 
 /* various xfer routines */
 #define restricted_xfer(_func) (special_xfer(0,(_func)))

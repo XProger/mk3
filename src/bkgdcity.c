@@ -218,7 +218,7 @@ void city_storm_proc(void)
 	alloc_cache(CSTORM01,&city_anims,obj);
 	insert_object(obj,&baklst7);
 
-	current_proc->pa9=a_storm_city;
+	current_proc->pa9=(ADDRESS*)a_storm_city;
 	framew(7);
 }
 

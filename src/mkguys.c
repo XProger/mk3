@@ -62,29 +62,29 @@ void *character_sel_anitabs[] =
 	robo1_panitab1
 };
 
-short shadow_adjustments[] =
+sint16 shadow_adjustments[] =
 {
-	0xfff6,				// 0 - kano
-	-9,					// 1 - sonya
-	0xfff7,				// 2 - jax
-	0xfff9,	 			// 3 - indian
-	0xfff9,				// 4 - turk (subzero)
-	-9,					// 5 - swat dude
-	0xfff9,				// 6 - lia
-	0xfff8,				// 7 - robot ninja
-	0xfff8,				// 8 - robot ninja
-	0xfff9,				// 9 - kung lao
-	0xfffa,					// 10 - tusk
-	0xfff6,					// 11 - she goro
-	0xfff9,					// 12 - shang tsung
-	0xfff9,				// 13 - liu kang
-	0xfff8,					// 14 - smoke
-	-6,					// 15 - motaro
-	-6,					// 16 - shao kahn
-	-6					// 17 - noob saibot
+	(sint16)0xfff6,				// 0 - kano
+	(sint16)-9,					// 1 - sonya
+	(sint16)0xfff7,				// 2 - jax
+	(sint16)0xfff9,	 			// 3 - indian
+	(sint16)0xfff9,				// 4 - turk (subzero)
+	(sint16)-9,					// 5 - swat dude
+	(sint16)0xfff9,				// 6 - lia
+	(sint16)0xfff8,				// 7 - robot ninja
+	(sint16)0xfff8,				// 8 - robot ninja
+	(sint16)0xfff9,				// 9 - kung lao
+	(sint16)0xfffa,					// 10 - tusk
+	(sint16)0xfff6,					// 11 - she goro
+	(sint16)0xfff9,					// 12 - shang tsung
+	(sint16)0xfff9,				// 13 - liu kang
+	(sint16)0xfff8,					// 14 - smoke
+	(sint16)-6,					// 15 - motaro
+	(sint16)-6,					// 16 - shao kahn
+	(sint16)-6					// 17 - noob saibot
 };
 
-short ochar_ground_offsets[] = {
+sint16 ochar_ground_offsets[] = {
 	SCY(0x90)-2,			// kano
 	SCY(0x8f),				// sonya
 	SCY(0x9e)-2,			// jax
@@ -375,7 +375,7 @@ void make_player_2_obj(void)
 	}
 	else
 	{
-		if ( (p2_heap_char != p2_char && round_23_jsrp!=6) || (p2_heap_char !=p2_char && round_23_jsrp==6 & round_num==1))
+		if ( (p2_heap_char != p2_char && round_23_jsrp!=6) || (p2_heap_char !=p2_char && round_23_jsrp==6 && round_num==1))
 		{
 			character_texture_load(p2_char,ltype,p2_heap,SYNC_LOAD);
 			PsxSoundLoadFighter2(p2_char);
@@ -535,12 +535,12 @@ void ochar_bank_bit(OBJECT *pa8)
 
  Description:	finds the first frame to display of a character
 ******************************************************************************/
-void *get_char_ani(uint16 tableindex,short animnum)
+void *get_char_ani(uint16 tableindex,sint16 animnum)
 {
 	ADDRESS *animtab;
 
 	animtab=(tableindex==ANIM_TABLE1) ? (ADDRESS *)(current_proc->pa8->oheap):((ADDRESS *)(current_proc->pa8->oheap)+ANIM_TABLE2_OFFSET);
-	return((ADDRESS *)current_proc->pa9=(ADDRESS *)COMPUTE_ADDR(current_proc->pa8->oheap,(*(animtab+animnum))));
+	return(current_proc->pa9=(ADDRESS *)COMPUTE_ADDR(current_proc->pa8->oheap,(*(animtab+animnum))));
 }
 
 /******************************************************************************
@@ -583,7 +583,7 @@ void ground_ochar(void)
 void player_normpal(void)
 {
 	OBJECT *otherobj,*currobj;
-	short palindex=0;
+	//sint16 palindex=0;
 
 	if ((current_proc->pdata.p_flags & PM_ALT_PAL) != 0)
 	{
@@ -662,17 +662,17 @@ static uint8 stance_speeds[] = {
 	/* stset0 */
 	while (GET_LONG(current_proc->a7)==ANI_OCHAR_JUMP)		// are we at the "loop back pt"
 	{
-		((ADDRESS *)current_proc->a7)+=2;
+		current_proc->a7 += 2 * sizeof(ADDRESS);
 		current_proc->a7=GET_LONG(current_proc->a7);
 	}
 
 	/* stset1 */
-	((ADDRESS *)current_proc->a7)+=6;			// set least this far
+	current_proc->a7 += 6 * sizeof(ADDRESS);			// set least this far
 
 	/* stset3 */
 	while (GET_LONG(current_proc->a7)!=ANI_JUMP)		// are we at the "loop back pt"
 	{
-		((ADDRESS *)current_proc->a7)++;
+		current_proc->a7 += sizeof(ADDRESS);
 	}
 
 	if (current_proc->a5>current_proc->a7)			// we were not in stance ---> new ani
@@ -681,7 +681,7 @@ static uint8 stance_speeds[] = {
 	if (current_proc->a5<(ADDRESS)current_proc->pa9)			// we were not in stance ---> new ani
 		return;
 
-	(ADDRESS)current_proc->pa9=current_proc->a5;				// we were in stance ---> keep same ani
+	current_proc->pa9=(ADDRESS*)current_proc->a5;				// we were in stance ---> keep same ani
 	return;
 }
 
@@ -727,11 +727,11 @@ uint32 get_walk_info_f(void)
 		{3,SCX(0x5000)}		// 17 - noob saibot
 	};
 
-	(uint32)current_proc->a0=walk_forward_info[obj->ochar][0];
+	current_proc->a0=walk_forward_info[obj->ochar][0];
 
-	(sint32)current_proc->a1=(obj->oflags & M_FLIPH) ? -((sint32)(walk_forward_info[obj->ochar][1]<<4)):((sint32)(walk_forward_info[obj->ochar][1]<<4));
+	current_proc->a1=(obj->oflags & M_FLIPH) ? -((sint32)(walk_forward_info[obj->ochar][1]<<4)):((sint32)(walk_forward_info[obj->ochar][1]<<4));
 
-	return((uint32)current_proc->a2=ANIM_WALKF);
+	return(current_proc->a2=ANIM_WALKF);
 }
 
 /******************************************************************************
@@ -776,11 +776,11 @@ uint32 get_walk_info_b(void)
 		{4,SCX(0x4000)}		// 17 - noob saibot
 	};
 
-	(uint32)current_proc->a0=walk_backward_info[obj->ochar][0];
+	current_proc->a0=walk_backward_info[obj->ochar][0];
 
-	(sint32)current_proc->a1=(obj->oflags & M_FLIPH) ? ((sint32)(walk_backward_info[obj->ochar][1]<<4)):-((sint32)(walk_backward_info[obj->ochar][1]<<4));
+	current_proc->a1=(obj->oflags & M_FLIPH) ? ((sint32)(walk_backward_info[obj->ochar][1]<<4)):-((sint32)(walk_backward_info[obj->ochar][1]<<4));
 
-	return((uint32)current_proc->a2=ANIM_WALKB);
+	return(current_proc->a2=ANIM_WALKB);
 }
 
 void *ochar_froze_pals[] =
@@ -966,13 +966,13 @@ void shock_check(void)
 		   correct results.
 		*/
 		player_swpal_a0_image(ROBSHKB_P);
-		((ADDRESS *)(current_proc->pa9))-=3;		// counter 2 lines ahead
+		current_proc->pa9 -= 3;		// counter 2 lines ahead
 
 		temp=(uint16)randu(4);
 	}
 
 	current_proc->pdata.p_store1=temp;
-	((ADDRESS *)(current_proc->pa9))+=3;		// skip shock stuff
+	current_proc->pa9 += 3;		// skip shock stuff
 
 	return;
 }
@@ -1032,7 +1032,7 @@ void stun_speed_6(void)
 ******************************************************************************/
 void set_a10_to_him(void)
 {
-	(OBJECT *)current_proc->a10=current_proc->pdata.p_otherguy;
+	current_proc->a10=(ADDRESS)current_proc->pdata.p_otherguy;
 	return;
 }
 
@@ -1051,7 +1051,7 @@ void set_a10_to_him(void)
 ******************************************************************************/
 void set_a10_to_slave(void)
 {
-	(OBJECT *)current_proc->a10=current_proc->pdata.p_slave;
+	current_proc->a10=(ADDRESS)current_proc->pdata.p_slave;
 	return;
 }
 

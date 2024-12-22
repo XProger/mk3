@@ -181,10 +181,10 @@ void fade_this_pal(uint16 pa0,uint16 pa5,uint16 pa10,uint16 *pa11)
 	PROCESS *ptemp;
 
 	ptemp=CREATE(PID_FADEPAL,single_pal_fader);
-	(uint32)ptemp->pa9=pa0;
-	(uint32)ptemp->pa8=pa5;
-	(uint32)ptemp->a10=pa10;
-	(uint16 *)ptemp->a11=pa11;
+	ptemp->pa9=(void*)pa0;
+	ptemp->pa8=(OBJECT*)pa5;
+	ptemp->a10=(ADDRESS)pa10;
+	ptemp->a11=(ADDRESS)pa11;
 	return;
 }
 
@@ -291,7 +291,7 @@ void newfade(uint16 *pa0,uint16 *pa1)
 	}
 	while(--ta14>0);
 
-	((uint16 *)current_proc->a11)++;
+    current_proc->a11 += sizeof(uint16);
 
 	return;
 }
@@ -371,7 +371,7 @@ void fast_fadeout_jsrp(uint16 pa10)
 	PROCESS *ptemp;
 
 	ptemp=CREATE(PID_FADE,skydown);
-	(uint32)ptemp->pa9=0x400;
+	ptemp->pa9=(void*)0x400;
 	fade_all_fast();
 
 	fade_sleep_a0(pa10);
@@ -418,7 +418,7 @@ void fast_fadein_jsrp(uint16 pa10)
 
 	fadeblak(all_palettes);
 	ptemp=CREATE(PID_FADE,skyup);
-	(uint32)ptemp->pa9=0x400;
+	ptemp->pa9=(void*)0x400;
 	ptemp->a10=irqskye;
 	process_sleep(5);					// allow time for process to die out
 
@@ -456,7 +456,7 @@ void fadein_jsrp(uint16 pa10)
 	fadein(all_palettes);				// fade in
 
 	ptemp=CREATE(PID_FADE,skyup);
-	(uint32)ptemp->pa9=0x800;
+	ptemp->pa9=(void*)0x800;
 	ptemp->a10=irqskye;
 
 	process_sleep(2); //WIN95: PREVENT SCREEN FLASH (3) to work!!!!
@@ -783,11 +783,11 @@ void fadein_all_fast(void)
 
  Description: 	fadeout
 ******************************************************************************/
-static void KludgePicFade(void);
+//static void KludgePicFade(void);
 
 void fadeout(uint16 **pa0)
 {
-#if TODO_EMU
+#ifdef TODO_EMU
     PROCESS *ptemp;
 
 	fader(pa0,fadeout_tab);
@@ -841,9 +841,9 @@ void fader(uint16 **pa0,uint16 *pa11)
 
 			/* skfpalx */
 			ptemp=CREATE(PID_FADE,fadeproc);
-			(uint16 *)(ptemp->pa8)=palram[i].palid;
-			(uint32)ptemp->pa9=i;
-			(uint16 *)(ptemp->a11)=pa11;
+			ptemp->pa8=(OBJECT*)palram[i].palid;
+			ptemp->pa9=(void*)i;
+			ptemp->a11=(ADDRESS)pa11;
 
 SKIPFADE:
 ;
@@ -889,10 +889,11 @@ void fadeproc(void)
 	process_sleep(1);			// give last xfer a chance to go
 	process_suicide();
 }
+
+#ifdef TODO_EMU
 static void KludgePicFade(void)
 // fade the palette on the kludgepic
 {
-#if TODO_EMU
     uint16 ta2;
     KludgePic *pic;
 
@@ -907,10 +908,12 @@ static void KludgePicFade(void)
 		Emu.ConvertPalettePSX(pic->pclut,pic->pclut,256); 
 		process_sleep(1);
 	}
-#endif
+
 	process_sleep(1);			// give last xfer a chance to go
 	process_suicide();
 }
+#endif
+
 /******************************************************************************
  Function: void fadepal(uint16 *pa0,uint16 *pa1,uint16 pa2)
 

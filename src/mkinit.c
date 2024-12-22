@@ -7,12 +7,7 @@
 
  Mortal Kombat III Initialization and Main Loop Routines
 ******************************************************************************/
-// defines a modified playstation call to draw with returned error value 
-extern int iWinActiveState;
-void psxcd_loop_callback();
-
-#define CHECKSUM 0
-
+#ifdef WIN32
 /* INCLUDES */
 #include "system.h"
 #include "mkbkgd.h"
@@ -41,10 +36,10 @@ void psxcd_loop_callback();
 #include "mkpal.h"
 #include "mkopt.h"
 #include "loadaddr.h"
-#include <stdio.h>
-#include <memory.h>
 
+#ifdef WIN32
 #include <windows.h>
+#endif
 
 extern uint16 f_white;
 uint16 loading_pal;
@@ -124,27 +119,6 @@ static SWTAB swtab[64] =
 	{PID_SWITCH2,p2_joy_left}				/* close 3f/1f, PLAYER 2 JOYSTICK LEFT */
 
 };
-
-#if CHECKSUM
-extern ADDRESS *check_start;
-extern ADDRESS *check_end;
-uint32 checkinit;
-uint32 checkcur;
-ADDRESS checksum(void)
-{
-	ADDRESS value=0;
-	ADDRESS *ptr;
-
-	ptr=check_start;
-
-	while ( ptr<check_end )
-	{
-		value+=*ptr++;
-	}
-
-	return(value);
-}
-#endif
 
 extern void floor_code_setup(void);
 uint16 primmax=0;
@@ -562,6 +536,8 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
                 case 'Q'       : btn = PAD1_L1; break; // block
                 case 'W'       : btn = PAD1_L2; break; // run
             // TODO player 2 keys
+                case VK_BACK   : btn = PAD2_START; break;
+                case 'P'       : btn = PAD2_CROSS; break;
             }
 
             if (msg != WM_KEYUP && msg != WM_SYSKEYUP) {
@@ -638,7 +614,6 @@ void app_blit(void)
     x = (wnd_width - w) / 2;
 
     StretchDIBits(hDC, x, 0, w, h, 0, 0, BUFFER_WIDTH, BUFFER_HEIGHT, SCREEN, &bmi, DIB_RGB_COLORS, SRCCOPY);
-    Sleep(16);
 }
 
 // timer
@@ -652,12 +627,20 @@ void timer_init(void)
     QueryPerformanceCounter(&timer_start);
 }
 
-int Win95_timeGetTime(void)
+sint32 timer_get_time(void)
 {
 	LARGE_INTEGER count;
 	QueryPerformanceCounter(&count);
 	return (sint32)((count.QuadPart - timer_start.QuadPart) * 1000L / timer_freq.QuadPart);
 }
+
+sint32 timer_get_frame(void)
+{
+	LARGE_INTEGER count;
+	QueryPerformanceCounter(&count);
+	return (sint32)((count.QuadPart - timer_start.QuadPart) * 60L / timer_freq.QuadPart);
+}
+
 
 /******************************************************************************
  Function: void main(void)
@@ -680,12 +663,7 @@ int main(void)
 	FUNC disp_func;
 	ADDRESS *display_list;
 
-	//WIN95: additions
-	int skip_cnt = 0;
-	int skip_frame = 0;
-	int retval;
-	float time;
-	float frametime;
+    sint32 frame, last_frame;
 
 //BuildSoundFiles();
 
@@ -746,32 +724,17 @@ int main(void)
 	/* create attact mode process */
 	CREATE(PID_AMODE,amode);
 
-#if CHECKSUM
-	checkinit=checksum();
-#endif
-
 	// Initilize frame clock 
-	frametime = (float)Win95_timeGetTime();
+    frame = timer_get_frame();
+    last_frame = frame - 1;
 
 	/* MAIN GAME LOOP (EXEC) */
 	while (!is_quit)
 	{
-        app_messages();
-
-        // Hack to find end of REDBOOK track
-        psxcd_loop_callback();
-
 /****************************************************************************
 		 START VBLANK CODE STUFF (mkdisp.asm)
  ****************************************************************************/
 		POLLING;
-
-#if CHECKSUM
-		if ( checkinit!=(checkcur=checksum()) )
-		{
-			LOCKUP;
-		}
-#endif
 
 #if DEBUG
 	if (cdb->primcnt>primmax)
@@ -794,6 +757,12 @@ int main(void)
 		vstart=tick;
 #endif
 
+        while ((frame = timer_get_frame()) == last_frame) // wait for the next frame
+        {
+            Sleep(1);
+        }
+        last_frame = frame;
+
 /****************************************************************************
 		 START MAIN LOOP CODE STUFF (mkinit.asm)
  ****************************************************************************/
@@ -815,6 +784,7 @@ int main(void)
 			}
 		}
 
+		mk_vblank_int();
 		process_dispatch();
 
 //#ifdef MK_EJBBUG
@@ -988,52 +958,7 @@ int main(void)
 
 
 		/* Object Sort Routine, synced to irq_timer needed here */
-#ifndef BLOCK_IRQ_TIMER
-		do
-#endif
-		{
-			yzsort();
-		}
-#ifndef BLOCK_IRQ_TIMER
-		while (irq_timer==0);
-#endif 
-
-		// Sync game to 60hertz clock
-		retval = 0;
-
-		frametime += 1000/60;					// estimate game time 
-		time = (float)Win95_timeGetTime();		// get real time 
-
-		if ( frametime < time )
-		{                                                                                                                                           
-			if ( abs((int)(time - frametime)) < 69 )                                                                                             
-			{                                                                                                                                       
-				skip_frame = 1;                                                                                                                  
-				skip_cnt++;                                                                                                                         
-		                                                                                                                                            
-				//**** debuging only                                                                                                                
-				goto Win95End;                                                                                                                     
-			}
-
-			// Reset clock frame time way out of sync
-			skip_cnt  = 9999;                                                                                                                        
-			frametime = time;                                                                                                                       
-		}                                                                                                                                           
-		else                                                                                                                                        
-		{                                                                                                                                           
-			// If by some mirical we are running to fast trottle the top.                                                                           
-		                                                                                                                                            
-			// ... just in case it's out of range                                                                                                   
-			if ( abs(time - frametime) > 100 )
-				frametime = time;
-		                                                                                                                                            
-			// .... idle				                                                                                                            
-			//while( frametime > Win95_timeGetTime() ) TODO wait for the frame                                                                                               
-			{                      
-                app_messages();
-			}                                                                                                                                       
-		}                                                                                                                                           
-		skip_frame = 0;                                                                                                                         
+		yzsort();
 		
 		PutDrawEnv(&cdb->draw); 		/* update drawing environment */
 		PutDispEnv(&cdb->disp); 		/* update display environment */
@@ -1062,18 +987,8 @@ int main(void)
 		}
 		
 		// blt or flip frame 
-		if ( !retval )
-		{
-            if (displayon)
-                app_blit();
-
-			//**** debuging only 
-			skip_cnt = 0;
-		}
-		
-Win95End:
-	
-		mk_vblank_int();		// Force V-BLANK and tick increment
+        if (displayon)
+            app_blit();
 	}
 
 	return 0;
@@ -1191,8 +1106,8 @@ void main_init(void)
 
 //WIN95: Generate a random seed 
 {
-	sint32 time = Win95_timeGetTime();
-randomize((short)time,(short)time>>16);
+	sint32 time = timer_get_time();
+randomize((sint16)time,(sint16)time>>16);
 //randomize(1,1);
 }
 
@@ -1711,7 +1626,7 @@ void queue_and_jump(uint16 swoffset,uint32 *b_queue,uint16 poffset,uint16 swtype
 
 		ptemp->pdata.p_otherproc=p1_proc;
 
-		(ADDRESS)ptemp->pdata.p_store4=p2_proc;
+		ptemp->pdata.p_store4=(ADDRESS)p2_proc;
 
 		ptemp->pdata.p_joyport=p2_proc->pdata.p_joyport;
 
@@ -1871,3 +1786,4 @@ VS_SCREEN_BUTTON:
 
 	return;
 }
+#endif

@@ -189,9 +189,9 @@ typedef struct optlst
 	OBJECT *lobj;				// label object
 	OBJECT *cobj;				// choice object
 	uint16 *var;					// ptr to varible that will store results
-	short y;					// line text is located on
-	short xlabel;				// x position of label
-	short xchoice;				// x posiiton of choices
+	sint16 y;					// line text is located on
+	sint16 xlabel;				// x position of label
+	sint16 xchoice;				// x posiiton of choices
 	uint16 lab_index;				// label index into graphics info list
 	uint8 *choicetbl;			// ptr to a list of choices
 	FUNC toggle_func;		// toggle function
@@ -253,7 +253,6 @@ void opt_disp_num(uint16 sndnum,uint16 x,uint16 y,uint16 id);
 void opt_pad_setup(OPTMAP *omap, uint16 *padmap);
 void opt_pad_remap(OPTMAP *omap, uint16 *padmap);
 void opt_proc(void);
-void opt_p2control(void);
 
 /*
  *	MACROS

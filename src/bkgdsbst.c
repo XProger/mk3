@@ -294,7 +294,7 @@ SLITE lit_object_table[] =
 
 uint16 train_table[] =
 {
-	1,TRAINX,1,
+	1,(uint16)TRAINX,1,
 	2,SCX(0x51)-1,1,
 	3,SCX(0x64)-1,1,
 	3,SCX(0x64)-1,0,
@@ -387,10 +387,11 @@ void calla_subway(void)
 
 	/* lights on / lights off */
 	obj=get_lit_list(lit_object_table);
-	baklst4=(OBJECT *)current_proc->a10=obj;	// turn lights on, enable list
+	baklst4=obj;	// turn lights on, enable list
+    current_proc->a10=(ADDRESS)obj;
 
 	obj=get_lit_list(unlit_object_table);
-	(OBJECT *)current_proc->a11=obj;			// turn lights off,
+	current_proc->a11=(ADDRESS)obj;			// turn lights off,
 
 	ptemp=CREATE(PID_BANI,light_proc);
 
@@ -517,11 +518,12 @@ OBJECT *get_lit_list(SLITE *table)
 	OIMGTBL *img;
 	short x,y;
 
-	(OBJECT *)current_proc->a0=obj_free;
+	current_proc->a0=(ADDRESS)obj_free;
 	oa9=NULL;
 	while (1)
 	{
-		(ADDRESS)img=current_proc->a5=(ADDRESS)table->simg;		// get img
+		img=(OIMGTBL*)table->simg;		// get img
+        current_proc->a5=(ADDRESS)img;
 		if (current_proc->a5==0)
 			break;
 
@@ -584,6 +586,7 @@ void train_proc(void)
 	tableptr=train_table;
 TRAIN3:
 	current_proc->a5=GET_WORD(tableptr)++;		// grab image offset
+    tableptr++;
 	if ((uint16)current_proc->a5==0)
 	{
 		tableptr=NULL;
@@ -629,7 +632,7 @@ TRAIN5:
 //TRAIN7:
 	while (obj->olink!=NULL)				// peek ahead, last piece exit
 	{
-		(OBJECT *)current_proc->a1=obj;		// walk the list
+		current_proc->a1=(ADDRESS)obj;		// walk the list
 		obj=obj->olink;
 	}
 
@@ -837,30 +840,30 @@ void calla_street(void)
 	do
 	{
 		ptemp=CREATE(PID_BANI,garbage_straight);
-		ptemp->pa9=a_big_paper_strt;
-		(void *)ptemp->a10=&street_anims;
+		ptemp->pa9=(ADDRESS*)a_big_paper_strt;
+		ptemp->a10=(ADDRESS)&street_anims;
 
 		ptemp=CREATE(PID_BANI,garbage_straight);
-		ptemp->pa9=a_lil_paper_strt;
-		(void *)ptemp->a10=&street_anims;
+		ptemp->pa9=(ADDRESS*)a_lil_paper_strt;
+		ptemp->a10=(ADDRESS)&street_anims;
 
 		ptemp=CREATE(PID_BANI,garbage_straight);
-		ptemp->pa9=a_leaf_strt;
-		(void *)ptemp->a10=&street_anims;
+		ptemp->pa9=(ADDRESS*)a_leaf_strt;
+        ptemp->a10=(ADDRESS)&street_anims;
 		ptemp=CREATE(PID_BANI,garbage_straight);
-		ptemp->pa9=a_leaf_strt;
-		(void *)ptemp->a10=&street_anims;
+		ptemp->pa9=(ADDRESS*)a_leaf_strt;
+		ptemp->a10=(ADDRESS)&street_anims;
 		ptemp=CREATE(PID_BANI,garbage_straight);
-		ptemp->pa9=a_leaf_strt;
-		(void *)ptemp->a10=&street_anims;
-
-		ptemp=CREATE(PID_BANI,garbage_loop);
-		ptemp->pa9=a_big_paper_strt;
-		(void *)ptemp->a10=&street_anims;
+		ptemp->pa9=(ADDRESS*)a_leaf_strt;
+		ptemp->a10=(ADDRESS)&street_anims;
 
 		ptemp=CREATE(PID_BANI,garbage_loop);
-		ptemp->pa9=a_lil_paper_strt;
-		(void *)ptemp->a10=&street_anims;
+		ptemp->pa9=(ADDRESS*)a_big_paper_strt;
+		ptemp->a10=(ADDRESS)&street_anims;
+
+		ptemp=CREATE(PID_BANI,garbage_loop);
+		ptemp->pa9=(ADDRESS*)a_lil_paper_strt;
+		ptemp->a10=(ADDRESS)&street_anims;
 	}
 	while(--loop>0);
 
@@ -889,7 +892,7 @@ void storm_proc(void)
 	alloc_cache(STORM01,&street_anims,obj);
 	insert_object(obj,&baklst6);
 
-	current_proc->pa9=a_storm;
+	current_proc->pa9=(ADDRESS*)a_storm;
 	framew(6);
 }
 
@@ -917,7 +920,7 @@ void fall_on_trax(void)
 	OBJECT *obj=current_proc->pa8;
 	//void *ta5;
 
-	(short)current_proc->pdata.p_store6=obj->oxpos.u.intpos;
+	current_proc->pdata.p_store6=obj->oxpos.u.intpos;
 	group_sound(9);						// death scream
 
 	dallprc(PID_SCROLL);
@@ -972,7 +975,7 @@ void fall_on_trax(void)
 	player_normpal();
 
 	insert_object(obj,&baklst6);
-	obj->oxpos.u.intpos=(short)current_proc->pdata.p_store6;
+	obj->oxpos.u.intpos=(sint16)current_proc->pdata.p_store6;
 	obj->oypos.u.intpos=0;
 
 	obj->oxpos.u.intpos=SCRRGT/2+worldtlx6.u.intpos;

@@ -111,7 +111,7 @@ void boss_counter_angle(void);
 void boss_ease_back(void);
 
 void motaro_hop(void);
-void mhop7(sint32 pa0,sint32 pa1,short pa9);
+void mhop7(sint32 pa0,sint32 pa1,sint16 pa9);
 
 void motaro_hip_jump(void);
 void motaro_hip_jsrp(void);

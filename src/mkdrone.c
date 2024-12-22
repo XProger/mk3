@@ -95,7 +95,7 @@ void d_cornered(void)
 ******************************************************************************/
 void drone_entry(void)
 {
-	OBJECT *pa8=current_proc->pa8;
+	//OBJECT *pa8=current_proc->pa8;
 
 	POLLING;
 
@@ -604,7 +604,7 @@ void perhaps_flipk(void)
 void d_flip_punch_jump(void)
 {
 	frontflip_setup();
-	(FUNC)current_proc->a6=fflip_scan;
+	current_proc->a6=(ADDRESS)fflip_scan;
 	d_fflip_scan_jsrp();
 	d_reaction_exit();
 }
@@ -643,7 +643,7 @@ void run_in_close(void)
 
 void run_in_close_now(void)
 {
-	uint16 dflag;
+	sint16 dflag;
 
 	d_run_a11(0x40,SCX(0x40));
 	nr_kano_abuser_check();
@@ -716,9 +716,9 @@ void d_propell_attack(void)
 	if (diff<3)
 		diff_no_propell();
 
-	(short)current_proc->a0=ochar_props[((current_proc->pa8)->ochar)];
+	current_proc->a0 = ochar_props[((current_proc->pa8)->ochar)];
 
-	if ((short)current_proc->a0 < 0)
+	if (current_proc->a0 < 0)
 		stalk_in_close();
 	else d_body_propell((uint16)current_proc->a0);
 }
@@ -779,9 +779,9 @@ void d_zap(void)
 
 void d_zap_now(void)
 {
-	(short)current_proc->a0=ochar_zaps[((current_proc->pa8)->ochar)];
+    current_proc->a0 = ochar_zaps[((current_proc->pa8)->ochar)];
 
-	if ((short)current_proc->a0 <0)
+	if (current_proc->a0 < 0)
 		stalk_in_close();
 	else do_zap((uint16)current_proc->a0);
 }
@@ -1025,7 +1025,7 @@ void d_fflip_jsrp(void)
 		d_fflip_noscan_jsrp();
 	else
 	{
-		(FUNC)current_proc->a6=fflip_watchout;
+		current_proc->a6 = (ADDRESS)fflip_watchout;
 		d_fflip_scan_jsrp();
 	}
 	return;
@@ -1074,15 +1074,15 @@ void frontflip_setup(void)
 {
 	if (is_he_right(current_proc)==SYSTEM_CARRY_SET)
 	{
-		(sint32)current_proc->a11=SCX(0x40000);			// walk angle jump x vel
-		(sint32)current_proc->a6=SCX(0x70000);			// run angle jump x vel
+		current_proc->a11=SCX(0x40000);			// walk angle jump x vel
+		current_proc->a6=SCX(0x70000);			// run angle jump x vel
 		current_proc->a1=ANIM_FFLIP;					// forward flip
 		current_proc->a0=ANIM_BFLIP;					// backward flip
 	}
 	else
 	{
-		(sint32)current_proc->a11=-SCX(0x40000);			// walk angle jump x vel
-		(sint32)current_proc->a6=-SCX(0x70000);			// run angle jump x vel
+		current_proc->a11=-SCX(0x40000);			// walk angle jump x vel
+		current_proc->a6=-SCX(0x70000);			// run angle jump x vel
 		current_proc->a0=ANIM_FFLIP;					// forward flip
 		current_proc->a1=ANIM_BFLIP;					// backward flip
 	}
@@ -1107,15 +1107,15 @@ void backflip_setup(void)
 {
 	if (is_he_right(current_proc)==SYSTEM_CARRY_CLR)
 	{
-		(sint32)current_proc->a11=SCX(0x40000);			// walk angle jump x vel
-		(sint32)current_proc->a6=SCX(0x70000);			// run angle jump x vel
+		current_proc->a11=SCX(0x40000);			// walk angle jump x vel
+		current_proc->a6=SCX(0x70000);			// run angle jump x vel
 		current_proc->a1=ANIM_FFLIP;					// forward flip
 		current_proc->a0=ANIM_BFLIP;					// backward flip
 	}
 	else
 	{
-		(sint32)current_proc->a11=-SCX(0x40000);			// walk angle jump x vel
-		(sint32)current_proc->a6=-SCX(0x70000);			// run angle jump x vel
+		current_proc->a11=-SCX(0x40000);			// walk angle jump x vel
+		current_proc->a6=-SCX(0x70000);			// run angle jump x vel
 		current_proc->a0=ANIM_FFLIP;					// forward flip
 		current_proc->a1=ANIM_BFLIP;					// backward flip
 	}
@@ -1461,18 +1461,18 @@ void d_backup_jsrp(void)
 	current_proc->pdata.p_action=ACT_BACKUP;
 	d_get_char_ani(ANIM_DUCK);
 	current_proc->a10=(ADDRESS)current_proc->pa9;
-	((ADDRESS *)current_proc->pa9)+=2;
+	current_proc->pa9 += 2;
 	d_do_next_a9_frame(current_proc->pa8);
 	process_sleep(2);
 	d_beware();
 
-	(ADDRESS)current_proc->pa9=current_proc->a10;
-	((ADDRESS *)current_proc->pa9)++;
+    current_proc->pa9 = (void*)current_proc->a10;
+    current_proc->pa9++;
 	d_do_next_a9_frame(current_proc->pa8);
 	process_sleep(2);
 	d_beware();
 
-	(ADDRESS)current_proc->pa9=current_proc->a10;
+    current_proc->pa9 = (void*)current_proc->a10;
 	d_do_next_a9_frame(current_proc->pa8);
 	process_sleep(2);
 
@@ -1641,17 +1641,17 @@ void crossover_scan(void)
 {
 	OBJECT *pa8=current_proc->pa8;
 
-	(short)current_proc->a1=pa8->oxpos.u.intpos;
-	(short)current_proc->a2=(current_proc->pdata.p_otherguy)->oxpos.u.intpos;
+	current_proc->a1=pa8->oxpos.u.intpos;
+	current_proc->a2=(current_proc->pdata.p_otherguy)->oxpos.u.intpos;
 
 	if (pa8->oxvel.pos>0)
 	{
-		if (((short)current_proc->a1)<((short)current_proc->a2))
+		if (current_proc->a1 < current_proc->a2)
 			d_rets;
 	}
 	else
 	{
-		if (((short)current_proc->a2)<((short)current_proc->a1))
+		if (current_proc->a2 < current_proc->a1)
 			d_rets;
 	}
 
@@ -1725,7 +1725,7 @@ void fflip_scan(void)
 
 void d_jump_up_kick(void)
 {
-	do_jump_up(jump_up_kick_scan);
+	do_jump_up((void*)jump_up_kick_scan);
 	d_reaction_exit();
 }
 
@@ -2051,12 +2051,12 @@ void d_post_block(void)
 
 	/* pblk3 */
 	current_proc->a10=(ADDRESS)current_proc->pa9;
-	((ADDRESS *)current_proc->pa9)++;
+    current_proc->pa9++;
 	d_do_next_a9_frame(current_proc->pa8);
 	process_sleep(3);
 
 	d_beware();
-	(ADDRESS)current_proc->pa9=current_proc->a10;
+    current_proc->pa9 = (void*)current_proc->a10;
 	d_do_next_a9_frame(current_proc->pa8);
 	process_sleep(3);
 
@@ -2476,12 +2476,12 @@ void d_stance_setup(void)
 	current_proc->a5=(ADDRESS)current_proc->pa9;
 	stance_setup();
 	do_next_a9_frame(current_proc->pa8);
-	((ADDRESS *)current_proc->pa9)--;
+    current_proc->pa9 -= 1;
 
 	/* sss1 */
 	while (GET_LONG(current_proc->pa9)==ANI_OCHAR_JUMP)
 	{
-		((ADDRESS *)current_proc->pa9)+=5;			// jump command skip bs
+        current_proc->pa9 += 5;			// jump command skip bs
 	}
 
 	/* sss2 */
@@ -2489,7 +2489,7 @@ void d_stance_setup(void)
 
 	/* sss3 */
 	while ((GET_LONG(current_proc->a4)++)!=ANI_JUMP);
-	((ADDRESS *)current_proc->a4)-=2;			// a4-> last stance frame
+        current_proc->a4 -= 2 * 4;			// a4-> last stance frame
 
 	/* a9 --> top 	a4 --> bottom	a5--> where we were before */
 	if (current_proc->a5<(ADDRESS)current_proc->pa9)
@@ -2498,7 +2498,7 @@ void d_stance_setup(void)
 	if (current_proc->a5>current_proc->a4)
 		return;					//	b4 -> below the bottom --> use new ani
 
-	(ADDRESS)current_proc->pa9=current_proc->a5;
+	current_proc->pa9 = (void*)current_proc->a5;
 
 	return;
 }
@@ -2523,7 +2523,7 @@ void d_walkb_setup(void)
 	/* dwset3 */
 	init_anirate(current_proc->a0);
 	set_x_vel(current_proc->pa8,(sint32)current_proc->a1);
-	d_get_char_ani((short)current_proc->a2);
+	d_get_char_ani((sint16)current_proc->a2);
 
 	return;
 }
@@ -2548,7 +2548,7 @@ void d_walkf_setup(void)
 	/* dwset3 */
 	init_anirate(current_proc->a0);
 	set_x_vel(current_proc->pa8,(sint32)current_proc->a1);
-	d_get_char_ani((short)current_proc->a2);
+	d_get_char_ani((sint16)current_proc->a2);
 
 	return;
 }
@@ -2636,7 +2636,7 @@ uint32 d_behind_me_a5(void)
 
 sint32 get_his_y_vel(void)
 {
-	return((sint32)current_proc->a0=(current_proc->pdata.p_otherguy)->oyvel.pos);
+    return (sint32)(current_proc->a0 = (current_proc->pdata.p_otherguy)->oyvel.pos);
 }
 
 /******************************************************************************
@@ -2784,12 +2784,12 @@ uint16 q_is_he_lower(short pa7)
 ******************************************************************************/
 uint16 q_is_he_below_ground(void)
 {
-	(short)current_proc->a0=(current_proc->pdata.p_otherguy)->oypos.u.intpos;
-	if ((short)current_proc->a0<0)
+	current_proc->a0 = (current_proc->pdata.p_otherguy)->oypos.u.intpos;
+	if (current_proc->a0 < 0)
 		q_no;
 
-	(short)current_proc->a1=(current_proc->pdata.p_otherproc)->pdata.p_ganiy;
-	if (((short)current_proc->a0)>((short)current_proc->a1))
+	current_proc->a1 = (current_proc->pdata.p_otherproc)->pdata.p_ganiy;
+	if (current_proc->a0 > current_proc->a1)
 		q_yes;
 	else q_no;
 }
@@ -3345,13 +3345,13 @@ void d_get_close_2_u(void)
 // WIN95: WARNING MACRO DID NOT WORK 
 //	d_stalk_a11_ntl(SCX(0x40)-1);
 	current_proc->a10=0x40*500;
-	d_stalk_a11(&(current_proc->a10),SCX(0x40)-1);
+	d_stalk_a11((uint16*)&(current_proc->a10),SCX(0x40)-1);
 }
 
 /* pa0=distance */
-void fatality_align(short pa0)
+void fatality_align(sint16 pa0)
 {
-	(short)current_proc->a11=pa0;
+	current_proc->a11=pa0;
 
 	if (pa0<get_x_dist)
 	{
@@ -3372,7 +3372,7 @@ void fatality_align(short pa0)
 }
 
 /* pa10=time, pa11 = distance */
-uint16 fatality_stalk_a11(uint16 pa10,short pa11)
+uint16 fatality_stalk_a11(uint16 pa10,sint16 pa11)
 {
 	face_opponent(current_proc->pa8);
 	d_walkf_setup();
@@ -3393,7 +3393,7 @@ uint16 fatality_stalk_a11(uint16 pa10,short pa11)
 	return(SYSTEM_CARRY_CLR);
 }
 
-/* (short)current_proc->a11 <-max distance */
+/* (sint16)current_proc->a11 <-max distance */
 void fatality_retreat_a11(void)
 {
 	current_proc->a10=0x40*2;
@@ -3402,7 +3402,7 @@ void fatality_retreat_a11(void)
 		if (q_am_i_cornered()==SYSTEM_CARRY_SET)
 			d_fatality_cornered();
 
-		if (abs(d_get_x_dist-(short)current_proc->a11)<SCX(0x100))
+		if (abs(d_get_x_dist-(sint16)current_proc->a11)<SCX(0x100))
 			break;
 
 		d_bflip_jsrp();
@@ -3417,7 +3417,7 @@ void fatality_retreat_a11(void)
 		/* fret4 */
 		process_sleep(1);
 		d_next_anirate();
-		if (d_get_x_dist>(short)current_proc->a11)
+		if (d_get_x_dist>(sint16)current_proc->a11)
 			return;
 	}
 	while(--current_proc->a10>0);
@@ -3990,7 +3990,7 @@ void sg_delayed_quake(void)
 ******************************************************************************/
 void tusk_jump_up_zap(void)
 {
-	do_jump_up(tusk_jup_scan);
+	do_jump_up((void*)tusk_jup_scan);
 	d_reaction_exit();
 }
 
@@ -4622,7 +4622,7 @@ void c_floor_blade(void)
 		run_in_close_now();
 
 	stalk_wait_yes(0x30,q_does_blade_exist);
-	(FUNCW)current_proc->a11=q_is_blade_close;
+	current_proc->a11=(ADDRESS)q_is_blade_close;
 	stance_wait_yes(0x60,q_is_blade_close);
 	if (current_proc->a11!=0)
 		d_reaction_exit();
@@ -4632,7 +4632,9 @@ void c_floor_blade(void)
 
 uint16 q_does_blade_exist(void)
 {
-	if (((PROCESS *)current_proc->a0=process_exist(PID_BLADE,-1))==NULL)
+    current_proc->a0 = (ADDRESS)process_exist(PID_BLADE, 0xFFFF);
+
+	if (current_proc->a0 == 0)
 		q_no;
 	else q_yes;
 }
@@ -4826,20 +4828,20 @@ void wait_proj_pass(void)
 			return;
 
 		ta5=ta0->pa8;										// a5 = proj obj
-		(uint16 *)current_proc->a0=ta0->pdata.p_joyport;		// a0 = stk table
+		current_proc->a0=(ADDRESS)ta0->pdata.p_joyport;		// a0 = stk table
 		current_proc->a3=ta5->oxpos.u.intpos;
 		current_proc->a2=*((uint16 *)current_proc->a0);		// a2 = x offset (stk table)
 		current_proc->a4=*((uint16 *)(((uint16 *)current_proc->a0)+2));		// a4 = x size (stk table)
 		if (ta5->oflags & M_FLIPH)
 		{
-			(short)current_proc->a2=-((short)current_proc->a2);
-			(short)current_proc->a4=-((short)current_proc->a4);
+			current_proc->a2=-current_proc->a2;
+			current_proc->a4=-current_proc->a4;
 		}
 
 		/* wpp5 */
-		(short)current_proc->a3+=((short)current_proc->a2);
-		(short)current_proc->a3-=((short)current_proc->a4);		// tail end of proj scan
-		(short)current_proc->a2=(current_proc->pa8)->oxpos.u.intpos;
+		current_proc->a3+=current_proc->a2;
+		current_proc->a3-=current_proc->a4;		// tail end of proj scan
+		current_proc->a2=(current_proc->pa8)->oxpos.u.intpos;
 
 		if (ta5->oflags & M_FLIPH)
 		{
@@ -4848,7 +4850,7 @@ void wait_proj_pass(void)
 			current_proc->a3=current_proc->a1;
 		}
 	}
-	while(((short)current_proc->a2)>((short)current_proc->a3) );
+	while(current_proc->a2 > current_proc->a3);
 
 	ta0->pdata.p_action=ACT_PROJ_PASSED;			// flag: this proj is pass my ahh
 	return;
@@ -4984,11 +4986,11 @@ uint16 q_proj_jclose(void)
 
  Description:
 ******************************************************************************/
-short his_proj_front_x(void)
+sint16 his_proj_front_x(void)
 {
 	PROCESS *ta7;
 	OBJECT *ta5;
-	uint16 *ta0;
+	volatile uint16 *ta0;
 
 	ta7=get_his_proj_proc();
 
@@ -4999,19 +5001,19 @@ short his_proj_front_x(void)
 	ta0=ta7->pdata.p_joyport;
 
 	ta5=ta7->pa8;			// a5 - proj obj
-	(short)current_proc->a3=ta5->oxpos.u.intpos;
-	(short)current_proc->a2=*ta0;		// a2 = x offset (stk table)
-	(short)current_proc->a4=*(ta0+2);
+	current_proc->a3=ta5->oxpos.u.intpos;
+	current_proc->a2=*ta0;		// a2 = x offset (stk table)
+	current_proc->a4=*(ta0+2);
 	if (ta5->oflags & M_FLIPH)
 	{
-		(short)current_proc->a2=-((short)current_proc->a2);
-		(short)current_proc->a4=-((short)current_proc->a4);
+		current_proc->a2=-current_proc->a2;
+		current_proc->a4=-current_proc->a4;
 	}
 
-	(short)current_proc->a3+=(short)current_proc->a2;
-	(short)current_proc->a3+=(short)current_proc->a4;
+	current_proc->a3+=current_proc->a2;
+	current_proc->a3+=current_proc->a4;
 
-	return((short)current_proc->a3);
+	return((sint16)current_proc->a3);
 }
 
 /******************************************************************************
@@ -5432,7 +5434,7 @@ void decoy_wait(void)
 
 uint16 q_is_decoy_alive(void)
 {
-	if (process_exist(p1p2_pick(current_proc->pa8,PID_DECOY2,PID_DECOY1),-1)==NULL)
+	if (process_exist(p1p2_pick(current_proc->pa8,PID_DECOY2,PID_DECOY1),0xFFFF)==NULL)
 		q_no;
 	else q_yes;
 }
@@ -6937,7 +6939,7 @@ HDR7:
 ******************************************************************************/
 uint16 count_q_repeats(uint16 pa1)
 {
-	get_my_hitq(&pa1);				// a0 = my hit queue // TODO_FIX added &pa1
+	get_my_hitq((OBJECT*)&pa1);				// a0 = my hit queue // TODO_FIX added &pa1
 	current_proc->a3=0;
 	scan_1_entry(pa1);
 	scan_1_entry(pa1);
@@ -6969,7 +6971,7 @@ void scan_1_entry(uint16 pa1)
 	if (*((uint16 *)current_proc->a0) == pa1)
 		current_proc->a3++;
 
-	((uint16 *)current_proc->a0)++;
+    current_proc->a0 += sizeof(uint16);
 
 	return;
 }

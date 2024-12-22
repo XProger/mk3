@@ -52,7 +52,7 @@ typedef unsigned int uint32;
 #define SCREEN_SHOTS    0                       /* set if want select to pause for screen shots */
 #define SEL_BKGD        1                       /* allow player to choose background cheat */
 #define MULTI_OFF 1                             /* if set, then mutli part objs are singles and alloc is different */
-#define SMOKE_PAGE      0                       /* set if want ultimate kombat code */
+#define SMOKE_PAGE      1                       /* set if want ultimate kombat code */
 #define ONE_FLOOR_BUFFER        1               /* set for only one floor buffer */
 #define BACKGROUND_COMPRESS 0                   /* if set then TPG files have been compressed */
 
@@ -127,12 +127,16 @@ typedef uint16 (*FUNCW)();                      /* void function with a word ret
 #define SCX_V(_x,_v) ((sint32)((_v)*(sint32)(_x)))
 #define SCY_V(_y,_v) ((sint32)((_v)*(sint32)(_y)))
 
-
-typedef uint32 ADDRESS;
-
 #include <stdlib.h>
 #include <string.h>
 #include <assert.h>
+
+#ifdef __3DO__
+    typedef int intptr_t;
+#endif
+
+typedef intptr_t ADDRESS;
+
 #include "system.h"
 
 #ifdef _DEBUG
@@ -141,7 +145,7 @@ typedef uint32 ADDRESS;
     #define Log(...) { printf(__VA_ARGS__); printf("\n"); }
     #define ASSERT(expr) if (!(expr)) { Log("ASSERT:\n  %s:%d\n  %s => %s", __FILE__, __LINE__, __FUNCTION__, #expr); DBG_BREAK; }
 #else
-    #define Log(...)
+    #define Log printf
     #define ASSERT(x)
 #endif
 
@@ -193,7 +197,7 @@ typedef struct _P_TAG {
 } P_TAG;
 
 typedef struct {
-	struct P_TAG *addr;
+	P_TAG *addr;
 	uint32 len;
 	uint8	r0, g0, b0, code;
 	short	x0, 	y0;
@@ -203,7 +207,7 @@ typedef struct {
 } POLY_F4;				/* Flat Quadrangle */
 
 typedef struct {
-	struct P_TAG *addr;
+	P_TAG *addr;
 	uint32 len;
 	uint8	r0, g0, b0, code;
 	short	x0, 	y0;
@@ -220,7 +224,7 @@ typedef struct {
  * Sprite Primitive Definitions
  */
 typedef struct {
-	struct P_TAG *addr;
+	P_TAG *addr;
 	uint32 len;
 	uint8	r0, g0, b0, code;
 	short	x0, 	y0;
@@ -232,43 +236,43 @@ typedef struct {
  *  Special Primitive Definitions
  */
 typedef struct {
-	uint32	tag;
+	P_TAG *addr;
 	uint32	code[2];
 } DR_MODE;				/* Drawing Mode */
 
 typedef struct {
-	uint32	tag;
+	P_TAG *addr;
 	uint32	code[2];
 } DR_TWIN;				/* Texture Window */
 	       
 typedef struct {
-	uint32	tag;
+	P_TAG *addr;
 	uint32	code[2];
 } DR_AREA;				/* Drawing Area */
 	       
 typedef struct {
-	uint32	tag;
+	P_TAG *addr;
 	uint32	code[2];
 } DR_OFFSET;				/* Drawing Offset */
 	       
 typedef struct {			/* MoveImage */
-	uint32	tag;
+	P_TAG *addr;
 	uint32	code[5];
 } DR_MOVE;
 
 typedef struct {			/* LoadImage */
-	uint32	tag;
+	P_TAG *addr;
 	uint32	code[3];
 	uint32	p[13];
 } DR_LOAD;
 
 typedef	struct {
-	uint32	tag;
+	P_TAG *addr;
 	uint32	code[1];
 } DR_TPAGE;				/* Drawing TPage */
 
 typedef struct {
-        uint32  tag;
+        P_TAG *addr;
         uint32  code[2];
 } DR_STP;                               /* Drawing STP */
 
@@ -286,10 +290,10 @@ typedef BLK_FILL CLEAR;			/* for old version */
 
 /* fixed point 16.16 union */
 typedef union u_pos {
-	long	pos;			/* 16.16 position */
+	sint32	pos;			/* 16.16 position */
 	struct {
-		short	fracpos;	/* fractional position */
-		short	intpos;		/* integer part */
+		sint16	fracpos;	/* fractional position */
+		sint16	intpos;		/* integer part */
 	} u;
 } POS;
 
@@ -306,8 +310,8 @@ typedef union joypad {
 typedef union u_xytype {
 	sint32 yx;					/* y:x position */
 	struct {
-		short	xpos;			/* x position */
-		short	ypos;			/* y position */
+		sint16	xpos;			/* x position */
+		sint16	ypos;			/* y position */
 	} u;
 } XYTYPE;
 
@@ -508,17 +512,11 @@ void load_perm_art(void);
 #define DISPLAY_OFF	displayon=0,SetDispMask(0)
 #define DISPLAY_ON displayon=1,SetDispMask(1)
 
-#define GET_BYTE(b) *((uint8*)b)
-#define GET_WORD(w) *((uint16*)w)
-#define GET_LONG(l) *((uint32*)l)
+#define GET_BYTE(b) *(*(uint8**)&(b))
+#define GET_WORD(w) *(*(uint16**)&(w))
+#define GET_LONG(l) *(*(uint32**)&(l))
 
-#define COMPUTE_ADDR(_base,_offset) ((uint8 *)(_base)+(uint32)(_offset))
-
-#define LOADTPAGE(_pix, _tp, _abr, _x, _y, _w, _h) \
-	LoadTPage(_pix, _tp, _abr, _x, _y, _w, _h);
-
-#define LOADIMAGE(_rect,_p) \
-	LoadImage(_rect,_p)
+#define COMPUTE_ADDR(_base,_offset) ((uint8 *)(_base)+(sint32)(_offset))
 
 extern DISPENV *GetDispEnv(DISPENV *env);
 extern DISPENV *PutDispEnv(DISPENV *env);
@@ -590,9 +588,6 @@ typedef struct {
     uint16 psxclut[32];
     sint32 x, y;
 } KludgePic;
-
-void Win95_InitDirectSound();
-void Win95_DeinitDirectSound();
 
 extern uint32 pad_state;
 

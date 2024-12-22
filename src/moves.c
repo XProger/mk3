@@ -1222,7 +1222,7 @@ void sz_hp_close(void)
 void sky_ice_xfer(FUNC pa7)
 {
 	PROCESS *ptemp;
-	if ((ptemp=process_exist(p1p2_pick(current_proc->pa8,PID_DECOY1,PID_DECOY2),-1))==NULL)
+	if ((ptemp=process_exist(p1p2_pick(current_proc->pa8,PID_DECOY1,PID_DECOY2),0xFFFF))==NULL)
 		restricted_xfer(pa7);
 
 	if (ptemp->pdata.p_store1==(current_proc->pa8)->oid)
@@ -1393,7 +1393,7 @@ void robo_lp_close(void)
 {
 	if (stick_look_lr(P1B1,P2B1,scom_robo_zap1)==SYSTEM_CARRY_SET)
 	{
-		if (process_exist(p1p2_pick(current_proc->pa8,PID_P1ROCKET2,PID_P2ROCKET2),-1)!=NULL)
+		if (process_exist(p1p2_pick(current_proc->pa8,PID_P1ROCKET2,PID_P2ROCKET2),0xFFFF)!=NULL)
 			process_suicide();
 		else restricted_xfer(do_robo_zap);
 	}
@@ -1968,12 +1968,12 @@ void do_unblock_hi(void)
 
 	find_ani_last_frame(ANIM_STANDBLOCK);
 
-	((ADDRESS *)current_proc->pa9)--;			// a9 --> block frame 2
-	temp=(ADDRESS *)current_proc->pa9-1;		// temo --> block frame 1
+	current_proc->pa9--;			// a9 --> block frame 2
+	temp=current_proc->pa9-1;		// temo --> block frame 1
 
 	do_next_a9_frame(current_proc->pa8);
 	process_sleep(4);
-	(ADDRESS *)current_proc->pa9=temp;
+	current_proc->pa9=temp;
 	do_next_a9_frame(current_proc->pa8);
 	process_sleep(4);
 
@@ -2123,6 +2123,9 @@ void do_jumpup_kick_punch(uint16 jtype)
 			current_proc->a4=POW_FLIPKP;
 			results=air_strike(0x0a,16,3,UP_GRAV,ANIM_JUMPUPKICK);
 			break;
+        default:
+            ASSERT(0);
+            results = 0;
 	}
 
 	if (results==SYSTEM_CARRY_SET)
@@ -2139,9 +2142,9 @@ void do_jumpup_kick_punch(uint16 jtype)
 		obj->ograv.pos=grav.pos;
 		obj->oyvel.pos=yvel.pos;
 
-		((ADDRESS *)current_proc->pa9)++;					// pa9 --> jump kick finish animation
+		current_proc->pa9++;					// pa9 --> jump kick finish animation
 
-		current_proc->pdata.p_store4=NULL;						// no more routine callin'
+		current_proc->pdata.p_store4=0;						// no more routine callin'
 		obj->ograv.pos=SCY(0xe000);
 		flight_loop(obj);
 	}
@@ -2186,7 +2189,7 @@ void do_flip_kick(void)
 
 		mid_air_pause(obj,8);								// pause ticks
 
-		current_proc->pdata.p_store4=NULL;				// avoid double drone kicks
+		current_proc->pdata.p_store4=0;				// avoid double drone kicks
 		obj->ograv.pos=SCY(0xc000);
 		flight_loop(obj);
 	}
@@ -2231,7 +2234,7 @@ void do_flip_punch(void)
 		mid_air_pause(obj,8);								// pause ticks
 
 		current_proc->pdata.p_action=ACT_FK_SD;			// flag: i'm vulnerable
-		current_proc->pdata.p_store4=NULL;				// avoid double drone punches
+		current_proc->pdata.p_store4=0;				// avoid double drone punches
 		obj->ograv.pos=SCY(0xc000);
 		flight_loop(obj);
 	}
@@ -2291,8 +2294,8 @@ AS2:
 		if ((--framecnt)==0)									// no hit, count this pass
 		{
 //AS7:
-			GET_LONG(current_proc->pa9)++;						// 2nd part of animation
-			current_proc->pdata.p_store4=NULL;					// dornes -> dont try to kick again
+			current_proc->pa9++;						// 2nd part of animation
+			current_proc->pdata.p_store4=0;					// dornes -> dont try to kick again
 			flight_loop(obj);
 			return(SYSTEM_CARRY_CLR);
 		}
@@ -2378,7 +2381,7 @@ void flight_call(OBJECT *obj,sint32 initx,sint32 inity,sint32 gravity,short anis
 	if (anispeed!=DONT_TOUCH)
 		init_anirate(anispeed);								// set things up to animate
 
-	(ADDRESS *)current_proc->pdata.p_store4=(ADDRESS *)current_proc->a6;	// routine to call every tick!!
+	current_proc->pdata.p_store4=current_proc->a6;	// routine to call every tick!!
 
 	/* check if starting underground */
 	if (obj->oypos.u.intpos>current_proc->pdata.p_ganiy)		// check if start below ground level
@@ -2673,7 +2676,7 @@ void special_xfer(uint16 xfertype,FUNC routine)
 ******************************************************************************/
 uint16 is_my_proj_alive(void)
 {
-	if (process_exist(p1p2_pick(current_proc->pa8,PID_PROJ1,PID_PROJ2),-1)==NULL)
+	if (process_exist(p1p2_pick(current_proc->pa8,PID_PROJ1,PID_PROJ2),0xFFFF)==NULL)
 		return(SYSTEM_CARRY_CLR);
 	else return(SYSTEM_CARRY_SET);
 }
@@ -3105,9 +3108,9 @@ void do_jump_up(void *pa11)
 	current_proc->pdata.p_action=ACT_JUMPUP;
 
 	get_char_ani(ANIM_TABLE1,ANIM_JUMPUP);
-	((ADDRESS *)current_proc->pa9)++;
+	current_proc->pa9++;
 
-	(void *)current_proc->a6=pa11;				// set call routine
+	current_proc->a6=(ADDRESS)pa11;				// set call routine
 
 	flight_call(current_proc->pa8,0,UP_VEL,UP_GRAV,4,-1);
 
@@ -3140,10 +3143,10 @@ void jump_up_land_jsrp(void)
 
 	allow_moves();
 	current_proc->a10=(ADDRESS)current_proc->pa9;
-	((ADDRESS *)current_proc->pa9)++;
+	current_proc->pa9++;
 	do_next_a9_frame(current_proc->pa8);
 	process_sleep(3);
-	(ADDRESS)current_proc->pa9=current_proc->a10;
+	current_proc->pa9 = (ADDRESS*)current_proc->a10;
 	do_next_a9_frame(current_proc->pa8);
 	process_sleep(3);
 
@@ -3323,10 +3326,10 @@ uint16 q_shang_morph_lia(void)
 
 uint16 q_shang_morph(uint16 pa0)
 {
-	if ( process_exist(PID_SUMMON,-1)!=NULL || process_exist(p1p2_pick(current_proc->pa8,PID_PROJ1,PID_PROJ2),-1)!=NULL )
+	if ( process_exist(PID_SUMMON,0xFFFF)!=NULL || process_exist(p1p2_pick(current_proc->pa8,PID_PROJ1,PID_PROJ2),0xFFFF)!=NULL )
 		q_no;
 
-	if (process_exist(PID_SWITCHEROO,-1)!=NULL || round_1_jsrp==18 || round_23_jsrp==18 || round_1_jsrp==6 || round_23_jsrp==6)
+	if (process_exist(PID_SWITCHEROO,0xFFFF)!=NULL || round_1_jsrp==18 || round_23_jsrp==18 || round_1_jsrp==6 || round_23_jsrp==6)
 		q_no;						// no morph during randper
 
 	switch (f_shang_morph)
@@ -3447,7 +3450,7 @@ uint16 q_lia_scream(void)
 
 uint16 q_sz_forward_zap(void)
 {
-	if (get_his_p_hit(current_proc)>=2 || process_exist(p1p2_pick(current_proc->pa8,PID_DECOY1,PID_DECOY2),-1)!=NULL)
+	if (get_his_p_hit(current_proc)>=2 || process_exist(p1p2_pick(current_proc->pa8,PID_DECOY1,PID_DECOY2),0xFFFF)!=NULL)
 		q_no;
 	else q_yes;
 }
@@ -3691,7 +3694,7 @@ uint16 is_master_in_finish(void)
 {
 	PROCESS *pa0;
 
-	pa0=process_exist(PID_MASTER,-1);
+	pa0=process_exist(PID_MASTER,0xFFFF);
 	if (pa0!=NULL)
 	{
 		current_proc->a0=(ADDRESS)pa0;
@@ -3704,10 +3707,10 @@ uint16 is_master_in_finish(void)
 
 uint16 q_floor_blade(void)
 {
-	if (process_exist(PID_BLADE,-1)!=NULL)
+	if (process_exist(PID_BLADE,0xFFFF)!=NULL)
 		q_no;				// blade out there no two
 
-	if (process_exist(PID_DEAD_BLADE,-1)!=NULL)
+	if (process_exist(PID_DEAD_BLADE,0xFFFF)!=NULL)
 		q_no;				// blade out there no two
 
 	q_yes;
@@ -3855,7 +3858,7 @@ void hc_smoke(void)
 
 	if (f_smoke==0 && gstate!=GS_UNLOCK_SMOKE)
 	{
-		ptemp=process_exist(PID_AMODE,0xffff);
+		ptemp=process_exist(PID_AMODE,0xFFFF);
 		if ( ptemp!=NULL )
 			fastxfer(ptemp,smoke_page);
 	}

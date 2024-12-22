@@ -148,30 +148,30 @@ void bridge_calla(void)
 	do
 	{
 		ptemp=CREATE(PID_BANI,garbage_straight);
-		ptemp->pa9=a_big_paper;
-		(void *)ptemp->a10=&bridge_anims;
+		ptemp->pa9=(ADDRESS*)a_big_paper;
+		ptemp->a10=(ADDRESS)&bridge_anims;
 
 		ptemp=CREATE(PID_BANI,garbage_straight);
-		ptemp->pa9=a_lil_paper;
-		(void *)ptemp->a10=&bridge_anims;
+		ptemp->pa9=(ADDRESS*)a_lil_paper;
+		ptemp->a10=(ADDRESS)&bridge_anims;
 
 		ptemp=CREATE(PID_BANI,garbage_straight);
-		ptemp->pa9=a_leaf;
-		(void *)ptemp->a10=&bridge_anims;
+		ptemp->pa9=(ADDRESS*)a_leaf;
+		ptemp->a10=(ADDRESS)&bridge_anims;
 		ptemp=CREATE(PID_BANI,garbage_straight);
-		ptemp->pa9=a_leaf;
-		(void *)ptemp->a10=&bridge_anims;
+		ptemp->pa9=(ADDRESS*)a_leaf;
+		ptemp->a10=(ADDRESS)&bridge_anims;
 		ptemp=CREATE(PID_BANI,garbage_straight);
-		ptemp->pa9=a_leaf;
-		(void *)ptemp->a10=&bridge_anims;
-
-		ptemp=CREATE(PID_BANI,garbage_loop);
-		ptemp->pa9=a_big_paper;
-		(void *)ptemp->a10=&bridge_anims;
+		ptemp->pa9=(ADDRESS*)a_leaf;
+		ptemp->a10=(ADDRESS)&bridge_anims;
 
 		ptemp=CREATE(PID_BANI,garbage_loop);
-		ptemp->pa9=a_lil_paper;
-		(void *)ptemp->a10=&bridge_anims;
+		ptemp->pa9=(ADDRESS*)a_big_paper;
+		ptemp->a10=(ADDRESS)&bridge_anims;
+
+		ptemp=CREATE(PID_BANI,garbage_loop);
+		ptemp->pa9=(ADDRESS*)a_lil_paper;
+		ptemp->a10=(ADDRESS)&bridge_anims;
 	}
 	while(--loop>0);
 

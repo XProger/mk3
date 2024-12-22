@@ -69,9 +69,9 @@ __EXTERN__ VRAMMEM vram_cache[MAX_VRAMMEM];	/* cache of entries in vram memory m
 /*
  *	PROTOTYPES
  */
-uint16 valloc_init(uint16 *free_mem);
-uint16 valloc_rect(uint16 width,uint16 height,uint16 *x_off,uint16 *y_off);
-uint16 vfree_rect(uint16 tpage,uint16 x_off,uint16 y_off);
+sint32 valloc_init(uint16 *free_mem);
+sint32 valloc_rect(uint16 width,uint16 height,uint16 *x_off,uint16 *y_off);
+sint32 vfree_rect(uint16 tpage,uint16 x_off,uint16 y_off);
 void vram_debug(uint16);
 short vscan_page(VPAGEINFO *vptr,uint16 width,uint16 height,uint16 *x_off,uint16 *y_off);
 short vsearch_rect(VMEMINFO *vmptr,uint16 width,uint16 height);

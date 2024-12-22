@@ -99,8 +99,8 @@ void fall_down_bell_tower(void)
 
 	dallprc(PID_REPELL);
 
-	(sint32)current_proc->a0=((SCX(600)-(current_proc->pa8)->oxpos.u.intpos)<<16)/0x50;
-	(FUNC)current_proc->a6=bell_fall_scan;
+	current_proc->a0=((SCX(600)-(current_proc->pa8)->oxpos.u.intpos)<<16)/0x50;
+	current_proc->a6=(ADDRESS)bell_fall_scan;
 	flight_call(current_proc->pa8,(sint32)current_proc->a0,-SCY(0x120000),SCY(0x6000),5,ANIM_KDOWN);
 	stop_a8(current_proc->pa8);
 	wait_forever();
@@ -162,23 +162,23 @@ void bell_fall_scan(void)
 	worldtlx6.pos=a6;
 	worldtlx7.pos=a7;
 
-	(OBJECT *)a0=baklst8;
+	oa0=baklst8;
 	a7=0;
 	/* adj8 */
 	do
 	{
-		a1=((OBJECT *)a0)->oypos.u.intpos=((OBJECT *)a0)->oypos.u.intpos+ONE_FLOOR;
-		a1+=((OBJECT *)a0)->osize.u.ypos;
+		a1=oa0->oypos.u.intpos=oa0->oypos.u.intpos+ONE_FLOOR;
+		a1+=oa0->osize.u.ypos;
 		if (a1>=a7)
 			a7=a1;				// new lowest point
 
-		(OBJECT *)a0=((OBJECT*)a0)->olink;
+		oa0=oa0->olink;
 	}
-	while((OBJECT *)a0!=NULL);
+	while(oa0!=NULL);
 
 	/* tack on xtra pieces to bottom of floor */
-	(sint32)current_proc->a7=a7;
-	(sint32)current_proc->a6=worldtlx.u.intpos;
+	current_proc->a7=a7;
+	current_proc->a6=worldtlx.u.intpos;
 	current_proc->a3=0;
 	floor_piece();
 	broken_floor_a();
@@ -211,7 +211,7 @@ void bell_fall_scan(void)
 	delolist(&baklst7);
 
 	/* make another copy of bell2 on list 7 */
-	(short)current_proc->a10=worldtly.u.intpos;
+	current_proc->a10=worldtly.u.intpos;
 	worldtlx7.pos=worldtlx8.pos;
 	current_proc->pa8=oa8=baklst8;
 	oa0=get_object();
@@ -228,7 +228,7 @@ void bell_fall_scan(void)
 copy81:
 		oa0->oypos.u.intpos+=ONE_FLOOR;
 		oa0->olink=NULL;
-		(OBJECT *)current_proc->pa9=oa0;
+		current_proc->pa9=(ADDRESS*)oa0;
 		oa8=oa8->olink;
 	}
 	while(oa8!=NULL);
@@ -252,7 +252,7 @@ copy81:
 	scroll_down_1_floor();
 
 	current_proc->a10=14;
-	(short)current_proc->a3=worldtlx.u.intpos;
+	current_proc->a3=worldtlx.u.intpos;
 	/* spike3 */
 	do
 	{
@@ -308,9 +308,9 @@ OBJECT *make_a_spike(void)
 
 	gso_dmawnz(obj,(ADDRESS)EJBSPIKE,bell_anims,0);
 	alloc_cache((OIMGTBL *)EJBSPIKE,&bell_anims,obj);
-	obj->oxpos.u.intpos=(short)current_proc->a3;
+	obj->oxpos.u.intpos=(sint16)current_proc->a3;
 	obj->oypos.u.intpos=SCY(0xa80)+12;
-	(short)current_proc->a3+=SCX(15);			// spike spacing
+	current_proc->a3+=SCX(15);			// spike spacing
 	insert_object(obj,&objlst);
 	return(obj);
 }
@@ -324,14 +324,15 @@ void fix_broken_pieces(OBJECT *pa8)
 	{
 		if (pa8->ozval==1000)
 			break;
+        pa8 = pa8->olink;
 	}
-	while(pa8=pa8->olink);
+	while(pa8);
 
 	/* fbp4 */
 	oa7=pa8->olink;
 	oa7=oa7->olink;				// jump ahead 2 - grab this y !!
-	(short)current_proc->a7=oa7->oypos.u.intpos;
-	(short)current_proc->a6=worldtlx8.u.intpos;
+	current_proc->a7=oa7->oypos.u.intpos;
+	current_proc->a6=worldtlx8.u.intpos;
 	current_proc->a3=0;
 
 	ta10=4;
@@ -345,10 +346,10 @@ void fix_broken_pieces(OBJECT *pa8)
 			flip_single(pa8);
 
 		/* fbp6 */
-		pa8->oxpos.u.intpos=(short)current_proc->a6;
-		pa8->oypos.u.intpos=(short)current_proc->a7;
+		pa8->oxpos.u.intpos=(sint16)current_proc->a6;
+		pa8->oypos.u.intpos=(sint16)current_proc->a7;
 
-		(short)current_proc->a6+=pa8->osize.u.xpos;
+		current_proc->a6+=pa8->osize.u.xpos;
 		current_proc->a3^=1;
 
 	}
@@ -365,17 +366,17 @@ void floor_piece(void)
 
 void broken_floor_a(void)
 {
-	(short)current_proc->a7-=SCY(25);
+	current_proc->a7-=SCY(25);
 	flr2((OIMGTBL*)&BELLHOLE1A);
-	(short)current_proc->a7+=SCY(25);
+	current_proc->a7+=SCY(25);
 	return;
 }
 
 void broken_floor_b(void)
 {
-	(short)current_proc->a7-=SCY(25);
+	current_proc->a7-=SCY(25);
 	flr2((OIMGTBL*)&BELLHOLE1B);
-	(short)current_proc->a7+=SCY(25);
+	current_proc->a7+=SCY(25);
 	return;
 }
 
@@ -389,10 +390,10 @@ void flr2(OIMGTBL *pa5)
 		flip_single(obj);
 
 	/* flr3 */
-	obj->oypos.u.intpos=(short)current_proc->a7;
-	obj->oxpos.u.intpos=(short)current_proc->a6;
+	obj->oypos.u.intpos=(sint16)current_proc->a7;
+	obj->oxpos.u.intpos=(sint16)current_proc->a6;
 	obj->ozval=1000;
-	(short)current_proc->a6+=obj->osize.u.xpos;
+	current_proc->a6+=obj->osize.u.xpos;
 	insert_object(obj,&baklst8);
 	return;
 }

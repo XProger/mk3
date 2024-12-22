@@ -90,13 +90,13 @@ void finish_him(void)
 
 	if (current_proc->procid==PID_P1)
 	{
-		(uint16)current_proc->a0=p1_matchw;
-		(uint16)current_proc->a1=p2_matchw;
+		current_proc->a0=p1_matchw;
+		current_proc->a1=p2_matchw;
 	}
 	else
 	{
-		(uint16)current_proc->a0=p2_matchw;
-		(uint16)current_proc->a1=p1_matchw;
+		current_proc->a0=p2_matchw;
+		current_proc->a1=p1_matchw;
 	}
 
 	if (((uint16)current_proc->a0) < ((uint16)current_proc->a1))
@@ -223,7 +223,7 @@ void robo_dizzy_call(void)
 
 	ptemp=create_fx(FX_ROBO_DIZZY);
 
-	(PROCESS *)(ptemp->pdata.p_store1)=current_proc;
+	ptemp->pdata.p_store1=(ADDRESS)current_proc;
 
 	return;
 }
@@ -404,7 +404,8 @@ void victory_animation(void)
 			/* LIAV6 */
 			while(1)
 			{
-				obj->ograv.pos=(sint32)current_proc->a10=SCY(0x2000);			// head down
+				obj->ograv.pos=SCY(0x2000);			// head down
+                current_proc->a10 = obj->ograv.pos;
 
 				/* LIAV3 */
 				do
@@ -416,7 +417,7 @@ void victory_animation(void)
 				process_sleep(0x0d);
 
 				/* power up */
-				(sint32)current_proc->a10=-(sint32)current_proc->a10;
+                current_proc->a10 = -current_proc->a10;
 				obj->ograv.pos=(sint32)current_proc->a10;			// head down
 
 				/* LIAV7 */

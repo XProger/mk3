@@ -372,7 +372,7 @@ void swat_crossing_people(void)
 	/* create dog */
 	get_char_ani(ANIM_TABLE2,ANIM_F2_FRIEND);						// get ptr to anim table
 	dogani=current_proc->pa9;
-	current_proc->pa9=COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));	// get ptr to frame
+	current_proc->pa9=(ADDRESS*)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));	// get ptr to frame
 	gso_dmawnz(odog,(ADDRESS)current_proc->pa9,(current_proc->pa8)->oheap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,(current_proc->pa8)->oheap,odog);
 
@@ -385,7 +385,7 @@ void swat_crossing_people(void)
 	/* create wagon */
 	get_char_ani(ANIM_TABLE2,ANIM_F3_FRIEND);						// get ptr to anim table
 	wagonani=current_proc->pa9;
-	current_proc->pa9=COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));	// get ptr to frame
+	current_proc->pa9=(ADDRESS*)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));	// get ptr to frame
 	gso_dmawnz(owagon,(ADDRESS)current_proc->pa9,(current_proc->pa8)->oheap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,(current_proc->pa8)->oheap,owagon);
 
@@ -607,7 +607,7 @@ void cute_lil_doggy(void)
 
 	current_proc->a10=(ADDRESS)current_proc->pa8;
 	get_char_ani(ANIM_TABLE2,ANIM_F2_FRIEND);						// get ptr to anim table
-	current_proc->pa9=COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));	// get ptr to frame
+	current_proc->pa9=(ADDRESS*)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));	// get ptr to frame
 	gso_dmawnz(obj,(ADDRESS)current_proc->pa9,(current_proc->pa8)->oheap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,(current_proc->pa8)->oheap,obj);
 
@@ -651,7 +651,7 @@ void hat_proc(void)
 	//gso_dmawnz(obj,(ADDRESS)&FETCHHAT2,friendship_anims,0);
 	//alloc_cache(&FETCHHAT2,&friendship_anims,obj);
 	get_char_ani(ANIM_TABLE2,ANIM_F3_FRIEND);						// get ptr to anim table
-	current_proc->pa9=COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));	// get ptr to frame
+	current_proc->pa9=(ADDRESS*)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));	// get ptr to frame
 	gso_dmawnz(obj,(ADDRESS)current_proc->pa9,(current_proc->pa8)->oheap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,(current_proc->pa8)->oheap,obj);
 

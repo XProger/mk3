@@ -958,8 +958,8 @@ void create_baiters(void)
 		gso_dmawnz_ns(obj,(ADDRESS)pa10->b_frame,hidden_anims,0);
 		alloc_cache(pa10->b_frame,&hidden_anims,obj);
 
-		(short)obj->ochar=pa10->b_xpos;
-		(short)obj->oid=pa10->b_ypos;
+		obj->ochar=(uint16)pa10->b_xpos;
+		obj->oid=(uint16)pa10->b_ypos;
 		set_xy_coordinates(obj,pa10->b_xpos+wave_x_position,pa10->b_ypos+wave_y_position);
 		insert_object(obj,&objlst);
 		CREATE(PID_PONG_SPEED,baiter_enemy);
@@ -1005,8 +1005,8 @@ void baiter_enemy(void)
 	/* be_e1 */
 	do
 	{
-		obj->oxpos.u.intpos=wave_x_position+(short)obj->ochar;
-		obj->oypos.u.intpos=wave_y_position+(short)obj->oid;
+		obj->oxpos.u.intpos=wave_x_position+(sint16)obj->ochar;
+		obj->oypos.u.intpos=wave_y_position+(sint16)obj->oid;
 		obj->oxvel.u.intpos=wave_x_velocity;
 		obj->oyvel.u.intpos=wave_y_velocity;
 		if (are_we_shot()==SYSTEM_CARRY_SET)
@@ -1029,7 +1029,7 @@ void baiter_enemy(void)
 			/* be_e5 */
 			do
 			{
-				ta4=move_to_point(wave_x_position+(short)obj->ochar,wave_y_position+(short)obj->oid,2);
+				ta4=move_to_point(wave_x_position+(sint16)obj->ochar,wave_y_position+(sint16)obj->oid,2);
 				if (ta4<2)
 					break;
 
@@ -1113,7 +1113,7 @@ void create_explosionb_a4(short pa4x,short pa4y)
 	ptemp=CREATE(PID_PONG_SPEED,ce4b);
 	temp.u.xpos=pa4x;
 	temp.u.ypos=pa4y;
-	(uint32)ptemp->pa9=temp.yx;
+	ptemp->pa9=(ADDRESS*)temp.yx;
 	return;
 }
 
@@ -1154,7 +1154,7 @@ void create_explosions_a4(short pa4x,short pa4y)
 	ptemp=CREATE(PID_PONG_SPEED,ce4s);
 	temp.u.xpos=pa4x;
 	temp.u.ypos=pa4y;
-	(uint32)ptemp->pa9=temp.yx;
+	ptemp->pa9=(ADDRESS*)temp.yx;
 	return;
 }
 
@@ -1219,7 +1219,7 @@ void make_stars(void)
 	do
 	{
 		makestar();
-		(OBJECT *)(current_proc->pa8)->oslink=last_star;
+		current_proc->pa8->oslink=(PROCESS*)last_star;
 		last_star=current_proc->pa8;
 	} while (--ta4>0);
 

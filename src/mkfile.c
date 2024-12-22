@@ -27,7 +27,6 @@ extern sint32 sonyf1_data[];
 #include "mkfile.h"
 #include "mkbkgd.h"
 #include "mkos.h"
-#include "psxcdabs.h"
 
 #include "mkpal.h"
 
@@ -36,8 +35,6 @@ extern uint16 f_load;
 extern uint16 p1_bar;
 extern uint16 p2_bar;
 extern uint16 g_marker;
-
-void FlushCacheRam(void);
 
 /******************************************************************************
  Low level File IO Routines
@@ -786,8 +783,8 @@ int character_texture_load(uint16 pchar,uint16 type,void *dest,uint16 sync)
 	if ( sync & FATAL_LOAD)
 	{
 		/* set correct dest ptr */
-		((uint8 *)dest)-=length;                                                 // set dest ptr back length
-		(sint32)dest-=(sint32)((uint32)dest & 0x3);                                               // make sure we are uint32 aligned
+        dest = COMPUTE_ADDR(dest, -length);                                      // set dest ptr back length
+		dest = (void*)((intptr_t)dest - ((intptr_t)dest & 0x3));                                               // make sure we are uint32 aligned
 		finish_heap_ptr=dest;                                                   // set finish to correct position
 	}
 

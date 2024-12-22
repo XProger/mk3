@@ -398,7 +398,8 @@ void boxme(RECT_PSX *box)
 	insert_object(objbase,&objlst);
 
 	/* draw bottom */
-	((OBJECT*)objbase->oslink)=obj=get_object();
+    obj = get_object();
+    objbase->oslink = (PROCESS*)obj;
 	obj->oid=OID_CURSOR1;
 	obj->oypos.u.intpos=box->y+box->h;
 	obj->oxpos.u.intpos=box->x;
@@ -412,7 +413,8 @@ void boxme(RECT_PSX *box)
 	objbase=obj;
 
 	/* draw right */
-	((OBJECT*)objbase->oslink)=obj=get_object();
+    obj = get_object();
+    objbase->oslink = (PROCESS*)obj;
 	obj->oid=OID_CURSOR1;
 	obj->oypos.u.intpos=box->y;
 	obj->oxpos.u.intpos=box->x+box->w;
@@ -426,7 +428,8 @@ void boxme(RECT_PSX *box)
 	objbase=obj;
 
 	/* draw left */
-	((OBJECT*)objbase->oslink)=obj=get_object();
+    obj = get_object();
+    objbase->oslink = (PROCESS*)obj;
 	obj->oid=OID_CURSOR1;
 	obj->oypos.u.intpos=box->y;
 	obj->oxpos.u.intpos=box->x;

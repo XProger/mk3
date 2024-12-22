@@ -432,15 +432,15 @@ JOY_RIGHT:
 JOYR2:
 	current_proc->pdata.p_action=0;						// no more stance
 
-	(uint32)current_proc->pa9=ANIM_WALKF;
+	current_proc->pa9=(ADDRESS*)ANIM_WALKF;
 
 	if (current_proc->a4!=0) 							// get walk info
-		(uint32)current_proc->pa9=get_walk_info_b();
+		current_proc->pa9=(ADDRESS*)get_walk_info_b();
 	else
 	{
 		if (is_run_pressed(obj)==SYSTEM_CARRY_SET)
 			goto JOY_RUN;
-		else (uint32)current_proc->pa9=get_walk_info_f();
+		else current_proc->pa9=(ADDRESS*)get_walk_info_f();
 	}
 
 	/* JOYR4 */
@@ -448,9 +448,9 @@ JOYR2:
 
 	set_x_vel(obj,current_proc->a1);
 
-	current_proc->pdata.p_store1=(uint32)current_proc->pa9;		// store walk ani offset here
+	current_proc->pdata.p_store1=(ADDRESS)current_proc->pa9;		// store walk ani offset here
 
-	current_proc->pdata.p_anitab=(ADDRESS *)get_char_ani(ANIM_TABLE1,(uint32)current_proc->pa9);
+	current_proc->pdata.p_anitab=(ADDRESS *)get_char_ani(ANIM_TABLE1,(sint16)(intptr_t)current_proc->pa9);
 
 //JOYR6:
 	do
@@ -487,9 +487,9 @@ JOYR2:
 
 	/* joystick was released */
 
-	(sint32)current_proc->a0=abs((sint32)(current_proc->pdata.p_anitab-(ADDRESS *)current_proc->pa9));
+	current_proc->a0=abs((sint32)(current_proc->pdata.p_anitab-(ADDRESS *)current_proc->pa9));
 
-	if ((sint32)current_proc->a0<3)	// walk frame # on, skip or stop
+	if (current_proc->a0<3)	// walk frame # on, skip or stop
 	{
 //		/* skip */
 //		(uint32)current_proc->pa9=(uint32)current_proc->pdata.p_store1+1;
@@ -531,19 +531,19 @@ JRUN3:
 		goto JOYR7;
 
 
-	(sint32)current_proc->a5=-SCX(0x80000);
+	current_proc->a5=-SCX(0x80000);
 	if (JOYSTICK_IN_A0(current_proc) & MASK_JRIGHT)		// right
 		goto JRUN5;
 
 	if (JOYSTICK_IN_A0(current_proc) & MASK_JLEFT) 		// left
 	{
-		(sint32)current_proc->a5=-(sint32)current_proc->a5;
+		current_proc->a5=-current_proc->a5;
 		goto JRUN5;
 	}
 	else goto JOYR7;					// neither = abort
 
 JRUN5:
-	if (obj->oxvel.pos==(sint32)current_proc->a5)			// we are heading in wrong direction, exit
+	if (obj->oxvel.pos==current_proc->a5)			// we are heading in wrong direction, exit
 		goto JOYR7;
 
 	if (MASK_JOYSTICK(current_proc))
@@ -584,7 +584,7 @@ JOY_DUCK_ENTRY:
 	get_char_ani(ANIM_TABLE1,ANIM_DUCK);
 
 	/* set to duck frame */
-	(uint32 *)current_proc->pa9=((uint32 *)current_proc->pa9)+2;
+	current_proc->pa9 += 2;
 
 	do_next_a9_frame(obj);
 	goto JOYD3;
@@ -734,7 +734,7 @@ JOY_HI_PUNCH:
 	get_char_ani(ANIM_TABLE1,ANIM_HIPUNCH);
 
 JHP4:
-	(uint32)current_proc->pdata.p_store3=get_last_button();
+	current_proc->pdata.p_store3=(ADDRESS)get_last_button();
 
 	current_proc->pdata.p_stk=2;
 
@@ -770,7 +770,7 @@ JHP4:
 		goto JOY_UN_HI_PUNCH1;					// non-hi-punch ---> finish punch
 
 JHP5:
-	(uint32)current_proc->pdata.p_store3=get_last_button();
+	current_proc->pdata.p_store3=(ADDRESS)get_last_button();
 
 	group_sound(0);					// group speech: quick attack
 	rsnd_whoosh();
@@ -845,7 +845,7 @@ JOY_LO_PUNCH:
 
 	get_char_ani(ANIM_TABLE1,ANIM_LOPUNCH);
 JMP4:
-	(uint32)current_proc->pdata.p_store3=get_last_button();
+	current_proc->pdata.p_store3=(ADDRESS)get_last_button();
 
 	current_proc->pdata.p_stk=3;
 
@@ -884,7 +884,7 @@ JMP4:
 
 
 JMP5:
-	(uint32)current_proc->pdata.p_store3=get_last_button();
+	current_proc->pdata.p_store3=(ADDRESS)get_last_button();
 
 	current_proc->pdata.p_stk=3;
 
@@ -1475,12 +1475,12 @@ void do_flip(uint16 ani_1,uint16 ani_2,sint32 wxvel,sint32 rxvel)
 
 	current_proc->pdata.p_action=ACT_ANGLE_JUMP;	// define action
 
-	(short)current_proc->pdata.p_store8=obj->oxpos.u.intpos;	// save starting x pos
+	current_proc->pdata.p_store8=obj->oxpos.u.intpos;	// save starting x pos
 
 	if (is_he_right(current_proc)==SYSTEM_CARRY_SET)
 		wxvel=-wxvel;
 
-	(ADDRESS *)current_proc->a6=(ADDRESS *)(angle_jump_call);
+	current_proc->a6=(ADDRESS)(angle_jump_call);
 	current_proc->a11=4;							// flip whoosh sound speed
 	flight_call(obj,wxvel,-SCY(0xa0000),SCY(0x8000),3,ani_flip);
 
@@ -1522,7 +1522,7 @@ void angle_jump_call(void)
 		if (abs(current_proc->pdata.p_ganiy-current_proc->pa8->oypos.u.intpos)<20)
 		{
 			disable_all_buttons;						// no more attacks
-			(ADDRESS *)current_proc->pdata.p_store4=NULL;	// no need for this code any more
+			current_proc->pdata.p_store4=0;	// no need for this code any more
 		}
 	}
 
@@ -1710,7 +1710,7 @@ uint16 punch_sleep(uint16 sleeptime,sint32 strkoff)
 
 		/* check old state with current state, if different leave right now */
 
-		if (((uint32)current_proc->a0=get_last_button()) != ((uint32)current_proc->pdata.p_store3))
+		if ((current_proc->a0=(ADDRESS)get_last_button()) != current_proc->pdata.p_store3)
 			return(am_i_facing_him());			// allow repeats only if im facing him
 	}
 	while(--sleeptime>0);
@@ -1830,7 +1830,7 @@ uint16 strike_check_box(OBJECT *obj,uint16 pa0,short pa1x,short pa1y,short pa2x,
 			f_block=1;									// flag: strike was blocked!!
 
 			/* if no strength left, then block was useless and fall to that code */
-			if ((short)get_my_strength(current_proc->pdata.p_otherguy)-damage>0)
+			if ((sint16)get_my_strength(current_proc->pdata.p_otherguy)-damage>0)
 			{
 				/* setup new xfer point */
 				fastxfer(current_proc->pdata.p_otherproc,*(block_xfers+(strkinfo->sroutine & 0x00ff)));
@@ -1940,7 +1940,7 @@ uint16 strike_check(STRKTBL *strkinfo,uint16 testflag)
 			f_block=1;									// flag: strike was blocked!!
 
 			/* if no strength left, then block was useless and fall to that code */
-			if ((short)get_my_strength(current_proc->pdata.p_otherguy)-damage>0)
+			if ((sint16)get_my_strength(current_proc->pdata.p_otherguy)-damage>0)
 			{
 				/* setup new xfer point */
 				fastxfer(current_proc->pdata.p_otherproc,*(block_xfers+(strkinfo->sroutine & 0x00ff)));
@@ -1995,7 +1995,7 @@ void react_xfer_him(JUMPTBL jumpptr)
 }
 
 /******************************************************************************
- Function: uint16 bar_reducer(uint16 ptype,uint16 *damage)
+ Function: uint16 bar_reducer(sint16 ptype,sint16 *damage)
 
  By: David Schwartz
 
@@ -2009,9 +2009,9 @@ void react_xfer_him(JUMPTBL jumpptr)
 
  Description:	add to players drop ram while is subtracted from his power
 ******************************************************************************/
-uint16 bar_reducer(uint16 ptype,uint16 *damage)
+uint16 bar_reducer(sint16 ptype,sint16 *damage)
 {
-	uint16 *pbar;
+	sint16 *pbar;
 	OBJECT *ta1;
 
 	if (p1_bar==0 || p2_bar==0)
@@ -2021,7 +2021,7 @@ uint16 bar_reducer(uint16 ptype,uint16 *damage)
 	{
 		ta1=p1_obj;
 		ochar_xlate_damage(p1_char,damage);
-		pbar=&p1_bar;						// set to correct bar
+		pbar=(sint16*)&p1_bar;						// set to correct bar
 
 		if (f_p2_half_damage)
 			(*damage)>>=1;
@@ -2030,7 +2030,7 @@ uint16 bar_reducer(uint16 ptype,uint16 *damage)
 	{
 		ta1=p2_obj;
 		ochar_xlate_damage(p2_char,damage);
-		pbar=&p2_bar;						// set to correct bar
+		pbar=(sint16*)&p2_bar;						// set to correct bar
 
 		if (f_p1_half_damage)
 			(*damage)>>=1;
@@ -2041,7 +2041,7 @@ uint16 bar_reducer(uint16 ptype,uint16 *damage)
 
 	(*pbar)-=*damage;						// inflict pain (damage)
 
-	if ((short)*pbar<0)						// values must be >=0
+	if (*pbar<0)						// values must be >=0
 	{
 		*pbar=0;
 		return(SYSTEM_CARRY_SET);			// player is dead, round is over
@@ -2057,7 +2057,7 @@ uint16 bar_reducer(uint16 ptype,uint16 *damage)
 }
 
 /******************************************************************************
- Function: void ochar_xlate_damage(uint16 pchar,uint16 *damage)
+ Function: void ochar_xlate_damage(uint16 pchar,sint16 *damage)
 
  By: David Schwartz
 
@@ -2071,7 +2071,7 @@ uint16 bar_reducer(uint16 ptype,uint16 *damage)
 
  Description:	add to players drop ram while is subtracted from his power
 ******************************************************************************/
-void ochar_xlate_damage(uint16 pchar,uint16 *damage)
+void ochar_xlate_damage(uint16 pchar,sint16 *damage)
 {
 
 	uint16 ta2=*damage;
@@ -2301,7 +2301,7 @@ void drone_reverse_toss(void)
  **************************************************************************/
 
 /******************************************************************************
- Function: uint16 striker(uint16 strkindex,uint16 anispeed,uint16 actnum,uint16 anioff,uint16 framecnt,uint16 strkoff)
+ Function: uint16 striker(uint16 strkindex,uint16 anispeed,uint16 actnum,sint16 anioff,uint16 framecnt,uint16 strkoff)
 
  By: David Schwartz
 
@@ -2319,7 +2319,7 @@ void drone_reverse_toss(void)
 
  Description:	general purpose attack routine
 ******************************************************************************/
-uint16 striker(uint16 strkindex,uint16 anispeed,uint16 actnum,uint16 anioff,uint16 framecnt,uint16 strkoff)
+uint16 striker(uint16 strkindex,uint16 anispeed,uint16 actnum,sint16 anioff,uint16 framecnt,uint16 strkoff)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -2328,7 +2328,7 @@ uint16 striker(uint16 strkindex,uint16 anispeed,uint16 actnum,uint16 anioff,uint
 	{
 		case SI_STRIKER_NORMAL:
 			init_special(obj);
-			if ((short)anioff>=0)
+			if (anioff>=0)
 				get_char_ani(ANIM_TABLE1,anioff);			// setup animation
 			break;
 
@@ -2340,7 +2340,7 @@ uint16 striker(uint16 strkindex,uint16 anispeed,uint16 actnum,uint16 anioff,uint
 		case SI_STRIKER_BEHIND:
 			init_special(obj);							// setup stuff
 			me_in_back();
-			if ((short)anioff>=0)
+			if (anioff>=0)
 				get_char_ani(ANIM_TABLE1,anioff);			// setup animation
 			break;
 
@@ -2386,7 +2386,7 @@ ATTK2:
 ******************************************************************************/
 uint16 is_run_pressed(OBJECT *obj)
 {
-	uint16 *joyport;
+	volatile uint16 *joyport;
 	uint16 *pturbo;
 
 	if (current_proc->procid==PID_P1)
@@ -2525,13 +2525,13 @@ void turbo_bar_setup(void)
 {
 	if (p1_obj==current_proc->pa8)
 	{
-		(uint16 *)current_proc->a5=&p1_turbo;
-		(uint16 *)current_proc->a6=&p1_dont_raise;
+		current_proc->a5=(ADDRESS)&p1_turbo;
+		current_proc->a6=(ADDRESS)&p1_dont_raise;
 	}
 	else
 	{
-		(uint16 *)current_proc->a5=&p2_turbo;
-		(uint16 *)current_proc->a6=&p2_dont_raise;
+		current_proc->a5=(ADDRESS)&p2_turbo;
+		current_proc->a6=(ADDRESS)&p2_dont_raise;
 	}
 }
 

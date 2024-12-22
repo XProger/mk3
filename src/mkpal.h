@@ -39,7 +39,7 @@
 typedef struct p_palqent {
 	uint16 csx;										/* dest x addr */
 	uint16 csy;										/* dest y addr */
-	uint16 count;										/* # of entries */
+	sint16 count;										/* # of entries */
 	ADDRESS *csrc;									/* src address of clut */
 } PALQENT;
 

@@ -178,8 +178,8 @@ void drone_friendship(void);
 void drone_animality(void);
 void drone_execute_fatality(void);
 void d_get_close_2_u(void);
-void fatality_align(short pa0);
-uint16 fatality_stalk_a11(uint16 pa10,short pa11);
+void fatality_align(sint16 pa0);
+uint16 fatality_stalk_a11(uint16 pa10, sint16 pa11);
 void fatality_retreat_a11(void);
 void d_fatality_abort(void);
 #define d_fatality_cornered d_fatality_abort
@@ -290,7 +290,7 @@ void d_flipk_over_proj(void);
 
 uint16 q_his_proj_proc(void);
 uint16 q_proj_jclose(void);
-short his_proj_front_x(void);
+sint16 his_proj_front_x(void);
 void c_floor_zap(void);
 
 void c_stsw_sd(void);
@@ -453,8 +453,7 @@ void boss_branch(uint16 pa0);
 
 /* stalk macros */
 //WIN95: ERROR this macro dosen't work 
-//#define d_stalk_a11_ntl(_la11) \
-//			current_proc->a10=0x40*500, d_stalk_a11(&(*((uint16 *)current_proc->a10)),(_la11))
+//#define d_stalk_a11_ntl(_la11) current_proc->a10=0x40*500, d_stalk_a11(&(*((uint16 *)current_proc->a10)),(_la11))
 
 /* return macros */
 #define d_rets return

@@ -22,7 +22,7 @@ static short dyn_page_count;
 static short dyn_start_page;				// round robin variable, used to start search on different page each call (speed opt)
 
 /******************************************************************************
- Function: uint16 valloc_init(uint16 *free_mem)
+ Function: sint32 valloc_init(uint16 *free_mem)
 
  By: David Schwartz
 
@@ -39,7 +39,7 @@ static short dyn_start_page;				// round robin variable, used to start search on
  must be at the upper left hand corner of a valid tpage.  If not unpredictable results
  will happen when you use the various valloc/vfree functions
 ******************************************************************************/
-uint16 valloc_init(uint16 *free_mem)
+sint32 valloc_init(uint16 *free_mem)
 {
 	short i,j,k;
 
@@ -102,7 +102,7 @@ uint16 valloc_init(uint16 *free_mem)
 
  Description:
 ******************************************************************************/
-uint16 valloc_rect(uint16 width,uint16 height,uint16 *x_off,uint16 *y_off)
+sint32 valloc_rect(uint16 width,uint16 height,uint16 *x_off,uint16 *y_off)
 {
 	short i;
 	short page=-1;
@@ -295,7 +295,7 @@ void vmark_rect(VMEMINFO *vmptr,uint16 width,uint16 height)
 				and x & y offsets, the routine will retrieve clear the marker area in
 				vram_memory.
 ******************************************************************************/
-uint16 vfree_rect(uint16 tpage,uint16 x_off,uint16 y_off)
+sint32 vfree_rect(uint16 tpage,uint16 x_off,uint16 y_off)
 {
 	short xs,ys;
 	short i,j;
@@ -525,7 +525,7 @@ uint16 alloc_vram_mem(void *img,OHEADER *tinfo,uint16 ventry)
 *************************************************/
 		vmem->v_imgptr=img;
 
-		LOADTPAGE(vptr,TEXTURE_MODE,TRANS_RATE,vx,vy,(tinfo->t_width+3)&(~3),tinfo->t_height);
+		LoadTPage((uint32*)vptr,TEXTURE_MODE,TRANS_RATE,vx,vy,(tinfo->t_width+3)&(~3),tinfo->t_height);
 
 		return(vfind);
 	}
@@ -657,7 +657,8 @@ uint16 alloc_vram_perm(OIMGTBL *permimg,void *heapptr,uint16 vx,uint16 vy)
 			vmem->v_cnt=VRAM_PERM;					// set entry as permanent
 
 			/* setup header info */
-			(ADDRESS *)(vmem->v_imgptr)=frame=(ADDRESS *)COMPUTE_ADDR(heapptr,(uint32)(permimg->isagptr));		// get img ptr
+            frame = (ADDRESS *)COMPUTE_ADDR(heapptr,(uint32)(permimg->isagptr));		// get img ptr
+            vmem->v_imgptr = frame;
 			vtinfo->t_width=permimg->size.u.xpos;				   // set width of image
 			vtinfo->t_height=permimg->size.u.ypos;				   // set height of image
 			vtinfo->t_xoffset=(vx%128)*2;						   // set x offset within tpage
@@ -667,7 +668,7 @@ uint16 alloc_vram_perm(OIMGTBL *permimg,void *heapptr,uint16 vx,uint16 vy)
 			LOCKUP;
 
 			/* load tpage */
-			vtinfo->tpage=LOADTPAGE(frame,TEXTURE_MODE,TRANS_RATE,vx,vy,(vtinfo->t_width+3)&(~3),vtinfo->t_height);
+			vtinfo->tpage=LoadTPage((uint32*)frame,TEXTURE_MODE,TRANS_RATE,vx,vy,(vtinfo->t_width+3)&(~3),vtinfo->t_height);
 
 			return(i);
 		}
@@ -694,7 +695,7 @@ uint16 alloc_vram_perm(OIMGTBL *permimg,void *heapptr,uint16 vx,uint16 vy)
 ******************************************************************************/
 void alloc_vram_perm_bg_list(ADDRESS *bglist,void *heap)
 {
-	while (*bglist!=NULL)
+	while (*bglist)
 	{
 		alloc_vram_perm_bg((OIMGTBL *)(GET_LONG(bglist)),heap);
 		bglist++;
@@ -757,7 +758,8 @@ uint16 alloc_vram_perm_bg(OIMGTBL *permimg,void *heapptr)
 			vmem->v_cnt=VRAM_PERM;					// set entry as permanent
 
 			/* setup header info */
-			(ADDRESS *)(vmem->v_imgptr)=(ADDRESS *)bghead=(ADDRESS *)COMPUTE_ADDR(heapptr,(uint32)(permimg->isagptr));
+            bghead = (OBGHEADER*)COMPUTE_ADDR(heapptr,(uint32)(permimg->isagptr));
+            vmem->v_imgptr = bghead;
 			vtinfo->t_width=permimg->size.u.xpos;				   // set width of image
 			vtinfo->t_height=permimg->size.u.ypos;				   // set height of image
 

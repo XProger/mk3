@@ -177,7 +177,7 @@ void find_ani_part2(short animnum)
 {
 	get_char_ani(ANIM_TABLE1,animnum);
 
-	while ((GET_LONG(current_proc->pa9)++) != 0);
+    while ((GET_LONG(current_proc->pa9)++) != 0);
 
 	return;
 }
@@ -241,7 +241,7 @@ void find_last_frame(void)
 	/* get to end of list */
 	while (GET_LONG(current_proc->pa9)++ !=0);
 
-	(ADDRESS *)current_proc->pa9-=2;				// last frame of sequence
+	current_proc->pa9 -= 2;				// last frame of sequence
 
 	return;
 }
@@ -292,7 +292,7 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
 	while (((uint32)frame=GET_LONG(framelist)) != 0)
 	{
 #else
-	(uint32)frame=GET_LONG(framelist);
+	frame=(OIMGTBL*)GET_LONG(framelist);
 #endif
 
 		frame=(OIMGTBL *)COMPUTE_ADDR(obj->oheap,frame);
@@ -373,7 +373,7 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
 			}
 
 			/* load image and setup header for fighters */
-			obj->header.tpage=LOADTPAGE((ADDRESS *)pram_ptr->prsagptr,TEXTURE_MODE,TRANS_RATE,frame_info.x,frame_info.y,(pram_ptr->prsize.u.xpos+3)&(~3),frame_info.h);
+			obj->header.tpage=LoadTPage((uint32*)pram_ptr->prsagptr,TEXTURE_MODE,TRANS_RATE,frame_info.x,frame_info.y,(pram_ptr->prsize.u.xpos+3)&(~3),frame_info.h);
 			obj->header.t_xoffset=(frame_info.x%128)*2;
 			obj->header.t_yoffset=frame_info.y%256;
 			obj->header.t_width=frame_info.w;
@@ -436,7 +436,7 @@ void do_first_a9_frame(short animnum)
 uint16 do_next_a9_frame(OBJECT *obj)
 {
 	uint32 animframe;
-	short offset,offset1;
+	sint16 offset,offset1;
 	PROCESS *ptemp;
 	OBJECT *objslave;
 
@@ -447,7 +447,7 @@ uint16 do_next_a9_frame(OBJECT *obj)
 		switch (animframe)
 		{
 			case ANI_JUMP:		// animation script "jump" command
-				(ADDRESS *)current_proc->pa9=(ADDRESS *)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));	// get new animation ptr
+				current_proc->pa9=(void*)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));	// get new animation ptr
 				break;
 
 			case ANI_FLIP:		// animation script "flip" command
@@ -455,15 +455,15 @@ uint16 do_next_a9_frame(OBJECT *obj)
 				break;
 
 			case ANI_ADJUSTX:		// animation script "adjust x" command
-				offset=(short)(GET_LONG(current_proc->pa9)++);
+				offset=(sint16)(GET_LONG(current_proc->pa9)++);
 				offset=offset*80/100;
-				multi_adjust_xy(obj,(short)offset,0);
+				multi_adjust_xy(obj,(sint16)offset,0);
 				break;
 
 			case ANI_ADJUSTXY:	// animation script "adjust xy" command
-				offset=(short)GET_WORD(current_proc->pa9)++;
+				offset=(sint16)GET_WORD(current_proc->pa9)++;
 				offset=offset*80/100;
-				offset1=(short)GET_WORD(current_proc->pa9)++;
+				offset1=(sint16)GET_WORD(current_proc->pa9)++;
 				offset1=offset1*85/100;
 				multi_adjust_xy(obj,offset,offset1);
 				break;
@@ -488,8 +488,9 @@ uint16 do_next_a9_frame(OBJECT *obj)
 			case ANI_OCHAR_JUMP:	// animation script ochar conditional jump
 				animframe=GET_LONG(current_proc->pa9)++;		// grab ochar to check for
 				if (animframe==obj->ochar)
-					(ADDRESS *)current_proc->pa9=(ADDRESS *)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));	// get new animation ptr
-				else GET_LONG(current_proc->pa9)++;				// skip past jump
+					current_proc->pa9 = (ADDRESS*)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));	// get new animation ptr
+				else
+					current_proc->pa9++;						// skip past jump
 				break;
 
 			case ANI_FLIP_V:		// animation script vertical flip
@@ -498,20 +499,21 @@ uint16 do_next_a9_frame(OBJECT *obj)
 
 			case ANI_OFFSET_XY:		// animation script offset xy
 				/* xoffset */
-				offset=(short)(GET_WORD(current_proc->pa9)++);
+				offset=(sint16)(GET_WORD(current_proc->pa9)++);
 				offset=offset*80/100;
 				if (obj->oflags & M_FLIPH)
 					offset=-offset;
 				obj->oxpos.u.intpos=offset+(current_proc->pdata.p_otherguy)->oxpos.u.intpos;
 
-				offset=(short)(GET_WORD(current_proc->pa9)++);
+				offset=(sint16)(GET_WORD(current_proc->pa9)++);
 				offset=offset*85/100;
 				obj->oypos.u.intpos=offset+(current_proc->pdata.p_otherguy)->oypos.u.intpos;
 				break;
 
 			case ANI_SLADD:			// animation script add slave
 				ptemp=gmo_proc((current_proc->pa8)->oheap);				// get process which holds data
-				objslave=(OBJECT *)current_proc->a10=current_proc->pa8;		// a10 = object
+				objslave=current_proc->pa8;		// a10 = object
+                current_proc->a10 = (ADDRESS)objslave;
 				(current_proc->pa8)->oslink=ptemp;					// oslink = process
 				current_proc->pa8=obj;
 
@@ -623,7 +625,7 @@ void animate2_a9(uint16 anispeed,uint16 animnum)
 void pose_a9(uint16 offset,uint16 animnum)
 {
 	get_char_ani(ANIM_TABLE1,animnum);
-	((ADDRESS *)current_proc->pa9)+=offset;
+	current_proc->pa9 += offset;
 	do_next_a9_frame(current_proc->pa8);
 	return;
 }
@@ -671,7 +673,7 @@ void pose_him_a9(uint16 offset,uint16 animnum)
 void pose2_a9(uint16 offset,uint16 animnum)
 {
 	get_char_ani(ANIM_TABLE2,animnum);
-	((ADDRESS *)current_proc->pa9)+=offset;
+	current_proc->pa9 += offset;
 	do_next_a9_frame(current_proc->pa8);
 	return;
 }
@@ -689,14 +691,14 @@ void pose2_a9(uint16 offset,uint16 animnum)
 
  Description:	pose the other fighter
 ******************************************************************************/
-void pose_him_a0(uint16 animnum)
+void pose_him_a0(sint16 animnum)
 {
 	PROCESS *ptemp;
 
 	ptemp=current_proc;							// pretend I am him
 	current_proc=current_proc->pdata.p_otherproc;
 
-	if ((short)animnum>=0)								// neg, we already got an frame
+	if (animnum>=0)								// neg, we already got an frame
 		get_char_ani(ANIM_TABLE1,animnum);		// pass other proc new anim ptr
 
 	do_next_a9_frame(current_proc->pa8);
@@ -774,12 +776,12 @@ void mframew_him(uint16 sleeptime)
 	OBJECT *obj=current_proc->pa8;
 
 	animtemp=(ADDRESS)current_proc->pa9;
-	(ADDRESS)current_proc->pa9=current_proc->a11;
+	current_proc->pa9=(void*)current_proc->a11;
 	current_proc->pa8=current_proc->pdata.p_otherguy;
 	mframew(sleeptime);
 	current_proc->pa8=obj;
 	current_proc->a11=(ADDRESS)current_proc->pa9;
-	(ADDRESS)current_proc->pa9=animtemp;
+	current_proc->pa9=(void*)animtemp;
 
 	return;
 }
@@ -803,12 +805,12 @@ void ground_multi(OBJECT *obj)
 
 	pos=ground_y-lowest_mpart(obj);			// lowest multipart obj
 
-	obj->oypos.u.intpos+=(short)pos;		// adjust each object
+	obj->oypos.u.intpos+=(sint16)pos;		// adjust each object
 	return;
 }
 
 /******************************************************************************
- Function: void multi_adjust_xy(OBJECT *obj,short xadj,short yadj)
+ Function: void multi_adjust_xy(OBJECT *obj,sint16 xadj,sint16 yadj)
 
  By: David Schwartz
 
@@ -822,7 +824,7 @@ void ground_multi(OBJECT *obj)
 
  Description: 	adjust the dudes animation pt
 ******************************************************************************/
-void multi_adjust_xy(OBJECT *obj,short xadj,short yadj)
+void multi_adjust_xy(OBJECT *obj,sint16 xadj,sint16 yadj)
 {
 	if (obj->oflags & M_FLIPH)
 		obj->oxpos.u.intpos-=xadj;
@@ -1051,9 +1053,9 @@ int rightmost_mpart(OBJECT *obj)
 
  Description:	start animation & animate backwards through a list of multipart frames
 ******************************************************************************/
-void backwards_ani(uint16 sleeptime,uint16 animnum)
+void backwards_ani(uint16 sleeptime,sint16 animnum)
 {
-	if ((short)animnum>=0)
+	if (animnum>=0)
 		get_char_ani(ANIM_TABLE1,animnum);
 	bani2(current_proc->pa8,sleeptime);
 }
@@ -1072,9 +1074,9 @@ void backwards_ani(uint16 sleeptime,uint16 animnum)
 
  Description:	start animation & animate backwards through a list of multipart frames
 ******************************************************************************/
-void backwards_ani2(uint16 sleeptime,uint16 animnum)
+void backwards_ani2(uint16 sleeptime,sint16 animnum)
 {
-	if ((short)animnum>=0)
+	if (animnum>=0)
 		get_char_ani(ANIM_TABLE2,animnum);
 	bani2(current_proc->pa8,sleeptime);
 }
@@ -1094,16 +1096,16 @@ void backwards_ani2(uint16 sleeptime,uint16 animnum)
 ******************************************************************************/
 void bani2(OBJECT *obj,uint16 sleeptime)
 {
-	(ADDRESS *)current_proc->a10=(ADDRESS *)current_proc->pa9;
+	current_proc->a10=(ADDRESS)current_proc->pa9;
 
 	/* get to end of list */
-	while (GET_LONG(current_proc->pa9) !=0)
-		((ADDRESS *)current_proc->pa9)++;
+    while (GET_LONG(current_proc->pa9) != 0)
+        current_proc->pa9++;
 
 	/* animate backwards */
 	do
 	{
-		--((uint32 *)current_proc->pa9);
+        current_proc->pa9--;
 		animate2(obj,(ADDRESS *)COMPUTE_ADDR(current_proc->pa8->oheap,GET_LONG(current_proc->pa9)));
 		process_sleep(sleeptime);
 	}
@@ -1222,7 +1224,7 @@ uint16 frame_a9(OBJECT *obj)
 	{
 		animframe=GET_LONG(current_proc->pa9);		// grab img which has pal
 		animframe=(uint32)((ADDRESS*)COMPUTE_ADDR(obj->oheap,animframe));
-		((OIMGTBL *)animframe)++;
+		animframe += sizeof(OIMGTBL);
 		swpal((void *)(GET_LONG(animframe)),obj);
 
 		animframe=GET_LONG(current_proc->pa9)++;		// grab img to display
@@ -1247,7 +1249,7 @@ uint16 frame_a9(OBJECT *obj)
 		return(SYSTEM_CARRY_SET);
 
 	if (animframe==ANI_JUMP)							// jump command so redirect
-		(ADDRESS *)current_proc->pa9=(ADDRESS *)COMPUTE_ADDR(obj->oheap,GET_LONG(((uint32 *)current_proc->pa9+1)));	// get new animation ptr
+		current_proc->pa9=(void*)COMPUTE_ADDR(obj->oheap, ((uint32*)current_proc->pa9)[1]);	// get new animation ptr
 
 	return(SYSTEM_CARRY_CLR);
 }
@@ -1328,12 +1330,12 @@ uint16 double_next_a9(void)
 	current_proc=current_proc->pdata.p_otherproc;
 	animframe=(ADDRESS)current_proc->pa9;
 
-	(ADDRESS)current_proc->pa9=animtemp;
+	current_proc->pa9=(void*)animtemp;
 	results=do_next_a9_frame((OBJECT *)ptemp->a10);
 	animtemp=(ADDRESS)current_proc->pa9;
 
 	/* restore stuff */
-	(ADDRESS)current_proc->pa9=animframe;
+	current_proc->pa9=(void*)animframe;
 	current_proc=ptemp;
 	current_proc->a11=animtemp;
 
@@ -1360,20 +1362,20 @@ void ganiof(OIMGTBL *img,uint16 flags)
 	switch ((flags & (M_FLIPH+M_FLIPV))>>4)
 	{
 		case 0:		// no flips
-			(sint32)current_proc->a6=(img->anixoff)<<16;
-			(sint32)current_proc->a7=(img->aniyoff)<<16;
+			current_proc->a6=(img->anixoff)<<16;
+			current_proc->a7=(img->aniyoff)<<16;
 			break;
 		case 1:		// h flip
-			(sint32)current_proc->a6=(img->size.u.xpos-img->anixoff-1)<<16;
-			(sint32)current_proc->a7=(img->aniyoff)<<16;
+			current_proc->a6=(img->size.u.xpos-img->anixoff-1)<<16;
+			current_proc->a7=(img->aniyoff)<<16;
 			break;
 		case 2:		// v flip
-			(sint32)current_proc->a6=(img->anixoff)<<16;
-			(sint32)current_proc->a7=(img->size.u.ypos-img->aniyoff-1)<<16;
+			current_proc->a6=(img->anixoff)<<16;
+			current_proc->a7=(img->size.u.ypos-img->aniyoff-1)<<16;
 			break;
 		case 3:		// h & v flip
-			(sint32)current_proc->a6=(img->size.u.xpos-img->anixoff-1)<<16;
-			(sint32)current_proc->a7=(img->size.u.ypos-img->aniyoff-1)<<16;
+			current_proc->a6=(img->size.u.xpos-img->anixoff-1)<<16;
+			current_proc->a7=(img->size.u.ypos-img->aniyoff-1)<<16;
 			break;
 	}
 }
@@ -1422,7 +1424,7 @@ FWLOOP:
 	goto FWLOOP;
 
 FWDONE:
-	GET_LONG(current_proc->pa9)++;
+	current_proc->pa9++;
 	process_sleep(anisleep);
 
 	return;
@@ -1473,7 +1475,7 @@ void animate(uint16 aniindex,OIMGTBL *frame,uint16 newflags)
 	/* gsagof sets osize, osag */
 	obj->oflags=newflags;
 
-	(OIMGTBL *)obj->oimg=frame;
+	obj->oimg=frame;
 
 	obj->oxpos.pos+=(oldx-(sint32)current_proc->a6);	// adjust for new pos
 	obj->oypos.pos+=(oldy-(sint32)current_proc->a7);	// adjust for new pos

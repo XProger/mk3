@@ -47,7 +47,7 @@ typedef struct CdlPos CdlLOC;
  */
 typedef struct {
 	CdlLOC	pos;
-	long	size;
+	sint32	size;
 	char	name[/*12*/16];
 } CdlFILE;
 

@@ -331,19 +331,19 @@ void player_select(void)
 
 	/* display mugshots */
 	mptr=(f_smoke==1)?mug_shot_table_with_smoke:mug_shot_table;
-	(OBJECT *)current_proc->pa9=obj_free;
-	(OBJECT *)current_proc->pdata.p_store1=obj_free;		// last object save here
+	current_proc->pa9=(ADDRESS*)obj_free;
+	current_proc->pdata.p_store1=(ADDRESS)obj_free;		// last object save here
 
 	/* psel3 */
 	while (mptr->m_mug!=NULL)
 	{
 
 		gso_dmawnz_ns(obj,(ADDRESS)mptr->m_mug,psel_anims,PFLAG_CLEAR);
-		(OBJECT *)((OBJECT *)current_proc->pa9)->oslink=obj;			// link mugs together
-		((OBJECT *)current_proc->pa9)=obj;
+		((OBJECT *)current_proc->pa9)->oslink=(PROCESS*)obj;			// link mugs together
+		current_proc->pa9 = (ADDRESS*)obj;
 		set_xy_coordinates(obj,mptr->m_xpos,mptr->m_ypos);
 
-		(void *)obj->oshape=(void  *)((uint32)(mptr->m_char));				// char id
+		obj->oshape=(ADDRESS*)((uint32)(mptr->m_char));				// char id
 
 		alloc_cache(mptr->m_mug,&psel_anims,obj);
 
@@ -501,9 +501,9 @@ void psel6(void)
 	/* psel4 */
 	process_sleep(0x20);
 
-	p1_state=((short)p1_char!=-1) ? PS_ACTIVE:0;		// activate dudes
+	p1_state=((sint16)p1_char!=-1) ? PS_ACTIVE:0;		// activate dudes
 
-	p2_state=((short)p2_char!=-1) ? PS_ACTIVE:0;
+	p2_state=((sint16)p2_char!=-1) ? PS_ACTIVE:0;
 
 	gstate=GS_POST_PSEL;					// game state: post player select
 
@@ -601,7 +601,7 @@ void box_flip_proc(void)
 		process_suicide();
 
 	process_sleep(0x80);
-	current_proc->pa9=a_box_flip;
+	current_proc->pa9=(ADDRESS*)a_box_flip;
 	framew(6);
 	process_sleep(0x50);
 	framew(6);
@@ -630,12 +630,12 @@ void p1_select(void)
 
 	ptemp=CREATE(PID_FX,boonpal_stuff);
 	ptemp->a11=(ADDRESS)fl_cursor1;						// flash letters
-	(PROCESS *)current_proc->pdata.p_store2=ptemp;		// save cursor flash
+	current_proc->pdata.p_store2=(ADDRESS)ptemp;		// save cursor flash
 
 	current_proc->pdata.p_joyport=&swcurr.u.p1pad;			// look at p1 controls
 
-	(uint16 *)(current_proc->pdata.p_mychar)=&p1_char;	// pointer to my char
-	(uint16 *)(current_proc->pdata.p_hischar)=&p2_char;	// pointer to his char
+	current_proc->pdata.p_mychar=(ADDRESS)&p1_char;	// pointer to my char
+	current_proc->pdata.p_hischar=(PROCESS*)&p2_char;	// pointer to his char
 
 	current_proc->pdata.p_store4=OID_CURSOR1;
 
@@ -663,12 +663,12 @@ void p2_select(void)
 
 	ptemp=CREATE(PID_FX,boonpal_stuff);
 	ptemp->a11=(ADDRESS)fl_cursor2;						// flash letters
-	(PROCESS *)current_proc->pdata.p_store2=ptemp;		// save cursor flash
+	current_proc->pdata.p_store2=(ADDRESS)ptemp;		// save cursor flash
 
 	current_proc->pdata.p_joyport=&swcurr.u.p2pad;			// look at p1 controls
 
-	(uint16 *)(current_proc->pdata.p_mychar)=&p2_char;	// pointer to my char
-	(uint16 *)(current_proc->pdata.p_hischar)=&p1_char;	// pointer to his char
+	current_proc->pdata.p_mychar=(ADDRESS)&p2_char;	// pointer to my char
+	current_proc->pdata.p_hischar=(PROCESS*)&p1_char;	// pointer to his char
 
 	current_proc->pdata.p_store4=OID_CURSOR2;
 
@@ -778,8 +778,8 @@ void curs3(uint16 mug_index)
 	/* curs2 */
 	*((uint16 *)current_proc->pdata.p_mychar)=mug_shot_table[mug_index].m_char;
 
-	(OBJECT *)current_proc->pa9=obj_free;
-	(OBJECT *)current_proc->a10=obj_free;
+	current_proc->pa9=(ADDRESS*)obj_free;
+	current_proc->a10=(ADDRESS)obj_free;
 
 	/* curs4 */
 	if (current_proc->pdata.p_store4==OID_CURSOR1)		// sony fix to deal with differnt method of flashing
@@ -789,14 +789,14 @@ void curs3(uint16 mug_index)
 	alloc_cache(SCURSOR,&psel_anims,obj);
 
 	obj->oid=current_proc->pdata.p_store4;			// set oid of cur
-	(OBJECT *)(((OBJECT *)current_proc->pa9)->oslink)=obj;		// link cursor
+	((OBJECT *)current_proc->pa9)->oslink=(PROCESS*)obj;		// link cursor
 
 	obj->oxpos.u.intpos=mug_shot_table[mug_index].m_xpos-2;
 	obj->oypos.u.intpos=mug_shot_table[mug_index].m_ypos-3;
 	obj->ozval=2;
 
 	insert_object(obj,&objlst);
-	(OBJECT *)current_proc->pa9=obj;
+	current_proc->pa9=(ADDRESS*)obj;
 
 	/* now do the player # indicator part of the cursor */
 	if ((obj=get_object())==NULL)
@@ -829,7 +829,7 @@ void curs3(uint16 mug_index)
 	obj->header.t_width=fptr->w;
 	obj->header.t_height=fptr->h;
 
-	(OBJECT *)((OBJECT *)(current_proc->pa9))->oslink=obj;
+	((OBJECT *)(current_proc->pa9))->oslink=(PROCESS*)obj;
 
 	/* set coords */
 	obj->oxpos.u.intpos=mug_shot_table[mug_index].m_xpos+22-3-8+5;
@@ -950,8 +950,8 @@ void cmove9(void)
 {
 	PROCESS *ptemp=NULL;
 
-	(uint16 *)current_proc->a2=((uint16 *)current_proc->pdata.p_mychar);		// my choice
-	current_proc->a0=*((uint16 *)current_proc->a2);		// my choice
+	current_proc->a2=(ADDRESS)((uint16 *)current_proc->pdata.p_mychar);		// my choice
+	current_proc->a0=(ADDRESS)(*((uint16 *)current_proc->a2));		// my choice
 
 	if (current_proc->procid==PID_P1SEL)
 	{
@@ -982,8 +982,8 @@ void cmove9(void)
 	do
 	{
 		current_proc->a1=current_proc->a2;
-		(void *)current_proc->a4=(void *)(((OBJECT *)current_proc->a1)->oshape);
-		(void *)current_proc->a2=((OBJECT *)current_proc->a1)->oslink;
+		current_proc->a4=(ADDRESS)(((OBJECT *)current_proc->a1)->oshape);
+		current_proc->a2=(ADDRESS)(((OBJECT *)current_proc->a1)->oslink);
 	}
 	while(current_proc->a0!=current_proc->a4);
 
@@ -1019,7 +1019,7 @@ void cmove9(void)
 
 	current_proc->a0=current_proc->a1;
 
-	if ((ptemp=process_exist(current_proc->a0,-1))!=NULL)			// other proc flashing?
+	if ((ptemp=process_exist(current_proc->a0,0xFFFF))!=NULL)			// other proc flashing?
 	{
 		if (ptemp->p_comp_flag==PC_FLASH_WAKE) 								// is he flashing a cursor to, yes
 		{
@@ -1039,7 +1039,7 @@ void cmove9(void)
 	{
 		flash_sleep(bpal_white_P);								// mod from arcade, flash white then flash normal color
 
-		(OIMGTBL *)current_proc->a0=((OIMGTBL *)((current_proc->pa8)->oimg))+1;
+		current_proc->a0=(ADDRESS)(((OIMGTBL *)((current_proc->pa8)->oimg))+1);
 		current_proc->a0=GET_LONG(current_proc->a0);
 		flash_sleep((void *)current_proc->a0);		// mod from arcade, flash normal pal
 
@@ -1474,7 +1474,7 @@ void select_speech(void)
 	current_proc->p_comp_flag=PC_CLEAR;
 
 SELSP1:
-	if ((ptemp=process_exist(PID_SELSPEECH,-1))!=0) 		// dont intrupt another process
+	if ((ptemp=process_exist(PID_SELSPEECH,0xFFFF))!=0) 		// dont intrupt another process
 	{
 		if (ptemp->p_comp_flag!=PC_SPEECH_WAKE)
 		{
@@ -1604,14 +1604,14 @@ void auto_player_select(void)
 	PROCESS *ta0;
 	OBJECT *ta8;
 
-	if ((ta0=process_exist(PID_MASTER,-1))!=NULL)
+	if ((ta0=process_exist(PID_MASTER,0xFFFF))!=NULL)
 	{
 		if (ta0->p_comp_flag==PC_PSEL_WAIT)
 			ta0->a11=0x40*5;				// tell him to wait nol longer
 	}
 
 	/* aps0 */
-	if ((ta0=process_exist(PID_AUTO_CYCLE,-1))==NULL)
+	if ((ta0=process_exist(PID_AUTO_CYCLE,0xFFFF))==NULL)
 	{
 		ta0=CREATE(PID_AUTO_CYCLE,boonpal_stuff);
 		ta0->a11=(ADDRESS)fl_auto;
@@ -1631,13 +1631,13 @@ void auto_player_select(void)
 
 	current_proc->a0=(f_smoke==0) ?14 : 15;
 
-	(uint8 *)current_proc->a11=(current_proc->procid==PID_P1SEL) ? p1_movements[randu(current_proc->a0)-1] : p2_movements[randu(current_proc->a0)-1];
+	current_proc->a11=(ADDRESS)((current_proc->procid==PID_P1SEL) ? p1_movements[randu(current_proc->a0)-1] : p2_movements[randu(current_proc->a0)-1]);
 
 	/* aps3 */
 	while (1)
 	{
-		(uint8)current_proc->a0=*((uint8 *)current_proc->a11);
-		((uint8 *)current_proc->a11)++;
+		current_proc->a0=(ADDRESS)(*((uint8 *)current_proc->a11));
+		current_proc->a11++; // skip byte
 
 		switch ((uint8)current_proc->a0)
 		{
@@ -1779,7 +1779,7 @@ void position_badge(void)
 ******************************************************************************/
 void badge_spinner(void)
 {
-	current_proc->pa9=a_badge_spin;
+	current_proc->pa9=(ADDRESS*)a_badge_spin;
 	framew(5);
 
 	wait_forever();
@@ -1831,7 +1831,7 @@ void select_background(void)
 			current_proc->a10=12;
 
 			curback--;
-			if ((short)curback<0)
+			if ((sint16)curback<0)
 				curback=MAX_BACKGROUNDS;
 
 		}

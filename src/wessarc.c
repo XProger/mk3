@@ -6,7 +6,10 @@
     */
     /*------------------------------------------------------------------*/
 
-//#define BLOCK_SOUND_WESS
+#ifndef BLOCK_SOUND_WESS
+    #define BLOCK_SOUND_WESS
+#endif
+
 #ifndef BLOCK_SOUND_WESS
 
 

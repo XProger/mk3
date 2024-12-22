@@ -10,7 +10,6 @@
 
 #define DECLARE_GLOBALS
 
-
 #include "system.h"
 #include "mkbkgd.h"
 #include "mkos.h"

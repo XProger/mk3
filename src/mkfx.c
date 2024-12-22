@@ -239,9 +239,9 @@ void es_sub(void)
 {
 	do
 	{
-		worldtly.u.intpos-=(short)current_proc->a11;
+		worldtly.u.intpos-=(sint16)current_proc->a11;
 		process_sleep(3);							// hey, check out the fault!!
-		(short)current_proc->a11=-((short)current_proc->a11);
+		current_proc->a11 = -current_proc->a11;
 	}
 	while(--current_proc->a10);
 
@@ -480,7 +480,7 @@ void baby_letter(void)
 #endif
 
 	baby_text=heap;							// get ptr to letter table
-	(ADDRESS)current_proc->pa9=*(baby_text+current_proc->a10);				// get ptr to correct letter
+	current_proc->pa9=(ADDRESS*)(*(baby_text+current_proc->a10));				// get ptr to correct letter
 	current_proc->pa9=(void *)COMPUTE_ADDR(heap,current_proc->pa9);
 	gso_dmawnz_ns(obj,(ADDRESS)current_proc->pa9,heap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,heap,obj);
@@ -878,10 +878,10 @@ void cyrax_fatal_explode(void)
 	tsound(1);
 
 	shake_a11(0xc,0x12);
-	(OBJECT*)current_proc->pa9=current_proc->pa8;
+	current_proc->pa9=(ADDRESS*)current_proc->pa8;
 	special_gravity_explode(ge_laser);
 
-	(OBJECT*)current_proc->pa9=current_proc->pdata.p_otherguy;
+	current_proc->pa9=(ADDRESS*)current_proc->pdata.p_otherguy;
 	special_gravity_explode(ge_laser);
 
 	current_proc->pa8=(OBJECT*)current_proc->pa9;
@@ -951,7 +951,7 @@ void jax_stomp_explode(void)
  Description:	show mercy effect
 ******************************************************************************/
 extern uint16 *death_fade_excludes[];
-void tsnd0(short *pa0,uint16 pan);
+void tsnd0(sint16 *pa0,uint16 pan);
 void fx_mercy(void)
 {
 	current_proc->procid=PID_MERCY;
@@ -1016,7 +1016,7 @@ void mercy_fader(void)
 	dallprc(PID_CYCLE);
 
 	pa9=current_proc->pa9;
-	(uint32)current_proc->pa9=900;
+	current_proc->pa9=(ADDRESS*)900;
 	CREATE(PID_FADE,skydown);
 	current_proc->pa9=pa9;
 	fadeout_mercy(death_fade_excludes);
@@ -1112,19 +1112,19 @@ void pit_blood_explode_proc(void)
 	OBJECT *oa11=current_proc->pa8;
 	OBJECT *obj;
 
-	current_proc->pa9=a_blood_explode;
+	current_proc->pa9=(ADDRESS*)a_blood_explode;
 	gmo_proc(&pit_anims);
 	obj=current_proc->pa8;
 
-	obj->oxpos.u.intpos=oa11->oxpos.u.intpos+(short)(current_proc->a10 & 0xffff);
-	obj->oypos.u.intpos=oa11->oypos.u.intpos+(short)(((sint32)current_proc->a10)>>16 & 0xffff);
+	obj->oxpos.u.intpos=oa11->oxpos.u.intpos+(sint16)(current_proc->a10 & 0xffff);
+	obj->oypos.u.intpos=oa11->oypos.u.intpos+(sint16)(((sint32)current_proc->a10)>>16 & 0xffff);
 	obj->ozval=100;
 	insert_object(obj,&objlst);
 
 //***********************************
 	if (oa11->ochar<=FT_SK)
-		(uint16 *)current_proc->a0=ochar_bloodxpd_palettes[oa11->ochar];
-	else (uint16 *)current_proc->a0=ochar_bloodxpd_palettes[0];
+		current_proc->a0=(ADDRESS)ochar_bloodxpd_palettes[oa11->ochar];
+	else current_proc->a0=(ADDRESS)ochar_bloodxpd_palettes[0];
 
 	if ((uint16 *)current_proc->a0!=BLDXPD_P)
 		swpal((void *)current_proc->a0,obj);			// not normal blood switch
@@ -1168,7 +1168,7 @@ void skinny_blood(void)
 	process_sleep(randu_minimum(0x8,0x10));
 
 	current_proc->a10=(ADDRESS)current_proc->pa8;		// obj to follow
-	current_proc->pa9=a_skinny_blood;
+	current_proc->pa9=(ADDRESS*)a_skinny_blood;
 
 	animframe=(void*)COMPUTE_ADDR(&blood_anims,GET_LONG(current_proc->pa9));
 	gso_dmawnz(obj,(ADDRESS)animframe,blood_anims,0);
@@ -1183,8 +1183,8 @@ void skinny_blood(void)
 
 //***********************************
 	if (oa11->ochar<=FT_SK)
-		(uint16 *)current_proc->a0=ochar_blooddrip_palettes[oa11->ochar];
-	else (uint16 *)current_proc->a0=ochar_blooddrip_palettes[0];
+		current_proc->a0=(ADDRESS)ochar_blooddrip_palettes[oa11->ochar];
+	else current_proc->a0=(ADDRESS)ochar_blooddrip_palettes[0];
 
 	if ((uint16 *)current_proc->a0!=SMDRIP_P)
 		swpal((void *)current_proc->a0,obj);			// not normal blood switch
@@ -1462,7 +1462,7 @@ void smoke_a_1(void)
 
 void puff_ani2(void)
 {
-	current_proc->pa9=a_puff;
+	current_proc->pa9=(ADDRESS*)a_puff;
 	framew(4);
 	delobjp(current_proc->pa8);
 	process_suicide();
@@ -1564,12 +1564,12 @@ void setup_combo_message(short pa4x,short pa4y,void *pa5,uint16 pa6,uint16 pa11)
 	ta3=pa11/10;			// compute tens digit
 	if (ta3!=0)
 	{
-		(OBJECT*)current_proc->a10=a3_combo_number_obj(ta3,pa4x,pa4y,pa5);		// a10 = 1st digit
+		current_proc->a10=(ADDRESS)a3_combo_number_obj(ta3,pa4x,pa4y,pa5);		// a10 = 1st digit
 	}
 
 	/* setc3 */
 	ta3=pa11%10;			// compute ones digit
-	(OBJECT*)current_proc->pa9=a3_combo_number_obj(ta3,pa4x,pa4y,pa5);		// a10 = 1st digit
+	current_proc->pa9=(ADDRESS*)a3_combo_number_obj(ta3,pa4x,pa4y,pa5);		// a10 = 1st digit
 
 	/* now do the "message" part */
 	gso_dmawnz_ns_coor(obj,(ADDRESS)pa5,combo_heap,0,pa4x,pa4y);
@@ -1588,7 +1588,7 @@ void setup_combo_message(short pa4x,short pa4y,void *pa5,uint16 pa6,uint16 pa11)
 	if (current_proc->pdata.p_store1!=PID_P2)
 	{
 		obj->oxpos.u.intpos=SCRRGT;
-		(sint32)current_proc->a3=-((sint32)current_proc->a3);
+		current_proc->a3 =- current_proc->a3;
 	}
 	else
 	{
@@ -1606,9 +1606,9 @@ void setup_combo_message(short pa4x,short pa4y,void *pa5,uint16 pa6,uint16 pa11)
 	((OBJECT *)current_proc->pa9)->oxvel.pos=(sint32)current_proc->a3;
 	((OBJECT *)current_proc->a10)->oxvel.pos=(sint32)current_proc->a3;
 
-	(sint32)(obj->oslink)=(sint32)current_proc->a3;
-	(sint32)(((OBJECT *)current_proc->pa9)->oslink)=(sint32)current_proc->a3;
-	(sint32)(((OBJECT *)current_proc->a10)->oslink)=(sint32)current_proc->a3;
+	obj->oslink = (PROCESS*)current_proc->a3;
+	((OBJECT *)current_proc->pa9)->oslink = (PROCESS*)current_proc->a3;
+	((OBJECT *)current_proc->a10)->oslink = (PROCESS*)current_proc->a3;
 
 	insert_object(obj,&objlst);
 	insert_object((OBJECT *)current_proc->pa9,&objlst);
@@ -1720,70 +1720,67 @@ void slide_combo_msg(void)
 ******************************************************************************/
 void fx_charge_bars(void)
 {
+    uint16 value;
+
 	current_proc->procid=PID_FX_CHARGE;
 
 	p1_bar=p2_bar=0xffff;			// neg bar = flag: dont mess with bars
 
 	p1_bar_view=p2_bar_view=0;
 
-	current_proc->a10=FULL_STRENGTH;
-	current_proc->a11=FULL_STRENGTH;
-
-	(uint32)current_proc->pa8=4;
+    value = 4;
 	/* gxcb5 */
 	do
 	{
-		charge_stuff();
+		charge_stuff(value);
 		process_sleep(1);
-		((uint32)current_proc->pa8)+=2;
+        value += 2;
 	}
-	while(((uint32)current_proc->pa8)<FULL_STRENGTH);
+	while(value < FULL_STRENGTH);
 
-	charge_stuff();
+	charge_stuff(value);
 
 	process_suicide();
 }
 
 /******************************************************************************
- Function: void charge_stuff(void)
+ Function: void charge_stuff(uint16 value)
 
  By: David Schwartz
 
  Date: Feb 1995
 
- Parameters: current_proc->pa8 - charge value
-			 current_proc->a10 - p1 max
-			 current_proc->a11 - p2 max
+ Parameters: value - charge value
+			 a10 - p1 max
+			 a11 - p2 max
 
  Returns: None
 
  Description:	charge powerbars to full
 ******************************************************************************/
-void charge_stuff(void)
+void charge_stuff(uint16 value)
 {
-	if (((uint32)current_proc->pa8)<current_proc->a10)
-	{
-		p1_bar_view=(uint32)current_proc->pa8;
-		p1_bar=(uint32)current_proc->pa8;
-	}
-	else
-	{
-		p1_bar_view=current_proc->a10;
-		p1_bar=current_proc->a10;
-	}
+    if (value < FULL_STRENGTH)
+    {
+        p1_bar_view = value;
+        p1_bar = value;
+    }
+    else
+    {
+        p1_bar_view = FULL_STRENGTH;
+        p1_bar = FULL_STRENGTH;
+    }
 
-	if (((uint32)current_proc->pa8)<current_proc->a11)
-	{
-		p2_bar_view=(uint32)current_proc->pa8;
-		p2_bar=(uint32)current_proc->pa8;
-	}
-	else
-	{
-		p2_bar_view=current_proc->a11;
-		p2_bar=current_proc->a11;
-	}
-
-	return;
+    if (value < FULL_STRENGTH)
+    {
+        p2_bar_view = value;
+        p2_bar = value;
+    }
+    else
+    {
+        p2_bar_view = FULL_STRENGTH;
+        p2_bar = FULL_STRENGTH;
+    }
 }
 
 uint8 comment_table[]=			// default
@@ -1912,7 +1909,7 @@ void forden_peek(uint16 pa11)
 	if (p1_bar==0 || p2_bar==0)			// round over: no toasty
 		process_suicide();
 
-	(ADDRESS)current_proc->pa9=pa11;
+	current_proc->pa9=(ADDRESS*)pa11;
 	current_proc->procid=PID_FORDEN;
 	gso_dmawnz_ns(obj,(ADDRESS)TOASTY,combo_heap,0);
 	alloc_cache(TOASTY,&combo_heap,obj);
@@ -2189,7 +2186,7 @@ void center_scale(OBJECT *obj,sint32 pa9)
 	short ta3;
 
 	ta3=pa9&0xffff;				// look at x
-	ta3=((sint32)current_proc->a11)/((short)ta3);
+	ta3=((sint32)current_proc->a11)/((sint16)ta3);
 	obj->oxpos.u.intpos=(SCRRGT/2)-(ta3>>1);			// center image on the screen
 
 
@@ -2258,7 +2255,7 @@ void robo_bomb_explode(void)
 
 	shake_a11(0x0008,0x0008);
 
-	(OBJECT *)current_proc->a10=current_proc->pa8;
+	current_proc->a10=(ADDRESS)current_proc->pa8;
 
 #if 0		// sony mod for memory consideration
 	current_proc->pa9=a_ground_explode;
@@ -2269,11 +2266,11 @@ void robo_bomb_explode(void)
 	ptemp=gmo_proc((current_proc->pa8)->oheap);
 
 	obj=current_proc->pa8;
-	(PROCESS *)obj->oplink=ptemp;
+	obj->oplink=ptemp;
 
 	a8_front_plus_1(obj);
 
-	(OBJECT *)current_proc->a11=obj;
+	current_proc->a11=(ADDRESS)obj;
 	match_ani_points((OBJECT *)current_proc->a10,obj);
 
 	multi_adjust_xy(obj,SCX(0x00),SCY(0x0a));
@@ -2301,7 +2298,7 @@ void robo_bomb_explode(void)
 ******************************************************************************/
 void robo_tele_explode(void)
 {
-	(OBJECT *)current_proc->a10=current_proc->pa8;
+	current_proc->a10=(ADDRESS)current_proc->pa8;
 
 	shake_a11(0x0008,0x0008);
 	ochar_sound(0xd);
@@ -2329,7 +2326,7 @@ void robo_tele_explode(void)
 ******************************************************************************/
 void robo_tele_implode(void)
 {
-	(OBJECT *)current_proc->a10=current_proc->pa8;
+	current_proc->a10=(ADDRESS)current_proc->pa8;
 
 	ochar_sound(0x0e);
 
@@ -2363,15 +2360,15 @@ void get_explode_obj(void)
 
 	current_proc->procid=PID_EXPLODE;
 
-	current_proc->pa9=a_dave_explode;
+	current_proc->pa9=(ADDRESS*)a_dave_explode;
 	ptemp=gmo_proc(&explode_fx_anims);
 	obj=current_proc->pa8;
 	obj->oheap=&explode_fx_anims;
-	(PROCESS *)obj->oplink=ptemp;
+	obj->oplink=ptemp;
 
 	a8_back_minus_1(obj);
 
-	(OBJECT *)current_proc->a11=obj;
+	current_proc->a11=(ADDRESS)obj;
 	match_ani_points((OBJECT *)current_proc->a10,obj);
 
 	multi_adjust_xy(obj,SCX(0x00),SCY(0x30));
@@ -2418,7 +2415,7 @@ void jax_zap_puff(void)
 	/* puff ani */
 	insert_object(obj,&objlst);
 
-	current_proc->pa9=a_puff;
+	current_proc->pa9=(ADDRESS*)a_puff;
 	framew(4);
 
 	delobjp(obj);
@@ -2452,7 +2449,7 @@ void rocket_puff(void)
 	/* puff ani */
 	insert_object(obj,&objlst);
 
-	current_proc->pa9=a_puff;
+	current_proc->pa9=(ADDRESS*)a_puff;
 	framew(4);
 
 	delobjp(obj);
@@ -2479,7 +2476,7 @@ OBJECT *puff_init(uint16 zval)
 
 	current_proc->procid=PID_1_PUFF;
 
-	(OBJECT *)current_proc->a10=current_proc->pa8;			// a10 = rocket to follow
+	current_proc->a10=(ADDRESS)current_proc->pa8;			// a10 = rocket to follow
 
 	gso_dmawnz(obj,(ADDRESS)PUFF1,&explode_fx_anims,0);
 	alloc_cache((OIMGTBL*)PUFF1,&explode_fx_anims,obj);
@@ -2511,7 +2508,7 @@ void robo_dizzy_bolts(void)
 
 	current_proc->procid=PID_BOLT;
 
-	(OBJECT *)current_proc->a10=current_proc->pa8;
+	current_proc->a10=(ADDRESS)current_proc->pa8;
 
 	/* rdb4 */
 	loop=6;
@@ -2647,12 +2644,12 @@ void lineup_explode(void)
 
 	current_proc->procid=PID_EXPLODE;
 
-	current_proc->pa9=a_dave_explode;
+	current_proc->pa9=(ADDRESS*)a_dave_explode;
 	ptemp=gmo_proc(&explode_fx_anims);
 	obj=current_proc->pa8;
 	obj->oheap=&explode_fx_anims;
 
-	(PROCESS *)obj->oplink=ptemp;
+	obj->oplink=ptemp;
 
 	a8_front_plus_1(obj);
 
@@ -2689,17 +2686,17 @@ void dave_explode(void)
 
 	current_proc->procid=PID_EXPLODE;
 
-	current_proc->pa9=a_dave_explode;
+	current_proc->pa9=(ADDRESS*)a_dave_explode;
 	ptemp=gmo_proc(&explode_fx_anims);
 	obj=current_proc->pa8;
 	obj->oheap=&explode_fx_anims;
 
-	(PROCESS *)obj->oplink=ptemp;
+	obj->oplink=ptemp;
 
 	obj->ozval=FRONT_Z+1;			// in front of player
 
-	obj->oxpos.u.intpos=(short)current_proc->a10;
-	obj->oypos.u.intpos=(short)current_proc->a11;
+	obj->oxpos.u.intpos=(sint16)current_proc->a10;
+	obj->oypos.u.intpos=(sint16)current_proc->a11;
 
 	insert_object(obj,&objlst);
 
@@ -2751,7 +2748,7 @@ void glob_toward(void)
 {
 	get_glob_and_vel;
 	(current_proc->pa8)->oxvel.pos=-(current_proc->pa8)->oxvel.pos;		// the otherway dummy
-	(sint32)current_proc->a10=(sint32)(randu(SCY(0x3000)) + SCY(0x6000));			// gravity
+	current_proc->a10=(randu(SCY(0x3000)) + SCY(0x6000));			// gravity
 	current_proc->a0=8;
 	glob_fly();
 }
@@ -2772,7 +2769,7 @@ void glob_toward(void)
 void glob_away(void)
 {
 	get_glob_and_vel;
-	(sint32)current_proc->a10=(sint32)(randu(SCY(0x3000)) + SCY(0x6000));			// gravity
+	current_proc->a10=(randu(SCY(0x3000)) + SCY(0x6000));			// gravity
 	current_proc->a0=8;
 	glob_fly();
 }
@@ -2807,7 +2804,7 @@ void glob_fly(void)
 		flip_single(obj);			// point in correct direction
 
 	/* gfly2 */
-	(ADDRESS *)current_proc->a6=NULL;
+	current_proc->a6=0;
 	gravity_ani((uint16)current_proc->a0,(sint32)current_proc->a1,(sint32)current_proc->a10);
 
 	find_ani_part_a14(ANIM_ZAP,4);
@@ -2844,7 +2841,7 @@ void get_glob_obj(sint32 xvel_range,sint32 xvel_add,sint32 yvel_range,sint32 yve
 
 	obj->ochar=((OBJECT *)(current_proc->a10))->ochar;		// pass sonya id
 
-	GET_LONG(current_proc->pa9)++;
+    current_proc->pa9++;
 
 	lineup_1pwm(obj,(OBJECT *)current_proc->a10);
 
@@ -2852,13 +2849,13 @@ void get_glob_obj(sint32 xvel_range,sint32 xvel_add,sint32 yvel_range,sint32 yve
 
 	insert_object(obj,&objlst);
 
-	(sint32)current_proc->a0=(randu(xvel_range)+xvel_add);		// x velocity
+	current_proc->a0=(randu(xvel_range)+xvel_add);		// x velocity
 
 	set_proj_vel(obj,(sint32)current_proc->a0,(uint16)xvel_add);
 
 	current_proc->pdata.p_ganiy=ground_y;			// set the ground
 
-	(sint32)current_proc->a1=-((sint32)(randu(yvel_range)+yvel_add));		// y velocity
+	current_proc->a1 = -(randu(yvel_range)+yvel_add);		// y velocity
 	return;
 }
 
@@ -2882,7 +2879,8 @@ void trail_proc(void)
 	OBJECT *oa11;				// a11
 	OBJECT *oa7;				// a7
 
-	(OBJECT *)current_proc->a11=oa11=current_proc->pa8;
+    oa11 = current_proc->pa8;
+	current_proc->a11=(ADDRESS)oa11;
 
 	dallprc(get_trail_pid(oa11));
 	current_proc->procid=get_trail_pid(oa11);		// only 1 trail proc allowed per player
@@ -2891,7 +2889,7 @@ void trail_proc(void)
 
 	current_proc->pdata.p_store1=0;
 
-	(OBJECT *)current_proc->pdata.p_store2=obj_free;	// save first object
+	current_proc->pdata.p_store2=(ADDRESS)obj_free;	// save first object
 
 	/* trail5 */
 	oa7=NULL;
@@ -2922,7 +2920,7 @@ void trail_proc(void)
 		match_ani_points(oa11,current_proc->pa8);
 
 		if (oa7!=NULL)
-			(OBJECT *)oa7->oplink=current_proc->pa8;
+			oa7->oplink=(PROCESS*)current_proc->pa8;
 
 		/* trail6 */
 		if (oa11->ochar==FT_SK)
@@ -2961,7 +2959,7 @@ void trail_proc(void)
 	/* trail8 */
 	do
 	{
-		(OBJECT *)current_proc->a10=oa11->oplink;
+		current_proc->a10=(ADDRESS)oa11->oplink;
 		delobjp(oa11);
 		process_sleep(2);
 	}
@@ -3212,8 +3210,8 @@ void special_spawn_1_piece(GSEXPLODE *gtbl,short xpos,short ypos,uint16 flip)
 	{
 		ptemp->pa9=(void*)get_his_char_ani(ANIM_TABLE2,gtbl->g_anim);		// set ptr to anim offset
 	}
-	(uint16)ptemp->a10=gtbl->g_aspeed;
-	(sint32)ptemp->a11=gtbl->g_grav;
+	ptemp->a10=gtbl->g_aspeed;
+	ptemp->a11=gtbl->g_grav;
 
 	insert_object(obj,&objlst);
 
@@ -3305,9 +3303,9 @@ void spawn_1_piece(GEXPLODE *gtbl,short xpos,short ypos,uint16 flip,void *heap)
 
 	ptemp->pdata.p_store1=gtbl->g_land;			// land routine
 
-	ptemp->pa9=gtbl->g_anim;
-	(uint16)ptemp->a10=gtbl->g_aspeed;
-	(sint32)ptemp->a11=gtbl->g_grav;
+	ptemp->pa9=(ADDRESS*)gtbl->g_anim;
+	ptemp->a10=gtbl->g_aspeed;
+	ptemp->a11=gtbl->g_grav;
 
 	insert_object(obj,&objlst);
 
@@ -3463,19 +3461,19 @@ void rock_crumble(void)
 
 	if ( load_level==LVL_SUBWAY_STREET )
 	{
-		current_proc->pa9=a_crumple;
+		current_proc->pa9=(ADDRESS*)a_crumple;
 	}
 	else
 	{
 		if ( load_level==LVL_CITY )
 		{
-			current_proc->pa9=a_city_crumple;
+			current_proc->pa9=(ADDRESS*)a_city_crumple;
 		}
 		else
 		{
 			if ( load_level==LVL_SOUL )
 			{
-				current_proc->pa9=a_tower_crumple;
+				current_proc->pa9=(ADDRESS*)a_tower_crumple;
 			}
 		}
 	}
@@ -3505,7 +3503,7 @@ void land_large_rock(void)
 	rock_bounce(SCX(0x40000),SCY(0x40000));
 
 	/* split in 3 */
-	(OBJECT *)current_proc->a10=current_proc->pa8;
+	current_proc->a10=(ADDRESS)current_proc->pa8;
 	spit_in_half();
 	spit_in_half();
 	current_proc->pa8=(OBJECT *)current_proc->a10;
@@ -3583,19 +3581,19 @@ void spit_in_half(void)
 	ptemp->pdata.p_ganiy=current_proc->pdata.p_ganiy;
 	if ( load_level==LVL_SUBWAY_STREET )
 	{
-		ptemp->pa9=a_med_rock;
+		ptemp->pa9=(ADDRESS*)a_med_rock;
 	}
 	else
 	{
 		if ( load_level==LVL_CITY )
 		{
-			ptemp->pa9=a_city_med_rock;
+			ptemp->pa9=(ADDRESS*)a_city_med_rock;
 		}
 		else
 		{
 			if ( load_level==LVL_SOUL )
 			{
-				ptemp->pa9=a_tower_med_rock;
+				ptemp->pa9=(ADDRESS*)a_tower_med_rock;
 			}
 		}
 	}
@@ -3605,7 +3603,7 @@ void land_subway_rock(void)
 {
 	rock_bounce_nosound(SCY(0x20000),SCY(0x20000));
 	stop_a8(current_proc->pa8);
-	current_proc->pa9=a_crumple;
+	current_proc->pa9=(ADDRESS*)a_crumple;
 	framew(3);
 	delobjp(current_proc->pa8);
 	process_suicide();
@@ -3716,7 +3714,7 @@ void single_flight(sint32 xvel,sint32 yvel,sint32 grav,uint16 anis)
 
 	init_anirate(anis);
 
-	(sint32)current_proc->a11=grav;
+	current_proc->a11=grav;
 
 //WIN95: FIX_HARD_SONY_MEMORY_ADDRESSES
 //	if ((sint32)current_proc->pa9<0)
@@ -3843,7 +3841,7 @@ void freeze_blast(void)
 	xcenter=tl_dim.u.xpos+abs(tl_dim.u.xpos-lr_dim.u.xpos)/2;
 	ycenter=tl_dim.u.ypos+abs(tl_dim.u.ypos-lr_dim.u.ypos)/2;		// center of dude
 
-	(OBJECT *)current_proc->a11=obj;		// a11 = decoy obj
+	current_proc->a11=(ADDRESS)obj;		// a11 = decoy obj
 
 	current_proc->a6=obj->ochar;			// save ochar
 	heap_temp=obj->oheap;					// save heap
@@ -3865,7 +3863,7 @@ void freeze_blast(void)
 	obj->oheap=heap_temp;					// restore heap to orig obj
 
 	obj=current_proc->pa8;					// new a8
-	(PROCESS *)(obj->oplink)=ptemp;
+	obj->oplink=ptemp;
 	obj->ochar=FT_SUBZERO;					// animation found in subzero tables
 
 	/* BUG FIX, heap ptr gets screwed up */
@@ -3919,15 +3917,15 @@ void blood_explode(void)
 	gmo_proc(oa8->oheap);
 	obj=current_proc->pa8;
 
-	obj->oxpos.u.intpos=oa11->oxpos.u.intpos+(short)(current_proc->a10 & 0xffff);
-	obj->oypos.u.intpos=oa11->oypos.u.intpos+(short)(((sint32)current_proc->a10)>>16 & 0xffff);
+	obj->oxpos.u.intpos=oa11->oxpos.u.intpos+(sint16)(current_proc->a10 & 0xffff);
+	obj->oypos.u.intpos=oa11->oypos.u.intpos+(sint16)(((sint32)current_proc->a10)>>16 & 0xffff);
 	obj->ozval=100;
 	insert_object(obj,&objlst);
 
 //***********************************
 	if (oa11->ochar<=FT_SK)
-		(uint16 *)current_proc->a0=ochar_bloodxpd_palettes[oa11->ochar];
-	else (uint16 *)current_proc->a0=ochar_bloodxpd_palettes[0];
+		current_proc->a0=(ADDRESS)ochar_bloodxpd_palettes[oa11->ochar];
+	else current_proc->a0=(ADDRESS)ochar_bloodxpd_palettes[0];
 
 	if ((uint16 *)current_proc->a0!=BLDXPD_P)
 		swpal((void *)current_proc->a0,obj);			// not normal blood switch
@@ -4096,7 +4094,7 @@ void sol4(sint32 pa0)
 	set_proj_vel(current_proc->pa8,pa0,3);
 	current_proc->pdata.p_store1=3;
 
-	(sint32)current_proc->a11=randu_minimum(SCY(0x4000),SCY(0x2000));
+	current_proc->a11=randu_minimum(SCY(0x4000),SCY(0x2000));
 
 	current_proc->pdata.p_ganiy=ground_y-(current_proc->pa8)->osize.u.ypos+SCY(0x10);
 

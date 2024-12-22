@@ -42,7 +42,7 @@
 #define PC_INIT_DONE		0x0015				// initials done
 /* Process strorage */
 typedef struct ps_data {
-	uint16 *p_joyport;				/* points to joystick switch port location */
+	volatile uint16 *p_joyport;				/* points to joystick switch port location */
 	struct object *p_otherguy;				/* ptr to other guys object */
 	struct process *p_otherproc;		/* other guys process */
 	OBJECT *p_slave;				/* slave object */
@@ -85,8 +85,8 @@ typedef struct process {
 	uint16 joyindex;					/* joy jump table index */
 	uint16 p_comp_flag;				/* used in place of looking if a process is at a code point */
 
-	struct object *pa8;				/* ptr to object */
-	void *pa9;						/* ptr to animation table */
+	OBJECT *pa8;				/* ptr to object */
+	ADDRESS *pa9;						/* ptr to animation table */
 
 	ADDRESS a0;						/* temp storage for parameter passing */
 	ADDRESS a1;						/* temp storage for parameter passing */

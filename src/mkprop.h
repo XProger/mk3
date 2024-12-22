@@ -73,7 +73,7 @@ void icharge_hit(OBJECT *);
 
 void prop_do_sz_decoy(void);
 void decoy_proc(void);
-void shake_collision_check(short);
+void shake_collision_check(sint16);
 uint16 decoy_collision_check(void);
 void decoy9(void);
 
@@ -93,7 +93,7 @@ void prop_do_lia_stay_afloat(void);
 void main_hover_loop(void);
 void settle_down(OBJECT *);
 void flight_move_ani(OBJECT *);
-void accelerate_x(OBJECT *,long);
+void accelerate_x(OBJECT *obj, sint32 accel);
 void hover_sleep_1(OBJECT *);
 void set_float_ani(uint16);
 void hover_land(OBJECT *);

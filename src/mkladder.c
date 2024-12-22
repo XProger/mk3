@@ -40,7 +40,7 @@ extern void *MKBRICK2[];
 extern void *UPEVILA[];
 extern void *UPEVILB[];
 
-#if OLD_LADDER
+#ifdef OLD_LADDER
 extern void *a_lbadge_spin[];
 extern void *LHDSHANG[];
 extern void *LHDSUBZERO[];
@@ -404,7 +404,7 @@ MHE_ORD *mhe_ladder_order[]=
 	easy_1st
 };
 
-#if OLD_LADDER
+#ifdef OLD_LADDER
 ADDRESS *ladder_perm_vram_list[]=
 {
 	(ADDRESS *)MKBRICK,
@@ -638,14 +638,14 @@ void setup_close_ladder(void)
 	gso_dmawnz_ns_coor(obj,(current_proc->a5=get_player_ochar_a5()),ladder_anims,0,SCX(0x88),182);
 	alloc_cache((void *)current_proc->a5,&ladder_anims,obj);
 	insert_object(obj,&objlst2);
-	(OBJECT *)current_proc->pa9=obj;
+	current_proc->pa9=(ADDRESS*)obj;
 	obj=solid_backdrop_box();
 	insert_object(obj,&objlst2);
 	process_sleep(0x12);
 
 	if (map_position!=0)				// dont move on first pos
 	{
-		(short)current_proc->a10=obj->oypos.u.intpos;
+		current_proc->a10=obj->oypos.u.intpos;
 		obj->oyvel.pos=-SCY(0x30000);
 		((OBJECT *)current_proc->pa9)->oyvel.pos=-SCY(0x30000);
 
@@ -654,7 +654,7 @@ void setup_close_ladder(void)
 		{
 			process_sleep(1);
 		}
-		while(abs(obj->oypos.u.intpos-(short)current_proc->a10)<SCY(96));
+		while(abs(obj->oypos.u.intpos-(sint16)current_proc->a10)<SCY(96));
 
 		obj->oyvel.pos=0;
 		((OBJECT *)current_proc->pa9)->oyvel.pos=0;
@@ -703,14 +703,15 @@ void setup_distant_ladder(void)
 
 	call_every_tick=ladder_irq;
 
-#if OLD_LADDER
+#ifdef OLD_LADDER
 	gso_dmawnz_ns_coor(obj,(ADDRESS)LMKCOIN_01,ladder_anims,0,SCX(0xb3+0x68)+1,SCY(0xd0)+16);	// start at novice
 	alloc_cache(LMKCOIN_01,&ladder_anims,obj);
 #endif
 	gso_dmawnz_ns_coor(obj,(ADDRESS)MKCOIN_01,ladder_anims,0,SCX(0xb3+0x68)+1,SCY(0xd0)+16);	// start at novice
 	alloc_cache(MKCOIN_01,&ladder_anims,obj);
 	insert_object(obj,&objlst2);
-	oa9=(OBJECT *)current_proc->pa9=current_proc->pa8;
+    oa9 = current_proc->pa8;
+    current_proc->pa9 = (ADDRESS*)oa9;
 
 	gso_dmawnz_ns(obj,(ADDRESS)TXT_NOVICE,ladder_anims,0);
 	alloc_cache(TXT_NOVICE,&ladder_anims,obj);
@@ -721,7 +722,7 @@ void setup_distant_ladder(void)
 	insert_object(obj,&objlst2);
 	current_proc->pa8=oa9;
 	current_proc->pa9=(void*)obj;
-#if OLD_LADDER
+#ifdef OLD_LADDER
 	CREATE(PID_BANI,ladder_badge_spinner);		// a8=text/a9=coin
 #endif
 	CREATE(PID_BANI,badge_spinner);		// a8=text/a9=coin
@@ -756,7 +757,7 @@ void build_middle_tower(void)
 	/* lad3 */
 	do
 	{
-		(OBJECT *)current_proc->pa9=current_proc->pa8;
+		current_proc->pa9 = (ADDRESS*)current_proc->pa8;
 		get_a_brick(*ta7,&baklst1);
 		ta7--;
 
@@ -795,7 +796,7 @@ void build_left_tower(void)
 	/* lad5 */
 	do
 	{
-		(OBJECT *)current_proc->pa9=current_proc->pa8;
+		current_proc->pa9 = (ADDRESS*)current_proc->pa8;
 		get_a_brick(*ta7,&baklst2);
 		ta7--;
 
@@ -834,7 +835,7 @@ void build_right_tower(void)
 	/* lad7 */
 	do
 	{
-		(OBJECT *)current_proc->pa9=current_proc->pa8;
+		current_proc->pa9 = (ADDRESS*)current_proc->pa8;
 		get_a_brick(*ta7,&baklst4);
 		ta7--;
 
@@ -861,7 +862,7 @@ void build_right_tower(void)
 ******************************************************************************/
 void ladder_switch_scan(void)
 {
-	uint16 *pa3;
+	volatile uint16 *pa3;
 
 	current_proc->a11=2;				// start pos = center
 	current_proc->a10=0;				// debounce
@@ -948,10 +949,10 @@ void spin_the_mk_badge(void)
 
 	send_code_a3(TS_P1_PICKED);
 
-	(void *)ta9=current_proc->pa9;			// save diff text
+	ta9 = (OBJECT*)current_proc->pa9;			// save diff text
 
 	dallprc(PID_BANI);					// stop badge rotator dude
-	current_proc->pa9=a_badge_spin;
+	current_proc->pa9=(ADDRESS*)a_badge_spin;
 	current_proc->a10=0x40;
 
 	/* lad9a */
@@ -1079,7 +1080,7 @@ void pan_down(void)
 	current_proc->a5=get_player_ochar_a5();
 	base_offset_obj(current_proc->a5,SCX(0x20),-64);
 
-	(OBJECT*)current_proc->pa9=current_proc->pa8;
+	current_proc->pa9 = (ADDRESS*)current_proc->pa8;
 	solid_backdrop_box();
 	base_insert();
 
@@ -1189,7 +1190,7 @@ void create_base_object(void)
 	/* cbo3 */
 	do
 	{
-		(OBJECT *)current_proc->a10=obj;
+		current_proc->a10 = (ADDRESS)obj;
 		obj=obj->olink;
 	}
 	while(obj!=NULL);
@@ -1202,7 +1203,7 @@ void create_base_object(void)
 	obj->oypos.u.intpos=((OBJECT *)current_proc->a10)->oypos.u.intpos+((OBJECT *)current_proc->a10)->osize.u.ypos;	// pos under last
 	obj->olink=NULL;			// new end of list
 	((OBJECT *)current_proc->a10)->olink=obj;
-	(OBJECT *)current_proc->a10=obj;			// new last obj
+	current_proc->a10 = (ADDRESS)obj;			// new last obj
 
 	/* create mountain objects */
 	base_offset_obj((ADDRESS)UPEVILA,-SCX(0x75),SCY(0x10));
@@ -1367,22 +1368,22 @@ void ladder_irq(void)
 	ta3=SCX(0x19e)<<8;
 	ta3=ta3/ladder_scale.u.xpos;
 
-	(sint32)current_proc->a3=ta3;
-	(sint32)current_proc->a11=ta11;
-	(sint32)current_proc->a10=ta10;
+	current_proc->a3=ta3;
+	current_proc->a11=ta11;
+	current_proc->a10=ta10;
 
 	ta0=mhe_ladder_order[ladder_order];
-	(short)current_proc->a2=ladder_x.u.intpos;
+	current_proc->a2=ladder_x.u.intpos;
 
-	process_a_ladder(ta0,(short)current_proc->a2);
-
-	ta0->routine();
-	ta0++;
-	process_a_ladder(ta0,(short)current_proc->a2);
+	process_a_ladder(ta0,(sint16)current_proc->a2);
 
 	ta0->routine();
 	ta0++;
-	process_a_ladder(ta0,(short)current_proc->a2);
+	process_a_ladder(ta0,(sint16)current_proc->a2);
+
+	ta0->routine();
+	ta0++;
+	process_a_ladder(ta0,(sint16)current_proc->a2);
 }
 
 /******************************************************************************
@@ -1410,9 +1411,9 @@ void process_a_ladder(MHE_ORD *pa0,short pa2)
 		return;								// empty list
 
 	obj->oscale.yx=ladder_scale.yx;			// update to newest scale value
-	obj->oypos.u.intpos=ladder_y.u.intpos+((short)current_proc->a11)*pa0->bskip;		// starting local
+	obj->oypos.u.intpos=ladder_y.u.intpos+((sint16)current_proc->a11)*pa0->bskip;		// starting local
 
-	obj->oxpos.u.intpos=pa2-(((short)current_proc->a10)>>1);		// center image on screen
+	obj->oxpos.u.intpos=pa2-(((sint16)current_proc->a10)>>1);		// center image on screen
 
 	/* lq3 */
 	do
@@ -1421,16 +1422,16 @@ void process_a_ladder(MHE_ORD *pa0,short pa2)
 		oa0=(OBJECT *)obj->oslink;					// ptr to assoc mug
 		oa0->oscale.yx=ladder_scale.yx;
 
-		oa0->oxpos.u.intpos=obj->oxpos.u.intpos+(short)((SCX(108)<<8)/ladder_scale.u.xpos)+1;
-		oa0->oypos.u.intpos=obj->oypos.u.intpos+(short)((18<<8)/ladder_scale.u.ypos);
+		oa0->oxpos.u.intpos=obj->oxpos.u.intpos+(sint16)((SCX(108)<<8)/ladder_scale.u.xpos)+1;
+		oa0->oypos.u.intpos=obj->oypos.u.intpos+(sint16)((18<<8)/ladder_scale.u.ypos);
 
-		(OBJECT *)current_proc->a7=obj;				// prev object
+		current_proc->a7 = (ADDRESS)obj;				// prev object
 		obj=obj->olink;
 		if (obj==NULL)
 			break;
 
 		obj->oxpos.u.intpos=((OBJECT *)current_proc->a7)->oxpos.u.intpos;
-		obj->oypos.u.intpos=((OBJECT *)current_proc->a7)->oypos.u.intpos+(short)current_proc->a11;
+		obj->oypos.u.intpos=((OBJECT *)current_proc->a7)->oypos.u.intpos+(sint16)current_proc->a11;
 	}
 	while(1);
 
@@ -1468,7 +1469,7 @@ void get_a_brick(uint16 pa7,OBJECT **olist)
 	insert_object(obj1,olist);
 
 	current_proc->pa8=obj;
-	(OBJECT *)obj->oslink=obj1;
+	obj->oslink = (PROCESS*)obj1;
 
 	return;
 }
@@ -1488,7 +1489,7 @@ void get_a_brick(uint16 pa7,OBJECT **olist)
 ******************************************************************************/
 void easy_to_hard(void)
 {
-	(sint32)current_proc->a2=(ladder_x.pos>>16)-((short)current_proc->a3);
+	current_proc->a2 = (ladder_x.pos>>16)-((sint16)current_proc->a3);
 	return;
 }
 
@@ -1507,7 +1508,7 @@ void easy_to_hard(void)
 ******************************************************************************/
 void med_to_hard(void)
 {
-	(sint32)current_proc->a2=(ladder_x.pos>>16)+((short)current_proc->a3);
+	current_proc->a2 = (ladder_x.pos>>16)+((sint16)current_proc->a3);
 	return;
 }
 
@@ -1567,7 +1568,7 @@ void init_map_start(void)
 	return;
 }
 
-#if OLD_LADDER
+#ifdef OLD_LADDER
 /******************************************************************************
  Function: void ladder_badge_spinner(void)
 

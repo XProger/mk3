@@ -277,7 +277,8 @@ void zero_word_init(void)
 ******************************************************************************/
 void zero_long_init(void)
 {
-	call_every_tick=dlists=NULL;
+    call_every_tick = NULL;
+    dlists = NULL;
 
 	scrolly.pos=scrollx.pos=scrollx1.pos=scrollx2.pos=scrollx3.pos=scrollx4.pos=0;
 	scrollx5.pos=scrollx6.pos=scrollx7.pos=scrollx8.pos=0;
@@ -424,7 +425,6 @@ if ( kludge_smoke_spear )
 		{
 			kludge_death_count = 0;
 			kludge_smoke_spear = 0;
-			kludge_obj;
 		}
 
 		if ( ((object_ptr->oflags & (M_FLIPH+M_FLIPV))>>4) == 0 )
@@ -444,7 +444,7 @@ if ( kludge_smoke_spear )
 
 						cdb->primcnt++;
 
-				   		AddPrim(cdb->ot_ptr,cdb->curr_prim);
+				   		AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
 						cdb->curr_prim++;						/* next prim */
 #if !MULTI_OFF
 						pram_ptr++;								/* next part of multipart image */
@@ -461,17 +461,17 @@ if ( kludge_smoke_spear )
 					if ( object_ptr->header.t_xoffset & 0x1f )
 					{
 						SetSemiTrans(cdb->box_ptr,0);
-						setRGB0(cdb->box_ptr,0x80|object_ptr->header.t_xoffset,object_ptr->header.t_yoffset,object_ptr->header.t_width);
+						setRGB0(cdb->box_ptr,0x80|(uint8)object_ptr->header.t_xoffset,(uint8)object_ptr->header.t_yoffset,(uint8)object_ptr->header.t_width);
 					}
 					else
 					{
 						SetSemiTrans(cdb->box_ptr,1);
-						setRGB0(cdb->box_ptr,0x80|object_ptr->header.t_xoffset,0x80|object_ptr->header.t_yoffset,object_ptr->header.t_width);
+						setRGB0(cdb->box_ptr,0x80|(uint8)object_ptr->header.t_xoffset,0x80|(uint8)object_ptr->header.t_yoffset,(uint8)object_ptr->header.t_width);
 					}
 
 					setXYWH(cdb->box_ptr,objpos.u.xpos,objpos.u.ypos,object_ptr->osize.u.xpos,object_ptr->osize.u.ypos);
 					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,cdb->box_ptr);
+					AddPrim(cdb->ot_ptr,(P_TAG*)cdb->box_ptr);
 					cdb->box_ptr++;
 				}
 				else
@@ -533,7 +533,7 @@ if ( kludge_smoke_spear )
 					cdb->curr_prim->tpage=object_ptr->header.tpage;
 
 					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,cdb->curr_prim);
+					AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
 
 					cdb->curr_prim++;						/* next primitive */
 				}
@@ -873,7 +873,7 @@ void shadow_code(OBJECT *obj,short sadj)
 			cdb->curr_prim->tpage=obj->header.tpage;
 
 			cdb->primcnt++;
-			AddPrim(cdb->ot_ptr,cdb->curr_prim);
+			AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
 			cdb->curr_prim++;						/* next prim */
 
 #if !MULTI_OFF
@@ -952,10 +952,10 @@ void floor_code_setup(void)
 
 	/* blast images into memory */
 	rect.x = FLR_L_BASE_X, rect.y = FLR_L_BASE_Y, rect.w = FLR_BUFFER_X/2, rect.h = skew_height+12;
-	LOADIMAGE(&rect, (ADDRESS *)floor_draw_buf);
+	LoadImage(&rect, (uint32*)floor_draw_buf);
 
 	rect.x = FLR_R_BASE_X, rect.y = FLR_R_BASE_Y;
-	LOADIMAGE(&rect, (ADDRESS *)floor_draw_bufr);
+	LoadImage(&rect, (uint32*)floor_draw_bufr);
 #else
 	/* draw left half of floor */
 	flrcnt=skew_height+12;					// b4 = # of lines to DMA out
@@ -983,7 +983,7 @@ void floor_code_setup(void)
 
 	/* blast images into memory */
 	rect.x = FLR_L_BASE_X, rect.y = FLR_L_BASE_Y, rect.w = FLR_BUFFER_X/2, rect.h = skew_height+12;
-	LOADIMAGE(&rect, (ADDRESS *)floor_draw_buf);
+	LoadImage(&rect, (uint32*)floor_draw_buf);
 	//LOADIMAGE(&rect, (ADDRESS *)dbr);
 
 	DrawSync(0);
@@ -1015,7 +1015,7 @@ void floor_code_setup(void)
 
 	/* blast images into memory */
 	rect.x = FLR_R_BASE_X, rect.y = FLR_R_BASE_Y;
-	LOADIMAGE(&rect, (ADDRESS *)floor_draw_buf);
+	LoadImage(&rect, (uint32*)floor_draw_buf);
 	//LOADIMAGE(&rect, (ADDRESS *)dbr);
 #endif
 }
@@ -1045,7 +1045,7 @@ void floor_code(void)
 	setRECT(&area,0,0,256,256);
 	SetDrawMode(&(cdb->dm_floor),0,0,control_floor_tpage,&area);
 	cdb->primcnt++;
-	AddPrim(cdb->ot_ptr,&(cdb->dm_floor));
+	AddPrim(cdb->ot_ptr,(P_TAG*)&(cdb->dm_floor));
 	cdb->ot_ptr++;								/* next priority level */
 
 	/* load buffer left */
@@ -1059,7 +1059,7 @@ void floor_code(void)
 	sprt->x0=0;
 	sprt->y0=(skew_y-worldtly.u.intpos);
 	cdb->primcnt++;
-	AddPrim(cdb->ot_ptr,sprt);							// add to order table
+	AddPrim(cdb->ot_ptr,(P_TAG*)sprt);							// add to order table
 
 	/* load buffer right */
 	sprt=&(cdb->floor[1]);
@@ -1072,7 +1072,7 @@ void floor_code(void)
 	sprt->x0=160;
 	sprt->y0=(skew_y-worldtly.u.intpos);
 	cdb->primcnt++;
-	AddPrim(cdb->ot_ptr,sprt);							// add to order table
+	AddPrim(cdb->ot_ptr,(P_TAG*)sprt);							// add to order table
 
 	cdb->ot_ptr++;								/* next priority level */
 
@@ -1101,16 +1101,16 @@ uint16 scrtst(OBJECT *obj)
 	x=obj->oxpos.u.intpos-worldtlx.u.intpos;
 	y=obj->oypos.u.intpos-worldtly.u.intpos;
 
-	if (x>=(short)scrnlrx)
+	if (x>=(sint16)scrnlrx)
 		return(SYSTEM_ZERO_CLR);
 
-	if (y>=(short)scrnlry)
+	if (y>=(sint16)scrnlry)
 		return(SYSTEM_ZERO_CLR);
 
-	if ((x+obj->osize.u.xpos)<=(short)scrntlx)
+	if ((x+obj->osize.u.xpos)<=(sint16)scrntlx)
 		return(SYSTEM_ZERO_CLR);
 
-	if ((y+obj->osize.u.ypos)<=(short)scrntly)
+	if ((y+obj->osize.u.ypos)<=(sint16)scrntly)
 		return(SYSTEM_ZERO_CLR);
 
 	return(SYSTEM_ZERO_SET);

@@ -53,28 +53,28 @@
 /*
  *	PROTOTYPES
  */
-void find_ani2_part2(short);
-void find_ani_part2(short);
+void find_ani2_part2(sint16);
+void find_ani_part2(sint16);
 void find_part2(void);
 void find_part_a14(uint16);
 void find_last_frame(void);
 void animate2(OBJECT *,ADDRESS *);
-void do_first_a9_frame(short);
+void do_first_a9_frame(sint16);
 uint16 do_next_a9_frame(OBJECT *);
 void animate_a9(uint16,uint16);
 void animate2_a9(uint16,uint16);
 void pose_a9(uint16,uint16);
 void pose_him_a9(uint16,uint16);
 void pose2_a9(uint16,uint16);
-void pose_him_a0(uint16);
+void pose_him_a0(sint16);
 void double_mframew(uint16);
 void mframew(uint16);
 void mframew_him(uint16);
 void ground_multi(OBJECT *obj);
-void multi_adjust_xy(OBJECT *,short,short);
+void multi_adjust_xy(OBJECT *obj,sint16 xadj,sint16 yadj);
 void match_ani_points(OBJECT *,OBJECT *);
-void backwards_ani(uint16,uint16);
-void backwards_ani2(uint16,uint16);
+void backwards_ani(uint16,sint16);
+void backwards_ani2(uint16,sint16);
 void bani2(OBJECT *,uint16);
 void animate_a0_frames(uint16,uint16);
 void init_anirate(uint16);

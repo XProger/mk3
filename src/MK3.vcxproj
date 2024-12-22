@@ -80,7 +80,6 @@
     <ClCompile Include="mkvs.c" />
     <ClCompile Include="mkzap.c" />
     <ClCompile Include="moves.c" />
-    <ClCompile Include="psxcdabs.c" />
     <ClCompile Include="psxsnd.c" />
     <ClCompile Include="valloc.c" />
     <ClCompile Include="wessapi.c" />
@@ -141,7 +140,6 @@
     <ClInclude Include="mkzap.h" />
     <ClInclude Include="moves.h" />
     <ClInclude Include="psxcd.h" />
-    <ClInclude Include="psxcdabs.h" />
     <ClInclude Include="psxcdold.h" />
     <ClInclude Include="psxsnd.h" />
     <ClInclude Include="psxspu.h" />

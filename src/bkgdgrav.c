@@ -240,7 +240,7 @@ void moon_proc(void)
 	{
 		process_sleep((uint16)randu_minimum(0x40,0x40));
 
-		current_proc->pa9=a_moon;
+		current_proc->pa9=(ADDRESS*)a_moon;
 		framew(8);
 	}
 }

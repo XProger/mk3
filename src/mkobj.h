@@ -103,7 +103,7 @@ __EXTERN__ uint16 scrnlr2x;						/* screen bottom left (y:x) */
 __EXTERN__ uint16 scrnlry;						/* screen bottom left (y:x) */
 __EXTERN__ uint16 scrnlr2y;						/* screen bottom left (y:x) */
 
-#if !MULTIOFF
+#if !MULTI_OFF
 __EXTERN__ ADDRESS p1_ram[20];					/* player 1 multipart ram */
 __EXTERN__ ADDRESS p2_ram[20];		 			/* player 2 multipart ram */
 #endif

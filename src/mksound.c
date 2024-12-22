@@ -30,7 +30,7 @@
 
 /***************************************************************************
 ***************************************************************************/
-short gs_death[]=
+sint16 gs_death[]=
 {
 	1,
    	GS_DEATH_GIRL,		// girl = eb
@@ -44,7 +44,7 @@ short gs_death[]=
 	GS_DEATH_SK			// shao kahn
 };
 
-short gs_shook[]=
+sint16 gs_shook[]=
 {
 	1,
 	GS_SHOOK_GIRL,	   	// Girl #1: Wast #2
@@ -58,7 +58,7 @@ short gs_shook[]=
 	GS_SHOOK_SK			// shao kahn
 };
 
-short gs_run[]=
+sint16 gs_run[]=
 {
 	1,
   	GS_RUN_GIRL,	  	// Girl #1: run
@@ -72,7 +72,7 @@ short gs_run[]=
 	GS_RUN_SG			// shao kahn
 };
 
-short gs_tripped_voice[]=
+sint16 gs_tripped_voice[]=
 {
 	1,
 	GS_TV_GIRL,	   	// Girl #1: tripped voice
@@ -80,13 +80,13 @@ short gs_tripped_voice[]=
 	GS_TV_DF,			// DF: tripped
 	GS_TV_EB,		// EB: tripped
 	GS_TV_JH,		// JH: tripped
-	0xffff,		 	// robo
+	-1,		 	// robo
 	GS_TV_KANG,			// JH: tripped
 	GS_TV_SG,			// sheeva
 	GS_TV_SK			// shao kahn
 };
 
-short gs_face_hit_voice[]=
+sint16 gs_face_hit_voice[]=
 {
 	3,
 	GS_FHV_GIRL1,	  	// Girl: hit in face voice
@@ -127,7 +127,7 @@ short gs_face_hit_voice[]=
 
 };
 
-short gs_attack[]=
+sint16 gs_attack[]=
 {
 	2,						// 2 entries per group
 	GS_ATK_GIRL1,	 	// Girl #1: attack #1
@@ -140,8 +140,8 @@ short gs_attack[]=
 	GS_ATK_EB2,	 	// EB: attack #2
 	GS_ATK_JH1,	 	// JH: attack #1
 	GS_ATK_JH2,	 	// JH: attack #2
-	0xffff,		 				// robo attack #1
-	0xffff,		 				// robo attack #2
+	-1,		 				// robo attack #1
+	-1,		 				// robo attack #2
 	GS_ATK_KANG1,	 	// kang: attack #1
 	GS_ATK_KANG2,		// kang: attack #2
 	GS_ATK_SG1,			// sheeva
@@ -150,7 +150,7 @@ short gs_attack[]=
 	GS_ATK_SK2			// shao kahn
 };
 
-short gs_jump[]=
+sint16 gs_jump[]=
 {
 	1,
    	GS_JUMP_GIRL,	  	// Girl #1: jump
@@ -158,13 +158,13 @@ short gs_jump[]=
    	GS_JUMP_DF,		// DF: jump
    	GS_JUMP_EB,		// EB: jump
    	GS_JUMP_JH,		// JH: jump
-		0xffff,		 				// robo = sans
+	-1,		 				// robo = sans
    	GS_JUMP_KANG,		// kang: jump
 	GS_JUMP_SG,			// sheeva
 	GS_JUMP_SK			// shao kahn
 };
 
-short gs_grab[]=
+sint16 gs_grab[]=
 {
 	1,
    	GS_GRAB_GIRL,	// girl grab
@@ -178,7 +178,7 @@ short gs_grab[]=
 	GS_GRAB_SK			// shao kahn
 };
 
-short gs_slam[]=
+sint16 gs_slam[]=
 {
 	1,
 	GS_SLAM_GIRL,	// girl throw voice
@@ -192,7 +192,7 @@ short gs_slam[]=
 	GS_SLAM_SK			// shao kahn
 };
 
-short gs_wasted[]=
+sint16 gs_wasted[]=
 {
 	2,
 	GS_WST_GIRL1,	  	// Girl #1: Wast #1
@@ -215,7 +215,7 @@ short gs_wasted[]=
 	GS_WST_SK2			// shao kahn
 };
 
-short *group_table[]=
+sint16 *group_table[]=
 {
 	gs_attack,			// 0 = quick attacks
 	gs_jump, 			// 1 = jump
@@ -229,7 +229,7 @@ short *group_table[]=
 	gs_death			// 9
 };
 
-short ochar_voice_groups[]=
+sint16 ochar_voice_groups[]=
 {
  	GP_MALE3,	//
 	GP_FEMALE,	//
@@ -275,16 +275,16 @@ void group_sound(uint16 offset)
 	current_proc->a2=GET_WORD(stbl)++;				// # of entries
 	current_proc->a3=current_proc->a2;
 
-	(short)current_proc->a1=ochar_voice_groups[obj->ochar];		// a1 = my group (offset into groups data)
+	current_proc->a1=ochar_voice_groups[obj->ochar];		// a1 = my group (offset into groups data)
 
-	if (((short)current_proc->a1)<0)
+	if (((sint16)current_proc->a1)<0)
 		return;									// neg = no group for me
 	else
 	{
 //		if ( current_proc->a2*current_proc->a1 > 10 || current_proc->a2*current_proc->a1 < 0 )	
 //			stbl+=(current_proc->a2*current_proc->a1);	// # of words to skip to get to our group data
 //		else			
-			stbl+=((short)current_proc->a2*(short)current_proc->a1);	// # of words to skip to get to our group data
+			stbl+=((sint16)current_proc->a2*(sint16)current_proc->a1);	// # of words to skip to get to our group data
 	}
 
 	/* gsnd5 */
@@ -315,13 +315,13 @@ void kill_group_sound(uint16 offset,OBJECT *obj)
 	current_proc->a2=GET_WORD(stbl)++;				// # of entries
 	current_proc->a3=current_proc->a2;
 
-	(short)current_proc->a1=ochar_voice_groups[obj->ochar];		// a1 = my group (offset into groups data)
+	current_proc->a1=ochar_voice_groups[obj->ochar];		// a1 = my group (offset into groups data)
 
-	if (((short)current_proc->a1)<0)
+	if (((sint16)current_proc->a1)<0)
 		return;									// neg = no group for me
 	else
 	{
-		stbl+=((short)current_proc->a2*(short)current_proc->a1);	// # of words to skip to get to our group data
+		stbl+=((sint16)current_proc->a2*(sint16)current_proc->a1);	// # of words to skip to get to our group data
 	}
 
 	/* gsnd5 */
@@ -556,7 +556,7 @@ void rsnd_react_voice(void)
 
 /******************************************************************************
 ******************************************************************************/
-short triple_sndtab[]=
+sint16 triple_sndtab[]=
 {
 	TS_EXP_ST1,				// 0 - Explode thru street
 	TS_EXP_ST2,				// 1 - Explode thru street
@@ -564,8 +564,8 @@ short triple_sndtab[]=
 	TS_BIGDOOR_CLOSE,		// 3 - big door closing
 	TS_BIGDOOR_SLAM,		// 4 - big door slam shut
 	TS_WIND,				// 5 - wind
-	0x8000|TS_WHOOSH1,		// 6 - whoosh #1
-	0x8000|TS_WHOOSH3,		// 7 - whoosh #3
+	(sint16)(0x8000|TS_WHOOSH1),		// 6 - whoosh #1
+	(sint16)(0x8000|TS_WHOOSH3),		// 7 - whoosh #3
 	TS_SUB_APPROACH, 		// 8 - subway approaching
 	TS_SUB_STEADY,	  		// 9 - subway steady state
 	TS_SUB_GOING,	  		// a - subway going away
@@ -582,22 +582,22 @@ short triple_sndtab[]=
 	TS_SK_FIN_HIM,			// 15 - Shao Kahn: Finish Him!
 	TS_SK_FIN_HER,			// 16 - Shao Kahn: Finish Her!
 	TS_CLOCK_TICK,	 		// 17 - clock time down tik !!
-	0x8000|TS_FEET_LAND,	 		// 18 - players feet landing on ground
+	(sint16)(0x8000|TS_FEET_LAND),	 		// 18 - players feet landing on ground
 	TS_MAP_ZOOM,			// 19 - 1 player map zoom sound
 	TS_COIN_SND,			// 1a - coin sound
 	TS_DF_TOASTY,			// 1b - DF: toasty
 	TS_DF_FROSTY,			// 1c - DF: frosty
 	TS_DF_CRISPY,			// 1d - DF: crispy
-	0x8000|TS_SHOCK, 		// 1e - shock sound !!
+	(sint16)(0x8000|TS_SHOCK), 		// 1e - shock sound !!
 
-	0x8000|TS_FLAME,		// 1f - flame throw
-	0x8000|TS_BURNING, 		// 20 - burning flames!!
-	0x8000|TS_BONES,	 	// 21 - bones fall
+	(sint16)(0x8000|TS_FLAME),		// 1f - flame throw
+	(sint16)(0x8000|TS_BURNING), 		// 20 - burning flames!!
+	(sint16)(0x8000|TS_BONES),	 	// 21 - bones fall
 
 	TS_PIT_MACH1,			// 22 - pit machine sound
 	TS_PIT_MACH2,			// 23 - pit machine sound
-	0x8000|TS_CRUNCH1,		// 24 - crunch #1
-	0x8000|TS_CRUNCH2,		// 25 - crunch #2
+	(sint16)(0x8000|TS_CRUNCH1),		// 24 - crunch #1
+	(sint16)(0x8000|TS_CRUNCH2),		// 25 - crunch #2
 	TS_ANIM_SIZZLE,			// 26 - animality sizzle
 	TS_ANIM_MORPH,			// 27 - animality morph
 
@@ -710,7 +710,7 @@ short triple_sndtab[]=
 	TS_SK_OMAW,				// 6d - Shao Kahn: Oh maw
 	0,						// 6e
 	0,						// 6f
-	0x8000|TS_NASTY_GOO,	// 70 - nasty goo
+	(sint16)(0x8000|TS_NASTY_GOO),	// 70 - nasty goo
 	TS_DANGER,				// 71 - danger danger
 	TS_FLAWLESS_TONE,		// 72
 
@@ -741,10 +741,10 @@ short triple_sndtab[]=
 	TS_FINAL_DEATH,			// 87 - Final Death Quake Loop
 	TS_SK_DEATH,			// 88 - Shao Kahn Death Scream
 	TS_DEATH_QUAKE,			// 89 - Final Death Quake Loop Crescendo (3x)
-	0x8000|TS_DOG,			// 8a - dog
-	0x8000|TS_DOG_OUCH,		// 8b - dog ouch
-	0x8000|TS_BABY_POOF,	// 8c - babality poof
-	0x8000|TS_BABY_CRY,		// 8d - baby cry
+	(sint16)(0x8000|TS_DOG),			// 8a - dog
+	(sint16)(0x8000|TS_DOG_OUCH),		// 8b - dog ouch
+	(sint16)(0x8000|TS_BABY_POOF),	// 8c - babality poof
+	(sint16)(0x8000|TS_BABY_CRY),		// 8d - baby cry
 	TS_CHURCH_BELL,			// 8e - bell - bell
 	TUNE_VERSUS,			// 8f - vs tune
 	TUNE_SELECT,			// 90 - select
@@ -772,7 +772,8 @@ short triple_sndtab[]=
 	TS_LOGO
 };
 
-short *triple_end = triple_sndtab+sizeof(triple_sndtab);
+//uint16 *triple_end = triple_sndtab+sizeof(triple_sndtab); // TODO legacy bug?
+sint16 *triple_end = triple_sndtab + ArrayCount(triple_sndtab);
 
 /******************************************************************************
  Function: void next_table_sound(uint32 pa0,short *pa1)
@@ -793,7 +794,7 @@ uint16 f_david_test=0;
 #endif
 void next_table_sound(uint32 pa0,short *pa1)
 {
-	short *sndptr;
+	sint16 *sndptr;
 
 	//if (f_nosound || f_no_sfx)
 	if (f_no_sfx)
@@ -806,7 +807,7 @@ void next_table_sound(uint32 pa0,short *pa1)
 
 void triple_sound(uint32 pa0)
 {
-	short *sndptr;
+	sint16 *sndptr;
 	//short snd;
 
 	//if (f_nosound || f_no_sfx)
@@ -821,7 +822,7 @@ void triple_sound(uint32 pa0)
 	return;
 }
 
-void tsnd0(short *pa0,uint16 pan)
+void tsnd0(sint16 *pa0,uint16 pan)
 {
 	TriggerPlayAttr trigger;
 	trigger.mask=TRIGGER_PAN;
@@ -920,7 +921,7 @@ void send_code_a3(uint16 pa3)
 
  Description:	play a track off the CD
 ******************************************************************************/
-short cd_vol_tbl[]=
+sint16 cd_vol_tbl[]=
 {
 	0,
 	0x1000,

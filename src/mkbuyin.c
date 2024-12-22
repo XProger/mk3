@@ -133,7 +133,7 @@ f_block_flip = 1;
 
 	/* buy2 */
 	ptemp=CREATE(PID_FX,boonpal_stuff);
-	(void *)ptemp->a11=fl_num;
+	ptemp->a11=(ADDRESS)fl_num;
 
 	/* buy3 */
 
@@ -277,6 +277,10 @@ void amenu2(uint16 aindex,OBJECT **olst)
 			vel=SLIDE_VEL*0x10000;
 			pos=-(SLIDE_TIME*SLIDE_VEL);
 			break;
+
+        default:
+            ASSERT(0);
+            vel = pos = 0;
 	}
 
 	obj=(OBJECT *)olst;
@@ -285,7 +289,7 @@ void amenu2(uint16 aindex,OBJECT **olst)
 	while((obj=obj->olink)!=NULL)
 	{
 		obj->oflags2&=(~M_NOSCROLL);
-		obj->oypos.u.intpos+=(short)pos;			// adjust 1 piece at a time
+		obj->oypos.u.intpos+=(sint16)pos;			// adjust 1 piece at a time
 		obj->oyvel.pos=vel;				// give piece a velocity
 	}
 

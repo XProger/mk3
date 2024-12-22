@@ -99,7 +99,7 @@ void print_timeout_msg(void);
 void adv_winner_map(void);
 void end_of_match_chores(void);
 void amode_demo_game(void);
-void add_to_diff(short);
+void add_to_diff(sint16);
 void diff_adjust(void);
 void boss_minimum_diff(void);
 void check_battle_milestone(void);

@@ -111,7 +111,7 @@ void build_pit_saw(void)
 
 	} while ( --current_proc->a11>0 );
 
-	pa0=process_exist(PID_SCROLL,0xffff);
+	pa0=process_exist(PID_SCROLL,0xFFFF);
 	pa0->pdata.p_store1=(ADDRESS)current_proc->pa8;
 
 	current_proc->pa8=ta8;
@@ -122,7 +122,7 @@ void saw_spin_proc(void)
 {
 	while ( 1 )
 	{
-		current_proc->pa9=a_saw;
+		current_proc->pa9=(ADDRESS*)a_saw;
 		framew(3);
 	}
 }
@@ -173,9 +173,9 @@ void pit_scroll_proc(void)
 	bridge_list_fixed(&baklst3,worldtlx3.u.intpos);
 	bridge_list_fixed(&baklst4,worldtlx4.u.intpos);
 
-	(ADDRESS)bak3mods=(ADDRESS)bak4mods=SKIP_BAKMOD;		// dont update these lists
+	bak3mods=bak4mods=(void*)SKIP_BAKMOD;		// dont update these lists
 
-	pa0=process_exist(PID_BACKG,0xffff);
+	pa0=process_exist(PID_BACKG,0xFFFF);
 	pa0->a10=1;							// background updateer = every tick
 	current_proc->pdata.p_store1=0;			// init: clear this long
 
@@ -230,14 +230,14 @@ PITS5:
 	oa9=(OBJECT *)current_proc->pdata.p_store1;
 	if ( oa9!=NULL )
 	{
- 		(short)current_proc->a0=oa9->oypos.u.intpos;
- 		((short)current_proc->a0)-=(short)(SCRBOT-SCY(0x60));
+ 		current_proc->a0=oa9->oypos.u.intpos;
+ 		current_proc->a0-=(SCRBOT-SCY(0x60));
 	}
 
-	} while (current_proc->pdata.p_store1==0 || (((short)current_proc->a0)>worldtly.u.intpos));			// add 2nd requirement
+	} while (current_proc->pdata.p_store1==0 || (((sint16)current_proc->a0)>worldtly.u.intpos));			// add 2nd requirement
 
 	scrolly.pos=0;
-	worldtly.u.intpos=(short)current_proc->a0;
+	worldtly.u.intpos=(sint16)current_proc->a0;
 	stop_scrolling();
 
 	bridge_list_scroll(&baklst3,0);					// stop the slower scroll !!!!
@@ -302,7 +302,7 @@ void fall_down_pit(void)
 
 	group_sound(9);			// death scream
 
-	ptemp=process_exist(PID_SCROLL,0xffff);
+	ptemp=process_exist(PID_SCROLL,0xFFFF);
 	fastxfer(ptemp,pit_scroll_proc);
 	ptemp->a11=(ADDRESS)current_proc->pa8;
 
@@ -313,7 +313,7 @@ void fall_down_pit(void)
 	else ta0=SCX(0x20000);
 
 	/* normfall */
-	(FUNC)current_proc->a6=pit_fall_scan;
+	current_proc->a6=(ADDRESS)pit_fall_scan;
 	flight_call(current_proc->pa8,ta0,-SCY(0xc0000),SCY(0x6000),5,ANIM_KDOWN);
 
 	set_inviso(current_proc->pdata.p_otherguy);				// make sure we dont see winner
@@ -330,7 +330,7 @@ void fall_down_pit(void)
 	do
 	{
 		process_sleep(1);
-		ptemp=process_exist(PID_SCROLL,0xffff);
+		ptemp=process_exist(PID_SCROLL,0xFFFF);
 	} while (ptemp->p_comp_flag!=PC_PIT_STOP);
 
 	set_inviso(current_proc->pa8);
@@ -385,7 +385,7 @@ void pit_fall_scan(void)
 {
 	sint32 ta0;
 
-	(sint32)current_proc->a11=(current_proc->pa8)->oxvel.pos;
+	current_proc->a11=(current_proc->pa8)->oxvel.pos;
 	ta0=(current_proc->pa8)->oyvel.pos;
 	if (ta0>SCY(0x130000))
 	{

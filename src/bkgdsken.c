@@ -120,7 +120,7 @@ void shao_storm_proc(void)
 	alloc_cache(SSTORM01,&sk_anims,obj);
 	insert_object(obj,&baklst6);
 
-	current_proc->pa9=a_storm_shao;
+	current_proc->pa9=(ADDRESS*)a_storm_shao;
 	framew(7);
 }
 

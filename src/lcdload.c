@@ -100,7 +100,7 @@ int wess_dig_lcd_data_read(uint8 *buffer,void *destptr, SampleBlock *sampblk, in
         {
             if (lcd_sectorbuf_pos > 0)
             {
-                samplenum = (short) *(lcd_sectorbuf + (lcd_sectorbuf_pos << 1));
+                samplenum = (sint16) *(lcd_sectorbuf + (lcd_sectorbuf_pos << 1));
                 patchinfo = lcd_ppat_data_patchinfo + samplenum;
 
                 if (!(patchinfo->sample_pos) || (override != 0))
@@ -122,7 +122,7 @@ int wess_dig_lcd_data_read(uint8 *buffer,void *destptr, SampleBlock *sampblk, in
             }
 
             lcd_sectorbuf_pos++;
-            samplenum = (short) *(lcd_sectorbuf + (lcd_sectorbuf_pos << 1));
+            samplenum = (sint16) *(lcd_sectorbuf + (lcd_sectorbuf_pos << 1));
             patchinfo = lcd_ppat_data_patchinfo + samplenum;
 
             lcd_totaltogo = patchinfo->sample_size;
@@ -143,7 +143,7 @@ int wess_dig_lcd_data_read(uint8 *buffer,void *destptr, SampleBlock *sampblk, in
         //Read Data
         if (lcd_totaltogo < totaltogo)
         {
-            samplenum = (short) *(lcd_sectorbuf + (lcd_sectorbuf_pos << 1));
+            samplenum = (sint16) *(lcd_sectorbuf + (lcd_sectorbuf_pos << 1));
             patchinfo = lcd_ppat_data_patchinfo + samplenum;
 
             if (!(patchinfo->sample_pos) || (override != 0))
@@ -157,7 +157,7 @@ int wess_dig_lcd_data_read(uint8 *buffer,void *destptr, SampleBlock *sampblk, in
         }
         else
         {
-            samplenum = (short) *(lcd_sectorbuf + (lcd_sectorbuf_pos << 1));
+            samplenum = (sint16) *(lcd_sectorbuf + (lcd_sectorbuf_pos << 1));
             patchinfo = lcd_ppat_data_patchinfo + samplenum;
 
             if (!(patchinfo->sample_pos) || (override != 0))

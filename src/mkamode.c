@@ -57,12 +57,11 @@ char txt_p1[]="P1 ";
 char txt_p2[]="P2 ";
 char txt_b1[]="BKGD ";
 char txt_s[]="SOUND";
-#endif
 
 static void DumbBackground(char *path, sint32 time1000)
 {
  	object_initialize();  // just to make sure everything is cleared out
-#if TODO_EMU
+#ifdef TODO_EMU
 	Emu.kludgeflags |= KLUDGE_DRAWPIC;
 	Load8BitPicture(path,player_heap);
 	process_sleep(time1000 >> 4);
@@ -71,7 +70,7 @@ static void DumbBackground(char *path, sint32 time1000)
 	smooth_black_retp();
 	return;
 }
-#if 0
+
 static void gti_presents()
 {
 	DumbBackground("bkgds\\gtiscrn.bin", 5000 );
@@ -624,7 +623,7 @@ void gover_amode_entry(void)
 	PROCESS *ptemp;
 
 	ptemp=CREATE(PID_FADE,skydown);
-	(sint32)(ptemp->pa9)=0x800;
+	ptemp->pa9=(void*)0x800;
 	amode_fade_retp();
 
 	amode_init();

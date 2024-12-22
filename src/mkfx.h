@@ -73,15 +73,15 @@
 typedef struct gexplode
 {
 	uint16 g_cnt;			// how many pieces
-	short g_x;			// x coord offset of dude
-	short g_y;			// y coord offset of dude
-	short g_grav;		// gravity
+	sint16 g_x;			// x coord offset of dude
+	sint16 g_y;			// y coord offset of dude
+	sint16 g_grav;		// gravity
 	void *g_simg;		// starting image
 	void *g_anim;		// animation table
-	short g_xvrange;	// x vel range (sll 8)
-	short g_xvmin;		// x vel min (sll 8)
-	short g_yvrange;	// y vel range (sll 8)
-	short g_yvmin;		// y vel min (sll 8)
+	sint16 g_xvrange;	// x vel range (sll 8)
+	sint16 g_xvmin;		// x vel min (sll 8)
+	sint16 g_yvrange;	// y vel range (sll 8)
+	sint16 g_yvmin;		// y vel min (sll 8)
 	uint16 g_aspeed;		// animation speed
 	uint16 g_land;		// land routine
 } GEXPLODE;
@@ -89,14 +89,14 @@ typedef struct gexplode
 typedef struct gsexplode
 {
 	uint16 g_cnt;			// how many pieces
-	short g_x;			// x coord offset of dude
-	short g_y;			// y coord offset of dude
-	short g_grav;		// gravity
-	short g_anim;		// animation index for ANIM TABLE 2
-	short g_xvrange;	// x vel range (sll 8)
-	short g_xvmin;		// x vel min (sll 8)
-	short g_yvrange;	// y vel range (sll 8)
-	short g_yvmin;		// y vel min (sll 8)
+	sint16 g_x;			// x coord offset of dude
+	sint16 g_y;			// y coord offset of dude
+	sint16 g_grav;		// gravity
+	sint16 g_anim;		// animation index for ANIM TABLE 2
+	sint16 g_xvrange;	// x vel range (sll 8)
+	sint16 g_xvmin;		// x vel min (sll 8)
+	sint16 g_yvrange;	// y vel range (sll 8)
+	sint16 g_yvmin;		// y vel min (sll 8)
 	uint16 g_aspeed;		// animation speed
 	uint16 g_land;		// land routine
 } GSEXPLODE;
@@ -254,7 +254,7 @@ OBJECT *a3_combo_number_obj(uint16 pa3,short pa4x,short pa4y,void *pa5);
 void slide_combo_msg(void);
 
 void fx_charge_bars(void);
-void charge_stuff(void);
+void charge_stuff(uint16 value);
 
 void fx_comment(void);
 

@@ -278,7 +278,7 @@ void make_player_1_obj(void);
 void make_player_2_obj(void);
 void set_x_woff(OBJECT *pa8);
 OBJECT *make_player_obj(uint16,uint16,uint16,void *,void *);
-void *get_char_ani(uint16,short);
+void *get_char_ani(uint16,sint16);
 void ground_ochar(void);
 void player_normpal(void);
 void stance_setup(void);

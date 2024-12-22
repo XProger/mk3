@@ -34,17 +34,17 @@
 #define BIT_JLOK		4
 
 /* joystick mask,if change update mkcombo.s */
-#define MASK_JLEFT		0x8000
-#define MASK_JRIGHT		0x2000
-#define MASK_JDOWN		0x4000
-#define MASK_JUP		0x1000
-#define MASK_JBLOCK		0x0008
-#define MASK_JRUN		0x0004
-#define MASK_JHIP		0x0010
-#define MASK_JLOP		0x0080
-#define MASK_JHIK		0x0020
-#define MASK_JLOK		0x0040
-#define MASK_START		0x0800
+#define MASK_JLEFT		0x8000U
+#define MASK_JRIGHT		0x2000U
+#define MASK_JDOWN		0x4000U
+#define MASK_JUP		0x1000U
+#define MASK_JBLOCK		0x0008U
+#define MASK_JRUN		0x0004U
+#define MASK_JHIP		0x0010U
+#define MASK_JLOP		0x0080U
+#define MASK_JHIK		0x0020U
+#define MASK_JLOK		0x0040U
+#define MASK_START		0x0800U
 
 #define P1_BUTTON_MASK	(MASK_JBLOCK+MASK_JRUN+MASK_JHIP+MASK_JLOP+MASK_JHIK+MASK_JLOK)
 #define P2_BUTTON_MASK	(MASK_JBLOCK+MASK_JRUN+MASK_JHIP+MASK_JLOP+MASK_JHIK+MASK_JLOK)
@@ -155,16 +155,16 @@ uint16 is_stick_toward(PROCESS *ptemp);
 uint16 is_stick_away(PROCESS *);
 uint16 isa5(PROCESS *,uint16);
 short punch_strike_check(uint16 pa0);
-uint16 punch_sleep(uint16,long);
+uint16 punch_sleep(uint16 sleeptime, sint32 strkoff);
 uint32 get_last_button(void);
 uint16 strike_check(STRKTBL *,uint16);
 uint16 strike_check_box(OBJECT *obj,uint16 pa0,short pa1x,short pa1y,short pa2x,short pa2y);
-uint16 bar_reducer(uint16,uint16*);
-void ochar_xlate_damage(uint16,uint16 *);
+uint16 bar_reducer(sint16,sint16*);
+void ochar_xlate_damage(uint16,sint16 *);
 void react_xfer_him(JUMPTBL);
 uint16 elbow_check(void);
 void cbox_squeeze(XYTYPE *tl,XYTYPE *lr,short pa4,uint16 pa6);
-uint16 striker(uint16,uint16,uint16,uint16,uint16,uint16);
+uint16 striker(uint16 strkindex,uint16 anispeed,uint16 actnum,sint16 anioff,uint16 framecnt,uint16 strkoff);
 uint16 toss_check(OBJECT *,uint16);
 void toss_drone_check(OBJECT *);
 uint16 knee_check(void);

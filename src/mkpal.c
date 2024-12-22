@@ -169,7 +169,7 @@ void palset_xfer(uint16 cx,uint16 cy,uint16 *clut)
 {
 	paltrans_end->csx=cx;
 	paltrans_end->csy=cy;
-	paltrans_end->count=GET_LONG(clut)++;
+	paltrans_end->count=(sint16)GET_LONG(clut)++;
 	paltrans_end->csrc=(ADDRESS *)clut;
 
 	if ( 0 > paltrans_end->count || 256 < paltrans_end->count )

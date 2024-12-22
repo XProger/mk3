@@ -338,7 +338,7 @@ void sheeva_scorpion(void)
 	//current_proc->pa9=a_scorpion;
 	tsound(0x27);
 	get_char_ani(ANIM_TABLE2,ANIM_FT1_ANIMAL);
-	backwards_ani(5,0xffff);
+	backwards_ani(5,-1);
 	stack_jump(animality_complete);
 }
 
@@ -455,7 +455,7 @@ void sektor_bat(void)
 	animate_till_a11(q_bat_2);
 
 	takeover_him(r_bat_bite);
-	(sint32)(current_proc->pdata.p_otherproc)->pdata.p_store1=(current_proc->pa8)->oxvel.pos;
+	current_proc->pdata.p_otherproc->pdata.p_store1=(current_proc->pa8)->oxvel.pos;
 	animate_till_a11(q_bat_3);
 	process_sleep(0x40);
 
@@ -518,7 +518,7 @@ void r_bat_bite(void)
 	//ta0=COMPUTE_ADDR(&animality_anims,ochar_cutups[(current_proc->pa8)->ochar]);
 	(current_proc->pa8)->oheap=(current_proc->pdata.p_otherguy)->oheap;             // get jax heap ptr (where cutup frames are)
 	ta0=get_char_ani(ANIM_TABLE2,ANIM_OCHAR_CUTUP);         // get ptr to animation tables
-	((ADDRESS*)ta0)+=(current_proc->pa8)->ochar;                                            // move to ptr of character
+	ta0 = COMPUTE_ADDR(ta0, current_proc->pa8->ochar * 4);                                            // move to ptr of character
 	ta0=COMPUTE_ADDR(((current_proc->pa8)->oheap),GET_LONG(ta0));           // get start of animation
 
 	current_proc->pdata.p_store2=(ADDRESS)obj_free;
@@ -780,14 +780,14 @@ void swat_dino(void)
 	ground_player(current_proc->pa8);
 	//current_proc->pa9=a_swat_dino;
 	get_char_ani(ANIM_TABLE2,ANIM_FT1_ANIMAL);
-	backwards_ani(5,0xffff);
+	backwards_ani(5,-1);
 	stack_jump(animality_complete);
 }
 
 //extern void*ochar_half_bodies[];
 void bit_in_half(void)
 {
-	ADDRESS *animframe;
+	void *animframe;
 
 	shake_a11(0x6,0x6);
 	death_scream;
@@ -798,12 +798,12 @@ void bit_in_half(void)
 	//current_proc->pa9=(void*)&ochar_half_bodies[(current_proc->pa8)->ochar];
 	(current_proc->pa8)->oheap=(current_proc->pdata.p_otherguy)->oheap;             // switch to heap with art
 	get_char_ani(ANIM_TABLE2,ANIM_OCHAR_HALF);                                                                                      // get ptr to start of table
-	((ADDRESS*)current_proc->pa9)+=(current_proc->pa8)->ochar;                      // index into table
+	current_proc->pa9 += current_proc->pa8->ochar;                      // index into table
 	//current_proc->pa9=(void*)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(animframe));        // get ptr to act frame
 
-	animframe=(void*)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));
-	animframe=(ADDRESS*)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(animframe));
-	((OIMGTBL*)animframe)++;                                        // get to palette ptr
+	animframe=COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));
+	animframe=COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(animframe));
+	animframe=COMPUTE_ADDR(animframe, sizeof(OIMGTBL));                                        // get to palette ptr
 	swpal((void *)GET_LONG(animframe),current_proc->pa8);
 
 	current_proc->a10=(ADDRESS)current_proc->pa8;
@@ -852,7 +852,7 @@ void sz_polar(void)
 	ground_player(current_proc->pa8);
 	//current_proc->pa9=a_sz_polar;
 	get_char_ani(ANIM_TABLE2,ANIM_FT1_ANIMAL);
-	backwards_ani(5,0xffff);
+	backwards_ani(5,-1);
 	stack_jump(animality_complete);
 }
 
@@ -1045,7 +1045,7 @@ void jax_lion(void)
 	tsound(0x27);
 	//current_proc->pa9=a_jax_lion;
 	get_char_ani(ANIM_TABLE2,ANIM_FT1_ANIMAL);
-	backwards_ani(5,0xffff);
+	backwards_ani(5,-1);
 
 	stack_jump(animality_complete);
 }
@@ -1120,7 +1120,7 @@ void indian_wolf(void)
 	tsound(0x27);
 //      current_proc->pa9=a_indiam_wolf;
 	get_char_ani(ANIM_TABLE2,ANIM_FT1_ANIMAL);
-	backwards_ani(5,0xffff);
+	backwards_ani(5,-1);
 
 	stack_jump(animality_complete);
 }
@@ -1190,7 +1190,7 @@ PROCESS *create_fx_for_him(uint16 pa0)
 ******************************************************************************/
 void unmorph_and_exit(void)
 {
-	backwards_ani(5,0xffff);
+	backwards_ani(5,-1);
 	animality_complete();
 }
 
@@ -1210,7 +1210,7 @@ void unmorph_and_exit(void)
 //extern void *animality_anims[];
 void animal_morph(uint16 pa10)
 {
-	ADDRESS *animframe;
+	void *animframe;
 	OBJECT *obj=current_proc->pa8;
 
 	process_sleep(0x20);
@@ -1221,9 +1221,9 @@ void animal_morph(uint16 pa10)
 	(current_proc->pa8)->oheap=animality_anims;             // make sure and restore at end of animality
 #endif
 
-	animframe=(ADDRESS *)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));
-	animframe=(ADDRESS *)COMPUTE_ADDR(obj->oheap,GET_LONG(animframe));
-	((OIMGTBL *)animframe)++;                               // get ptr palette
+	animframe=COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));
+	animframe=COMPUTE_ADDR(obj->oheap,GET_LONG(animframe));
+	animframe=COMPUTE_ADDR(animframe, sizeof(OIMGTBL));                               // get ptr palette
 	player_swpal(current_proc,(void*)GET_LONG(animframe),current_proc->pa8);
 	do_next_a9_frame(current_proc->pa8);
 	process_sleep(0x10);

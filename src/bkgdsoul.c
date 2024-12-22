@@ -126,7 +126,7 @@ void soul_na_do(void)
 {
 	while (1)
 	{
-		current_proc->pa9=a_soul_na_do;
+		current_proc->pa9=(ADDRESS*)a_soul_na_do;
 		framew(4);
 	}
 }

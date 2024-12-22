@@ -217,9 +217,9 @@ void arcade_page(void)
 	obj->oypos.u.intpos=SCY(0x76);
 	center_obj_x(obj);
 	insert_object(obj,&objlst);
-	(short)current_proc->a11=obj->oxpos.u.intpos;
+	current_proc->a11=obj->oxpos.u.intpos;
 	current_proc->a10=(ADDRESS)obj;
-	(short)current_proc->a11+=2;
+	current_proc->a11+=2;
 
 	/* pick code */
 	if (randper(200)==SYSTEM_CARRY_SET)
@@ -244,8 +244,8 @@ void arcade_page(void)
 		alloc_cache((OIMGTBL *)current_proc->a1,&ultimate_anims,obj);
 		insert_object(obj,&objlst);
 		obj->oypos.u.intpos=((OBJECT *)current_proc->a10)->oypos.u.intpos+2;
-		obj->oxpos.u.intpos=(short)current_proc->a11;
-		(short)current_proc->a11+=(2+obj->osize.u.xpos);
+		obj->oxpos.u.intpos=(sint16)current_proc->a11;
+		current_proc->a11+=(2+obj->osize.u.xpos);
 	}
 
 	pds_centered(txt_end_gameover,160,SCY(0x10)+16);
@@ -274,7 +274,7 @@ void KLUGE_fadein_jsrp(uint16 pa10)
 	fadein(all_palettes);				// fade in
 
 	ptemp=CREATE(PID_FADE,skyup);
-	(uint32)ptemp->pa9=0x800;
+	ptemp->pa9=(void*)0x800;
 	ptemp->a10=irqskye;
 
 	process_sleep(1); //WIN95: PREVENT SCREEN FLASH (3) to work!!!!
@@ -316,8 +316,9 @@ void smoke_page(void)
 	OBJECT **ta3;
 	uint16 *ta5;
 	OBJECT *sym[10];
-	int cmask;
-	int pmask;
+	sint32 cmask;
+	sint32 pmask;
+    sint32 i;
 
 #if 0
 	if (f_smoke==1)
@@ -343,13 +344,13 @@ void smoke_page(void)
 	obj->oypos.u.intpos=SCY(0x76);
 	center_obj_x(obj);
 	insert_object(obj,&objlst);
-	(short)current_proc->a11=obj->oxpos.u.intpos;
+	current_proc->a11=obj->oxpos.u.intpos;
 	current_proc->a10=(ADDRESS)obj;
-	(short)current_proc->a11+=2;
+	current_proc->a11+=2;
 
 	ta3=sym;			// a3 --> 1st symbol object
 
-	(uint32)current_proc->pa9=6;
+	i = 6;
 	/* smoke 3 */
 	do
 	{
@@ -358,13 +359,13 @@ void smoke_page(void)
 		alloc_cache((OIMGTBL *)current_proc->a1,&ultimate_anims,obj);
 		insert_object(obj,&objlst);
 		obj->oypos.u.intpos=((OBJECT *)current_proc->a10)->oypos.u.intpos+2;
-		obj->oxpos.u.intpos=(short)current_proc->a11;
-		(short)current_proc->a11+=(2+obj->osize.u.xpos);
+		obj->oxpos.u.intpos=(sint16)current_proc->a11;
+		current_proc->a11+=(2+obj->osize.u.xpos);
 		*ta3=obj;			// save object here
 		ta3++;
-		(uint32)obj->oslink=0;			// symbol offset
+		obj->oslink=NULL;			// symbol offset
 	}
-	while(--((uint32)current_proc->pa9)>0 );
+	while(--i > 0);
 
 	//pds_centered(txt_end_gameover,SCX(0xc8),SCY(0x10)+16);
 
@@ -376,7 +377,7 @@ void smoke_page(void)
 	/* ultimate_scan */
 	CREATE(PID_SMOKE_TIMER,count_down_timer);
 
-	(uint32)current_proc->pdata.p_joyport=tick;
+	//(uint32)current_proc->pdata.p_joyport=tick; // TODO (smoke) looks like a bug!
 
 	c_hp[0]=c_hp[1]=0;
 	c_lp[0]=c_lp[1]=0;
@@ -589,7 +590,7 @@ void smoke_check_button(OBJECT *obj)
 		if (offset>9)
 			offset=0;
 
-		(sint32)obj->oslink=offset;
+		obj->oslink=(PROCESS*)offset;
 		*ta2=offset;					// stuff intro combo ram as well
 
 		switch (offset)		// stuff new offset into ram
@@ -627,7 +628,7 @@ void smoke_check_button(OBJECT *obj)
 		}
 
 		current_proc->a1=(ADDRESS)COMPUTE_ADDR(ultimate_anims,smoke_symbol_table[offset]);
-		swpal((void *)GET_LONG((((OIMGTBL *)current_proc->a1)+1)) ,obj);
+		swpal((void*)*(uint32*)(((OIMGTBL*)current_proc->a1)+1), obj);
 		animate(SINGLE_ANI,(OIMGTBL*)current_proc->a1,obj->oflags);
 	}
 	current_proc->a0++;
@@ -908,15 +909,15 @@ void init_and_multi_plane(uint16 pa0)
 
 void rayman(void);
 
-short ray_table[]=
+sint16 ray_table[]=
 {
-	ANIM_SK_DEATHA1,0x3b,0xffb8,
-	ANIM_SK_DEATHB1,0x38,0x2e,
-	ANIM_SK_DEATHC1,0xff8c,0xffb6,
-	ANIM_SK_DEATHD1,0xff5e,0x5b,
-	ANIM_SK_DEATHE1,0xff60,0x10,
-	ANIM_SK_DEATHF1,0x34,0x7b,
-	ANIM_SK_DEATHG1,0xfff9,0xffba
+	ANIM_SK_DEATHA1, (sint16)0x3b,   (sint16)0xffb8,
+	ANIM_SK_DEATHB1, (sint16)0x38,   (sint16)0x2e,
+	ANIM_SK_DEATHC1, (sint16)0xff8c, (sint16)0xffb6,
+	ANIM_SK_DEATHD1, (sint16)0xff5e, (sint16)0x5b,
+	ANIM_SK_DEATHE1, (sint16)0xff60, (sint16)0x10,
+	ANIM_SK_DEATHF1, (sint16)0x34,   (sint16)0x7b,
+	ANIM_SK_DEATHG1, (sint16)0xfff9, (sint16)0xffba
 };
 void shao_kahn_dying2(void)
 {
@@ -951,7 +952,7 @@ void rayman(void)
 	OBJECT *oa11=current_proc->pa8;
 	uint16 aninum=current_proc->a11;
 	void *animframe;
-	short *tbl;
+	sint16 *tbl;
 
 	tbl=ray_table+(aninum<<1)+aninum;
 	/* get frame */
@@ -1016,8 +1017,8 @@ void sk_ray1(void)
 
 	ptemp=CREATE(PID_BANI,sk_ray_setup);
 	ptemp->a11=ANIM_SK_DEATHA1;
-	(short)(ptemp->pdata.p_store1)=0;	//0x3a;
-	(short)(ptemp->pdata.p_store2)=0;	//(short)0xffb2;
+	ptemp->pdata.p_store1=0;	//0x3a;
+	ptemp->pdata.p_store2=0;	//(sint16)0xffb2;
 
 	return;
 }
@@ -1028,8 +1029,8 @@ void sk_ray2(void)
 
 	ptemp=CREATE(PID_BANI,sk_ray_setup);
 	ptemp->a11=ANIM_SK_DEATHE1;
-	(short)(ptemp->pdata.p_store1)=0;	//0x3a;
-	(short)(ptemp->pdata.p_store2)=0;	//(short)0xffb2;
+	ptemp->pdata.p_store1=0;	//0x3a;
+	ptemp->pdata.p_store2=0;	//(sint16)0xffb2;
 
 	return;
 
@@ -1041,13 +1042,13 @@ void sk_ray3(void)
 
 	ptemp=CREATE(PID_BANI,sk_ray_setup);
 	ptemp->a11=ANIM_SK_DEATHC1;
-	(short)(ptemp->pdata.p_store1)=0;	//0x3a;
-	(short)(ptemp->pdata.p_store2)=0;	//(short)0xffb2;
+	ptemp->pdata.p_store1=0;	//0x3a;
+	ptemp->pdata.p_store2=0;	//(sint16)0xffb2;
 
 	ptemp=CREATE(PID_BANI,sk_ray_setup);
 	ptemp->a11=ANIM_SK_DEATHD1;
-	(short)(ptemp->pdata.p_store1)=0;	//0x3a;
-	(short)(ptemp->pdata.p_store2)=0;	//(short)0xffb2;
+	ptemp->pdata.p_store1=0;	//0x3a;
+	ptemp->pdata.p_store2=0;	//(sint16)0xffb2;
 
 	return;
 }
@@ -1069,7 +1070,7 @@ void sk_ray_setup(void)
 	alloc_cache((OIMGTBL *)animframe,oa11->oheap,obj);
 	obj->ozval=20+FRONT_Z;
 	lineup_1pwm(obj,oa11);
-	multi_adjust_xy(obj,(short)current_proc->pdata.p_store1,(short)current_proc->pdata.p_store2);
+	multi_adjust_xy(obj,(sint16)current_proc->pdata.p_store1,(sint16)current_proc->pdata.p_store2);
 	insert_object(obj,&objlst);
 
 	/* setup animation ptr */
@@ -1084,7 +1085,7 @@ void sk_ray_setup(void)
 extern char *end_winner_text[];
 void victory_message(void)
 {
-	(char *)current_proc->a0=get_winner_text();
+	current_proc->a0=(ADDRESS)get_winner_text();
 	current_proc->pdata.p_store1=0x19;
 	winner_msg_rise();
 	process_sleep(0xa0);
@@ -1183,7 +1184,7 @@ extern void *cast_table[];
 void mk3_cast_o_characters(void)
 {
 	void *ta11;
-	uint16 ta11_p1,ta11_p2;
+	uint16 ta11_p1,ta11_p2 = 0;
 	OBJECT *obj1=NULL,*obj2=NULL;
 	PROCESS *p1,*p2;
 
@@ -1208,13 +1209,13 @@ void mk3_cast_o_characters(void)
 		/* coc3, print text of character names */
 		while (GET_LONG(ta11)!=0)
 		{
-			(ADDRESS)current_proc->pa8=GET_LONG(ta11)++;		// get txt
-			(uint16)current_proc->a0=GET_WORD(ta11)++;			// get x pos
-			(uint16)current_proc->a1=GET_WORD(ta11)++;			// get y pos
-			pds_centered((char*)current_proc->pa8,(short)current_proc->a0,(short)current_proc->a1);
+			current_proc->pa8=(OBJECT*)(GET_LONG(ta11)++);		// get txt
+			current_proc->a0=GET_WORD(ta11)++;			// get x pos
+			current_proc->a1=GET_WORD(ta11)++;			// get y pos
+			pds_centered((char*)current_proc->pa8,(sint16)current_proc->a0,(sint16)current_proc->a1);
 		}
 
-		((ADDRESS *)ta11)++;				// skip zero termination entry
+        ta11 = COMPUTE_ADDR(ta11, 4);				// skip zero termination entry
 
 		/* coc7, get dudes out here */
 		p1_char=GET_WORD(ta11)++;
@@ -1231,7 +1232,7 @@ void mk3_cast_o_characters(void)
 
 		if (GET_WORD(ta11)==0xffff)
 		{
-			GET_LONG(ta11)++;				// dummy entry skip
+            ta11 = COMPUTE_ADDR(ta11, 4);   // dummy entry skip
 		}
 		else
 		{
@@ -1310,7 +1311,7 @@ void take_a_bow(void)
 	obj->oxpos.u.intpos=worldtlx.u.intpos+(uint16)current_proc->a11;
 
 	get_char_ani(ANIM_TABLE1,ANIM_JUMPUP);
-	((ADDRESS *)current_proc->pa9)++;
+    current_proc->pa9++;
 	do_next_a9_frame(obj);
 
 	obj->ograv.pos=0;
@@ -1360,12 +1361,12 @@ void run_away(void)
 	/* tab3 */
 	if (obj->oxpos.u.intpos>=(worldtlx.u.intpos+SCRRGT/2))
 	{
-		(sint32)current_proc->a11=SCX(0x80000);
+		current_proc->a11=SCX(0x80000);
 		flip_multi(obj);
 	}
 	else
 	{
-		(sint32)current_proc->a11=-SCX(0x80000);
+		current_proc->a11=-SCX(0x80000);
 	}
 
 	/* rleft, exit stage right or left */
@@ -1706,11 +1707,11 @@ void mk3_design_team(DTEAM *dptr)
 			/* cool face fadein */
 			ptemp=CREATE(PID_FADE,fadeproc);
 			pal=dptr->t1;
-			((OIMGTBL *)pal)++;
+            pal = (uint16*)COMPUTE_ADDR(pal, sizeof(OIMGTBL));
 			pal=(uint16 *)GET_LONG(pal);
-			(uint16 *)ptemp->a11=team_fade_in;
-			(uint32)ptemp->pa9=findpal(pal);
-			(uint16 *)ptemp->pa8=pal;              // palette local
+			ptemp->a11=(ADDRESS)team_fade_in;
+			ptemp->pa9=(void*)findpal(pal);
+			ptemp->pa8=(OBJECT*)pal;              // palette local
 
 			dptr++;
 		};

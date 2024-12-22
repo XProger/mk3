@@ -33,53 +33,53 @@ uint16 b4;						// reg b4
 void stuff_a6a7(void)
 {
 
-	if (((short)current_proc->a5 > SCREEN_DISTANCE))
+	if (((sint16)current_proc->a5 > SCREEN_DISTANCE))
 	{
-		(short)current_proc->a5 -=SCREEN_DISTANCE;			// amount we need to adjust
+		current_proc->a5 -=SCREEN_DISTANCE;			// amount we need to adjust
 
 		if (p2_obj->oxpos.pos >= p1_obj->oxpos.pos)
 		{
 			/* stuff5 */
 			/* layouts is: p1 - p2 */
 			if ((sint32)current_proc->a7>0)
-				(sint32)current_proc->a7=0;		// p2 on right --> can't move right
+				current_proc->a7=0;		// p2 on right --> can't move right
 
 			if ((sint32)current_proc->a6<0)
-				(sint32)current_proc->a6=0;		// p1 on left --> can't move left
+				current_proc->a6=0;		// p1 on left --> can't move left
 
 			/* stuff7, if too far apart --> adjust */
-			if ((short)current_proc->a5>3)
+			if ((sint16)current_proc->a5>3)
 			{
-				(short)current_proc->a5=((short)(current_proc->a5)>>1);		// take 1/2 error
+				current_proc->a5=((sint16)(current_proc->a5)>>1);		// take 1/2 error
 
 				/* stuf9 */
 
 				/* adjust p2 pos */
-				p2_obj->oxpos.u.intpos +=(-((short)current_proc->a5));
+				p2_obj->oxpos.u.intpos +=(-((sint16)current_proc->a5));
 
 				/* adjust p1 pos */
-				p1_obj->oxpos.u.intpos +=((short)current_proc->a5);
+				p1_obj->oxpos.u.intpos +=((sint16)current_proc->a5);
 			}
 		}
 		else
 		{
 			/* layouts is: p2 - p1 */
 			if ((sint32)current_proc->a7<0)
-				(sint32)current_proc->a7=0;		// p2 on left --> can't move left
+				current_proc->a7=0;		// p2 on left --> can't move left
 
 			if ((sint32)current_proc->a6>0)
-				(sint32)current_proc->a6=0;		// p1 on right --> can't move right
+				current_proc->a6=0;		// p1 on right --> can't move right
 
 			/* stuff8 */
-			if ((short)current_proc->a5>3)
+			if ((sint16)current_proc->a5>3)
 			{
-				(short)current_proc->a5=-((short)(current_proc->a5)>>1);		// take 1/2 error
+				current_proc->a5=-((sint16)(current_proc->a5)>>1);		// take 1/2 error
 
 				/* adjust p2 pos */
-				p2_obj->oxpos.u.intpos +=(-((short)current_proc->a5));
+				p2_obj->oxpos.u.intpos +=(-((sint16)current_proc->a5));
 
 				/* adjust p1 pos */
-				p1_obj->oxpos.u.intpos +=((short)current_proc->a5);
+				p1_obj->oxpos.u.intpos +=((sint16)current_proc->a5);
 
 			}
 		}
@@ -121,18 +121,18 @@ REPELL:
 
 		/* rep1 */
 		get_player_hilo(p1_obj);
-		(short)current_proc->a4=(short)current_proc->a6;
-		(short)current_proc->a5=(short)current_proc->a7-GRACE_PIXELS;			// a4 = high pt : a5 = low point
+		current_proc->a4 = current_proc->a6;
+		current_proc->a5 = current_proc->a7-GRACE_PIXELS;			// a4 = high pt : a5 = low point
 
 		get_player_hilo(p2_obj);
-		(short)current_proc->a7=(short)current_proc->a7-GRACE_PIXELS;			// a6 = high pt : a7 = low point
+		current_proc->a7 -= GRACE_PIXELS;			// a6 = high pt : a7 = low point
 
-		if ((short)current_proc->a5 < (short)current_proc->a6 || (short)current_proc->a7 < (short)current_proc->a4)
+		if ((sint16)current_proc->a5 < (sint16)current_proc->a6 || (sint16)current_proc->a7 < (sint16)current_proc->a4)
 		{
 			 /* player_above_player */
 			 get_player_anis();
-			 (sint32)current_proc->a6=p1_xvel.pos;
-			 (sint32)current_proc->a7=p2_xvel.pos;
+			 current_proc->a6=p1_xvel.pos;
+			 current_proc->a7=p2_xvel.pos;
 			 stuff_a6a7();
 		}
 		else
@@ -142,7 +142,7 @@ REPELL:
 			if (b4==0)
 			{
 				/* super close check --> repell now if 1 and repell is not disabled */
-				if ((short)current_proc->a5 < (REPELL_DISTANCE-3))
+				if ((sint16)current_proc->a5 < (REPELL_DISTANCE-3))
 				{
 					/* repell_now */
 					if (b4!=0)					// redundant, but
@@ -150,14 +150,14 @@ REPELL:
 
 					if (p2_obj->oxpos.u.intpos >= p1_obj->oxpos.u.intpos)
 					{
-						(sint32)current_proc->a7=0x30000;
-						(sint32)current_proc->a6=-0x30000;		// p1 on left
+						current_proc->a7=0x30000;
+						current_proc->a6=-0x30000;		// p1 on left
 						stuff_a6a7();
 					}
 					else
 					{
-						(sint32)current_proc->a7=-0x30000;
-						(sint32)current_proc->a6=0x30000;			// p2 on left
+						current_proc->a7=-0x30000;
+						current_proc->a6=0x30000;			// p2 on left
 						stuff_a6a7();
 					}
 
@@ -166,7 +166,7 @@ REPELL:
 			}
 
 			/* rep2, process player 1 velocity, if far apart or repell disabled or no movement */
-			if ((((sint32)current_proc->a6=p1_xvel.pos) != 0) && ((short)current_proc->a5 < REPELL_DISTANCE) && (b4 == 0))
+			if (((current_proc->a6=p1_xvel.pos) != 0) && ((sint16)current_proc->a5 < REPELL_DISTANCE) && (b4 == 0))
 			{
 				if ((sint32)current_proc->a6 >=0)
 				{
@@ -176,7 +176,7 @@ REPELL:
 						if (p2_xvel.pos>=0)
 						{
 							/* REP5 insert */
-							(sint32)current_proc->a7=(sint32)current_proc->a6=(sint32)(current_proc->a6)>>1;	//	push at half speed)
+							current_proc->a7 = current_proc->a6 = (sint32)(current_proc->a6)>>1;	//	push at half speed)
 							stuff_a6a7();
 							goto REPELL;
 						}
@@ -202,7 +202,7 @@ REPELL:
 						else
 						{
 							/* REP5 insert */
-							(sint32)current_proc->a7=(sint32)current_proc->a6=(sint32)(current_proc->a6)>>1;	//	push at half speed)
+							current_proc->a7 = current_proc->a6 = (sint32)(current_proc->a6)>>1;	//	push at half speed)
 							stuff_a6a7();
 							goto REPELL;
 						}
@@ -212,7 +212,7 @@ REPELL:
 
 
 			/* rep6, process player 2 velocity, if far apart or repell disabled or no movement */
-			if ((((sint32)current_proc->a7=p2_xvel.pos)!=0) && ((short)current_proc->a5<REPELL_DISTANCE) && (b4==0))
+			if (((current_proc->a7=p2_xvel.pos)!=0) && ((sint16)current_proc->a5<REPELL_DISTANCE) && (b4==0))
 			{
 				if ((sint32)current_proc->a7 >= 0)
 				{
@@ -228,7 +228,7 @@ REPELL:
 						else
 						{
 							/* REP8 insert */
-							(sint32)current_proc->a7=(sint32)current_proc->a6=(sint32)(current_proc->a7)>>1;	//	push at half speed)
+							current_proc->a7 = current_proc->a6 = (sint32)(current_proc->a7)>>1;	//	push at half speed)
 							stuff_a6a7();
 							goto REPELL;
 						}
@@ -248,7 +248,7 @@ REPELL:
 						else
 						{
 							/* REP8 insert */
-							(sint32)current_proc->a7=(sint32)current_proc->a6=(sint32)(current_proc->a7)>>1;	//	push at half speed)
+							current_proc->a7 = current_proc->a6 = (sint32)(current_proc->a7)>>1;	//	push at half speed)
 							stuff_a6a7();
 							goto REPELL;
 						}
@@ -279,10 +279,10 @@ REPELL:
 ******************************************************************************/
 void get_player_hilo(OBJECT *obj)
 {
-	int lowest=-0xfffff;
-	int highest=0x7fffffff;
+	sint32 lowest=-0xfffff;
+	sint32 highest=0x7fffffff;
 	P_RAM *pramptr;
-	short ypos;
+	sint16 ypos;
 
 
 	pramptr=(P_RAM *)obj->oimg;
@@ -303,8 +303,8 @@ void get_player_hilo(OBJECT *obj)
 #endif
 	}
 
-	(int)current_proc->a6=highest;
-	(int)current_proc->a7=lowest;
+	current_proc->a6=highest;
+	current_proc->a7=lowest;
 
 	return;
 }
@@ -328,8 +328,6 @@ void get_player_hilo(OBJECT *obj)
 ******************************************************************************/
 void get_player_anis(void)
 {
-	(short)current_proc->a4=abs(p1_obj->oypos.u.intpos-p2_obj->oypos.u.intpos);		// y distance
-
-	(short)current_proc->a5=abs(p1_obj->oxpos.u.intpos-p2_obj->oxpos.u.intpos);		// x distance
-
+	current_proc->a4=abs(p1_obj->oypos.u.intpos-p2_obj->oypos.u.intpos);		// y distance
+	current_proc->a5=abs(p1_obj->oxpos.u.intpos-p2_obj->oxpos.u.intpos);		// x distance
 }

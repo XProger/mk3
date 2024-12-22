@@ -431,7 +431,7 @@ void setup_text_fonts(void)
 	frame.x=FONT_15_BASE_X;
 	frame.y=FONT_15_BASE_Y;
 	texture_level_load(LVL_FONTS,SYNC_LOAD);
-	LOADIMAGE(&frame,(ADDRESS *)p2_heap);
+	LoadImage(&frame,(uint32*)p2_heap);
 	font_lists[0].f_tpage=font_lists[1].f_tpage=font_lists[2].f_tpage=GetTPage(TEXTURE_MODE,TRANS_RATE,FONT_15_BASE_X,FONT_15_BASE_Y);
 	DrawSync(0);
 	return;
@@ -551,7 +551,7 @@ void printf_s1(char *msg,char *parm1)
 hString mk_printf(char *cptr)
 {
 	memcpy(fnt_buffer,cptr,strlen(cptr)+1);
-	((char *)current_proc->pa8)=fnt_buffer;
+	current_proc->pa8 = (OBJECT*)fnt_buffer;
     return(stringer());
 }
 
@@ -584,12 +584,13 @@ hString stringer(void)
 {
 static uint16 stringid = 0;
 
-	uint32 str_flags;
-	short b2;				// emul b2 register
+	uint32 str_flags = 0;
+	sint16 b2 = 0;				// emul b2 register
 	XYTYPE initpos;		// a3
 	char cur_char;
 	FNTTPAGE *fptr;
 	OBJECT *obj,*tobj;			// current object
+    char *str;
 
 
 	if(++stringid == 0) // generate pseudo handle for string of letter objects
@@ -623,7 +624,7 @@ static uint16 stringid = 0;
 	}
 
 	string_underline=0;			// clear shadowing and underling flag
-	(char *)current_proc->pa8=fnt_buffer;			// set to start of string to display
+	str = fnt_buffer;			// set to start of string to display
 
 	string_shadow=(str_flags & STR_SHADOW) ? 1:0;
 
@@ -636,26 +637,26 @@ static uint16 stringid = 0;
 	justify(str_flags & STR_JUSTIFY);
 
 	/* stringr2 */
-	while (((short)*((char *)current_proc->pa8))!=0)
+	while (*str)
 	{
-		cur_char=*((char *)current_proc->pa8);
-		((char *)(current_proc->pa8))++;					// next char
+		cur_char=*str;
+		str++;					// next char
 		b0=0;					// not a space, yet
 
 		if (cur_char<' ')
 		{
 			/* control character */
-			switch ((short)cur_char)
+			switch ((sint16)cur_char)
 			{
 				case NEW_XY:
-					fnt_state.fnt_posx=(short)(*((char *)(current_proc->pa8)));
-					((char *)(current_proc->pa8))++;					// next char
-					fnt_state.fnt_posy=(short)(*((char *)(current_proc->pa8)));
-					((char *)(current_proc->pa8))++;					// next char
+					fnt_state.fnt_posx=(sint16)(*str);
+					str++;					// next char
+					fnt_state.fnt_posy=(sint16)(*str);
+					str++;					// next char
 					break;
 				case NEW_SPACING:
-					fnt_state.fnt_spacing=(uint16)(*((char *)(current_proc->pa8)));
-					((char *)(current_proc->pa8))++;					// next char
+					fnt_state.fnt_spacing=(uint16)(*str);
+					str++;					// next char
 					break;
 				case ASCII_CR:
 					fnt_state.fnt_posx=initpos.u.xpos;			// get back to where we started
@@ -665,10 +666,10 @@ static uint16 stringid = 0;
 					justify(str_flags & STR_JUSTIFY);
 					break;
 				case ADD_DYDX:
-					fnt_state.fnt_posx+=((short)(*((char *)(current_proc->pa8))));		// add delta x
-					((char *)(current_proc->pa8))++;					// next char
-					fnt_state.fnt_posy+=((short)(*((char *)(current_proc->pa8))));			// add delta y
-					((char *)(current_proc->pa8))++;					// next char
+					fnt_state.fnt_posx+=((sint16)(*str));		// add delta x
+					str++;					// next char
+					fnt_state.fnt_posy+=((sint16)(*str));			// add delta y
+					str++;					// next char
 					break;
 			}
 		}

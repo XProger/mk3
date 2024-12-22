@@ -221,7 +221,7 @@ extern JUMPTBL reaction_tables[];
 
 /* stumble back routine, set a0 to correct vel */
 #define stumble_back { \
-			((sint32)current_proc->a0=SCX(0x30000));	\
+			(current_proc->a0=SCX(0x30000));	\
 			stumble_back_vel(); \
 			}
 

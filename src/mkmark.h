@@ -26,8 +26,8 @@ typedef struct pathptr
 
 typedef struct baitpos
 {
-	short b_xpos;
-	short b_ypos;
+	sint16 b_xpos;
+	sint16 b_ypos;
 	OIMGTBL *b_frame;
 } BAITPOS;
 
@@ -37,7 +37,7 @@ typedef struct baitpos
 /*
  *	RAM
  */
-__EXTERN__ uint16 player_1_ships;
+__EXTERN__ sint16 player_1_ships;
 __EXTERN__ OBJECT *player_1_ship;
 __EXTERN__ OBJECT *player_1_missile;
 __EXTERN__ OBJECT *player_1_missile2;
@@ -45,7 +45,7 @@ __EXTERN__ OBJECT *player_1_missile3;
 __EXTERN__ OBJECT *player_1_missile4;
 __EXTERN__ uint16 player_1_bstate;
 
-__EXTERN__ uint16 player_2_ships;
+__EXTERN__ sint16 player_2_ships;
 __EXTERN__ OBJECT *player_2_ship;
 __EXTERN__ OBJECT *player_2_missile;
 __EXTERN__ OBJECT *player_2_missile2;

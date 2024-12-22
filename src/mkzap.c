@@ -134,7 +134,7 @@ void motaro_zap_proc(void)
 	OBJECT *obj=current_proc->pa8;
 
 	set_proj_vel(obj,SCX(0xa0000),3);
-	(FUNC)current_proc->a6=mot_zap_call;
+	current_proc->a6=(ADDRESS)mot_zap_call;
 	projectile_flight_call(obj,0x3);
 
 	make_lineup_explode(obj,SCX(0),SCY(0));
@@ -252,7 +252,7 @@ kludge_obj = 0;
 	dead_projectile(current_proc);
 
 	stop_a8(obj);
-	(ADDRESS)pa0=current_proc->pdata.p_store5;		// dude who threw spear
+	pa0=(PROCESS*)current_proc->pdata.p_store5;		// dude who threw spear
 
 	if (pa0->p_comp_flag!=PC_WAIT_SPEAR2 && pa0->p_comp_flag!=PC_WAIT_SPEAR)
 	{
@@ -370,16 +370,16 @@ void lineup_rope_with_him(void)
 
 #if 1
 	/* clip rope */
-	(short)current_proc->a0=abs(250-get_x_dist);
+	current_proc->a0=abs(250-get_x_dist);
 
 	//if ((((OBJECT *)current_proc->a10)->oflags & M_FLIPH)==0)
-	//	(short)current_proc->a0=-(short)current_proc->a0;
+	//	(sint16)current_proc->a0=-(sint16)current_proc->a0;
 
-	((OBJECT *)current_proc->a10)->header.t_xoffset=current_proc->pdata.p_store8+(short)current_proc->a0;
-	((OBJECT *)current_proc->a10)->header.t_width=(250-(short)current_proc->a0);
+	((OBJECT *)current_proc->a10)->header.t_xoffset=current_proc->pdata.p_store8+(sint16)current_proc->a0;
+	((OBJECT *)current_proc->a10)->header.t_width=(250-(sint16)current_proc->a0);
 
 	if ((((OBJECT *)current_proc->a10)->oflags & M_FLIPH)==0)
-		((OBJECT *)current_proc->a10)->oxpos.u.intpos+=(short)current_proc->a0;
+		((OBJECT *)current_proc->a10)->oxpos.u.intpos+=(sint16)current_proc->a0;
 #endif
 	return;
 }
@@ -457,7 +457,7 @@ void do_proj_sk_zap(void)
 	ochar_sound(1);
 
 	get_char_ani(ANIM_TABLE1,ANIM_SK_PROJECT);
-	(OBJECT *)current_proc->a10=get_proj_obj_m(current_proc->pa8);
+	current_proc->a10=(ADDRESS)get_proj_obj_m(current_proc->pa8);
 	insert_object((OBJECT *)current_proc->a10,&objlst);
 	adjust_xy_a5((OBJECT *)current_proc->a10,-SCX(0x14),-SCY(0x6));
 
@@ -479,10 +479,10 @@ void sk_zap_proc(void)
 
 	set_proj_vel(obj,SCX(0xa0000),3);
 	projectile_flight(current_proc,obj,4);
-	(short)current_proc->a7=obj->oxpos.u.intpos;
+	current_proc->a7=obj->oxpos.u.intpos;
 	multi_adjust_xy(obj,SCX(0x60),SCY(0));
-	(short)current_proc->a10=obj->oxpos.u.intpos;
-	obj->oxpos.u.intpos=(short)current_proc->a7;
+	current_proc->a10=obj->oxpos.u.intpos;
+	obj->oxpos.u.intpos=(sint16)current_proc->a7;
 
 	current_proc->a11=obj->oypos.u.intpos+SCY(0x40);
 	create_fx(FX_DAVE_EXPLODE);
@@ -516,13 +516,14 @@ void do_proj_tusk_floor(void)
 	process_sleep(8);
 
 	ta9=current_proc->pa9;
-	(OBJECT *)current_proc->a10=ta10=current_proc->pdata.p_slave;
+    ta10 = current_proc->pdata.p_slave;
+    current_proc->a10 = (ADDRESS)ta10;
 	current_proc->pdata.p_slave=NULL;
 	get_char_ani(ANIM_TABLE2,ANIM_TUSK_BLADE);
 	get_proj_obj_m(current_proc->pa8);
 	create_proj_proc(blade_proc);
 	current_proc->pa9=ta9;
-	(OBJECT *)current_proc->a10=ta10;
+	current_proc->a10=(ADDRESS)ta10;
 	current_proc->pdata.p_slave=ta10;
 
 	process_sleep(0x18);
@@ -600,7 +601,7 @@ void saw_strike_check(void)
 	}
 	while(q_is_he_reacting()==SYSTEM_CARRY_SET);
 
-	set_proj_vel(obj,SCX(0x100000),-1);
+	set_proj_vel(obj,SCX(0x100000),0xFFFF);
 	/* sawh3 */
 	do
 	{
@@ -690,7 +691,7 @@ void lia_forward_proc(void)
 	shake_a11(0x4,0x8);
 	stop_a8(obj);
 	find_ani_part2(ANIM_ROCKET);
-	((ADDRESS *)current_proc->pa9)+=3;
+	current_proc->pa9 += 3;
 	mframew(2);
 	delete_proj_and_die(obj);
 }
@@ -763,7 +764,7 @@ void ice_collision_check(short pa0x,short pa0y,short pa1x,short pa1y)
 void sz_zap_proc(void)
 {
 	init_anirate(4);
-	set_proj_vel(current_proc->pa8,SCX(0xa0000),-1);
+	set_proj_vel(current_proc->pa8,SCX(0xa0000),0xFFFF);
 	projectile_flight(current_proc,current_proc->pa8,0x13);
 	stack_jump(sz_zap_hit);
 }
@@ -868,8 +869,8 @@ void bomb3(FUNC pa11)
 	{
 		ta9=current_proc->pa9;
 		get_char_ani(ANIM_TABLE2,ANIM_ROBO_BOMB);
-		current_proc->a11=(ADDRESS)current_proc->pa9;
-		(OBJECT *)current_proc->a10=get_proj_obj_m(obj);
+		current_proc->a11 = (ADDRESS)current_proc->pa9;
+		current_proc->a10 = (ADDRESS)get_proj_obj_m(obj);
 		insert_object((OBJECT *)current_proc->a10,&objlst);
 		current_proc->pa9=ta9;
 
@@ -1111,7 +1112,7 @@ void sg_zap_proc(void)
 
 	get_char_ani(ANIM_TABLE2,ANIM_SG_SMEXPLODE);
 	ta5=(void *)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));
-	((OIMGTBL *)ta5)++;
+    ta5 = COMPUTE_ADDR(ta5, sizeof(OIMGTBL));
 	swpal((void *)GET_LONG(ta5),obj);
 
 	current_proc->pdata.p_action=ACT_SG_ZAP;
@@ -1150,7 +1151,7 @@ void sg_trail_spawn(void)
 	{
 		current_proc->pdata.p_store2=4;
 		ptemp=CREATE(PID_POOF,sg_zap_trail);
-		(void *)ptemp->a10=heap;
+		ptemp->a10 = (ADDRESS)heap;
 	}
 
 	return;
@@ -1174,7 +1175,7 @@ void sg_zap_trail(void)
 	OBJECT *obj=current_proc->pa8;
 	void *heap;
 
-	(ADDRESS)heap=current_proc->a10;
+	heap=(void*)current_proc->a10;
 	current_proc->a11=(ADDRESS)obj;
 	gso_dmawnz(obj,(ADDRESS)COMPUTE_ADDR(heap,GET_LONG(current_proc->pa9)),heap,0);
 	alloc_cache((OIMGTBL *)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9)),obj->oheap,obj);
@@ -1516,7 +1517,7 @@ void rocket1_proc(void)
 
 	current_proc->pdata.p_store3=0;		// puff counter
 
-	(FUNC)current_proc->a6=rocket1_flight_call;
+	current_proc->a6 = (ADDRESS)rocket1_flight_call;
 	projectile_flight_call(obj,0x12);
 
 	rocket_explode_fx(obj);
@@ -1599,8 +1600,8 @@ void rocket2_proc(void)
 	alloc_cache((void *)target,objtarget->oheap,objtarget);
 	insert_object(objtarget,&objlst);
 	current_proc->pdata.p_store5=5;							// ani speed
-	((OBJECT *)current_proc->pdata.p_store6)=objtarget;		// target obj
-	((void *)current_proc->pdata.p_store7)=current_proc->pa9;		// target ani
+	current_proc->pdata.p_store6 = (ADDRESS)objtarget;		// target obj
+	current_proc->pdata.p_store7 = (ADDRESS)current_proc->pa9;		// target ani
 	a8_front_plus_1(objtarget);					// target in front
 	current_proc->pa8=obj;
 	current_proc->pa9=ta9;
@@ -1635,9 +1636,9 @@ void rocket2_proc(void)
 
 RROCKET rocket_routines[] =
 {
-	{rr_nothing,SCY(0x3333),0x08},
-	{rr_up,SCY(0xa000),0x10},
-	{rocket_hunt,SCY(0x3333),0x3333}
+	{rr_nothing,  (sint16)SCY(0x3333), 0x08},
+	{rr_up,       (sint16)SCY(0xa000), 0x10},
+	{rocket_hunt, (sint16)SCY(0x3333), 0x3333}
 };
 
 /******************************************************************************
@@ -1721,7 +1722,7 @@ void update_target(void)
 	OBJECT *ta8;
 	void *ta9;
 
-	(OBJECT *)current_proc->a10=current_proc->pdata.p_otherguy;
+	current_proc->a10 = (ADDRESS)current_proc->pdata.p_otherguy;
 	ta8=current_proc->pa8;
 	ta9=current_proc->pa9;
 
@@ -1951,8 +1952,8 @@ uint16 point_rocket(OBJECT *obj)
 	if ((obj->oflags & M_FLIPH)!=flags)	// are we faciong correct direction
 		flip_multi(obj);			// no reverse
 
-	(sint32)current_proc->a0=abs(obj->oxvel.pos);	// grab current vel
-	(sint32)current_proc->a1=abs(obj->oyvel.pos);
+	current_proc->a0=abs(obj->oxvel.pos);	// grab current vel
+	current_proc->a1=abs(obj->oyvel.pos);
 
 	/* 12 o'clock ??? */
 	current_proc->a5=0;
@@ -1982,16 +1983,16 @@ uint16 point_rocket(OBJECT *obj)
 		current_proc->a5+=4;			// zero || neg y --> point at 3 oclock
 
 	/* point_up */
-	(void *)temp=current_proc->pa9;
+	temp=(sint32)current_proc->pa9;
 	get_char_ani(ANIM_TABLE1,ANIM_ROCKET);
 
 	find_part_a14(current_proc->a5+1);
 	current_proc->a7=(ADDRESS)current_proc->pa9;
-	current_proc->pa9=(void *)temp;
+	current_proc->pa9=(ADDRESS*)temp;
 
 	if (current_proc->a7!=current_proc->a10)
 	{
-		(ADDRESS)current_proc->pa9=current_proc->a7;
+		current_proc->pa9=(ADDRESS*)current_proc->a7;
 		current_proc->a10=current_proc->a7;
 	}
 
@@ -2076,7 +2077,7 @@ void net_proc(void)
 	stop_a8(obj);
 	find_ani2_part2(ANIM_ROBO_NET);
 	init_anirate(4);
-	(OBJECT *)current_proc->a10=current_proc->pdata.p_otherguy;
+	current_proc->a10 = (ADDRESS)current_proc->pdata.p_otherguy;
 
 	/* netgrab3 */
 	do
@@ -2386,7 +2387,7 @@ void lk_prezap_hit(void)
 	OBJECT *ta8;
 
 	ta8=current_proc->pa8;
-	(ADDRESS)current_proc->pa8=current_proc->a10;
+	current_proc->pa8 = (OBJECT*)current_proc->a10;
 	make_dragon_explode();
 	current_proc->pa8=ta8;
 	delete_slave();
@@ -2509,10 +2510,10 @@ void stz1(uint16 pa1,uint16 pa11)
 	process_sleep(8);
 
 	get_char_ani(ANIM_TABLE1,ANIM_ZAP);
-	((ADDRESS *)current_proc->pa9)++;
+	current_proc->pa9++;
 	do_next_a9_frame(obj);
 	process_sleep(4);
-	((ADDRESS *)current_proc->pa9)-=2;
+	current_proc->pa9 -= 2;
 	do_next_a9_frame(obj);
 	process_sleep(4);
 
@@ -2536,7 +2537,7 @@ void st_zap_jsrp(uint16 pa10)
 {
 	local_ochar_sound(3);
 	get_char_ani(ANIM_TABLE1,ANIM_ZAP);
-	((ADDRESS *)current_proc->pa9)+=pa10;
+	current_proc->pa9 += pa10;
 	mframew(3);
 	create_proj_proc(skull_proc);
 	return;
@@ -2661,13 +2662,13 @@ void master_summon_proc(void)
 
 	if (is_he_right(current_proc)==SYSTEM_CARRY_SET)
 	{
-		(sint32)current_proc->a11=SCRRGT-SCX(0x70)+obj->oxpos.u.intpos;
-		(sint32)current_proc->a10=-SCX(0x60);
+		current_proc->a11=SCRRGT-SCX(0x70)+obj->oxpos.u.intpos;
+		current_proc->a10=-SCX(0x60);
 	}
 	else
 	{
-		(sint32)current_proc->a11=-(SCRRGT-SCX(0x70))+(obj->oxpos.u.intpos);
-		(sint32)current_proc->a10=SCX(0x60);
+		current_proc->a11=-(SCRRGT-SCX(0x70))+(obj->oxpos.u.intpos);
+		current_proc->a10=SCX(0x60);
 	}
 
 	summon_spawn();
@@ -2696,7 +2697,7 @@ void summon_spawn(void)
 	ptemp=CREATE(PID_SUMMON,summon_proc);
 	stuff_others_a0(ptemp);
 	process_sleep(0x12);
-	(sint32)current_proc->a11+=(sint32)current_proc->a10;
+	current_proc->a11 += current_proc->a10;
 	return;
 }
 
@@ -2723,7 +2724,7 @@ void summon_proc(void)
 	current_proc->a11=(ADDRESS)current_proc->pa9;
 	get_proj_obj_m(current_proc->pa8);
 	current_proc->a11=ta11;
-	((OBJECT *)current_proc->a10)->oxpos.u.intpos=(short)ta11;
+	((OBJECT *)current_proc->a10)->oxpos.u.intpos=(sint16)ta11;
 
 	((OBJECT *)current_proc->a10)->oypos.u.intpos=ground_y-SCY(0x10);
 	insert_object((OBJECT *)current_proc->a10,&objlst);
@@ -3069,7 +3070,7 @@ void do_proj_lia_anglez(void)
 	get_char_ani(ANIM_TABLE2,ANIM_LIA_ANGLE_ZAP);
 	mframew(2);
 
-	(OBJECT *)current_proc->a11=current_proc->pdata.p_slave;
+	current_proc->a11 = (ADDRESS)current_proc->pdata.p_slave;
 	create_proj_proc(angle_zap_proc);
 	current_proc->pdata.p_slave=(OBJECT *)current_proc->a11;		// restore my flash
 
@@ -3307,7 +3308,7 @@ void hat_ring_proc(void)
 {
 	OBJECT *obj=current_proc->pa8;
 
-	(OBJECT *)current_proc->a10=obj;
+	current_proc->a10 = (ADDRESS)obj;
 
 	obj->ochar=FT_LAO;
 	get_char_ani(ANIM_TABLE2,ANIM_LAO_HAT_RING);
@@ -3343,18 +3344,18 @@ void lao_hat_proc(void)
 	OBJECT *obj=current_proc->pa8;
 	short temp;
 
-	(ADDRESS)current_proc->pa9=ANIM_ZAP;
+	current_proc->pa9 = (ADDRESS*)ANIM_ZAP;
 	find_ani_part_a14(ANIM_ZAP,4);					// hat fly ani
 	current_proc->a10=(ADDRESS)current_proc->pa9;
 	do_next_a9_frame(obj);							// 1st frame
-	(ADDRESS)current_proc->pa9=current_proc->a10;
+	current_proc->pa9 = (ADDRESS*)current_proc->a10;
 
 	obj->oyvel.pos=-SCY(0x20000);					// proj yvel
 	set_proj_vel(obj,SCX(0x80000),4);				// proj xvel
 
 	current_proc->pdata.p_store2=1;
 
-	(FUNC)current_proc->a6=lao_zap_call;
+	current_proc->a6=(ADDRESS)lao_zap_call;
 	projectile_flight_call(obj,0x11); 				// return = hit
 
 	/* hatp8, hat hit !!! */
@@ -3647,8 +3648,8 @@ void do_proj_jax_zap2(void)
 void do_proj_sky_ice_behind(void)
 {
 	if (is_he_right(current_proc)==SYSTEM_CARRY_SET)
-		(sint32)current_proc->a11=SCX(0x60);
-	else (sint32)current_proc->a11=-SCX(0x60);
+		current_proc->a11=SCX(0x60);
+	else current_proc->a11=-SCX(0x60);
 
 	doice5();
 }
@@ -3669,8 +3670,8 @@ void do_proj_sky_ice_behind(void)
 void do_proj_sky_ice_front(void)
 {
 	if (is_he_right(current_proc)==SYSTEM_CARRY_CLR)
-		(sint32)current_proc->a11=SCX(0x60);
-	else (sint32)current_proc->a11=-SCX(0x60);
+		current_proc->a11=SCX(0x60);
+	else current_proc->a11=-SCX(0x60);
 
 	doice5();
 }
@@ -3749,7 +3750,7 @@ void sky_ice_proc(void)
 
 	find_part2();
 
-	obj->oxpos.u.intpos=(current_proc->pdata.p_otherguy)->oxpos.u.intpos+(short)current_proc->a11;	// adjust for on behind or front,
+	obj->oxpos.u.intpos=(current_proc->pdata.p_otherguy)->oxpos.u.intpos+(sint16)current_proc->a11;	// adjust for on behind or front,
 
 	do_next_a9_frame(obj);		// pose: 1st ice fall
 
@@ -4085,7 +4086,7 @@ uint16 projectile_flight_call(OBJECT *obj,uint16 strkoff)
 {
 	uint16 results;
 
-	(ADDRESS)current_proc->pdata.p_store1=current_proc->a6;
+	current_proc->pdata.p_store1=current_proc->a6;
 	tell_world_stk(strkoff);
 
 	/* pflt3 */
@@ -4165,12 +4166,12 @@ void benedict_arnold_projectile(OBJECT *obj)
 
 	ta3=get_frontmost_point(obj);
 	flip_multi(obj);
-	(short)current_proc->a4=get_frontmost_point(obj);
-	ta3=-abs((short)current_proc->a4-ta3);		// we ALWAYS want negative here
+	current_proc->a4=get_frontmost_point(obj);
+	ta3=-abs((sint16)current_proc->a4-ta3);		// we ALWAYS want negative here
 
-	(short)current_proc->a4=rightmost_mpart(obj);
+	current_proc->a4=rightmost_mpart(obj);
 	ta2=leftmost_mpart(obj);
-	ta2=abs((short)current_proc->a4-ta2);
+	ta2=abs((sint16)current_proc->a4-ta2);
 
 	ta3+=ta2;						// add in the x size of the proj
 	multi_adjust_xy(obj,ta3,0);
@@ -4266,7 +4267,7 @@ void setup_proj_obj(OBJECT *obj)
 
 	insert_object((OBJECT *)current_proc->a10,&objlst);
 
-	(ADDRESS)current_proc->pa9=anif;
+	current_proc->pa9 = (ADDRESS*)anif;
 
 	return;
 }
@@ -4410,7 +4411,8 @@ OBJECT *get_proj_obj_m(OBJECT *obj)
 	OBJECT *objslave;
 
 	ptemp=gmo_proc(obj->oheap);				// get process which holds data
-	objslave=(OBJECT *)current_proc->a10=current_proc->pa8;		// a10 = object
+	objslave = current_proc->pa8;		// a10 = object
+    current_proc->a10 = (ADDRESS)objslave;
 	(current_proc->pa8)->oslink=ptemp;					// oslink = process
 	current_proc->pa8=obj;
 

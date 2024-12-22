@@ -14,7 +14,11 @@
 //#include "wessapix.h"
 #include "mkfile.h"
 
-//#define _ALIGN4_ 1
+#define _ALIGN4_ 0
+
+#ifndef BLOCK_SOUND_WESS
+    #define BLOCK_SOUND_WESS
+#endif
 
 #define MINIMUM_TRACK_INDXS_FOR_A_SEQUENCE 10
 
@@ -30,9 +34,9 @@ static void assigntrackstat(track_status *ptk_stat,
 
 static File_IO_Struct *fp_wmd_file = 0;
 
-static int sysinit = 0;
+//static int sysinit = 0;
 static int module_loaded = 0;
-static int early_exit = 0;
+//static int early_exit = 0;
 static int max_seq_num = 0;
 
 static int mem_limit = 0;
@@ -334,7 +338,8 @@ int wess_load_module (char *wmd_filename,
         return (module_loaded);
     }
 
-    if (!(fp_wmd_file=module_os_open(wmd_filename)))
+    fp_wmd_file = module_os_open(wmd_filename);
+    if (!fp_wmd_file)
     {
         err(wess_FOPEN);
         free_mem_if_mine();
@@ -431,7 +436,7 @@ int wess_load_module (char *wmd_filename,
           patch type loaded.
     */
 
-    pm_stat->pmaster_volume = (char *)pmem;
+    pm_stat->pmaster_volume = (sint8*)pmem;
     pmem += sizeof(char) * pm_stat->patch_types_loaded;
     #if _ALIGN4_ == 1
         //force align to word boundary because previous pmem adjust
@@ -440,7 +445,7 @@ int wess_load_module (char *wmd_filename,
         pmem += (uint32)pmem & 2;
     #endif
 
-    pdest = pm_stat->pmaster_volume;
+    pdest = (char*)pm_stat->pmaster_volume;
     n = pm_stat->patch_types_loaded;
     while(n--)
     {

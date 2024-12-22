@@ -384,7 +384,7 @@ void zoom_blocked(OBJECT *pa8)
 	multi_adjust_xy(pa8,-SCX(8),SCY(0));
 
 	get_char_ani(ANIM_TABLE1,ANIM_FFLIP);
-	((ADDRESS *)current_proc->pa9)++;
+	current_proc->pa9++;
 	flight(pa8,SCX(0x10000),-SCY(0x80000),SCY(0x6000),2,-1);
 	stack_jump(jump_up_land_jump);
 }
@@ -456,7 +456,7 @@ void prop_do_lao_angle(void)
 	group_sound(0);					// attack voice
 	local_ochar_sound(0);			// angle kick sound
 
-	(FUNC)current_proc->a6=lao_angle_scan;
+	current_proc->a6=(ADDRESS)lao_angle_scan;
 	flight_call(obj,-SCX(0x80000),SCY(0x30000),SCY(0x4000),2,ANIM_FLIPKICK);
 
 	jump_up_land_jsrp();
@@ -495,7 +495,7 @@ void lao_angle_scan(void)
 				/* lao_angle_block */
 				current_proc->pdata.p_action=ACT_LAO_SD;
 				get_char_ani(ANIM_TABLE1,ANIM_BFLIP);
-				GET_LONG(current_proc->pa9)++;
+				current_proc->pa9++;
 				flight(current_proc->pa8,SCX(0x4000),-SCY(0x70000),SCY(0x6000),3,-1);
 
 				jump_up_land_jump();
@@ -591,21 +591,23 @@ void prop_do_tele_explode(void)
 	OBJECT *obj=current_proc->pa8;
 	sint32 a5,a6;
 
-	a5=(sint32)current_proc->a5=obj->oxvel.pos;
-	a6=(sint32)current_proc->a6=obj->oyvel.pos;
+    a5 = obj->oxvel.pos;
+    a6 = obj->oyvel.pos;
+    current_proc->a5 = a5;
+    current_proc->a6 = a6;
 
 	current_proc->pdata.p_action=ACT_TELE_EXPLODE;
 	air_init_special(current_proc->pa8);
 
-	(sint32)current_proc->a5=a5;
-	(sint32)current_proc->a6=a6;
+	current_proc->a5 = a5;
+	current_proc->a6 = a6;
 
 	obj->oxvel.pos=(sint32)current_proc->a5;
 	obj->oyvel.pos=(sint32)current_proc->a6;
 
 	animate2_a9(0x0003,ANIM_ROBO_TELE_EXP);
 
-	(OBJECT *)current_proc->a10=current_proc->pa8;
+	current_proc->a10=(ADDRESS)current_proc->pa8;
 	current_proc->a11=2;
 
 	/* dtex3 */
@@ -649,7 +651,7 @@ void cyrax_implode(void)
 	PROCESS *ptemp;
 
 	/* implode */
-	(OBJECT *)current_proc->a10=current_proc->pa8;
+	current_proc->a10=(ADDRESS)current_proc->pa8;
 	current_proc->a11=2;
 
 	/* dtex5 */
@@ -666,7 +668,7 @@ void cyrax_implode(void)
 
 		lineup_1pwm(obj,(OBJECT *)current_proc->a10);
 		insert_object(obj,&objlst);
-		(PROCESS *)current_proc->a0=CREATE(PID_ROBO_LIMB,robo_limb_in);
+		current_proc->a0=(ADDRESS)CREATE(PID_ROBO_LIMB,robo_limb_in);
 		obj=current_proc->pa8=(OBJECT *)current_proc->a10;
 		current_proc->a11++;
 	}
@@ -736,7 +738,7 @@ void robo_limb_in(void)
 	ypos=(ypos<<3);				// quick multiply
 	ypos=(ypos+(ypos<<1));		// 1/2 distance
 
-	multi_adjust_xy(obj,(short)(xpos>>16),(short)(ypos>>16));
+	multi_adjust_xy(obj,(sint16)(xpos>>16),(sint16)(ypos>>16));
 
 	xpos=*lptr;					// implode 50% faster
 	xpos=-((xpos>>1)+xpos);
@@ -760,7 +762,7 @@ void robo_limb_in(void)
 
 	stop_a8(obj);
 
-	(ADDRESS)current_proc->pa9=current_proc->pdata.p_store1;
+	current_proc->pa9=(ADDRESS*)current_proc->pdata.p_store1;
 	frame_a9(obj);
 
 	current_proc->p_comp_flag=PC_ROBO_LIMB_WAKE;
@@ -955,7 +957,7 @@ void prop_do_robo_tele(void)
 		obj->ograv.pos=(0xf000);
 	else obj->ograv.pos=(0xb000);			// blocked hang more (vulnerable)
 
-	(FUNC)current_proc->a6=tele_scan2;
+	current_proc->a6=(ADDRESS)tele_scan2;
 	flight_call(obj,0,DONT_TOUCH,DONT_TOUCH,current_proc->pdata.p_anirate,-1);
 
 	jump_up_land_jsrp();
@@ -1048,7 +1050,7 @@ void prop_kano_cannon_ball(void)
 	multi_adjust_xy(obj,SCX(0),SCY(0x10));				// lower me a bit
 
 	get_char_ani(ANIM_TABLE1,ANIM_FFLIP);
-	GET_LONG(current_proc->pa9)++;							// ball roll ani
+	current_proc->pa9++;							// ball roll ani
 
 	init_anirate(3);
 
@@ -1094,7 +1096,7 @@ void kroll_hit(OBJECT *obj)
 	hit_or_blocked_sound(6,7);
 
 	get_char_ani(ANIM_TABLE1,ANIM_FFLIP);
-	GET_LONG(current_proc->pa9)++;
+	current_proc->pa9++;
 
 	if (f_block==0)
 		flight(obj,SCX(0x50000),-SCY(0x80000),SCY(0x6000),2,-1);
@@ -1232,9 +1234,9 @@ void prop_jax_dash_punch(void)
 	{
 		process_sleep(1);
 
-		(sint32)current_proc->a0=(obj->oxvel.pos);
-		(sint32)current_proc->a6=(obj->oxvel.pos)>>31;
-		(sint32)current_proc->a5=((sint32)current_proc->pdata.p_store1)>>31;
+		current_proc->a0=(obj->oxvel.pos);
+		current_proc->a6=(obj->oxvel.pos)>>31;
+		current_proc->a5=((sint32)current_proc->pdata.p_store1)>>31;
 
 		if (current_proc->a5!=current_proc->a6)
 			current_proc->a0=0;
@@ -1365,7 +1367,7 @@ void prop_sonya_bike_kick(void)
 	current_proc->pdata.p_action=ACT_SBIKE_SD;
 	clear_nocol(obj);
 
-	(ADDRESS *)current_proc->a6=(ADDRESS *)(bike_scan_call);
+	current_proc->a6=(ADDRESS)(bike_scan_call);
 	flight_call(obj,DONT_TOUCH,DONT_TOUCH,SCY(0xa000),4,-1);			// leave animation only, so no offset
 
 	reaction_exit(obj);
@@ -1410,11 +1412,11 @@ void bike_hit(OBJECT *obj)
 
 		get_his_a11_ani(ANIM_STUMBLE);			// current_proc->a10=otherguy
 
-		(ADDRESS)current_proc->pa9=current_proc->a11;
+		current_proc->pa9=(ADDRESS*)current_proc->a11;
 		find_part2();							// his ani = repeating stumble
 
 		current_proc->a11=(ADDRESS)current_proc->pa9;
-		(ADDRESS)current_proc->pa9=animtemp;
+		current_proc->pa9=(ADDRESS*)animtemp;
 
 		double_next_a9();
 	   	//xfer_him_to_flipped_pause(ACT_BIKE);
@@ -1576,7 +1578,7 @@ void prop_do_sz_decoy(void)
 	local_ochar_sound(4);
 
 	get_char_ani(ANIM_TABLE1,ANIM_BFLIP);
-	GET_LONG(current_proc->pa9)++;			// backward flip ani
+	current_proc->pa9++;			// backward flip ani
 
 	flight(obj,SCX(0x60000),-SCY(0x60000),ANGLE_GRAV,3,-1);
 
@@ -1617,10 +1619,10 @@ void decoy_proc(void)
 
 	current_proc->a10=(ADDRESS)current_proc->pa9;		// save where I was
 	get_char_ani(ANIM_TABLE1,ANIM_STANCE);				// get stance ani to make new obj
-	(OBJECT *)current_proc->a11=current_proc->pa8;		// a11 = orig subzero
+	current_proc->a11=(ADDRESS)current_proc->pa8;		// a11 = orig subzero
 	ptemp=gmo_proc((current_proc->pa8)->oheap);									// a8 = decoy object
 	obj_decoy=current_proc->pa8;
-	(PROCESS *)(current_proc->pdata.p_store3)=ptemp;
+	current_proc->pdata.p_store3=(ADDRESS)ptemp;
 
 	match_ani_points(obj,obj_decoy);			// lineup with sz
 
@@ -1869,7 +1871,7 @@ void prop_do_lia_fly(void)
 	local_ochar_sound(5);
 
 	obj->ograv.pos=-SCY(0x6000);			// init upwards accel
-	(sint32)current_proc->a10=SCY(0x60000);	// max speed (a10)
+	current_proc->a10=SCY(0x60000);	// max speed (a10)
 	current_proc->a11=SCX(0xd0);
 
 	/* hover0 */
@@ -1912,7 +1914,7 @@ void prop_do_lia_stay_afloat(void)
 
 	get_char_ani(ANIM_TABLE2,ANIM_LIA_FLY_UP);
 	find_part2();
-	((ADDRESS *)(current_proc->pa9))+=6;
+	current_proc->pa9 += 6;
 
 	back_to_normal();
 
@@ -1941,12 +1943,12 @@ void main_hover_loop(void)
 	/* MAIN_HOVER_LOOP */
 	while (1)
 	{
-		(short)current_proc->a5=distance_from_ground(obj);
+		current_proc->a5=distance_from_ground(obj);
 
 		/* left / right movement */
 		if (is_stick_right(current_proc)==SYSTEM_CARRY_SET)
 		{
-			accelerate_x(obj,((sint32)current_proc->a11=SCX(0x8000)));			// stick left ---> accelerate left
+			accelerate_x(obj,(sint32)(current_proc->a11=SCX(0x8000)));			// stick left ---> accelerate left
 			flight_move_ani(obj);
 			goto XDAMP9;
 		}
@@ -1954,7 +1956,7 @@ void main_hover_loop(void)
 		/* hover2 */
 		if (is_stick_left(current_proc)==SYSTEM_CARRY_SET)
 		{
-			accelerate_x(obj,((sint32)current_proc->a11=-SCX(0x8000)));			// stick right ---> accelerate right
+			accelerate_x(obj,(sint32)(current_proc->a11=-SCX(0x8000)));			// stick right ---> accelerate right
 			flight_move_ani(obj);
 			goto XDAMP9;
 		}
@@ -1962,7 +1964,7 @@ void main_hover_loop(void)
 		/* xdamp1 */
 		if (obj->oxvel.pos!=0)
 		{
-			(sint32)current_proc->a1=obj->oxvel.pos>>4;
+			current_proc->a1=obj->oxvel.pos>>4;
 
 			if ((sint32)current_proc->a1==0 || (sint32)current_proc->a1==-1)
 				set_x_vel(obj,0);			// case damp to small, so stop
@@ -1983,30 +1985,30 @@ void main_hover_loop(void)
 		}
 
 XDAMP9:
-		(sint32)current_proc->a6=SCY(0x4000);		// stick not up gravity
+		current_proc->a6=SCY(0x4000);		// stick not up gravity
 		if (is_stick_up(current_proc)==SYSTEM_CARRY_CLR)
 		{
 			/* hover3, heading down -->pull up */
-			if ((short)current_proc->a5>SCY(0xd5))
+			if (current_proc->a5>SCY(0xd5))
 			{
 				/* hover5 */
-				if ((short)current_proc->a5<SCY(0xd8))
+				if (current_proc->a5<SCY(0xd8))
 					goto HOVERS;
 				else
 				{
-					(sint32)current_proc->a6=SCY(0x2000);
+					current_proc->a6=SCY(0x2000);
 				}
 			}
 			else
 			{
-				(sint32)current_proc->a6=-SCY(0x3000);
+				current_proc->a6=-SCY(0x3000);
 
 			}
 		}
 		else
 		{
 			/* stick = up */
-			(sint32)current_proc->a6=((short)current_proc->a5<=SCY(0xe0)) ? -SCY(0xc000):SCY(0x2000);
+			current_proc->a6=(current_proc->a5<=SCY(0xe0)) ? -SCY(0xc000):SCY(0x2000);
 		}
 
 		/* hoverd */
@@ -2476,7 +2478,7 @@ void prop_do_sg_pounce(void)
 	get_char_ani(ANIM_TABLE2,ANIM_SG_POUNCE);
 	do_next_a9_frame(obj);
 
-	(sint32)current_proc->a11=(current_proc->pdata.p_otherguy)->oxpos.pos;		// save his x
+	current_proc->a11=(current_proc->pdata.p_otherguy)->oxpos.pos;		// save his x
 
 	obj->oyvel.pos=-SCY(0x80000);
 	obj->ograv.pos=-SCY(0x10000);			// neg gravity
@@ -2491,7 +2493,7 @@ void prop_do_sg_pounce(void)
 	obj->oxpos.pos=(sint32)current_proc->a11;				// where he was when I took off
 
 	get_char_ani(ANIM_TABLE2,ANIM_SG_POUNCE);
-	((ADDRESS *)current_proc->pa9)+=2;
+	current_proc->pa9 += 2;
 
 	current_proc->a6=(ADDRESS)pounce_scan;
 	flight_call(obj,0,SCY(0x60000),SCY(0x8000),2,-1);
@@ -2738,7 +2740,7 @@ void prop_do_super_kang(void)
 		ta3=1;				// no neg
 
 	/* supfly1 */
-	(sint32)current_proc->a11=ta3;
+	current_proc->a11=ta3;
 	ta1=SCY(0x200000)/ta3;			// dist we want to travel up
 
 	if (ta1>SCY(0x40000))
@@ -2792,7 +2794,7 @@ void prop_do_super_kang(void)
 	while(--current_proc->a11>0);
 
 	/* collision = no */
-	(ADDRESS *)current_proc->a6=NULL;
+	current_proc->a6 = 0;
 	flight_call(obj,DONT_TOUCH,DONT_TOUCH,SCY(0xa000),NEVER_ANI,-1);
 
 	find_ani2_part2(ANIM_LK_SKANG);
@@ -2850,7 +2852,7 @@ void prop_do_lk_bike(void)
 	local_ochar_sound(4);
 
 	away_x_vel(current_proc,obj,-SCX(0x90000));
-	(sint32)current_proc->a11=-SCX(0x90000);
+	current_proc->a11=-SCX(0x90000);
 
 	current_proc->a6=(ADDRESS)bike_call;
 	current_proc->a11=6;
@@ -2894,7 +2896,7 @@ void bike_call(void)
 	if (f_block)
 	{
 		/* bike_sitting_duck */
-		((ADDRESS *)current_proc->pa9)++;
+		current_proc->pa9++;
 		flight(obj,SCX(0x10000),-SCY(0x50000),SCY(0x4000),4,0x00010002);
 		jump_up_land_jump();
 	}
@@ -2937,7 +2939,7 @@ void bike_call(void)
 	}
 
 	/* lkbike3 */
-	(ADDRESS)current_proc->pa9=get_his_char_ani(ANIM_TABLE1,ANIM_STUMBLE);
+	current_proc->pa9=(ADDRESS*)get_his_char_ani(ANIM_TABLE1,ANIM_STUMBLE);
 	find_part2();
 	current_proc->a11=(ADDRESS)current_proc->pa9;
 
@@ -2949,7 +2951,7 @@ void bike_call(void)
 	process_sleep(1);
 
 	/* punching bag animation loop */
-	(OBJECT *)current_proc->a10=current_proc->pdata.p_otherguy;
+	current_proc->a10=(ADDRESS)current_proc->pdata.p_otherguy;
 	get_char_ani(ANIM_TABLE2,ANIM_LK_BIKE);
 	init_anirate(3);
 

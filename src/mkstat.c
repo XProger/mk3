@@ -907,10 +907,10 @@ void noogy_blocked(OBJECT *obj)
 
 	get_char_ani(ANIM_TABLE2,ANIM_WALKF);
 	current_proc->a10=(ADDRESS)current_proc->pa9;
-	((ADDRESS *)current_proc->pa9)++;
+	current_proc->pa9++;
 	do_next_a9_frame(obj);
 	process_sleep(6);
-	(ADDRESS)current_proc->pa9=current_proc->a10;
+	current_proc->pa9=(ADDRESS*)current_proc->a10;
 	do_next_a9_frame(obj);
 	process_sleep(6);
 
@@ -946,11 +946,12 @@ void noogy_hit(OBJECT *obj)
 
 	animtemp=(ADDRESS)current_proc->pa9;		// save current process animptr
 
-	current_proc->a11=(ADDRESS)current_proc->pa9=get_his_char_ani(ANIM_TABLE1,ANIM_HITHI);
-	((ADDRESS *)current_proc->pa9)++;
+    current_proc->a11 = get_his_char_ani(ANIM_TABLE1,ANIM_HITHI);
+    current_proc->pa9 = (ADDRESS*)current_proc->a11;
+	current_proc->pa9++;
 	do_his_next_a9_frame(pother->pa8);				// hit hi frame 3
 
-	(ADDRESS)current_proc->pa9=animtemp;		// restore current process animptr
+	current_proc->pa9 = (ADDRESS*)animtemp;		// restore current process animptr
 
 	edge_of_world_lineup(noog_lineup_1);
 
@@ -996,7 +997,7 @@ void noogy_hit(OBJECT *obj)
 //*********************
 		animtemp=current_proc->a11;
 		animframe=(ADDRESS)current_proc->pa9;
-		(ADDRESS)current_proc->pa9=current_proc->a11;
+		current_proc->pa9 = (ADDRESS*)current_proc->a11;
 		do
 		{
 			do_his_next_a9_frame(current_proc->pdata.p_otherguy);
@@ -1004,7 +1005,7 @@ void noogy_hit(OBJECT *obj)
 		}
 		while(GET_LONG(current_proc->pa9)!=0);
 		current_proc->a11=animtemp;
-		(ADDRESS)current_proc->pa9=animframe;
+		current_proc->pa9 = (ADDRESS*)animframe;
 //*********************
 
 		noogy_early_check(obj);
@@ -1276,8 +1277,8 @@ void shake_hit(OBJECT *obj)
 
 		double_mframew(3);
 
-		(ADDRESS)current_proc->pa9=anif1;
-		(ADDRESS)current_proc->a11=anif2;
+		current_proc->pa9=(ADDRESS*)anif1;
+		current_proc->a11=anif2;
 
 		damage_to_him(8,current_proc->pdata.p_otherguy);
 	}
@@ -1417,7 +1418,7 @@ void stat_do_lia_scream(void)
 
 	current_proc->pdata.p_store3=1;			// sound call timer
 	ptemp=create_fx(FX_SCREAM_SHAKER);
-	(PROCESS *)ptemp->a10=current_proc;
+	ptemp->a10 = (ADDRESS)current_proc;
 
 	la11=1;
 	la0=0x50;
@@ -1487,7 +1488,8 @@ void scream_wave(void)
 	OBJECT *obj;
 	PROCESS *ptemp;
 
-	obj=(OBJECT *)current_proc->a10=current_proc->pa8;			// a10 = my lia
+    obj = current_proc->pa8;			// a10 = my lia
+    current_proc->a10 = (ADDRESS)obj;
 
 	//(uint32)current_proc->pa9=(uint32)COMPUTE_ADDR(obj->oheap ,(*(lia_anitab2+1)));
 	get_char_ani(ANIM_TABLE2,ANIM_LIA_SHOCK);
@@ -1598,7 +1600,7 @@ void axeup3(uint16 pa9hi,uint16 pa9lo,uint16 pa11)
 
 	delete_slave();					// no need for glow no more
 
-	GET_LONG(current_proc->pa9)++;
+	current_proc->pa9++;
 
 	mframew(2);
 

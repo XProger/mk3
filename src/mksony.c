@@ -189,7 +189,7 @@ void init_sony_system(void)
 	VSyncCallback(mk_vblank_int);
 
 	/* hblank counter, used for rnd #s */
-#if TODO_HBLANK // rseed?
+#ifdef TODO_HBLANK // rseed?
 	SetRCnt(RCntCNT1,32767,RCntMdNOINTR);
 	StartRCnt(RCntCNT1);
 #endif
@@ -256,10 +256,10 @@ void mk_vblank_int(void)
 	swtemp2.padvalue=swtemp1.padvalue;					/* update last last joystick */
 	swtemp1.padvalue=swcurr.padvalue;						/* update last joystick */
 
-	if ((sw0.padvalue=swcurr.padvalue ^ swprev1.padvalue)) 			/* bits that changed */
+	if ((sw0.padvalue=swcurr.padvalue ^ swprev1.padvalue) != 0) 			/* bits that changed */
 	{
 		/* closed switch tests */
-		if ((swstate.padvalue=sw0.padvalue & swcurr.padvalue))		/* bits that changed and just closed */
+		if ((swstate.padvalue=sw0.padvalue & swcurr.padvalue) != 0)		/* bits that changed and just closed */
 		{
 		 	swstate.padvalue &= ~(swprev1.padvalue | swprev2.padvalue);   	/* only pass if last 2 stats --> open, open */
 		 	stack_switch_bits(swstate.padvalue,SW_STACK_CLOSE_OFFSET);
@@ -300,7 +300,7 @@ void stack_switch_bits(uint32 swstate,uint16 swoffset)
 
 	while (swstate)
 	{
-		if ((sw0=swstate & 1))			/* is lowest bit set, if so add to switch stack */
+		if ((sw0=swstate & 1) != 0)			/* is lowest bit set, if so add to switch stack */
 		{
 			if (swstack>=&swstmn[SWSTCK_SIZE])	/* check if we have gone past end of stack */
 				return;
@@ -580,7 +580,7 @@ void expand_simpleRLE(uint8 *src, uint8 **dst)
 			for (srcBytes -= i + 2; i >= 0; i--)
 				*d++ = *s++;                /* zero based bytes of data */
 
-	*dst=d;
+	*dst = (uint8*)d;
 }  /* expand_simpleRLE */
 
 /******************************************************************************
@@ -599,11 +599,13 @@ void expand_simpleRLE(uint8 *src, uint8 **dst)
 ******************************************************************************/
 void unsonyRLE(uint8 *src, uint8 **dst)
 {
-	short someshort;
+	uint16 someshort;
 	sint32 Lrunlen;
 	int complete, partial;
 	uint8 *packdata, *packlen;
 	uint16 *buffer;
+
+    ASSERT(0); // TODO unused?
 
 /*	static void *table[32] = {&&case2, &&case4, &&case6, &&case8, &&case10, &&case12,
 							  &&case14, &&case16, &&case18, &&case20, &&case22, &&case24,
@@ -613,13 +615,15 @@ void unsonyRLE(uint8 *src, uint8 **dst)
 							  &&case62, &&case64}; */
 
 	packdata = src;
-	packlen = packdata + (*((long*)packdata) & 0x00FFFFFF);
+	packlen = packdata + (*((sint32*)packdata) & 0x00FFFFFF);
 	buffer = (uint16 *)(*dst);
 
 	for (packdata += 4; packdata < packlen; ) {
-		someshort = *(((uint16 *)packdata)++);
+		someshort = *((uint16*)packdata);
+        packdata += sizeof(uint16);
 
-		if (someshort & 0x8000) {
+		if (someshort & 0x8000)
+        {
 			Lrunlen = someshort & 0x01FF;
 			someshort &= 0x7E00;
 			someshort = (someshort >> 1) | (someshort >> 9);
@@ -701,44 +705,48 @@ void unsonyRLE(uint8 *src, uint8 **dst)
 
 			//goto *table[(partial >> 1) - 1];
 
-			case64:	*(((uint16 *)buffer)++) = someshort;
-			case62:	*(((uint16 *)buffer)++) = someshort;
-			case60:	*(((uint16 *)buffer)++) = someshort;
-			case58:	*(((uint16 *)buffer)++) = someshort;
-			case56:	*(((uint16 *)buffer)++) = someshort;
-			case54:	*(((uint16 *)buffer)++) = someshort;
-			case52:	*(((uint16 *)buffer)++) = someshort;
-			case50:	*(((uint16 *)buffer)++) = someshort;
-			case48:	*(((uint16 *)buffer)++) = someshort;
-			case46:	*(((uint16 *)buffer)++) = someshort;
-			case44:	*(((uint16 *)buffer)++) = someshort;
-			case42:	*(((uint16 *)buffer)++) = someshort;
-			case40:	*(((uint16 *)buffer)++) = someshort;
-			case38:	*(((uint16 *)buffer)++) = someshort;
-			case36:	*(((uint16 *)buffer)++) = someshort;
-			case34:	*(((uint16 *)buffer)++) = someshort;
-			case32:	*(((uint16 *)buffer)++) = someshort;
-			case30:	*(((uint16 *)buffer)++) = someshort;
-			case28:	*(((uint16 *)buffer)++) = someshort;
-			case26:	*(((uint16 *)buffer)++) = someshort;
-			case24:	*(((uint16 *)buffer)++) = someshort;
-			case22:	*(((uint16 *)buffer)++) = someshort;
-			case20:	*(((uint16 *)buffer)++) = someshort;
-			case18:	*(((uint16 *)buffer)++) = someshort;
-			case16:	*(((uint16 *)buffer)++) = someshort;
-			case14:	*(((uint16 *)buffer)++) = someshort;
-			case12:	*(((uint16 *)buffer)++) = someshort;
-			case10:	*(((uint16 *)buffer)++) = someshort;
-			case8:	*(((uint16 *)buffer)++) = someshort;
-			case6:	*(((uint16 *)buffer)++) = someshort;
-			case4:	*(((uint16 *)buffer)++) = someshort;
-			case2:	*(((uint16 *)buffer)++) = someshort;
+			case64:	buffer[0] = someshort; buffer++;
+			case62:	buffer[0] = someshort; buffer++;
+			case60:	buffer[0] = someshort; buffer++;
+			case58:	buffer[0] = someshort; buffer++;
+			case56:	buffer[0] = someshort; buffer++;
+			case54:	buffer[0] = someshort; buffer++;
+			case52:	buffer[0] = someshort; buffer++;
+			case50:	buffer[0] = someshort; buffer++;
+			case48:	buffer[0] = someshort; buffer++;
+			case46:	buffer[0] = someshort; buffer++;
+			case44:	buffer[0] = someshort; buffer++;
+			case42:	buffer[0] = someshort; buffer++;
+			case40:	buffer[0] = someshort; buffer++;
+			case38:	buffer[0] = someshort; buffer++;
+			case36:	buffer[0] = someshort; buffer++;
+			case34:	buffer[0] = someshort; buffer++;
+			case32:	buffer[0] = someshort; buffer++;
+			case30:	buffer[0] = someshort; buffer++;
+			case28:	buffer[0] = someshort; buffer++;
+			case26:	buffer[0] = someshort; buffer++;
+			case24:	buffer[0] = someshort; buffer++;
+			case22:	buffer[0] = someshort; buffer++;
+			case20:	buffer[0] = someshort; buffer++;
+			case18:	buffer[0] = someshort; buffer++;
+			case16:	buffer[0] = someshort; buffer++;
+			case14:	buffer[0] = someshort; buffer++;
+			case12:	buffer[0] = someshort; buffer++;
+			case10:	buffer[0] = someshort; buffer++;
+			case8:	buffer[0] = someshort; buffer++;
+			case6:	buffer[0] = someshort; buffer++;
+			case4:	buffer[0] = someshort; buffer++;
+			case2:	buffer[0] = someshort; buffer++;
 
 			if (complete--)
 				goto case64;
 
 		}
-		else *(((uint16 *)buffer)++) = someshort;
+		else
+        {
+            buffer[0] = someshort;
+            buffer++;
+        }
 	}
 
 	*dst=(uint8 *)buffer;
@@ -781,8 +789,8 @@ switch (state++) {      \
 
 void unbetterSimpleRLE(uint8 *src, uint8 **dst)
 {
-	int i, state;
-	uint8 ch, c1, c2, c3;
+	sint32 i = 0, state;
+	uint8 ch = 0, c1 = 0, c2 = 0, c3 = 0;
 	sint32 srcBytes;
 	uint8 *buffer;
 
@@ -813,8 +821,8 @@ void unbetterSimpleRLE(uint8 *src, uint8 **dst)
 
 void back_unbetterSimpleRLE(uint8 *src, uint8 **dst)
 {
-	int i, state;
-	uint8 ch, c1, c2, c3;
+	sint32 i = 0, state;
+	uint8 ch = 0, c1 = 0, c2 = 0, c3 = 0;
 	sint32 srcBytes;
 	uint8 *buffer;
 
@@ -906,12 +914,12 @@ void load_perm_art(void)
 
 	/* load control panel graphics */
 	texture_level_load(LVL_CONTROL,SYNC_LOAD);
-	control_floor_tpage=LOADTPAGE((ADDRESS *)p2_heap,TEXTURE_MODE,0,CP_TEXT_X,CP_TEXT_Y,256,256);		// 0 trans for score bar
+	control_floor_tpage=LoadTPage((uint32*)p2_heap,TEXTURE_MODE,0,CP_TEXT_X,CP_TEXT_Y,256,256);		// 0 trans for score bar
 	DrawSync(0);
 
 	/* load loading message graphics */
 	texture_level_load(LVL_LOADING,SYNC_LOAD);
-	load_tpage=LOADTPAGE((ADDRESS *)p2_heap,TEXTURE_MODE,0,LOADING_BASE_X,LOADING_BASE_Y,256,70);		// 0 trans for score bar
+	load_tpage=LoadTPage((uint32*)p2_heap,TEXTURE_MODE,0,LOADING_BASE_X,LOADING_BASE_Y,256,70);		// 0 trans for score bar
 	DrawSync(0);
 
 	/* load text graphics */
@@ -923,7 +931,6 @@ void load_perm_art(void)
 
 // wrapper implementation
 int f_block_flip;
-int iWinActiveState;
 int iWinDisableESC;
 int Loop_Time;
 
@@ -1072,6 +1079,10 @@ void DrawBox(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
 void DrawSpriteSlow(sint32 x0, sint32 y0, sint32 x1, sint32 y1, sint32 u0, sint32 v0, sint32 u1, sint32 v1, uint32 color, uint32 tpage, uint32 clut)
 {
     sint32 x, y;
+    uint8 index;
+    uint16 clut_color;
+    uint8 r, g, b;
+    sint32 u, v;
     uint16 *clut_ptr = EMU_VRAM + (((clut & 0x3F) << 4) + (clut >> 6) * 1024);
 
     for (y = y0; y < y1; y++)
@@ -1080,22 +1091,22 @@ void DrawSpriteSlow(sint32 x0, sint32 y0, sint32 x1, sint32 y1, sint32 u0, sint3
         {
             if (x >= 0 && y >= 0 && x < BUFFER_WIDTH && y < BUFFER_HEIGHT)
             {
-                sint32 u = u0 + (u1 - u0) * (x - x0) / (x1 - x0);
-                sint32 v = v0 + (v1 - v0) * (y - y0) / (y1 - y0);
+                u = u0 + (u1 - u0) * (x - x0) / (x1 - x0);
+                v = v0 + (v1 - v0) * (y - y0) / (y1 - y0);
 
                 u += (tpage & 15) << (6 + 1);
                 v += (tpage & 16) << 4;
 
-                uint8 index = ((uint8*)EMU_VRAM)[u + v * (1024 * 2)];
+                index = ((uint8*)EMU_VRAM)[u + v * (1024 * 2)];
 
                 if (index == 0)
                     continue;
 
-                uint16 color = clut_ptr[index];
+                clut_color = clut_ptr[index];
 
-                uint8 r = (0x1F & color) << 3;
-                uint8 g = (0x1F & (color >> 5)) << 3;
-                uint8 b = (0x1F & (color >> 10)) << 3;
+                r = (0x1F & clut_color) << 3;
+                g = (0x1F & (clut_color >> 5)) << 3;
+                b = (0x1F & (clut_color >> 10)) << 3;
 
                 //SCREEN[x + y * BUFFER_WIDTH] = index | (index << 8) | (index << 16) | 0xFF000000;// 0xFFFFFFFF;
                 SCREEN[x + y * BUFFER_WIDTH] = b | (g << 8) | (r << 16) | 0xFF000000;// 0xFFFFFFFF;
@@ -1330,7 +1341,7 @@ char *GetKeyString(int keyval)
     return '\0';
 }
 
-int ShiftKeyState()
+int ShiftKeyState(void)
 {
     return 0;
 }
@@ -1373,7 +1384,7 @@ void SetDefaultButtonmap(void)
 {
 }
 
-uint32 GetKeyNowait()
+uint32 GetKeyNowait(void)
 {
     return 0;
 }
@@ -1576,10 +1587,6 @@ void psxcd_set_loop_volume(int volforloop)
 {
 }
 
-void psxcd_loop_callback()
-{
-}
-
 void psxcd_play_at_andloop(int track, int vol, int sectoroffset, int fadeuptime, int tracktoloop, int volforloop, int loopstartsectoroffset, int loopstartfadeuptime)
 {
 }
@@ -1599,7 +1606,7 @@ void psxcd_restart(int vol)
 int psxcd_play_status(void)
 {
     return 0;
-};
+}
 
 int psxcd_elapsed_sectors(void)
 {

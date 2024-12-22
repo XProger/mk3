@@ -58,7 +58,7 @@
 
 typedef struct r_rocket { 
 	FUNC r_routine;
-	short r_grav;
+	sint16 r_grav;
 	uint16 r_accelcnt;
 } RROCKET;
 
@@ -175,7 +175,7 @@ void sg_zap_trail(void);
 void do_proj_sky_ice_behind(void);
 void do_proj_sky_ice_front(void);
 void do_proj_sky_ice_on(void);
-void doice5();
+void doice5(void);
 void sky_ice_proc(void);
 
 void do_proj_robo_net(void);

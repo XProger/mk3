@@ -163,8 +163,8 @@ __EXTERN__ uint16 sound_background;
 /*
  *	PROTOTYPES
  */
-extern short triple_sndtab[];
-extern short cd_vol_tbl[];
+extern sint16 triple_sndtab[];
+extern sint16 cd_vol_tbl[];
 
 void group_sound(uint16);
 void kill_group_sound(uint16,OBJECT *);
@@ -190,7 +190,7 @@ void rsnd_react_voice(void);
 
 void next_table_sound(uint32 pa0,short *pa1);
 void triple_sound(uint32 pa0);
-void tsnd0(short *pa0,uint16 pan);
+void tsnd0(sint16 *pa0,uint16 pan);
 
 void psound_for_him(uint16 offset);
 void nosounds(void);

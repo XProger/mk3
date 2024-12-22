@@ -19,7 +19,7 @@ main_ovl group
 	;player_heap 	dsb	1140000 	; define heap area
 player_heap 	dsb	494500*2 	; define heap area
 
-/***************************************************
+***************************************************
  File: LOADADDR.S
   
 	opt c+
@@ -65,7 +65,7 @@ pheap_loadaddr	dw	group(main_ovl)
 //void*check_start;
 //void*check_end;
 
-#pragma data_seg( "PLAYER_HEAP", "DATA" )
+//#pragma data_seg( "PLAYER_HEAP", "DATA" )
 
 #ifndef BLOCK_MEMOVERFLOW_CHECK
 int pheap_beginmark = 0xFFFFFFFF;

@@ -704,7 +704,7 @@ PROCESS *wait_for_charge(void)
 	do
 	{
 		process_sleep(5);
-		ptemp=process_exist(PID_FX_CHARGE,-1);
+		ptemp=process_exist(PID_FX_CHARGE,0xFFFF);
 	}
 	while(ptemp==NULL);
 	return(ptemp);
@@ -953,7 +953,8 @@ void dark_fight_proc(void)
 	while(f_start==0);				// wait till fights starts
 
 	f_dark=0;						// lights out
-	(void *)current_proc->a10=dark_dlist=dlists;				// grab current dlists
+    dark_dlist = dlists;
+	current_proc->a10 = (ADDRESS)dark_dlist;				// grab current dlists
 	process_sleep(8);
 
 	/* dark2 */

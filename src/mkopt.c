@@ -260,7 +260,7 @@ current_proc->pdata.p_store1 = OPT_CREDIT;
 
 			if (swcurr.padvalue & P1P2_ACTION || swcurr.padvalue & (MASK_START|MASK_START<<16))
 			{
-				(ADDRESS)ptemp=current_proc->pdata.p_store2;			// get dragon spin process and tell him to finish
+				ptemp =(PROCESS*)current_proc->pdata.p_store2;			// get dragon spin process and tell him to finish
 				ptemp->a10=DRAGON_FINISH;
 				break;
 			}
@@ -392,7 +392,7 @@ void opt_dragon(void)
 {
 	OBJECT *obj=current_proc->pa8;
 
-	current_proc->pa9=a_opt_dragon;
+	current_proc->pa9=(ADDRESS*)a_opt_dragon;
 	init_anirate(DRAGON_SPIN_SLOW);								  
 
 	while (1)
@@ -401,7 +401,7 @@ void opt_dragon(void)
 		{
 			case DRAGON_SPIN:
 				if (GET_LONG(current_proc->pa9)==ANI_END)
-					current_proc->pa9=a_opt_dragon;				// at end restart
+					current_proc->pa9=(ADDRESS*)a_opt_dragon;				// at end restart
 				next_anirate();
 				process_sleep(1);
 				break;
@@ -416,14 +416,14 @@ void opt_dragon(void)
 
 				/* spin one more time */
 				tsound(0x5f);
-				current_proc->pa9=a_opt_dragon;
+				current_proc->pa9=(ADDRESS*)a_opt_dragon;
 				while (GET_LONG(current_proc->pa9)!=ANI_END)
 				{
 					next_anirate();							// spin until revolved around completely
 					process_sleep(1);
 				}
 
-				current_proc->pa9=a_opt_dragon;
+				current_proc->pa9=(ADDRESS*)a_opt_dragon;
 				frame_a9(obj);				// show first frame
 				current_proc->a10=DRAGON_STOP;			// all done wait forever
 			case DRAGON_STOP:
@@ -470,7 +470,7 @@ void opt_logo(void)
 
 			if ( current_proc->a10==OPT_CREDIT || current_proc->pdata.p_store1==OPT_CREDIT)
 			{
-				current_proc->pa9=a_credit;
+				current_proc->pa9=(ADDRESS*)a_credit;
 
 				if ( current_proc->pdata.p_store1==OPT_CREDIT)
 					find_part2();
@@ -483,14 +483,14 @@ void opt_logo(void)
 				if (((current_proc->pdata.p_store1+1) & 3)==current_proc->a10)
 				{
 					/* spin right */
-					current_proc->pa9=a_logo;
+					current_proc->pa9=(ADDRESS*)a_logo;
 					find_part_a14(current_proc->pdata.p_store1+1);			// set at current
 					framew(CUBE_SPIN);
 				}
 				else
 				{
 					/* spin left */
-					current_proc->pa9=a_logo;
+					current_proc->pa9=(ADDRESS*)a_logo;
 					find_part_a14(current_proc->a10+1+4);			// set at current
 					framew(CUBE_SPIN);
 				}
@@ -530,48 +530,48 @@ static char *opt_screen_list[]=
 	cheats_title
 };
 
-static uint8 opt_dis_en[]={OIND_DISABLED,OIND_ENABLED,OIND_END};
+//static uint8 opt_dis_en[]={OIND_DISABLED,OIND_ENABLED,OIND_END};
 static uint8 opt_en_dis[]={OIND_ENABLED,OIND_DISABLED,OIND_END};
-static uint8 opt_off[]={OIND_OFF,OIND_END};
+//static uint8 opt_off[]={OIND_OFF,OIND_END};
 static uint8 opt_off_on[]={OIND_OFF,OIND_ON,OIND_END};
 static uint8 opt_on_off[]={OIND_ON,OIND_OFF,OIND_END};
 static uint8 opt_diff[]={OIND_VEASY,OIND_EASY,OIND_MED,OIND_HARD,OIND_VHARD,OIND_END};
 //uint8 opt_mtype[]={OIND_NTSC,OIND_RGB,OIND_END};
 //WIN95: uint8 opt_music[]={OIND_SILENT,OIND_QUIET,OIND_ROCKIN,OIND_KRANKED,OIND_END};
 static uint8 opt_music[]={OIND_OFF,OIND_ON,OIND_END};
-static uint8 opt_control[]={OIND_HP,OIND_LP,OIND_HK,OIND_LK,OIND_RUN,OIND_BLOCK,OIND_NOTASSIGN,OIND_END};
+//static uint8 opt_control[]={OIND_HP,OIND_LP,OIND_HK,OIND_LK,OIND_RUN,OIND_BLOCK,OIND_NOTASSIGN,OIND_END};
 static uint16 opt_hard_log[]={MASK_JHIP,MASK_JLOP,MASK_JHIK,MASK_JLOK,MASK_JRUN,MASK_JBLOCK,0x0000};
 static uint8 opt_pan[]={OIND_OFF,OIND_LR,OIND_RL,OIND_END};
 static uint8 opt_shang[]={OIND_DISABLED,OIND_OPPONENT,OIND_ALL,OIND_END};
 
 static OPTLIST game_opts[]=
 {
-	{NULL,NULL,&cmos_diff,OPT_TOP_Y+20*0,OPT_TOP_X_L,OPT_TOP_X_C,OIND_DIFF,opt_diff,option_toggle,0},					// difficulty
-	{NULL,NULL,&f_no_violence,OPT_TOP_Y+20*1,OPT_TOP_X_L,OPT_TOP_X_C,OIND_VIOLENCE,opt_on_off,option_toggle,0},	// violence
-	{NULL,NULL,&f_no_blood,OPT_TOP_Y+20*2,OPT_TOP_X_L,OPT_TOP_X_C,OIND_BLOOD,opt_on_off,option_toggle,0},			// blood
-	{NULL,NULL,&f_shang_morph,OPT_TOP_Y+20*3,OPT_TOP_X_L,OPT_TOP_X_C,OIND_SHANG,opt_shang,option_toggle,0},			// monitor type
-	{NULL,NULL,&f_no_clock,OPT_TOP_Y+20*4,OPT_TOP_X_L,OPT_TOP_X_C,OIND_CLOCK,opt_en_dis,option_toggle,0},					// difficulty
-	{NULL,NULL,&f_no_vs,OPT_TOP_Y+20*5,OPT_TOP_X_L,OPT_TOP_X_C,OIND_VS,opt_en_dis,option_toggle,0},			// vs screen on off
+	{NULL,NULL,(uint16*)&cmos_diff,OPT_TOP_Y+20*0,OPT_TOP_X_L,OPT_TOP_X_C,OIND_DIFF,opt_diff,option_toggle,0},					// difficulty
+	{NULL,NULL,(uint16*)&f_no_violence,OPT_TOP_Y+20*1,OPT_TOP_X_L,OPT_TOP_X_C,OIND_VIOLENCE,opt_on_off,option_toggle,0},	// violence
+	{NULL,NULL,(uint16*)&f_no_blood,OPT_TOP_Y+20*2,OPT_TOP_X_L,OPT_TOP_X_C,OIND_BLOOD,opt_on_off,option_toggle,0},			// blood
+	{NULL,NULL,(uint16*)&f_shang_morph,OPT_TOP_Y+20*3,OPT_TOP_X_L,OPT_TOP_X_C,OIND_SHANG,opt_shang,option_toggle,0},			// monitor type
+	{NULL,NULL,(uint16*)&f_no_clock,OPT_TOP_Y+20*4,OPT_TOP_X_L,OPT_TOP_X_C,OIND_CLOCK,opt_en_dis,option_toggle,0},					// difficulty
+	{NULL,NULL,(uint16*)&f_no_vs,OPT_TOP_Y+20*5,OPT_TOP_X_L,OPT_TOP_X_C,OIND_VS,opt_en_dis,option_toggle,0},			// vs screen on off
 	{NULL,NULL,NULL,OPT_TOP_Y+30*4,OPT_EXIT_X,OPT_EXIT_X,OIND_EXIT,NULL,option_exit,0}							// exit
 };
 
 static OPTLIST cheat_opts[]=
 {
-	{NULL,NULL,&f_freeplay,OPT_TOP_Y+20*0,OPT_TOP_X_L,OPT_TOP_X_C,OIND_FREEPLAY,opt_off_on,option_toggle,0},	// violence
-	{NULL,NULL,&f_smoke,OPT_TOP_Y+20*1,OPT_TOP_X_L,OPT_TOP_X_C,OIND_SMOKE,opt_off_on,option_toggle,0},			// blood
-	{NULL,NULL,&f_unlim_fatal,OPT_TOP_Y+20*2,OPT_TOP_X_L,OPT_TOP_X_C,OIND_FATAL_TIME,opt_on_off,option_toggle,0},			// blood
-	{NULL,NULL,&f_level_select,OPT_TOP_Y+20*3,OPT_TOP_X_L,OPT_TOP_X_C,OIND_SELECT,opt_off_on,option_toggle,0},			// blood
+	{NULL,NULL,(uint16*)&f_freeplay,OPT_TOP_Y+20*0,OPT_TOP_X_L,OPT_TOP_X_C,OIND_FREEPLAY,opt_off_on,option_toggle,0},	// violence
+	{NULL,NULL,(uint16*)&f_smoke,OPT_TOP_Y+20*1,OPT_TOP_X_L,OPT_TOP_X_C,OIND_SMOKE,opt_off_on,option_toggle,0},			// blood
+	{NULL,NULL,(uint16*)&f_unlim_fatal,OPT_TOP_Y+20*2,OPT_TOP_X_L,OPT_TOP_X_C,OIND_FATAL_TIME,opt_on_off,option_toggle,0},			// blood
+	{NULL,NULL,(uint16*)&f_level_select,OPT_TOP_Y+20*3,OPT_TOP_X_L,OPT_TOP_X_C,OIND_SELECT,opt_off_on,option_toggle,0},			// blood
 	{NULL,NULL,NULL,OPT_TOP_Y+30*4,OPT_EXIT_X,OPT_EXIT_X,OIND_EXIT,NULL,option_exit,0}							// exit
 };
 
 static OPTLIST cheat_opts1[]=
 {
-	{NULL,NULL,&f_freeplay,OPT_TOP_Y+20*0,OPT_TOP_X_L,OPT_TOP_X_C,OIND_FREEPLAY,opt_off_on,option_toggle,0},	// violence
-	{NULL,NULL,&f_smoke,OPT_TOP_Y+20*1,OPT_TOP_X_L,OPT_TOP_X_C,OIND_SMOKE,opt_off_on,option_toggle,0},			// blood
-	{NULL,NULL,&f_unlim_fatal,OPT_TOP_Y+20*2,OPT_TOP_X_L,OPT_TOP_X_C,OIND_FATAL_TIME,opt_on_off,option_toggle,0},			// blood
-	{NULL,NULL,&f_level_select,OPT_TOP_Y+20*3,OPT_TOP_X_L,OPT_TOP_X_C,OIND_SELECT,opt_off_on,option_toggle,0},			// blood
-	{NULL,NULL,&f_one_win,OPT_TOP_Y+20*4,OPT_TOP_X_L,OPT_TOP_X_C,OIND_ROUND,opt_off_on,option_toggle,0},			// blood
-	{NULL,NULL,&f_nopower,OPT_TOP_Y+20*5,OPT_TOP_X_L,OPT_TOP_X_C,OIND_MATCH_DEAD,opt_off_on,option_toggle,0},			// blood
+	{NULL,NULL,(uint16*)&f_freeplay,OPT_TOP_Y+20*0,OPT_TOP_X_L,OPT_TOP_X_C,OIND_FREEPLAY,opt_off_on,option_toggle,0},	// violence
+	{NULL,NULL,(uint16*)&f_smoke,OPT_TOP_Y+20*1,OPT_TOP_X_L,OPT_TOP_X_C,OIND_SMOKE,opt_off_on,option_toggle,0},			// blood
+	{NULL,NULL,(uint16*)&f_unlim_fatal,OPT_TOP_Y+20*2,OPT_TOP_X_L,OPT_TOP_X_C,OIND_FATAL_TIME,opt_on_off,option_toggle,0},			// blood
+	{NULL,NULL,(uint16*)&f_level_select,OPT_TOP_Y+20*3,OPT_TOP_X_L,OPT_TOP_X_C,OIND_SELECT,opt_off_on,option_toggle,0},			// blood
+	{NULL,NULL,(uint16*)&f_one_win,OPT_TOP_Y+20*4,OPT_TOP_X_L,OPT_TOP_X_C,OIND_ROUND,opt_off_on,option_toggle,0},			// blood
+	{NULL,NULL,(uint16*)&f_nopower,OPT_TOP_Y+20*5,OPT_TOP_X_L,OPT_TOP_X_C,OIND_MATCH_DEAD,opt_off_on,option_toggle,0},			// blood
 	{NULL,NULL,NULL,OPT_TOP_Y+30*4,OPT_EXIT_X,OPT_EXIT_X,OIND_EXIT,NULL,option_exit,0}							// exit
 };
 
@@ -591,9 +591,9 @@ OPTLIST sound_opts[]=
 
 static OPTLIST sound_opts[]=
 {
-	{NULL,NULL,&f_no_sfx,OPT_TOP_Y+30*0,OPT_TOP_X_L,OPT_TOP_X_C,OIND_SOUND,opt_on_off,  option_toggle,		0},	// sound fx on/off
-	{NULL,NULL,&f_music, OPT_TOP_Y+30*1,OPT_TOP_X_L,OPT_TOP_X_C,OIND_MUSIC,opt_music,   option_toggle_sound,0},	// music silent,quiet,rockin,kranked
-	{NULL,NULL,&f_no_pan,OPT_TOP_Y+30*2,OPT_TOP_X_L,OPT_TOP_X_C,OIND_PAN,  opt_pan,		option_toggle_sound,0},	// pan control on/off, l/r r/l
+	{NULL,NULL,(uint16*)&f_no_sfx,OPT_TOP_Y+30*0,OPT_TOP_X_L,OPT_TOP_X_C,OIND_SOUND,opt_on_off,  option_toggle,		0},	// sound fx on/off
+	{NULL,NULL,(uint16*)&f_music, OPT_TOP_Y+30*1,OPT_TOP_X_L,OPT_TOP_X_C,OIND_MUSIC,opt_music,   option_toggle_sound,0},	// music silent,quiet,rockin,kranked
+	{NULL,NULL,(uint16*)&f_no_pan,OPT_TOP_Y+30*2,OPT_TOP_X_L,OPT_TOP_X_C,OIND_PAN,  opt_pan,		option_toggle_sound,0},	// pan control on/off, l/r r/l
 	{NULL,NULL,NULL,OPT_TOP_Y+30*4,OPT_EXIT_X,OPT_EXIT_X,OIND_EXIT,NULL,option_exit,0}							// exit
 };
 
@@ -749,7 +749,7 @@ static KontrolTexts kbtexts[] = {
 #undef _LINE
 
 char *GetKeyString(int keyval);
-int ShiftKeyState();
+int ShiftKeyState(void);
 void SetDefaultKeymap(void);
 int GetButtonMapkey(int buttonix);
 int SetButtonMapkey(int buttonix, int mapchar);
@@ -792,7 +792,8 @@ int bnum = '1';
 	if(!buttons)
 		return("NONE");
 	
-	pstr = &buff[-1];
+	pstr = buff;
+    pstr--;
 
 	while(buttons && pstr)
 	{
@@ -927,9 +928,10 @@ int retval;
 
 		if(current_proc->pdata.p_store7 == OPT_P1MASK)
 		{
-		static char *str;
+			static char *str;
 			
-			if(retval = GetKeyNowait())	// only player one process checks for keys
+            retval = GetKeyNowait();
+            if (retval)	// only player one process checks for keys
 			{
 			 	temp = Ko.key_sel;
 						
@@ -1169,7 +1171,7 @@ static void init_scrn_controls()
 //	pds_centered_soff("RIGHT LEFT",320/2, 40);  // gotta make text somehow :-)
 
 	init_ktext_strings(0);
-#if TODO_EMU
+#ifdef TODO_EMU
 	Emu.kludgeflags |= KLUDGE_DRAWPIC;
 	Load8BitPicture("bkgds\\mkconfig.bin",player_heap);
 #endif
@@ -1242,7 +1244,7 @@ void option_select(uint16 scrnindex)
 		process_sleep(1);
 
  	fadeout_jsrp(0x30);						// fade down
-#if TODO_EMU
+#ifdef TODO_EMU
 	Emu.kludgeflags &= ~KLUDGE_DRAWPIC;
 #endif
 	return;
@@ -1362,8 +1364,8 @@ void opt_proc(void)
 		current_proc->pdata.p_store5=(ADDRESS)opt;
 		current_proc->pa8=obj;
 		opt->toggle_func();
-		(ADDRESS)opt_table=current_proc->pdata.p_store4;		// update transfer vars
-		(ADDRESS)opt=current_proc->pdata.p_store5;
+		opt_table=(OPTLIST*)current_proc->pdata.p_store4;		// update transfer vars
+		opt=(OPTLIST*)current_proc->pdata.p_store5;
 		obj=current_proc->pa8;
 	}
 

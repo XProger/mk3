@@ -733,9 +733,9 @@ void jax_multi_slam_pose(uint16 offset)
 
 	find_ani_part2(ANIM_THROW);
 
-	((ADDRESS *)current_proc->pa9)+=offset;				// jax correct "slam" frame
+	current_proc->pa9 += offset;				// jax correct "slam" frame
 
-	((ADDRESS *)(current_proc->a11))+=(offset+(offset<<1));	// his matching "slammed"
+	current_proc->a11 += (offset+(offset<<1)) * sizeof(ADDRESS);	// his matching "slammed"
 
 	double_next_a9();
 
@@ -1138,18 +1138,19 @@ void do_back_breaker(void)
 	adjust_him_xy(SCX(0xa),-SCY(0x6b));
 	process_sleep(6);
 
-	(FUNC)current_proc->a6=bb_fall_call;
+	current_proc->a6=(ADDRESS)bb_fall_call;
 	flight_call(obj,0,SCY(0x20000),SCY(0xa000),NEVER_ANI,-1);
 	stop_him(current_proc->pdata.p_otherguy);
 
 	get_char_ani(ANIM_TABLE2,ANIM_JAX_BACK);
-	((ADDRESS *)current_proc->pa9)++;
+	current_proc->pa9++;
 	do_next_a9_frame(obj);				// breaker frame #2
 
 	adjust_him_xy(SCX(0x0),SCY(0x70));
 
 	current_proc->pa9=(void*)get_his_char_ani(ANIM_TABLE1,ANIM_BACK_BROKE);
-	current_proc->pdata.p_store5=(ADDRESS)ta9=(ADDRESS)current_proc->pa9;
+    ta9 = current_proc->pa9;
+	current_proc->pdata.p_store5 = (ADDRESS)ta9;
 
 	/* calla_for_him (do_next_a9_frame) */
 	ptemp=current_proc;
@@ -1415,7 +1416,7 @@ void xfer_to_thrown(FUNC routine)
 {
 	takeover_him_routine(TH_NORMAL,routine);
 
-	(ADDRESS)(current_proc->pdata.p_otherproc)->pa9=current_proc->a11;		// pass anim ptr
+	(current_proc->pdata.p_otherproc)->pa9 = (ADDRESS*)current_proc->a11;		// pass anim ptr
 }
 
 /******************************************************************************
@@ -1542,7 +1543,7 @@ void body_slam_init(OBJECT *obj)
 	f_norepell=0x30;					// disable repell
 
 	current_proc->a11=get_his_char_ani(ANIM_TABLE1,ochar_slammed_anis[obj->ochar]);		// add "flipped by me" offset, a11= his ani
-	(OBJECT *)current_proc->a10=current_proc->pdata.p_otherguy;						// a10 = his obj
+	current_proc->a10 = (ADDRESS)current_proc->pdata.p_otherguy;						// a10 = his obj
 
 	get_char_ani(ANIM_TABLE1,ANIM_THROW);
 
@@ -1588,7 +1589,7 @@ void air_slam_init(OBJECT *obj,uint16 aninum_thrower,uint16 aninum_throwee)
 
 	current_proc->a10=(ADDRESS)current_proc->pdata.p_otherguy;
 
-	(ADDRESS)current_proc->pa9=animframe;
+	current_proc->pa9 = (ADDRESS*)animframe;
 	get_char_ani(ANIM_TABLE2,aninum_thrower);
 
 	xfer_him_to_flipped_pause(ACT_BODYSLAM);

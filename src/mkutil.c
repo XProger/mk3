@@ -108,7 +108,7 @@ void advance_him(void)
 
 	current_proc=current_proc->pdata.p_otherproc;           // set a13-->otherproc
 
-	(ADDRESS)current_proc->pa9=ptemp->a11;                          // set otherguys animptr
+	current_proc->pa9=(ADDRESS*)ptemp->a11;                          // set otherguys animptr
 
 	do_next_a9_frame((OBJECT *)ptemp->a10);                         // use other guys object
 
@@ -116,7 +116,7 @@ void advance_him(void)
 
 	current_proc=ptemp;
 
-	(ADDRESS)current_proc->pa9=animtemp;
+	current_proc->pa9=(ADDRESS*)animtemp;
 
 	return;
 }
@@ -227,7 +227,7 @@ void clr_scrn(void)
 	ClearOTag(cdb->ot+1, OTSIZE-1);                         /* clear ordering table, leave clear primitive */
 	PutDrawEnv(&cdb->draw);                 /* update drawing environment */
 	PutDispEnv(&cdb->disp);                 /* update display environment */
-	CallOnBigStack( DrawOTag, cdb->ot);                                                              /* draw */
+	CallOnBigStack((void*)DrawOTag, cdb->ot);                                                              /* draw */
 	DrawSync(0);                                                                    // wait for everything to finish
 
 	cdb  = (cdb==db)? db+1: db;                                     /* swap double buffer ID */
@@ -237,7 +237,7 @@ void clr_scrn(void)
 	ClearOTag(cdb->ot+1, OTSIZE-1);                         /* clear ordering table, leave clear primitive */
 	PutDrawEnv(&cdb->draw);                 /* update drawing environment */
 	PutDispEnv(&cdb->disp);                 /* update display environment */
-	CallOnBigStack( DrawOTag, cdb->ot);                                                              /* draw */
+	CallOnBigStack((void*)DrawOTag, cdb->ot);                                                              /* draw */
 	DrawSync(0);                                                                    // wait for everything to finish
 #endif
 
@@ -283,10 +283,10 @@ void boonpal_stuff(void)
 	uint16 sleep;
 	uint16 palid;
 
-	(ADDRESS)fl_ptr=current_proc->a11;
+	fl_ptr=(void*)current_proc->a11;
 
 	/* nrgbs0 */
-	(uint32)pal=GET_LONG(fl_ptr)++;           // get palette addr
+	pal=(uint16*)(GET_LONG(fl_ptr)++);           // get palette addr
 	sleep=GET_WORD(fl_ptr)++;                       // get sleep time
 
 	if ((palid=findpal(pal))==UNKNOWN_PAL)
@@ -527,7 +527,7 @@ sint32 edge_pick_a0(sint32 pa0)
 
  Description:   answers the question: is the other dude trying to block this punch?
 ******************************************************************************/
-uint16 is_he_blocking(uint16 *duckflag,uint16 sflags)
+uint16 is_he_blocking(sint16 *duckflag,uint16 sflags)
 {
 	*duckflag=0;                                                                    // assume "no blocking"
 
@@ -943,7 +943,7 @@ uint16 am_i_close_to_edge(PROCESS *mproc)
 	if (is_he_right(mproc)==SYSTEM_CARRY_CLR)
 		current_proc->a5=current_proc->a6;
 
-	(sint32)current_proc->a0=0x40000;                                 // create faster stumbles
+	current_proc->a0=0x40000;                                 // create faster stumbles
 
 	if (current_proc->a5<CLOSE_TO_EDGE)
 		return(SYSTEM_CARRY_SET);
@@ -1180,7 +1180,7 @@ PROCESS *create_if_gone(uint16 pid,FUNC routine)
 {
 	PROCESS *ptemp;
 
-	ptemp=process_exist(pid,-1);
+	ptemp=process_exist(pid,0xFFFF);
 
 	if (ptemp==NULL)
 		return(CREATE(pid,routine));
@@ -1456,7 +1456,7 @@ uint16 get_tsl(uint16 *mtime,OBJECT *obj)
 
  Description:   dude call this routine to give away awards to other player
 ******************************************************************************/
-void damage_to_me(uint16 damage,OBJECT *obj)
+void damage_to_me(sint16 damage,OBJECT *obj)
 {
 	if (obj==p1_obj)
 		bar_reducer(PLAYER1_TYPE,&damage);
@@ -1524,7 +1524,7 @@ ADDRESS get_his_char_ani(uint16 anitab,short animnum)
 }
 
 /******************************************************************************
- Function: void adjust_him_xy(short xadj,short yadj)
+ Function: void adjust_him_xy(sint16 xadj,sint16 yadj)
 
  By: David Schwartz
 
@@ -1537,7 +1537,7 @@ ADDRESS get_his_char_ani(uint16 anitab,short animnum)
 
  Description:   set the other dudes animation
 ******************************************************************************/
-void adjust_him_xy(short xadj,short yadj)
+void adjust_him_xy(sint16 xadj,sint16 yadj)
 {
 	multi_adjust_xy(current_proc->pdata.p_otherguy,xadj,yadj);
 	return;
@@ -1699,7 +1699,7 @@ OBJECT *get_multi_obj(ADDRESS *framelist,void *mram,void *heapptr,uint16 getpal)
 	else obj->oflags&=(~M_FIGHTER);                         // sony flag, tells vram alloc not a fighter
 
 #if MULTI_OFF
-	(P_RAM *)obj->oimg=&(obj->opinfo);
+	obj->oimg=&(obj->opinfo);
 #else
 	obj->oimg=mram;                                                 // multipart ram
 #endif
@@ -1743,14 +1743,14 @@ OBJECT *get_single_obj(uint32 frame,void *heapptr,void *pal,uint16 palflag)
 
 	obj->oheap=heapptr;
 
-	(uint32)obj->oimg=frame;
+	obj->oimg=(void*)frame;
 
 	obj->osag=((OIMGTBL *)frame)->isagptr;                  // pass sag
 	obj->osize.yx=((OIMGTBL *)frame)->size.yx;              // pass size
 
 	return(obj);
 }
-#include "MKGUYS.H"
+
 /******************************************************************************
  Function: OBJECT *object_setup(OIMGTBL *frame,void *mram,uint16 getpal)
 
@@ -1868,7 +1868,7 @@ void get_his_a11_ani(uint16 animnum)
 	current_proc->a11=get_his_char_ani(ANIM_TABLE1,animnum);
 	current_proc->a10=(ADDRESS)current_proc->pdata.p_otherguy;
 
-	(ADDRESS)current_proc->pa9=animtemp;
+	current_proc->pa9=(ADDRESS*)animtemp;
 
 	return;
 }
@@ -2041,7 +2041,7 @@ void lineup_1pwm(OBJECT *obj_single,OBJECT *obj_multi)
 }
 
 /******************************************************************************
- Function: void lineup_on_a9(short pa9)
+ Function: void lineup_on_a9(sint16 pa9)
 
  By: David Schwartz
 
@@ -2053,13 +2053,13 @@ void lineup_1pwm(OBJECT *obj_single,OBJECT *obj_multi)
 
  Description:   lineup camera with pa9
 ******************************************************************************/
-void lineup_on_a9(short pa9)
+void lineup_on_a9(sint16 pa9)
 {
 	PROCESS *ptemp;
 
 	new_scroll_init();
 	ptemp=CREATE(PID_SCROLL,scroll_a9);
-	((sint32)ptemp->pa9)=(sint32)pa9;
+	ptemp->pa9=(ADDRESS*)pa9;
 	return;
 }
 
@@ -2159,7 +2159,7 @@ void gravity_ani(uint16 anispeed,sint32 inity,sint32 gravity)
 
 	if (obj->oflags2 & M_MULTIPART)
 	{
-		(ADDRESS *)current_proc->pdata.p_store4=(ADDRESS *)current_proc->a6;                    // save routine to call every
+		current_proc->pdata.p_store4 = current_proc->a6;                    // save routine to call every
 
 		if (inity!=0)                                           // if zero vel dont stuff
 			obj->oyvel.pos=inity;
@@ -2200,7 +2200,7 @@ void gravity_ani(uint16 anispeed,sint32 inity,sint32 gravity)
 
 		/* gani6 */
 		if ((ADDRESS)current_proc->a6!=GNULL)
-			(ADDRESS *)current_proc->pdata.p_store4=(ADDRESS *)current_proc->a6;            // save routine to call
+			current_proc->pdata.p_store4 = current_proc->a6;            // save routine to call
 
 		/* gani7 */
 		done=0;
@@ -2422,12 +2422,12 @@ void back_to_shang_check(void)
 
 		if ( (current_proc->pa8)->oid==OID_P1)
 		{
-			 if (process_exist(PID_DECOY1,-1)!=NULL || process_exist(PID_PROJ1,0xff00)!=NULL )
+			 if (process_exist(PID_DECOY1,0xFFFF)!=NULL || process_exist(PID_PROJ1,0xff00)!=NULL )
 				return;
 		}
 		else
 		{
-			 if (process_exist(PID_DECOY2,-1)!=NULL || process_exist(PID_PROJ2,0xff00)!=NULL )
+			 if (process_exist(PID_DECOY2,0xFFFF)!=NULL || process_exist(PID_PROJ2,0xff00)!=NULL )
 				return;
 		}
 	}
@@ -2476,7 +2476,7 @@ uint16 am_i_shang(OBJECT *pa8)
 void back_shang_ani(void)
 {
 	do_next_a9_frame(current_proc->pa8);
-	((ADDRESS*)current_proc->pa9)-=2;
+	current_proc->pa9 -= 2;
 	process_sleep(4);
 	return;
 }
@@ -2537,13 +2537,13 @@ void back_to_shang_form(void)
 	}
 
 	animframe=get_char_ani(ANIM_TABLE2,ochar);              // get proper anim table
-	((ADDRESS*)animframe)+=3;
+	animframe = COMPUTE_ADDR(animframe, 3 * sizeof(ADDRESS));
 	animframe=(void*)COMPUTE_ADDR(obj->oheap,GET_LONG(animframe));
 	animframe=(void*)COMPUTE_ADDR(obj->oheap,GET_LONG(animframe));
-	((OIMGTBL *)animframe)++;
+    animframe = COMPUTE_ADDR(animframe, sizeof(OIMGTBL));
 	player_swpal(current_proc,(ADDRESS *)GET_LONG(animframe),current_proc->pa8);
 
-	((ADDRESS*)current_proc->pa9)+=4;
+	current_proc->pa9 += 4;
 
 	/* adjust y for the morph */
 	obj->oypos.u.intpos+=(ochar_ground_offsets[ochar]-ochar_ground_offsets[FT_ST]);

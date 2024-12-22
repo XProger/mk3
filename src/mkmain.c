@@ -200,7 +200,7 @@ void start_entry(uint16 *pstate,uint16 poffset)
 						current_proc->a0=PID_P2SEL;
 					}
 
-					if ((((PROCESS *)(current_proc->a0))=process_exist(current_proc->a0,-1))==NULL)		// do i have a cursor process
+					if ((current_proc->a0 = (ADDRESS)process_exist(current_proc->a0,0xFFFF))==0)		// do i have a cursor process
 						process_suicide();
 
 					if (((PROCESS *)current_proc->a0)->p_comp_flag!=PC_CURSOR_LOOP)							// verify its where it should be
@@ -774,6 +774,8 @@ uint16 play_1_round(void)
 
 uint16 master_mercy_entry(void)
 {
+    sint32 counter;
+
 	f_start=1;								/* flag: start fighting !! */
 
 	if (gstate==GS_AMODE)
@@ -794,7 +796,7 @@ uint16 master_mercy_entry(void)
 //CLOCK5:
 		if (clk_ones+clk_tens!=0)
 		{
-			(uint32)current_proc->pa8=CLOCK_SPEED;					/* clock speed counter */
+			counter = CLOCK_SPEED;					/* clock speed counter */
 			do
 			{
 //CLOCK4:
@@ -813,7 +815,7 @@ uint16 master_mercy_entry(void)
 						return(ROUND_P1_WON);
 					else return(ROUND_P2_WON);
 				}
-			} while (--((uint32)current_proc->pa8) !=0);
+			} while (--counter != 0);
 
 			if (!f_no_clock)
 				clk_ones--;
@@ -1040,7 +1042,7 @@ void check_enter_initials2(void)
 		{
 	 		/* cei1, p1 enter initals */
 	 		current_proc->pdata.p_flags=0;
-	 		(ADDRESS)current_proc->pdata.p_anitab=p1_wiar;
+	 		current_proc->pdata.p_anitab=(ADDRESS*)p1_wiar;
 	 		enter_initials();
 	 		return;
 		}
@@ -1052,7 +1054,7 @@ void check_enter_initials2(void)
 		{
 		 	/* cei2, p2 enter initals */
 	 		current_proc->pdata.p_flags=1;
-	 		(ADDRESS)current_proc->pdata.p_anitab=p2_wiar;
+	 		current_proc->pdata.p_anitab=(ADDRESS*)p2_wiar;
 	 		enter_initials();
 	 		return;
 		}
@@ -1254,7 +1256,7 @@ void round_intro_fx(void)
 ******************************************************************************/
 void print_round_num(void)
 {
-	short i=0;
+	//short i=0;
 	//if (round_num<=4)
 	//	triple_sound(round_num+0x10);		// speech: ROUND #
 
@@ -2619,7 +2621,7 @@ void try_briefcase(void)
 	ta0=brief_case_codes;
 
 	/* brief3 */
-	while (ta0->b_code!=NULL)
+	while (ta0->b_code)
 	{
 		if (ta0->b_code==ta5)
 		{
@@ -2875,9 +2877,9 @@ void player_heap_adj(void)
 	if (p1_obj->oheap==p2_obj->oheap)				// heap ptrs are different, no problem will exists
 	{
 		freeheap=(obj->oheap==p1_heap)?p2_heap:p1_heap;		// determine which heap not being used
-		(uint8 *)finish_heap_ptr=((uint8 *)freeheap)+PLAYER_HEAP_SIZE/2;
+		finish_heap_ptr=((uint8 *)freeheap)+PLAYER_HEAP_SIZE/2;
 	}
-	else (uint8 *)finish_heap_ptr=((uint8 *)obj->oheap)+PLAYER_HEAP_SIZE/2;
+	else finish_heap_ptr=((uint8 *)obj->oheap)+PLAYER_HEAP_SIZE/2;
 
 	return;
 }

@@ -779,9 +779,9 @@ void boss_counter_angle(void)
 ******************************************************************************/
 void boss_ease_back(void)
 {
-	(uint32)current_proc->pa9=get_walk_info_b();
-	set_x_vel(current_proc->pa8,(uint32)current_proc->a1);
-	get_char_ani(ANIM_TABLE1,(uint32)current_proc->pa9);
+	current_proc->pa9=(void*)get_walk_info_b();
+	set_x_vel(current_proc->pa8,(sint32)current_proc->a1);
+	get_char_ani(ANIM_TABLE1,(sint16)(ADDRESS)current_proc->pa9);
 	init_anirate(current_proc->a0);
 
 	current_proc->a10=0x60;
@@ -838,7 +838,7 @@ void motaro_hop(void)
 	mhop7(-SCX(0xa0000),-SCY(0x70000),-1);
 }
 
-void mhop7(sint32 pa0,sint32 pa1,short pa9)
+void mhop7(sint32 pa0,sint32 pa1,sint16 pa9)
 {
 	flight(current_proc->pa8,pa0,pa1,SCY(0x8000),4,pa9);
 	shake_n_sound();
@@ -905,7 +905,7 @@ void motaro_kick(void)
 	{
 		/* not facing, need to turnaround */
 		mframew(1);				// yes turnaround
-		((ADDRESS *)current_proc->pa9)-=4;		// adjust for "find_part2"
+        current_proc->pa9 -= 4;
 	}
 
 	/* motk3 */

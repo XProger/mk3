@@ -188,14 +188,14 @@ void mk_vs(void)
 	set_xy_coordinates(obj,SCX(0xab),SCY(0x50)+4);
 	alloc_cache(BURNV1,&vs_anims,obj);
 	insert_object(obj,&objlst);
-	current_proc->pa9=a_vs_v;
+	current_proc->pa9=(ADDRESS*)a_vs_v;
 	framew(2);
 
 	gso_dmawnz_ns(obj,(ADDRESS)BURNS1,vs_anims,0);
 	set_xy_coordinates(obj,SCX(0xd3),SCY(0x50)+4);
 	alloc_cache(BURNS1,&vs_anims,obj);
 	insert_object(obj,&objlst);
-	current_proc->pa9=a_vs_s;
+	current_proc->pa9=(ADDRESS*)a_vs_s;
 	framew(2);
 
 	process_suicide();
@@ -237,10 +237,10 @@ void mk_battle(void)
 	if (b0!=0)
 	{
 		do_mk_number(b0);
-		(OBJECT *)current_proc->a10=current_proc->pa8;
+		current_proc->a10 = (ADDRESS)current_proc->pa8;
 
 		do_mk_number(b1);
-		(OBJECT *)current_proc->pa9=current_proc->pa8;
+		current_proc->pa9 = (ADDRESS*)current_proc->pa8;
 
 		do_mk_number(b2);
 
@@ -250,11 +250,11 @@ void mk_battle(void)
 
 		current_proc->a3=SCRRGT/2-((b0+b1+b2)>>1);
 
-		((OBJECT *)current_proc->a10)->oxpos.u.intpos=(short)(current_proc->a3);
+		((OBJECT *)current_proc->a10)->oxpos.u.intpos=(sint16)(current_proc->a3);
 		current_proc->a3+=b2;
-		((OBJECT *)current_proc->pa9)->oxpos.u.intpos=(short)(current_proc->a3);
+		((OBJECT *)current_proc->pa9)->oxpos.u.intpos=(sint16)(current_proc->a3);
 		current_proc->a3+=b1;
-		(current_proc->pa8)->oxpos.u.intpos=(short)(current_proc->a3);
+		(current_proc->pa8)->oxpos.u.intpos=(sint16)(current_proc->a3);
 	}
 	else
 	{
@@ -262,7 +262,7 @@ void mk_battle(void)
 		if (b1!=0)
 		{
 			do_mk_number(b1);
-			(OBJECT *)current_proc->pa9=current_proc->pa8;
+			current_proc->pa9=(ADDRESS*)current_proc->pa8;
 
 			do_mk_number(b2);
 
@@ -271,9 +271,9 @@ void mk_battle(void)
 
 			current_proc->a3=SCRRGT/2-((b0+b1)>>1);
 
-			((OBJECT *)current_proc->pa9)->oxpos.u.intpos=(short)(current_proc->a3);
+			((OBJECT *)current_proc->pa9)->oxpos.u.intpos=(sint16)(current_proc->a3);
 			current_proc->a3+=b1;
-			(current_proc->pa8)->oxpos.u.intpos=(short)(current_proc->a3);
+			(current_proc->pa8)->oxpos.u.intpos=(sint16)(current_proc->a3);
 		}
 		else
 		{
@@ -282,7 +282,7 @@ void mk_battle(void)
 
 			b0=(current_proc->pa8)->osize.u.xpos;
 			current_proc->a3=SCRRGT/2-((b0)>>1);
-			(current_proc->pa8)->oxpos.u.intpos=(short)(current_proc->a3);
+			(current_proc->pa8)->oxpos.u.intpos=(sint16)(current_proc->a3);
 		}
 	}
 
@@ -322,7 +322,7 @@ void mk_bat_signal_f(void)
 	flip_single(obj);
 
 	/* signal4 */
-	current_proc->pa9=a_mklight;
+	current_proc->pa9=(ADDRESS*)a_mklight;
 	framew(4);
 
 	process_suicide();
@@ -345,10 +345,10 @@ void mk_bat_signal(void)
 {
 	OBJECT *obj;
 
-	obj=make_a_mk_light(0xfffe,4);
+	obj=make_a_mk_light((sint16)0xfffe,4);
 
 	/* signal4 */
-	current_proc->pa9=a_mklight;
+	current_proc->pa9=(ADDRESS*)a_mklight;
 	framew(4);
 
 	process_suicide();
@@ -421,7 +421,7 @@ VPIECE *ochar_pieces[] =
 void slide_in_huge_players(void)
 {
 	VPIECE *vtbl;
-	void *iptr;
+	ADDRESS *iptr;
 
 	send_code_a3(TS_MAP_ZOOM);	// send_code_a3(0x451) Mortal Sans Pre-whoosh buildup
 
@@ -430,23 +430,23 @@ void slide_in_huge_players(void)
 	/* player 1 */
 	//vtbl=ochar_pieces[p1_char];
 	vtbl=(VPIECE *)p1_heap;
-	(VPIECE *)iptr=vtbl+1;			// get to piece info
+	iptr=(ADDRESS*)(vtbl+1);			// get to piece info
 	while (GET_LONG(iptr)!=0)
 	{
 		/* slide3 */
 		create_1_piece(iptr,vtbl->v_p1x,vtbl->v_p1y,0);
-		((ADDRESS *)iptr)+=2;
+		iptr += 2;
 	}
 
 	/* player 2 */
 	//vtbl=ochar_pieces[p2_char];
 	vtbl=(VPIECE *)p2_heap;
-	(VPIECE *)iptr=vtbl+1;			// get to piece info
+	iptr=(ADDRESS*)(vtbl+1);			// get to piece info
 	while (GET_LONG(iptr)!=0)
 	{
 		/* slide5 */
 		create_1_piece(iptr,vtbl->v_p2x,vtbl->v_p2y,1);
-		((ADDRESS *)iptr)+=2;
+		iptr += 2;
 	}
 
 	/* slide6 */
@@ -502,7 +502,7 @@ void create_1_piece(void *pa7,short pa0,short pa1,short pa2)
 	/* alt pal check */
 	if (pa2==1 && p1_char==p2_char)
 	{
-		pal=(void *)(GET_LONG(pa7+1));			// get palette ptr
+		pal=(void*)((uint32*)pa7)[1];			// get palette ptr
 		if (pal!=NULL)
 			swpal(pal,obj);
 	}
@@ -557,7 +557,7 @@ void combination_proc(void)
 	obj->oypos.u.intpos=SCY(0xe9)+0x10-4;
 	center_obj_x(obj);
 	start_off_screen(obj);
-	current_proc->pa9=(OBJECT *)current_proc->pa8;
+	current_proc->pa9=(ADDRESS*)current_proc->pa8;
 
 	/* symbols */
 	ta3=&(current_proc->pdata.p_store1);
@@ -577,7 +577,7 @@ void combination_proc(void)
 
 		current_proc->a6+=19;				// next symbol to the right
 
-		(uint32)obj->oslink=0;
+		obj->oslink=NULL;
 
 		/* soff3 */
 		insert_object(obj,&objlst);
@@ -648,7 +648,7 @@ uint16 *button_ram_spots[]=
 ******************************************************************************/
 void setup_direction(uint32 pa4)
 {
-	(sint32)current_proc->a3=(swcurr.padvalue & pa4) ? -1:1;
+	current_proc->a3=(swcurr.padvalue & pa4) ? -1:1;
 
 	return;
 }
@@ -705,7 +705,7 @@ void check_button(OBJECT *obj)
 		if (offset>9)
 			offset=0;
 
-		(sint32)obj->oslink=offset;
+		obj->oslink=(PROCESS*)offset;
 		*ta2=offset;					// stuff intro combo ram as well
 
 		switch (offset)		// stuff new offset into ram
@@ -743,7 +743,7 @@ void check_button(OBJECT *obj)
 		}
 
 		current_proc->a1=(ADDRESS)COMPUTE_ADDR(vs_anims,symbol_table[offset]);
-		swpal((void *)GET_LONG((((OIMGTBL *)current_proc->a1)+1)) ,obj);
+		swpal((void*)*(uint32*)(((OIMGTBL*)current_proc->a1)+1), obj);
 		animate(SINGLE_ANI,(OIMGTBL*)current_proc->a1,obj->oflags);
 	}
 	current_proc->a0++;

@@ -515,8 +515,8 @@ void r_pounce2(void)
 	{
 		find_ani_part2(ANIM_KDOWN);
 		current_proc->a10=(ADDRESS)current_proc->pa9;
-		((ADDRESS *)current_proc->a10)++;			// toggle frame 2
-		((ADDRESS *)current_proc->pa9)-=2;			// toggle frame 1
+		current_proc->a10 += sizeof(ADDRESS);			// toggle frame 2
+		current_proc->pa9 -= 2;			// toggle frame 1
 		do_next_a9_frame(obj);
 		ground_multi(obj);
 		process_sleep(3);
@@ -548,7 +548,7 @@ void r_pounce2(void)
 ******************************************************************************/
 void r_pounce(void)
 {
-	OBJECT *obj=current_proc->pa8;
+	//OBJECT *obj=current_proc->pa8;
 
 	reaction_start(REACT_START,NULL,if_shao_then_pass(1),NULL);
 
@@ -717,7 +717,7 @@ void r_scream(void)
 		obj->oyvel.pos=SCY(0x10000);
 
 	/* scream2 */
-	(short)current_proc->a11=4;
+	current_proc->a11=4;
 	current_proc->a10=(0x40*2)/3;
 
 	/* scream3 */
@@ -734,8 +734,8 @@ void r_scream(void)
 			reaction_exit(obj);
 		}
 
-		obj->oxpos.u.intpos+=(short)current_proc->a11;
-		(short)current_proc->a11=-(short)current_proc->a11;
+		obj->oxpos.u.intpos+=(sint16)current_proc->a11;
+		current_proc->a11=-current_proc->a11;
 
 		if (obj->oypos.u.intpos>=current_proc->pdata.p_ganiy)
 		{
@@ -860,7 +860,7 @@ void r_hi_kick(void)
 	stop_me(obj);
 
 	get_char_ani(ANIM_TABLE1,ANIM_HITHI);
-	((ADDRESS *)current_proc->pa9)++;
+	current_proc->pa9++;
 	mframew(0x0004);
 
 	reaction_exit(obj);
@@ -1181,9 +1181,9 @@ void r_uppercut(void)
 	/* pit_abort */
 	group_sound(2);
 
-	if (gstate!=GS_AMODE && get_my_strength(current_proc->pa8)!=0 && process_exist(PID_DARK,-1)==NULL) 	// no blast in dark
+	if (gstate!=GS_AMODE && get_my_strength(current_proc->pa8)!=0 && process_exist(PID_DARK,0xFFFF)==NULL) 	// no blast in dark
 	{
-		if (process_exist(PID_REGENERATE,-1)==NULL && process_exist(PID_SWITCHEROO,-1)==NULL)			// only blast if not regenerate or switcheroo
+		if (process_exist(PID_REGENERATE,0xFFFF)==NULL && process_exist(PID_SWITCHEROO,0xFFFF)==NULL)			// only blast if not regenerate or switcheroo
 		{
 			if (curback==BKGD_SUBWAY_MOD)
 				blast_entry(0xe4,street_module,dlists_subway_to_street,1);		// blast_through_subway
@@ -1717,7 +1717,7 @@ void r_kano_swipe(void)
 	away_x_vel(current_proc,current_proc->pa8,SCX(0x60000));
 	process_sleep(8);
 
-	(uint32)current_proc->a0=SCX(0x40000);
+	current_proc->a0=SCX(0x40000);
 	stumble_back_vel();
 }
 
@@ -1745,7 +1745,7 @@ FUNC a10_r_table[]=
 void r_a10_offset(void)
 {
 	a10_r_table[current_proc->a10]();
-};
+}
 
 /******************************************************************************
  Function: void cc_hi_punch(void)
@@ -1808,7 +1808,7 @@ void ccp3(uint16 hold,uint16 pull_away)
 		/* separate_us */
 		if (am_i_close_to_edge(current_proc)==SYSTEM_CARRY_CLR)
 		{
-			(uint32)current_proc->a0=SCX(0x30000);
+			current_proc->a0=SCX(0x30000);
 			stumble_back_vel();
 		}
 		else
@@ -2031,7 +2031,7 @@ extern JUMPTBL sk_branches[];
 
 void reaction_start(uint16 rid,FUNC airroutine,uint16 boss_offset,FUNC ccroutine)
 {
-	uint16 air_react=0;
+	//uint16 air_react=0;
 
 	switch (rid)
 	{
@@ -2561,7 +2561,7 @@ void r_jax_zap(void)
 
 	reaction_start(REACT_START,airborn_hit_no_sound,1,NULL);
 
-	(sint32)current_proc->a0=SCX(0x40000);
+	current_proc->a0=SCX(0x40000);
 	stumble_back_vel();
 }
 
@@ -2757,7 +2757,7 @@ void b_boss_hit1(void)
 
 	block_shake(ANIM_STANDBLOCK,3,2);
 
-	(sint32)current_proc->a0=SCX(0x40000);
+	current_proc->a0=SCX(0x40000);
 	stumble_back_vel();
 }
 
@@ -3009,7 +3009,7 @@ uint16 get_block_ani_off(void)
 		ta9=current_proc->pa9;
 		start=get_char_ani(ANIM_TABLE1,ANIM_DUCKBLOCK);
 		find_last_frame();
-		((ADDRESS*)current_proc->pa9)+=2;				// fix, wierd bug
+		current_proc->pa9 += 2;				// fix, wierd bug
 		if ((ADDRESS)ta9>=(ADDRESS)start && (ADDRESS)ta9<=(ADDRESS)current_proc->pa9)
 		{
 			current_proc->pa9=ta9;
@@ -3044,14 +3044,14 @@ void block_shake(uint16 anioff,uint16 scnt,uint16 sleep)
 	OBJECT *obj=current_proc->pa8;
 
 	get_char_ani(ANIM_TABLE1,anioff);
-	((ADDRESS *)current_proc->pa9)++;
+	current_proc->pa9++;
 
 	/* blk2 */
 	do
 	{
 		block_shake_ani(sleep);
 		block_shake_ani(sleep);
-		((ADDRESS *)current_proc->pa9)-=2;
+		current_proc->pa9 -= 2;
 	}
 	while(--scnt>0);
 
@@ -3159,7 +3159,7 @@ void gup2(uint16 ani)
 {
 	uint16 *speedtbl=getup_speeds;
 
-	(uint16 *)current_proc->a11=getup_speeds;		// set for drone process
+	current_proc->a11=(ADDRESS)getup_speeds;		// set for drone process
 
 	check_stay_down();				// should I even get up at all ?
 	check_winner_status();
@@ -3319,13 +3319,13 @@ void reverse_ani(uint16 sleeptime,uint16 anioff)
 	get_char_ani(ANIM_TABLE1,anioff);
 	current_proc->a10=(ADDRESS)(((ADDRESS *)current_proc->pa9)-1);
 	find_last_frame();
-	((ADDRESS *)current_proc->pa9)--;
+	current_proc->pa9--;
 
 	do
 	{
 		do_next_a9_frame(current_proc->pa8);
 		process_sleep(sleeptime);
-		(ADDRESS *)current_proc->pa9=((ADDRESS *)current_proc->pa9)-2;
+		current_proc->pa9 -= 2;
 	}
 	while((ADDRESS)current_proc->pa9 != current_proc->a10);
 
@@ -3348,15 +3348,15 @@ void reverse_ani(uint16 sleeptime,uint16 anioff)
 ******************************************************************************/
 void shake_on_my_back(uint16 anispeed,uint16 scount)
 {
-	OBJECT *obj=current_proc->pa8;
+	//OBJECT *obj=current_proc->pa8;
 
 	find_ani_part2(ANIM_KDOWN);
 
-	(ADDRESS *)current_proc->a11=(ADDRESS *)current_proc->pa9;
+	current_proc->a11=(ADDRESS)current_proc->pa9;
 
 	do
 	{
-		(ADDRESS *)current_proc->pa9=(ADDRESS *)current_proc->a11;
+		current_proc->pa9=(ADDRESS*)current_proc->a11;
 		mframew(anispeed);
 	}
 	while(--scount>0);
@@ -3490,7 +3490,7 @@ void back_to_the_fight(void)
 
 	/* pop up */
 	get_char_ani(ANIM_TABLE1,ANIM_JUMPUP);
-	GET_LONG(current_proc->pa9)++;
+	current_proc->pa9++;
 	do_next_a9_frame(obj);							// pose: jump up
 	face_opponent(obj);
 
@@ -3540,10 +3540,10 @@ void r_combo0(void)
 
 	get_char_ani(ANIM_TABLE1,ANIM_HITHI);
 	current_proc->a10=(ADDRESS)current_proc->pa9;
-	((ADDRESS *)current_proc->pa9)+=3;
+	current_proc->pa9 += 3;
 	do_next_a9_frame(current_proc->pa8);
 	process_sleep(3);
-	(ADDRESS)current_proc->pa9=current_proc->a10;
+	current_proc->pa9 = (ADDRESS*)current_proc->a10;
 	mframew(4);
 	reaction_exit(current_proc->pa8);
 }
@@ -3624,10 +3624,10 @@ void combo1(void)
 
 	get_char_ani(ANIM_TABLE1,ANIM_HITHI);
 	current_proc->a10=(ADDRESS)current_proc->pa9;
-	((ADDRESS *)current_proc->pa9)+=3;
+	current_proc->pa9 += 3;
 	do_next_a9_frame(current_proc->pa8);
 	process_sleep(3);
-	(ADDRESS)current_proc->pa9=current_proc->a10;
+	current_proc->pa9 = (ADDRESS*)current_proc->a10;
 	mframew(4);
 	reaction_exit(current_proc->pa8);
 }
@@ -3807,7 +3807,7 @@ void combo_setup(void)
 void combo_sitting_duck(void)
 {
 	get_char_ani(ANIM_TABLE1,ANIM_HITHI);
-	((ADDRESS *)current_proc->pa9)++;
+	current_proc->pa9++;
 	mframew(4);
 
 	process_sleep(8);
@@ -4002,7 +4002,7 @@ void r_freeze(void)
 	{
 		ta9=current_proc->pa9;
 		animframe=get_char_ani(ANIM_TABLE2,ANIM_TUSK_BLUR);
-		((ADDRESS*)animframe)+=4;			// skip intro
+        animframe = COMPUTE_ADDR(animframe, 4 * sizeof(ADDRESS));
 		find_part2();
 		if ( (((ADDRESS)ta9)>=((ADDRESS)animframe)) && (((ADDRESS)ta9)<=((ADDRESS)current_proc->pa9)))
 		{
@@ -4245,7 +4245,7 @@ void avoid_corner_trap_b(uint16 pa1)
 ******************************************************************************/
 void b_scream(void)
 {
-	(uint32)current_proc->a0=SCX(0x40000);
+	current_proc->a0=SCX(0x40000);
 	stumble_back_vel();
 }
 
@@ -4315,8 +4315,9 @@ void suspend_wait_action_jsrp(void)
 ******************************************************************************/
 uint16 *get_my_hitq(OBJECT *pa8)
 {
-	if (p1_obj==pa8)
-		return((uint16 *)current_proc->a0=p1_hitq);
-	else return((uint16 *)current_proc->a0=p2_hitq);
+    if (p1_obj == pa8)
+        return (uint16*)(current_proc->a0 = (ADDRESS)p1_hitq);
+    else
+        return (uint16*)(current_proc->a0 = (ADDRESS)p2_hitq);
 }
 

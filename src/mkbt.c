@@ -207,65 +207,6 @@ table_o_mods
 
 #include "system.h"
 
-#ifndef BLOCK_MKBT_ADDITIONAL_ASSEMBLY
-	CNOP 0,4
-	global dlists_buyin
-dlists_buyin
-	dw	baklst4,worldtlx+16/8
-	dw	baklst3,worldtlx+16/8
-	dw	baklst2,worldtlx+16/8
-	dw	baklst1,worldtlx+16/8
-	dw	objlst,worldtlx+16/8
-	dw	objlst2,worldtlx+16/8
-	dw	0
-
-	global dlists_end1
-dlists_end1
-	dw	baklst1,worldtlx+16/8
-	dw	baklst2,worldtlx+16/8
-	dw	objlst,worldtlx+16/8
-	dw	objlst2,worldtlx+16/8
-	dw	0
-
-	global dlists_end2
-dlists_end2
-	dw	baklst1,worldtlx+16/8
-	dw	baklst3,worldtlx+16/8
-	dw	objlst,worldtlx+16/8
-	dw	objlst2,worldtlx+16/8
-	dw	0
-
-	CNOP 0,4
-	global no_scroll
-no_scroll
-	dw	0*SCX/100 			; 8
-	dw	0*SCX/100 			; 7
-	dw	0*SCX/100 			; 6
-	dw	0*SCX/100 			; 5 -
-	dw	$10000*SCX/100 		; 4 -
-	dw	$10000*SCX/100 		; 3 - fence
-	dw	$18000*SCX/100 		; 2 - wall
-	dw	$20000*SCX/100 		; 1 - players
-	dw	0*SCX/100 			; 0
-
-	CNOP 0,4
-	global dlists_bogus
-dlists_bogus
-	dw	baklst8,worldtlx8+2
-	dw	baklst7,worldtlx7+2
-	dw	baklst6,worldtlx6+2
-	dw	baklst5,worldtlx5+2
-	dw	baklst4,worldtlx4+2
-	dw	baklst3,worldtlx3+2
-	dw	baklst2,worldtlx2+2
-	dw	baklst1,worldtlx+2
-	global dlists_objlst
-dlists_objlst
-	dw	objlst,worldtlx+2
-	dw	objlst2,worldtlx+2
-	dw	0
-#endif
-
 extern	sint32 roof_module[];
 extern	sint32 subway_module[];
 extern	sint32 street_module[];

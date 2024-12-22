@@ -95,19 +95,19 @@ void temple_calla(void)
 	alloc_vram_perm_bg_list((ADDRESS *)temple_perm_list,&temple_anims);
 
 	current_proc->a10=10;
-	(sint32)current_proc->a11=-1;
+	current_proc->a11=-1;
 
 	do
 	{
 		/* candd */
 		gso_dmawnz(obj,(ADDRESS)KANDLE1,temple_anims,0);
-		obj->oxpos.u.intpos=(short)current_proc->a11+8+2;
+		obj->oxpos.u.intpos=(sint16)current_proc->a11+8+2;
 		obj->oypos.u.intpos=0xb2+6;	//+36;
 		alloc_cache(KANDLE1,temple_anims,obj);
 		insert_object(obj,&baklst6);
 
 		/* flame */
-		(OBJECT *)current_proc->pa9=obj;
+		current_proc->pa9=(ADDRESS*)obj;
 		gso_dmawnz(obj,(ADDRESS)wik1,temple_anims,0);
 		alloc_cache(wik1,temple_anims,current_proc->pa8);
 		insert_object(current_proc->pa8,&baklst6);
@@ -116,7 +116,7 @@ void temple_calla(void)
 		obj->oypos.u.intpos=((OBJECT *)current_proc->pa9)->oypos.u.intpos-SCY(12);
 
 		CREATE(PID_BANI,candle_flame);
-		(sint32)current_proc->a11+=SCX(0x96);
+		current_proc->a11+=SCX(0x96);
 	}
 	while(--current_proc->a10>0);
 
@@ -142,7 +142,7 @@ void candle_flame(void)
 {
 	process_sleep(randu(10));
 
-	current_proc->pa9=a_candle_flame;
+	current_proc->pa9=(ADDRESS*)a_candle_flame;
 	framew(3+randu(2));
 
 	wait_forever();

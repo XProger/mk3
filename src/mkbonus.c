@@ -91,7 +91,7 @@ void bonus_count(void)
 	uint16 *pa4;
 	uint16 *pa5;
 	uint16 *pbar;
-	ADDRESS ta11;
+	ADDRESS ta11 = 0;
 	uint16 count;
 	PROCESS *ptemp;
 
@@ -103,7 +103,7 @@ void bonus_count(void)
 		process_sleep(1);
 
 //********************************************
-	ptemp=process_exist(PID_MERCY,0xffff);
+	ptemp=process_exist(PID_MERCY,0xFFFF);
 	if ( ptemp!=NULL  )
 	{
 		if ( ptemp->p_comp_flag==999 )
@@ -246,13 +246,13 @@ void bonus_count(void)
 			}
 
 			/* bonus5 */
-			*pa5=~0;						// loser = no chance for double perfect
+			*pa5=0xFFFF;						// loser = no chance for double perfect
 
 			if (*pbar==FULL_STRENGTH)		// check for perfection
 			{
 				/* win5 */
 				*pa4=1;			// flag: perfect round
-				(char *)current_proc->pa8=txt_single_flawless;
+				current_proc->pa8=(OBJECT*)txt_single_flawless;
 
 				/* win51 */
 				pds_centered((char *)current_proc->pa8,SCX(0xc8),SCY(0x60)+16);

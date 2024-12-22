@@ -104,9 +104,9 @@ void portal_zap(void)
 	/* pzap3 */
 	do
 	{
-		current_proc->pa9=a_portal_zap;
+		current_proc->pa9=(ADDRESS*)a_portal_zap;
 		framew(3);
-		(sint32)current_proc->a11=obj->oypos.pos;
+		current_proc->a11=obj->oypos.pos;
 		obj->oypos.u.intpos=SCY(0x4000);
 		process_sleep(0x30);
 		obj->oypos.pos=(sint32)current_proc->a11;

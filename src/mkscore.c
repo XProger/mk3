@@ -194,9 +194,9 @@ void setup_score_ram(void)
 	sr_ptr++;
 
 	/* character names in front of powerbars (2 entries) (7-8) */
-	SET_SCORE_RAM(sr_ptr,p1_powerbar_names[p1_name_char][2],p1_powerbar_names[p1_name_char][1],p1_powerbar_names[p1_name_char][0],1);		// p1 name
+	SET_SCORE_RAM(sr_ptr,p1_powerbar_names[p1_name_char][2],p1_powerbar_names[p1_name_char][1],(uint8)p1_powerbar_names[p1_name_char][0],1);		// p1 name
 	sr_ptr++;
-	SET_SCORE_RAM(sr_ptr,p2_powerbar_names[p2_name_char][2],p2_powerbar_names[p2_name_char][1],p2_powerbar_names[p2_name_char][0],1);		// p2 name
+	SET_SCORE_RAM(sr_ptr,p2_powerbar_names[p2_name_char][2],p2_powerbar_names[p2_name_char][1],(uint8)p2_powerbar_names[p2_name_char][0],1);		// p2 name
 	sr_ptr++;
 
 	/* solid color powerbars (2 entries) (9-10) */
@@ -478,7 +478,7 @@ void update_pmsg(void)
 		entry_13->disp_flag=0;
 		entry_14->disp_flag=0;
 		entry_15->disp_flag=0;
-		SET_SCORE_RAM(entry_6,P1_SIC_X,P1_SIC_Y,start_or_insertcoin(),1);
+		SET_SCORE_RAM(entry_6,P1_SIC_X,P1_SIC_Y,(uint8)start_or_insertcoin(),1);
 	}
 
 	/* player 2 message */
@@ -491,10 +491,10 @@ void update_pmsg(void)
 		entry_16->disp_flag=0;
 		entry_17->disp_flag=0;
 		entry_18->disp_flag=0;
-		SET_SCORE_RAM(entry_5,P2_SIC_X,P2_SIC_Y,start_or_insertcoin(),1);
+		SET_SCORE_RAM(entry_5,P2_SIC_X,P2_SIC_Y,(uint8)start_or_insertcoin(),1);
 	}
 
-	if ((ptemp=process_exist(PID_FLASHER,0xffff))!=NULL)
+	if ((ptemp=process_exist(PID_FLASHER,0xFFFF))!=NULL)
 		fastxfer(ptemp,flash_pmsg2);
 }
 
@@ -601,7 +601,7 @@ void update_control_panel(void)
 	setRECT(&area,0,0,255,255);
 	/* change default tpage directive */
 	SetDrawMode(&(cdb->dm_score),0,0,control_floor_tpage,&area);
-	AddPrim(cdb->ot_ptr,&(cdb->dm_score));
+	AddPrim(cdb->ot_ptr,(P_TAG*)&(cdb->dm_score));
 	cdb->primcnt++;
 	cdb->ot_ptr++;								/* next priority level */
 
@@ -623,7 +623,7 @@ void update_control_panel(void)
 					setUVWH(cdb->curr_prim,cp->u0,cp->v0,cp->w,cp->h);
 					SetSemiTrans(cdb->curr_prim,0);
 					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,cdb->curr_prim);
+					AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
 					cdb->curr_prim++;						/* next prim */
 					break;
 
@@ -637,7 +637,7 @@ void update_control_panel(void)
 					setUVWH(cdb->curr_prim,cp->u0,cp->v0,cp->w,cp->h);
 					SetSemiTrans(cdb->curr_prim,0);
 					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,cdb->curr_prim);
+					AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
 					cdb->curr_prim++;						/* next prim */
 					break;
 
@@ -649,7 +649,7 @@ void update_control_panel(void)
 					setUVWH(cdb->curr_prim,cp->u0,cp->v0,cp->w,cp->h);
 					SetSemiTrans(cdb->curr_prim,0);
 					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,cdb->curr_prim);
+					AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
 					cdb->curr_prim++;						/* next prim */
 					break;
 
@@ -661,7 +661,7 @@ void update_control_panel(void)
 					setUVWH(cdb->curr_prim,cp->u0,cp->v0,cp->w,cp->h);
 					SetSemiTrans(cdb->curr_prim,0);
 					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,cdb->curr_prim);
+					AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
 					cdb->curr_prim++;						/* next prim */
 					break;
 
@@ -676,7 +676,7 @@ void update_control_panel(void)
 					sprt->y0=sr_ptr->y0+18;
 					SetSemiTrans(sprt,0);
 					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,sprt);							// add to order table
+					AddPrim(cdb->ot_ptr,(P_TAG*)sprt);							// add to order table
 					break;
 				case P2_NAME_SPEC:
 					sprt=&(cdb->cp[sindex++]);
@@ -689,7 +689,7 @@ void update_control_panel(void)
 					sprt->y0=sr_ptr->y0+18;
 					SetSemiTrans(sprt,0);
 					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,sprt);							// add to order table
+					AddPrim(cdb->ot_ptr,(P_TAG*)sprt);							// add to order table
 					break;
 				case BAR_NULL:
 					break;
@@ -705,7 +705,7 @@ void update_control_panel(void)
 					SetUVWH(cdb->curr_prim,cp->u0,cp->v0,cp->w,cp->h);
 					SetSemiTrans(cdb->curr_prim,1);
 					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,cdb->curr_prim);
+					AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
 					cdb->curr_prim++;						/* next prim */
 					break;
 
@@ -726,7 +726,7 @@ void update_control_panel(void)
 					else SetSemiTrans(sprt,0);
 
 					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,sprt);							// add to order table
+					AddPrim(cdb->ot_ptr,(P_TAG*)sprt);							// add to order table
 					break;
 			}
 		}
@@ -833,7 +833,7 @@ void load_p1_name(void)
 	setRECT(&img,CP_TEXT_X+P1_NAME_TXT_X/2,(CP_TEXT_Y+P1_NAME_TXT_Y),((name_wh[pchar][0]+3)&(~3))/2,name_wh[pchar][1]);
 
 	src=(ADDRESS*)uncompress_image((uint8 *)(name_anim_imgs[pchar]));
-	LOADIMAGE(&img,src);
+	LoadImage(&img,(uint32*)src);
 }
 
 void load_p2_name(void)
@@ -848,5 +848,5 @@ void load_p2_name(void)
 	setRECT(&img,CP_TEXT_X+P2_NAME_TXT_X/2,(CP_TEXT_Y+P2_NAME_TXT_Y),((name_wh[pchar][0]+3)&(~3))/2,name_wh[pchar][1]);
 
 	src=(ADDRESS*)uncompress_image((uint8 *)(name_anim_imgs[pchar]));
-	LoadImage(&img,src);
+	LoadImage(&img,(uint32*)src);
 }

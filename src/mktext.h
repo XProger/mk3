@@ -77,8 +77,8 @@ typedef struct fnt_setup
 {
 	uint16 fnt_num;					// fnt number (a11)
 	uint16 fnt_spacing;				// fnt spacing (a10)
-	short fnt_posx;					// fnt position x (a9)
-	short fnt_posy;					// fnt position y (a9)
+	sint16 fnt_posx;					// fnt position x (a9)
+	sint16 fnt_posy;					// fnt position y (a9)
 	uint16 *fnt_pal;					// fnt palette/color (a5)
 	uint16 fnt_routine;				// fnt routine index to execute (a1)
 	uint16 fnt_sleep;					// fnt sleep (a0)
