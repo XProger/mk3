@@ -69,6 +69,7 @@
     <ClCompile Include="sound.c" />
     <ClCompile Include="timer.c" />
     <ClCompile Include="input.c" />
+    <ClCompile Include="draw.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\bigstack.h" />

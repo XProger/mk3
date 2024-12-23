@@ -4,11 +4,15 @@
 #include "mkfile.h"
 #include "wessapi.h"
 #include "wessarc.h"
+#include "bigstack.h"
 
 static char wmd_buf[WMD_SIZE];
 
-uint8 lcd_buf[512 * 1024];
-uint8 *lcd_buf_ptr = lcd_buf;
+#define CHUNKSIZE 2048
+
+static uint8 lcd_data[512 * 1024]; // TODO cut the music track from select.lcd
+uint8 *lcd_buf = lcd_data;
+uint8 *lcd_buf_ptr;
 
 #define WMD_NAME "SNDDATA\\MK3SND.WMD"
 
@@ -133,9 +137,6 @@ static const char* lcddatalist_arr[] = {
     NULL
 };
 
-#define CHUNKSIZE 2048
-static char chunk[CHUNKSIZE];//80096394
-
 extern pmasterstat *pm_stat;
 extern patchinfo_header *lcd_ppat_data_patchinfo;
 extern patch_group_data *lcd_ppat_info;
@@ -148,19 +149,16 @@ void LoadWMD(const char *name)
 
 void LoadLCD(const char *name)
 {
-	File_IO_Struct *fileptr;
-	sint32 i, size, count;
+    sint32 i, count;
     sint16 *ids;
     patchinfo_header *patchinfo;
 
-	fileptr = module_os_open(name);
-    size = module_os_size(fileptr) - CHUNKSIZE;
-    module_os_read(chunk, CHUNKSIZE, fileptr);
-    module_os_read(lcd_buf_ptr, size, fileptr);
-    module_os_close(fileptr);
+    CallOnBigStack((void*)app_fread, name, 0, lcd_buf_ptr);
 
-    count = ((sint16*)chunk)[0];
-    ids = &((sint16*)chunk)[1];
+    count = ((sint16*)lcd_buf_ptr)[0];
+    ids = &((sint16*)lcd_buf_ptr)[1];
+
+    lcd_buf_ptr += CHUNKSIZE; // TODO move LCD header to the end
 
     for (i = 0; i < count; i++)
     {

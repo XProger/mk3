@@ -9,7 +9,6 @@
 ******************************************************************************/
 
 /* INCLUDES */
-#include <stdio.h>
 #include "system.h"
 #include "mkbkgd.h"
 #include "mkobj.h"

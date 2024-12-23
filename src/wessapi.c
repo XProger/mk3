@@ -1012,7 +1012,7 @@ void assigntrackstat(track_status *ptk_stat, track_data *ptk_info)
     */
     /*------------------------------------------------------------------*/
 
-extern uint8 lcd_buf[512 * 1024];
+extern uint8 *lcd_buf;
 
 extern patches_header *lcd_ppat_data_patches;//L800758F8
 extern patchmaps_header *lcd_ppat_data_patchmaps;//L800758FC
@@ -1034,7 +1034,6 @@ int wess_seq_structrig (sequence_data *psq_info,
     track_data *ptk_info;
     track_status *ptk_stat;
     sint32 patch;
-    uint8 *data;
     sint32 pos;
     patchmaps_header *map;
 
@@ -1050,9 +1049,8 @@ int wess_seq_structrig (sequence_data *psq_info,
     if (pos == 0)
         return 0;
 
-    data = (uint8*)lcd_buf + pos;// +32;
-    sample_play(data, (map->root_key << 8) | map->fine_adj, map->volume, map->pan);
-    return 0;
+    sample_play(lcd_buf + pos, (map->root_key << 8) | map->fine_adj, map->volume, map->pan);
+    return 0; // TODO psq_stat tracks?
 
     /* runs trigger function and update status structures for api */
 

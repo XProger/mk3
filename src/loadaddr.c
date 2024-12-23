@@ -80,14 +80,5 @@ int pheap_endmark   = 0xFFFFFFFF;
 
 char *pheap_loadaddr = (char*)player_heap;
 char *level_loadaddr = (char*)level_heap;
-void *palette_loadaddr;
-void *fightint_loadaddr;
-
-//WIN95: The folowing are additional load addresses to  
-//       conpesate for the removal of the Overlay system.
-// Load address of current bkgd_texture
-char*bkgd_texture_loadaddr;
-char*permanent_art_loadaddr0;
-char*permanent_art_loadaddr1;
 
 

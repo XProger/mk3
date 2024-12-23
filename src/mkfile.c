@@ -29,6 +29,7 @@ extern sint32 sonyf1_data[];
 #include "mkos.h"
 
 #include "mkpal.h"
+#include "bigstack.h"
 
 extern uint32 system_marker;
 extern uint16 f_load;
@@ -503,79 +504,16 @@ char *level_texture_filename[]=
 };
 #endif
 
-#ifdef USE_OVERLAY_LOADER
-int texture_level_load(uint16 level,uint16 sync)
+int texture_level_load(uint16 level, uint16 sync)
 {
-	char *path;
-
-	if ((path = level_texture_filename[level]) != (char *)NO_FILE )
-	{
-		permanent_art_loadaddr0 = p2_heap;
-		permanent_art_loadaddr1 = p2_heap;
-		bkgd_texture_loadaddr   = p2_heap;
-		LoadOverlay(path,p2_heap);
-		return(0);
-	}
-	return(-1);
+    if (level_texture_filename[level] != (char*)NO_FILE)
+    {
+        CallOnBigStack((void*)app_fread, level_texture_filename[level], sync, p2_heap);
+        //app_fread(level_texture_filename[level], sync, p2_heap);
+        return(0);
+    }
+    return(-1);
 }
-#else
-int texture_level_load(uint16 level,uint16 sync)
-{
-	File_IO_Struct *pfile;
-	int length;
-
-	if (level_texture_filename[level]!=(char *)NO_FILE )
-	{
-		// Set overlay pointers acording to load level types 
-		switch( level )
-		{
-		case LVL_CONTROL:
-			permanent_art_loadaddr0 = level_texture_filename[level];
-			break;
-		case LVL_LOADING:
-			permanent_art_loadaddr1 = level_texture_filename[level];
-			break;
-		default:
-			bkgd_texture_loadaddr = level_texture_filename[level];
-		}
-		/* retrieve file bin data */
-		pfile=module_os_open(level_texture_filename[level]);
-		length=module_os_size(pfile);
-
-		if ( sync & ASYNC_LOAD )
-		{
-#if _CD_VERSION_
-#if SONY_CD_HACK
-			psxcd_async_read(p2_heap,(length>5*2048)?5*2048:length,pfile);
-			while ( psxcd_async_on() )
-				process_sleep(1);
-			pfile=module_os_open(level_texture_filename[level]);
-#endif
-			psxcd_async_read(p2_heap,length,pfile);
-			return(0);
-#else
-#if SONY_CD_HACK
-			module_os_read(p2_heap,(length>5*2048)?5*2048:length,pfile);
-			pfile=module_os_open(level_texture_filename[level]);
-#endif
-			module_os_read(p2_heap,length,pfile);
-#endif
-		}
-		else
-		{
-#if SONY_CD_HACK
-			module_os_read(p2_heap,(length>5*2048)?5*2048:length,pfile);
-			pfile=module_os_open(level_texture_filename[level]);
-#endif
-			module_os_read(p2_heap,length,pfile);
-		}
-
-		module_os_close(pfile);
-		return(0);
-	}
-	else return(-1);
-}
-#endif
 
 /******************************************************************************
  Function: int character_texture_load(uint16 pchar,uint16 type,void *dest,uint16 sync)
@@ -709,100 +647,34 @@ char *char_lia_rip[]=
 #endif
 int character_texture_load(uint16 pchar,uint16 type,void *dest,uint16 sync)
 {
-#ifdef USE_OVERLAY_LOADER // windows 95 overlays
-	sint32 size;
-	char *fname;
+    const char *name;
 
-	fname = char_texture_filename[pchar][type];
+    /* pick correct case */
+    switch ((uint32)char_texture_filename[pchar][type])
+    {
+        case NO_FILE:
+            return(0);
+            break;
+        case CHAR_SPECIAL_1:                    // KANO SKEL RIP
+            name = char_kano_skel[(current_proc->pdata.p_otherguy)->ochar];
+            break;
+        case CHAR_SPECIAL_2:                    // LIA SKIN RIP
+            name = char_lia_rip[(current_proc->pdata.p_otherguy)->ochar];
+            break;
+        case CHAR_SPECIAL_4:                    // SHEEVA RIP
+            name = char_sg_rip[(current_proc->pdata.p_otherguy)->ochar];
+            break;
+        case CHAR_SPECIAL_6:                    // SMOKE BOMB
+            name = char_smoke_bomb[(current_proc->pdata.p_otherguy)->ochar];
+            break;
+        default:                // NORMAL LOAD
+            name = char_texture_filename[pchar][type];
+            break;
+    }
 
-	switch((uint32)fname)
-	{
-		case NO_FILE:
-			return(0);
-		case CHAR_SPECIAL_1:                    // KANO SKEL RIP
-			fname = char_kano_skel[(current_proc->pdata.p_otherguy)->ochar];
-			break;
-		case CHAR_SPECIAL_2:                    // LIA SKIN RIP
-			fname = char_lia_rip[(current_proc->pdata.p_otherguy)->ochar];
-			break;
-		case CHAR_SPECIAL_4:                    // SHEEVA RIP
-			fname = char_sg_rip[(current_proc->pdata.p_otherguy)->ochar];
-			break;
-		case CHAR_SPECIAL_6:                    // SMOKE BOMB
-			fname = char_smoke_bomb[(current_proc->pdata.p_otherguy)->ochar];
-			break;
-	}
-
-
-	if ( sync & FATAL_LOAD)
-	{
-		int length;
-
-		// Get size of file to adjust fatality pointer
-		length = SizeOverlay(fname);
-
-		/* set correct dest ptr */
-		((uint8 *)dest)-=length;                                 // set dest ptr back length
-		(sint32)dest-=(sint32)((uint32)dest & 0x3);               // make sure we are uint32 aligned
-		finish_heap_ptr=dest;                                   // set finish to correct position
-	}
-
-	if(fname != NULL)
-		size = LoadOverlay(fname,dest);
+    CallOnBigStack((void*)app_fread, name, sync, dest);
 
     return(0);
-#else 
-	File_IO_Struct *pfile;
-	int length;
-
-	/* pick correct case */
-	switch ((uint32)char_texture_filename[pchar][type])
-	{
-		case NO_FILE:
-			return(0);
-			break;
-		case CHAR_SPECIAL_1:                    // KANO SKEL RIP
-			pfile=module_os_open(char_kano_skel[(current_proc->pdata.p_otherguy)->ochar]);
-			break;
-		case CHAR_SPECIAL_2:                    // LIA SKIN RIP
-			pfile=module_os_open(char_lia_rip[(current_proc->pdata.p_otherguy)->ochar]);
-			break;
-		case CHAR_SPECIAL_4:                    // SHEEVA RIP
-			pfile=module_os_open(char_sg_rip[(current_proc->pdata.p_otherguy)->ochar]);
-			break;
-		case CHAR_SPECIAL_6:                    // SMOKE BOMB
-			pfile=module_os_open(char_smoke_bomb[(current_proc->pdata.p_otherguy)->ochar]);
-			break;
-		default:                // NORMAL LOAD
-			pfile=module_os_open(char_texture_filename[pchar][type]);
-			break;
-	}
-
-	length=module_os_size(pfile);
-
-	if ( sync & FATAL_LOAD)
-	{
-		/* set correct dest ptr */
-        dest = COMPUTE_ADDR(dest, -length);                                      // set dest ptr back length
-		dest = (void*)((intptr_t)dest - ((intptr_t)dest & 0x3));                                               // make sure we are uint32 aligned
-		finish_heap_ptr=dest;                                                   // set finish to correct position
-	}
-
-	if ( sync & ASYNC_LOAD )
-	{
-#if _CD_VERSION_
-		psxcd_async_read(dest,length,pfile);
-		return(0);
-#else
-		module_os_read(dest,length,pfile);
-#endif
-	}
-	else module_os_read(dest,length,pfile);
-
-	module_os_close(pfile);
-
-	return(0);
-#endif
 }
 
 /******************************************************************************
@@ -947,57 +819,8 @@ OVL goverlay_table[]=
 #endif
 int generic_overlay_load(uint16 overnum)
 {
-#ifdef USE_LINKED_DATA
-	return(0);
-#else
-	File_IO_Struct *pfile;
-	int length;
-
-	/* retrieve file data */
-	pfile=module_os_open(goverlay_table[overnum].ovl_file);
-
-#if FLUSH
-	/* flush for overlays, cache coherency */
-	EnterCriticalSection_PSX();
-#if FLUSH_RAM
-	FlushCacheRam();
-#else
-	psxcd_stop();
-	while ( psxcd_waiting_for_pause() ) ;
-  CdFlush();
-	FlushCache();
-#endif
-	ExitCriticalSection_PSX();
-#endif
-
-	length=module_os_size(pfile);
-#if SONY_CD_HACK
-	module_os_read(*goverlay_table[overnum].ovl_addr,(length>5*2048)?5*2048:length,pfile);                  // for sony error that reads bad 1st sector once in blue moon
-	pfile=module_os_open(goverlay_table[overnum].ovl_file);
-#endif
-	module_os_read(*goverlay_table[overnum].ovl_addr,length,pfile);
-	module_os_close(pfile);
-
-	return(0);
-#endif
-}
-
-int async_overlay_load(uint16 overnum)
-{
-#ifdef USE_LINKED_DATA
-	return(0);
-#else
-	int length;
-	/* retrieve file data */
-	module_os_open(goverlay_table[overnum].ovl_file);
-	length=module_os_size(&module_int);
-#if _CD_VERSION_
-	psxcd_async_read(*goverlay_table[overnum].ovl_addr,length,&module_int);         // start async read
-#else
-	module_os_read(*goverlay_table[overnum].ovl_addr,length,&module_int);           // start async read
-#endif
-	return(0);
-#endif
+    CallOnBigStack((void*)app_fread, goverlay_table[overnum].ovl_file, ASYNC_LOAD, *goverlay_table[overnum].ovl_addr);
+    return(0);
 }
 
 /******************************************************************************

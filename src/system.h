@@ -69,7 +69,7 @@ typedef unsigned int uint32;
 #define SYSTEM_ZERO_CLR 0x0001                          /* zero set bit off */
 #define SYSTEM_ZERO_MASK        (SYSTEM_ZERO_SET+SYSTEM_ZERO_CLR)       /* create mask for zero bits */
 
-#define STKSIZE (4096) // TODO 256                                      /* process stack size */
+#define STKSIZE (256)                                                   /* process stack size */
 
 /*
  * Debugging Macros
@@ -565,6 +565,26 @@ int VSync(int mode);
 void* VSyncCallback(void (*f)(void));
 
 char* MapStartKeyToString(int player);
+
+void app_init(void);
+void app_blit(void);
+void app_sync(void);
+void app_fread(char *name, sint32 sync, void *buf);
+
+void timer_init(void);
+sint32 timer_get_time(void);
+sint32 timer_get_frame(void);
+
+void input_init(void);
+void input_free(void);
+void input_reset(void);
+
+void sound_init(void);
+void sound_fill(void);
+
+void draw_clear(void);
+void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color);
+void draw_sprite(sint32 x0, sint32 y0, sint32 x1, sint32 y1, sint32 u0, sint32 v0, sint32 u1, sint32 v1, uint32 color, uint32 tpage, uint32 clut);
 
 #define setRGB0(p,_r0,_g0,_b0)\
     (p)->r0 = _r0,\

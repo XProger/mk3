@@ -1,19 +1,9 @@
 #include "system.h"
 #include "mkbkgd.h"
 #include "mkopt.h"
+#include "mkfile.h"
 
 #include <windows.h>
-
-void timer_init(void);
-sint32 timer_get_time(void);
-sint32 timer_get_frame(void);
-
-void input_init(void);
-void input_free(void);
-void input_reset(void);
-
-void sound_init(void);
-void sound_fill(void);
 
 //********************
 HWND hWnd;
@@ -22,6 +12,7 @@ HDC hDC;
 sint32 frame, last_frame;
 
 extern sint32 is_quit;
+extern uint32 SCREEN[BUFFER_WIDTH * BUFFER_HEIGHT];
 
 // app
 #define WND_SCALE 2
@@ -30,8 +21,6 @@ extern sint32 is_quit;
 
 sint32 wnd_width = WND_WIDTH;
 sint32 wnd_height = WND_HEIGHT;
-
-uint32 SCREEN[BUFFER_WIDTH * BUFFER_HEIGHT];
 
 LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
 {
@@ -138,6 +127,30 @@ void app_init(void)
 
     frame = timer_get_frame();
     last_frame = frame - 1;
+}
+
+void app_fread(char *name, sint32 sync, void *buf)
+{
+    sint32 size;
+    FILE *f;
+    
+    f = fopen(name, "rb");
+    ASSERT(f);
+    fseek(f, 0, SEEK_END);
+    size = (sint32)ftell(f);
+    fseek(f, 0, SEEK_SET);
+
+    // TODO (sync & ASYNC_LOAD) process_sleep(1)
+
+    if (sync & FATAL_LOAD)
+    {
+        buf = COMPUTE_ADDR(buf, -size);                                      // set dest ptr back length
+        buf = (void*)((intptr_t)buf - ((intptr_t)buf & 0x3));                                               // make sure we are uint32 aligned
+        finish_heap_ptr = buf;                                                   // set finish to correct position
+    }
+
+    fread(buf, 1, size, f);
+    fclose(f);
 }
 
 void app_messages(void)

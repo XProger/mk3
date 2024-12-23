@@ -135,11 +135,6 @@ extern uint16 watchdog;
 
  Description:	This is were the game starts.
 ******************************************************************************/
-void app_init(void);
-void app_blit(void);
-void app_sync(void);
-sint32 timer_get_time(void);
-
 int main(void)
 {
 	uint16 swindex;

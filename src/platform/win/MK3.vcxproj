@@ -76,6 +76,7 @@
     <ClCompile Include="..\..\valloc.c" />
     <ClCompile Include="..\..\wessapi.c" />
     <ClCompile Include="app.c" />
+    <ClCompile Include="draw.c" />
     <ClCompile Include="input.c" />
     <ClCompile Include="sound.c" />
     <ClCompile Include="timer.c" />
@@ -231,6 +232,8 @@
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>..\..\asm;..\..\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <SupportJustMyCode>false</SupportJustMyCode>
+      <Optimization>MaxSpeed</Optimization>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>

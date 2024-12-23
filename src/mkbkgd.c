@@ -373,7 +373,6 @@ void bkgd_texture_load(uint16 tsx,uint16 tsy)
 		/* set new level & load data into VRAM */
 		load_level=table_o_levels[load_bkgd];
 
-#if VERIFY_HACK
 		if ( !bkgd_preload )
 			results=texture_level_load(load_level,SYNC_LOAD);
 		else 
@@ -381,28 +380,7 @@ void bkgd_texture_load(uint16 tsx,uint16 tsy)
 
 		if (results==0)
 			vram_texture_load(tsx,tsy,(ADDRESS *)p2_heap);
-#else
-HACK:
-		if ( !bkgd_preload )
-			results=texture_level_load(load_level,SYNC_LOAD);
-		else 
-			results=0;
 
-		if ( results==0 )
-		{
-			//WIN95: p2_heap has been replaced by an indrection to bkgd_texture_loadaddr
-			entry=GET_LONG(bkgd_texture_loadaddr);
-			if (entry>7)
-			{
-				bkgd_preload=0;
-				goto HACK;
-			}
-			
-			//WIN95: p2_heap has been replaced by an indrection to bkgd_texture_loadaddr
-			vram_texture_load(tsx,tsy,(ADDRESS *)bkgd_texture_loadaddr);
-		}
-
-#endif
 		bkgd_preload=0;
 	}
 	else
