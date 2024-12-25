@@ -189,7 +189,7 @@ void sony_graphics_setup(void)
 	if (table_o_levels[load_bkgd]!=load_level)
 	{
 		/* load code and module data associated with level */
-		//level_overlay_load(table_o_levels[load_bkgd]); // TODO overlays?
+		level_overlay_load(table_o_levels[load_bkgd]);
 		f_street=0;
 	}
 
@@ -1710,7 +1710,7 @@ void dumb_animator(void)
 	while (1)
 	{
 		current_proc->a11=(ADDRESS)current_proc->pa9;
-		framew(current_proc->a10);
+		framew((uint16)current_proc->a10);
 		current_proc->pa9=(void *)current_proc->a11;
 	}
 }

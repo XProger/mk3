@@ -21,7 +21,7 @@ CXXFLAGS = $(CFLAGS)
 ASFLAGS	 = -BI -i $(SDK)/include/3do
 INCPATH	 = -I $(SDK)/include/3do -I $(SDK)/include/ttl -I ../..
 LIBPATH	 = $(SDK)/lib/3do
-LDFLAGS	 = -aif -reloc -ro-base 0 -libpath $(LIBPATH) -nodebug -remove -info Sizes
+LDFLAGS	 = -aif -reloc -ro-base 0 -libpath $(LIBPATH) -nodebug -remove -info Sizes -xref -map
 STARTUP	 = $(LIBPATH)/cstartup.o
 
 LIBS = \

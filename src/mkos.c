@@ -427,7 +427,7 @@ void process_dispatch()
  Description:	 This routine will set a process's sleep time and then context switch
 				 back to the dispatch routine.
 ******************************************************************************/
-void process_sleep(uint16 sleep_time)
+void process_sleep(sint32 sleep_time)
 {
 #if PAL_VERSION==1
 	current_proc->ptime=(sleep_time*50)/60;			/* set sleep time */

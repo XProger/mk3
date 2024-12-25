@@ -69,7 +69,11 @@ typedef unsigned int uint32;
 #define SYSTEM_ZERO_CLR 0x0001                          /* zero set bit off */
 #define SYSTEM_ZERO_MASK        (SYSTEM_ZERO_SET+SYSTEM_ZERO_CLR)       /* create mask for zero bits */
 
+#ifdef _DEBUG
+#define STKSIZE (4096)                                                   /* process stack size */
+#else
 #define STKSIZE (256)                                                   /* process stack size */
+#endif
 
 /*
  * Debugging Macros
@@ -497,7 +501,7 @@ void load_perm_art(void);
 
 // use SCORE_P as base palette to calc the actual hw offset
 // TODO x64 fix hardcoded PSX palette address
-#define FIX_ADDR_PSX(addr) if ((sint32)addr < 0) { addr = (void*)((intptr_t)SCORE_P + (intptr_t)addr - 0x80010000LL); }
+#define FIX_ADDR_PSX(addr) if ((sint32)addr < 0) { addr = (void*)((intptr_t)SCORE_P + (intptr_t)addr - 0x80010000); }
 
 #define SET_BLUE(rgb)  ((rgb) & (0x1f<<10))
 #define SET_GREEN(rgb)  ((rgb) & (0x1f<<5))

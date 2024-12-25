@@ -218,7 +218,7 @@ void single_pal_fader(void)
 		newfade((uint16 *)(&(current_proc->Stack)),palptr->palid);
 		palset_xfer(FORE_CLUT_START_X+((l%CLUT_FACTOR)<<CLUT_SHIFT_SIZE),
 FORE_CLUT_START_Y+(l/CLUT_FACTOR),(uint16 *)(&(current_proc->Stack)));
-		process_sleep((uint32)current_proc->pa8);
+		process_sleep((sint32)current_proc->pa8);
 	}
 	while(GET_WORD(current_proc->a11)!=0xffff);
 

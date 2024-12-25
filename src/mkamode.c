@@ -111,6 +111,8 @@ void amode(void)
 		/* load sound stuff */
 		sound_module_load(SMOD_SELECT);
 
+        play_generic_tune(TRK_ATTRACT);
+
 		//aama_message();
 //BKF
 {
@@ -240,6 +242,7 @@ void quote(void)
 	fadein_jsrp(0x40*4);
 }
 
+#if 0
 /******************************************************************************
  Function: void midway_presents(void);
 
@@ -279,6 +282,7 @@ void midway_presents(void)
 #endif
 	return;
 }
+#endif
 
 /******************************************************************************
  Function: void legal_page(void)

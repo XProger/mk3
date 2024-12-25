@@ -248,7 +248,7 @@ COMB8:
 			goto COMB0;					// neg = process it
 		}
 
-		process_sleep((uint16)(ADDRESS)(ctbl->c_next));
+		process_sleep((sint32)(ADDRESS)(ctbl->c_next));
 		goto COMB9;
 	}
 	else

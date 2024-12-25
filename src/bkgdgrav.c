@@ -238,7 +238,7 @@ void moon_proc(void)
 {
 	while (1)
 	{
-		process_sleep((uint16)randu_minimum(0x40,0x40));
+		process_sleep(randu_minimum(0x40,0x40));
 
 		current_proc->pa9=(ADDRESS*)a_moon;
 		framew(8);

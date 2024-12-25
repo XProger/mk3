@@ -368,7 +368,7 @@ void calla_subway(void)
 	do
 	{
 		make_a_gleam(&baklst1,x,y);
-		make_a_gleam(&baklst1,x,y+SCY(0x15)+2);	// down to the lower rai
+		make_a_gleam(&baklst1,x,(sint16)(y+SCY(0x15)+2));	// down to the lower rai
 		x+=(SCX(0xe0)*2);						// move under the next lamp
 	}
 	while(--loop>0);
@@ -380,7 +380,7 @@ void calla_subway(void)
 	do
 	{
 		make_a_gleam(&baklst2,x,y);
-		make_a_gleam(&baklst2,x,y+SCY(0x15)+2);	// down to the lower rai
+		make_a_gleam(&baklst2,x,(sint16)(y+SCY(0x15)+2));	// down to the lower rai
 		x+=(SCX(0xe0)*2);						// move under the next lamp
 	}
 	while(--loop>0);

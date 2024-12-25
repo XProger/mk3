@@ -132,7 +132,7 @@ void process_kill_class(uint16,uint16);
 PROCESS *process_exist(uint16,uint16);
 void process_suicide(void);
 void process_dispatch(void);
-void process_sleep(uint16);
+void process_sleep(sint32);
 void timer_interrupt(void);
 
 // in context.asm  note the "int" return types.  This hopefully wil flag the MSVC compiler that EAX is trashed

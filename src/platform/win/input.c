@@ -52,10 +52,10 @@ void input_init(void)
     sint32 i;
     memset(joy_dev, 0, sizeof(joy_dev));
 
-    h = LoadLibrary(L"xinput1_3.dll");
+    h = LoadLibrary("xinput1_3.dll");
     if (h == NULL)
     {
-        h = LoadLibrary(L"xinput9_1_0.dll");
+        h = LoadLibrary("xinput9_1_0.dll");
     }
 
     if (!h)

@@ -97,26 +97,27 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
 
 void app_init(void)
 {
+	int wx, wy;
     WNDCLASSEX wcex;
     RECT r = { 0, 0, wnd_width, wnd_height };
 
     AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, 0);
-    int wx = (GetSystemMetrics(SM_CXSCREEN) - (r.right - r.left)) / 2;
-    int wy = (GetSystemMetrics(SM_CYSCREEN) - (r.bottom - r.top)) / 2;
+    wx = (GetSystemMetrics(SM_CXSCREEN) - (r.right - r.left)) / 2;
+    wy = (GetSystemMetrics(SM_CYSCREEN) - (r.bottom - r.top)) / 2;
 
     memset(&wcex, 0, sizeof(wcex));
     wcex.cbSize         = sizeof(WNDCLASSEX);
     wcex.style          = CS_HREDRAW | CS_VREDRAW;
     wcex.hInstance      = GetModuleHandle(NULL);
-    wcex.hIcon          = LoadIcon(wcex.hInstance, L"MAINICON");
+    wcex.hIcon          = LoadIcon(wcex.hInstance, "MAINICON");
     wcex.hCursor        = LoadCursor(NULL, IDC_ARROW);
     wcex.hbrBackground  = (HBRUSH)GetStockObject(BLACK_BRUSH);
-    wcex.lpszClassName  = L"MK3";
+    wcex.lpszClassName  = "MK3";
     wcex.hIconSm        = wcex.hIcon;
     wcex.lpfnWndProc    = &app_proc;
     RegisterClassEx(&wcex);
 
-    hWnd = CreateWindow(L"MK3", L"Mortal Kombat 3", WS_OVERLAPPEDWINDOW, wx + r.left, wy + r.top, r.right - r.left, r.bottom - r.top, 0, 0, wcex.hInstance, 0);
+    hWnd = CreateWindow("MK3", "Mortal Kombat 3", WS_OVERLAPPEDWINDOW, wx + r.left, wy + r.top, r.right - r.left, r.bottom - r.top, 0, 0, wcex.hInstance, 0);
     hDC = GetDC(hWnd);
 
     ShowWindow(hWnd, SW_SHOWDEFAULT);

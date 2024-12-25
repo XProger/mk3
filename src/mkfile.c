@@ -1044,59 +1044,26 @@ char *level_overlay_table[]=
 
 int level_overlay_load(uint16 level)
 {
-//WIN95: FIX_OVERLAY_LOADER
-#ifdef USE_LINKED_DATA
-	return(0);
-#else 
-	File_IO_Struct *pfile;
-	int length;
+    void *buf;
 
-	/* make sure we have a valid level */
-	length=sizeof(level_overlay_table)/sizeof(level_overlay_table[0]);
-	if (level>=sizeof(level_overlay_table)/sizeof(level_overlay_table[0]))
-		return(-1);
+    if (level >= ArrayCount(level_overlay_table))
+        return(-1);
 
-	/* make sure there is something to load */
-	if ( level_overlay_table[level]==(char *)NO_FILE )
-		return(0);
+    if (level_overlay_table[level] == (char *)NO_FILE)
+        return(0);
 
-	/* retrieve file ovl data */
-#if FLUSH
-	/* flush for overlays, cache coherency */
-	EnterCriticalSection_PSX();
-#if FLUSH_RAM
-	FlushCache();
-#else
-	psxcd_stop();
-	while ( psxcd_waiting_for_pause() ) ;
-  CdFlush();
-	FlushCache();
-#endif
-	ExitCriticalSection_PSX();
-#endif
+    if ((level >= 17 && level <= 30) || (level >= 44 && level <= 59))
+    {
+        buf = pheap_loadaddr;
+    }
+    else
+    {
+        buf = level_loadaddr;
+    }
 
-	pfile=module_os_open(level_overlay_table[level]);
-	length=module_os_size(pfile);
-	if ( (level>=17 && level<=30) || (level>=44 && level<=59))
-	{
-#if SONY_CD_HACK
-		module_os_read(pheap_loadaddr,(length>5*2048)?5*2048:length,pfile);
-		pfile=module_os_open(level_overlay_table[level]);
-#endif
-		module_os_read(pheap_loadaddr,length,pfile);
-	}
-	else
-	{
-#if SONY_CD_HACK
-		module_os_read(level_loadaddr,(length>5*2048)?5*2048:length,pfile);
-		pfile=module_os_open(level_overlay_table[level]);
-#endif
-		module_os_read(level_loadaddr,length,pfile);
-	}
-	module_os_close(pfile);
+    CallOnBigStack((void*)app_fread, level_overlay_table[level], 0, buf);
 
-	return(0);
-#endif 
+    return(0);
 }
 
 extern uint16 displayon;
