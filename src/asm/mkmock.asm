@@ -63,27 +63,6 @@ _mockpit_module:
     DD  MKPIT4BMOD,_worldtlx4
     DD  0,0
 
-pit_scroll:
-    DD  0*SCX/100               ; 8
-    DD  0*SCX/100               ; 7
-    DD  000H*SCX/100                ; 6
-    DD  000H*SCX/100                ; 5
-    DD  0*SCX/100           ; 4
-    DD  08000H*SCX/100          ; 3
-    DD  0c000H*SCX/100          ; 2
-    DD  020000H*SCX/100         ; 1
-    DD  020000H*SCX/100         ; player list
-
-dlists_pit:
-    DD  _baklst4,_worldtlx4 + 16/8
-    DD  _baklst3,_worldtlx3 + 16/8
-    DD  _baklst2,_worldtlx2 + 16/8
-    DD  _baklst1,_worldtlx1 + 16/8
-;   dw   - 1,_floor_code
-    DD  _objlst,_worldtlx + 16/8
-    DD  _objlst2,_worldtlx + 16/8
-    DD  0
-
 ;*********************************
 ;**         FLOOR DATA          **
 ;*********************************

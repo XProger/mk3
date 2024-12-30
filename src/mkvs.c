@@ -29,7 +29,6 @@
 
 #include "mkladder.h"
 
-extern void *vs_module[];
 extern OIMGTBL *battle_digits[];
 
 /******************************************************************************

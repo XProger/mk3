@@ -18,9 +18,6 @@
 ;**			EXTERNALS			**
 ;*********************************
 ;	EXTRN _logobg_CLT:DWORD
-	EXTRN _no_scroll:DWORD
-	EXTRN _dlists_bogus:DWORD
-	EXTRN _dlists_buyin:DWORD
 
 	PUBLIC _FRAME01
 	PUBLIC _POLE01

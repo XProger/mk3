@@ -374,6 +374,4 @@ extern STRKTBL *combo_strike_table[];
 #define dec_my_p_hit decp3(current_proc)
 #define dec_his_p_hit decp3(current_proc->pdata.p_otherproc)
 
-/* bogus dlist */
-#define bogus_dlist dlists=dlists_bogus
 #endif /* __mk_util_h__ */

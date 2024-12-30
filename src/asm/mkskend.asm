@@ -12,14 +12,6 @@
     include mkchar.i
     include mkbkgd.i
 
-
-;*********************************
-;**         EXTERNALS           **
-;*********************************
-    EXTRN  _dlists_buyin:DWORD
-    EXTRN  _no_scroll:DWORD
-    EXTRN  _skdie_calla:DWORD
-
     _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
 ;*********************************
@@ -176,7 +168,7 @@ _skdie1_module:
 
     DD  _skdie_calla ; routine: make lightning proc
     DD  portal_scroll   ; scroll table
-    DD  dlists_roof
+    DD  dlists_roof2
 
     DD  _bakmods
     DD  citymodBMOD     ; _baklst1
@@ -214,7 +206,7 @@ _skdie2_module:
     DW  640             ; scroll right limit
     DD  _calla_return            ; routine: make lightning proc
     DD  portal_scroll   ; scroll table
-    DD  dlists_roof
+    DD  dlists_roof2
 
     DD  _bakmods
     DD  citymodBMOD     ; _baklst1
@@ -231,29 +223,6 @@ _skdie2_module:
     DD  bgcityBMOD,_worldtlx7
 
     DD  0,0
-
-dlists_roof:
-    DD  _baklst7,_worldtlx + 16/8
-    DD  _baklst6,_worldtlx6 + 16/8
-    DD  _baklst5,_worldtlx5 + 16/8
-    DD  _baklst4,_worldtlx4 + 16/8
-    DD  _baklst3,_worldtlx3 + 16/8
-    DD  _baklst2,_worldtlx2 + 16/8
-    DD  _baklst1,_worldtlx1 + 16/8
-    DD  _objlst,_worldtlx + 16/8
-    DD  _objlst2,_worldtlx + 16/8
-    DD  0
-
-portal_scroll:
-    DD  0       ; 8
-    DD  0       ; 7
-    DD  0       ; 6
-    DD  0       ; 5
-    DD  0       ; 4
-    DD  0       ; 3
-    DD  020000H*SCX/100     ; 2
-    DD  0       ; 1
-    DD  020000H*SCX/100         ; player list
 
 ;WIN95: FIX_REMOVED_EXECESS_HEAPS
 ;    ALIGN 4
@@ -297,27 +266,6 @@ _skdiepit_module:
     DD  MKPIT3BMOD,_worldtlx3
     DD  MKPIT4BMOD,_worldtlx4
     DD  0,0
-
-pit_scroll:
-    DD  0*SCX/100               ; 8
-    DD  0*SCX/100               ; 7
-    DD  000H*SCX/100                ; 6
-    DD  000H*SCX/100                ; 5
-    DD  0*SCX/100           ; 4
-    DD  08000H*SCX/100          ; 3
-    DD  0c000H*SCX/100          ; 2
-    DD  020000H*SCX/100         ; 1
-    DD  020000H*SCX/100         ; player list
-
-dlists_pit:
-    DD  _baklst4,_worldtlx4 + 16/8
-    DD  _baklst3,_worldtlx3 + 16/8
-    DD  _baklst2,_worldtlx2 + 16/8
-    DD  _baklst1,_worldtlx1 + 16/8
-;   dw   - 1,_floor_code
-    DD  _objlst,_worldtlx + 16/8
-    DD  _objlst2,_worldtlx + 16/8
-    DD  0
 
     _DATA ENDS
     end

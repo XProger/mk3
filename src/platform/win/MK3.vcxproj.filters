@@ -147,9 +147,6 @@
     <MASM Include="..\..\asm\mkbrig.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mkbta.asm">
-      <Filter>asm</Filter>
-    </MASM>
     <MASM Include="..\..\asm\mkbuydt.asm">
       <Filter>asm</Filter>
     </MASM>
@@ -243,10 +240,10 @@
     <MASM Include="..\..\asm\mktextdt.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mktitle.asm">
+    <MASM Include="..\..\asm\mkverse.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mkverse.asm">
+    <MASM Include="..\..\asm\mktitle.asm">
       <Filter>asm</Filter>
     </MASM>
   </ItemGroup>

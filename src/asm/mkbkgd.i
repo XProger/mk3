@@ -26,7 +26,6 @@ SKIP_BAKMOD equ 1
 FORCE_EXIT equ -1
 CENTER_X equ -2
 
-	EXTRN _bakmods:DWORD
     EXTRN _worldtlx:DWORD
     EXTRN _worldtlx1:DWORD
     EXTRN _worldtlx2:DWORD
@@ -54,43 +53,57 @@ CENTER_X equ -2
     EXTRN _scrollx6:DWORD
     EXTRN _scrollx7:DWORD
     EXTRN _scrollx8:DWORD
-    EXTRN _objlst:DWORD
-    EXTRN _objlst2:DWORD
-    EXTRN _baklst1:DWORD
-    EXTRN _baklst2:DWORD
-    EXTRN _baklst3:DWORD
-    EXTRN _baklst4:DWORD
-    EXTRN _baklst5:DWORD
-    EXTRN _baklst6:DWORD
-    EXTRN _baklst7:DWORD
-    EXTRN _baklst8:DWORD
-    EXTRN _baklst9:DWORD
 
-    EXTRN _objlst_t:DWORD
-    EXTRN _baklst1_t:DWORD
-    EXTRN _baklst2_t:DWORD
-    EXTRN _baklst3_t:DWORD
-    EXTRN _baklst4_t:DWORD
-    EXTRN _baklst5_t:DWORD
-    EXTRN _baklst6_t:DWORD
-    EXTRN _baklst7_t:DWORD
-    EXTRN _baklst8_t:DWORD
-
-    EXTRN _worldtlx8_t:DWORD
-    EXTRN _worldtlx7_t:DWORD
-    EXTRN _worldtlx6_t:DWORD
-    EXTRN _worldtlx5_t:DWORD
-    EXTRN _worldtlx4_t:DWORD
-    EXTRN _worldtlx3_t:DWORD
-    EXTRN _worldtlx2_t:DWORD
-    EXTRN _worldtlx1_t:DWORD
-    EXTRN _worldtlx_t:DWORD
-
-    EXTRN _calla_return:DWORD
     EXTRN _skew_7:DWORD
-    EXTRN _floor_code:DWORD
-    EXTRN _shadow_p1p2:DWORD
-    EXTRN _use_next_y:DWORD
-    EXTRN _use_worldtly_t:DWORD
-    EXTRN _check_only_t:DWORD
-    EXTRN _use_worldtly:DWORD
+
+_calla_return   equ 0
+_calla_bell     equ 1
+_bridge_calla   equ 2
+_calla_city     equ 3
+_calla_bank     equ 4
+_grave_calla    equ 5
+_calla_pit      equ 6
+_mk3_calla      equ 7
+_calla_subway   equ 8
+_calla_street   equ 9
+_skdie_calla    equ 10
+_calla_tower    equ 11
+_calla_soul     equ 12
+_temple_calla   equ 13
+
+_no_scroll      equ 0
+bell_scroll     equ 1
+bridge_scroll   equ 2
+city_scroll     equ 3
+bank_scroll     equ 4
+grave_scroll    equ 5
+pit_scroll      equ 6
+portal_scroll   equ 7
+subway_scroll   equ 8
+street_scroll   equ 9
+tower_scroll    equ 10
+soul_scroll     equ 11
+temple_scroll   equ 12
+
+_dlists_bogus               equ 0
+_dlists_buyin               equ 1
+dlists_bell                 equ 2
+dlists_bridge               equ 3
+dlists_roof                 equ 4
+dlists_roof2                equ 5
+dlists_bank                 equ 6
+_dlists_bank_to_roof        equ 7
+dlists_grave                equ 8
+dlists_pit                  equ 9
+dlists_portal               equ 10
+dlists_psel                 equ 11
+dlists_ladder               equ 12
+dlists_subway               equ 13
+dlists_street               equ 14
+_dlists_subway_to_street    equ 15
+dlists_tower                equ 16
+dlists_soul                 equ 17
+_dlists_soul_to_tower       equ 18
+dlists_temple               equ 19
+
+_bakmods        equ 0   ; hardcoded on C side TODO remove

@@ -1143,14 +1143,6 @@ void r_combo5(void)
 
  Description:	react to upper cut
 ******************************************************************************/
-extern void *street_module[];
-extern void *tower_module[];
-extern void *roof_module[];
-
-extern void *dlists_subway_to_street[];
-extern void *dlists_bank_to_roof[];
-extern void *dlists_soul_to_tower[];
-
 void r_uppercut(void)
 {
 	if (current_proc->a10==0xedb00)

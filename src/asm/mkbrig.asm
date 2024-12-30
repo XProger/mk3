@@ -20,11 +20,6 @@ include mkchar.i
 include mkbkgd.i
 
 ;*********************************
-;**         EXTERNALS           **
-;*********************************
-    EXTRN  _bridge_calla:DWORD
-
-;*********************************
 ;**         PALETTES
 ;*********************************
     ALIGN 4
@@ -417,28 +412,6 @@ bridge_floor_info:
     DD 43
     DD _scrollx1
     DD _skew_7
-
-bridge_scroll:
-    DD 0*SCX/100            ; 8
-    DD 0*SCX/100            ; 7
-    DD 0*SCX/100            ; 6
-    DD 0*SCX/100            ; 5
-    DD 0*SCX/100            ; 4 - papers (this should match _baklst1)
-    DD 0*SCX/100            ; 3 - far buildings and sky
-    DD 08000h*SCX/100       ; 2 - close buildings
-    DD 01a000h*SCX/100      ; 1 - bridge wall
-    DD 020000h*SCX/100      ; 0 - players
-
-dlists_bridge:
-    DD _baklst3,_worldtlx3+16/8
-    DD _baklst2,_worldtlx2+16/8
-    DD _baklst1,_worldtlx1+16/8
-    DD -1,_floor_code
-    DD -1,_shadow_p1p2
-    DD _baklst4,_worldtlx1+16/8       ; draw papers 1st
-    DD _objlst,_worldtlx+16/8
-    DD _objlst2,_worldtlx+16/8
-    DD 0
 
 ;*********************************
 ;**         FLOOR DATA          **

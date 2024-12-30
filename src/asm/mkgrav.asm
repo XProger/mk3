@@ -13,11 +13,6 @@
     include mkbkgd.i
 
 ;*********************************
-;**         EXTERNALS           **
-;*********************************
-    EXTRN  _grave_calla:DWORD
-
-;*********************************
 ;**         PALETTES
 ;*********************************
 ; 	ALIGN 4
@@ -303,33 +298,6 @@ _grave_module:
     DD  36              ; floor height
     DD  _scrollx1            ; which scroll variable to follow
     DD  _skew_7
-
-grave_scroll:
-    DD  0*SCX/100           ; 8
-    DD  00000H*SCX/100          ; 7
-    DD  08000H*SCX/100          ; 6
-    DD  0c000H*SCX/100              ; 5
-    DD  010000H*SCX/100             ; 4
-    DD  014000H*SCX/100             ; 3
-    DD  018000H*SCX/100             ; 2
-    DD  01c000H*SCX/100             ; 1
-    DD  020000H*SCX/100             ; player list
-
-dlists_grave:
-    DD  _baklst8,_worldtlx8 + 16/8
-    DD  _baklst7,_worldtlx7 + 16/8
-    DD  _baklst6,_worldtlx6 + 16/8
-    DD  _baklst5,_worldtlx5 + 16/8
-    DD  _baklst4,_worldtlx4 + 16/8
-    DD  _baklst3,_worldtlx3 + 16/8
-    DD  _baklst2,_worldtlx2 + 16/8
-    DD  _baklst1,_worldtlx1 + 16/8
-    DD  _baklst9,_worldtlx1 + 16/8
-    DD   - 1,_floor_code
-    DD   - 1,_shadow_p1p2
-    DD  _objlst,_worldtlx + 16/8
-    DD  _objlst2,_worldtlx + 16/8
-    DD  0
 
 ;*********************************
 ;**         FLOOR DATA          **

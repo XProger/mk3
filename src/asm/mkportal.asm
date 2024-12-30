@@ -15,11 +15,6 @@
     include mkbkgd.i
 
 ;*********************************
-;**         EXTERNALS           **
-;*********************************
-    EXTRN  _mk3_calla:DWORD
-
-;*********************************
 ;**         PALETTES
 ;*********************************
 
@@ -200,25 +195,6 @@ _portal_module:
     DD  HIDDEN1BMOD,_worldtlx2
     DD  HIDDEN2BMOD,_worldtlx3
     DD  0,0
-
-portal_scroll:
-    DD  0       ; 8
-    DD  0       ; 7
-    DD  0       ; 6
-    DD  0       ; 5
-    DD  0       ; 4
-    DD  0       ; 3
-    DD  020000H*SCX/100     ; 2
-    DD  0       ; 1
-    DD  020000H*SCX/100         ; player list
-
-dlists_portal:
-    DD  _baklst3,_worldtlx3 + 16/8
-    DD  _baklst2,_worldtlx2 + 16/8
-    DD  _baklst1,_worldtlx1 + 16/8
-    DD  _objlst,_worldtlx + 16/8
-    DD  _objlst2,_worldtlx + 16/8
-    DD  0
 
 ;*********************************
 ;**         FLOOR DATA          **

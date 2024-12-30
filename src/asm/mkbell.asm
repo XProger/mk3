@@ -14,11 +14,6 @@
     include mkbkgd.i
 
 ;*********************************
-;**         EXTERNALS           **
-;*********************************
-    EXTRN  _calla_bell:DWORD
-
-;*********************************
 ;**         PALETTES **
 ;*********************************
     EXTRN _MKBELL_CLT:DWORD
@@ -28,6 +23,10 @@
     EXTRN _SPIKE_P:DWORD
 
     _DATA SEGMENT PARA PUBLIC USE32 'DATA'
+
+    PUBLIC _MKBELL_START
+    PUBLIC _MKBELL_END
+_MKBELL_START:
 
 ;*********************************
 ;**         ANIMATIONS          **
@@ -72,11 +71,11 @@ _EJBSPIKE_TPG:
 ;*********************************
 ;**      MODULE DATA            **
 ;*********************************
-    ;CNOP 0,4
+    ALIGN 4
     include bkgd\BELL\mkBELL.mod
     include bkgd\BELL\mkBELL2.mod
 
-    ;CNOP 0,4
+    ALIGN 4
     PUBLIC _bell_module
 _bell_module:
     DW  (32*32*4) + (32*0) + 0  ; autoerase color
@@ -125,7 +124,7 @@ _bell_module:
 ;*  module: Bell 2                                      *
 ;*                                               *
 ;**************************************************************************
-    ;CNOP 0,4
+    ALIGN 4
     PUBLIC _bell2_module
 _bell2_module:
     DW  (32*32*4) + (32*0) + 0      ; autoerase color
@@ -153,38 +152,15 @@ _bell2_module:
     DD  MKTOWERBMOD,_worldtlx8
     DD  0,0
 
-bell_scroll:
-    DD  0*SCX/100       ; 8
-    DD  04000H*SCX/100          ; 7
-    DD  08000H*SCX/100          ; 6
-    DD  0d000H*SCX/100          ; 5
-    DD  010000H*SCX/100         ; 4
-    DD  014000H*SCX/100         ; 3  -  back fence
-    DD  018000H*SCX/100         ; 2  -  front fence
-    DD  028000H*SCX/100         ; 1  -  bells
-    DD  020000H*SCX/100         ; player list
-
-dlists_bell:
-    DD  _baklst8,_worldtlx8 + 16/8
-    DD  _baklst7,_worldtlx7 + 16/8
-    DD  _baklst6,_worldtlx6 + 16/8
-    DD  _baklst5,_worldtlx5 + 16/8
-    DD  _baklst4,_worldtlx4 + 16/8
-    DD  _baklst3,_worldtlx3 + 16/8
-    DD  _baklst2,_worldtlx2 + 16/8
-    DD  _baklst1,_worldtlx1 + 16/8
-    DD   - 1,_floor_code
-    DD   - 1,_shadow_p1p2
-    DD  _objlst,_worldtlx + 16/8
-    DD  _objlst2,_worldtlx + 16/8
-    DD  0
-
 ;*********************************
 ;**         FLOOR DATA          **
 ;*********************************
-    ;CNOP 0,4
+    ALIGN 4
 FL_BELL:
     include bkgd\floors\bell\bellflor.asm
+
+    ALIGN 4
+_MKBELL_END:
 
     _DATA ENDS
     end

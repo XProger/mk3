@@ -13,12 +13,6 @@
     include mkbkgd.i
 
 ;*********************************
-;**         EXTERNALS           **
-;*********************************
-    EXTRN  _dlists_buyin:DWORD
-    EXTRN  _no_scroll:DWORD
-
-;*********************************
 ;**         PALETTES
 ;*********************************
     EXTRN _mkbuyin_CLT:DWORD

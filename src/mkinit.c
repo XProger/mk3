@@ -122,6 +122,55 @@ extern void floor_code_setup(void);
 uint16 primmax=0;
 extern uint16 watchdog;
 
+extern sint32 MKBELL_START[];
+extern sint32 MKBELL_END[];
+
+extern sint32 bell_anims[];
+extern sint32 BELLHOLE2[];
+extern sint32 BELLHOLE1A[];
+extern sint32 BELLHOLE1B[];
+extern sint32 EJBSPIKE[];
+
+
+extern sint32 MKTITLE_START[];
+extern sint32 MKTITLE_END[];
+
+void save_overlay(const char *name, sint32 start[], sint32 end[])
+{
+    FILE *f = fopen(name, "wb");
+    ASSERT(f);
+    fwrite(start, 1, (intptr_t)end - (intptr_t)start, f);
+    fclose(f);
+}
+
+//level_heap + 2156
+//level_heap + 2324
+
+
+#if 1
+void init_overlays(void)
+{
+#if 0
+    Log("level_heap + %d", (intptr_t)bell_anims - (intptr_t)MKBELL_START);
+    Log("level_heap + %d", (intptr_t)BELLHOLE2 - (intptr_t)MKBELL_START);
+    Log("level_heap + %d", (intptr_t)BELLHOLE1A - (intptr_t)MKBELL_START);
+    Log("level_heap + %d", (intptr_t)BELLHOLE1B - (intptr_t)MKBELL_START);
+    Log("level_heap + %d", (intptr_t)EJBSPIKE - (intptr_t)MKBELL_START);
+    Log("level_heap + %d", (intptr_t)bell_module - (intptr_t)MKBELL_START);
+    Log("level_heap + %d", (intptr_t)bell2_module - (intptr_t)MKBELL_START);
+    save_overlay("BKGDS\\BKGDBELL.OVL", MKBELL_START, MKBELL_END);
+#endif
+
+#if 0
+    Log("level_heap + %d", (intptr_t)title_module - (intptr_t)MKTITLE_START);
+    Log("level_heap + %d", (intptr_t)raidfly_module - (intptr_t)MKTITLE_START);
+    save_overlay("ATTRACT\\MKTITLE.OVL", MKTITLE_START, MKTITLE_END);
+#endif
+}
+#else
+void init_overlays(void) {}
+#endif
+
 /******************************************************************************
  Function: void main(void)
 
@@ -144,6 +193,8 @@ int main(void)
 	ADDRESS *display_list;
 
 //BuildSoundFiles();
+
+    init_overlays();
 
 	//WIN95 Allocate heaps
 	#ifdef FORCE_ALLOCATES
@@ -584,7 +635,7 @@ randomize((sint16)time,(sint16)time>>16);
 
 	POLLING;
 
-//win95:	dipinit();							/* init dipswitch settings */
+    dipinit();							/* init dipswitch settings */
 
 	process_initialize();				/* init process list */
 
@@ -629,11 +680,11 @@ void dipinit(void)
 	cmos_diff=2;
 	f_freeplay=0;					// no free play
 	f_no_clock=0;
-	f_smoke=0;
+	f_smoke=1;
 	f_cheat_menu=0;
 	f_nopower=0;
 	f_unlim_fatal=0;
-	f_level_select=0;
+	f_level_select=1;
 	f_one_win=0;
 	f_shang_morph=MORPH_QUASI;
 	credits=GAME_CREDITS;

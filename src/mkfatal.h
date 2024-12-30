@@ -197,8 +197,6 @@ void make_him_face_me(void);
 /* death_scream */
 #define death_scream group_sound(9)
 
-#define bogus_dlist dlists=dlists_bogus
-
 #define local_victory_animation stack_jump(victory_animation)
 
 #define make_him_invisible set_inviso(current_proc->pdata.p_otherguy)

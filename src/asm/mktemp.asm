@@ -15,8 +15,6 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTRN  _temple_calla:DWORD
-
     EXTRN _MKTEMP2x_CLT:DWORD
     EXTRN _WIKS_P:DWORD
     EXTRN _SKFIRE_P:DWORD
@@ -180,31 +178,6 @@ temple_floor_info:
     DD  51  ; + 10                ; skew height
     DD  _scrollx1        ; which scroll variable to follow
     DD  _skew_7
-
-temple_scroll:
-    DD  0*SCX/100           ; 8
-    DD  0*SCX/100           ; 7  -  tony flame
-    DD  0*SCX/100           ; 6  -  vogel flame
-    DD  028000H*SCX/100         ; 5  -  candle
-    DD  0a000H*SCX/100          ; 4
-    DD  010000H*SCX/100         ; 3
-    DD  014000H*SCX/100         ; 2
-    DD  016000H*SCX/100         ; 1  -  this matches the floor
-    DD  020000H*SCX/100     ; 0  -  player object list
-
-dlists_temple:
-    DD  _baklst4,_worldtlx4 + 16/8
-    DD  _baklst3,_worldtlx3 + 16/8
-    DD  _baklst7,_worldtlx2 + 16/8      ; tony flames
-    DD  _baklst2,_worldtlx2 + 16/8
-    DD   - 1,_floor_code
-    DD   - 1,_shadow_p1p2
-    DD  _baklst1,_worldtlx1 + 16/8
-    DD  _objlst,_worldtlx + 16/8
-    DD  _baklst5,_worldtlx5 + 16/8
-    DD  _baklst6,_worldtlx5 + 16/8
-    DD  _objlst2,_worldtlx + 16/8
-    DD  0
 
 ;*********************************
 ;**         FLOOR DATA          **

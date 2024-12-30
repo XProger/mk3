@@ -30,17 +30,19 @@
 #include "mksound.h"
 #include "psxspu.h"
 #include "valloc.h"
+#include "mkobj.h"
 
 //WIN95: Compressed temple hack
 extern uint8 *back_uncompress_image(uint8 *src);
 
+// scroll
 typedef struct stable
 {
 	sint32 scrl_value;
     void (*scrl_func)(uint16);                            /* void function(uint16) */
 } STABLE;
 
-static STABLE scrolls_table[] =
+static STABLE ss_table[] =
 {
 	{0x10000,ss_10000},
 	{0x20000,ss_20000},
@@ -52,6 +54,544 @@ static STABLE scrolls_table[] =
 	{0x80000,ss_80000},
 	{0xa0000,ss_a0000},
 	{0x00000,NULL}
+};
+
+static const sint32 no_scroll[] = {
+    0,                      // 8
+    0,                      // 7
+    0,                      // 6
+    0,                      // 5 -
+    0x010000,               // 4 -
+    0x010000,               // 3 - fence
+    0x018000,               // 2 - wall
+    0x020000,               // 1 - players
+    0                       // 0
+};
+
+static const sint32 bell_scroll[] = {
+    0,                      // 8
+    0x04000,                // 7
+    0x08000,                // 6
+    0x0d000,                // 5
+    0x010000,               // 4
+    0x014000,               // 3  -  back fence
+    0x018000,               // 2  -  front fence
+    0x028000,               // 1  -  bells
+    0x020000                // player list
+};
+
+static const sint32 bridge_scroll[] = {
+    0,                      // 8
+    0,                      // 7
+    0,                      // 6
+    0,                      // 5
+    0,                      // 4 - papers (this should match _baklst1)
+    0,                      // 3 - far buildings and sky
+    0x08000,                // 2 - close buildings
+    0x01a000,               // 1 - bridge wall
+    0x020000                // 0 - players
+};
+
+static const sint32 city_scroll[] = {
+    0,                      // 8
+    0,                      // 7
+    0,                      // 6
+    0x08000,                // 5
+    0x08000,                // 4
+    0x010000,               // 3
+    0x018000,               // 2 - gargoyles
+    0x01d000,               // 1 - back wall
+    0x020000                // player list
+};
+
+static const sint32 bank_scroll[] = {
+    0,                      // 8
+    0,                      // 7
+    0,                      // 6
+    0,                      // 5
+    0,                      // 4
+    0,                      // 3
+    0,                      // 2 - sky line
+    0x018000,               // 1 - marble pillars / such
+    0x020000                // 0 - players
+};
+
+static const sint32 grave_scroll[] = {
+    0,                      // 8
+    0x00000,                // 7
+    0x08000,                // 6
+    0x0c000,                // 5
+    0x010000,               // 4
+    0x014000,               // 3
+    0x018000,               // 2
+    0x01c000,               // 1
+    0x020000                // player list
+};
+
+static const sint32 pit_scroll[] = {
+    0x0,                    // 8
+    0x0,                    // 7
+    0x000,                  // 6
+    0x000,                  // 5
+    0x0,                    // 4
+    0x08000,                // 3
+    0x0c000,                // 2
+    0x020000,               // 1
+    0x020000                // player list
+};
+
+static const sint32 portal_scroll[] = {
+    0,                      // 8
+    0,                      // 7
+    0,                      // 6
+    0,                      // 5
+    0,                      // 4
+    0,                      // 3
+    0x020000,               // 2
+    0,                      // 1
+    0x020000                // player list
+};
+
+static const sint32 subway_scroll[] = {
+    0,                      // 8
+    0x08000,                // 7  -  back
+    0,                      // 6  -  train
+    0x014000,               // 5  -  front
+    0x014000,               // 4  -  lit/unlit images
+    0,                      // 3  -  rails
+    0x014000,               // 2  -  gleams of light #2
+    0x014000,               // 1  -  gleams of light #1
+    0x020000                // player list
+};
+
+static const sint32 street_scroll[] = {
+    0,                      // 8
+    0,                      // 7
+    0,                      // 6
+    0,                      // 5
+    0,                      // 4
+    0x010000,               // 3
+    0x014000,               // 2
+    0x01a000,               // 1
+    0x020000                // player object list
+};
+
+static const sint32 tower_scroll[] = {
+    0x00000,                // 8
+    0x00000,                // 7
+    0x00000,                // 6
+    0x04000,                // 5
+    0x08000,                // 4
+    0x0c000,                // 3
+    0x010000,               // 2
+    0x016000,               // 1
+    0x020000                // 0
+};
+
+static const sint32 soul_scroll[] = {
+    0,                      // 8
+    0,                      // 7
+    0x08000,                // 6
+    0x0c000,                // 5
+    0x010000,               // 4
+    0x010000,               // 3
+    0x018000,               // 2
+    0x01c000,               // 1
+    0x020000                // player list
+};
+
+static const sint32 temple_scroll[] = {
+    0,                      // 8
+    0,                      // 7  -  tony flame
+    0,                      // 6  -  vogel flame
+    0x028000,               // 5  -  candle
+    0x0a000,                // 4
+    0x010000,               // 3
+    0x014000,               // 2
+    0x016000,               // 1  -  this matches the floor
+    0x020000,               // 0  -  player object list
+};
+
+
+// dlists
+#define BGFUNC ((void*)-1)
+
+void* dlists_bogus[] = {
+    &baklst8,   &worldtlx8.u.intpos,
+    &baklst7,   &worldtlx7.u.intpos,
+    &baklst6,   &worldtlx6.u.intpos,
+    &baklst5,   &worldtlx5.u.intpos,
+    &baklst4,   &worldtlx4.u.intpos,
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst2,   &worldtlx2.u.intpos,
+    &baklst1,   &worldtlx.u.intpos,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_buyin[] = {
+    &baklst4,   &worldtlx.u.intpos,
+    &baklst3,   &worldtlx.u.intpos,
+    &baklst2,   &worldtlx.u.intpos,
+    &baklst1,   &worldtlx.u.intpos,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_bell[] = {
+    &baklst8,   &worldtlx8.u.intpos,
+    &baklst7,   &worldtlx7.u.intpos,
+    &baklst6,   &worldtlx6.u.intpos,
+    &baklst5,   &worldtlx5.u.intpos,
+    &baklst4,   &worldtlx4.u.intpos,
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst2,   &worldtlx2.u.intpos,
+    &baklst1,   &worldtlx1.u.intpos,
+    BGFUNC,     floor_code,
+    BGFUNC,     shadow_p1p2,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_bridge[] = {
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst2,   &worldtlx2.u.intpos,
+    &baklst1,   &worldtlx1.u.intpos,
+    BGFUNC,     floor_code,
+    BGFUNC,     shadow_p1p2,
+    &baklst4,   &worldtlx1.u.intpos,    // draw papers 1st
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_roof[] = {
+    &baklst7,   &worldtlx5.u.intpos,
+    &baklst6,   &worldtlx6.u.intpos,
+    &baklst5,   &worldtlx4.u.intpos,
+    &baklst4,   &worldtlx4.u.intpos,
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst2,   &worldtlx2.u.intpos,
+    BGFUNC,     floor_code,
+    &baklst1,   &worldtlx1.u.intpos,
+    BGFUNC,     shadow_p1p2,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_roof2[] = {
+    &baklst7,   &worldtlx.u.intpos,
+    &baklst6,   &worldtlx6.u.intpos,
+    &baklst5,   &worldtlx5.u.intpos,
+    &baklst4,   &worldtlx4.u.intpos,
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst2,   &worldtlx2.u.intpos,
+    &baklst1,   &worldtlx1.u.intpos,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_bank[] = {
+    &baklst2,   &worldtlx2.u.intpos,
+    BGFUNC,     floor_code,
+    &baklst1,   &worldtlx1.u.intpos,
+    BGFUNC,     shadow_p1p2,
+    BGFUNC,     use_next_y, &worldtly,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_bank_to_roof[] = {
+    BGFUNC,     use_worldtly_t,
+    &baklst2_t, &worldtlx2_t.u.intpos,
+    &baklst1_t, &worldtlx1_t.u.intpos,
+    &objlst_t,  &worldtlx_t.u.intpos,
+    BGFUNC,     check_only_t,
+    BGFUNC,     use_worldtly,
+    &baklst7,   &worldtlx5.u.intpos,
+    &baklst6,   &worldtlx6.u.intpos,
+    &baklst5,   &worldtlx4.u.intpos,
+    &baklst4,   &worldtlx4.u.intpos,
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst2,   &worldtlx2.u.intpos,
+    BGFUNC,     floor_code,
+    &baklst1,   &worldtlx1.u.intpos,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_grave[] = {
+    &baklst8,   &worldtlx8.u.intpos,
+    &baklst7,   &worldtlx7.u.intpos,
+    &baklst6,   &worldtlx6.u.intpos,
+    &baklst5,   &worldtlx5.u.intpos,
+    &baklst4,   &worldtlx4.u.intpos,
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst2,   &worldtlx2.u.intpos,
+    &baklst1,   &worldtlx1.u.intpos,
+    &baklst9,   &worldtlx1.u.intpos,
+    BGFUNC,     floor_code,
+    BGFUNC,     shadow_p1p2,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_pit[] = {
+    &baklst4,   &worldtlx4.u.intpos,
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst2,   &worldtlx2.u.intpos,
+    &baklst1,   &worldtlx1.u.intpos,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_portal[] = {
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst2,   &worldtlx2.u.intpos,
+    &baklst1,   &worldtlx1.u.intpos,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_psel[] = {
+    &baklst1,   &worldtlx.u.intpos,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_ladder[] = {
+	&baklst7,   &worldtlx.u.intpos,
+	&baklst5,   &worldtlx.u.intpos,
+	&baklst4,   &worldtlx.u.intpos,
+	&baklst3,   &worldtlx.u.intpos,     // mugs in front of stone !
+	&baklst2,   &worldtlx.u.intpos,
+	&baklst6,   &worldtlx.u.intpos,
+	&baklst1,   &worldtlx.u.intpos,
+	&objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_subway[] = {
+    &baklst7,   &worldtlx7.u.intpos,    // blurry wall
+    &baklst6,   &worldtlx6.u.intpos,    // train
+    &baklst4,   &worldtlx4.u.intpos,    // lit / unlit
+    &baklst5,   &worldtlx5.u.intpos,    // front / pillars
+    BGFUNC,     floor_code,
+    BGFUNC,     shadow_p1p2,
+    &baklst3,   &worldtlx3.u.intpos,    // rails
+    &baklst2,   &worldtlx2.u.intpos,    // gleam
+    &baklst1,   &worldtlx1.u.intpos,    // gleam
+    &objlst,    &worldtlx.u.intpos,     // players
+    &objlst2,   &worldtlx.u.intpos,     // text
+    NULL
+};
+
+void* dlists_street[] = {
+    &baklst6,   &worldtlx6.u.intpos,
+    &baklst5,   &worldtlx5.u.intpos,
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst2,   &worldtlx2.u.intpos,
+    BGFUNC,     floor_code,
+    &baklst1,   &worldtlx1.u.intpos,
+    &baklst4,   &worldtlx1.u.intpos,
+    BGFUNC,     shadow_p1p2,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_subway_to_street[] = {
+    BGFUNC,     use_worldtly_t,
+    &baklst8_t, &worldtlx8_t.u.intpos,  // blurry wall
+    &baklst7_t, &worldtlx7_t.u.intpos,  // train
+    &baklst6_t, &worldtlx6_t.u.intpos,  // front / pillars
+    &baklst5_t, &worldtlx5_t.u.intpos,  // lit / unlit
+    &baklst4_t, &worldtlx4_t.u.intpos,  // rails
+    &baklst3_t, &worldtlx3_t.u.intpos,  // gleam
+    &baklst2_t, &worldtlx2_t.u.intpos,  // gleam
+    &objlst_t,  &worldtlx_t.u.intpos,   // players
+    BGFUNC,     check_only_t,
+    BGFUNC,     use_worldtly,
+    &baklst6,   &worldtlx6.u.intpos,
+    &baklst5,   &worldtlx5.u.intpos,
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst2,   &worldtlx2.u.intpos,
+    BGFUNC,     floor_code,
+    &baklst1,   &worldtlx1.u.intpos,
+    &baklst4,   &worldtlx1.u.intpos,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_tower[] = {
+    &baklst5,   &worldtlx5.u.intpos,
+    &baklst4,   &worldtlx4.u.intpos,
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst2,   &worldtlx2.u.intpos,
+    BGFUNC,     floor_code,
+    &baklst1,   &worldtlx1.u.intpos,
+    &baklst8,   &worldtlx1.u.intpos,    // torch
+    BGFUNC,     shadow_p1p2,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_soul[] = {
+    &baklst7,   &worldtlx7.u.intpos,
+    &baklst6,   &worldtlx6.u.intpos,
+    &baklst5,   &worldtlx5.u.intpos,
+    &baklst4,   &worldtlx4.u.intpos,
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst2,   &worldtlx2.u.intpos,
+    &baklst1,   &worldtlx1.u.intpos,
+    BGFUNC,     floor_code,
+    BGFUNC,     shadow_p1p2,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_soul_to_tower[] = {
+    BGFUNC,     use_worldtly_t,
+    &baklst7_t, &worldtlx7_t.u.intpos,
+    &baklst6_t, &worldtlx6_t.u.intpos,
+    &baklst5_t, &worldtlx5_t.u.intpos,
+    &baklst4_t, &worldtlx4_t.u.intpos,
+    &baklst3_t, &worldtlx3_t.u.intpos,
+    &baklst2_t, &worldtlx2_t.u.intpos,
+    &baklst1_t, &worldtlx1_t.u.intpos,
+    &objlst_t,  &worldtlx_t.u.intpos,
+    BGFUNC,     check_only_t,
+    BGFUNC,     use_worldtly,
+    &baklst5,   &worldtlx5.u.intpos,
+    &baklst4,   &worldtlx4.u.intpos,
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst2,   &worldtlx2.u.intpos,
+    BGFUNC,     floor_code,
+    &baklst1,   &worldtlx1.u.intpos,
+    &baklst8,   &worldtlx1.u.intpos,    // torch
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_temple[] = {
+    &baklst4,   &worldtlx4.u.intpos,
+    &baklst3,   &worldtlx3.u.intpos,
+    &baklst7,   &worldtlx2.u.intpos,    // tony flames
+    &baklst2,   &worldtlx2.u.intpos,
+    BGFUNC,     floor_code,
+    BGFUNC,     shadow_p1p2,
+    &baklst1,   &worldtlx1.u.intpos,
+    &objlst,    &worldtlx.u.intpos,
+    &baklst5,   &worldtlx5.u.intpos,
+    &baklst6,   &worldtlx5.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_end[] = {
+    NULL
+};
+
+void* dlists_end1[] = {
+    &baklst1,   &worldtlx.u.intpos,
+    &baklst2,   &worldtlx.u.intpos,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+void* dlists_end2[] = {
+    &baklst1,   &worldtlx.u.intpos,
+    &baklst3,   &worldtlx.u.intpos,
+    &objlst,    &worldtlx.u.intpos,
+    &objlst2,   &worldtlx.u.intpos,
+    NULL
+};
+
+extern void calla_return(void);
+extern void calla_bell(void);
+extern void bridge_calla(void);
+extern void calla_city(void);
+extern void calla_bank(void);
+extern void grave_calla(void);
+extern void calla_pit(void);
+extern void mk3_calla(void);
+extern void calla_subway(void);
+extern void calla_street(void);
+extern void skdie_calla(void);
+extern void calla_tower(void);
+extern void calla_soul(void);
+extern void temple_calla(void);
+
+static const FUNC calla_table[] = {
+    calla_return,
+    calla_bell,
+    bridge_calla,
+    calla_city,
+    calla_bank,
+    grave_calla,
+    calla_pit,
+    mk3_calla,
+    calla_subway,
+    calla_street,
+    skdie_calla,
+    calla_tower,
+    calla_soul,
+    temple_calla
+};
+
+static const sint32* scroll_table[] = {
+    no_scroll,
+    bell_scroll,
+    bridge_scroll,
+    city_scroll,
+    bank_scroll,
+    grave_scroll,
+    pit_scroll,
+    portal_scroll,
+    subway_scroll,
+    street_scroll,
+    tower_scroll,
+    soul_scroll,
+    temple_scroll
+};
+
+static const void* dlists_table[] = {
+    dlists_bogus,
+    dlists_buyin,
+    dlists_bell,
+    dlists_bridge,
+    dlists_roof,
+    dlists_roof2,
+    dlists_bank,
+    dlists_bank_to_roof,
+    dlists_grave,
+    dlists_pit,
+    dlists_portal,
+    dlists_psel,
+    dlists_ladder,
+    dlists_subway,
+    dlists_street,
+    dlists_subway_to_street,
+    dlists_tower,
+    dlists_soul,
+    dlists_soul_to_tower,
+    dlists_temple
 };
 
 /******************************************************************************
@@ -245,9 +785,14 @@ void init_background_module(void *module_ptr)
 	sint32 temp;
 	//uint16 clt_mode,clt_size;
 	POS *world_ptr;
-	FUNC init_func;
 	ADDRESS **bakmod_ptr;
 	//void *text_tbl;
+	uint32 id_calla;
+	uint32 id_scroll;
+	uint32 id_dlists;
+    uint32 dummy_bakmods;
+
+    uint8 *base = (uint8*)module_ptr;
 
 	/* setup ram with correct code/modules/overlays etc */
 	sony_graphics_setup();
@@ -286,16 +831,24 @@ void init_background_module(void *module_ptr)
 	right_edge=GET_WORD(module_ptr)++;
 
 	/* word 7 & 8 = call routine */
-	init_func=(FUNC)(GET_LONG(module_ptr)++);               /* setup call routines */
-	init_func();
+	id_calla = GET_LONG(module_ptr)++;              /* setup call routines */
+    ASSERT(id_calla >= 0 && id_calla < ArrayCount(calla_table));
+    calla_table[id_calla]();
 
 	/* word 9 & 10 = scroll table */
-	scrtab=(sint32 *)(GET_LONG(module_ptr)++);                /* set scroll table */
+    id_scroll = GET_LONG(module_ptr)++;
+    ASSERT(id_scroll >= 0 && id_scroll < ArrayCount(scroll_table));
+	scrtab = scroll_table[id_scroll];               /* set scroll table */
 
 	/* word 11 & 12 = display lists */
-	dlists=(void *)(GET_LONG(module_ptr)++);                /* set display lists */
+    id_dlists = GET_LONG(module_ptr)++;
+    ASSERT(id_dlists >= 0 && id_dlists < ArrayCount(dlists_table));
+	dlists = dlists_table[id_dlists];               /* set display lists */
 
-	bakmod_ptr=(ADDRESS **)(GET_LONG(module_ptr)++);        /* starting bak?mod to fill */
+    dummy_bakmods = GET_LONG(module_ptr)++;
+    ASSERT(dummy_bakmods == 0);
+
+    bakmod_ptr = (ADDRESS**)bakmods;                /* starting bak?mod to fill */
 	section_flag=0;                                                                 /* start with load mods(0), then center x(1) */
 
 	while (1)
@@ -318,8 +871,8 @@ void init_background_module(void *module_ptr)
 					*bakmod_ptr++=(ADDRESS *)temp;
 					break;
 				default:
-					*bakmod_ptr++=((ADDRESS *)module_ptr)-1;                        /* store ptr to background plane information (module ptr, x,y)*/
-					module_ptr = COMPUTE_ADDR(module_ptr, 4);                                         /* skip past x,y init pos */
+					*bakmod_ptr++=((ADDRESS *)module_ptr)-1;            /* store ptr to background plane information (module ptr, x,y)*/
+					module_ptr = COMPUTE_ADDR(module_ptr, 4);           /* skip past x,y init pos */
 					break;
 			}
 		}
@@ -1296,7 +1849,7 @@ void background_blast(void)
 	right_edge=(sint16)(*((short *)blist+5));
 
 	blist=(void *)((short *)blist+6);       // skip past word data
-	dlists=(void *)(*((ADDRESS *)blist+2)); // activate prpoper dlists
+	dlists=dlists_table[(uint32)(*((ADDRESS *)blist+2))]; // activate prpoper dlists
 
 	/* blastA */
 	delolist(&baklst8_t);                           // delete objects on temp list
@@ -2040,7 +2593,7 @@ void scroll_choose(uint16 neg_flag)
 
 	if (high_vel != 0)
 	{
-		stbl_ptr=scrolls_table;
+		stbl_ptr=ss_table;
 		done=0;
 		while (!done)
 		{
@@ -2082,7 +2635,7 @@ void scroll_choose(uint16 neg_flag)
 ******************************************************************************/
 void ss_10000(uint16 neg_flag)
 {
-	sint32 *scrtab_ptr;
+	const sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2128,7 +2681,7 @@ void ss_10000(uint16 neg_flag)
 ******************************************************************************/
 void ss_20000(uint16 neg_flag)
 {
-	sint32 *scrtab_ptr;
+	const sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2174,7 +2727,7 @@ void ss_20000(uint16 neg_flag)
 ******************************************************************************/
 void ss_28000(uint16 neg_flag)
 {
-	sint32 *scrtab_ptr;
+	const sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2219,7 +2772,7 @@ void ss_28000(uint16 neg_flag)
 ******************************************************************************/
 void ss_30000(uint16 neg_flag)
 {
-	sint32 *scrtab_ptr;
+	const sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2265,7 +2818,7 @@ void ss_30000(uint16 neg_flag)
 ******************************************************************************/
 void ss_40000(uint16 neg_flag)
 {
-	sint32 *scrtab_ptr;
+	const sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2311,7 +2864,7 @@ void ss_40000(uint16 neg_flag)
 ******************************************************************************/
 void ss_60000(uint16 neg_flag)
 {
-	sint32 *scrtab_ptr;
+	const sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2356,7 +2909,7 @@ void ss_60000(uint16 neg_flag)
 ******************************************************************************/
 void ss_70000(uint16 neg_flag)
 {
-	sint32 *scrtab_ptr;
+	const sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2401,7 +2954,7 @@ void ss_70000(uint16 neg_flag)
 ******************************************************************************/
 void ss_a0000(uint16 neg_flag)
 {
-	sint32 *scrtab_ptr;
+	const sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
@@ -2447,7 +3000,7 @@ void ss_a0000(uint16 neg_flag)
 ******************************************************************************/
 void ss_80000(uint16 neg_flag)
 {
-	sint32 *scrtab_ptr;
+	const sint32 *scrtab_ptr;
 
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)

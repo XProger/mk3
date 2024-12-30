@@ -118,8 +118,6 @@ extern void *HDGOROD_P[];
 extern void *HDSHAGD_P[];
 extern void *HDKANGD_P[];
 
-extern void *psel_module[];
-extern void *ladder_module[];
 /******************************************************************************
  Function: void join_in_during_psel(uint16 *pstate)
 

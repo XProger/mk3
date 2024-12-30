@@ -131,8 +131,6 @@ void show_page_o_the_godz(void)
 
  Description:	lets find out what happens to our winner!
 ******************************************************************************/
-extern void *dlists_end1[];
-extern void *dlists_end2[];
 void show_ending_story(uint16 pa0)
 {
 	murder_myoinit_score();

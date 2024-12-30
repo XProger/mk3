@@ -12,14 +12,6 @@
     include mkchar.i
     include mkbkgd.i
 
-
-;*********************************
-;**         EXTERNALS           **
-;*********************************
-    EXTRN _calla_soul:DWORD
-    EXTRN _calla_tower:DWORD
-    EXTRN _use_next_y:DWORD
-
 ;*********************************
 ;**         PALETTES
 ;*********************************
@@ -734,59 +726,6 @@ _soul_module:
     DD  _scrollx1            ; which scroll variable to follow
     DD  _skew_7
 
-soul_scroll:
-    DD  0*SCX/100       ; 8
-    DD  0*SCX/100       ; 7
-    DD  08000H*SCX/100      ; 6
-    DD  0c000H*SCX/100          ; 5
-    DD  010000H*SCX/100         ; 4
-    DD  010000H*SCX/100         ; 3
-    DD  018000H*SCX/100         ; 2
-    DD  01c000H*SCX/100         ; 1
-    DD  020000H*SCX/100         ; player list
-
-dlists_soul:
-    DD  _baklst7,_worldtlx7 + 16/8
-    DD  _baklst6,_worldtlx6 + 16/8
-    DD  _baklst5,_worldtlx5 + 16/8
-    DD  _baklst4,_worldtlx4 + 16/8
-    DD  _baklst3,_worldtlx3 + 16/8
-    DD  _baklst2,_worldtlx2 + 16/8
-    DD  _baklst1,_worldtlx1 + 16/8
-    DD   - 1,_floor_code
-    DD   - 1,_shadow_p1p2
-    DD  _objlst,_worldtlx + 16/8
-    DD  _objlst2,_worldtlx + 16/8
-    DD  0
-
-    PUBLIC _dlists_soul_to_tower
-_dlists_soul_to_tower:
-    DD   - 1,_use_worldtly_t
-    DD  _baklst7_t,_worldtlx7_t + 16/8
-    DD  _baklst6_t,_worldtlx6_t + 16/8
-    DD  _baklst5_t,_worldtlx5_t + 16/8
-    DD  _baklst4_t,_worldtlx4_t + 16/8
-    DD  _baklst3_t,_worldtlx3_t + 16/8
-    DD  _baklst2_t,_worldtlx2_t + 16/8
-    DD  _baklst1_t,_worldtlx1_t + 16/8
-    DD  _objlst_t,_worldtlx_t + 16/8
-
-; tower
-
-    DD   - 1,_check_only_t
-    DD   - 1,_use_worldtly
-
-    DD  _baklst5,_worldtlx5 + 16/8
-    DD  _baklst4,_worldtlx4 + 16/8
-    DD  _baklst3,_worldtlx3 + 16/8
-    DD  _baklst2,_worldtlx2 + 16/8
-    DD   - 1,_floor_code
-    DD  _baklst1,_worldtlx1 + 16/8
-    DD  _baklst8,_worldtlx1 + 16/8      ; torch
-    DD  _objlst,_worldtlx + 16/8
-    DD  _objlst2,_worldtlx + 16/8
-    DD  0
-
 ;*********************************
 ;**      MODULE DATA            **
 ;*********************************
@@ -833,31 +772,6 @@ tower_floor_info:
     DD  64
     DD  _scrollx1
     DD  _skew_7
-
-
-tower_scroll:
-    DD  00000H*SCX/100  ; 8
-    DD  00000H*SCX/100  ; 7
-    DD  00000H*SCX/100  ; 6
-    DD  04000H*SCX/100  ; 5
-    DD  08000H*SCX/100  ; 4
-    DD  0c000H*SCX/100  ; 3
-    DD  010000H*SCX/100 ; 2
-    DD  016000H*SCX/100 ; 1
-    DD  020000H*SCX/100 ; 0
-
-dlists_tower:
-    DD  _baklst5,_worldtlx5 + 16/8
-    DD  _baklst4,_worldtlx4 + 16/8
-    DD  _baklst3,_worldtlx3 + 16/8
-    DD  _baklst2,_worldtlx2 + 16/8
-    DD   - 1,_floor_code
-    DD  _baklst1,_worldtlx1 + 16/8
-    DD  _baklst8,_worldtlx1 + 16/8      ; torch
-    DD   - 1,_shadow_p1p2
-    DD  _objlst,_worldtlx + 16/8
-    DD  _objlst2,_worldtlx + 16/8
-    DD  0
 
 ;*********************************
 ;**      HIDDEN NOWALL MODULE DATA          **

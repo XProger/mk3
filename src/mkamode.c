@@ -324,13 +324,12 @@ void legal_page(void)
 
  Description:	title page
 ******************************************************************************/
-extern void *raidfly_module[];
 void raiden_intro(void)
 {
 	/* raiden_intro */
 	object_initialize();
 	load_bkgd=BKGD_MK3_RAIDFLY;
-	init_background_module(raidfly_module);
+	init_background_module(&raidfly_module);
 	multi_plane();
 	send_code_a3(TS_CHURCH_BELL);			// send_code_a3(0x429) play church bell
 

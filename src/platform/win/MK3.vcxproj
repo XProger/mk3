@@ -143,11 +143,12 @@
   </ItemGroup>
   <ItemGroup>
     <MASM Include="..\..\asm\context.asm" />
-    <MASM Include="..\..\asm\mkbell.asm" />
+    <MASM Include="..\..\asm\mkbell.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </MASM>
     <MASM Include="..\..\asm\mkbiodt.asm" />
     <MASM Include="..\..\asm\mkbloodt.asm" />
     <MASM Include="..\..\asm\mkbrig.asm" />
-    <MASM Include="..\..\asm\mkbta.asm" />
     <MASM Include="..\..\asm\mkbuydt.asm" />
     <MASM Include="..\..\asm\mkcity.asm" />
     <MASM Include="..\..\asm\mkcoin.asm" />
@@ -237,6 +238,7 @@
       <AdditionalDependencies>winmm.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
       <GenerateMapFile>true</GenerateMapFile>
+      <BaseAddress>0x800000</BaseAddress>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">

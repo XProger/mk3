@@ -332,7 +332,7 @@ void smoke_blowup_earth(void)
 
 	current_proc->a0=(ADDRESS)process_exist(PID_MASTER|0x8001,0xFFFF);
 	((PROCESS *)current_proc->a0)->procid&=(~0x8000);
-	bogus_dlist;
+    dlists = dlists_bogus;
 
 	current_proc->a10=70;
 	/* starz */

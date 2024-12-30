@@ -16,9 +16,7 @@
 ;*********************************
 ;**			EXTERNALS			**
 ;*********************************
-	EXTRN _no_scroll:DWORD
 	EXTRN _boonpal:DWORD
-	EXTRN _mk3_calla:DWORD
 
 
 	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
@@ -512,12 +510,6 @@ _psel_module:
 	DD 0ffffffffh
 	DD END_LIST
 
-dlists_psel:
-	DD _baklst1,_worldtlx+16/8
-	DD _objlst,_worldtlx+16/8
-	DD _objlst2,_worldtlx+16/8
-	DD 0
-
 ;*********************************
 ;**		 MODULE DATA			**
 ;*********************************
@@ -550,19 +542,6 @@ _ladder_module:
 	DW 0fff8h,0fff7h
 	DD 0ffffffffh
 	DD 0				; no floor here !!
-
-dlists_ladder:
-	DD _baklst7,_worldtlx+16/8
-	DD _baklst5,_worldtlx+16/8
-	DD _baklst4,_worldtlx+16/8
-	DD _baklst3,_worldtlx+16/8		; mugs in front of stone !
-	DD _baklst2,_worldtlx+16/8
-
-	DD _baklst6,_worldtlx+16/8
-;	dw	_objlst,_worldtlx+16/8			;removed from arcade to deal with sort bug (cant fix it yet)
-	DD _baklst1,_worldtlx+16/8
-	DD _objlst2,_worldtlx+16/8
-	DD 0
 
 ;WIN95: FIX_REMOVED_EXECESS_HEAPS
 ;	ALIGN 4

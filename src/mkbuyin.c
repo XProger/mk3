@@ -46,8 +46,6 @@ extern char txt_press_start[];
 extern char txt_insert_coin[];
 extern char txt_prepare[];
 
-
-extern void *buyin_module[];
 extern uint16 WHITE_p[];
 /******************************************************************************
  Function: void do_buyin(void)

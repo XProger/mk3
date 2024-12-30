@@ -20,8 +20,6 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTRN _no_scroll:DWORD
-    EXTRN _dlists_bogus:DWORD
 	EXTRN STEELMODBMOD:DWORD
 
 	_DATA SEGMENT PARA PUBLIC USE32 'DATA'

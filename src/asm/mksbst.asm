@@ -13,15 +13,6 @@
     include mkbkgd.i
 
 ;*********************************
-;**         EXTERNALS           **
-;*********************************
-; SUBWAY REFERENCES
-    EXTRN  _calla_subway:DWORD
-
-; STREET REFERENCES
-    EXTRN  _calla_street:DWORD
-
-;*********************************
 ;**         PALETTES
 ;*********************************
     EXTRN _MKSUBRAW_CLT:DWORD
@@ -1168,31 +1159,6 @@ _subway_module:
     DD  _scrollx5                ; which scroll variable to follow
     DD  _skew_7
 
-subway_scroll:
-    DD  0*SCX/100           ; 8
-    DD  08000H*SCX/100      ; 7  -  back
-    DD  0*SCX/100           ; 6  -  train
-    DD  014000H*SCX/100         ; 5  -  front
-    DD  014000H*SCX/100         ; 4  -  lit/unlit images
-    DD  0*SCX/100           ; 3  -  rails
-    DD  014000H*SCX/100         ; 2  -  gleams of light #2
-    DD  014000H*SCX/100         ; 1  -  gleams of light #1
-    DD  020000H*SCX/100         ; player list
-
-dlists_subway:
-    DD  _baklst7,_worldtlx7 + 16/8      ; blurry wall
-    DD  _baklst6,_worldtlx6 + 16/8      ; train
-    DD  _baklst4,_worldtlx4 + 16/8      ; lit / unlit
-    DD  _baklst5,_worldtlx5 + 16/8      ; front / pillars
-    DD   - 1,_floor_code
-    DD   - 1,_shadow_p1p2
-    DD  _baklst3,_worldtlx3 + 16/8      ; rails
-    DD  _baklst2,_worldtlx2 + 16/8      ; gleam
-    DD  _baklst1,_worldtlx1 + 16/8      ; gleam
-    DD  _objlst,_worldtlx + 16/8        ; players
-    DD  _objlst2,_worldtlx + 16/8       ; text
-    DD  0
-
 ;*****************
 ;*  module: street                                      *
 ;*****************
@@ -1235,61 +1201,6 @@ _street_module:
     DD  43  ;51         ; skew height
     DD  _scrollx1        ; which scroll variable to follow
     DD  _skew_7
-
-street_scroll:
-    DD  0*SCX/100       ; 8
-    DD  0*SCX/100       ; 7
-    DD  0*SCX/100       ; 6
-    DD  0*SCX/100       ; 5
-    DD  0*SCX/100       ; 4
-    DD  010000H*SCX/100         ; 3
-    DD  014000H*SCX/100             ; 2
-    DD  01a000H*SCX/100             ; 1
-    DD  020000H*SCX/100             ; player object list
-
-dlists_street:
-    DD  _baklst6,_worldtlx6 + 16/8
-    DD  _baklst5,_worldtlx5 + 16/8
-    DD  _baklst3,_worldtlx3 + 16/8
-    DD  _baklst2,_worldtlx2 + 16/8
-    DD   - 1,_floor_code
-    DD  _baklst1,_worldtlx1 + 16/8
-    DD  _baklst4,_worldtlx1 + 16/8
-    DD   - 1,_shadow_p1p2
-    DD  _objlst,_worldtlx + 16/8
-    DD  _objlst2,_worldtlx + 16/8
-    DD  0
-
-    ALIGN 4
-    PUBLIC _dlists_subway_to_street
-_dlists_subway_to_street:
-    DD   - 1,_use_worldtly_t
-    DD  _baklst8_t,_worldtlx8_t + 16/8      ; blurry wall
-    DD  _baklst7_t,_worldtlx7_t + 16/8      ; train
-    DD  _baklst6_t,_worldtlx6_t + 16/8      ; front / pillars
-    DD  _baklst5_t,_worldtlx5_t + 16/8      ; lit / unlit
-    DD  _baklst4_t,_worldtlx4_t + 16/8      ; rails
-    DD  _baklst3_t,_worldtlx3_t + 16/8      ; gleam
-    DD  _baklst2_t,_worldtlx2_t + 16/8      ; gleam
-    DD  _objlst_t,_worldtlx_t + 16/8        ; players
-
-    DD   - 1,_check_only_t
-    DD   - 1,_use_worldtly
-    DD  _baklst6,_worldtlx6 + 16/8
-    DD  _baklst5,_worldtlx5 + 16/8
-;   dw  _baklst4,_worldtlx4 + 16/8
-    DD  _baklst3,_worldtlx3 + 16/8
-    DD  _baklst2,_worldtlx2 + 16/8
-    DD   - 1,_floor_code
-    DD  _baklst1,_worldtlx1 + 16/8
-    DD  _baklst4,_worldtlx1 + 16/8
-    DD  _objlst,_worldtlx + 16/8
-    DD  _objlst2,_worldtlx + 16/8
-    DD  0
-
-    PUBLIC _dlists_end
-_dlists_end:
-    DD  0
 
 ;*********************************
 ;**      FLOOR DATA             **

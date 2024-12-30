@@ -46,9 +46,6 @@ extern uint16 WHITE_p[];
 extern uint16 BLUE_p[];
 extern uint16 optextbg_PAL[];
 
-extern void *options_module[];
-extern void *optcoin_module[];
-
 OPTPAGE option_text_list[]=
 {
 	{0,0,90,13},					// 0 - violence level

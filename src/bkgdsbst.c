@@ -658,7 +658,6 @@ TRAIN5:
 /********************
  Street Externals
  ********************/
-extern void *street_module[];
 extern void *street_anims[];
 extern void *a_storm[];
 extern void *STORM01[];

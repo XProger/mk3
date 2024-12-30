@@ -1038,7 +1038,7 @@ void DrawFT4(POLY_FT4 *p)
     }
 
     ASSERT(p->y0 == p->y1);
-    ASSERT(p->x0 == p->x2);
+    ASSERT(p->x0 == p->x2); // smoke
 
     draw_sprite(x0, y0, x1, y2, u0, v0, u1, v2, 0x808080, p->tpage, p->clut);
 }

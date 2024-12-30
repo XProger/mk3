@@ -17,9 +17,6 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTRN _calla_city:DWORD
-    EXTRN _calla_bank:DWORD
-    EXTRN _use_next_y:DWORD
     EXTRN _MKCITY_CLT:DWORD
     EXTRN _BURN_P:DWORD
     EXTRN _NUSTORM_P:DWORD
@@ -711,31 +708,6 @@ _roof_module:
     DD  _scrollx2            ; which scroll variable to follow
     DD  _skew_7
 
-city_scroll:
-    DD  0       ; 8
-    DD  0       ; 7
-    DD  0       ; 6
-    DD  08000H*SCX/100      ; 5
-    DD  08000H*SCX/100          ; 4
-    DD  010000H*SCX/100         ; 3
-    DD  018000H*SCX/100         ; 2 - gargoyles
-    DD  01d000H*SCX/100         ; 1 - back wall
-    DD  020000H*SCX/100         ; player list
-
-dlists_roof:
-    DD  _baklst7,_worldtlx5+16/8
-    DD  _baklst6,_worldtlx6+16/8
-    DD  _baklst5,_worldtlx4+16/8
-    DD  _baklst4,_worldtlx4+16/8
-    DD  _baklst3,_worldtlx3+16/8
-    DD  _baklst2,_worldtlx2+16/8
-    DD  -1,_floor_code
-    DD  _baklst1,_worldtlx1+16/8
-    DD  -1,_shadow_p1p2
-    DD  _objlst,_worldtlx+16/8
-    DD  _objlst2,_worldtlx+16/8
-    DD  0
-
 ;*********************************
 ;**      MODULE DATA            **
 ;*********************************
@@ -772,50 +744,6 @@ _bank_module:
     DD  43
     DD  _scrollx1
     DD  _skew_7
-
-bank_scroll:
-    DD  0*SCX/100       ; 8
-    DD  0*SCX/100       ; 7
-    DD  0*SCX/100       ; 6
-    DD  0*SCX/100       ; 5
-    DD  0*SCX/100       ; 4
-    DD  0*SCX/100       ; 3
-    DD  0*SCX/100       ; 2 - sky line
-    DD  018000H*SCX/100     ; 1 - marble pillars / such
-    DD  020000H*SCX/100     ; 0 - players
-
-dlists_bank:
-    DD  _baklst2,_worldtlx2+16/8
-    DD  -1,_floor_code
-    DD  _baklst1,_worldtlx1+16/8
-    DD  -1,_shadow_p1p2
-    DD  -1,_use_next_y,_worldtly
-    DD  _objlst,_worldtlx+16/8
-    DD  _objlst2,_worldtlx+16/8
-    DD  0
-
-    PUBLIC _dlists_bank_to_roof
-_dlists_bank_to_roof:
-    DD  -1,_use_worldtly_t
-    DD  _baklst2_t,_worldtlx2_t+16/8
-    DD  _baklst1_t,_worldtlx1_t+16/8
-    DD  _objlst_t,_worldtlx_t+16/8
-    DD  -1,_check_only_t
-    DD  -1,_use_worldtly
-
-    DD  _baklst7,_worldtlx5+16/8
-    DD  _baklst6,_worldtlx6+16/8
-    DD  _baklst5,_worldtlx4+16/8
-    DD  _baklst4,_worldtlx4+16/8
-    DD  _baklst3,_worldtlx3+16/8
-    DD  _baklst2,_worldtlx2+16/8
-    DD  -1,_floor_code
-    DD  _baklst1,_worldtlx1+16/8
-;   dw  -1,shadow_code
-    DD  _objlst,_worldtlx+16/8
-    DD  _objlst2,_worldtlx+16/8
-    DD  0
-
 
 ;*********************************
 ;**         FLOOR DATA          **

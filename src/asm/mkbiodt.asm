@@ -15,9 +15,6 @@
 ;*********************************
 ;**         EXTERNALS           **
 ;*********************************
-    EXTRN  _dlists_buyin:DWORD
-    EXTRN  _no_scroll:DWORD
-
 	_DATA SEGMENT PARA PUBLIC USE32 'DATA' 
 
     ALIGN 4
