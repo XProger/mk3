@@ -32,6 +32,8 @@
 #include "valloc.h"
 #include "mkobj.h"
 
+OMODULE *mod_ptr;
+
 //WIN95: Compressed temple hack
 extern uint8 *back_uncompress_image(uint8 *src);
 
@@ -884,7 +886,7 @@ void init_background_module(void *module_ptr)
 
 			world_ptr=(POS *)(GET_LONG(module_ptr)++);      /* get ptr to worldtlx var */
 
-			world_ptr->pos= ((((OMODULE *)temp)->xsize-SCRRGT)/2)<<16;      /* calc middle of screen */
+			world_ptr->pos= ((((OMODULE *)temp)->size.u.xpos-SCRRGT)/2)<<16;      /* calc middle of screen */
 		}
 	}
 
@@ -1331,14 +1333,16 @@ void display_delete(OBJECT **baklst,XYTYPE *tl,XYTYPE *lr)
 ******************************************************************************/
 void display_modify(OBJECT **baklst,void *bak_info,uint32 *bakbit,XYTYPE *tl,XYTYPE *lr)
 {
-	OMODULE *mod_ptr;
 	XYTYPE mod_xysize;
 	XYTYPE mod_start,mod_end;
 	XYTYPE topl,lowerr;
-	//sint32 ytemp;
+    uint8 *ptr;
 
-	mod_ptr=(OMODULE *)(GET_LONG(bak_info)++);
-	mod_xysize.yx=GET_LONG(mod_ptr);
+    ptr = bak_info;
+    ptr += (sint32)(GET_LONG(bak_info)++);
+
+	mod_ptr = (OMODULE*)ptr;
+    mod_xysize.yx = mod_ptr->size.yx;
 
 	/* set module start position */
 	mod_start.u.xpos=GET_WORD(bak_info)++;
@@ -1419,8 +1423,8 @@ void display_add(OBJECT **baklst,OMODULE *bakmod,uint32 *bakbit,XYTYPE *tl,XYTYP
 	OBLOCK *blk_ptr;
 	OHEADER *hdr_ptr,*hdr_info;
 
-	blk_ptr=bakmod->block_ptr;
-	hdr_ptr=bakmod->header_ptr;
+	blk_ptr=(OBLOCK*)((uint8*)bakmod + bakmod->block_off);
+	hdr_ptr=(OHEADER*)((uint8*)bakmod + bakmod->header_off);
 
 	xpos =tl->u.xpos-BACKGROUND_WIDEST_BLOCK;
 	blk_cnt=bakmod->blockcnt;
@@ -1458,7 +1462,7 @@ void display_add(OBJECT **baklst,OMODULE *bakmod,uint32 *bakbit,XYTYPE *tl,XYTYP
 					((sint16)blk_ptr->yoffset>lr->u.ypos) ||
 					((sint16)(blk_ptr->yoffset+hdr_info->t_height)<tl->u.ypos)))
 
-					if (add_block(baklst,bakbit+blk_index,blk_ptr,hdr_info,start,blk_mask,bakmod->clut_ptr))
+					if (add_block(baklst,bakbit+blk_index,blk_ptr,hdr_info,start,blk_mask, (uint16**)((uint8*)bakmod + bakmod->clut_off)))
 						return;                                                                 /* no objects left */
 			}
 
@@ -1487,7 +1491,7 @@ void display_add(OBJECT **baklst,OMODULE *bakmod,uint32 *bakbit,XYTYPE *tl,XYTYP
 				((sint16)blk_ptr->yoffset>lr->u.ypos) ||
 				((sint16)(blk_ptr->yoffset+hdr_info->t_height)<tl->u.ypos)))
 
-					if (add_block(baklst,bakbit+blk_index,blk_ptr,hdr_info,start,blk_mask,bakmod->clut_ptr))
+					if (add_block(baklst,bakbit+blk_index,blk_ptr,hdr_info,start,blk_mask, (uint16**)((uint8*)bakmod + bakmod->clut_off)))
 						return;                                                                 /* no objects left */
 		}
 
@@ -1549,7 +1553,7 @@ int add_block(OBJECT **baklst,uint32 *bakbit,OBLOCK *bakblk,OHEADER *hdr_info,XY
 	obj->oflags=(bakblk->flags & (M_FLIPH+M_FLIPV));
 
 	/* set CLUT info */
-	obj->opal=get_back_pal((*(blkclt+((bakblk->flags & M_PAL)>>8))));
+	obj->opal=get_back_pal((uint16*)((uint8*)blkclt + (sint32)(*(blkclt+((bakblk->flags & M_PAL)>>8)))));
 
 	/* insert object onto display list ZY sort*/
 	insert_object(obj,baklst);

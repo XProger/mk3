@@ -122,19 +122,6 @@ extern void floor_code_setup(void);
 uint16 primmax=0;
 extern uint16 watchdog;
 
-extern sint32 MKBELL_START[];
-extern sint32 MKBELL_END[];
-
-extern sint32 bell_anims[];
-extern sint32 BELLHOLE2[];
-extern sint32 BELLHOLE1A[];
-extern sint32 BELLHOLE1B[];
-extern sint32 EJBSPIKE[];
-
-
-extern sint32 MKTITLE_START[];
-extern sint32 MKTITLE_END[];
-
 void save_overlay(const char *name, sint32 start[], sint32 end[])
 {
     FILE *f = fopen(name, "wb");
@@ -147,10 +134,20 @@ void save_overlay(const char *name, sint32 start[], sint32 end[])
 //level_heap + 2324
 
 
-#if 1
+
+#if 0
 void init_overlays(void)
 {
 #if 0
+    extern sint32 MKBELL_START[];
+    extern sint32 MKBELL_END[];
+
+    extern sint32 bell_anims[];
+    extern sint32 BELLHOLE2[];
+    extern sint32 BELLHOLE1A[];
+    extern sint32 BELLHOLE1B[];
+    extern sint32 EJBSPIKE[];
+
     Log("level_heap + %d", (intptr_t)bell_anims - (intptr_t)MKBELL_START);
     Log("level_heap + %d", (intptr_t)BELLHOLE2 - (intptr_t)MKBELL_START);
     Log("level_heap + %d", (intptr_t)BELLHOLE1A - (intptr_t)MKBELL_START);
@@ -162,9 +159,30 @@ void init_overlays(void)
 #endif
 
 #if 0
+    extern sint32 MKTITLE_START[];
+    extern sint32 MKTITLE_END[];
+
     Log("level_heap + %d", (intptr_t)title_module - (intptr_t)MKTITLE_START);
     Log("level_heap + %d", (intptr_t)raidfly_module - (intptr_t)MKTITLE_START);
     save_overlay("ATTRACT\\MKTITLE.OVL", MKTITLE_START, MKTITLE_END);
+#endif
+
+#if 1
+    extern sint32 MKOPTION_START[];
+    extern sint32 MKOPTION_END[];
+
+    Log("#define FRAME01          level_heap[%d]", (intptr_t)FRAME01 - (intptr_t)MKOPTION_START);
+    Log("#define POLE01           level_heap[%d]", (intptr_t)POLE01 - (intptr_t)MKOPTION_START);
+    Log("#define options_module   level_heap[%d]", (intptr_t)options_module - (intptr_t)MKOPTION_START);
+    Log("#define optcoin_module   level_heap[%d]", (intptr_t)optcoin_module - (intptr_t)MKOPTION_START);
+    Log("#define options_anims    level_heap[%d]", (intptr_t)options_anims - (intptr_t)MKOPTION_START);
+    Log("#define a_opt_dragon     level_heap[%d]", (intptr_t)a_opt_dragon - (intptr_t)MKOPTION_START);
+    Log("#define a_logo           level_heap[%d]", (intptr_t)a_logo - (intptr_t)MKOPTION_START);
+    Log("#define a_credit         level_heap[%d]", (intptr_t)a_credit - (intptr_t)MKOPTION_START);
+    Log("#define optextbg_PAL     level_heap[%d]", (intptr_t)optextbg_PAL - (intptr_t)MKOPTION_START);
+
+
+    save_overlay("ATTRACT\\MKOPTION.OVL", MKOPTION_START, MKOPTION_END);
 #endif
 }
 #else

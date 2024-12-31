@@ -189,12 +189,11 @@ typedef struct p_ram {
 
 /* background module header definition */
 typedef struct o_module {
-	uint16 xsize;							/* width of module */
-	uint16 ysize;							/* height of module */
+	XYTYPE size;							/* width & height of module */
 	uint32 blockcnt;						/* # of blocks in module */
-	OBLOCK *block_ptr;					/* ptr to array of blocks */
-	OHEADER *header_ptr;				/* ptr to array of headers */
-	uint16 **clut_ptr;					/* ptr to table of cluts */
+	sint32 block_off;					/* ptr to array of blocks */
+	sint32 header_off;				/* ptr to array of headers */
+	sint32 clut_off;					/* ptr to table of cluts */
 } OMODULE;
 
 typedef struct oimgtbl {
@@ -370,6 +369,8 @@ void bridge_list_fixed(OBJECT **pa0,short pa5);
 void saw_spin_proc(void);
 void build_pit_saw(void);
 
+extern OMODULE *mod_ptr;
+
 /* IN FILE MKBT.S */
 extern void *table_o_mods[];
 extern uint8 table_o_levels[];
@@ -401,6 +402,15 @@ extern void *dlists_end2[];
 #define get_ceiling_block2(_lab) gcb3(_lab)
 #define get_ceiling_block1(_lab) gcb3(_lab)
 
+#if 0 // use overlays
+#define FRAME01          &player_heap[1260]
+#define POLE01           &player_heap[1516]
+#define options_anims    player_heap[592]
+#define a_opt_dragon     &player_heap[592]
+#define a_logo           &player_heap[788]
+#define a_credit         &player_heap[1140]
+#define optextbg_PAL     ((uint16*)&player_heap[239736])
+
 extern	sint32 roof_module[];
 extern	sint32 subway_module[];
 extern	sint32 street_module[];
@@ -408,7 +418,86 @@ extern	sint32 temple_module[];
 extern	sint32 bridge_module[];
 extern	sint32 tower_module[];
 extern	sint32 bell_module[];
-//#define bell_module level_heap[2156]
+extern	sint32 grave_module[];
+extern	sint32 soul_module[];
+extern	sint32 pit_module[];
+extern	sint32 bank_module[];
+extern	sint32 portal_module[];
+extern	sint32 nowall_module[];
+extern	sint32 buyin_module[];
+extern	sint32 ladder_module[];
+extern	sint32 vs_module[];
+extern	sint32 coin_module[];
+extern	sint32 psel_module[];
+extern	sint32 kanobio_module[];
+extern	sint32 sonyabio_module[];
+extern	sint32 jaxbio_module[];
+extern	sint32 indbio_module[];
+extern	sint32 subbio_module[];
+extern	sint32 swatbio_module[];
+extern	sint32 liabio_module[];
+extern	sint32 robo1bio_module[];
+extern	sint32 robo2bio_module[];
+extern	sint32 laobio_module[];
+extern	sint32 tuskbio_module[];
+extern	sint32 sgbio_module[];
+extern	sint32 stbio_module[];
+extern	sint32 lkbio_module[];
+extern	sint32 kanoend_module[];
+extern	sint32 sonyaend_module[];
+extern	sint32 jaxend_module[];
+extern	sint32 indianend_module[];
+extern	sint32 subzeroend_module[];
+extern	sint32 swatend_module[];
+extern	sint32 liaend_module[];
+extern	sint32 robo1end_module[];
+extern	sint32 robo2end_module[];
+extern	sint32 laoend_module[];
+extern	sint32 tuskend_module[];
+extern	sint32 sheevaend_module[];
+extern	sint32 shangend_module[];
+extern	sint32 lkangend_module[];
+extern	sint32 smokeend_module[];
+extern	sint32 godsend_module[];
+#define options_module  player_heap[144]
+#define optcoin_module  player_heap[548]
+#define title_module    level_heap[68]
+#define raidfly_module  level_heap[208]
+extern	sint32 story2a_module[];
+extern	sint32 story2b_module[];
+extern	sint32 story2c_module[];
+extern	sint32 story3a_module[];
+extern	sint32 story3b_module[];
+extern	sint32 story3c_module[];
+extern	sint32 story3d_module[];
+extern	sint32 storykn_module[];
+extern	sint32 storysz_module[];
+extern	sint32 storylk_module[];
+extern	sint32 redgrad_module[];
+extern	sint32 greengrad_module[];
+extern	sint32 bluegrad_module[];
+extern	sint32 skdie1_module[];
+extern	sint32 skdie2_module[];
+extern	sint32 skdiepit_module[];
+extern	sint32 hscore_module[];
+extern	sint32 mockpit_module[];
+
+#else
+extern void *FRAME01[];
+extern void *POLE01[];
+extern void *options_anims[];
+extern void *a_opt_dragon[];
+extern void *a_logo[];
+extern void *a_credit[];
+extern uint16 optextbg_PAL[];
+
+extern	sint32 roof_module[];
+extern	sint32 subway_module[];
+extern	sint32 street_module[];
+extern	sint32 temple_module[];
+extern	sint32 bridge_module[];
+extern	sint32 tower_module[];
+extern	sint32 bell_module[];
 extern	sint32 grave_module[];
 extern	sint32 soul_module[];
 extern	sint32 pit_module[];
@@ -454,10 +543,6 @@ extern	sint32 options_module[];
 extern	sint32 optcoin_module[];
 extern	sint32 title_module[];
 extern	sint32 raidfly_module[];
-//#define raidfly_module  level_heap[1312]
-//#define title_module    level_heap[1188]
-
-//extern	sint32 legal_module[];
 extern	sint32 story2a_module[];
 extern	sint32 story2b_module[];
 extern	sint32 story2c_module[];
@@ -476,5 +561,8 @@ extern	sint32 skdie2_module[];
 extern	sint32 skdiepit_module[];
 extern	sint32 hscore_module[];
 extern	sint32 mockpit_module[];
+
+#endif
+
 
 #endif /* __mk_bkgd_h__ */

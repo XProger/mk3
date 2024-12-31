@@ -45,7 +45,6 @@
 
 void trick_buttons(int,int);
 
-extern void *dlists_bogus[];
 /* local externs */
 extern void *kanoend_txt[];
 extern void *sonyaend_txt[];

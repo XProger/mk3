@@ -18,23 +18,13 @@
     PUBLIC _MKTITLE_END
 _MKTITLE_START:
 
-    ALIGN 4
-_titlepg_CLT:
-    DD MK3title
-
-    ALIGN 4
-_raidfly_CLT:
-    DD raidpal
-    DD RAIDTEXT
-    DD RAIDTEXT
-
 ;*********************************
 ;**  MODULE DATA  MK3 LOGO      **
 ;*********************************
     ALIGN 4
 titlemodBMOD:
     DW   271,   219
-    DD     2, titlemod_BLK, titlepg_HDR, _titlepg_CLT
+    DD     2, titlemod_BLK - titlemodBMOD, titlepg_HDR - titlemodBMOD, titlepg_CLT - titlemodBMOD
 
     ALIGN 4
 titlemod_BLK:
@@ -45,6 +35,10 @@ titlemod_BLK:
 titlepg_HDR:
     DW     0,     1,     1,   252,   103
     DW     0,     1,   104,   252,   103
+
+    ALIGN 4
+titlepg_CLT:
+    DD MK3title - titlepg_CLT
 
     ALIGN 4
     PUBLIC _title_module
@@ -59,7 +53,7 @@ _title_module:
     DD  _no_scroll          ; scroll table
     DD  _dlists_buyin
     DD  _bakmods
-    DD  titlemodBMOD
+    DD  titlemodBMOD - $
     DW  16,16
     DD  FORCE_EXIT
     DD  0
@@ -70,19 +64,24 @@ _title_module:
     ALIGN 4
 raid2modBMOD:
     DW   317,   237
-    DD     3, raid2mod_BLK, raidfly_HDR, _raidfly_CLT
+    DD     3, raid2mod_BLK - raid2modBMOD, raidfly_HDR - raid2modBMOD, raidfly_CLT - raid2modBMOD
 
     ALIGN 4
 raid2mod_BLK:
     DW    14,     8,    64, 00000H,     1
     DW    14,   115,    64, 00000H,     0
-    DW   140,    16,    64, 00200H,     2
+    DW   140,    16,    64, 00100H,     2
 
     ALIGN 4
 raidfly_HDR:
     DW     4,     1,     1,   124,   111
     DW     4,   125,     1,   124,   107
     DW     2,     1,     1,   160,   205
+
+    ALIGN 4
+raidfly_CLT:
+    DD raidpal - raidfly_CLT
+    DD RAIDTEXT - raidfly_CLT
 
     ALIGN 4
     PUBLIC _raidfly_module
@@ -97,7 +96,7 @@ _raidfly_module:
     DD  _no_scroll          ; scroll table
     DD  _dlists_buyin
     DD  _bakmods
-    DD  raid2modBMOD
+    DD  raid2modBMOD - $
     DW   - 16,8
     DD  FORCE_EXIT
     DD  0

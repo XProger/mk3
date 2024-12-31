@@ -908,68 +908,68 @@ char *level_overlay_table[]=
 char *level_overlay_table[]=
 {
 	"BKGDS\\BKGDSBST.OVL",                  // ovl 00 - SUBWAY & STREET
-	(char *)NO_FILE,                                                                                                // ovl 01 - BANK
+	(char *)NO_FILE,                        // ovl 01 - BANK
 	"BKGDS\\BKGDCITY.OVL",                  // ovl 02 - CITY & BANK
-	(char *)NO_FILE,                                                                                                // ovl 03 - BALCONY (HIDDEN)
+	(char *)NO_FILE,                        // ovl 03 - BALCONY (HIDDEN)
 	"BKGDS\\BKGDBRIG.OVL",                  // ovl 04 - BRIDGE
 	"BKGDS\\BKGDSOUL.OVL",                  // ovl 05 - SOUL & BALCONY & HIDDEN NOWALL
 	"BKGDS\\BKGDBELL.OVL",                  // ovl 06 - BELL
 	"BKGDS\\BKGDTEMP.OVL",                  // ovl 07 - TEMPLE
 	"BKGDS\\BKGDGRAV.OVL",                  // ovl 08 - GRAVE
-	"BKGDS\\BKGDPIT.OVL",                           // ovl 09 - PIT
+	"BKGDS\\BKGDPIT.OVL",                   // ovl 09 - PIT
 	"ATTRACT\\MKBUYDT.OVL",                 // ovl 10 - BUYIN SCREEN
-	(char *)NO_FILE,                                                        // ovl 11 - BIO SCREEN (DONE ELSEWHERE)
-	(char *)NO_FILE,                                                                                        // ovl 12 - LADDER, LOAD VIA SELECT
+	(char *)NO_FILE,                        // ovl 11 - BIO SCREEN (DONE ELSEWHERE)
+	(char *)NO_FILE,                        // ovl 12 - LADDER, LOAD VIA SELECT
 	"VS\\MKVERSE.OVL",                      // ovl 13 - VERSE SCREEN (BACKGROUND)
 	"ATTRACT\\MKCOIN.OVL",                  // ovl 14 - COIN
 	"ATTRACT\\MKPSEL.OVL",                  // ovl 15 - SELECT
 	"ATTRACT\\MKTITLE.OVL",                 // ovl 16 - Title
-	"BIOS\\MKBIOKN.OVL",                            // ovl 17 - bio kano
-	"BIOS\\MKBIOSN.OVL",                            // ovl 18 - bio sonya
-	"BIOS\\MKBIOJAX.OVL",                           // ovl 19 - bio jax
-	"BIOS\\MKBIOIND.OVL",                           // ovl 20 - bio indian
-	"BIOS\\MKBIOSZ.OVL",                            // ovl 21 - bio subzero
-	"BIOS\\MKBIOSWT.OVL",                           // ovl 22 - bio swat
-	"BIOS\\MKBIOLIA.OVL",                           // ovl 23 - bio lia
-	"BIOS\\MKBIORB1.OVL",                           // ovl 24 - bio robo1
-	"BIOS\\MKBIORB2.OVL",                           // ovl 25 - bio robo2
-	"BIOS\\MKBIOLAO.OVL",                           // ovl 26 - bio lao
-	"BIOS\\MKBIOTK.OVL",                            // ovl 27 - bio tusk
-	"BIOS\\MKBIOSG.OVL",                            // ovl 28 - bio sheeva
-	"BIOS\\MKBIOST.OVL",                            // ovl 29 - bio shang
-	"BIOS\\MKBIOLK.OVL",                            // ovl 30 - bio liu kang
-	(char *)NO_FILE,                                                                // ovl 31 - options (DONE ELSEWHERE)
+	"BIOS\\MKBIOKN.OVL",                    // ovl 17 - bio kano
+	"BIOS\\MKBIOSN.OVL",                    // ovl 18 - bio sonya
+	"BIOS\\MKBIOJAX.OVL",                   // ovl 19 - bio jax
+	"BIOS\\MKBIOIND.OVL",                   // ovl 20 - bio indian
+	"BIOS\\MKBIOSZ.OVL",                    // ovl 21 - bio subzero
+	"BIOS\\MKBIOSWT.OVL",                   // ovl 22 - bio swat
+	"BIOS\\MKBIOLIA.OVL",                   // ovl 23 - bio lia
+	"BIOS\\MKBIORB1.OVL",                   // ovl 24 - bio robo1
+	"BIOS\\MKBIORB2.OVL",                   // ovl 25 - bio robo2
+	"BIOS\\MKBIOLAO.OVL",                   // ovl 26 - bio lao
+	"BIOS\\MKBIOTK.OVL",                    // ovl 27 - bio tusk
+	"BIOS\\MKBIOSG.OVL",                    // ovl 28 - bio sheeva
+	"BIOS\\MKBIOST.OVL",                    // ovl 29 - bio shang
+	"BIOS\\MKBIOLK.OVL",                    // ovl 30 - bio liu kang
+	"ATTRACT\\MKOPTION.OVL",                // ovl 31 - options (DONE ELSEWHERE)
 	"ATTRACT\\MKSTRY2.OVL",                 // ovl 32 -     story 2 stuff
 	"ATTRACT\\MKSTRY3.OVL",                 // ovl 33 -     story 3 stuff
-	"ATTRACT\\MKKNSTRY.OVL",                        // ovl 34 -     kano story stuff
-	"ATTRACT\\MKSZSTRY.OVL",                        // ovl 35 -     subzero story stuff
-	"ATTRACT\\MKLKSTRY.OVL",                                // ovl 36 -     lkang story stuff
-	(char *)NO_FILE,                                                        // ovl 37 - used elsewhere
-	(char *)NO_FILE,                                                        // ovl 38 - used elsewhere
-	(char *)NO_FILE,                                                        // ovl 39 - used elsewhere
-	(char *)NO_FILE,                                                        // ovl 40 - used elsewhere
-	(char *)NO_FILE,                                                        // ovl 41 - used elsewhere
+	"ATTRACT\\MKKNSTRY.OVL",                // ovl 34 -     kano story stuff
+	"ATTRACT\\MKSZSTRY.OVL",                // ovl 35 -     subzero story stuff
+	"ATTRACT\\MKLKSTRY.OVL",                // ovl 36 -     lkang story stuff
+	(char *)NO_FILE,                        // ovl 37 - used elsewhere
+	(char *)NO_FILE,                        // ovl 38 - used elsewhere
+	(char *)NO_FILE,                        // ovl 39 - used elsewhere
+	(char *)NO_FILE,                        // ovl 40 - used elsewhere
+	(char *)NO_FILE,                        // ovl 41 - used elsewhere
 	"BKGDS\\BKGDPORT.OVL",                  // ovl 42 - hidden portal level
 	"ATTRACT\\MKGRAD.OVL",                  // ovl 43 - gradients
 	"ENDINGS\\MKENDKN.OVL",                 // ovl 44 - END kano
 	"ENDINGS\\MKENDSN.OVL",                 // ovl 45 - END sonya
-	"ENDINGS\\MKENDJAX.OVL",                        // ovl 46 - END jax
-	"ENDINGS\\MKENDIND.OVL",                        // ovl 47 - END indian
+	"ENDINGS\\MKENDJAX.OVL",                // ovl 46 - END jax
+	"ENDINGS\\MKENDIND.OVL",                // ovl 47 - END indian
 	"ENDINGS\\MKENDSZ.OVL",                 // ovl 48 - END subzero
-	"ENDINGS\\MKENDSWT.OVL",                        // ovl 49 - END swat
-	"ENDINGS\\MKENDLIA.OVL",                        // ovl 50 - END lia
-	"ENDINGS\\MKENDRB1.OVL",                        // ovl 51 - END robo1
-	"ENDINGS\\MKENDRB2.OVL",                        // ovl 52 - END robo2
-	"ENDINGS\\MKENDLAO.OVL",                        // ovl 53 - END lao
+	"ENDINGS\\MKENDSWT.OVL",                // ovl 49 - END swat
+	"ENDINGS\\MKENDLIA.OVL",                // ovl 50 - END lia
+	"ENDINGS\\MKENDRB1.OVL",                // ovl 51 - END robo1
+	"ENDINGS\\MKENDRB2.OVL",                // ovl 52 - END robo2
+	"ENDINGS\\MKENDLAO.OVL",                // ovl 53 - END lao
 	"ENDINGS\\MKENDTK.OVL",                 // ovl 54 - END tusk
 	"ENDINGS\\MKENDSG.OVL",                 // ovl 55 - END sheeva
 	"ENDINGS\\MKENDST.OVL",                 // ovl 56 - END shang
 	"ENDINGS\\MKENDLK.OVL",                 // ovl 57 - END liu kang
-	"ENDINGS\\MKENDSM.OVL",                         // ovl 58 - END smoke
-	"ENDINGS\\MKENDGD.OVL",                         // ovl 59 - END smoke
-	"BKGDS\\BKGDSKEN.OVL",                          // ovl 60 - skdie endings
-	"ATTRACT\\MKHSCORE.OVL",                        // ovl 61 - High SCore
-	"BKGDS\\BKGDMOCK.OVL",                          // ovl 62 - MOCK PIT
+	"ENDINGS\\MKENDSM.OVL",                 // ovl 58 - END smoke
+	"ENDINGS\\MKENDGD.OVL",                 // ovl 59 - END smoke
+	"BKGDS\\BKGDSKEN.OVL",                  // ovl 60 - skdie endings
+	"ATTRACT\\MKHSCORE.OVL",                // ovl 61 - High SCore
+	"BKGDS\\BKGDMOCK.OVL",                  // ovl 62 - MOCK PIT
 	"ATTRACT\\MKDTEAM.OVL",                 // ovl 63 - DREAM TEAM
 };
 #else /* ABS SECTOR CASE */
@@ -1052,7 +1052,7 @@ int level_overlay_load(uint16 level)
     if (level_overlay_table[level] == (char *)NO_FILE)
         return(0);
 
-    if ((level >= 17 && level <= 30) || (level >= 44 && level <= 59))
+    if ((level >= 17 && level <= 31) || (level >= 44 && level <= 59))
     {
         buf = pheap_loadaddr;
     }

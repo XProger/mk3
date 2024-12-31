@@ -1311,7 +1311,7 @@ void change_oid_list(OBJECT **olist,uint16 oldid,uint16 newid)
 void swpal(void *charpal,OBJECT *obj)
 {
 	delpal(obj);
-	if ((obj->opal=get_fore_pal((uint16 *)charpal))==0)
+	if ((obj->opal=get_fore_pal((uint16 *)((ADDRESS)obj->oheap + (ADDRESS)charpal)))==0)
 		ermac(8);
 }
 
@@ -1685,7 +1685,7 @@ OBJECT *get_multi_obj(ADDRESS *framelist,void *mram,void *heapptr,uint16 getpal)
 	frame=GET_LONG(framelist);
 	frame=(uint32)COMPUTE_ADDR(heapptr,frame);
 
-	current_proc->pa8=obj=object_setup((OIMGTBL *)frame,mram,getpal & PFLAG_PALLOAD);
+	current_proc->pa8=obj=object_setup((OIMGTBL *)frame,heapptr,mram,getpal & PFLAG_PALLOAD);
 	obj->oheap=heapptr;
 
 	obj->oflags2|=M_MULTIPART;                              // set multipart bit
@@ -1729,17 +1729,10 @@ OBJECT *get_single_obj(uint32 frame,void *heapptr,void *pal,uint16 palflag)
 {
 	OBJECT *obj;
 
-	//-SONY- assumes code space start at 0x80000000
-#if SONY_PSX
-#endif
-
-//WIN95: FIX_HARD_SONY_MEMORY_ADDRESSES
-//	if (frame<0x80000000)                                                   // only compute address if value is an offset
-//		frame=(uint32)COMPUTE_ADDR(heapptr,frame);
-	if (frame<0x400000)
+	if (frame<0x400000) // TODO use relative frame addr or func arg
 		frame=(uint32)COMPUTE_ADDR(heapptr,frame);
 
-	obj=object_setup((OIMGTBL *)frame,pal,palflag & PFLAG_PALLOAD);         // flag: get a  pal
+	obj=object_setup((OIMGTBL *)frame,heapptr,pal,palflag & PFLAG_PALLOAD);         // flag: get a  pal
 
 	obj->oheap=heapptr;
 
@@ -1769,7 +1762,7 @@ OBJECT *get_single_obj(uint32 frame,void *heapptr,void *pal,uint16 palflag)
  Description -  setup object
 ******************************************************************************/
 
-OBJECT *object_setup(OIMGTBL *frame,void *palram,uint16 getpal)
+OBJECT *object_setup(OIMGTBL *frame, void *heapptr, void *palram, uint16 getpal)
 {
 	OBJECT *obj;
 
@@ -1788,7 +1781,7 @@ OBJECT *object_setup(OIMGTBL *frame,void *palram,uint16 getpal)
 		if (palram == 0)
 			palram=(frame+1)->isagptr;
 
-		obj->opal=get_fore_pal((uint16 *)palram);
+		obj->opal=get_fore_pal((uint16 *)((uint8*)heapptr + (intptr_t)palram));
 	}
 
 	/* gobj8 */

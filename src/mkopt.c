@@ -30,21 +30,12 @@ extern int iWinDisableESC;
 #include "mksound.h"
 #include "mkfile.h"
 
-/* local externs */
-extern void *a_opt_dragon[];
-extern void *a_logo[];
-extern void *a_credit[];
-extern void *options_anims[];
-extern void *POLE01[];
-extern void *FRAME01[];
-
 extern FNTSETUP pf_dave_smallc[];
 extern FNTSETUP pf_15point[];
 
 extern uint16 YELLOW_p[];
 extern uint16 WHITE_p[];
 extern uint16 BLUE_p[];
-extern uint16 optextbg_PAL[];
 
 OPTPAGE option_text_list[]=
 {
@@ -197,7 +188,7 @@ void opt_main(void)
 	bkgd_texture_load(bkgd_base_x,BACK_TEXTURE_BASE_Y);
 
 	/* load texture graphics overlay for options */
-	generic_overlay_load(OVL_OPTIONS);
+	//generic_overlay_load(OVL_OPTIONS);
 	option_tpage=GetTPage(TEXTURE_MODE,TRANS_RATE,bkgd_base_x+128+128+128,BACK_TEXTURE_BASE_Y);		// -NOTE- ART FILES CHANGES MAKE SURE UPDATE TPAGE LOCATION
 
 	/* generic sound effects load */
@@ -218,10 +209,10 @@ current_proc->pdata.p_store1 = OPT_CREDIT;
 		DISPLAY_OFF;
 		murder_myoinit_score();
 
-		load_bkgd=BKGD_MK3_OPTION;
-		init_background_module(options_module);
-		multi_plane();
-		dlists=dlists_bogus;
+        do_background(BKGD_MK3_OPTION);
+		//init_background_module(options_module);
+		//multi_plane();
+		//dlists=dlists_bogus;
 
 		/* setup and create spinning cube */
 		current_proc->pdata.p_store1=OPT_START;			// which cube face where on
@@ -231,7 +222,7 @@ current_proc->pdata.p_store1 = OPT_CREDIT;
 		pcube->a11=0;						// cube not spinning
 
 		/* setup and create spinning dragon */
-		gso_dmawnz_ns(obj,(ADDRESS)POLE01,options_anims,PFLAG_CLEAR);
+		gso_dmawnz_ns(obj,(ADDRESS)POLE01,&options_anims,PFLAG_CLEAR);
 		alloc_cache((ADDRESS)POLE01,&options_anims,obj);
 		insert_object(obj,&objlst);
 		obj->ozval=2;
@@ -449,7 +440,7 @@ void opt_logo(void)
 
 	current_proc->pdata.p_store1=current_proc->a10;			// get current face
 
-	gso_dmawnz_ns(obj,(ADDRESS)FRAME01,options_anims,PFLAG_CLEAR);
+	gso_dmawnz_ns(obj,(ADDRESS)FRAME01,&options_anims,PFLAG_CLEAR);
 	alloc_cache((ADDRESS)FRAME01,&options_anims,obj);
 	insert_object(obj,&objlst);
 	obj->ozval=0;
@@ -1195,19 +1186,19 @@ OBJECT *obj;
 			obj->oid=newid;
 	}
 }
-extern sint32 CoinModObjCount;
-extern sint32 CoinModNologoObjCount;
-extern sint32 CoinModNormalObjCount;
+#define CoinModNologoObjCount 24
+#define CoinModNormalObjCount 28
+
 void option_select(uint16 scrnindex)
 {
 	load_bkgd=BKGD_MK3_COINOPT;
 	
 	if(scrnindex == OPT_SCRN_CONTROLS)
-		CoinModObjCount = CoinModNologoObjCount;
+		mod_ptr->blockcnt = CoinModNologoObjCount;
 
-	init_background_module(optcoin_module);
+	init_background_module(&optcoin_module);
 	multi_plane();
-	CoinModObjCount = CoinModNormalObjCount;
+	mod_ptr->blockcnt = CoinModNormalObjCount;
 
  	f_novel=1;								// disable velocities
 	opt_done=0;								// # of process using routine

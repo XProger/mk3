@@ -120,7 +120,7 @@ void get_his_a11_ani(uint16);
 PROCESS *gmo_proc(void *);
 void multi_dummy_proc(void);
 OBJECT *get_multi_obj(ADDRESS *,void *,void *,uint16);
-OBJECT *object_setup(OIMGTBL *,void *,uint16);
+OBJECT *object_setup(OIMGTBL *frame, void *heapptr, void *palram, uint16 getpal);
 OBJECT *gbo_dmawnz(OIMGTBL *frame,void *heapptr,void *palram);
 void grab_screen(void);
 void sync_wait_dma_q(void);
