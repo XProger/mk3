@@ -60,7 +60,7 @@ typedef struct ps_data {
 	uint16 p_anirate;					/* animation speed */
 	uint16 p_anicount;				/* animation count */
 	uint16 p_action;					/* current action */
-	short p_ganiy;					/* grounded animation point y */
+	sint16 p_ganiy;					/* grounded animation point y */
 	uint16 p_flags;					/* more flags */
 	uint16 p_downcount;				/* # of ticks i have been ducking */
 	uint16 p_stk;							/* strike table i am using */

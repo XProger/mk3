@@ -695,12 +695,17 @@ uint16 alloc_vram_perm(OIMGTBL *permimg,void *heapptr,uint16 vx,uint16 vy)
 ******************************************************************************/
 void alloc_vram_perm_bg_list(ADDRESS *bglist,void *heap)
 {
+    sint32 offset;
+    ADDRESS base = (ADDRESS)bglist;
+
 	while (*bglist)
 	{
-		alloc_vram_perm_bg((OIMGTBL *)(GET_LONG(bglist)),heap);
+        offset = (sint32)GET_LONG(bglist);
+        ASSERT(offset < 0x400000);
+
+		alloc_vram_perm_bg((OIMGTBL*)(base + offset), heap);
 		bglist++;
 	}
-
 }
 
 /******************************************************************************

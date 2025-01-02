@@ -369,7 +369,8 @@ void bridge_list_fixed(OBJECT **pa0,short pa5);
 void saw_spin_proc(void);
 void build_pit_saw(void);
 
-extern OMODULE *mod_ptr;
+__EXTERN__ OMODULE *mod_ptr;
+__EXTERN__ void *modtbl_ptr;
 
 /* IN FILE MKBT.S */
 extern void *table_o_mods[];
@@ -402,14 +403,45 @@ extern void *dlists_end2[];
 #define get_ceiling_block2(_lab) gcb3(_lab)
 #define get_ceiling_block1(_lab) gcb3(_lab)
 
-#if 0 // use overlays
-#define FRAME01          &player_heap[1260]
-#define POLE01           &player_heap[1516]
-#define options_anims    player_heap[592]
-#define a_opt_dragon     &player_heap[592]
-#define a_logo           &player_heap[788]
-#define a_credit         &player_heap[1140]
-#define optextbg_PAL     ((uint16*)&player_heap[239736])
+#define USE_OVERLAYS
+
+#ifdef USE_OVERLAYS // use overlays
+// mktitle
+#define title_module            player_heap[64]
+#define raidfly_module          player_heap[200]
+
+// mkoption
+#define options_module          player_heap[144]
+#define optcoin_module          player_heap[548]
+#define FRAME01                 &player_heap[1260]
+#define POLE01                  &player_heap[1516]
+#define options_anims           player_heap[592]
+#define a_opt_dragon            &player_heap[592]
+#define a_logo                  &player_heap[788]
+#define a_credit                &player_heap[1140]
+#define optextbg_PAL            ((uint16*)&player_heap[239740])
+
+// mkpsel
+#define psel_module             player_heap[480]
+#define psel_vram_list          ((ADDRESS*)&player_heap[524])
+#define ladder_module           player_heap[952]
+#define ladder_vram_list        &player_heap[1020]
+#define psel_anims              player_heap[1156]
+#define a_box_flip              &player_heap[1156]
+#define a_badge_spin            &player_heap[1232]
+#define MKCOIN_01               &player_heap[1276]
+#define BOX_01                  &player_heap[1892]
+#define SCURSOR                 &player_heap[2076]
+#define MKBRICK                 &player_heap[2096]
+#define MKBRICK2                &player_heap[2120]
+#define UPEVILA                 &player_heap[2144]
+#define UPEVILB                 &player_heap[2168]
+#define ochar_order_mugs        ((sint32*)&player_heap[2264])
+#define ochar_picked_palettes   ((sint32*)&player_heap[2332])
+#define emh_images              ((sint32*)&player_heap[2400])
+
+// mkselvic
+#define character_sel_anitabs   ((sint32*)ovl_start)
 
 extern	sint32 roof_module[];
 extern	sint32 subway_module[];
@@ -418,6 +450,7 @@ extern	sint32 temple_module[];
 extern	sint32 bridge_module[];
 extern	sint32 tower_module[];
 extern	sint32 bell_module[];
+extern	sint32 bell2_module[];
 extern	sint32 grave_module[];
 extern	sint32 soul_module[];
 extern	sint32 pit_module[];
@@ -425,10 +458,8 @@ extern	sint32 bank_module[];
 extern	sint32 portal_module[];
 extern	sint32 nowall_module[];
 extern	sint32 buyin_module[];
-extern	sint32 ladder_module[];
 extern	sint32 vs_module[];
 extern	sint32 coin_module[];
-extern	sint32 psel_module[];
 extern	sint32 kanobio_module[];
 extern	sint32 sonyabio_module[];
 extern	sint32 jaxbio_module[];
@@ -459,10 +490,6 @@ extern	sint32 shangend_module[];
 extern	sint32 lkangend_module[];
 extern	sint32 smokeend_module[];
 extern	sint32 godsend_module[];
-#define options_module  player_heap[144]
-#define optcoin_module  player_heap[548]
-#define title_module    level_heap[68]
-#define raidfly_module  level_heap[208]
 extern	sint32 story2a_module[];
 extern	sint32 story2b_module[];
 extern	sint32 story2c_module[];
@@ -491,6 +518,24 @@ extern void *a_logo[];
 extern void *a_credit[];
 extern uint16 optextbg_PAL[];
 
+extern ADDRESS *psel_vram_list[];
+extern void *ladder_vram_list[];
+extern void *psel_anims[];
+extern void *a_box_flip[];
+extern void *a_badge_spin[];
+extern void *MKCOIN_01[];
+extern void *BOX_01[];
+extern void *SCURSOR[];
+extern void *MKBRICK[];
+extern void *MKBRICK2[];
+extern void *UPEVILA[];
+extern void *UPEVILB[];
+extern ADDRESS ochar_order_mugs[];
+extern ADDRESS ochar_picked_palettes[];
+extern ADDRESS emh_images[];
+
+extern sint32 *character_sel_anitabs[];
+
 extern	sint32 roof_module[];
 extern	sint32 subway_module[];
 extern	sint32 street_module[];
@@ -498,6 +543,7 @@ extern	sint32 temple_module[];
 extern	sint32 bridge_module[];
 extern	sint32 tower_module[];
 extern	sint32 bell_module[];
+extern	sint32 bell2_module[];
 extern	sint32 grave_module[];
 extern	sint32 soul_module[];
 extern	sint32 pit_module[];

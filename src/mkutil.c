@@ -1311,7 +1311,14 @@ void change_oid_list(OBJECT **olist,uint16 oldid,uint16 newid)
 void swpal(void *charpal,OBJECT *obj)
 {
 	delpal(obj);
-	if ((obj->opal=get_fore_pal((uint16 *)((ADDRESS)obj->oheap + (ADDRESS)charpal)))==0)
+
+    // TODO move into get_fore_pal or something
+    if ((ADDRESS)charpal < 0x400000)
+    {
+        charpal = (uint8*)obj->oheap + (ADDRESS)charpal;
+    }
+
+	if ((obj->opal = get_fore_pal((uint16*)charpal)) == 0)
 		ermac(8);
 }
 
@@ -1772,16 +1779,18 @@ OBJECT *object_setup(OIMGTBL *frame, void *heapptr, void *palram, uint16 getpal)
 	/* gobj3 */
 	if (getpal!=0)                          // check to get a pal
 	{
-	//-SONY- SONY PSX CODE DEPENDENT at 0x80000000
-#if SONY_PSX
-#endif
-//WIN95: FIX_HARD_SONY_MEMORY_ADDRESSES
-//		if ((sint32)((frame+1)->isagptr)<0)
-//			palram=(frame+1)->isagptr;
-		if (palram == 0)
-			palram=(frame+1)->isagptr;
+        if (palram == 0)
+        {
+            palram = (frame + 1)->isagptr;
+        }
 
-		obj->opal=get_fore_pal((uint16 *)((uint8*)heapptr + (intptr_t)palram));
+        // TODO move into get_fore_pal or something
+        if ((ADDRESS)palram < 0x400000)
+        {
+            palram = (uint8*)heapptr + (ADDRESS)palram;
+        }
+
+        obj->opal = get_fore_pal((uint16 *)palram);
 	}
 
 	/* gobj8 */

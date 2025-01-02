@@ -26,42 +26,9 @@
 #include "mkguys.h"
 #include "psxsnd.h"
 
+#define CHARACTER_SEL_ANITABS(index) (void*)((ADDRESS)character_sel_anitabs + (ADDRESS)character_sel_anitabs[index])
+
 /* player select animation tables */
-extern void *kano_panitab1[];
-extern void *sonya_panitab1[];
-extern void *jax_panitab1[];
-extern void *ind_panitab1[];
-extern void *sz_panitab1[];
-extern void *swat_panitab1[];
-extern void *lia_panitab1[];
-extern void *robo1_panitab1[];
-extern void *robo2_panitab1[];
-extern void *lao_panitab1[];
-extern void *tusk_panitab1[];
-extern void *sg_panitab1[];
-extern void *st_panitab1[];
-extern void *lk_panitab1[];
-
-void *character_sel_anitabs[] =
-{
-	kano_panitab1,
-	sonya_panitab1,
-	jax_panitab1,
-	ind_panitab1,
-	sz_panitab1,
-	swat_panitab1,
-	lia_panitab1,
-	robo1_panitab1,
-	robo2_panitab1,
-	lao_panitab1,
-	tusk_panitab1,
-	sg_panitab1,
-	st_panitab1,
-	lk_panitab1,
-	robo1_panitab1,
-	robo1_panitab1
-};
-
 sint16 shadow_adjustments[] =
 {
 	(sint16)0xfff6,				// 0 - kano
@@ -163,7 +130,7 @@ void *character_palettes_2[] = {
 void setup_players(void)
 {
 	/* setup shadow adjust ram */
-	p1_shadadj=	shadow_adjustments[p1_char];
+	p1_shadadj=shadow_adjustments[p1_char];
 	p2_shadadj=shadow_adjustments[p2_char];
 
 	/* give advantage to players */
@@ -279,6 +246,7 @@ void get_player_palette(void *paltbl)
 {
 	OBJECT *obj=current_proc->pa8;
 
+    // TODO fix relative addr
 	obj->opal=get_fore_pal( (uint16 *) (*((ADDRESS *)paltbl+obj->ochar)));
 
 	return;
@@ -306,9 +274,9 @@ void make_player_1_obj(void)
 	if (gstate==GS_PSEL)
 	{
 #if MULTI_OFF
-		p1_obj=make_player_obj(p1_char,SHADOW_MODE,PLAYER1_TYPE,character_sel_anitabs[p1_char],NULL);
+		p1_obj=make_player_obj(p1_char,SHADOW_MODE,PLAYER1_TYPE,CHARACTER_SEL_ANITABS(p1_char),NULL);
 #else
-		p1_obj=make_player_obj(p1_char,SHADOW_MODE,PLAYER1_TYPE,character_sel_anitabs[p1_char],&p1_ram);
+		p1_obj=make_player_obj(p1_char,SHADOW_MODE,PLAYER1_TYPE,CHARACTER_SEL_ANITABS(p1_char),&p1_ram);
 #endif
 	}
 	else
@@ -368,9 +336,9 @@ void make_player_2_obj(void)
 	if (gstate==GS_PSEL)
 	{
 #if MULTI_OFF
-		p2_obj=make_player_obj(p2_char,SHADOW_MODE,PLAYER2_TYPE,character_sel_anitabs[p2_char],0);
+		p2_obj=make_player_obj(p2_char,SHADOW_MODE,PLAYER2_TYPE,CHARACTER_SEL_ANITABS(p2_char),0);
 #else
-		p2_obj=make_player_obj(p2_char,SHADOW_MODE,PLAYER2_TYPE,character_sel_anitabs[p2_char],&p2_ram);
+		p2_obj=make_player_obj(p2_char,SHADOW_MODE,PLAYER2_TYPE,CHARACTER_SEL_ANITABS(p2_char),&p2_ram);
 #endif
 	}
 	else

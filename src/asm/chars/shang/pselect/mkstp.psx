@@ -132,7 +132,7 @@ GLOW01:
 GLOW01_SUB:
 	DD GLOW01_IMG-_st_panitab1
 	DW 10, 10, 11, 15
-	DD _GLOW_P
+	DD _GLOW_P-_st_panitab1
 GLOW02:
 	DD GLOW02_SUB-_st_panitab1, 0
 GLOW02_SUB:

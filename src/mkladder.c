@@ -33,73 +33,8 @@ extern int f_block_flip;
 #include "mktext.h"
 
 /* local externs */
-extern void *ladder_anims[];
-extern void *a_badge_spin[];
-extern void *MKBRICK[];
-extern void *MKBRICK2[];
-extern void *UPEVILA[];
-extern void *UPEVILB[];
-
-#ifdef OLD_LADDER
-extern void *a_lbadge_spin[];
-extern void *LHDSHANG[];
-extern void *LHDSUBZERO[];
-extern void *LHDSWAT[];
-extern void *LHDBRIDE[];
-extern void *LHDJAX[];
-extern void *LHDLAO[];
-extern void *LHDSONYA[];
-extern void *LHDKANO[];
-extern void *LHDMUSTARD[];
-extern void *LHDLIUKANG[];
-extern void *LHDSHEGORO[];
-extern void *LHDINDIAN[];
-extern void *LHDKETCHUP[];
-extern void *LHDTUSKAN[];
-extern void *LHDSMOKE[];
-extern void *LHDSHAO[];
-extern void *LHDMOTARO[];
-extern void *LMKCOIN_01[];
-extern void *LMKCOIN_02[];
-extern void *LMKCOIN_03[];
-extern void *LMKCOIN_04[];
-extern void *LMKCOIN_05[];
-extern void *LMKCOIN_06[];
-extern void *LMKCOIN_07[];
-extern void *LMKCOIN_08[];
-extern void *LMKCOIN_09[];
-#endif
-
-extern void *HDSHANG[];
-extern void *HDSUBZERO[];
-extern void *HDSWAT[];
-extern void *HDBRIDE[];
-extern void *HDJAX[];
-extern void *HDLAO[];
-extern void *HDSONYA[];
-extern void *HDKANO[];
-extern void *HDMUSTARD[];
-extern void *HDLIUKANG[];
-extern void *HDSHEGORO[];
-extern void *HDINDIAN[];
-extern void *HDKETCHUP[];
-extern void *HDTUSKAN[];
-extern void *HDSMOKE[];
-extern void *HDSHAO[];
-extern void *HDMOTARO[];
-extern void *MKCOIN_01[];
-extern void *MKCOIN_02[];
-extern void *MKCOIN_03[];
-extern void *MKCOIN_04[];
-extern void *MKCOIN_05[];
-extern void *MKCOIN_06[];
-extern void *MKCOIN_07[];
-extern void *MKCOIN_08[];
-extern void *MKCOIN_09[];
-
-extern void *TXT_NOVICE[];
-extern void *TXT_MASTER[];
-extern void *TXT_WARRIOR[];
+#define emh_images_abs(x) ((OIMGTBL*)((ADDRESS)emh_images + emh_images[(x)]))
+#define TXT_NOVICE emh_images_abs(2)
 
 /*******************************************************************************
  MAP ROM TABLES
@@ -404,84 +339,6 @@ MHE_ORD *mhe_ladder_order[]=
 	easy_1st
 };
 
-#ifdef OLD_LADDER
-ADDRESS *ladder_perm_vram_list[]=
-{
-	(ADDRESS *)MKBRICK,
-	(ADDRESS *)MKBRICK2,
-	(ADDRESS *)UPEVILA,
-	(ADDRESS *)UPEVILB,
-	(ADDRESS *)LHDSHANG,
-	(ADDRESS *)LHDSUBZERO,
-	(ADDRESS *)LHDSWAT,
-	(ADDRESS *)LHDBRIDE,
-	(ADDRESS *)LHDJAX,
-	(ADDRESS *)LHDLAO,
-	(ADDRESS *)LHDSONYA,
-	(ADDRESS *)LHDKANO,
-	(ADDRESS *)LHDMUSTARD,
-	(ADDRESS *)LHDLIUKANG,
-	(ADDRESS *)LHDSHEGORO,
-	(ADDRESS *)LHDINDIAN,
-	(ADDRESS *)LHDKETCHUP,
-	(ADDRESS *)LHDTUSKAN,
-	(ADDRESS *)LHDSMOKE,
-	(ADDRESS *)LHDSHAO,
-	(ADDRESS *)LHDMOTARO,
-	(ADDRESS *)LMKCOIN_01,
-	(ADDRESS *)LMKCOIN_02,
-	(ADDRESS *)LMKCOIN_03,
-	(ADDRESS *)LMKCOIN_04,
-	(ADDRESS *)LMKCOIN_05,
-	(ADDRESS *)LMKCOIN_06,
-	(ADDRESS *)LMKCOIN_07,
-	(ADDRESS *)LMKCOIN_08,
-	(ADDRESS *)LMKCOIN_09,
-	(ADDRESS *)TXT_NOVICE,
-	(ADDRESS *)TXT_MASTER,
-	(ADDRESS *)TXT_WARRIOR,
-	NULL
-};
-#endif
-
-ADDRESS *ladder_perm_vram_list[]=
-{
-	(ADDRESS *)MKBRICK,
-	(ADDRESS *)MKBRICK2,
-	(ADDRESS *)UPEVILA,
-	(ADDRESS *)UPEVILB,
-	(ADDRESS *)HDSHANG,
-	(ADDRESS *)HDSUBZERO,
-	(ADDRESS *)HDSWAT,
-	(ADDRESS *)HDBRIDE,
-	(ADDRESS *)HDJAX,
-	(ADDRESS *)HDLAO,
-	(ADDRESS *)HDSONYA,
-	(ADDRESS *)HDKANO,
-	(ADDRESS *)HDMUSTARD,
-	(ADDRESS *)HDLIUKANG,
-	(ADDRESS *)HDSHEGORO,
-	(ADDRESS *)HDINDIAN,
-	(ADDRESS *)HDKETCHUP,
-	(ADDRESS *)HDTUSKAN,
-	(ADDRESS *)HDSMOKE,
-	(ADDRESS *)HDSHAO,
-	(ADDRESS *)HDMOTARO,
-	(ADDRESS *)MKCOIN_01,
-	(ADDRESS *)MKCOIN_02,
-	(ADDRESS *)MKCOIN_03,
-	(ADDRESS *)MKCOIN_04,
-	(ADDRESS *)MKCOIN_05,
-	(ADDRESS *)MKCOIN_06,
-	(ADDRESS *)MKCOIN_07,
-	(ADDRESS *)MKCOIN_08,
-	(ADDRESS *)MKCOIN_09,
-	(ADDRESS *)TXT_NOVICE,
-	(ADDRESS *)TXT_MASTER,
-	(ADDRESS *)TXT_WARRIOR,
-	NULL
-};
-
 /******************************************************************************
  Function: void mk_ladder(void)
 
@@ -503,7 +360,7 @@ void mk_ladder(void)
 	f_doscore=0;
 
 	do_background(BKGD_LADDER_MOD);
-	alloc_vram_perm_bg_list((ADDRESS *)ladder_perm_vram_list,&ladder_anims);		// load in perms frames
+	alloc_vram_perm_bg_list((ADDRESS *)ladder_vram_list,&psel_anims);		// load in perms frames
 
 	/* load sound stuff */
 	sound_module_load(SMOD_LADDER);
@@ -635,8 +492,8 @@ void setup_close_ladder(void)
 	while(oa1!=NULL);
 	f_novel=0;							// and allow normal vel
 
-	gso_dmawnz_ns_coor(obj,(current_proc->a5=get_player_ochar_a5()),ladder_anims,0,SCX(0x88),182);
-	alloc_cache((void *)current_proc->a5,&ladder_anims,obj);
+	gso_dmawnz_ns_coor(obj,(current_proc->a5=get_player_ochar_a5()),&psel_anims,0,SCX(0x88),182);
+	alloc_cache((void *)current_proc->a5,&psel_anims,obj);
 	insert_object(obj,&objlst2);
 	current_proc->pa9=(ADDRESS*)obj;
 	obj=solid_backdrop_box();
@@ -704,17 +561,17 @@ void setup_distant_ladder(void)
 	call_every_tick=ladder_irq;
 
 #ifdef OLD_LADDER
-	gso_dmawnz_ns_coor(obj,(ADDRESS)LMKCOIN_01,ladder_anims,0,SCX(0xb3+0x68)+1,SCY(0xd0)+16);	// start at novice
-	alloc_cache(LMKCOIN_01,&ladder_anims,obj);
+	gso_dmawnz_ns_coor(obj,(ADDRESS)LMKCOIN_01,psel_anims,0,SCX(0xb3+0x68)+1,SCY(0xd0)+16);	// start at novice
+	alloc_cache(LMKCOIN_01,&psel_anims,obj);
 #endif
-	gso_dmawnz_ns_coor(obj,(ADDRESS)MKCOIN_01,ladder_anims,0,SCX(0xb3+0x68)+1,SCY(0xd0)+16);	// start at novice
-	alloc_cache(MKCOIN_01,&ladder_anims,obj);
+	gso_dmawnz_ns_coor(obj,(ADDRESS)MKCOIN_01,&psel_anims,0,SCX(0xb3+0x68)+1,SCY(0xd0)+16);	// start at novice
+	alloc_cache(MKCOIN_01,&psel_anims,obj);
 	insert_object(obj,&objlst2);
     oa9 = current_proc->pa8;
     current_proc->pa9 = (ADDRESS*)oa9;
 
-	gso_dmawnz_ns(obj,(ADDRESS)TXT_NOVICE,ladder_anims,0);
-	alloc_cache(TXT_NOVICE,&ladder_anims,obj);
+	gso_dmawnz_ns(obj,(ADDRESS)TXT_NOVICE,&psel_anims,0);
+	alloc_cache(TXT_NOVICE,&psel_anims,obj);
 	obj->oypos.u.intpos=oa9->oypos.u.intpos+SCY(0x10)+2;
 	obj->ozval=oa9->ozval+1;
 
@@ -1147,7 +1004,6 @@ OBJECT *solid_backdrop_box(void)
 	return(obj);
 }
 
-extern ADDRESS ochar_order_mugs[];
 /******************************************************************************
  Function: ADDRESS get_player_ochar_a5(void)
 
@@ -1164,8 +1020,8 @@ extern ADDRESS ochar_order_mugs[];
 ADDRESS get_player_ochar_a5(void)
 {
 	if (p1_state==PS_ACTIVE)
-		return(ochar_order_mugs[p1_char]);
-	else return(ochar_order_mugs[p2_char]);
+		return(OCHAR_ORDER_MUG(p1_char));
+	else return(OCHAR_ORDER_MUG(p2_char));
 }
 
 /******************************************************************************
@@ -1196,8 +1052,8 @@ void create_base_object(void)
 	while(obj!=NULL);
 
 
-	gso_dmawnz_ns(obj,(ADDRESS)MKBRICK2,ladder_anims,0);
-	alloc_cache(MKBRICK2,&ladder_anims,obj);
+	gso_dmawnz_ns(obj,(ADDRESS)MKBRICK2,&psel_anims,0);
+	alloc_cache(MKBRICK2,&psel_anims,obj);
 	obj->oyvel.pos=-PANDOWN;
 	obj->oxpos.u.intpos=((OBJECT *)current_proc->a10)->oxpos.u.intpos;
 	obj->oypos.u.intpos=((OBJECT *)current_proc->a10)->oypos.u.intpos+((OBJECT *)current_proc->a10)->osize.u.ypos;	// pos under last
@@ -1225,14 +1081,13 @@ void create_base_object(void)
 
  Description:	move the dragon logo to the correct screen pos
 ******************************************************************************/
-extern OIMGTBL *emh_images[];
 void move_dragon_logo(short pa1)
 {
 	OBJECT *ta8=current_proc->pa8;
 
 	/* update diff text */
 	current_proc->pa8=(OBJECT *)current_proc->pa9;
-	animate(SINGLE_ANI,emh_images[current_proc->a11],(current_proc->pa8)->oflags);
+	animate(SINGLE_ANI,emh_images_abs(current_proc->a11),(current_proc->pa8)->oflags);
 	current_proc->pa8=ta8;
 
 	(current_proc->pa8)->oxpos.u.intpos+=pa1;
@@ -1300,8 +1155,8 @@ void base_offset_obj(ADDRESS pa5,short pa6,short pa7)
 {
 	OBJECT *obj;
 
-	gso_dmawnz_ns(obj,pa5,ladder_anims,0);
-	alloc_cache((void *)pa5,ladder_anims,obj);
+	gso_dmawnz_ns(obj,pa5,&psel_anims,0);
+	alloc_cache((void *)pa5,&psel_anims,obj);
 
 	obj->olink=NULL;
 	obj->ozval=500;
@@ -1458,12 +1313,12 @@ void get_a_brick(uint16 pa7,OBJECT **olist)
 	OBJECT *obj;
 	OBJECT *obj1;
 
-	gso_dmawnz_ns(obj,(ADDRESS)MKBRICK,ladder_anims,0);
-	alloc_cache(MKBRICK,&ladder_anims,obj);
+	gso_dmawnz_ns(obj,(ADDRESS)MKBRICK,&psel_anims,0);
+	alloc_cache(MKBRICK,&psel_anims,obj);
 	obj->oyvel.pos=-PANDOWN;
 
-	gso_dmawnz_ns(obj1,ochar_order_mugs[pa7],ladder_anims,0);
-	alloc_cache((void *)ochar_order_mugs[pa7],&ladder_anims,obj1);
+	gso_dmawnz_ns(obj1,OCHAR_ORDER_MUG(pa7),&psel_anims,0);
+	alloc_cache(OCHAR_ORDER_MUG(pa7),&psel_anims,obj1);
 	obj1->oyvel.pos=-PANDOWN;
 
 	insert_object(obj1,olist);

@@ -7,8 +7,6 @@
 
  Mortal Kombat III Background Routines
 ******************************************************************************/
-#include "loadaddr.h"
-
 #define VERIFY_HACK 1			// 0-hack on 1-hack off
 
 /* INCLUDES */
@@ -31,8 +29,6 @@
 #include "psxspu.h"
 #include "valloc.h"
 #include "mkobj.h"
-
-OMODULE *mod_ptr;
 
 //WIN95: Compressed temple hack
 extern uint8 *back_uncompress_image(uint8 *src);
@@ -251,8 +247,8 @@ void* dlists_bell[] = {
     &baklst3,   &worldtlx3.u.intpos,
     &baklst2,   &worldtlx2.u.intpos,
     &baklst1,   &worldtlx1.u.intpos,
-    BGFUNC,     floor_code,
-    BGFUNC,     shadow_p1p2,
+    BGFUNC,     (void*)floor_code,
+    BGFUNC,     (void*)shadow_p1p2,
     &objlst,    &worldtlx.u.intpos,
     &objlst2,   &worldtlx.u.intpos,
     NULL
@@ -262,8 +258,8 @@ void* dlists_bridge[] = {
     &baklst3,   &worldtlx3.u.intpos,
     &baklst2,   &worldtlx2.u.intpos,
     &baklst1,   &worldtlx1.u.intpos,
-    BGFUNC,     floor_code,
-    BGFUNC,     shadow_p1p2,
+    BGFUNC,     (void*)floor_code,
+    BGFUNC,     (void*)shadow_p1p2,
     &baklst4,   &worldtlx1.u.intpos,    // draw papers 1st
     &objlst,    &worldtlx.u.intpos,
     &objlst2,   &worldtlx.u.intpos,
@@ -277,9 +273,9 @@ void* dlists_roof[] = {
     &baklst4,   &worldtlx4.u.intpos,
     &baklst3,   &worldtlx3.u.intpos,
     &baklst2,   &worldtlx2.u.intpos,
-    BGFUNC,     floor_code,
+    BGFUNC,     (void*)floor_code,
     &baklst1,   &worldtlx1.u.intpos,
-    BGFUNC,     shadow_p1p2,
+    BGFUNC,     (void*)shadow_p1p2,
     &objlst,    &worldtlx.u.intpos,
     &objlst2,   &worldtlx.u.intpos,
     NULL
@@ -300,29 +296,29 @@ void* dlists_roof2[] = {
 
 void* dlists_bank[] = {
     &baklst2,   &worldtlx2.u.intpos,
-    BGFUNC,     floor_code,
+    BGFUNC,     (void*)floor_code,
     &baklst1,   &worldtlx1.u.intpos,
-    BGFUNC,     shadow_p1p2,
-    BGFUNC,     use_next_y, &worldtly,
+    BGFUNC,     (void*)shadow_p1p2,
+    BGFUNC,     (void*)use_next_y, &worldtly,
     &objlst,    &worldtlx.u.intpos,
     &objlst2,   &worldtlx.u.intpos,
     NULL
 };
 
 void* dlists_bank_to_roof[] = {
-    BGFUNC,     use_worldtly_t,
+    BGFUNC,     (void*)use_worldtly_t,
     &baklst2_t, &worldtlx2_t.u.intpos,
     &baklst1_t, &worldtlx1_t.u.intpos,
     &objlst_t,  &worldtlx_t.u.intpos,
-    BGFUNC,     check_only_t,
-    BGFUNC,     use_worldtly,
+    BGFUNC,     (void*)check_only_t,
+    BGFUNC,     (void*)use_worldtly,
     &baklst7,   &worldtlx5.u.intpos,
     &baklst6,   &worldtlx6.u.intpos,
     &baklst5,   &worldtlx4.u.intpos,
     &baklst4,   &worldtlx4.u.intpos,
     &baklst3,   &worldtlx3.u.intpos,
     &baklst2,   &worldtlx2.u.intpos,
-    BGFUNC,     floor_code,
+    BGFUNC,     (void*)floor_code,
     &baklst1,   &worldtlx1.u.intpos,
     &objlst,    &worldtlx.u.intpos,
     &objlst2,   &worldtlx.u.intpos,
@@ -339,8 +335,8 @@ void* dlists_grave[] = {
     &baklst2,   &worldtlx2.u.intpos,
     &baklst1,   &worldtlx1.u.intpos,
     &baklst9,   &worldtlx1.u.intpos,
-    BGFUNC,     floor_code,
-    BGFUNC,     shadow_p1p2,
+    BGFUNC,     (void*)floor_code,
+    BGFUNC,     (void*)shadow_p1p2,
     &objlst,    &worldtlx.u.intpos,
     &objlst2,   &worldtlx.u.intpos,
     NULL
@@ -389,8 +385,8 @@ void* dlists_subway[] = {
     &baklst6,   &worldtlx6.u.intpos,    // train
     &baklst4,   &worldtlx4.u.intpos,    // lit / unlit
     &baklst5,   &worldtlx5.u.intpos,    // front / pillars
-    BGFUNC,     floor_code,
-    BGFUNC,     shadow_p1p2,
+    BGFUNC,     (void*)floor_code,
+    BGFUNC,     (void*)shadow_p1p2,
     &baklst3,   &worldtlx3.u.intpos,    // rails
     &baklst2,   &worldtlx2.u.intpos,    // gleam
     &baklst1,   &worldtlx1.u.intpos,    // gleam
@@ -404,17 +400,17 @@ void* dlists_street[] = {
     &baklst5,   &worldtlx5.u.intpos,
     &baklst3,   &worldtlx3.u.intpos,
     &baklst2,   &worldtlx2.u.intpos,
-    BGFUNC,     floor_code,
+    BGFUNC,     (void*)floor_code,
     &baklst1,   &worldtlx1.u.intpos,
     &baklst4,   &worldtlx1.u.intpos,
-    BGFUNC,     shadow_p1p2,
+    BGFUNC,     (void*)shadow_p1p2,
     &objlst,    &worldtlx.u.intpos,
     &objlst2,   &worldtlx.u.intpos,
     NULL
 };
 
 void* dlists_subway_to_street[] = {
-    BGFUNC,     use_worldtly_t,
+    BGFUNC,     (void*)use_worldtly_t,
     &baklst8_t, &worldtlx8_t.u.intpos,  // blurry wall
     &baklst7_t, &worldtlx7_t.u.intpos,  // train
     &baklst6_t, &worldtlx6_t.u.intpos,  // front / pillars
@@ -423,13 +419,13 @@ void* dlists_subway_to_street[] = {
     &baklst3_t, &worldtlx3_t.u.intpos,  // gleam
     &baklst2_t, &worldtlx2_t.u.intpos,  // gleam
     &objlst_t,  &worldtlx_t.u.intpos,   // players
-    BGFUNC,     check_only_t,
-    BGFUNC,     use_worldtly,
+    BGFUNC,     (void*)check_only_t,
+    BGFUNC,     (void*)use_worldtly,
     &baklst6,   &worldtlx6.u.intpos,
     &baklst5,   &worldtlx5.u.intpos,
     &baklst3,   &worldtlx3.u.intpos,
     &baklst2,   &worldtlx2.u.intpos,
-    BGFUNC,     floor_code,
+    BGFUNC,     (void*)floor_code,
     &baklst1,   &worldtlx1.u.intpos,
     &baklst4,   &worldtlx1.u.intpos,
     &objlst,    &worldtlx.u.intpos,
@@ -442,10 +438,10 @@ void* dlists_tower[] = {
     &baklst4,   &worldtlx4.u.intpos,
     &baklst3,   &worldtlx3.u.intpos,
     &baklst2,   &worldtlx2.u.intpos,
-    BGFUNC,     floor_code,
+    BGFUNC,     (void*)floor_code,
     &baklst1,   &worldtlx1.u.intpos,
     &baklst8,   &worldtlx1.u.intpos,    // torch
-    BGFUNC,     shadow_p1p2,
+    BGFUNC,     (void*)shadow_p1p2,
     &objlst,    &worldtlx.u.intpos,
     &objlst2,   &worldtlx.u.intpos,
     NULL
@@ -459,15 +455,15 @@ void* dlists_soul[] = {
     &baklst3,   &worldtlx3.u.intpos,
     &baklst2,   &worldtlx2.u.intpos,
     &baklst1,   &worldtlx1.u.intpos,
-    BGFUNC,     floor_code,
-    BGFUNC,     shadow_p1p2,
+    BGFUNC,     (void*)floor_code,
+    BGFUNC,     (void*)shadow_p1p2,
     &objlst,    &worldtlx.u.intpos,
     &objlst2,   &worldtlx.u.intpos,
     NULL
 };
 
 void* dlists_soul_to_tower[] = {
-    BGFUNC,     use_worldtly_t,
+    BGFUNC,     (void*)use_worldtly_t,
     &baklst7_t, &worldtlx7_t.u.intpos,
     &baklst6_t, &worldtlx6_t.u.intpos,
     &baklst5_t, &worldtlx5_t.u.intpos,
@@ -476,13 +472,13 @@ void* dlists_soul_to_tower[] = {
     &baklst2_t, &worldtlx2_t.u.intpos,
     &baklst1_t, &worldtlx1_t.u.intpos,
     &objlst_t,  &worldtlx_t.u.intpos,
-    BGFUNC,     check_only_t,
-    BGFUNC,     use_worldtly,
+    BGFUNC,     (void*)check_only_t,
+    BGFUNC,     (void*)use_worldtly,
     &baklst5,   &worldtlx5.u.intpos,
     &baklst4,   &worldtlx4.u.intpos,
     &baklst3,   &worldtlx3.u.intpos,
     &baklst2,   &worldtlx2.u.intpos,
-    BGFUNC,     floor_code,
+    BGFUNC,     (void*)floor_code,
     &baklst1,   &worldtlx1.u.intpos,
     &baklst8,   &worldtlx1.u.intpos,    // torch
     &objlst,    &worldtlx.u.intpos,
@@ -495,8 +491,8 @@ void* dlists_temple[] = {
     &baklst3,   &worldtlx3.u.intpos,
     &baklst7,   &worldtlx2.u.intpos,    // tony flames
     &baklst2,   &worldtlx2.u.intpos,
-    BGFUNC,     floor_code,
-    BGFUNC,     shadow_p1p2,
+    BGFUNC,     (void*)floor_code,
+    BGFUNC,     (void*)shadow_p1p2,
     &baklst1,   &worldtlx1.u.intpos,
     &objlst,    &worldtlx.u.intpos,
     &baklst5,   &worldtlx5.u.intpos,
@@ -795,6 +791,7 @@ void init_background_module(void *module_ptr)
     uint32 dummy_bakmods;
 
     uint8 *base = (uint8*)module_ptr;
+    modtbl_ptr = module_ptr;
 
 	/* setup ram with correct code/modules/overlays etc */
 	sony_graphics_setup();
@@ -896,7 +893,9 @@ void init_background_module(void *module_ptr)
 		setup_floor_info(module_ptr);
 
 	/* load in module TEXTURE data, SONY ADDITION */
-	bkgd_texture_load(bkgd_base_x,BACK_TEXTURE_BASE_Y);
+	//bkgd_texture_load(bkgd_base_x,BACK_TEXTURE_BASE_Y);
+
+    vram_texture_load(bkgd_base_x, BACK_TEXTURE_BASE_Y, (ADDRESS*)((ADDRESS)ovl_start + ovl->img_off));
 
 	return;
 }
@@ -1052,6 +1051,7 @@ void setup_floor_info(void *modptr)
 
 	/* #2 - set const:pal */
 	temp=(uint16*)(GET_LONG(modptr)++);
+    // TODO fix temp relative addr
 	skew_constpal=get_fore_pal(temp);
 
 	skew_oc=0;                                                                                              // off center = 0
@@ -1221,8 +1221,6 @@ void multi_plane(void)
 	PLANETBL *plane;
 	uint32 bmod;
 	XYTYPE disptl,displr;
-	//OMODULE *mod_ptr;
-	//XYTYPE mod_xysize;
 
 	for (l=0;l<(sizeof(plane_table_info)/sizeof(plane_table_info[0]));l++)
 	{
@@ -1338,7 +1336,7 @@ void display_modify(OBJECT **baklst,void *bak_info,uint32 *bakbit,XYTYPE *tl,XYT
 	XYTYPE topl,lowerr;
     uint8 *ptr;
 
-    ptr = bak_info;
+    ptr = (uint8*)modtbl_ptr;
     ptr += (sint32)(GET_LONG(bak_info)++);
 
 	mod_ptr = (OMODULE*)ptr;

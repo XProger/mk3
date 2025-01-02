@@ -141,8 +141,6 @@ typedef uint16 (*FUNCW)();                      /* void function with a word ret
 
 typedef intptr_t ADDRESS;
 
-#include "system.h"
-
 #ifdef _DEBUG
     #define DBG_BREAK __debugbreak()
 
@@ -412,6 +410,7 @@ typedef struct o_color {
 #define SCRNENDX SCRRGT
 #define SCRNENDY SCRBOT
 
+// TODO remove PSX shit
 /* draw buffer primitive */
 typedef struct {
 	DRAWENV	draw;					/* draw environment */
@@ -460,7 +459,7 @@ typedef struct c_reg {
  */
 __EXTERN__ DB db[2];						/* double buffer environment */
 __EXTERN__ DB *cdb;							/* current draw buffer */
-__EXTERN__ uint16	bkgd_base_tpage;			/* base texture page for backgrounds */
+__EXTERN__ uint16 bkgd_base_tpage;			/* base texture page for backgrounds */
 __EXTERN__ uint16 control_floor_tpage;		/* tpage info for control panel texture page & floors */
 __EXTERN__ uint16 load_tpage;				/* loading message tpage */
 
@@ -479,9 +478,19 @@ __EXTERN__ uint32 *idcomp_ptr;							   // decomp buffer ptr to next free area
 __EXTERN__ uint32 *idcomp_base;
 
 extern uint8 player_heap[PLAYER_HEAP_SIZE]; // __attribute__ ((aligned(4)));
-extern uint8 level_heap[96 * 1024]; // __attribute__ ((aligned(4)));
+extern char *pheap_loadaddr;
+
 #define p1_heap (&player_heap[0])
 #define p2_heap (&player_heap[PLAYER_HEAP_SIZE/2])
+
+typedef struct {
+    sint32 img_off;
+    sint32 pal_off;
+    sint32 size;
+} OVL_HEADER;
+
+__EXTERN__ OVL_HEADER *ovl;
+__EXTERN__ void *ovl_start;
 
 /*
  *	PROTOTYPES

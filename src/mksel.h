@@ -39,11 +39,9 @@
 
 typedef struct mugs
 {
-	OIMGTBL *m_mug;				// ptr to mug info for character
-	short m_xpos;				// x pos of mug
-	short m_ypos;				// y pos of mug
-	uint16 m_char;				// char id of character
-	uint16 m_pad;					// padding
+    sint16 m_xpos;              // x pos of mug
+    sint16 m_ypos;              // y pos of mug
+    uint32 m_char;              // char id of character
 } MUGS;
 
 
@@ -95,6 +93,8 @@ void badge_spinner(void);
 
 void select_background(void);
 
+#define OCHAR_ORDER_MUG(index) ((ADDRESS)ochar_order_mugs + ochar_order_mugs[(index)])
+#define OCHAR_PICKED_PALETTE(index) ((void*)((ADDRESS)ochar_picked_palettes + ochar_picked_palettes[(index)]))
 
 /* externs */
 

@@ -40,12 +40,12 @@ typedef struct p_palqent {
 	uint16 csx;										/* dest x addr */
 	uint16 csy;										/* dest y addr */
 	sint16 count;										/* # of entries */
-	ADDRESS *csrc;									/* src address of clut */
+	ADDRESS *csrc;									/* src address of clut */ // TODO padding?
 } PALQENT;
 
 typedef struct p_palinfo {
 	uint16 *palid;										/* palette id (unique identifier palette data) */
-	short palcnt;									/* palette allocation count (# of objs using pal) */
+	sint16 palcnt;									/* palette allocation count (# of objs using pal) */
 	uint16 paltime;									/* @tick value when this palette was deleted */
 } PALINFO;
 

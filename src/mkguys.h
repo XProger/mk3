@@ -406,7 +406,6 @@ extern uint16 SABER_P[];
 /* indian pal */
 extern uint16 INBLU_P[];
 extern uint16 INYEL_P[];
-extern uint16 GRNFLM_P[];
 extern uint16 UPAXE_P[];
 extern uint16 ind_shadow_p[];
 
@@ -470,7 +469,6 @@ extern uint16 FGBLUE_P[];
 /* shang tsu palette */
 extern uint16 TSRED_P[];
 extern uint16 TSYEL_P[];
-extern uint16 GLOW_P[];
 extern uint16 FIRE_P[];
 
 /* liu kang palette */

@@ -40,11 +40,12 @@ void calla_bell(void);
 /********************
  Externals
  ********************/
-#define bell_anims  (level_heap + 0)
-#define BELLHOLE2   (level_heap + 0)
-#define BELLHOLE1A  (level_heap + 24)
-#define BELLHOLE1B  (level_heap + 48)
-#define EJBSPIKE    (level_heap + 72)
+// TODO move to mkbkgd.h
+#define bell_anims  (player_heap + 0)
+#define BELLHOLE2   (player_heap + 0)
+#define BELLHOLE1A  (player_heap + 24)
+#define BELLHOLE1B  (player_heap + 48)
+#define EJBSPIKE    (player_heap + 72)
 
 ADDRESS *bell_perm_list[]=
 {
@@ -147,7 +148,7 @@ void bell_fall_scan(void)
 	a7=worldtlx7.pos;
 
 	/* init */
-	init_background_module(level_heap + 2324);
+	init_background_module(bell2_module);
 	worldtly.u.intpos-=SCY(0x50);
 	multi_plane();
 	worldtly.u.intpos+=SCY(0x50);

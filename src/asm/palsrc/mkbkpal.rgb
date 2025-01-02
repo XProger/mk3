@@ -8,8 +8,6 @@
 ; Mortal Kombat III Background Palettes
 ;******************************************************************************/
 
-	include mkpalrpt.i
-
 	ALIGN  4
 public _gradientb_CLT
 _gradientb_CLT:

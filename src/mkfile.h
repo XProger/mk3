@@ -59,8 +59,7 @@ typedef struct ovl
 
 /* generic overlay indexs, overlays for various stuff */
 #define OVL_SELECT	0x00					// select screen fighter data
-//#define OVL_OPTIONS 0x01					// option screen data
-#define OVL_SINVADE	0x02					// hidden game overlay
+#define OVL_SINVADE	0x01					// hidden game overlay
 
 /* special end of figght fxs load */
 #define FX_FATAL_LOAD 0

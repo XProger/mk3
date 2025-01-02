@@ -34,89 +34,11 @@
 /* local stuff */
 extern FNTSETUP pf_auto_msg_1[];
 extern FNTSETUP pf_auto_msg_2[];
-extern FNTSETUP coin_mess[];
-extern FNTSETUP buyin_coin_mess[];
 extern FNTSETUP pf_iar_num[];
 extern FNTSETUP pf_new_champ[];
 extern void *fl_cursor1[];
 extern void *fl_cursor2[];
 extern void *fl_auto[];
-extern char *background_names[];
-
-/* mkpsel.s */
-extern void *a_box_flip[];
-extern void *a_badge_spin[];
-extern void *psel_anims[];
-extern void *HDSHANG[];
-extern void *HDSUBZERO[];
-extern void *HDSWAT[];
-extern void *HDBRIDE[];
-extern void *HDJAX[];
-extern void *HDLAO[];
-extern void *HDSONYA[];
-extern void *HDKANO[];
-extern void *HDMUSTARD[];
-extern void *HDLIUKANG[];
-extern void *HDSHEGORO[];
-extern void *HDINDIAN[];
-extern void *HDKETCHUP[];
-extern void *HDTUSKAN[];
-extern void *HDSMOKE[];
-extern void *HDSHAO[];
-extern void *HDMOTARO[];
-extern void *HDQUESTION[];
-extern void *BOX_01[];
-extern void *BOX_02[];
-extern void *BOX_03[];
-extern void *BOX_04[];
-extern void *BOX_05[];
-extern void *BOX_06[];
-extern void *BOX_07[];
-extern void *BOX_08[];
-extern void *BOX_09[];
-extern void *SCURSOR[];
-extern void *MKCOIN_01[];
-extern void *MKCOIN_02[];
-extern void *MKCOIN_03[];
-extern void *MKCOIN_04[];
-extern void *MKCOIN_05[];
-extern void *MKCOIN_06[];
-extern void *MKCOIN_07[];
-extern void *MKCOIN_08[];
-extern void *MKCOIN_09[];
-
-extern void *HDSHAG_P[];
-extern void *HDSUBZ_P[];
-extern void *HDSWAT_P[];
-extern void *HDBRDE_P[];
-extern void *HDJAX_P[];
-extern void *HDLAO_P[];
-extern void *HDSOYN_P[];
-extern void *HDKANO_P[];
-extern void *HDMUST_P[];
-extern void *HDKANG_P[];
-extern void *HDGORO_P[];
-extern void *HDINDY_P[];
-extern void *HDKETC_P[];
-extern void *HDSAND_P[];
-extern void *HDMOTA_P[];
-extern void *HDSMOK_P[];
-extern void *HDSHAO_P[];
-
-extern void *HDKANOD_P[];
-extern void *HDSOYND_P[];
-extern void *HDJAXD_P[];
-extern void *HDINDYD_P[];
-extern void *HDSUBZD_P[];
-extern void *HDSWATD_P[];
-extern void *HDBRDED_P[];
-extern void *HDKETCD_P[];
-extern void *HDMUSTD_P[];
-extern void *HDLAOD_P[];
-extern void *HDSANDD_P[];
-extern void *HDGOROD_P[];
-extern void *HDSHAGD_P[];
-extern void *HDKANGD_P[];
 
 /******************************************************************************
  Function: void join_in_during_psel(uint16 *pstate)
@@ -150,89 +72,28 @@ void join_in_during_psel(uint16 *pstate)
 	process_suicide();
 }
 
+#define MAX_MUGS 15
+
 MUGS mug_shot_table[] =
 {
-	{(OIMGTBL *)HDSHANG,MUG1_X+(X_SPACE*0),MUG1_Y+(Y_SPACE*0),FT_ST,0},
-	{(OIMGTBL *)HDBRIDE,MUG1_X+(X_SPACE*1),MUG1_Y+(Y_SPACE*0),FT_LIA,0},
-	{(OIMGTBL *)HDJAX,MUG1_X+(X_SPACE*2),MUG1_Y+(Y_SPACE*0),FT_JAX,0},
-	{(OIMGTBL *)HDKANO,MUG1_X+(X_SPACE*3),MUG1_Y+(Y_SPACE*0),FT_KANO,0},
-	{(OIMGTBL *)HDLIUKANG,MUG1_X+(X_SPACE*4),MUG1_Y+(Y_SPACE*0),FT_LK,0},
-	{(OIMGTBL *)HDSONYA,MUG1_X+(X_SPACE*0),MUG1_Y+(Y_SPACE*1),FT_SONYA,0},
-	{(OIMGTBL *)HDSWAT,MUG1_X+(X_SPACE*1),MUG1_Y+(Y_SPACE*1),FT_SWAT,0},
-	{(OIMGTBL *)BOX_01,MUG1_X+(X_SPACE*2)-2,MUG1_Y+(Y_SPACE*1)-2,FT_SMOKE,0},
-	{(OIMGTBL *)HDSUBZERO,MUG1_X+(X_SPACE*3),MUG1_Y+(Y_SPACE*1),FT_SUBZERO,0},
-	{(OIMGTBL *)HDMUSTARD,MUG1_X+(X_SPACE*4),MUG1_Y+(Y_SPACE*1),FT_ROBO2,0},
-	{(OIMGTBL *)HDKETCHUP,MUG1_X+(X_SPACE*0),MUG1_Y+(Y_SPACE*2),FT_ROBO1,0},
-	{(OIMGTBL *)HDINDIAN,MUG1_X+(X_SPACE*1),MUG1_Y+(Y_SPACE*2),FT_INDIAN,0},
-	{(OIMGTBL *)HDSHEGORO,MUG1_X+(X_SPACE*2),MUG1_Y+(Y_SPACE*2),FT_SG,0},
-	{(OIMGTBL *)HDLAO,MUG1_X+(X_SPACE*3),MUG1_Y+(Y_SPACE*2),FT_LAO,0},
-	{(OIMGTBL *)HDTUSKAN,MUG1_X+(X_SPACE*4),MUG1_Y+(Y_SPACE*2),FT_TUSK,0},
-	{NULL}
+    {MUG1_X+(X_SPACE*0),MUG1_Y+(Y_SPACE*0),FT_ST},
+    {MUG1_X+(X_SPACE*1),MUG1_Y+(Y_SPACE*0),FT_LIA},
+    {MUG1_X+(X_SPACE*2),MUG1_Y+(Y_SPACE*0),FT_JAX},
+    {MUG1_X+(X_SPACE*3),MUG1_Y+(Y_SPACE*0),FT_KANO},
+    {MUG1_X+(X_SPACE*4),MUG1_Y+(Y_SPACE*0),FT_LK},
+    {MUG1_X+(X_SPACE*0),MUG1_Y+(Y_SPACE*1),FT_SONYA},
+    {MUG1_X+(X_SPACE*1),MUG1_Y+(Y_SPACE*1),FT_SWAT},
+    {MUG1_X+(X_SPACE*2)-2,MUG1_Y+(Y_SPACE*1)-2,FT_SMOKE},
+    {MUG1_X+(X_SPACE*3),MUG1_Y+(Y_SPACE*1),FT_SUBZERO},
+    {MUG1_X+(X_SPACE*4),MUG1_Y+(Y_SPACE*1),FT_ROBO2},
+    {MUG1_X+(X_SPACE*0),MUG1_Y+(Y_SPACE*2),FT_ROBO1},
+    {MUG1_X+(X_SPACE*1),MUG1_Y+(Y_SPACE*2),FT_INDIAN},
+    {MUG1_X+(X_SPACE*2),MUG1_Y+(Y_SPACE*2),FT_SG},
+    {MUG1_X+(X_SPACE*3),MUG1_Y+(Y_SPACE*2),FT_LAO},
+    {MUG1_X+(X_SPACE*4),MUG1_Y+(Y_SPACE*2),FT_TUSK}
 };
 
-MUGS mug_shot_table_with_smoke[] =
-{
-	{(OIMGTBL *)HDSHANG,MUG1_X+(X_SPACE*0),MUG1_Y+(Y_SPACE*0),FT_ST,0},
-	{(OIMGTBL *)HDBRIDE,MUG1_X+(X_SPACE*1),MUG1_Y+(Y_SPACE*0),FT_LIA,0},
-	{(OIMGTBL *)HDJAX,MUG1_X+(X_SPACE*2),MUG1_Y+(Y_SPACE*0),FT_JAX,0},
-	{(OIMGTBL *)HDKANO,MUG1_X+(X_SPACE*3),MUG1_Y+(Y_SPACE*0),FT_KANO,0},
-	{(OIMGTBL *)HDLIUKANG,MUG1_X+(X_SPACE*4),MUG1_Y+(Y_SPACE*0),FT_LK,0},
-	{(OIMGTBL *)HDSONYA,MUG1_X+(X_SPACE*0),MUG1_Y+(Y_SPACE*1),FT_SONYA,0},
-	{(OIMGTBL *)HDSWAT,MUG1_X+(X_SPACE*1),MUG1_Y+(Y_SPACE*1),FT_SWAT,0},
-	{(OIMGTBL *)HDSMOKE,MUG1_X+(X_SPACE*2),MUG1_Y+(Y_SPACE*1),FT_SMOKE,0},
-	{(OIMGTBL *)HDSUBZERO,MUG1_X+(X_SPACE*3),MUG1_Y+(Y_SPACE*1),FT_SUBZERO,0},
-	{(OIMGTBL *)HDMUSTARD,MUG1_X+(X_SPACE*4),MUG1_Y+(Y_SPACE*1),FT_ROBO2,0},
-	{(OIMGTBL *)HDKETCHUP,MUG1_X+(X_SPACE*0),MUG1_Y+(Y_SPACE*2),FT_ROBO1,0},
-	{(OIMGTBL *)HDINDIAN,MUG1_X+(X_SPACE*1),MUG1_Y+(Y_SPACE*2),FT_INDIAN,0},
-	{(OIMGTBL *)HDSHEGORO,MUG1_X+(X_SPACE*2),MUG1_Y+(Y_SPACE*2),FT_SG,0},
-	{(OIMGTBL *)HDLAO,MUG1_X+(X_SPACE*3),MUG1_Y+(Y_SPACE*2),FT_LAO,0},
-	{(OIMGTBL *)HDTUSKAN,MUG1_X+(X_SPACE*4),MUG1_Y+(Y_SPACE*2),FT_TUSK,0},
-	{NULL}
-};
-
-
-ADDRESS *psel_vram_list[] =
-{
-	(ADDRESS *)HDSHANG,
-	(ADDRESS *)HDSUBZERO,
-	(ADDRESS *)HDSWAT,
-	(ADDRESS *)HDBRIDE,
-	(ADDRESS *)HDJAX,
-	(ADDRESS *)HDLAO,
-	(ADDRESS *)HDSONYA,
-	(ADDRESS *)HDKANO,
-	(ADDRESS *)HDMUSTARD,
-	(ADDRESS *)HDLIUKANG,
-	(ADDRESS *)HDSHEGORO,
-	(ADDRESS *)HDINDIAN,
-	(ADDRESS *)HDKETCHUP,
-	(ADDRESS *)HDTUSKAN,
-	(ADDRESS *)HDSHAO,
-	(ADDRESS *)HDMOTARO,
-	(ADDRESS *)HDSMOKE,
-	(ADDRESS *)HDQUESTION,
-	(ADDRESS *)BOX_01,
-	(ADDRESS *)BOX_02,
-	(ADDRESS *)BOX_03,
-	(ADDRESS *)BOX_04,
-	(ADDRESS *)BOX_05,
-	(ADDRESS *)BOX_06,
-	(ADDRESS *)BOX_07,
-	(ADDRESS *)BOX_08,
-	(ADDRESS *)BOX_09,
-	(ADDRESS *)SCURSOR,
-	(ADDRESS *)MKCOIN_01,
-	(ADDRESS *)MKCOIN_02,
-	(ADDRESS *)MKCOIN_03,
-	(ADDRESS *)MKCOIN_04,
-	(ADDRESS *)MKCOIN_05,
-	(ADDRESS *)MKCOIN_06,
-	(ADDRESS *)MKCOIN_07,
-	(ADDRESS *)MKCOIN_08,
-	(ADDRESS *)MKCOIN_09,
-	NULL
-};
-
+MUGS mug_box = {MUG1_X+(X_SPACE*2),MUG1_Y+(Y_SPACE*1),FT_SMOKE}; // hidden somke
 
 char txt_subway[]="KOMBAT ZONE: THE SUBWAY";
 char txt_steet[]="KOMBAT ZONE: THE STREET";
@@ -282,8 +143,11 @@ char txt_iar_num[]="%d WINS";
 ******************************************************************************/
 void player_select(void)
 {
-	MUGS *mptr;
-	OBJECT *obj;
+    sint32 i;
+    ADDRESS img;
+    MUGS *mptr;
+    MUGS *mug;
+    OBJECT *obj;
 
     obj = NULL;
 
@@ -305,7 +169,8 @@ void player_select(void)
 	//file_load_message();
 
 	load_bkgd=BKGD_MK3_PSEL;
-	init_background_module(psel_module);
+	init_background_module(&psel_module);
+
 	multi_plane();
 	alloc_vram_perm_bg_list((ADDRESS *)psel_vram_list,&psel_anims);		// load in perms frames
 
@@ -315,7 +180,7 @@ void player_select(void)
 //***************************************************************************
 #if _CD_VERSION_ == 0
 	/* load in player select textures overlay */
-	generic_overlay_load(OVL_SELECT);
+	generic_overlay_load(OVL_SELECT); // TODO async fread for MKSELVIC.BIN
 	f_fighter_load=1;
 	//play_generic_tune(TRK_SELECT);				// SCA3(0x32), player select tune
 #else
@@ -328,22 +193,32 @@ void player_select(void)
 	p1_char=p2_char=0xffff;			// null the characters
 
 	/* display mugshots */
-	mptr=(f_smoke==1)?mug_shot_table_with_smoke:mug_shot_table;
+	mptr=mug_shot_table;
 	current_proc->pa9=(ADDRESS*)obj_free;
 	current_proc->pdata.p_store1=(ADDRESS)obj_free;		// last object save here
 
 	/* psel3 */
-	while (mptr->m_mug!=NULL)
+    for (i = 0; i < MAX_MUGS; i++)
 	{
+        if ((mptr->m_char == FT_SMOKE) && (f_smoke == 0))
+        {
+            mug = &mug_box;
+            img = (ADDRESS)BOX_01;
+        }
+        else
+        {
+            mug = mptr;
+            img = OCHAR_ORDER_MUG(mptr->m_char);
+        }
 
-		gso_dmawnz_ns(obj,(ADDRESS)mptr->m_mug,psel_anims,PFLAG_CLEAR);
+		gso_dmawnz_ns(obj,img,&psel_anims,PFLAG_CLEAR);
 		((OBJECT *)current_proc->pa9)->oslink=(PROCESS*)obj;			// link mugs together
 		current_proc->pa9 = (ADDRESS*)obj;
 		set_xy_coordinates(obj,mptr->m_xpos,mptr->m_ypos);
 
-		obj->oshape=(ADDRESS*)((uint32)(mptr->m_char));				// char id
+		obj->oshape=(ADDRESS*)mptr->m_char;				// char id
 
-		alloc_cache(mptr->m_mug,&psel_anims,obj);
+		alloc_cache(img,&psel_anims,obj);
 
 		insert_object(obj,&objlst);
 
@@ -912,25 +787,6 @@ void curs3(uint16 mug_index)
 	}
 }
 
-void *ochar_picked_palettes[]=
-{
-	HDKANOD_P,
-	HDSOYND_P,
-	HDJAXD_P,
-	HDINDYD_P,
-	HDSUBZD_P,
-	HDSWATD_P,
-	HDBRDED_P,
-	HDKETCD_P,
-	HDMUSTD_P,
-	HDLAOD_P,
-	HDSANDD_P,
-	HDGOROD_P,
-	HDSHAGD_P,
-	HDKANGD_P,
-	HDSMOK_P
-};
-
 /******************************************************************************
  Function: void cmove9(void)
 
@@ -1044,7 +900,7 @@ void cmove9(void)
 	}
 	while(--(current_proc->a11)>0 );
 
-	swpal(ochar_picked_palettes[current_proc->pdata.p_store1],current_proc->pa8);		// dim down
+	swpal(OCHAR_PICKED_PALETTE(current_proc->pdata.p_store1), current_proc->pa8);		// dim down
 
 	dallobj(current_proc->pdata.p_store4);
 
@@ -1722,11 +1578,11 @@ void position_badge(void)
 	/* mint3 */
 	if (winner_status==1)
 	{
-		gso_dmawnz_ns_coor(obj,(ADDRESS)MKCOIN_01,psel_anims,0,SCX(0x000d),(0x0010)+3);
+		gso_dmawnz_ns_coor(obj,(ADDRESS)MKCOIN_01,&psel_anims,0,SCX(0x000d),(0x0010)+3);
 	}
 	else
 	{
-		gso_dmawnz_ns_coor(obj,(ADDRESS)MKCOIN_01,psel_anims,0,SCX(0x0153),(0x0010)+3);
+		gso_dmawnz_ns_coor(obj,(ADDRESS)MKCOIN_01,&psel_anims,0,SCX(0x0153),(0x0010)+3);
 	}
 
 	alloc_cache(MKCOIN_01,&psel_anims,obj);

@@ -1,0 +1,17 @@
+    ALIGN 4
+    DD 0
+
+    include chars\sonya\pselect\mksonyap.psi
+    include chars\kano\pselect\mkkanop.psi
+    include chars\jax\pselect\mkjaxp.psi
+    include chars\lia\pselect\mkliap.psi
+    include chars\lkang\pselect\mklkp.psi
+    include chars\shang\pselect\mkstp.psi
+    include chars\indian\pselect\mkindp.psi
+    include chars\femgoro\pselect\mksgp.psi
+    include chars\robo1\pselect\mkrobo1p.psi
+    include chars\robo2\pselect\mkrobo2p.psi
+    include chars\lao\pselect\mklaop.psi
+    include chars\subzero\pselect\mkszp.psi
+    include chars\swat\pselect\mkswatp.psi
+    include chars\tusk\pselect\mktuskp.psi

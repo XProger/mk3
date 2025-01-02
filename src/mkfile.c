@@ -7,8 +7,6 @@
 
  Mortal Kombat III File IO
 ******************************************************************************/
-#include "loadaddr.h"
-
 #if 0
 extern sint32 sonyab_data[];
 extern sint32 sonya_data[];
@@ -385,8 +383,8 @@ char *level_texture_filename[]=
 	(char *)NO_FILE,                  // 12, load via SELECT
 	"VS\\ARTVERSE.BIN",             // 13, vs
 	"ATTRACT\\ARTCOIN.BIN",         // 14, coin
-	"ATTRACT\\ARTPSEL.BIN",         // 15, player select
-	"ATTRACT\\ARTTITLE.BIN",        // 16, title screen
+	(char *)NO_FILE,                // 15, player select
+	(char *)NO_FILE,                // 16, title screen
 	(char *)NO_FILE,                // 17, kano bio <- BIOS DO NOT HAVE SEPERATE TEXTURE FILES
 	(char *)NO_FILE,                // 18, sonya bio
 	(char *)NO_FILE,                // 19, jax bio
@@ -401,7 +399,7 @@ char *level_texture_filename[]=
 	(char *)NO_FILE,                // 28, sheeva bio
 	(char *)NO_FILE,                // 29, shang bio
 	(char *)NO_FILE,                // 30, lkang bio
-	"ATTRACT\\ARTOPT.BIN",          // 31, dragon options logo background
+	(char *)NO_FILE,                // 31, dragon options logo background
 	"ATTRACT\\ARTSTRY2.BIN",        // 32, story 2 stuff
 	"ATTRACT\\ARTSTRY3.BIN",        // 33, story 3 stuff
 	"ATTRACT\\ARTSTRYK.BIN",        // 34, kano story
@@ -509,7 +507,6 @@ int texture_level_load(uint16 level, uint16 sync)
     if (level_texture_filename[level] != (char*)NO_FILE)
     {
         CallOnBigStack((void*)app_fread, level_texture_filename[level], sync, p2_heap);
-        //app_fread(level_texture_filename[level], sync, p2_heap);
         return(0);
     }
     return(-1);
@@ -795,31 +792,15 @@ uint8 *special_fx_load(uint16 fxtype)
 
  Description:   load specified overlay to correct area
 ******************************************************************************/
-#ifdef USE_LINKED_DATA
-extern char *pheap_loadaddr;
-extern char *level_loadaddr;
-#endif
-
-#ifdef USE_LINKED_DATA
-
-#elif _CD_ABS_OPEN_==0 /* CD SEARCHFILE CASE */
 OVL goverlay_table[]=
 {
-	{&pheap_loadaddr,"OVERLAY\\MKSELVIC.BIN"},                      // ovl 0 - select screen character stances & victories
-	{&pheap_loadaddr,"ATTRACT\\MKOPTION.BIN"},                      // ovl 1 - options graphics
-	{&level_loadaddr,"BKGDS\\BKGDMARK.OVL"}                         // ovl 2 - 'space invaders'
+	{&pheap_loadaddr,"ATTRACT\\MKSELVIC.OVL"},                      // ovl 0 - select screen character stances & victories
+	{&pheap_loadaddr,"BKGDS\\BKGDMARK.OVL"}                         // ovl 1 - 'space invaders'
 };
-#else
-OVL goverlay_table[]=
-{
-	{&pheap_loadaddr,(char *)_OVERLAY_MKSELVIC_BIN},                        // ovl 0 - select screen character stances & victories
-	{&pheap_loadaddr,(char *)_ATTRACT_MKOPTION_BIN},                        // ovl 1 - options graphics
-	{&level_loadaddr,(char *)_BKGDS_BKGDMARK_OVL}                           // ovl 2 - 'space invaders'
-};
-#endif
+
 int generic_overlay_load(uint16 overnum)
 {
-    CallOnBigStack((void*)app_fread, goverlay_table[overnum].ovl_file, ASYNC_LOAD, *goverlay_table[overnum].ovl_addr);
+    CallOnBigStack((void*)app_fread, goverlay_table[overnum].ovl_file, ASYNC_LOAD, player_heap + ovl->size); // TODO overwrite img and pal sections
     return(0);
 }
 
@@ -1044,24 +1025,13 @@ char *level_overlay_table[]=
 
 int level_overlay_load(uint16 level)
 {
-    void *buf;
-
     if (level >= ArrayCount(level_overlay_table))
         return(-1);
 
     if (level_overlay_table[level] == (char *)NO_FILE)
         return(0);
 
-    if ((level >= 17 && level <= 31) || (level >= 44 && level <= 59))
-    {
-        buf = pheap_loadaddr;
-    }
-    else
-    {
-        buf = level_loadaddr;
-    }
-
-    CallOnBigStack((void*)app_fread, level_overlay_table[level], 0, buf);
+    CallOnBigStack((void*)app_fread, level_overlay_table[level], 0, &player_heap[0]);
 
     return(0);
 }

@@ -134,7 +134,9 @@ void app_fread(char *name, sint32 sync, void *buf)
 {
     sint32 size;
     FILE *f;
-    
+
+    Log("Load: %s", name);
+
     f = fopen(name, "rb");
     ASSERT(f);
     fseek(f, 0, SEEK_END);
@@ -152,6 +154,9 @@ void app_fread(char *name, sint32 sync, void *buf)
 
     fread(buf, 1, size, f);
     fclose(f);
+
+    ovl = (OVL_HEADER*)((uint8*)buf + size - sizeof(OVL_HEADER));
+    ovl_start = buf;
 }
 
 void app_messages(void)

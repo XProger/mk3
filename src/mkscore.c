@@ -783,6 +783,7 @@ extern void *hit_s[];
 extern void *DANGER[];
 extern void *TOASTY[];
 
+// TODO move to asm
 ADDRESS *combo_perm_list[]=
 {
 	(ADDRESS *)damage_s,
@@ -800,6 +801,28 @@ ADDRESS *misc_perm_list[]=
 void load_control_page(void)
 {
 	uint16 pchar;
+    ADDRESS *addr;
+
+    // TODO move combo_perm_list and misc_perm_list to asm with relative decl
+    static sint32 perm_init = 1;
+    if (perm_init)
+    {
+        perm_init = 0;
+
+        addr = (ADDRESS*)combo_perm_list;
+        while (*addr)
+        {
+            *addr -= (ADDRESS)combo_perm_list;
+            addr++;
+        }
+
+        addr = (ADDRESS*)misc_perm_list;
+        while (*addr)
+        {
+            *addr -= (ADDRESS)misc_perm_list;
+            addr++;
+        }
+    }
 
 	load_p1_name();
 	load_p2_name();
