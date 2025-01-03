@@ -457,7 +457,7 @@ typedef struct c_reg {
 /*
  *	RAM
  */
-__EXTERN__ DB db[2];						/* double buffer environment */
+__EXTERN__ DB db;							/* double buffer environment */
 __EXTERN__ DB *cdb;							/* current draw buffer */
 __EXTERN__ uint16 bkgd_base_tpage;			/* base texture page for backgrounds */
 __EXTERN__ uint16 control_floor_tpage;		/* tpage info for control panel texture page & floors */

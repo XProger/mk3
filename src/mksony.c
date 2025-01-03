@@ -61,11 +61,8 @@ void init_sony_system(void)
 	DrawPrim((P_TAG *)&clr);
 
 	/* initialize environment for double buffer */
-	SetDefDrawEnv(&db[0].draw,BUF0_X_COORD,BUF0_Y_COORD,BUFFER_WIDTH,BUFFER_HEIGHT);		/* buffer 0 */
-	SetDefDispEnv(&db[1].disp,BUF0_X_COORD,BUF0_Y_COORD,BUFFER_WIDTH,BUFFER_HEIGHT);
-
-	SetDefDrawEnv(&db[1].draw,BUF1_X_COORD,BUF1_Y_COORD,BUFFER_WIDTH,BUFFER_HEIGHT);		/* buffer 1 */
-	SetDefDispEnv(&db[0].disp,BUF1_X_COORD,BUF1_Y_COORD,BUFFER_WIDTH,BUFFER_HEIGHT);
+	SetDefDrawEnv(&db.draw,BUF0_X_COORD,BUF0_Y_COORD,BUFFER_WIDTH,BUFFER_HEIGHT);		/* buffer 0 */
+	SetDefDispEnv(&db.disp,BUF1_X_COORD,BUF1_Y_COORD,BUFFER_WIDTH,BUFFER_HEIGHT);
 
 #if PAL_VERSION==1
 /*these are the offsets of the active screen area from the top left of the  */
@@ -79,78 +76,52 @@ void init_sony_system(void)
 #endif
 
 	/* clear ordering tables */
- 	ClearOTag(db[0].ot, OTSIZE);
- 	ClearOTag(db[1].ot, OTSIZE);
+ 	ClearOTag(db.ot, OTSIZE);
 
 	/* setup buffer systems */
-	cdb  = (cdb==db)? db+1: db;					/* set double buffer ID */
+	cdb = &db;
 	cdb->curr_prim=cdb->obj_prim;				/* set first poly prim */
 	cdb->ot_ptr=cdb->ot+1;						/* set ot ptr */
 
 	/* set auto clear false for draw buffer */
-	db[0].draw.isbg=0;
-	db[1].draw.isbg=0;
+	db.draw.isbg=0;
 
 	/* setup clear primitives */
-	SetBlockFill(&db[0].clear);					/* setup & and CLEAR primitive, buf 0*/
-	db[0].clear.x0=BUF0_X_COORD;
-	db[0].clear.y0=BUF0_Y_COORD;
-	db[0].clear.w=BUFFER_WIDTH;
-	db[0].clear.h=BUFFER_HEIGHT;
-	setRGB0(&db[0].clear,0,0,0);
+	SetBlockFill(&db.clear);					/* setup & and CLEAR primitive, buf 0*/
+	db.clear.x0=BUF0_X_COORD;
+	db.clear.y0=BUF0_Y_COORD;
+	db.clear.w=BUFFER_WIDTH;
+	db.clear.h=BUFFER_HEIGHT;
+	setRGB0(&db.clear,0,0,0);
 	cdb->primcnt++;
-	AddPrim(db[0].ot, (P_TAG*)&db[0].clear);
-
-	SetBlockFill(&db[1].clear);					/* setup & and CLEAR primitive, buf 1*/
-	db[1].clear.x0=BUF1_X_COORD;
-	db[1].clear.y0=BUF1_Y_COORD;
-	db[1].clear.w=BUFFER_WIDTH;
-	db[1].clear.h=BUFFER_HEIGHT;
-	setRGB0(&db[1].clear,0,0,0);
-	cdb->primcnt++;
-	AddPrim(db[1].ot, (P_TAG*)&db[1].clear);
+	AddPrim(db.ot, (P_TAG*)&db.clear);
 
 	/* initialize primitives */
 	for (loop=0;loop<OBJPRIM_SIZE;loop++)
 	{
-		SetPolyFT4(&db[0].obj_prim[loop]);
-		setRGB0(&db[0].obj_prim[loop],128,128,128);
-
-		SetPolyFT4(&db[1].obj_prim[loop]);
-		setRGB0(&db[1].obj_prim[loop],128,128,128);
+		SetPolyFT4(&db.obj_prim[loop]);
+		setRGB0(&db.obj_prim[loop],128,128,128);
 	}
 
 	/* init control panel sprites primitives */
 	for (loop=0;loop<SCORE_RAM_CNT;loop++ )
 	{
-		SetSprt(&db[0].cp[loop]);
-		setRGB0(&db[0].cp[loop],128,128,128);
-
-		SetSprt(&db[1].cp[loop]);
-		setRGB0(&db[1].cp[loop],128,128,128);
+		SetSprt(&db.cp[loop]);
+		setRGB0(&db.cp[loop],128,128,128);
 	}
 
 	/* init floor sprites */
-	SetSprt(&db[0].floor[0]);
-	setRGB0(&db[0].floor[0],128,128,128);
+	SetSprt(&db.floor[0]);
+	setRGB0(&db.floor[0],128,128,128);
 
-	SetSprt(&db[1].floor[0]);
-	setRGB0(&db[1].floor[0],128,128,128);
-
-	SetSprt(&db[0].floor[1]);
-	setRGB0(&db[0].floor[1],128,128,128);
-
-	SetSprt(&db[1].floor[1]);
-	setRGB0(&db[1].floor[1],128,128,128);
+	SetSprt(&db.floor[1]);
+	setRGB0(&db.floor[1],128,128,128);
 
 	/* init box primitives */
 	for (loop=0;loop<BOXPRIM_SIZE;loop++)
 	{
-		SetPolyF4(&db[0].box_prim[loop]);					// buffer 0 bar 0
-		setRGB0(&db[0].box_prim[loop],128,128,128);
-
-		SetPolyF4(&db[1].box_prim[loop]);					// buffer 0 bar 0
-		setRGB0(&db[1].box_prim[loop],128,128,128);
+		SetPolyF4(&db.box_prim[loop]);					// buffer 0 bar 0
+		setRGB0(&db.box_prim[loop],128,128,128);
 	}
 
 	/* init joy remap stuff */
@@ -269,9 +240,7 @@ void mk_vblank_int(void)
 		stack_switch_bits(swstate.padvalue,SW_STACK_OPEN_OFFSET);
 	}
 
-	//-NOTE- routines that besint32 here gravity & scroll are with mkos.c
-
-	/* handle coin processing */
+    draw_clear();
 
 	return;
 }
@@ -998,7 +967,6 @@ P_TAG *ClearOTag(P_TAG *ot, int n)
 
 void DrawOTag(P_TAG *p)
 {
-    draw_clear();
     while (p)
     {
         if (p->code != 0)

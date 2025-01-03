@@ -220,17 +220,7 @@ void clr_scrn(void)
 #if SONY_PSX
 	DrawSync(0);                                                                    // wait for everything to finish
 
-	cdb  = (cdb==db)? db+1: db;                                     /* swap double buffer ID */
-	cdb->curr_prim=cdb->obj_prim;                           /* setup prim ptr */
-	cdb->box_ptr=cdb->box_prim;                                     /* setup prim ptr for boxes */
-	cdb->ot_ptr=cdb->ot+1;                                          /* set ot ptr */
-	ClearOTag(cdb->ot+1, OTSIZE-1);                         /* clear ordering table, leave clear primitive */
-	PutDrawEnv(&cdb->draw);                 /* update drawing environment */
-	PutDispEnv(&cdb->disp);                 /* update display environment */
-	CallOnBigStack((void*)DrawOTag, cdb->ot);                                                              /* draw */
-	DrawSync(0);                                                                    // wait for everything to finish
-
-	cdb  = (cdb==db)? db+1: db;                                     /* swap double buffer ID */
+	cdb = &db;
 	cdb->curr_prim=cdb->obj_prim;                           /* setup prim ptr */
 	cdb->box_ptr=cdb->box_prim;                                     /* setup prim ptr for boxes */
 	cdb->ot_ptr=cdb->ot+1;                                          /* set ot ptr */

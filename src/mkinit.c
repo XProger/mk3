@@ -313,7 +313,7 @@ int main(void)
 		primmax=cdb->primcnt;
 #endif
 		/* perform page flipping if needed */
-		cdb  = (cdb==db)? db+1: db;					/* swap double buffer ID */
+		cdb = &db;
 		cdb->curr_prim=cdb->obj_prim;				/* setup prim ptr */
 		cdb->primcnt=0;
 		cdb->box_ptr=cdb->box_prim;					/* setup prim ptr for boxes */
