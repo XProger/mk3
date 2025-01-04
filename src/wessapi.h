@@ -9,6 +9,8 @@
 #ifndef _WESSAPI_H
 #define _WESSAPI_H
 
+#define NO_SOUND
+
 extern void sample_play(void *data, sint32 pitch, sint32 volume, sint32 pan);
 extern void sample_stopall(void);
 

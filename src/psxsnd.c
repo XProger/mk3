@@ -6,12 +6,15 @@
 #include "wessarc.h"
 #include "bigstack.h"
 
-static char wmd_buf[WMD_SIZE];
-
 #define CHUNKSIZE 2048
 
+#ifndef NO_SOUND
+static char wmd_buf[WMD_SIZE];
 static uint8 lcd_data[512 * 1024]; // TODO cut the music track from select.lcd
 uint8 *lcd_buf = lcd_data;
+#else
+uint8 *lcd_buf = NULL;
+#endif
 uint8 *lcd_buf_ptr;
 
 #define WMD_NAME "SNDDATA\\MK3SND.WMD"
@@ -143,12 +146,15 @@ extern patch_group_data *lcd_ppat_info;
 
 void LoadWMD(const char *name)
 {
+#ifndef NO_SOUND
     wess_load_module((char*)name, wmd_buf, sizeof(wmd_buf), NULL);
     wess_dig_lcd_loader_init(pm_stat);
+#endif
 }
 
 void LoadLCD(const char *name)
 {
+#ifndef NO_SOUND
     sint32 i, count;
     sint16 *ids;
     patchinfo_header *patchinfo;
@@ -166,6 +172,7 @@ void LoadLCD(const char *name)
         patchinfo->sample_pos = lcd_buf_ptr - lcd_buf;
         lcd_buf_ptr += patchinfo->sample_size;
     }
+#endif
 }
 
 void PsxSoundLoadClear(void)

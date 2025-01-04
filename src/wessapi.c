@@ -1046,7 +1046,7 @@ int wess_seq_structrig (sequence_data *psq_info,
     map = lcd_ppat_data_patchmaps + patch;
     pos = lcd_ppat_data_patchinfo[map->sample_id].sample_pos;
 
-    if (pos == 0)
+    if (pos == 0 || !lcd_buf)
         return 0;
 
     sample_play(lcd_buf + pos, (map->root_key << 8) | map->fine_adj, map->volume, map->pan);
@@ -1146,22 +1146,26 @@ int wess_seq_structrig (sequence_data *psq_info,
 
 void wess_seq_trigger_type (int seq_num, int seq_type)
 {
+#ifndef NO_SOUND
     sequence_data *psq_info;
 
     psq_info = pm_stat->pmod_info->pseq_info+seq_num; /* pointer math */
 
     wess_seq_structrig (psq_info, seq_num, seq_type, NoHandle, NULL);
+#endif
 }
 
 void wess_seq_trigger_type_special (int              seq_num,
                                     int              seq_type,
                                     TriggerPlayAttr *attr)
 {
+#ifndef NO_SOUND
     sequence_data *psq_info;
 
     psq_info = pm_stat->pmod_info->pseq_info+seq_num; /* pointer math */
 
     wess_seq_structrig (psq_info, seq_num, seq_type, NoHandle, attr);
+#endif
 }
 
 void wess_seq_trigger (int seq_num)
