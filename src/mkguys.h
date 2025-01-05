@@ -310,53 +310,6 @@ void lineup_number_2(void);
 void ochar_bank_bit(OBJECT *pa8);
 
 /* externals */
-extern void *jax_anitab1[];
-extern void *jax_anitab2[];
-
-extern void *sonya_anitab1[];
-extern void *sonya_anitab2[];
-
-extern void *lao_anitab1[];
-extern void *lao_anitab2[];
-
-extern void *lia_anitab1[];
-extern void *lia_anitab2[];
-
-extern void *kano_anitab1[];
-extern void *kano_anitab2[];
-
-extern void *ind_anitab1[];
-extern void *ind_anitab2[];
-
-extern void *sz_anitab1[];
-extern void *sz_anitab2[];
-
-extern void *swat_anitab1[];
-extern void *swat_anitab2[];
-
-extern void *robo1_anitab1[];
-extern void *robo1_anitab2[];
-
-extern void *robo2_anitab1[];
-extern void *robo2_anitab2[];
-
-extern void *robo3_anitab1[];
-extern void *robo3_anitab2[];
-
-extern void *tusk_anitab1[];
-extern void *tusk_anitab2[];
-
-extern void *sg_anitab1[];
-extern void *sg_anitab2[];
-
-extern void *st_anitab1[];
-extern void *st_anitab2[];
-
-extern void *lk_anitab1[];
-extern void *lk_anitab2[];
-
-#define mot_anitab1 lk_anitab1
-#define mot_anitab2 lk_anitab2
 
 /* shadow pal */
 extern uint16 SHADOW_P[];

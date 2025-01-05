@@ -304,7 +304,6 @@ __EXTERN__ short skew_y; 			// starting y position of floor
 __EXTERN__ short skew_height;		// floor height
 __EXTERN__ uint16 skew_stack;			// # of times to stack floor
 __EXTERN__ uint16 skew_constpal;		// skew: const:pal
-__EXTERN__ FLRCALL skew_calla;			// skew calla
 __EXTERN__ uint8 *skew_sag;		// skew ground image pointer
 __EXTERN__ ADDRESS *skew_scroll;	// pointer to which scroller skew uses
 
@@ -443,14 +442,19 @@ extern void *dlists_end2[];
 // mkselvic
 #define character_sel_anitabs   ((sint32*)ovl_start)
 
+// mkbell
+#define bell_module             player_heap[1624]
+#define bell2_module            player_heap[2304]
+#define bell_anims              player_heap[2388]
+#define bell_vram_list          ((ADDRESS*)&player_heap[1792])
+
 extern	sint32 roof_module[];
 extern	sint32 subway_module[];
 extern	sint32 street_module[];
 extern	sint32 temple_module[];
 extern	sint32 bridge_module[];
 extern	sint32 tower_module[];
-extern	sint32 bell_module[];
-extern	sint32 bell2_module[];
+
 extern	sint32 grave_module[];
 extern	sint32 soul_module[];
 extern	sint32 pit_module[];
@@ -519,7 +523,7 @@ extern void *a_credit[];
 extern uint16 optextbg_PAL[];
 
 extern ADDRESS *psel_vram_list[];
-extern void *ladder_vram_list[];
+extern ADDRESS *ladder_vram_list[];
 extern void *psel_anims[];
 extern void *a_box_flip[];
 extern void *a_badge_spin[];
@@ -535,6 +539,9 @@ extern ADDRESS ochar_picked_palettes[];
 extern ADDRESS emh_images[];
 
 extern sint32 *character_sel_anitabs[];
+
+extern void* bell_anims[];
+extern ADDRESS *bell_vram_list[];
 
 extern	sint32 roof_module[];
 extern	sint32 subway_module[];

@@ -145,35 +145,12 @@ __EXTERN__ uint8 floor_draw_buf[FLR_BUFFER_X*FLR_BUFFER_Y]; // __attribute__ ((a
 __EXTERN__ uint16 noflip;						/* if set no page flipping needed */
 __EXTERN__ FUNC call_every_tick;			/* call routine every tick */
 
-__EXTERN__ POS scrolly;						/* y scroll value */
-__EXTERN__ POS worldtly8;					/* background #8 x world coord */
-__EXTERN__ POS worldtly7;					/* background #7 x world coord */
-__EXTERN__ POS worldtly6;					/* background #6 x world coord */
-__EXTERN__ POS worldtly5;					/* background #5 x world coord */
-__EXTERN__ POS worldtly4;					/* background #4 x world coord */
-__EXTERN__ POS worldtly3;					/* background #3 x world coord */
-__EXTERN__ POS worldtly2;					/* background #2 x world coord */
-__EXTERN__ POS worldtly1;					/* background #1 x world coord */
-__EXTERN__ POS worldtly;					/* top left y screen coord of world */
-__EXTERN__ POS scrollx8;					/* background #8 scroll value */
-__EXTERN__ POS scrollx7;					/* background #7 scroll value */
-__EXTERN__ POS scrollx6;					/* background #6 scroll value */
-__EXTERN__ POS scrollx5;					/* background #5 scroll value */
-__EXTERN__ POS scrollx4;					/* background #4 scroll value */
-__EXTERN__ POS scrollx3;					/* background #3 scroll value */
-__EXTERN__ POS scrollx2;					/* background #2 scroll value */
-__EXTERN__ POS scrollx1;					/* background #1 scroll value */
-__EXTERN__ POS scrollx;						/* x scroll value */
 
-__EXTERN__ POS worldtlx8;					/* background #8 x world coord */
-__EXTERN__ POS worldtlx7;					/* background #7 x world coord */
-__EXTERN__ POS worldtlx6;					/* background #6 x world coord */
-__EXTERN__ POS worldtlx5;					/* background #5 x world coord */
-__EXTERN__ POS worldtlx4;					/* background #4 x world coord */
-__EXTERN__ POS worldtlx3;					/* background #3 x world coord */
-__EXTERN__ POS worldtlx2;					/* background #2 x world coord */
-__EXTERN__ POS worldtlx1;					/* background #1 x world coord */
-__EXTERN__ POS worldtlx;					/* top left x screen coord (world) */
+__EXTERN__ POS scrollx[9];					/* background x scroll value */
+__EXTERN__ POS scrolly;						/* y scroll value */
+
+__EXTERN__ POS worldtlx[9];					/* top left x screen coord (world) */
+__EXTERN__ POS worldtly;					/* top left y screen coord of world */
 
 /* temp background pos */
 __EXTERN__ OBJECT *baklst8_t;				/* temp background list #8 */
@@ -185,17 +162,9 @@ __EXTERN__ OBJECT *baklst3_t;				/* temp background list #3 */
 __EXTERN__ OBJECT *baklst2_t;				/* temp background list #2 */
 __EXTERN__ OBJECT *baklst1_t;				/* temp background list #1 */
 __EXTERN__ OBJECT *objlst_t;				/* temp player object list */
-__EXTERN__ POS worldtly_t;					/* temp top left y screen coord of world */
 
-__EXTERN__ POS worldtlx8_t;					/* temp background #8 x world coord */
-__EXTERN__ POS worldtlx7_t;					/* temp background #7 x world coord */
-__EXTERN__ POS worldtlx6_t;					/* temp background #6 x world coord */
-__EXTERN__ POS worldtlx5_t;					/* temp background #5 x world coord */
-__EXTERN__ POS worldtlx4_t;					/* temp background #4 x world coord */
-__EXTERN__ POS worldtlx3_t;					/* temp background #3 x world coord */
-__EXTERN__ POS worldtlx2_t;					/* temp background #2 x world coord */
-__EXTERN__ POS worldtlx1_t;					/* temp background #1 x world coord */
-__EXTERN__ POS worldtlx_t;					/* temp top left x screen coord (world) */
+__EXTERN__ POS worldtlx_t[9];				/* temp top left x screen coord (world) */
+__EXTERN__ POS worldtly_t;					/* temp top left y screen coord of world */
 
 /*
  *	PROTOTYPES

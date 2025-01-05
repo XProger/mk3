@@ -493,10 +493,10 @@ POLE24:
     DD POLE24P-_options_anims
 
 _IMG:
-    include img\option.img
+    include data\option.img
 
 _PAL:
-    include pal\option.pal
+    include data\option.pal
 
 _END:
 

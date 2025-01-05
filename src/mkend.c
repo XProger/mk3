@@ -995,7 +995,7 @@ void shao_kahn_dying(void)
 void sk_die_setup(void)
 {
 	clear_inviso(current_proc->pa8);
-	(current_proc->pa8)->oxpos.u.intpos=SCRRGT/2+worldtlx.u.intpos;
+	(current_proc->pa8)->oxpos.u.intpos=SCRRGT/2+worldtlx[0].u.intpos;
 	return;
 }
 
@@ -1305,7 +1305,7 @@ void take_a_bow(void)
 	ground_ochar();
 	current_proc->pdata.p_ganiy=obj->oypos.u.intpos;
 	obj->oypos.u.intpos+=0x90;
-	obj->oxpos.u.intpos=worldtlx.u.intpos+(uint16)current_proc->a11;
+	obj->oxpos.u.intpos=worldtlx[0].u.intpos+(uint16)current_proc->a11;
 
 	get_char_ani(ANIM_TABLE1,ANIM_JUMPUP);
     current_proc->pa9++;
@@ -1356,7 +1356,7 @@ void run_away(void)
 		flip_multi(obj);
 
 	/* tab3 */
-	if (obj->oxpos.u.intpos>=(worldtlx.u.intpos+SCRRGT/2))
+	if (obj->oxpos.u.intpos>=(worldtlx[0].u.intpos+SCRRGT/2))
 	{
 		current_proc->a11=SCX(0x80000);
 		flip_multi(obj);

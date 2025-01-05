@@ -1480,10 +1480,10 @@ uint16 sound_pan_value(void)
 	OBJECT *obj=current_proc->pa8;
 	short pos;
 
-	pos=obj->oxpos.u.intpos;	//-worldtlx.u.intpos;
+	pos=obj->oxpos.u.intpos;	//-worldtlx[0].u.intpos;
 
 	if (!(obj->oflags2 & M_NOSCROLL))
-		pos-=worldtlx.u.intpos;
+		pos-=worldtlx[0].u.intpos;
 
 	if (pos<0)
 		pos=0;

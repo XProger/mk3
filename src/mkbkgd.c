@@ -215,289 +215,290 @@ static const sint32 temple_scroll[] = {
 #define BGFUNC ((void*)-1)
 
 void* dlists_bogus[] = {
-    &baklst8,   &worldtlx8.u.intpos,
-    &baklst7,   &worldtlx7.u.intpos,
-    &baklst6,   &worldtlx6.u.intpos,
-    &baklst5,   &worldtlx5.u.intpos,
-    &baklst4,   &worldtlx4.u.intpos,
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst2,   &worldtlx2.u.intpos,
-    &baklst1,   &worldtlx.u.intpos,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &baklst8,   &worldtlx[8].u.intpos,
+    &baklst7,   &worldtlx[7].u.intpos,
+    &baklst6,   &worldtlx[6].u.intpos,
+    &baklst5,   &worldtlx[5].u.intpos,
+    &baklst4,   &worldtlx[4].u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
+    &baklst1,   &worldtlx[0].u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_buyin[] = {
-    &baklst4,   &worldtlx.u.intpos,
-    &baklst3,   &worldtlx.u.intpos,
-    &baklst2,   &worldtlx.u.intpos,
-    &baklst1,   &worldtlx.u.intpos,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &baklst4,   &worldtlx[0].u.intpos,
+    &baklst3,   &worldtlx[0].u.intpos,
+    &baklst2,   &worldtlx[0].u.intpos,
+    &baklst1,   &worldtlx[0].u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
+// TODO level specific display lists, move to data
 void* dlists_bell[] = {
-    &baklst8,   &worldtlx8.u.intpos,
-    &baklst7,   &worldtlx7.u.intpos,
-    &baklst6,   &worldtlx6.u.intpos,
-    &baklst5,   &worldtlx5.u.intpos,
-    &baklst4,   &worldtlx4.u.intpos,
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst2,   &worldtlx2.u.intpos,
-    &baklst1,   &worldtlx1.u.intpos,
+    &baklst8,   &worldtlx[8].u.intpos,
+    &baklst7,   &worldtlx[7].u.intpos,
+    &baklst6,   &worldtlx[6].u.intpos,
+    &baklst5,   &worldtlx[5].u.intpos,
+    &baklst4,   &worldtlx[4].u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
+    &baklst1,   &worldtlx[1].u.intpos,
     BGFUNC,     (void*)floor_code,
     BGFUNC,     (void*)shadow_p1p2,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_bridge[] = {
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst2,   &worldtlx2.u.intpos,
-    &baklst1,   &worldtlx1.u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
+    &baklst1,   &worldtlx[1].u.intpos,
     BGFUNC,     (void*)floor_code,
     BGFUNC,     (void*)shadow_p1p2,
-    &baklst4,   &worldtlx1.u.intpos,    // draw papers 1st
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &baklst4,   &worldtlx[1].u.intpos,    // draw papers 1st
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_roof[] = {
-    &baklst7,   &worldtlx5.u.intpos,
-    &baklst6,   &worldtlx6.u.intpos,
-    &baklst5,   &worldtlx4.u.intpos,
-    &baklst4,   &worldtlx4.u.intpos,
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst2,   &worldtlx2.u.intpos,
+    &baklst7,   &worldtlx[5].u.intpos,
+    &baklst6,   &worldtlx[6].u.intpos,
+    &baklst5,   &worldtlx[4].u.intpos,
+    &baklst4,   &worldtlx[4].u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
     BGFUNC,     (void*)floor_code,
-    &baklst1,   &worldtlx1.u.intpos,
+    &baklst1,   &worldtlx[1].u.intpos,
     BGFUNC,     (void*)shadow_p1p2,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_roof2[] = {
-    &baklst7,   &worldtlx.u.intpos,
-    &baklst6,   &worldtlx6.u.intpos,
-    &baklst5,   &worldtlx5.u.intpos,
-    &baklst4,   &worldtlx4.u.intpos,
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst2,   &worldtlx2.u.intpos,
-    &baklst1,   &worldtlx1.u.intpos,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &baklst7,   &worldtlx[0].u.intpos,
+    &baklst6,   &worldtlx[6].u.intpos,
+    &baklst5,   &worldtlx[5].u.intpos,
+    &baklst4,   &worldtlx[4].u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
+    &baklst1,   &worldtlx[1].u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_bank[] = {
-    &baklst2,   &worldtlx2.u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
     BGFUNC,     (void*)floor_code,
-    &baklst1,   &worldtlx1.u.intpos,
+    &baklst1,   &worldtlx[1].u.intpos,
     BGFUNC,     (void*)shadow_p1p2,
     BGFUNC,     (void*)use_next_y, &worldtly,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_bank_to_roof[] = {
     BGFUNC,     (void*)use_worldtly_t,
-    &baklst2_t, &worldtlx2_t.u.intpos,
-    &baklst1_t, &worldtlx1_t.u.intpos,
-    &objlst_t,  &worldtlx_t.u.intpos,
+    &baklst2_t, &worldtlx_t[2].u.intpos,
+    &baklst1_t, &worldtlx_t[1].u.intpos,
+    &objlst_t,  &worldtlx_t[0].u.intpos,
     BGFUNC,     (void*)check_only_t,
     BGFUNC,     (void*)use_worldtly,
-    &baklst7,   &worldtlx5.u.intpos,
-    &baklst6,   &worldtlx6.u.intpos,
-    &baklst5,   &worldtlx4.u.intpos,
-    &baklst4,   &worldtlx4.u.intpos,
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst2,   &worldtlx2.u.intpos,
+    &baklst7,   &worldtlx[5].u.intpos,
+    &baklst6,   &worldtlx[6].u.intpos,
+    &baklst5,   &worldtlx[4].u.intpos,
+    &baklst4,   &worldtlx[4].u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
     BGFUNC,     (void*)floor_code,
-    &baklst1,   &worldtlx1.u.intpos,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &baklst1,   &worldtlx[1].u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_grave[] = {
-    &baklst8,   &worldtlx8.u.intpos,
-    &baklst7,   &worldtlx7.u.intpos,
-    &baklst6,   &worldtlx6.u.intpos,
-    &baklst5,   &worldtlx5.u.intpos,
-    &baklst4,   &worldtlx4.u.intpos,
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst2,   &worldtlx2.u.intpos,
-    &baklst1,   &worldtlx1.u.intpos,
-    &baklst9,   &worldtlx1.u.intpos,
+    &baklst8,   &worldtlx[8].u.intpos,
+    &baklst7,   &worldtlx[7].u.intpos,
+    &baklst6,   &worldtlx[6].u.intpos,
+    &baklst5,   &worldtlx[5].u.intpos,
+    &baklst4,   &worldtlx[4].u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
+    &baklst1,   &worldtlx[1].u.intpos,
+    &baklst9,   &worldtlx[1].u.intpos,
     BGFUNC,     (void*)floor_code,
     BGFUNC,     (void*)shadow_p1p2,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_pit[] = {
-    &baklst4,   &worldtlx4.u.intpos,
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst2,   &worldtlx2.u.intpos,
-    &baklst1,   &worldtlx1.u.intpos,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &baklst4,   &worldtlx[4].u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
+    &baklst1,   &worldtlx[1].u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_portal[] = {
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst2,   &worldtlx2.u.intpos,
-    &baklst1,   &worldtlx1.u.intpos,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
+    &baklst1,   &worldtlx[1].u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_psel[] = {
-    &baklst1,   &worldtlx.u.intpos,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &baklst1,   &worldtlx[0].u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_ladder[] = {
-	&baklst7,   &worldtlx.u.intpos,
-	&baklst5,   &worldtlx.u.intpos,
-	&baklst4,   &worldtlx.u.intpos,
-	&baklst3,   &worldtlx.u.intpos,     // mugs in front of stone !
-	&baklst2,   &worldtlx.u.intpos,
-	&baklst6,   &worldtlx.u.intpos,
-	&baklst1,   &worldtlx.u.intpos,
-	&objlst2,   &worldtlx.u.intpos,
+	&baklst7,   &worldtlx[0].u.intpos,
+	&baklst5,   &worldtlx[0].u.intpos,
+	&baklst4,   &worldtlx[0].u.intpos,
+	&baklst3,   &worldtlx[0].u.intpos,     // mugs in front of stone !
+	&baklst2,   &worldtlx[0].u.intpos,
+	&baklst6,   &worldtlx[0].u.intpos,
+	&baklst1,   &worldtlx[0].u.intpos,
+	&objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_subway[] = {
-    &baklst7,   &worldtlx7.u.intpos,    // blurry wall
-    &baklst6,   &worldtlx6.u.intpos,    // train
-    &baklst4,   &worldtlx4.u.intpos,    // lit / unlit
-    &baklst5,   &worldtlx5.u.intpos,    // front / pillars
+    &baklst7,   &worldtlx[7].u.intpos,    // blurry wall
+    &baklst6,   &worldtlx[6].u.intpos,    // train
+    &baklst4,   &worldtlx[4].u.intpos,    // lit / unlit
+    &baklst5,   &worldtlx[5].u.intpos,    // front / pillars
     BGFUNC,     (void*)floor_code,
     BGFUNC,     (void*)shadow_p1p2,
-    &baklst3,   &worldtlx3.u.intpos,    // rails
-    &baklst2,   &worldtlx2.u.intpos,    // gleam
-    &baklst1,   &worldtlx1.u.intpos,    // gleam
-    &objlst,    &worldtlx.u.intpos,     // players
-    &objlst2,   &worldtlx.u.intpos,     // text
+    &baklst3,   &worldtlx[3].u.intpos,    // rails
+    &baklst2,   &worldtlx[2].u.intpos,    // gleam
+    &baklst1,   &worldtlx[1].u.intpos,    // gleam
+    &objlst,    &worldtlx[0].u.intpos,     // players
+    &objlst2,   &worldtlx[0].u.intpos,     // text
     NULL
 };
 
 void* dlists_street[] = {
-    &baklst6,   &worldtlx6.u.intpos,
-    &baklst5,   &worldtlx5.u.intpos,
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst2,   &worldtlx2.u.intpos,
+    &baklst6,   &worldtlx[6].u.intpos,
+    &baklst5,   &worldtlx[5].u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
     BGFUNC,     (void*)floor_code,
-    &baklst1,   &worldtlx1.u.intpos,
-    &baklst4,   &worldtlx1.u.intpos,
+    &baklst1,   &worldtlx[1].u.intpos,
+    &baklst4,   &worldtlx[1].u.intpos,
     BGFUNC,     (void*)shadow_p1p2,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_subway_to_street[] = {
     BGFUNC,     (void*)use_worldtly_t,
-    &baklst8_t, &worldtlx8_t.u.intpos,  // blurry wall
-    &baklst7_t, &worldtlx7_t.u.intpos,  // train
-    &baklst6_t, &worldtlx6_t.u.intpos,  // front / pillars
-    &baklst5_t, &worldtlx5_t.u.intpos,  // lit / unlit
-    &baklst4_t, &worldtlx4_t.u.intpos,  // rails
-    &baklst3_t, &worldtlx3_t.u.intpos,  // gleam
-    &baklst2_t, &worldtlx2_t.u.intpos,  // gleam
-    &objlst_t,  &worldtlx_t.u.intpos,   // players
+    &baklst8_t, &worldtlx_t[8].u.intpos,  // blurry wall
+    &baklst7_t, &worldtlx_t[7].u.intpos,  // train
+    &baklst6_t, &worldtlx_t[6].u.intpos,  // front / pillars
+    &baklst5_t, &worldtlx_t[5].u.intpos,  // lit / unlit
+    &baklst4_t, &worldtlx_t[4].u.intpos,  // rails
+    &baklst3_t, &worldtlx_t[3].u.intpos,  // gleam
+    &baklst2_t, &worldtlx_t[2].u.intpos,  // gleam
+    &objlst_t,  &worldtlx_t[0].u.intpos,  // players
     BGFUNC,     (void*)check_only_t,
     BGFUNC,     (void*)use_worldtly,
-    &baklst6,   &worldtlx6.u.intpos,
-    &baklst5,   &worldtlx5.u.intpos,
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst2,   &worldtlx2.u.intpos,
+    &baklst6,   &worldtlx[6].u.intpos,
+    &baklst5,   &worldtlx[5].u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
     BGFUNC,     (void*)floor_code,
-    &baklst1,   &worldtlx1.u.intpos,
-    &baklst4,   &worldtlx1.u.intpos,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &baklst1,   &worldtlx[1].u.intpos,
+    &baklst4,   &worldtlx[1].u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_tower[] = {
-    &baklst5,   &worldtlx5.u.intpos,
-    &baklst4,   &worldtlx4.u.intpos,
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst2,   &worldtlx2.u.intpos,
+    &baklst5,   &worldtlx[5].u.intpos,
+    &baklst4,   &worldtlx[4].u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
     BGFUNC,     (void*)floor_code,
-    &baklst1,   &worldtlx1.u.intpos,
-    &baklst8,   &worldtlx1.u.intpos,    // torch
+    &baklst1,   &worldtlx[1].u.intpos,
+    &baklst8,   &worldtlx[1].u.intpos,    // torch
     BGFUNC,     (void*)shadow_p1p2,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_soul[] = {
-    &baklst7,   &worldtlx7.u.intpos,
-    &baklst6,   &worldtlx6.u.intpos,
-    &baklst5,   &worldtlx5.u.intpos,
-    &baklst4,   &worldtlx4.u.intpos,
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst2,   &worldtlx2.u.intpos,
-    &baklst1,   &worldtlx1.u.intpos,
+    &baklst7,   &worldtlx[7].u.intpos,
+    &baklst6,   &worldtlx[6].u.intpos,
+    &baklst5,   &worldtlx[5].u.intpos,
+    &baklst4,   &worldtlx[4].u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
+    &baklst1,   &worldtlx[1].u.intpos,
     BGFUNC,     (void*)floor_code,
     BGFUNC,     (void*)shadow_p1p2,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_soul_to_tower[] = {
     BGFUNC,     (void*)use_worldtly_t,
-    &baklst7_t, &worldtlx7_t.u.intpos,
-    &baklst6_t, &worldtlx6_t.u.intpos,
-    &baklst5_t, &worldtlx5_t.u.intpos,
-    &baklst4_t, &worldtlx4_t.u.intpos,
-    &baklst3_t, &worldtlx3_t.u.intpos,
-    &baklst2_t, &worldtlx2_t.u.intpos,
-    &baklst1_t, &worldtlx1_t.u.intpos,
-    &objlst_t,  &worldtlx_t.u.intpos,
+    &baklst7_t, &worldtlx_t[7].u.intpos,
+    &baklst6_t, &worldtlx_t[6].u.intpos,
+    &baklst5_t, &worldtlx_t[5].u.intpos,
+    &baklst4_t, &worldtlx_t[4].u.intpos,
+    &baklst3_t, &worldtlx_t[3].u.intpos,
+    &baklst2_t, &worldtlx_t[2].u.intpos,
+    &baklst1_t, &worldtlx_t[1].u.intpos,
+    &objlst_t,  &worldtlx_t[0].u.intpos,
     BGFUNC,     (void*)check_only_t,
     BGFUNC,     (void*)use_worldtly,
-    &baklst5,   &worldtlx5.u.intpos,
-    &baklst4,   &worldtlx4.u.intpos,
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst2,   &worldtlx2.u.intpos,
+    &baklst5,   &worldtlx[5].u.intpos,
+    &baklst4,   &worldtlx[4].u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst2,   &worldtlx[2].u.intpos,
     BGFUNC,     (void*)floor_code,
-    &baklst1,   &worldtlx1.u.intpos,
-    &baklst8,   &worldtlx1.u.intpos,    // torch
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &baklst1,   &worldtlx[1].u.intpos,
+    &baklst8,   &worldtlx[1].u.intpos,    // torch
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_temple[] = {
-    &baklst4,   &worldtlx4.u.intpos,
-    &baklst3,   &worldtlx3.u.intpos,
-    &baklst7,   &worldtlx2.u.intpos,    // tony flames
-    &baklst2,   &worldtlx2.u.intpos,
+    &baklst4,   &worldtlx[4].u.intpos,
+    &baklst3,   &worldtlx[3].u.intpos,
+    &baklst7,   &worldtlx[2].u.intpos,    // tony flames
+    &baklst2,   &worldtlx[2].u.intpos,
     BGFUNC,     (void*)floor_code,
     BGFUNC,     (void*)shadow_p1p2,
-    &baklst1,   &worldtlx1.u.intpos,
-    &objlst,    &worldtlx.u.intpos,
-    &baklst5,   &worldtlx5.u.intpos,
-    &baklst6,   &worldtlx5.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &baklst1,   &worldtlx[1].u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &baklst5,   &worldtlx[5].u.intpos,
+    &baklst6,   &worldtlx[5].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
@@ -506,18 +507,18 @@ void* dlists_end[] = {
 };
 
 void* dlists_end1[] = {
-    &baklst1,   &worldtlx.u.intpos,
-    &baklst2,   &worldtlx.u.intpos,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &baklst1,   &worldtlx[0].u.intpos,
+    &baklst2,   &worldtlx[0].u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
 void* dlists_end2[] = {
-    &baklst1,   &worldtlx.u.intpos,
-    &baklst3,   &worldtlx.u.intpos,
-    &objlst,    &worldtlx.u.intpos,
-    &objlst2,   &worldtlx.u.intpos,
+    &baklst1,   &worldtlx[0].u.intpos,
+    &baklst3,   &worldtlx[0].u.intpos,
+    &objlst,    &worldtlx[0].u.intpos,
+    &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
@@ -656,8 +657,15 @@ void background_clear(void)
 		bakbit1[l]=bakbit2[l]=bakbit3[l]=bakbit4[l]=bakbit5[l]=bakbit6[l]=bakbit7[l]=bakbit8[l]=0;
 
 	/* set_all_worldtlx */
-	worldtlx1.pos=worldtlx.pos=worldtlx2.pos=worldtlx3.pos=worldtlx4.pos=0;
-	worldtlx5.pos=worldtlx6.pos=worldtlx7.pos=worldtlx8.pos=0;
+    worldtlx[0].pos =
+    worldtlx[1].pos =
+    worldtlx[2].pos =
+    worldtlx[3].pos =
+    worldtlx[4].pos =
+    worldtlx[5].pos =
+    worldtlx[6].pos =
+    worldtlx[7].pos =
+    worldtlx[8].pos = 0;
 
 	/* stop scrolling */
 	stop_scrolling();
@@ -820,8 +828,15 @@ void init_background_module(void *module_ptr)
 		temp <<= 16;
 
 		/* set_all_worldtlx */
-		worldtlx1.pos=worldtlx.pos=worldtlx2.pos=worldtlx3.pos=worldtlx4.pos=temp;
-		worldtlx5.pos=worldtlx6.pos=worldtlx7.pos=worldtlx8.pos=temp;
+        worldtlx[0].pos =
+        worldtlx[1].pos =
+        worldtlx[2].pos =
+        worldtlx[3].pos =
+        worldtlx[4].pos =
+        worldtlx[5].pos =
+        worldtlx[6].pos =
+        worldtlx[7].pos =
+        worldtlx[8].pos = temp;
 	}
 
 //IBAK2:
@@ -881,9 +896,9 @@ void init_background_module(void *module_ptr)
 			if (temp==END_LIST)
 				break;
 
-			world_ptr=(POS *)(GET_LONG(module_ptr)++);      /* get ptr to worldtlx var */
+			world_ptr = &worldtlx[GET_LONG(module_ptr)++];      /* get ptr to worldtlx var */
 
-			world_ptr->pos= ((((OMODULE *)temp)->size.u.xpos-SCRRGT)/2)<<16;      /* calc middle of screen */
+			world_ptr->pos= ((((OMODULE *)(base + temp))->size.u.xpos-SCRRGT)/2)<<16;      /* calc middle of screen */
 		}
 	}
 
@@ -1032,7 +1047,7 @@ void setup_floor_info(void *modptr)
 	uint16 *temp;
 
 	/* #1 - sag */
-	srcfloor=(uint8 *)GET_LONG(modptr)++;                    // centered
+	srcfloor = (uint8*)modtbl_ptr + (GET_LONG(modptr)++);                    // centered
 
 	if ( load_bkgd==BKGD_STREET_MOD)                                        // hack to make floor space less for SBST module
 	{
@@ -1050,8 +1065,7 @@ void setup_floor_info(void *modptr)
 	}
 
 	/* #2 - set const:pal */
-	temp=(uint16*)(GET_LONG(modptr)++);
-    // TODO fix temp relative addr
+	temp=(uint16*)((uint8*)modtbl_ptr + (GET_LONG(modptr)++));
 	skew_constpal=get_fore_pal(temp);
 
 	skew_oc=0;                                                                                              // off center = 0
@@ -1062,10 +1076,14 @@ void setup_floor_info(void *modptr)
 	skew_y=worldtly.u.intpos+(BUFFER_HEIGHT-10)-skew_height;        // align floor with bottom of screen
 
 	/* #4 - scroll x to use */
-	skew_scroll=(ADDRESS *)(GET_LONG(modptr)++);
+	skew_scroll=(ADDRESS *)&scrollx[GET_LONG(modptr)++];
 
 	/* #5 - scroll call routine */
-	skew_calla=(FLRCALL)GET_LONG(modptr)++;
+    // skew_calla was removed, we store dummy 0 in the data because it's always skew_7 func
+    // TODO remove from data
+    // (FLRCALL)GET_LONG(modptr)++;
+    temp = (uint16*)GET_LONG(modptr)++;
+    //skew_calla = (FLRCALL)GET_LONG(modptr)++;
 
 	/* transfer floor into src buffer */
 	//memcpy(floor_src_buffer,srcfloor,FLOOR_X*FLOOR_Y);            // copy memory and set skew address
@@ -1207,14 +1225,14 @@ void multi_plane(void)
 {
 	static PLANETBL plane_table_info[] =
 	{
-		{&bakbit1[0],&baklst1,&worldtly,&worldtlx1,&bak1mods},
-		{&bakbit2[0],&baklst2,&worldtly,&worldtlx2,&bak2mods},
-		{&bakbit3[0],&baklst3,&worldtly,&worldtlx3,&bak3mods},
-		{&bakbit4[0],&baklst4,&worldtly,&worldtlx4,&bak4mods},
-		{&bakbit5[0],&baklst5,&worldtly,&worldtlx5,&bak5mods},
-		{&bakbit6[0],&baklst6,&worldtly,&worldtlx6,&bak6mods},
-		{&bakbit7[0],&baklst7,&worldtly,&worldtlx7,&bak7mods},
-		{&bakbit8[0],&baklst8,&worldtly,&worldtlx8,&bak8mods}
+		{&bakbit1[0], &baklst1, &worldtly, &worldtlx[1], &bak1mods},
+		{&bakbit2[0], &baklst2, &worldtly, &worldtlx[2], &bak2mods},
+		{&bakbit3[0], &baklst3, &worldtly, &worldtlx[3], &bak3mods},
+		{&bakbit4[0], &baklst4, &worldtly, &worldtlx[4], &bak4mods},
+		{&bakbit5[0], &baklst5, &worldtly, &worldtlx[5], &bak5mods},
+		{&bakbit6[0], &baklst6, &worldtly, &worldtlx[6], &bak6mods},
+		{&bakbit7[0], &baklst7, &worldtly, &worldtlx[7], &bak7mods},
+		{&bakbit8[0], &baklst8, &worldtly, &worldtlx[8], &bak8mods}
 	};
 
 	int l;
@@ -1570,15 +1588,15 @@ void *bgnd_move_table[]=
 	&baklst2,&baklst2_t,
 	&baklst1,&baklst1_t,
 	&objlst,&objlst_t,
-	&worldtlx8,&worldtlx8_t,
-	&worldtlx7,&worldtlx7_t,
-	&worldtlx6,&worldtlx6_t,
-	&worldtlx5,&worldtlx5_t,
-	&worldtlx4,&worldtlx4_t,
-	&worldtlx3,&worldtlx3_t,
-	&worldtlx2,&worldtlx2_t,
-	&worldtlx1,&worldtlx1_t,
-	&worldtlx,&worldtlx_t,
+	&worldtlx[8],&worldtlx_t[8],
+	&worldtlx[7],&worldtlx_t[7],
+	&worldtlx[6],&worldtlx_t[6],
+	&worldtlx[5],&worldtlx_t[5],
+	&worldtlx[4],&worldtlx_t[4],
+	&worldtlx[3],&worldtlx_t[3],
+	&worldtlx[2],&worldtlx_t[2],
+	&worldtlx[1],&worldtlx_t[1],
+	&worldtlx[0],&worldtlx_t[0],
 	NULL,NULL
 };
 
@@ -1667,7 +1685,7 @@ void background_blast(void)
 		insert_object(obj,&objlst);
 		temp=obj->oxpos.u.intpos;                               // new current xpos
 	}
-	while(temp-worldtlx.u.intpos>(-0x10));          // build until pieces off screen
+	while(temp-worldtlx[0].u.intpos>(-0x10));          // build until pieces off screen
 
 	/* blast1, build blocks right */
 	temp=((OBJECT *)current_proc->a10)->oxpos.u.intpos;     // a5, current pos
@@ -1691,7 +1709,7 @@ void background_blast(void)
 		insert_object(obj,&objlst);
 		temp=obj->oxpos.u.intpos;                               // new current xpos
 	}
-	while((temp-worldtlx.u.intpos)<SCRRGT);         // build until pieces off screen
+	while((temp-worldtlx[0].u.intpos)<SCRRGT);         // build until pieces off screen
 
 	/* broken pieces */
 	switch (load_level)
@@ -2082,7 +2100,7 @@ void paper_fly_offscreen(short pa1,short pa2)
 		paper_loop_sleep(&ta1,&ta2);
 		next_anirate();
 	}
-	while((current_proc->pa8)->oxpos.u.intpos<(SCRRGT+worldtlx1.u.intpos));
+	while((current_proc->pa8)->oxpos.u.intpos<(SCRRGT+worldtlx[1].u.intpos));
 
 	return;
 }
@@ -2217,7 +2235,7 @@ void paper_start_position(void)
 ******************************************************************************/
 void a4_to_world_coord(short pa0,short pa1)
 {
-	set_xy_coordinates(current_proc->pa8,worldtlx1.u.intpos+pa0,worldtly.u.intpos+pa1);
+	set_xy_coordinates(current_proc->pa8,worldtlx[1].u.intpos+pa0,worldtly.u.intpos+pa1);
 
 	return;
 }
@@ -2286,8 +2304,15 @@ void dumb_animator(void)
 ******************************************************************************/
 void stop_scrolling(void)
 {
-	scrollx.pos=scrollx1.pos=scrollx2.pos=scrollx3.pos=scrollx4.pos=0;
-	scrollx5.pos=scrollx6.pos=scrollx7.pos=scrollx8.pos=0;
+    scrollx[0].pos =
+    scrollx[1].pos =
+    scrollx[2].pos =
+    scrollx[3].pos =
+    scrollx[4].pos =
+    scrollx[5].pos =
+    scrollx[6].pos =
+    scrollx[7].pos =
+    scrollx[8].pos = 0;
 }
 
 /******************************************************************************
@@ -2328,15 +2353,15 @@ void scroll_to_x_a9(void)
 
 	ta9=(sint16)((sint32)current_proc->pa9);
 
-	if (abs(ta9-worldtlx.u.intpos)<6)
+	if (abs(ta9-worldtlx[0].u.intpos)<6)
 		stop_scrolling();
 	else
 	{
-		if (ta9>worldtlx.u.intpos)
+		if (ta9>worldtlx[0].u.intpos)
 			kcen_right();
 		else
 		{
-			if (ta9<worldtlx.u.intpos)
+			if (ta9<worldtlx[0].u.intpos)
 				kcen_left();
 			else stop_scrolling();
 		}
@@ -2390,7 +2415,7 @@ void keep_centered_on_a8(void)
 {
 	OBJECT *obj=current_proc->pa8;
 
-	current_proc->a1=worldtlx.u.intpos+(SCRRGT/2);
+	current_proc->a1=worldtlx[0].u.intpos+(SCRRGT/2);
 
 	if (abs(obj->oxpos.u.intpos-(sint16)current_proc->a1)>=6)        // if < then already centered, stop scroll
 	{
@@ -2414,7 +2439,7 @@ void keep_centered_on_a8(void)
 
 void kcen_right(void)
 {
-	if (abs(right_edge-worldtlx.u.intpos)>6)
+	if (abs(right_edge-worldtlx[0].u.intpos)>6)
 	{
 		ss_40000(0);
 	}
@@ -2428,7 +2453,7 @@ void kcen_right(void)
 
 void kcen_left(void)
 {
-	if (abs(left_edge-worldtlx.u.intpos)>6)
+	if (abs(left_edge-worldtlx[0].u.intpos)>6)
 	{
 		ss_40000(1);
 	}
@@ -2485,18 +2510,18 @@ void scroller(void)
 		if (distance.u.intpos <= SCROLL_FAR)
 		{
 			/* dudes are close together */
-			centerscrn=worldtlx.u.intpos+SCRRGT/2;                  // a3
+			centerscrn=worldtlx[0].u.intpos+SCRRGT/2;                  // a3
 
 			if (abs(centerpt.u.intpos-centerscrn) > (SCROLL_MIDZONE/2))
 				if (centerscrn>leftpos.u.intpos)
 				{
-					if (worldtlx.u.intpos>left_edge)                        /* scroll to far left */
+					if (worldtlx[0].u.intpos>left_edge)                        /* scroll to far left */
 						scroll_choose(1);
 					else stop_scrolling();
 				}
 				else
 				{
-					if (worldtlx.u.intpos<right_edge)                       /* scroll to far right */
+					if (worldtlx[0].u.intpos<right_edge)                       /* scroll to far right */
 						scroll_choose(0);
 					else stop_scrolling();
 				}
@@ -2505,17 +2530,17 @@ void scroller(void)
 		else
 		{
 			/* dudes are far apart (just keep'em on screen) */
-			if (leftpos.u.intpos < (worldtlx.u.intpos+SCROLL_GRACE_SIZE))
+			if (leftpos.u.intpos < (worldtlx[0].u.intpos+SCROLL_GRACE_SIZE))
 			{
-					if (worldtlx.u.intpos>left_edge)                        /* scroll to far left */
+					if (worldtlx[0].u.intpos>left_edge)                        /* scroll to far left */
 						scroll_choose(1);
 					else stop_scrolling();
 			}
 			else
 			{
-				if (rightpos.u.intpos > (worldtlx.u.intpos+SCRRGT-SCROLL_GRACE_SIZE))
+				if (rightpos.u.intpos > (worldtlx[0].u.intpos+SCRRGT-SCROLL_GRACE_SIZE))
 				{
-					if (worldtlx.u.intpos<right_edge)                       /* scroll to far right */
+					if (worldtlx[0].u.intpos<right_edge)                       /* scroll to far right */
 						scroll_choose(0);
 					else stop_scrolling();
 				}
@@ -2642,27 +2667,27 @@ void ss_10000(uint16 neg_flag)
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
 	{
-		scrollx8.pos=(*scrtab_ptr++)/2;
-		scrollx7.pos=(*scrtab_ptr++)/2;
-		scrollx6.pos=(*scrtab_ptr++)/2;
-		scrollx5.pos=(*scrtab_ptr++)/2;
-		scrollx4.pos=(*scrtab_ptr++)/2;
-		scrollx3.pos=(*scrtab_ptr++)/2;
-		scrollx2.pos=(*scrtab_ptr++)/2;
-		scrollx1.pos=(*scrtab_ptr++)/2;
-		scrollx.pos=(*scrtab_ptr)/2;
+		scrollx[8].pos=(*scrtab_ptr++)/2;
+		scrollx[7].pos=(*scrtab_ptr++)/2;
+		scrollx[6].pos=(*scrtab_ptr++)/2;
+		scrollx[5].pos=(*scrtab_ptr++)/2;
+		scrollx[4].pos=(*scrtab_ptr++)/2;
+		scrollx[3].pos=(*scrtab_ptr++)/2;
+		scrollx[2].pos=(*scrtab_ptr++)/2;
+		scrollx[1].pos=(*scrtab_ptr++)/2;
+		scrollx[0].pos=(*scrtab_ptr)/2;
 	}
 	else
 	{
-		scrollx8.pos=-(*scrtab_ptr++)/2;
-		scrollx7.pos=-(*scrtab_ptr++)/2;
-		scrollx6.pos=-(*scrtab_ptr++)/2;
-		scrollx5.pos=-(*scrtab_ptr++)/2;
-		scrollx4.pos=-(*scrtab_ptr++)/2;
-		scrollx3.pos=-(*scrtab_ptr++)/2;
-		scrollx2.pos=-(*scrtab_ptr++)/2;
-		scrollx1.pos=-(*scrtab_ptr++)/2;
-		scrollx.pos=-(*scrtab_ptr)/2;
+		scrollx[8].pos=-(*scrtab_ptr++)/2;
+		scrollx[7].pos=-(*scrtab_ptr++)/2;
+		scrollx[6].pos=-(*scrtab_ptr++)/2;
+		scrollx[5].pos=-(*scrtab_ptr++)/2;
+		scrollx[4].pos=-(*scrtab_ptr++)/2;
+		scrollx[3].pos=-(*scrtab_ptr++)/2;
+		scrollx[2].pos=-(*scrtab_ptr++)/2;
+		scrollx[1].pos=-(*scrtab_ptr++)/2;
+		scrollx[0].pos=-(*scrtab_ptr)/2;
 	}
 
 	return;
@@ -2688,27 +2713,27 @@ void ss_20000(uint16 neg_flag)
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
 	{
-		scrollx8.pos=(*scrtab_ptr++);
-		scrollx7.pos=(*scrtab_ptr++);
-		scrollx6.pos=(*scrtab_ptr++);
-		scrollx5.pos=(*scrtab_ptr++);
-		scrollx4.pos=(*scrtab_ptr++);
-		scrollx3.pos=(*scrtab_ptr++);
-		scrollx2.pos=(*scrtab_ptr++);
-		scrollx1.pos=(*scrtab_ptr++);
-		scrollx.pos=(*scrtab_ptr);
+		scrollx[8].pos=(*scrtab_ptr++);
+		scrollx[7].pos=(*scrtab_ptr++);
+		scrollx[6].pos=(*scrtab_ptr++);
+		scrollx[5].pos=(*scrtab_ptr++);
+		scrollx[4].pos=(*scrtab_ptr++);
+		scrollx[3].pos=(*scrtab_ptr++);
+		scrollx[2].pos=(*scrtab_ptr++);
+		scrollx[1].pos=(*scrtab_ptr++);
+		scrollx[0].pos=(*scrtab_ptr);
 	}
 	else
 	{
-		scrollx8.pos=-(*scrtab_ptr++);
-		scrollx7.pos=-(*scrtab_ptr++);
-		scrollx6.pos=-(*scrtab_ptr++);
-		scrollx5.pos=-(*scrtab_ptr++);
-		scrollx4.pos=-(*scrtab_ptr++);
-		scrollx3.pos=-(*scrtab_ptr++);
-		scrollx2.pos=-(*scrtab_ptr++);
-		scrollx1.pos=-(*scrtab_ptr++);
-		scrollx.pos=-(*scrtab_ptr);
+		scrollx[8].pos=-(*scrtab_ptr++);
+		scrollx[7].pos=-(*scrtab_ptr++);
+		scrollx[6].pos=-(*scrtab_ptr++);
+		scrollx[5].pos=-(*scrtab_ptr++);
+		scrollx[4].pos=-(*scrtab_ptr++);
+		scrollx[3].pos=-(*scrtab_ptr++);
+		scrollx[2].pos=-(*scrtab_ptr++);
+		scrollx[1].pos=-(*scrtab_ptr++);
+		scrollx[0].pos=-(*scrtab_ptr);
 	}
 
 	return;
@@ -2734,27 +2759,27 @@ void ss_28000(uint16 neg_flag)
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
 	{
-		scrollx8.pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx7.pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx6.pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx5.pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx4.pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx3.pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx2.pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx1.pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx.pos=(*scrtab_ptr)/4+(*scrtab_ptr);
+		scrollx[8].pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[7].pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[6].pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[5].pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[4].pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[3].pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[2].pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[1].pos=(*scrtab_ptr)/4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[0].pos=(*scrtab_ptr)/4+(*scrtab_ptr);
 	}
 	else
 	{
-		scrollx8.pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx7.pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx6.pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx5.pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx4.pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx3.pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx2.pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx1.pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx.pos=-((*scrtab_ptr)/4+(*scrtab_ptr));
+		scrollx[8].pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[7].pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[6].pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[5].pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[4].pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[3].pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[2].pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[1].pos=-((*scrtab_ptr)/4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[0].pos=-((*scrtab_ptr)/4+(*scrtab_ptr));
 	}
 	return;
 }
@@ -2779,27 +2804,27 @@ void ss_30000(uint16 neg_flag)
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
 	{
-		scrollx8.pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx7.pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx6.pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx5.pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx4.pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx3.pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx2.pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx1.pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx.pos=(*scrtab_ptr)/2+(*scrtab_ptr);
+		scrollx[8].pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[7].pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[6].pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[5].pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[4].pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[3].pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[2].pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[1].pos=(*scrtab_ptr)/2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[0].pos=(*scrtab_ptr)/2+(*scrtab_ptr);
 	}
 	else
 	{
-		scrollx8.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx7.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx6.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx5.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx4.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx3.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx2.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx1.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx.pos=-((*scrtab_ptr)/2+(*scrtab_ptr));
+		scrollx[8].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[7].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[6].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[5].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[4].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[3].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[2].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[1].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[0].pos=-((*scrtab_ptr)/2+(*scrtab_ptr));
 	}
 
 	return;
@@ -2825,27 +2850,27 @@ void ss_40000(uint16 neg_flag)
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
 	{
-		scrollx8.pos=(*scrtab_ptr++)*2;
-		scrollx7.pos=(*scrtab_ptr++)*2;
-		scrollx6.pos=(*scrtab_ptr++)*2;
-		scrollx5.pos=(*scrtab_ptr++)*2;
-		scrollx4.pos=(*scrtab_ptr++)*2;
-		scrollx3.pos=(*scrtab_ptr++)*2;
-		scrollx2.pos=(*scrtab_ptr++)*2;
-		scrollx1.pos=(*scrtab_ptr++)*2;
-		scrollx.pos=(*scrtab_ptr)*2;
+		scrollx[8].pos=(*scrtab_ptr++)*2;
+		scrollx[7].pos=(*scrtab_ptr++)*2;
+		scrollx[6].pos=(*scrtab_ptr++)*2;
+		scrollx[5].pos=(*scrtab_ptr++)*2;
+		scrollx[4].pos=(*scrtab_ptr++)*2;
+		scrollx[3].pos=(*scrtab_ptr++)*2;
+		scrollx[2].pos=(*scrtab_ptr++)*2;
+		scrollx[1].pos=(*scrtab_ptr++)*2;
+		scrollx[0].pos=(*scrtab_ptr)*2;
 	}
 	else
 	{
-		scrollx8.pos=-(*scrtab_ptr++)*2;
-		scrollx7.pos=-(*scrtab_ptr++)*2;
-		scrollx6.pos=-(*scrtab_ptr++)*2;
-		scrollx5.pos=-(*scrtab_ptr++)*2;
-		scrollx4.pos=-(*scrtab_ptr++)*2;
-		scrollx3.pos=-(*scrtab_ptr++)*2;
-		scrollx2.pos=-(*scrtab_ptr++)*2;
-		scrollx1.pos=-(*scrtab_ptr++)*2;
-		scrollx.pos=-(*scrtab_ptr)*2;
+		scrollx[8].pos=-(*scrtab_ptr++)*2;
+		scrollx[7].pos=-(*scrtab_ptr++)*2;
+		scrollx[6].pos=-(*scrtab_ptr++)*2;
+		scrollx[5].pos=-(*scrtab_ptr++)*2;
+		scrollx[4].pos=-(*scrtab_ptr++)*2;
+		scrollx[3].pos=-(*scrtab_ptr++)*2;
+		scrollx[2].pos=-(*scrtab_ptr++)*2;
+		scrollx[1].pos=-(*scrtab_ptr++)*2;
+		scrollx[0].pos=-(*scrtab_ptr)*2;
 	}
 
 	return;
@@ -2871,27 +2896,27 @@ void ss_60000(uint16 neg_flag)
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
 	{
-		scrollx8.pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx7.pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx6.pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx5.pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx4.pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx3.pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx2.pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx1.pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx.pos=(*scrtab_ptr)*2+(*scrtab_ptr);
+		scrollx[8].pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[7].pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[6].pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[5].pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[4].pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[3].pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[2].pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[1].pos=(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[0].pos=(*scrtab_ptr)*2+(*scrtab_ptr);
 	}
 	else
 	{
-		scrollx8.pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx7.pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx6.pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx5.pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx4.pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx3.pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx2.pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx1.pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx.pos=-((*scrtab_ptr)*2+(*scrtab_ptr));
+		scrollx[8].pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[7].pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[6].pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[5].pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[4].pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[3].pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[2].pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[1].pos=-((*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[0].pos=-((*scrtab_ptr)*2+(*scrtab_ptr));
 	}
 	return;
 }
@@ -2916,27 +2941,27 @@ void ss_70000(uint16 neg_flag)
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
 	{
-		scrollx8.pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx7.pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx6.pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx5.pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx4.pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx3.pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx2.pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx1.pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
-		scrollx.pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr);
+		scrollx[8].pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[7].pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[6].pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[5].pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[4].pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[3].pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[2].pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[1].pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[0].pos=(*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr);
 	}
 	else
 	{
-		scrollx8.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx7.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx6.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx5.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx4.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx3.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx2.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx1.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx.pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr));
+		scrollx[8].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[7].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[6].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[5].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[4].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[3].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[2].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[1].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[0].pos=-((*scrtab_ptr)/2+(*scrtab_ptr)*2+(*scrtab_ptr));
 	}
 	return;
 }
@@ -2961,27 +2986,27 @@ void ss_a0000(uint16 neg_flag)
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
 	{
-		scrollx8.pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx7.pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx6.pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx5.pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx4.pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx3.pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx2.pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx1.pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
-		scrollx.pos=(*scrtab_ptr)*4+(*scrtab_ptr);
+		scrollx[8].pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[7].pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[6].pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[5].pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[4].pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[3].pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[2].pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[1].pos=(*scrtab_ptr)*4+(*scrtab_ptr); scrtab_ptr++;
+		scrollx[0].pos=(*scrtab_ptr)*4+(*scrtab_ptr);
 	}
 	else
 	{
-		scrollx8.pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx7.pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx6.pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx5.pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx4.pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx3.pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx2.pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx1.pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
-		scrollx.pos=-((*scrtab_ptr)*4+(*scrtab_ptr));
+		scrollx[8].pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[7].pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[6].pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[5].pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[4].pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[3].pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[2].pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[1].pos=-((*scrtab_ptr)*4+(*scrtab_ptr)); scrtab_ptr++;
+		scrollx[0].pos=-((*scrtab_ptr)*4+(*scrtab_ptr));
 	}
 
 	return;
@@ -3007,27 +3032,27 @@ void ss_80000(uint16 neg_flag)
 	scrtab_ptr=scrtab;
 	if (neg_flag==0)
 	{
-		scrollx8.pos=(*scrtab_ptr++)*4;
-		scrollx7.pos=(*scrtab_ptr++)*4;
-		scrollx6.pos=(*scrtab_ptr++)*4;
-		scrollx5.pos=(*scrtab_ptr++)*4;
-		scrollx4.pos=(*scrtab_ptr++)*4;
-		scrollx3.pos=(*scrtab_ptr++)*4;
-		scrollx2.pos=(*scrtab_ptr++)*4;
-		scrollx1.pos=(*scrtab_ptr++)*4;
-		scrollx.pos=(*scrtab_ptr)*4;
+		scrollx[8].pos=(*scrtab_ptr++)*4;
+		scrollx[7].pos=(*scrtab_ptr++)*4;
+		scrollx[6].pos=(*scrtab_ptr++)*4;
+		scrollx[5].pos=(*scrtab_ptr++)*4;
+		scrollx[4].pos=(*scrtab_ptr++)*4;
+		scrollx[3].pos=(*scrtab_ptr++)*4;
+		scrollx[2].pos=(*scrtab_ptr++)*4;
+		scrollx[1].pos=(*scrtab_ptr++)*4;
+		scrollx[0].pos=(*scrtab_ptr)*4;
 	}
 	else
 	{
-		scrollx8.pos=-((*scrtab_ptr++)*4);
-		scrollx7.pos=-((*scrtab_ptr++)*4);
-		scrollx6.pos=-((*scrtab_ptr++)*4);
-		scrollx5.pos=-((*scrtab_ptr++)*4);
-		scrollx4.pos=-((*scrtab_ptr++)*4);
-		scrollx3.pos=-((*scrtab_ptr++)*4);
-		scrollx2.pos=-((*scrtab_ptr++)*4);
-		scrollx1.pos=-((*scrtab_ptr++)*4);
-		scrollx.pos=-((*scrtab_ptr)*4);
+		scrollx[8].pos=-((*scrtab_ptr++)*4);
+		scrollx[7].pos=-((*scrtab_ptr++)*4);
+		scrollx[6].pos=-((*scrtab_ptr++)*4);
+		scrollx[5].pos=-((*scrtab_ptr++)*4);
+		scrollx[4].pos=-((*scrtab_ptr++)*4);
+		scrollx[3].pos=-((*scrtab_ptr++)*4);
+		scrollx[2].pos=-((*scrtab_ptr++)*4);
+		scrollx[1].pos=-((*scrtab_ptr++)*4);
+		scrollx[0].pos=-((*scrtab_ptr)*4);
 	}
 	return;
 }

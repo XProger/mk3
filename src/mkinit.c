@@ -134,7 +134,7 @@ void init_overlays(void) {}
 #else
 void init_overlays(void)
 {
-#if 0
+#if 1
     extern sint32 MKTITLE_START[];
     extern sint32 MKTITLE_END[];
 
@@ -144,7 +144,7 @@ void init_overlays(void)
     save_overlay("ATTRACT\\MKTITLE.OVL", MKTITLE_START, MKTITLE_END);
 #endif
 
-#if 0
+#if 1
     extern sint32 MKOPTION_START[];
     extern sint32 MKOPTION_END[];
 
@@ -189,7 +189,7 @@ void init_overlays(void)
     save_overlay("ATTRACT\\MKPSEL.OVL", MKPSEL_START, MKPSEL_END);
 #endif
 
-#if 0 // mkselvic
+#if 1 // mkselvic
     extern sint32 MKSELVIC_START[];
     extern sint32 MKSELVIC_END[];
 
@@ -199,24 +199,15 @@ void init_overlays(void)
     save_overlay("ATTRACT\\MKSELVIC.OVL", MKSELVIC_START, MKSELVIC_END);
 #endif
 
-#if 0 // mkbell
+#if 1 // mkbell
     extern sint32 MKBELL_START[];
     extern sint32 MKBELL_END[];
 
-    extern sint32 bell_anims[];
-    extern sint32 BELLHOLE2[];
-    extern sint32 BELLHOLE1A[];
-    extern sint32 BELLHOLE1B[];
-    extern sint32 EJBSPIKE[];
-
     Log("");
-    Log("player_heap + %d", (ADDRESS)bell_anims   - (ADDRESS)MKBELL_START);
-    Log("player_heap + %d", (ADDRESS)BELLHOLE2    - (ADDRESS)MKBELL_START);
-    Log("player_heap + %d", (ADDRESS)BELLHOLE1A   - (ADDRESS)MKBELL_START);
-    Log("player_heap + %d", (ADDRESS)BELLHOLE1B   - (ADDRESS)MKBELL_START);
-    Log("player_heap + %d", (ADDRESS)EJBSPIKE     - (ADDRESS)MKBELL_START);
-    Log("player_heap + %d", (ADDRESS)bell_module  - (ADDRESS)MKBELL_START);
-    Log("player_heap + %d", (ADDRESS)bell2_module - (ADDRESS)MKBELL_START);
+    Log("#define bell_module       player_heap[%d]", (ADDRESS)bell_module      - (ADDRESS)MKBELL_START);
+    Log("#define bell2_module      player_heap[%d]", (ADDRESS)bell2_module     - (ADDRESS)MKBELL_START);
+    Log("#define bell_anims        player_heap[%d]", (ADDRESS)bell_anims       - (ADDRESS)MKBELL_START);
+    Log("#define bell_vram_list    player_heap[%d]", (ADDRESS)bell_vram_list   - (ADDRESS)MKBELL_START);
     save_overlay("BKGDS\\BKGDBELL.OVL", MKBELL_START, MKBELL_END);
 #endif
 }
@@ -244,6 +235,9 @@ int main(void)
 	ADDRESS *display_list;
 
 //BuildSoundFiles();
+
+    p1_heap = &player_heap[0];
+    p2_heap = &player_heap[PLAYER_HEAP_SIZE / 2];
 
     init_overlays();
 
@@ -394,17 +388,16 @@ int main(void)
 				gravity_n_bounds(p2_obj,left_edge+LEFT_PADDING,right_edge+(SCRRGT-RIGHT_PADDING));
 
 			/* update scrolling */
-			worldtlx8.pos+=scrollx8.pos;
-			worldtlx7.pos+=scrollx7.pos;
-			worldtlx6.pos+=scrollx6.pos;
-			worldtlx5.pos+=scrollx5.pos;
-			worldtlx4.pos+=scrollx4.pos;
-			worldtlx3.pos+=scrollx3.pos;
-			worldtlx2.pos+=scrollx2.pos;
-			worldtlx1.pos+=scrollx1.pos;
-
-			worldtlx.pos+=scrollx.pos;
-			worldtly.pos+=scrolly.pos;
+			worldtlx[8].pos += scrollx[8].pos;
+			worldtlx[7].pos += scrollx[7].pos;
+			worldtlx[6].pos += scrollx[6].pos;
+			worldtlx[5].pos += scrollx[5].pos;
+			worldtlx[4].pos += scrollx[4].pos;
+			worldtlx[3].pos += scrollx[3].pos;
+			worldtlx[2].pos += scrollx[2].pos;
+			worldtlx[1].pos += scrollx[1].pos;
+			worldtlx[0].pos += scrollx[0].pos;
+			worldtly.pos += scrolly.pos;
 
 			/* setup floor buffers */
 			floor_code_setup();

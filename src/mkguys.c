@@ -451,7 +451,7 @@ void set_x_woff(OBJECT *pa8)
 	ta3=(pa8->ochar==FT_MOTARO)?SCX(0x30)+SCX(0x60):SCX(0x60);
 
 	/* setx3 */
-	ta2=worldtlx.u.intpos;
+	ta2=worldtlx[0].u.intpos;
 	if (p1_obj!=pa8)
 	{
 		ta2+=SCRRGT;

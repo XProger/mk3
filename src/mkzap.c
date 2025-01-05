@@ -540,7 +540,7 @@ void blade_proc(void)
 	obj->oypos.u.intpos=ground_y;			// place blade on ground
 
 	flip_multi(obj);
-	obj->oxpos.u.intpos=worldtlx.u.intpos+SCRRGT/2;
+	obj->oxpos.u.intpos=worldtlx[0].u.intpos+SCRRGT/2;
 	multi_adjust_xy(obj,-SCX(0xc0),0);
 	insert_object(obj,&objlst);
 
@@ -4336,14 +4336,14 @@ uint16 proj_onscreen_test(OBJECT *obj)
 		if (obj->oxvel.pos<0)
 		{
 			/* pot3, check right pt */
-			if (rightmost_mpart(obj)<=worldtlx.u.intpos)
+			if (rightmost_mpart(obj)<=worldtlx[0].u.intpos)
 				return(SYSTEM_CARRY_CLR);
 			else return(SYSTEM_CARRY_SET);
 		}
 		else
 		{
 			/* pot5, check left pt */
-			if (leftmost_mpart(obj)<=(worldtlx.u.intpos+SCRRGT))
+			if (leftmost_mpart(obj)<=(worldtlx[0].u.intpos+SCRRGT))
 				return(SYSTEM_CARRY_SET);
 			else return(SYSTEM_CARRY_CLR);
 		}
@@ -4354,14 +4354,14 @@ uint16 proj_onscreen_test(OBJECT *obj)
 		if (obj->oxvel.pos<0)
 		{
 			/* check right pt */
-			if (worldtlx.u.intpos<=(obj->oxpos.u.intpos+obj->osize.u.xpos))
+			if (worldtlx[0].u.intpos<=(obj->oxpos.u.intpos+obj->osize.u.xpos))
 				return(SYSTEM_CARRY_SET);
 			else return(SYSTEM_CARRY_CLR);
 		}
 		else
 		{
 			/* check left pt */
-			if (obj->oxpos.u.intpos<=(worldtlx.u.intpos+SCRRGT))
+			if (obj->oxpos.u.intpos<=(worldtlx[0].u.intpos+SCRRGT))
 				return(SYSTEM_CARRY_SET);
 			else return(SYSTEM_CARRY_CLR);
 		}

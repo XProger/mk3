@@ -138,8 +138,9 @@ void vs_or_ladder(void)
 	dallprc(PID_COMB);				// stop combinations proc
 
 	cd_preload_fade();
-	cd_preload_p1();
-	cd_preload_bkgd();
+    // TODO pre-load
+	//cd_preload_bkgd();
+	//cd_preload_p1();
 
 //WIN95 MOVED HIGHER
 //WIN95	dallprc(PID_COMB);				// stop combinations proc
@@ -765,11 +766,6 @@ void cd_preload_fade(void)
 void cd_preload_p1(void)
 {
 	character_texture_load(p1_char,CHAR_NORMAL,p1_heap,ASYNC_LOAD);
-	while ( psxcd_async_on() )
-		process_sleep(1);
-#ifndef BLOCK_FILE_IO
-	module_os_close(&module_int);
-#endif
 	p1_preload=1;
 
 	return;
@@ -806,12 +802,8 @@ void cd_preload_bkgd(void)
 		}
 	}
 
-	texture_level_load(table_o_levels[save_curback],ASYNC_LOAD);
-	while ( psxcd_async_on() )
-		process_sleep(1);
-#ifndef BLOCK_FILE_IO
-	module_os_close(&module_int);
-#endif
+    do_background(save_curback);
+	//texture_level_load(table_o_levels[save_curback],ASYNC_LOAD);
 	bkgd_preload=1;
 
 	return;

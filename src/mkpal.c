@@ -167,6 +167,7 @@ void clear_back_pal(void)
 ******************************************************************************/
 void palset_xfer(uint16 cx,uint16 cy,uint16 *clut)
 {
+    ASSERT((ADDRESS)(uint32)clut >= 0x400000);
 	paltrans_end->csx=cx;
 	paltrans_end->csy=cy;
 	paltrans_end->count=(sint16)GET_LONG(clut)++;
@@ -199,6 +200,7 @@ uint16 get_fore_pal(uint16 *pal_id)
 	short l=0;
 	uint16 cx,cy;
 
+    ASSERT((sint32)pal_id > 0); // TODO recompile PSX data
     FIX_ADDR_PSX(pal_id);
 
 	palptr=palram;

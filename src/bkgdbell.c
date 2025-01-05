@@ -30,32 +30,20 @@
 #include "mkjoy.h"
 #include "mktext.h"
 
+#define BELLHOLE2   0
+#define BELLHOLE1A  1
+#define BELLHOLE1B  2
+#define EJBSPIKE    3
+
+#define BELL_VRAM_LIST(index) (void*)((ADDRESS)bell_vram_list + (ADDRESS)(bell_vram_list[(index)]))
+
+
 /* Prototypes */
 void calla_bell(void);
 
 /************************************************************
  * 			B E L L  S T U F F 								*
  ************************************************************/
-
-/********************
- Externals
- ********************/
-// TODO move to mkbkgd.h
-#define bell_anims  (player_heap + 0)
-#define BELLHOLE2   (player_heap + 0)
-#define BELLHOLE1A  (player_heap + 24)
-#define BELLHOLE1B  (player_heap + 48)
-#define EJBSPIKE    (player_heap + 72)
-
-ADDRESS *bell_perm_list[]=
-{
-	(ADDRESS *)BELLHOLE2,
-	(ADDRESS *)BELLHOLE1A,
-	(ADDRESS *)BELLHOLE1B,
-	(ADDRESS *)EJBSPIKE,
-	NULL
-};
-
 
 /******************************************************************************
  Function: void calla_bell(void)
@@ -72,7 +60,7 @@ ADDRESS *bell_perm_list[]=
 ******************************************************************************/
 void calla_bell(void)
 {
-	alloc_vram_perm_bg_list((ADDRESS *)bell_perm_list,bell_anims);
+	alloc_vram_perm_bg_list((ADDRESS *)bell_vram_list,&bell_anims);
 	return;
 }
 
@@ -138,29 +126,29 @@ void bell_fall_scan(void)
 	dallprc(PID_SCROLL);
 	stop_scrolling();
 
-	a0=worldtlx.pos;
-	a1=worldtlx1.pos;
-	a2=worldtlx2.pos;
-	a3=worldtlx3.pos;
-	a4=worldtlx4.pos;
-	a5=worldtlx5.pos;
-	a6=worldtlx6.pos;
-	a7=worldtlx7.pos;
+	a0=worldtlx[0].pos;
+	a1=worldtlx[1].pos;
+	a2=worldtlx[2].pos;
+	a3=worldtlx[3].pos;
+	a4=worldtlx[4].pos;
+	a5=worldtlx[5].pos;
+	a6=worldtlx[6].pos;
+	a7=worldtlx[7].pos;
 
 	/* init */
-	init_background_module(bell2_module);
+	init_background_module(&bell2_module);
 	worldtly.u.intpos-=SCY(0x50);
 	multi_plane();
 	worldtly.u.intpos+=SCY(0x50);
 
-	worldtlx.pos=a0;
-	worldtlx1.pos=a1;
-	worldtlx2.pos=a2;
-	worldtlx3.pos=a3;
-	worldtlx4.pos=a4;
-	worldtlx5.pos=a5;
-	worldtlx6.pos=a6;
-	worldtlx7.pos=a7;
+	worldtlx[0].pos=a0;
+	worldtlx[1].pos=a1;
+	worldtlx[2].pos=a2;
+	worldtlx[3].pos=a3;
+	worldtlx[4].pos=a4;
+	worldtlx[5].pos=a5;
+	worldtlx[6].pos=a6;
+	worldtlx[7].pos=a7;
 
 	oa0=baklst8;
 	a7=0;
@@ -178,7 +166,7 @@ void bell_fall_scan(void)
 
 	/* tack on xtra pieces to bottom of floor */
 	current_proc->a7=a7;
-	current_proc->a6=worldtlx.u.intpos;
+	current_proc->a6=worldtlx[0].u.intpos;
 	current_proc->a3=0;
 	floor_piece();
 	broken_floor_a();
@@ -212,7 +200,7 @@ void bell_fall_scan(void)
 
 	/* make another copy of bell2 on list 7 */
 	current_proc->a10=worldtly.u.intpos;
-	worldtlx7.pos=worldtlx8.pos;
+	worldtlx[7].pos=worldtlx[8].pos;
 	current_proc->pa8=oa8=baklst8;
 	oa0=get_object();
 	copy_obj(oa8,oa0);
@@ -252,7 +240,7 @@ copy81:
 	scroll_down_1_floor();
 
 	current_proc->a10=14;
-	current_proc->a3=worldtlx.u.intpos;
+	current_proc->a3=worldtlx[0].u.intpos;
 	/* spike3 */
 	do
 	{
@@ -305,9 +293,10 @@ copy81:
 OBJECT *make_a_spike(void)
 {
 	OBJECT *obj;
+    void *spike = BELL_VRAM_LIST(EJBSPIKE);
 
-	gso_dmawnz(obj,(ADDRESS)EJBSPIKE,bell_anims,0);
-	alloc_cache((OIMGTBL *)EJBSPIKE,bell_anims,obj);
+	gso_dmawnz(obj,(ADDRESS)spike,&bell_anims,0);
+	alloc_cache((OIMGTBL *)spike,&bell_anims,obj);
 	obj->oxpos.u.intpos=(sint16)current_proc->a3;
 	obj->oypos.u.intpos=SCY(0xa80)+12;
 	current_proc->a3+=SCX(15);			// spike spacing
@@ -332,16 +321,16 @@ void fix_broken_pieces(OBJECT *pa8)
 	oa7=pa8->olink;
 	oa7=oa7->olink;				// jump ahead 2 - grab this y !!
 	current_proc->a7=oa7->oypos.u.intpos;
-	current_proc->a6=worldtlx8.u.intpos;
+	current_proc->a6=worldtlx[8].u.intpos;
 	current_proc->a3=0;
 
 	ta10=4;
 	/* fbp3 */
 	do
 	{
-		pa8->oheap=bell_anims;
+		pa8->oheap=&bell_anims;
 		current_proc->pa8=pa8;
-		animate(SINGLE_ANI,(OIMGTBL*)BELLHOLE2,pa8->oflags);
+		animate(SINGLE_ANI,(OIMGTBL*)BELL_VRAM_LIST(BELLHOLE2),pa8->oflags);
 		if (current_proc->a3)
 			flip_single(pa8);
 
@@ -361,13 +350,13 @@ void fix_broken_pieces(OBJECT *pa8)
 
 void floor_piece(void)
 {
-		flr2((OIMGTBL*)BELLHOLE2);
+	flr2((OIMGTBL*)BELL_VRAM_LIST(BELLHOLE2));
 }
 
 void broken_floor_a(void)
 {
 	current_proc->a7-=SCY(25);
-	flr2((OIMGTBL*)BELLHOLE1A);
+	flr2((OIMGTBL*)BELL_VRAM_LIST(BELLHOLE1A));
 	current_proc->a7+=SCY(25);
 	return;
 }
@@ -375,7 +364,7 @@ void broken_floor_a(void)
 void broken_floor_b(void)
 {
 	current_proc->a7-=SCY(25);
-	flr2((OIMGTBL*)BELLHOLE1B);
+	flr2((OIMGTBL*)BELL_VRAM_LIST(BELLHOLE1B));
 	current_proc->a7+=SCY(25);
 	return;
 }
@@ -384,8 +373,8 @@ void flr2(OIMGTBL *pa5)
 {
 	OBJECT *obj;
 
-	gso_dmawnz(obj,(ADDRESS)pa5,bell_anims,0);
-	alloc_cache(pa5,bell_anims,obj);
+	gso_dmawnz(obj,(ADDRESS)pa5,&bell_anims,0);
+	alloc_cache(pa5,&bell_anims,obj);
 	if (current_proc->a3)
 		flip_single(obj);
 

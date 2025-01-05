@@ -376,7 +376,7 @@ void swat_crossing_people(void)
 	gso_dmawnz(odog,(ADDRESS)current_proc->pa9,(current_proc->pa8)->oheap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,(current_proc->pa8)->oheap,odog);
 
-	odog->oxpos.u.intpos=worldtlx.u.intpos-SCX(0x30);
+	odog->oxpos.u.intpos=worldtlx[0].u.intpos-SCX(0x30);
 	odog->oxvel.pos=SCX(0x30000);
 	odog->oypos.u.intpos=ground_y-SCY(0x20);
 	odog->ozval=100;
@@ -411,7 +411,7 @@ void swat_crossing_people(void)
 		current_proc->pa9=wagonani;
 		frame_a9(owagon);
 		wagonani=current_proc->pa9;
-	} while (abs(worldtlx.u.intpos-odog->oxpos.u.intpos)<700);
+	} while (abs(worldtlx[0].u.intpos-odog->oxpos.u.intpos)<700);
 
 	delobjp(odog);
 	delobjp(owagon);
@@ -613,13 +613,13 @@ void cute_lil_doggy(void)
 
 	if (((OBJECT *)current_proc->a10)->oflags & M_FLIPH)
 	{
-		obj->oxpos.u.intpos=SCRRGT+SCX(0x30)+SCX(0x30)+worldtlx.u.intpos-SCX(0x30);
+		obj->oxpos.u.intpos=SCRRGT+SCX(0x30)+SCX(0x30)+worldtlx[0].u.intpos-SCX(0x30);
 		obj->oxvel.pos=-SCX(0x60000);
 		flip_single(obj);
 	}
 	else
 	{
-		obj->oxpos.u.intpos=worldtlx.u.intpos-SCX(0x30);
+		obj->oxpos.u.intpos=worldtlx[0].u.intpos-SCX(0x30);
 		obj->oxvel.pos=SCX(0x60000);
 	}
 
@@ -636,7 +636,7 @@ void cute_lil_doggy(void)
 		next_anirate();
 		process_sleep(1);
 
-	} while (abs(worldtlx.u.intpos-obj->oxpos.u.intpos)<700);
+	} while (abs(worldtlx[0].u.intpos-obj->oxpos.u.intpos)<700);
 
 	stop_a8(obj);
 

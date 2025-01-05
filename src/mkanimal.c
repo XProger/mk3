@@ -722,7 +722,7 @@ void sindel_wasp(void)
 	pose_a9(0,ANIM_STANCE);
 	ground_ochar();
 	(current_proc->pa8)->oypos.u.intpos+=SCY(0x90);
-	(current_proc->pa8)->oxpos.u.intpos=worldtlx.u.intpos+SCX(0x60);
+	(current_proc->pa8)->oxpos.u.intpos=worldtlx[0].u.intpos+SCX(0x60);
 
 	(current_proc->pa8)->oyvel.pos=-SCY(0x20000);
 

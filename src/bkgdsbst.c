@@ -977,7 +977,7 @@ void fall_on_trax(void)
 	obj->oxpos.u.intpos=(sint16)current_proc->pdata.p_store6;
 	obj->oypos.u.intpos=0;
 
-	obj->oxpos.u.intpos=SCRRGT/2+worldtlx6.u.intpos;
+	obj->oxpos.u.intpos=SCRRGT/2+worldtlx[6].u.intpos;
 
 	group_sound(2);
 

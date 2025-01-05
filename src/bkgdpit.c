@@ -170,8 +170,8 @@ void pit_scroll_proc(void)
 	obj->oxpos.u.intpos=oa9->oxpos.u.intpos+oa9->osize.u.xpos;
 	insert_object(obj,&baklst4);
 
-	bridge_list_fixed(&baklst3,worldtlx3.u.intpos);
-	bridge_list_fixed(&baklst4,worldtlx4.u.intpos);
+	bridge_list_fixed(&baklst3,worldtlx[3].u.intpos);
+	bridge_list_fixed(&baklst4,worldtlx[4].u.intpos);
 
 	bak3mods=bak4mods=(void*)SKIP_BAKMOD;		// dont update these lists
 
@@ -189,7 +189,7 @@ void pit_scroll_proc(void)
 			process_sleep(1);
 
 			ta0=oa11->oxpos.u.intpos;
-			ta1=worldtlx.u.intpos+SCRRGT/2;
+			ta1=worldtlx[0].u.intpos+SCRRGT/2;
 			if (abs(ta0-ta1)<6)
 			{
 				/* pits3 (stop_scrolling) */
@@ -200,14 +200,14 @@ void pit_scroll_proc(void)
 				if (ta0>ta1)
 				{
 					/* pit_scroll_right */
-					if (worldtlx.u.intpos>=right_edge)
+					if (worldtlx[0].u.intpos>=right_edge)
 						stop_scrolling();
 					else ss_20000(0);
 				}
 				else
 				{
 					/* pit_scroll_left */
-					if (worldtlx.u.intpos<=left_edge)
+					if (worldtlx[0].u.intpos<=left_edge)
 						stop_scrolling();
 					else ss_20000(1);
 				}

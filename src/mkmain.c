@@ -57,6 +57,8 @@ extern uint16 LOADING_P[];
 
 void force_char(void)
 {
+    // TODO restore selected p2 char
+    p2_char = p1_char;
 // Not used or working bogus
 	return;
 }
@@ -570,7 +572,8 @@ void clear_combo_ram(void)
 ******************************************************************************/
 void game_init(void)
 {
-	curback=randu(9);							/* background 0 */
+    // TODO restore random background
+    curback = BKGD_BELL_MOD;// randu(9);							/* background 0 */
 
 	f_secret=0;
 	f_shadows=0;

@@ -12,21 +12,6 @@
 
     include mkchar.i
 
-    PUBLIC _kano_panitab1
-    PUBLIC _sonya_panitab1
-    PUBLIC _jax_panitab1
-    PUBLIC _ind_panitab1
-    PUBLIC _sz_panitab1
-    PUBLIC _swat_panitab1
-    PUBLIC _lia_panitab1
-    PUBLIC _robo1_panitab1
-    PUBLIC _robo2_panitab1
-    PUBLIC _lao_panitab1
-    PUBLIC _tusk_panitab1
-    PUBLIC _sg_panitab1
-    PUBLIC _st_panitab1
-    PUBLIC _lk_panitab1
-
     _DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
     PUBLIC _MKSELVIC_START
@@ -70,10 +55,10 @@ _character_sel_anitabs:
     include chars\tusk\pselect\mktuskp.psx
 
 _IMG:
-    include img\mkselvic.img
+    include data\mkselvic.img
 
 _PAL:
-    include pal\mkselvic.pal
+    include data\mkselvic.pal
 
 
 _END:

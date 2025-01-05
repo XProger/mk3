@@ -26,36 +26,6 @@ SKIP_BAKMOD equ 1
 FORCE_EXIT equ -1
 CENTER_X equ -2
 
-    EXTRN _worldtlx:DWORD
-    EXTRN _worldtlx1:DWORD
-    EXTRN _worldtlx2:DWORD
-    EXTRN _worldtlx3:DWORD
-    EXTRN _worldtlx4:DWORD
-    EXTRN _worldtlx5:DWORD
-    EXTRN _worldtlx6:DWORD
-    EXTRN _worldtlx7:DWORD
-    EXTRN _worldtlx8:DWORD
-    EXTRN _worldtly:DWORD
-    EXTRN _worldtly1:DWORD
-    EXTRN _worldtly2:DWORD
-    EXTRN _worldtly3:DWORD
-    EXTRN _worldtly4:DWORD
-    EXTRN _worldtly5:DWORD
-    EXTRN _worldtly6:DWORD
-    EXTRN _worldtly7:DWORD
-    EXTRN _worldtly8:DWORD
-    EXTRN _scrollx:DWORD
-    EXTRN _scrollx1:DWORD
-    EXTRN _scrollx2:DWORD
-    EXTRN _scrollx3:DWORD
-    EXTRN _scrollx4:DWORD
-    EXTRN _scrollx5:DWORD
-    EXTRN _scrollx6:DWORD
-    EXTRN _scrollx7:DWORD
-    EXTRN _scrollx8:DWORD
-
-    EXTRN _skew_7:DWORD
-
 _calla_return   equ 0
 _calla_bell     equ 1
 _bridge_calla   equ 2
@@ -85,6 +55,26 @@ tower_scroll    equ 10
 soul_scroll     equ 11
 temple_scroll   equ 12
 
+_worldtlx       equ 0
+_worldtlx1      equ 1
+_worldtlx2      equ 2
+_worldtlx3      equ 3
+_worldtlx4      equ 4
+_worldtlx5      equ 5
+_worldtlx6      equ 6
+_worldtlx7      equ 7
+_worldtlx8      equ 8
+
+_scrollx        equ 0
+_scrollx1       equ 1
+_scrollx2       equ 2
+_scrollx3       equ 3
+_scrollx4       equ 4
+_scrollx5       equ 5
+_scrollx6       equ 6
+_scrollx7       equ 7
+_scrollx8       equ 8
+
 _dlists_bogus               equ 0
 _dlists_buyin               equ 1
 dlists_bell                 equ 2
@@ -106,4 +96,6 @@ dlists_soul                 equ 17
 _dlists_soul_to_tower       equ 18
 dlists_temple               equ 19
 
-_bakmods        equ 0   ; hardcoded on C side TODO remove
+; both are hardcoded on C side TODO remove from data
+_bakmods        equ 0
+_skew_7         equ 0

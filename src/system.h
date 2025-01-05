@@ -452,7 +452,7 @@ typedef struct c_reg {
 
 
 /* Player Heap Area */
-#define PLAYER_HEAP_SIZE	(494500*2)
+#define PLAYER_HEAP_SIZE	((494500*2)*2) // TODO restore
 
 /*
  *	RAM
@@ -480,8 +480,8 @@ __EXTERN__ uint32 *idcomp_base;
 extern uint8 player_heap[PLAYER_HEAP_SIZE]; // __attribute__ ((aligned(4)));
 extern char *pheap_loadaddr;
 
-#define p1_heap (&player_heap[0])
-#define p2_heap (&player_heap[PLAYER_HEAP_SIZE/2])
+__EXTERN__ uint8 *p1_heap;
+__EXTERN__ uint8 *p2_heap;
 
 typedef struct {
     sint32 img_off;

@@ -210,7 +210,7 @@ void grave_calla(void)
 	do
 	{
 		gso_dmawnz(obj,(ADDRESS)(tombtbl[current_proc->a11-1]),grave_anims,0);
-		obj->oxpos.u.intpos=worldtlx1.u.intpos+tomb_spots[current_proc->a11-1];
+		obj->oxpos.u.intpos=worldtlx[1].u.intpos+tomb_spots[current_proc->a11-1];
 		obj->oypos.u.intpos=ground_y-SCY(0x58)-1;
 		alloc_cache(tombtbl[current_proc->a11-1],&grave_anims,obj);
 

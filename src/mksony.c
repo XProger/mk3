@@ -879,7 +879,6 @@ int DLoadImage(RECT *rect, u_sint32 *p)
 ******************************************************************************/
 void load_perm_art(void)
 {
-#if 0
 	/* load control panel graphics */
 	texture_level_load(LVL_CONTROL,SYNC_LOAD);
 	control_floor_tpage=LoadTPage((uint32*)p2_heap,TEXTURE_MODE,0,CP_TEXT_X,CP_TEXT_Y,256,256);		// 0 trans for score bar
@@ -889,7 +888,7 @@ void load_perm_art(void)
 	texture_level_load(LVL_LOADING,SYNC_LOAD);
 	load_tpage=LoadTPage((uint32*)p2_heap,TEXTURE_MODE,0,LOADING_BASE_X,LOADING_BASE_Y,256,70);		// 0 trans for score bar
 	DrawSync(0);
-#endif
+
 	/* load text graphics */
 	setup_text_fonts();
 

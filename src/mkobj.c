@@ -280,10 +280,10 @@ void zero_long_init(void)
     call_every_tick = NULL;
     dlists = NULL;
 
-	scrolly.pos=scrollx.pos=scrollx1.pos=scrollx2.pos=scrollx3.pos=scrollx4.pos=0;
-	scrollx5.pos=scrollx6.pos=scrollx7.pos=scrollx8.pos=0;
+    scrolly.pos = 0;
+    stop_scrolling();
 
-	worldtly.pos=worldtlx.pos=0;
+	worldtly.pos=worldtlx[0].pos=0;
 
 	skew_dx.pos=0;
 
@@ -814,7 +814,7 @@ void shadow_code(OBJECT *obj,short sadj)
 	if (obj->oflags2 & M_SHADOW)
 	{
 		/* set object position */
-		objpos.u.xpos=obj->oxpos.u.intpos-worldtlx.u.intpos;
+		objpos.u.xpos=obj->oxpos.u.intpos-worldtlx[0].u.intpos;
 		objpos.u.ypos=obj->oypos.u.intpos-worldtly.u.intpos;
 
 		pram_ptr=(P_RAM *)obj->oimg;
@@ -916,7 +916,7 @@ void floor_code_setup(void)
 	soc=(sint32)(*skew_scroll);			// a9
 	skew_oc-=soc;					// a10, scroll offcenter indicator
 
-	skew_calla(soc);				// a11 = skew_dx
+	skew_7(soc);				// a11 = skew_dx
 
 	/* skew_rets */
 	if ((skew_y-worldtly.u.intpos)>240)
@@ -1098,7 +1098,7 @@ uint16 scrtst(OBJECT *obj)
 {
 	short x,y;
 
-	x=obj->oxpos.u.intpos-worldtlx.u.intpos;
+	x=obj->oxpos.u.intpos-worldtlx[0].u.intpos;
 	y=obj->oypos.u.intpos-worldtly.u.intpos;
 
 	if (x>=(sint16)scrnlrx)

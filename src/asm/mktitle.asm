@@ -103,10 +103,10 @@ _raidfly_module:
     DD  0
 
 _IMG:
-    include img\title.img
+    include data\title.img
 
 _PAL:
-    include pal\title.pal
+    include data\title.pal
 
 _END:
 

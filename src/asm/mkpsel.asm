@@ -694,10 +694,10 @@ _emh_images:
     DD _TXT_NOVICE  - _emh_images
 
 _IMG:
-    include img\psel.img
+    include data\psel.img
 
 _PAL:
-    include pal\psel.pal
+    include data\psel.pal
 
 _END:
 

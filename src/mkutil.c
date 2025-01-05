@@ -671,7 +671,7 @@ uint16 is_he_airborn(void)
 ******************************************************************************/
 void get_screen_coordinates(OBJECT *obj,short *x,short *y)
 {
-	*x=obj->oxpos.u.intpos-worldtlx.u.intpos;
+	*x=obj->oxpos.u.intpos-worldtlx[0].u.intpos;
 	*y=obj->oypos.u.intpos-worldtly.u.intpos;
 
 	return;
@@ -692,7 +692,7 @@ void get_screen_coordinates(OBJECT *obj,short *x,short *y)
 ******************************************************************************/
 void world_a5(OBJECT *obj)
 {
-	obj->oxpos.u.intpos+=worldtlx.u.intpos;
+	obj->oxpos.u.intpos+=worldtlx[0].u.intpos;
 	obj->oypos.u.intpos+=worldtly.u.intpos;
 
 	return;
@@ -713,7 +713,7 @@ void world_a5(OBJECT *obj)
 ******************************************************************************/
 void screen_a5(OBJECT *obj)
 {
-	obj->oxpos.u.intpos-=worldtlx.u.intpos;
+	obj->oxpos.u.intpos-=worldtlx[0].u.intpos;
 	obj->oypos.u.intpos-=worldtly.u.intpos;
 
 	return;

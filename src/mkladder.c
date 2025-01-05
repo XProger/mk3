@@ -411,8 +411,8 @@ void mk_ladder(void)
 
 	set_drone_ochar();
 	cd_preload_fade();
-	cd_preload_p1();
-	cd_preload_bkgd();
+	//cd_preload_bkgd();
+	//cd_preload_p1();
 
 	/* set decomp base to decomp area */
 //WIN95: FIX_REMOVED_EXECESS_HEAPS 
