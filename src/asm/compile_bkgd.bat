@@ -1,0 +1,59 @@
+@echo off
+
+set ML_EXE="C:\MASM615\ML.EXE"
+set OBJCOPY_EXE="C:\msys64\mingw64\bin\objcopy.exe"
+set DUMPBIN_EXE="C:\Program Files (x86)\Microsoft Visual Studio\VC98\Bin\DUMPBIN.EXE"
+
+rmdir /S /Q %OBJ_DIR% 2>NUL
+mkdir %OBJ_DIR% 2>NUL
+
+::for /d /r %%a in (*) do (
+::    for %%i in (%%a\*.asm) do (
+::		cd %%~nxa
+::		call :char %%~nxa %%~ni
+::		cd ..
+::    )
+::)
+
+call :conv attract\title ATTRACT MKTITLE
+call :conv attract\option ATTRACT MKOPTION
+call :conv attract\psel ATTRACT MKPSEL
+call :conv attract\selvic ATTRACT MKSELVIC
+
+:: input_dir output_dir filename
+call :conv BKGD\BELL BKGDS BKGDBELL
+
+rm temp_split.txt 2>NUL
+rm temp.txt 2>NUL
+
+EXIT /B
+
+:conv
+	SETLOCAL
+	pushd .
+	cd %~1
+	%ML_EXE% /I..\..\ /I..\ /c /coff /nologo %~3.asm
+	popd
+	%OBJCOPY_EXE% -O binary %~1\%~3.obj ..\..\bin\%~2\%~3.OVL
+	%DUMPBIN_EXE% /SYMBOLS /NOLOGO "%~1\%~3.obj" | findstr "External" > temp.txt
+
+	rm %~1\%~3.obj 2>NUL
+	rm temp_split.txt 2>NUL
+
+	for /f "tokens=1-6 delims=| " %%a in (temp.txt) do (
+		echo %%b %%f >> temp_split.txt
+	)	
+	
+	sort temp_split.txt > temp.txt
+	
+	for /f "tokens=1-2 delims=| " %%a in (temp.txt) do (
+		echo #define %%b		player_heap[0x%%a]
+	)
+
+	rm temp_split.txt 2>NUL
+	rm temp.txt 2>NUL
+
+	echo:
+	
+	ENDLOCAL
+EXIT /B 0

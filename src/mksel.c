@@ -172,7 +172,7 @@ void player_select(void)
 	init_background_module(&psel_module);
 
 	multi_plane();
-	alloc_vram_perm_bg_list((ADDRESS *)psel_vram_list,&psel_anims);		// load in perms frames
+	alloc_vram_perm_bg_list((ADDRESS*)&psel_vram_list,&psel_anims);		// load in perms frames
 
 	/* load sound stuff */
 	sound_module_load(SMOD_SELECT);
@@ -203,7 +203,7 @@ void player_select(void)
         if ((mptr->m_char == FT_SMOKE) && (f_smoke == 0))
         {
             mug = &mug_box;
-            img = (ADDRESS)BOX_01;
+            img = (ADDRESS)&BOX_01;
         }
         else
         {
@@ -273,9 +273,9 @@ void player_select(void)
 
 	if (f_smoke==0)						// smoke inactive, tease
 	{
-		gso_dmawnz(obj,(ADDRESS)BOX_01,&psel_anims,0);
+		gso_dmawnz(obj,(ADDRESS)&BOX_01,&psel_anims,0);
 		set_xy_coordinates(obj,MUG1_X+(X_SPACE*2),MUG1_Y+(Y_SPACE*1));
-		alloc_cache(BOX_01,&psel_anims,obj);
+		alloc_cache(&BOX_01,&psel_anims,obj);
 		insert_object(obj,&objlst);
 		obj->ozval=FRONT_Z+1;
 		CREATE(PID_FX,box_flip_proc);
@@ -474,7 +474,7 @@ void box_flip_proc(void)
 		process_suicide();
 
 	process_sleep(0x80);
-	current_proc->pa9=(ADDRESS*)a_box_flip;
+	current_proc->pa9=(ADDRESS*)&a_box_flip;
 	framew(6);
 	process_sleep(0x50);
 	framew(6);
@@ -656,10 +656,10 @@ void curs3(uint16 mug_index)
 
 	/* curs4 */
 	if (current_proc->pdata.p_store4==OID_CURSOR1)		// sony fix to deal with differnt method of flashing
-		obj=get_single_obj((uint32)SCURSOR,&psel_anims,bpal_flash1_P,1);
-	else obj=get_single_obj((uint32)SCURSOR,&psel_anims,bpal_flash2_P,1);
+		obj=get_single_obj((uint32)&SCURSOR,&psel_anims,bpal_flash1_P,1);
+	else obj=get_single_obj((uint32)&SCURSOR,&psel_anims,bpal_flash2_P,1);
 
-	alloc_cache(SCURSOR,&psel_anims,obj);
+	alloc_cache(&SCURSOR,&psel_anims,obj);
 
 	obj->oid=current_proc->pdata.p_store4;			// set oid of cur
 	((OBJECT *)current_proc->pa9)->oslink=(PROCESS*)obj;		// link cursor
@@ -1587,14 +1587,14 @@ void position_badge(void)
 	/* mint3 */
 	if (winner_status==1)
 	{
-		gso_dmawnz_ns_coor(obj,(ADDRESS)MKCOIN_01,&psel_anims,0,SCX(0x000d),(0x0010)+3);
+		gso_dmawnz_ns_coor(obj,(ADDRESS)&MKCOIN_01,&psel_anims,0,SCX(0x000d),(0x0010)+3);
 	}
 	else
 	{
-		gso_dmawnz_ns_coor(obj,(ADDRESS)MKCOIN_01,&psel_anims,0,SCX(0x0153),(0x0010)+3);
+		gso_dmawnz_ns_coor(obj,(ADDRESS)&MKCOIN_01,&psel_anims,0,SCX(0x0153),(0x0010)+3);
 	}
 
-	alloc_cache(MKCOIN_01,&psel_anims,obj);
+	alloc_cache(&MKCOIN_01,&psel_anims,obj);
 	insert_object(obj,&objlst);
 	CREATE(PID_BANI,badge_spinner);
 
@@ -1642,7 +1642,7 @@ void position_badge(void)
 ******************************************************************************/
 void badge_spinner(void)
 {
-	current_proc->pa9=(ADDRESS*)a_badge_spin;
+	current_proc->pa9=(ADDRESS*)&a_badge_spin;
 	framew(5);
 
 	wait_forever();

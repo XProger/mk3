@@ -129,90 +129,6 @@ void save_overlay(const char *name, sint32 start[], sint32 end[])
     fclose(f);
 }
 
-#ifdef USE_OVERLAYS
-void init_overlays(void) {}
-#else
-void init_overlays(void)
-{
-#if 1
-    extern sint32 MKTITLE_START[];
-    extern sint32 MKTITLE_END[];
-
-    Log("");
-    Log("#define title_module     player_heap[%d]", (ADDRESS)title_module   - (ADDRESS)MKTITLE_START);
-    Log("#define raidfly_module   player_heap[%d]", (ADDRESS)raidfly_module - (ADDRESS)MKTITLE_START);
-    save_overlay("ATTRACT\\MKTITLE.OVL", MKTITLE_START, MKTITLE_END);
-#endif
-
-#if 1
-    extern sint32 MKOPTION_START[];
-    extern sint32 MKOPTION_END[];
-
-    Log("");
-    Log("#define FRAME01          player_heap[%d]", (ADDRESS)FRAME01        - (ADDRESS)MKOPTION_START);
-    Log("#define POLE01           player_heap[%d]", (ADDRESS)POLE01         - (ADDRESS)MKOPTION_START);
-    Log("#define options_module   player_heap[%d]", (ADDRESS)options_module - (ADDRESS)MKOPTION_START);
-    Log("#define optcoin_module   player_heap[%d]", (ADDRESS)optcoin_module - (ADDRESS)MKOPTION_START);
-    Log("#define options_anims    player_heap[%d]", (ADDRESS)options_anims  - (ADDRESS)MKOPTION_START);
-    Log("#define a_opt_dragon     player_heap[%d]", (ADDRESS)a_opt_dragon   - (ADDRESS)MKOPTION_START);
-    Log("#define a_logo           player_heap[%d]", (ADDRESS)a_logo         - (ADDRESS)MKOPTION_START);
-    Log("#define a_credit         player_heap[%d]", (ADDRESS)a_credit       - (ADDRESS)MKOPTION_START);
-    Log("#define optextbg_PAL     player_heap[%d]", (ADDRESS)optextbg_PAL   - (ADDRESS)MKOPTION_START);
-
-    save_overlay("ATTRACT\\MKOPTION.OVL", MKOPTION_START, MKOPTION_END);
-#endif
-
-
-#if 1 // mkpsel
-    extern sint32 MKPSEL_START[];
-    extern sint32 MKPSEL_END[];
-
-    Log("");
-    Log("#define psel_module            player_heap[%d]", (ADDRESS)psel_module            - (ADDRESS)MKPSEL_START);
-    Log("#define psel_vram_list         player_heap[%d]", (ADDRESS)psel_vram_list         - (ADDRESS)MKPSEL_START);
-    Log("#define ladder_module          player_heap[%d]", (ADDRESS)ladder_module          - (ADDRESS)MKPSEL_START);
-    Log("#define ladder_vram_list       player_heap[%d]", (ADDRESS)ladder_vram_list       - (ADDRESS)MKPSEL_START);
-    Log("#define psel_anims             player_heap[%d]", (ADDRESS)psel_anims             - (ADDRESS)MKPSEL_START);
-    Log("#define a_box_flip             player_heap[%d]", (ADDRESS)a_box_flip             - (ADDRESS)MKPSEL_START);
-    Log("#define a_badge_spin           player_heap[%d]", (ADDRESS)a_badge_spin           - (ADDRESS)MKPSEL_START);
-    Log("#define MKCOIN_01              player_heap[%d]", (ADDRESS)MKCOIN_01              - (ADDRESS)MKPSEL_START);
-    Log("#define BOX_01                 player_heap[%d]", (ADDRESS)BOX_01                 - (ADDRESS)MKPSEL_START);
-    Log("#define SCURSOR                player_heap[%d]", (ADDRESS)SCURSOR                - (ADDRESS)MKPSEL_START);
-    Log("#define MKBRICK                player_heap[%d]", (ADDRESS)MKBRICK                - (ADDRESS)MKPSEL_START);
-    Log("#define MKBRICK2               player_heap[%d]", (ADDRESS)MKBRICK2               - (ADDRESS)MKPSEL_START);
-    Log("#define UPEVILA                player_heap[%d]", (ADDRESS)UPEVILA                - (ADDRESS)MKPSEL_START);
-    Log("#define UPEVILB                player_heap[%d]", (ADDRESS)UPEVILB                - (ADDRESS)MKPSEL_START);
-    Log("#define ochar_order_mugs       player_heap[%d]", (ADDRESS)ochar_order_mugs       - (ADDRESS)MKPSEL_START);
-    Log("#define ochar_picked_palettes  player_heap[%d]", (ADDRESS)ochar_picked_palettes  - (ADDRESS)MKPSEL_START);
-    Log("#define emh_images             player_heap[%d]", (ADDRESS)emh_images             - (ADDRESS)MKPSEL_START);
-
-    save_overlay("ATTRACT\\MKPSEL.OVL", MKPSEL_START, MKPSEL_END);
-#endif
-
-#if 1 // mkselvic
-    extern sint32 MKSELVIC_START[];
-    extern sint32 MKSELVIC_END[];
-
-    Log("");
-    Log("#define character_sel_anitabs  player_heap[%d]", (ADDRESS)character_sel_anitabs - (ADDRESS)MKSELVIC_START);
-
-    save_overlay("ATTRACT\\MKSELVIC.OVL", MKSELVIC_START, MKSELVIC_END);
-#endif
-
-#if 1 // mkbell
-    extern sint32 MKBELL_START[];
-    extern sint32 MKBELL_END[];
-
-    Log("");
-    Log("#define bell_module       player_heap[%d]", (ADDRESS)bell_module      - (ADDRESS)MKBELL_START);
-    Log("#define bell2_module      player_heap[%d]", (ADDRESS)bell2_module     - (ADDRESS)MKBELL_START);
-    Log("#define bell_anims        player_heap[%d]", (ADDRESS)bell_anims       - (ADDRESS)MKBELL_START);
-    Log("#define bell_vram_list    player_heap[%d]", (ADDRESS)bell_vram_list   - (ADDRESS)MKBELL_START);
-    save_overlay("BKGDS\\BKGDBELL.OVL", MKBELL_START, MKBELL_END);
-#endif
-}
-#endif
-
 /******************************************************************************
  Function: void main(void)
 
@@ -238,8 +154,6 @@ int main(void)
 
     p1_heap = &player_heap[0];
     p2_heap = &player_heap[PLAYER_HEAP_SIZE / 2];
-
-    init_overlays();
 
 	//WIN95 Allocate heaps
 	#ifdef FORCE_ALLOCATES

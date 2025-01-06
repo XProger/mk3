@@ -9,15 +9,9 @@
 ; Mortal Kombat III title Module
 ;******************************************************************************/
 
-    include mkchar.i
-    include mkbkgd.i
+    include overlay.i
 
-    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
-
-    PUBLIC _MKTITLE_START
-    PUBLIC _MKTITLE_END
-_MKTITLE_START:
-_START:
+BEGIN_BKGD
 
 ;*********************************
 ;**  MODULE DATA  MK3 LOGO      **
@@ -103,10 +97,10 @@ _raidfly_module:
     DD  0
 
 _IMG:
-    include data\title.img
+    include title.img
 
 _PAL:
-    include data\title.pal
+    include title.pal
 
 _END:
 

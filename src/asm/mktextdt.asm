@@ -13,7 +13,12 @@
 	include mkchar.i
 	include mkbkgd.i
 
-
+	EXTRN	_bpal_black_P:DWORD
+	EXTRN	_bpal_white_P:DWORD
+	EXTRN	_bpal_flash1_P:DWORD
+	EXTRN	_bpal_flash2_P:DWORD
+	EXTRN	_bpal_flash3_P:DWORD
+	EXTRN	_WHITE_p:DWORD
 
 	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 ;

@@ -10,14 +10,9 @@
 ; Mortal Kombat III Select Screen Stances & Victories Animation Tables
 ;******************************************************************************/
 
-    include mkchar.i
+    include overlay.i
 
-    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
-
-    PUBLIC _MKSELVIC_START
-    PUBLIC _MKSELVIC_END
-_MKSELVIC_START:
-_START:
+BEGIN_BKGD
 
     ALIGN 4
     PUBLIC _character_sel_anitabs
@@ -46,7 +41,7 @@ _character_sel_anitabs:
     include chars\lkang\pselect\mklkp.psx
     include chars\shang\pselect\mkstp.psx
     include chars\indian\pselect\mkindp.psx
-    include chars\femgoro\pselect\mksgp.psx
+    include chars\sheeva\pselect\mksgp.psx
     include chars\robo1\pselect\mkrobo1p.psx
     include chars\robo2\pselect\mkrobo2p.psx
     include chars\lao\pselect\mklaop.psx
@@ -55,22 +50,9 @@ _character_sel_anitabs:
     include chars\tusk\pselect\mktuskp.psx
 
 _IMG:
-    include data\mkselvic.img
+    include selvic.img
 
 _PAL:
-    include data\mkselvic.pal
+    include selvic.pal
 
-
-_END:
-
-    ALIGN 4
-; OVL_HEADER
-    DD _IMG - _START
-    DD _PAL - _START
-    DD _END - _START
-
-_MKSELVIC_END:
-
-    _DATA ENDS
-    end
-
+END_BKGD

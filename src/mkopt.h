@@ -211,8 +211,8 @@ typedef struct optmap
 } OPTMAP;
 
 /* color scheme */
-#define OPT_NORMAL_COLOR  optextbg_PAL
-#define OPT_HILITE_COLOR	YELLOW_p
+#define OPT_NORMAL_COLOR    ((uint16*)&optextbg_PAL)
+#define OPT_HILITE_COLOR    YELLOW_p
 
 /* active process for test */
 #define OPT_ACTIVE_NONE			0x00

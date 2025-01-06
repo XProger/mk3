@@ -10,15 +10,9 @@
 ; Mortal Kombat III Bell Module
 ;*******************************************************************************/
 
-    include mkchar.i
-    include mkbkgd.i
+    include overlay.i
 
-    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
-
-    PUBLIC _MKBELL_START
-    PUBLIC _MKBELL_END
-_MKBELL_START:
-_START:
+BEGIN_BKGD
 
 ;*********************************
 ;**  MODULE DATA                **
@@ -423,23 +417,12 @@ _EJBSPIKE_TPG:
 ;**  FLOOR DATA                 **
 ;*********************************
 FL_BELL:
-    include data\bell.flr
+    include bell.flr
 
 _PAL:
-    include data\bell.pal
+    include bell.pal
 
 _IMG:
-    include data\bell.img
+    include bell.img
 
-_END:
-
-    ALIGN 4
-; OVL_HEADER
-    DD _IMG - _START
-    DD _PAL - _START
-    DD _END - _START
-
-_MKBELL_END:
-
-    _DATA ENDS
-    end
+END_BKGD

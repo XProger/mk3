@@ -8,7 +8,7 @@
     include chars\lkang\pselect\mklkp.psi
     include chars\shang\pselect\mkstp.psi
     include chars\indian\pselect\mkindp.psi
-    include chars\femgoro\pselect\mksgp.psi
+    include chars\sheeva\pselect\mksgp.psi
     include chars\robo1\pselect\mkrobo1p.psi
     include chars\robo2\pselect\mkrobo2p.psi
     include chars\lao\pselect\mklaop.psi

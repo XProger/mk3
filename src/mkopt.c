@@ -222,8 +222,8 @@ current_proc->pdata.p_store1 = OPT_CREDIT;
 		pcube->a11=0;						// cube not spinning
 
 		/* setup and create spinning dragon */
-		gso_dmawnz_ns(obj,(ADDRESS)POLE01,&options_anims,PFLAG_CLEAR);
-		alloc_cache((ADDRESS)POLE01,&options_anims,obj);
+		gso_dmawnz_ns(obj,(ADDRESS)&POLE01,&options_anims,PFLAG_CLEAR);
+		alloc_cache((ADDRESS)&POLE01,&options_anims,obj);
 		insert_object(obj,&objlst);
 		obj->ozval=2;
 		obj->oxpos.u.intpos=OPT_DRAGON_X;
@@ -380,7 +380,7 @@ void opt_dragon(void)
 {
 	OBJECT *obj=current_proc->pa8;
 
-	current_proc->pa9=(ADDRESS*)a_opt_dragon;
+	current_proc->pa9=(ADDRESS*)&a_opt_dragon;
 	init_anirate(DRAGON_SPIN_SLOW);								  
 
 	while (1)
@@ -389,7 +389,7 @@ void opt_dragon(void)
 		{
 			case DRAGON_SPIN:
 				if (GET_LONG(current_proc->pa9)==ANI_END)
-					current_proc->pa9=(ADDRESS*)a_opt_dragon;				// at end restart
+					current_proc->pa9=(ADDRESS*)&a_opt_dragon;				// at end restart
 				next_anirate();
 				process_sleep(1);
 				break;
@@ -404,14 +404,14 @@ void opt_dragon(void)
 
 				/* spin one more time */
 				tsound(0x5f);
-				current_proc->pa9=(ADDRESS*)a_opt_dragon;
+				current_proc->pa9=(ADDRESS*)&a_opt_dragon;
 				while (GET_LONG(current_proc->pa9)!=ANI_END)
 				{
 					next_anirate();							// spin until revolved around completely
 					process_sleep(1);
 				}
 
-				current_proc->pa9=(ADDRESS*)a_opt_dragon;
+				current_proc->pa9=(ADDRESS*)&a_opt_dragon;
 				frame_a9(obj);				// show first frame
 				current_proc->a10=DRAGON_STOP;			// all done wait forever
 			case DRAGON_STOP:
@@ -440,8 +440,8 @@ void opt_logo(void)
 
 	current_proc->pdata.p_store1=current_proc->a10;			// get current face
 
-	gso_dmawnz_ns(obj,(ADDRESS)FRAME01,&options_anims,PFLAG_CLEAR);
-	alloc_cache((ADDRESS)FRAME01,&options_anims,obj);
+	gso_dmawnz_ns(obj,(ADDRESS)&FRAME01,&options_anims,PFLAG_CLEAR);
+	alloc_cache((ADDRESS)&FRAME01,&options_anims,obj);
 	insert_object(obj,&objlst);
 	obj->ozval=0;
 	obj->oxpos.u.intpos=OPT_CUBE_X;			// start at left edge
@@ -458,7 +458,7 @@ void opt_logo(void)
 
 			if ( current_proc->a10==OPT_CREDIT || current_proc->pdata.p_store1==OPT_CREDIT)
 			{
-				current_proc->pa9=(ADDRESS*)a_credit;
+				current_proc->pa9=(ADDRESS*)&a_credit;
 
 				if ( current_proc->pdata.p_store1==OPT_CREDIT)
 					find_part2();
@@ -471,14 +471,14 @@ void opt_logo(void)
 				if (((current_proc->pdata.p_store1+1) & 3)==current_proc->a10)
 				{
 					/* spin right */
-					current_proc->pa9=(ADDRESS*)a_logo;
+					current_proc->pa9=(ADDRESS*)&a_logo;
 					find_part_a14(current_proc->pdata.p_store1+1);			// set at current
 					framew(CUBE_SPIN);
 				}
 				else
 				{
 					/* spin left */
-					current_proc->pa9=(ADDRESS*)a_logo;
+					current_proc->pa9=(ADDRESS*)&a_logo;
 					find_part_a14(current_proc->a10+1+4);			// set at current
 					framew(CUBE_SPIN);
 				}

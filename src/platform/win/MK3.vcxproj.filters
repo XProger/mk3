@@ -230,28 +230,10 @@
     <MASM Include="..\..\asm\mkverse.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mktitle.asm">
-      <Filter>asm\overlay</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mkpsel.asm">
-      <Filter>asm\overlay</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mkselvic.asm">
-      <Filter>asm\overlay</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mkoption.asm">
-      <Filter>asm\overlay</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mkbell.asm">
-      <Filter>asm\overlay</Filter>
-    </MASM>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="asm">
       <UniqueIdentifier>{223cd1b0-d4ef-4888-b34e-9f0664195f36}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="asm\overlay">
-      <UniqueIdentifier>{b7d10a54-a1af-456b-8b3e-798c9ea16252}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

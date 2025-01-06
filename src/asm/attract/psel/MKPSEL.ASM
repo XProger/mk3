@@ -10,15 +10,9 @@
 ; Mortal Kombat III Mortal Kombat Player Select
 ;******************************************************************************/
 
-    include mkchar.i
-    include mkbkgd.i
+    include overlay.i
 
-    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
-
-    PUBLIC _MKPSEL_START
-    PUBLIC _MKPSEL_END
-_MKPSEL_START:
-_START:
+BEGIN_BKGD
 
 ;*********************************
 ;**  MODULE DATA                **
@@ -694,20 +688,9 @@ _emh_images:
     DD _TXT_NOVICE  - _emh_images
 
 _IMG:
-    include data\psel.img
+    include psel.img
 
 _PAL:
-    include data\psel.pal
+    include psel.pal
 
-_END:
-
-    ALIGN 4
-; OVL_HEADER
-    DD _IMG - _START
-    DD _PAL - _START
-    DD _END - _START
-
-_MKPSEL_END:
-
-    _DATA ENDS
-    end
+END_BKGD

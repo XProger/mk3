@@ -33,7 +33,7 @@ extern int f_block_flip;
 #include "mktext.h"
 
 /* local externs */
-#define emh_images_abs(x) ((OIMGTBL*)((ADDRESS)emh_images + emh_images[(x)]))
+#define emh_images_abs(x) ((OIMGTBL*)((ADDRESS)&emh_images + ((sint32*)&emh_images)[(x)]))
 #define TXT_NOVICE emh_images_abs(2)
 
 /*******************************************************************************
@@ -360,7 +360,7 @@ void mk_ladder(void)
 	f_doscore=0;
 
 	do_background(BKGD_LADDER_MOD);
-	alloc_vram_perm_bg_list((ADDRESS *)ladder_vram_list,&psel_anims);		// load in perms frames
+	alloc_vram_perm_bg_list((ADDRESS *)&ladder_vram_list,&psel_anims);		// load in perms frames
 
 	/* load sound stuff */
 	sound_module_load(SMOD_LADDER);
@@ -560,12 +560,8 @@ void setup_distant_ladder(void)
 
 	call_every_tick=ladder_irq;
 
-#ifdef OLD_LADDER
-	gso_dmawnz_ns_coor(obj,(ADDRESS)LMKCOIN_01,psel_anims,0,SCX(0xb3+0x68)+1,SCY(0xd0)+16);	// start at novice
-	alloc_cache(LMKCOIN_01,&psel_anims,obj);
-#endif
-	gso_dmawnz_ns_coor(obj,(ADDRESS)MKCOIN_01,&psel_anims,0,SCX(0xb3+0x68)+1,SCY(0xd0)+16);	// start at novice
-	alloc_cache(MKCOIN_01,&psel_anims,obj);
+	gso_dmawnz_ns_coor(obj,(ADDRESS)&MKCOIN_01,&psel_anims,0,SCX(0xb3+0x68)+1,SCY(0xd0)+16);	// start at novice
+	alloc_cache(&MKCOIN_01,&psel_anims,obj);
 	insert_object(obj,&objlst2);
     oa9 = current_proc->pa8;
     current_proc->pa9 = (ADDRESS*)oa9;
@@ -809,7 +805,7 @@ void spin_the_mk_badge(void)
 	ta9 = (OBJECT*)current_proc->pa9;			// save diff text
 
 	dallprc(PID_BANI);					// stop badge rotator dude
-	current_proc->pa9=(ADDRESS*)a_badge_spin;
+	current_proc->pa9=(ADDRESS*)&a_badge_spin;
 	current_proc->a10=0x40;
 
 	/* lad9a */
@@ -1052,8 +1048,8 @@ void create_base_object(void)
 	while(obj!=NULL);
 
 
-	gso_dmawnz_ns(obj,(ADDRESS)MKBRICK2,&psel_anims,0);
-	alloc_cache(MKBRICK2,&psel_anims,obj);
+	gso_dmawnz_ns(obj,(ADDRESS)&MKBRICK2,&psel_anims,0);
+	alloc_cache(&MKBRICK2,&psel_anims,obj);
 	obj->oyvel.pos=-PANDOWN;
 	obj->oxpos.u.intpos=((OBJECT *)current_proc->a10)->oxpos.u.intpos;
 	obj->oypos.u.intpos=((OBJECT *)current_proc->a10)->oypos.u.intpos+((OBJECT *)current_proc->a10)->osize.u.ypos;	// pos under last
@@ -1062,8 +1058,8 @@ void create_base_object(void)
 	current_proc->a10 = (ADDRESS)obj;			// new last obj
 
 	/* create mountain objects */
-	base_offset_obj((ADDRESS)UPEVILA,-SCX(0x75),SCY(0x10));
-	base_offset_obj((ADDRESS)UPEVILB,SCX(0x6c)+4,SCY(0x10)+4);
+	base_offset_obj((ADDRESS)&UPEVILA,-SCX(0x75),SCY(0x10));
+	base_offset_obj((ADDRESS)&UPEVILB,SCX(0x6c)+4,SCY(0x10)+4);
 
 	return;
 }
@@ -1313,8 +1309,8 @@ void get_a_brick(uint16 pa7,OBJECT **olist)
 	OBJECT *obj;
 	OBJECT *obj1;
 
-	gso_dmawnz_ns(obj,(ADDRESS)MKBRICK,&psel_anims,0);
-	alloc_cache(MKBRICK,&psel_anims,obj);
+	gso_dmawnz_ns(obj,(ADDRESS)&MKBRICK,&psel_anims,0);
+	alloc_cache(&MKBRICK,&psel_anims,obj);
 	obj->oyvel.pos=-PANDOWN;
 
 	gso_dmawnz_ns(obj1,OCHAR_ORDER_MUG(pa7),&psel_anims,0);

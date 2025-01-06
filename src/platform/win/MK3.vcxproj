@@ -142,10 +142,6 @@
   </ItemGroup>
   <ItemGroup>
     <MASM Include="..\..\asm\context.asm" />
-    <MASM Include="..\..\asm\mkbell.asm">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-    </MASM>
     <MASM Include="..\..\asm\mkbiodt.asm" />
     <MASM Include="..\..\asm\mkbloodt.asm" />
     <MASM Include="..\..\asm\mkbrig.asm" />
@@ -164,20 +160,11 @@
     <MASM Include="..\..\asm\mkmarkdt.asm" />
     <MASM Include="..\..\asm\mkmock.asm" />
     <MASM Include="..\..\asm\mknames.asm" />
-    <MASM Include="..\..\asm\mkoption.asm">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-    </MASM>
     <MASM Include="..\..\asm\mkpalrgb.asm" />
     <MASM Include="..\..\asm\mkpit.asm" />
     <MASM Include="..\..\asm\mkportal.asm" />
-    <MASM Include="..\..\asm\mkpsel.asm">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-    </MASM>
     <MASM Include="..\..\asm\mksbst.asm" />
     <MASM Include="..\..\asm\mkscombo.asm" />
-    <MASM Include="..\..\asm\mkselvic.asm">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-    </MASM>
     <MASM Include="..\..\asm\mkskend.asm" />
     <MASM Include="..\..\asm\mksoul.asm" />
     <MASM Include="..\..\asm\mkstk.asm" />
@@ -186,9 +173,6 @@
     <MASM Include="..\..\asm\mkszstry.asm" />
     <MASM Include="..\..\asm\mktemp.asm" />
     <MASM Include="..\..\asm\mktextdt.asm" />
-    <MASM Include="..\..\asm\mktitle.asm">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-    </MASM>
     <MASM Include="..\..\asm\mkverse.asm" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

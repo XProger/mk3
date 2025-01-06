@@ -35,7 +35,7 @@
 #define BELLHOLE1B  2
 #define EJBSPIKE    3
 
-#define BELL_VRAM_LIST(index) (void*)((ADDRESS)bell_vram_list + (ADDRESS)(bell_vram_list[(index)]))
+#define BELL_VRAM_LIST(index) (void*)((ADDRESS*)&bell_vram_list + (ADDRESS)(((sint32*)&bell_vram_list)[(index)]))
 
 
 /* Prototypes */
@@ -60,7 +60,7 @@ void calla_bell(void);
 ******************************************************************************/
 void calla_bell(void)
 {
-	alloc_vram_perm_bg_list((ADDRESS *)bell_vram_list,&bell_anims);
+	alloc_vram_perm_bg_list((ADDRESS*)&bell_vram_list,&bell_anims);
 	return;
 }
 

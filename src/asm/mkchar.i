@@ -119,22 +119,3 @@ robo_laugh_sound equ 29
 sk_ray1 equ 30
 sk_ray2 equ 31
 sk_ray3 equ 32
-
-;ifndef OVERLAY_SYMBOLS
-
-;PERM PALETTE
-	EXTRN	_SCORE_P:DWORD
-	EXTRN	_bpal_black_P:DWORD
-;	EXTRN	_bpal_red_P:DWORD
-;	EXTRN	_bpal_blue_P:DWORD
-	EXTRN	_bpal_white_P:DWORD
-	EXTRN	_bpal_flash1_P:DWORD
-	EXTRN	_bpal_flash2_P:DWORD
-	EXTRN	_bpal_flash3_P:DWORD
-
-	EXTRN	_WHITE_p:DWORD
-;	EXTRN	_RED_p:DWORD
-	EXTRN	_BLACK_p:DWORD
-
-
-;endif ; OVERLAY_SYMBOLS

@@ -406,47 +406,47 @@ extern void *dlists_end2[];
 
 #ifdef USE_OVERLAYS // use overlays
 // mktitle
-#define title_module            player_heap[64]
-#define raidfly_module          player_heap[200]
+#define title_module            player_heap[0x00000040]
+#define raidfly_module          player_heap[0x000000C8]
 
 // mkoption
-#define options_module          player_heap[144]
-#define optcoin_module          player_heap[548]
-#define FRAME01                 &player_heap[1260]
-#define POLE01                  &player_heap[1516]
-#define options_anims           player_heap[592]
-#define a_opt_dragon            &player_heap[592]
-#define a_logo                  &player_heap[788]
-#define a_credit                &player_heap[1140]
-#define optextbg_PAL            ((uint16*)&player_heap[239740])
+#define options_module          player_heap[0x00000090]
+#define optcoin_module          player_heap[0x00000224]
+#define a_opt_dragon            player_heap[0x00000250]
+#define options_anims           player_heap[0x00000250]
+#define a_logo                  player_heap[0x00000314]
+#define a_credit                player_heap[0x00000474]
+#define FRAME01                 player_heap[0x000004EC]
+#define POLE01                  player_heap[0x000005EC]
+#define optextbg_PAL            player_heap[0x00057584]
 
 // mkpsel
-#define psel_module             player_heap[480]
-#define psel_vram_list          ((ADDRESS*)&player_heap[524])
-#define ladder_module           player_heap[952]
-#define ladder_vram_list        &player_heap[1020]
-#define psel_anims              player_heap[1156]
-#define a_box_flip              &player_heap[1156]
-#define a_badge_spin            &player_heap[1232]
-#define MKCOIN_01               &player_heap[1276]
-#define BOX_01                  &player_heap[1892]
-#define SCURSOR                 &player_heap[2076]
-#define MKBRICK                 &player_heap[2096]
-#define MKBRICK2                &player_heap[2120]
-#define UPEVILA                 &player_heap[2144]
-#define UPEVILB                 &player_heap[2168]
-#define ochar_order_mugs        ((sint32*)&player_heap[2264])
-#define ochar_picked_palettes   ((sint32*)&player_heap[2332])
-#define emh_images              ((sint32*)&player_heap[2400])
+#define psel_module             player_heap[0x000001E0]
+#define psel_vram_list          player_heap[0x0000020C]
+#define ladder_module           player_heap[0x000003B8]
+#define ladder_vram_list        player_heap[0x000003FC]
+#define a_box_flip              player_heap[0x00000484]
+#define psel_anims              player_heap[0x00000484]
+#define a_badge_spin            player_heap[0x000004D0]
+#define MKCOIN_01               player_heap[0x000004FC]
+#define BOX_01                  player_heap[0x00000764]
+#define SCURSOR                 player_heap[0x0000081C]
+#define MKBRICK                 player_heap[0x00000830]
+#define MKBRICK2                player_heap[0x00000848]
+#define UPEVILA                 player_heap[0x00000860]
+#define UPEVILB                 player_heap[0x00000878]
+#define ochar_order_mugs        player_heap[0x000008D8]
+#define ochar_picked_palettes   player_heap[0x0000091C]
+#define emh_images              player_heap[0x00000960]
 
 // mkselvic
 #define character_sel_anitabs   ((sint32*)ovl_start)
 
 // mkbell
-#define bell_module             player_heap[1624]
-#define bell2_module            player_heap[2304]
-#define bell_anims              player_heap[2388]
-#define bell_vram_list          ((ADDRESS*)&player_heap[1792])
+#define bell_module             player_heap[0x00000658]
+#define bell_vram_list          player_heap[0x00000700]
+#define bell2_module            player_heap[0x00000900]
+#define bell_anims              player_heap[0x00000954]
 
 extern	sint32 roof_module[];
 extern	sint32 subway_module[];
@@ -522,26 +522,26 @@ extern void *a_logo[];
 extern void *a_credit[];
 extern uint16 optextbg_PAL[];
 
-extern ADDRESS *psel_vram_list[];
-extern ADDRESS *ladder_vram_list[];
-extern void *psel_anims[];
-extern void *a_box_flip[];
-extern void *a_badge_spin[];
-extern void *MKCOIN_01[];
-extern void *BOX_01[];
-extern void *SCURSOR[];
-extern void *MKBRICK[];
-extern void *MKBRICK2[];
-extern void *UPEVILA[];
-extern void *UPEVILB[];
-extern ADDRESS ochar_order_mugs[];
-extern ADDRESS ochar_picked_palettes[];
-extern ADDRESS emh_images[];
+extern sint32 psel_vram_list[];
+extern sint32 ladder_vram_list[];
+extern sint32 psel_anims[];
+extern sint32 a_box_flip[];
+extern sint32 a_badge_spin[];
+extern sint32 MKCOIN_01[];
+extern sint32 BOX_01[];
+extern sint32 SCURSOR[];
+extern sint32 MKBRICK[];
+extern sint32 MKBRICK2[];
+extern sint32 UPEVILA[];
+extern sint32 UPEVILB[];
+extern sint32 ochar_order_mugs[];
+extern sint32 ochar_picked_palettes[];
+extern sint32 emh_images[];
 
 extern sint32 *character_sel_anitabs[];
 
-extern void* bell_anims[];
-extern ADDRESS *bell_vram_list[];
+extern sint32 bell_anims[];
+extern sint32 bell_vram_list[];
 
 extern	sint32 roof_module[];
 extern	sint32 subway_module[];

@@ -10,18 +10,12 @@
 ; Mortal Kombat III option Animation Tables
 ;******************************************************************************/
 
-    include mkchar.i
-    include mkbkgd.i
+    include overlay.i
+
+BEGIN_BKGD
 
     PUBLIC _FRAME01
     PUBLIC _POLE01
-
-    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
-
-    PUBLIC _MKOPTION_START
-    PUBLIC _MKOPTION_END
-_MKOPTION_START:
-_START:
 
 ;*********************************
 ;**  MODULE DATA                **
@@ -493,20 +487,9 @@ POLE24:
     DD POLE24P-_options_anims
 
 _IMG:
-    include data\option.img
+    include option.img
 
 _PAL:
-    include data\option.pal
+    include option.pal
 
-_END:
-
-    ALIGN 4
-; OVL_HEADER
-    DD _IMG - _START
-    DD _PAL - _START
-    DD _END - _START
-
-_MKOPTION_END:
-
-    _DATA ENDS
-    end
+END_BKGD
