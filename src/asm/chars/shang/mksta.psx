@@ -147,7 +147,7 @@ SNAKE1:
 SNAKE1_SUB:
 	DD SNAKE1_IMG-st_anitab1
 	DW 50, 105, 15, -5
-	DD	_SNAKE_P
+	DD	_SNAKE_P-base_anims
 SNAKE3:
 	DD SNAKE3_SUB-st_anitab1, 0
 SNAKE3_SUB:
