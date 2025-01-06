@@ -78,8 +78,8 @@ typedef unsigned int uint32;
 /*
  * Debugging Macros
  */
-#if DEBUG
-#define CPRT(s)                 //printf("%s\n",s)
+#if _DEBUG
+#define CPRT(s) printf("%s\n", s)
 #else
 #define CPRT(s)
 #endif /* DEBUG */
@@ -565,6 +565,7 @@ typedef struct {
 } KludgePic;
 
 extern uint32 pad_state;
+extern uint32 pad_hit_state;
 
 void PadInit(uint32 pad);
 uint32 PadRead(uint32 pad);

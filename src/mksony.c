@@ -320,7 +320,7 @@ void ermac(uint16 error)
 {
 	int wait=0;
 
-#if 0
+#ifdef _DEBUG
 	switch (error)
 	{
 		case 1:
@@ -374,6 +374,8 @@ void ermac(uint16 error)
 			CPRT("UNKNOWN ERROR");
 	}
 #endif
+
+    ASSERT(0);
 
 	while(wait==0)
 		POLLING;
@@ -907,10 +909,11 @@ sint32 draw_tpage;
 #define x_max(a,b) ((a)>(b)?(a):(b))
 
 uint32 pad_state;
+uint32 pad_hit_state;
 
 void PadInit(uint32 pad)
 {
-    pad_state = 0;
+    pad_state = pad_hit_state = 0;
 }
 
 void SetDispMask(int mask)

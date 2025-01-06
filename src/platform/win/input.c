@@ -125,6 +125,8 @@ void input_update(void)
             }
         }
 
+        pad_hit_state |= (joy_dev[i].mask ^ mask & mask);
+
         joy_dev[i].mask = mask;
     }
 }
@@ -133,6 +135,7 @@ void app_messages(void);
 
 uint32 PadRead(uint32 pad)
 {
+    pad_hit_state = 0;
     app_messages();
     input_update();
     return pad_state | joy_dev[0].mask | (joy_dev[1].mask << 16);

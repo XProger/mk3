@@ -718,7 +718,8 @@ void curs3(uint16 mug_index)
 	/* cmove2, scan joystick buttons */
 	/*********************************/
 
-	process_sleep(0x20);
+	process_sleep(0x1);
+	//process_sleep(0x20); // og
 	current_proc->a10=0;			// joy debounce
 
 	/* cmove3 */
@@ -749,40 +750,48 @@ void curs3(uint16 mug_index)
 		}
 
 		/* cmove41 */
-		if ((jpad=JOYSTICK_IN_A0(current_proc))!=0 && current_proc->a10==0) 	// any joy movement and debounce speed
-		{
-			current_proc->a10=12;					// debounce speed
-			current_proc->a1=*((uint16 *)(current_proc->pdata.p_mychar));	// get current ochar
+        if (current_proc->procid == PID_P1SEL)
+        {
+            jpad = pad_hit_state & 0xFFFF;
+        }
+        else
+        {
+            jpad = pad_hit_state >> 12;
+        }
 
-			/* joystick up */
-			if ((jpad & MASK_JUP) && is_move_legal(upsans)==SYSTEM_CARRY_SET)
-			{
-				new_cursor_position(up_change,0,-Y_SPACE);
-			}
-			else
-			{
-				/* joystick down */
-				if ((jpad & MASK_JDOWN) && is_move_legal(dnsans)==SYSTEM_CARRY_SET)
-				{
-					new_cursor_position(down_change,0,Y_SPACE);
-				}
-				else
-				{
-					/* joystick left */
-					if ((jpad & MASK_JLEFT) && is_move_legal(lfsans)==SYSTEM_CARRY_SET)
-					{
-						new_cursor_position(left_change,-X_SPACE,0);
-					}
-					else
-					{
-						/* joystick right */
-						if ((jpad & MASK_JRIGHT) && is_move_legal(rtsans)==SYSTEM_CARRY_SET)
-						{
-							new_cursor_position(right_change,X_SPACE,0);
-						}
-					}
-				}
-			}
+		if (jpad) 	// any joy movement and debounce speed
+		{
+            current_proc->a1 = *((uint16*)(current_proc->pdata.p_mychar));	// get current ochar
+
+            /* joystick up */
+            if ((jpad & MASK_JUP) && is_move_legal(upsans) == SYSTEM_CARRY_SET)
+            {
+                new_cursor_position(up_change, 0, -Y_SPACE);
+            }
+            else
+            {
+                /* joystick down */
+                if ((jpad & MASK_JDOWN) && is_move_legal(dnsans) == SYSTEM_CARRY_SET)
+                {
+                    new_cursor_position(down_change, 0, Y_SPACE);
+                }
+                else
+                {
+                    /* joystick left */
+                    if ((jpad & MASK_JLEFT) && is_move_legal(lfsans) == SYSTEM_CARRY_SET)
+                    {
+                        new_cursor_position(left_change, -X_SPACE, 0);
+                    }
+                    else
+                    {
+                        /* joystick right */
+                        if ((jpad & MASK_JRIGHT) && is_move_legal(rtsans) == SYSTEM_CARRY_SET)
+                        {
+                            new_cursor_position(right_change, X_SPACE, 0);
+                        }
+                    }
+                }
+            }
 		}
 	}
 }
