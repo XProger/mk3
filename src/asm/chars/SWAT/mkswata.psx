@@ -134,7 +134,7 @@ DINO1:
 DINO1_SUB:
 	DD DINO1_IMG-swat_anitab1
 	DW 46, 111, 13, -8
-	DD _DINO_P
+	DD _DINO_P-base_anims
 DINO3:
 	DD DINO3_SUB-swat_anitab1, 0
 DINO3_SUB:

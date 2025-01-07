@@ -120,7 +120,6 @@ a_stance:
 	DD LIASTANCE1-lia_anitab1
 	DD LIASTANCE2-lia_anitab1
 	DD LIASTANCE3-lia_anitab1
-;	DW LIASTANCE4-lia_anitab1
 	DD LIASTANCE5-lia_anitab1
 	DD LIASTANCE6-lia_anitab1
 	DD LIASTANCE7-lia_anitab1
@@ -462,7 +461,6 @@ a_stumble:
 	DD LISTUMBLE4-lia_anitab1
 	DD LISTUMBLE5-lia_anitab1
 	DD LISTUMBLE6-lia_anitab1
-;	DW LISTUMBLE7-lia_anitab1
 	DD 0
 j_stumble:
 	DD LISTUMBLE1-lia_anitab1
@@ -471,14 +469,11 @@ j_stumble:
 	DD LISTUMBLE4-lia_anitab1
 	DD LISTUMBLE5-lia_anitab1
 	DD LISTUMBLE6-lia_anitab1
-;	DW LISTUMBLE7-lia_anitab1
 	DD ani_jump
 	DD j_stumble-lia_anitab1
 a_dizzy:
 	DD LISTUNNED1-lia_anitab1
-;	DW LISTUNNED2-lia_anitab1
 	DD LISTUNNED3-lia_anitab1
-;	DW LISTUNNED4-lia_anitab1
 	DD LISTUNNED5-lia_anitab1
 	DD LISTUNNED6-lia_anitab1
 	DD LISTUNNED7-lia_anitab1
@@ -1132,7 +1127,6 @@ a_throw:
 	DD LIHAIRTHRO1-lia_anitab1
 	DD LIHAIRTHRO2-lia_anitab1
 	DD LIHAIRTHRO3-lia_anitab1
-;	DW LIHAIRTHRO4-lia_anitab1
 	DD LIHAIRTHRO5-lia_anitab1
 	DD LIHAIRTHRO6-lia_anitab1
 	DD 0
@@ -1210,7 +1204,6 @@ a_fly_up:
 	DD LIHOVR4-lia_anitab1
 j_hair:
 	DD LIHOVR51-lia_anitab1
-;	DW LIHOVR52-lia_anitab1
 	DD LIHOVR53-lia_anitab1
 	DD LIHOVR54-lia_anitab1
 	DD ani_jump
@@ -1230,7 +1223,6 @@ a_fly_forward:
 	DD LIHOVR8-lia_anitab1
 j_right:
 	DD LIHOVR91-lia_anitab1
-;	DW LIHOVR92-lia_anitab1
 	DD LIHOVR93-lia_anitab1
 	DD ani_jump
 	DD j_right-lia_anitab1
@@ -1304,12 +1296,10 @@ j_fireball:
 	DD 0
 a_run:
 	DD LIRUN1-lia_anitab1
-;	DW LIRUN2-lia_anitab1
 	DD LIRUN3-lia_anitab1
 	DD ani_calla
 	DD rsnd_footstep
 	DD LIRUN5-lia_anitab1
-;	DW LIRUN6-lia_anitab1
 	DD LIRUN7-lia_anitab1
 	DD ani_calla
 	DD rsnd_footstep
@@ -1346,11 +1336,6 @@ LIASTANCE3:
 LIASTANCE3_SUB:
 	DD LIASTANCE3_IMG-lia_anitab1
 	DW 44, 107, 13, -9
-;LIASTANCE4
-;	DW LIASTANCE4_SUB-lia_anitab1, 0
-;LIASTANCE4_SUB
-;	DW LIASTANCE4_IMG-lia_anitab1
-;	DH 44, 107, 13, -9
 LIASTANCE5:
 	DD LIASTANCE5_SUB-lia_anitab1, 0
 LIASTANCE5_SUB:
@@ -2126,11 +2111,6 @@ LISTUMBLE6:
 LISTUMBLE6_SUB:
 	DD LISTUMBLE6_IMG-lia_anitab1
 	DW 50, 105, 16, -13
-;LISTUMBLE7
-;	DW LISTUMBLE7_SUB-lia_anitab1, 0
-;LISTUMBLE7_SUB
-;	DW LISTUMBLE7_IMG-lia_anitab1
-;	DH 61, 108, 30, -8
 LIGETUP1:
 	DD LIGETUP1_SUB-lia_anitab1, 0
 LIGETUP1_SUB:
@@ -2206,11 +2186,6 @@ LIHAIRTHRO3:
 LIHAIRTHRO3_SUB:
 	DD LIHAIRTHRO3_IMG-lia_anitab1
 	DW 71, 95, 15, -21
-;LIHAIRTHRO4
-;	DW LIHAIRTHRO4_SUB-lia_anitab1, 0
-;LIHAIRTHRO4_SUB
-;	DW LIHAIRTHRO4_IMG-lia_anitab1
-;	DH 74, 84, 15, -32
 LIHAIRTHRO5:
 	DD LIHAIRTHRO5_SUB-lia_anitab1, 0
 LIHAIRTHRO5_SUB:
@@ -2347,21 +2322,11 @@ LISTUNNED1:
 LISTUNNED1_SUB:
 	DD LISTUNNED1_IMG-lia_anitab1
 	DW 42, 111, 13, -6
-;LISTUNNED2
-;	DW LISTUNNED2_SUB-lia_anitab1, 0
-;LISTUNNED2_SUB
-;	DW LISTUNNED2_IMG-lia_anitab1
-;	DH 42, 111, 13, -6
 LISTUNNED3:
 	DD LISTUNNED3_SUB-lia_anitab1, 0
 LISTUNNED3_SUB:
 	DD LISTUNNED3_IMG-lia_anitab1
 	DW 42, 110, 13, -7
-;LISTUNNED4
-;	DW LISTUNNED4_SUB-lia_anitab1, 0
-;LISTUNNED4_SUB
-;	DW LISTUNNED4_IMG-lia_anitab1
-;	DH 42, 110, 13, -7
 LISTUNNED5:
 	DD LISTUNNED5_SUB-lia_anitab1, 0
 LISTUNNED5_SUB:
@@ -2504,11 +2469,6 @@ LIRUN1:
 LIRUN1_SUB:
 	DD LIRUN1_IMG-lia_anitab1
 	DW 59, 112, 26, -5+5
-;LIRUN2
-;	DW LIRUN2_SUB-lia_anitab1, 0
-;LIRUN2_SUB
-;	DW LIRUN2_IMG-lia_anitab1
-;	DH 58, 115, 29, -8+5
 LIRUN3:
 	DD LIRUN3_SUB-lia_anitab1, 0
 LIRUN3_SUB:
@@ -2519,11 +2479,6 @@ LIRUN5:
 LIRUN5_SUB:
 	DD LIRUN5_IMG-lia_anitab1
 	DW 50, 111, 14, -12+5
-;LIRUN6
-;	DW LIRUN6_SUB-lia_anitab1, 0
-;LIRUN6_SUB
-;	DW LIRUN6_IMG-lia_anitab1
-;	DH 51, 116, 13, -7+5
 LIRUN7:
 	DD LIRUN7_SUB-lia_anitab1, 0
 LIRUN7_SUB:
@@ -2685,11 +2640,6 @@ LIHOVR51:
 LIHOVR51_SUB:
 	DD LIHOVR51_IMG-lia_anitab1
 	DW 70, 115, 26, -2
-;LIHOVR52
-;	DW LIHOVR52_SUB-lia_anitab1, 0
-;LIHOVR52_SUB
-;	DW LIHOVR52_IMG-lia_anitab1
-;	DH 70, 115, 26, -2
 LIHOVR53:
 	DD LIHOVR53_SUB-lia_anitab1, 0
 LIHOVR53_SUB:
@@ -2720,11 +2670,6 @@ LIHOVR91:
 LIHOVR91_SUB:
 	DD LIHOVR91_IMG-lia_anitab1
 	DW 76, 98, 14, -7
-;LIHOVR92
-;	DW LIHOVR92_SUB-lia_anitab1, 0
-;LIHOVR92_SUB
-;	DW LIHOVR92_IMG-lia_anitab1
-;	DH 78, 98, 16, -7
 LIHOVR93:
 	DD LIHOVR93_SUB-lia_anitab1, 0
 LIHOVR93_SUB:

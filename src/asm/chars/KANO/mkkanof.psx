@@ -180,32 +180,6 @@ a_shoot_lazer:
 	DD KNLASER2-kano_anitab1
 	DD KNLASER1-kano_anitab1
 	DD 0
-;a_kano_rip_skel
-;	DW KNRIPSKEL1-kano_anitab1
-;	DW KNRIPSKEL2-kano_anitab1
-;	DW KNRIPSKEL3-kano_anitab1
-;	DW KNRIPSKEL4-kano_anitab1
-;	DW 0
-;	DW KNRIPSKEL5-kano_anitab1
-;	DW ani_sladd
-;	DW MAINBONE1-kano_anitab1
-;	DW KNRIPSKEL6-kano_anitab1
-;	DW ani_slani
-;	DW MAINBONE2-kano_anitab1
-;	DW KNRIPSKEL7-kano_anitab1
-;	DW ani_slani
-;	DW MAINBONE3-kano_anitab1
-;	DW KNRIPSKEL7-kano_anitab1
-;	DW ani_slani
-;	DW MAINBONE4-kano_anitab1
-;	DW KNRIPSKEL8-kano_anitab1
-;	DW ani_slani
-;	DW MAINBONE5-kano_anitab1
-;	DW KNRIPSKEL9-kano_anitab1
-;	DW ani_slani
-;	DW MAINBONE6-kano_anitab1
-;	DW KNRIPSKEL9-kano_anitab1
-;	DW 0
 a_kano_shocked:
 a_KNBZZ:
 	DD KNBZZ1-kano_anitab1
@@ -407,82 +381,6 @@ LASEREYE19:
 LASEREYE19_SUB:
 	DD LASEREYE19_IMG-kano_anitab1
 	DW 12, 1, -137, -21
-;KNRIPSKEL1
-;	DW KNRIPSKEL1_SUB-kano_anitab1, 0
-;KNRIPSKEL1_SUB
-;	DW KNRIPSKEL1_IMG-kano_anitab1
-;	DH 90, 106, 49, -11
-;KNRIPSKEL2
-;	DW KNRIPSKEL2_SUB-kano_anitab1, 0
-;KNRIPSKEL2_SUB
-;	DW KNRIPSKEL2_IMG-kano_anitab1
-;	DH 81, 115, 39, -2
-;KNRIPSKEL3
-;	DW KNRIPSKEL3_SUB-kano_anitab1, 0
-;KNRIPSKEL3_SUB
-;	DW KNRIPSKEL3_IMG-kano_anitab1
-;	DH 53, 145, 18, 26
-;KNRIPSKEL4
-;	DW KNRIPSKEL4_SUB-kano_anitab1, 0
-;KNRIPSKEL4_SUB
-;	DW KNRIPSKEL4_IMG-kano_anitab1
-;	DH 77, 124, 18, 6
-;KNRIPSKEL5
-;	DW KNRIPSKEL5_SUB-kano_anitab1, 0
-;KNRIPSKEL5_SUB
-;	DW KNRIPSKEL5_IMG-kano_anitab1
-;	DH 96, 103, 19, -14
-;MAINBONE1
-;	DW MAINBONE1_SUB-kano_anitab1, 0
-;MAINBONE1_SUB
-;	DW MAINBONE1_IMG-kano_anitab1
-;	DH 22, 20, -58, -16
-;	dw _SKELLS_P-base_anims
-;KNRIPSKEL6
-;	DW KNRIPSKEL6_SUB-kano_anitab1, 0
-;KNRIPSKEL6_SUB
-;	DW KNRIPSKEL6_IMG-kano_anitab1
-;	DH 89, 103, 22, -14
-;MAINBONE2
-;	DW MAINBONE2_SUB-kano_anitab1, 0
-;MAINBONE2_SUB
-;	DW MAINBONE2_IMG-kano_anitab1
-;	DH 56, 68, -28, 14
-;KNRIPSKEL7
-;	DW KNRIPSKEL7_SUB-kano_anitab1, 0
-;KNRIPSKEL7_SUB
-;	DW KNRIPSKEL7_IMG-kano_anitab1
-;	DH 62, 133, 22, 14
-;MAINBONE3
-;	DW MAINBONE3_SUB-kano_anitab1, 0
-;MAINBONE3_SUB
-;	DW MAINBONE3_IMG-kano_anitab1
-;	DH 82, 83, -25, 12
-;MAINBONE4
-;	DW MAINBONE4_SUB-kano_anitab1, 0
-;MAINBONE4_SUB
-;	DW MAINBONE4_IMG-kano_anitab1
-;	DH 46, 115, 25, 9
-;KNRIPSKEL8
-;	DW KNRIPSKEL8_SUB-kano_anitab1, 0
-;KNRIPSKEL8_SUB
-;	DW KNRIPSKEL8_IMG-kano_anitab1
-;	DH 54, 128, 23, 9
-;MAINBONE5
-;	DW MAINBONE5_SUB-kano_anitab1, 0
-;MAINBONE5_SUB
-;	DW MAINBONE5_IMG-kano_anitab1
-;	DH 38, 120, 57, 14
-;KNRIPSKEL9
-;	DW KNRIPSKEL9_SUB-kano_anitab1, 0
-;KNRIPSKEL9_SUB
-;	DW KNRIPSKEL9_IMG-kano_anitab1
-;	DH 60, 133, 37, 15
-;MAINBONE6
-;	DW MAINBONE6_SUB-kano_anitab1, 0
-;MAINBONE6_SUB
-;	DW MAINBONE6_IMG-kano_anitab1
-;	DH 38, 119, 51, 14
 KNBZZ1:
 	DD KNBZZ1_SUB-kano_anitab1, 0
 KNBZZ1_SUB:

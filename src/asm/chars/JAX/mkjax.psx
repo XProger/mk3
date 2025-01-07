@@ -1251,21 +1251,6 @@ a_back_broke:
 	DD	0
 
 ochar_broken_bax_by_jax:
-;	dw KNBROKEN1-jax_anitab1
-;	dw SBBROKEN1-jax_anitab1
-;	dw JXBROKEN1-jax_anitab1
-;	dw INBROKEN1-jax_anitab1
-;	dw SZBROKEN1-jax_anitab1
-;	dw OBBACKBROKEN1-jax_anitab1
-;	dw LIBACKBROKEN1-jax_anitab1
-;	dw RBBACKBREAK1-jax_anitab1
-;	dw RBBACKBREAK1-jax_anitab1
-;	dw KLBACKBROKEN1-jax_anitab1
-;	dw TRBACKBREAK1-jax_anitab1
-;	dw SGBACKBREAK1-jax_anitab1
-;	dw TSBACKBROKEN1-jax_anitab1
-;	dw LUBACKBREAK1-jax_anitab1
-;	dw RBBACKBREAK1-jax_anitab1
 JXSTANCE1:
 	DD JXSTANCE1_SUB-jax_anitab1, 0
 JXSTANCE1_SUB:
@@ -2515,68 +2500,8 @@ JAXBAX2:
 JAXBAX2_SUB:
 	DD JAXBAX2_IMG-jax_anitab1
 	DW 53, 97, 22, -36
-;KNBROKEN1
-;	dw KNBROKEN1_SUB-jax_anitab1, 0
-;KNBROKEN1_SUB
-;	dw KNBROKEN1_IMG-jax_anitab1
-;	dh 90, 56, 54, -48
-;SBBROKEN1
-;	dw SBBROKEN1_SUB-jax_anitab1, 0
-;SBBROKEN1_SUB
-;	dw SBBROKEN1_IMG-jax_anitab1
-;	dh 70, 55, 32, -32
 JXBROKEN1:
 	DD JXBROKEN1_SUB-jax_anitab1, 0
 JXBROKEN1_SUB:
 	DD JXBROKEN1_IMG-jax_anitab1
 	DW 98, 54, 39, -35
-;INBROKEN1
-;	dw INBROKEN1_SUB-jax_anitab1, 0
-;INBROKEN1_SUB
-;	dw INBROKEN1_IMG-jax_anitab1
-;	dh 107, 49, 43, -30
-;SZBROKEN1
-;	dw SZBROKEN1_SUB-jax_anitab1, 0
-;SZBROKEN1_SUB
-;	dw SZBROKEN1_IMG-jax_anitab1
-;	dh 76, 50, 46, -30
-;OBBACKBROKEN1
-;	dw OBBACKBROKEN1_SUB-jax_anitab1, 0
-;OBBACKBROKEN1_SUB
-;	dw OBBACKBROKEN1_IMG-jax_anitab1
-;	dh 97, 55, 27, -48
-;LIBACKBROKEN1
-;	dw LIBACKBROKEN1_SUB-jax_anitab1, 0
-;LIBACKBROKEN1_SUB
-;	dw LIBACKBROKEN1_IMG-jax_anitab1
-;	dh 82, 68, 24, -56
-;RBBACKBREAK1
-;	dw RBBACKBREAK1_SUB-jax_anitab1, 0
-;RBBACKBREAK1_SUB
-;	dw RBBACKBREAK1_IMG-jax_anitab1
-;	dh 102, 53, 38, -60
-;KLBACKBROKEN1
-;	dw KLBACKBROKEN1_SUB-jax_anitab1, 0
-;KLBACKBROKEN1_SUB
-;	dw KLBACKBROKEN1_IMG-jax_anitab1
-;	dh 90, 52, 38, -47
-;TRBACKBREAK1
-;	dw TRBACKBREAK1_SUB-jax_anitab1, 0
-;TRBACKBREAK1_SUB
-;	dw TRBACKBREAK1_IMG-jax_anitab1
-;	dh 102, 37, 41, -42
-;SGBACKBREAK1
-;	dw SGBACKBREAK1_SUB-jax_anitab1, 0
-;SGBACKBREAK1_SUB
-;	dw SGBACKBREAK1_IMG-jax_anitab1
-;	dh 91, 60, 38, -36
-;TSBACKBROKEN1
-;	dw TSBACKBROKEN1_SUB-jax_anitab1, 0
-;TSBACKBROKEN1_SUB
-;	dw TSBACKBROKEN1_IMG-jax_anitab1
-;	dh 105, 52, 23, -42
-;LUBACKBREAK1
-;	dw LUBACKBREAK1_SUB-jax_anitab1, 0
-;LUBACKBREAK1_SUB
-;	dw LUBACKBREAK1_IMG-jax_anitab1
-;	dh 100, 42, 52, -48

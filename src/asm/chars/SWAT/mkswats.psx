@@ -131,7 +131,7 @@ a_wagon:
 WAGON1:
 	DD WAGON1_IMG-swat_anitab1
 	DW 85, 56, 0, 0
-	DD _WAGON1P
+	DD _WAGON1_P-base_anims
 WAGON2:
 	DD WAGON2_IMG-swat_anitab1
 	DW 85, 56, 0, 0
@@ -150,7 +150,7 @@ a_dog:
 LAODOG1:
 	DD LAODOG1_IMG-swat_anitab1
 	DW 50, 30, -1, -1
-	DD   _LAODOG_P
+	DD _LAODOG_P-base_anims
 LAODOG2:
 	DD LAODOG2_IMG-swat_anitab1
 	DW 50, 30, -1, -2
@@ -223,7 +223,7 @@ STP1:
 STP1_SUB:
 	DD STP1_IMG-swat_anitab1
 	DW 14, 17, 15, -31
-	DD	_STOP_P
+	DD _STOP_P-base_anims
 OBFRIENDSHIP6:
 	DD OBFRIENDSHIP6_SUB-swat_anitab1, 0
 OBFRIENDSHIP6_SUB:

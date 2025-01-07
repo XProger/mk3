@@ -311,29 +311,18 @@ void ochar_bank_bit(OBJECT *pa8);
 
 /* externals */
 
+// TODO cleanup
+
 /* shadow pal */
 extern uint16 SHADOW_P[];
 
 /* lia pal */
 extern uint16 LPRP_P[];
 extern uint16 LBLU_P[];
-extern uint16 BLUESCR_P[];
-extern uint16 SPARK_P[];
-extern uint16 LSKUL_P[];
-extern uint16 SHOCK_P[];
-extern uint16 LIFLASH_P[];
-extern uint16 LIASPIT_P[];
-extern uint16 LIXPLOD_P[];
 
 /* jax pal */
 extern uint16 JAXPRP_P[];
 extern uint16 JZXGRN_P[];
-extern uint16 JAXGRN_P[];
-extern uint16 JQAK_P[];
-extern uint16 JAXPOW_P[];
-extern uint16 JXPROJT_P[];
-extern uint16 JXPREXP_P[];
-extern uint16 JAXPOW_P[];
 
 /* sonya pal */
 extern uint16 SBGREEN_P[];
@@ -343,26 +332,20 @@ extern uint16 SBENG2_P[];
 
 /* lao pal */
 extern uint16 KUNG_P[];
-extern uint16 LHATGLO_P[];
-extern uint16 LAHAT_P[];
 extern uint16 KUNGBLU_P[];
 
 /* kano pal */
 extern uint16 KANOBLU_P[];
 extern uint16 KANORED_P[];
-extern uint16 SABER_P[];
 
 /* indian pal */
 extern uint16 INBLU_P[];
 extern uint16 INYEL_P[];
-extern uint16 UPAXE_P[];
 extern uint16 ind_shadow_p[];
 
 /* subzero pal */
 extern uint16 SZBLU_P[];
 extern uint16 SZBLUGR_P[];
-extern uint16 FRZBLST_P[];
-extern uint16 IC013P[];
 
 /* freeze palettes */
 extern uint16 SBFROZN_P[];
@@ -384,25 +367,14 @@ extern uint16 sk_shadow_p[];
 /* swat pal */
 extern uint16 OBRED_P[];
 extern uint16 OLTBLU_P[];
-extern uint16 CPBLAST_P[];
-#define OBBLU_P OLTBLU_P
 
 /* robo1 pal */
-extern uint16 ROBO_P[];
-extern uint16 MECARM_P[];
-extern uint16 ROCKET_P[];
-extern uint16 TARGET_P[];
-extern uint16 NET_P[];
 extern uint16 ROBSHKB_P[];
-extern uint16 ROBOMB_P[];
 
 extern uint16 R1PAL1_P[];
 extern uint16 R1PAL2_P[];
 
 /* robo2 pal */
-extern uint16 ROBO3_P[];
-extern uint16 ROBOGLD_P[];
-
 extern uint16 R2PAL1_P[];
 extern uint16 R2PAL2_P[];
 
@@ -412,13 +384,11 @@ extern uint16 TSBLU_P[];
 
 /* she goro palette */
 extern uint16 FGRED_P[];
-extern uint16 FGGREEN_P[];
 extern uint16 FGBLUE_P[];
 
 /* shang tsu palette */
 extern uint16 TSRED_P[];
 extern uint16 TSYEL_P[];
-extern uint16 FIRE_P[];
 
 /* liu kang palette */
 extern uint16 LKRED_P[];

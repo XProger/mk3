@@ -26,12 +26,6 @@ a__jax_stance:
 	DD ani_jump
 	DD a__jax_stance-_jax_panitab1
 a__jax_victory:
-;	DW JXVICTORY1-_jax_panitab1
-;	DW JXVICTORY2-_jax_panitab1
-;	DW JXVICTORY3-_jax_panitab1
-;	DW JXVICTORY4-_jax_panitab1
-;	DW JXVICTORY5-_jax_panitab1
-;	DW 0
 	DD JXVICTORY6-_jax_panitab1
 	DD JXVICTORY7-_jax_panitab1
 	DD JXVICTORY8-_jax_panitab1
