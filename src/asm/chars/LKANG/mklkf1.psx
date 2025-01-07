@@ -146,7 +146,7 @@ a_reform:
 ;LKFIRE1_SUB
 ;	DW LKFIRE1_IMG-lk_anitab1
 ;	DH 22, 84, 6, -30
-;	dw   _LUFIRE_P
+;	dw _LUFIRE_P-base_anims
 ;LKFIRE2
 ;	DW LKFIRE2_SUB-lk_anitab1, 0
 ;LKFIRE2_SUB
@@ -200,7 +200,7 @@ a_reform:
 MK1GAME:
 	DD MK1GAME_IMG-lk_anitab1
 	DW 85, 167, 0, 0
-	DD _MK1GAME_P
+	DD _MK1GAME_P-base_anims
 LKREFORM1:
 	DD LKREFORM1_SUB-lk_anitab1, 0
 LKREFORM1_SUB:

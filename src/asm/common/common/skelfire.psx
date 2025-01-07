@@ -37,19 +37,19 @@ SBFRE1:
 SBFRE1_SUB:
 	DD SBFRE1_IMG-base_anims
 	DW 32, 46, 26, -20
-	DD   _SKELFIR_P
+	DD _SKELFIR_P-base_anims
 SBFRE2:
 	DD SBFRE2_SUB-base_anims, 0
 SBFRE2_SUB:
 	DD SBFRE2_IMG-base_anims
 	DW 42, 65, 33, -12
-	DD   _SKELFIR_P
+	DD _SKELFIR_P-base_anims
 SKELFIRE1:
 	DD SKELFIRE1_SUB-base_anims, 0
 SKELFIRE1_SUB:
 	DD SKELFIRE1_IMG-base_anims
 	DW 70, 93, 35, -4
-	DD   _SKELFIR_P
+	DD _SKELFIR_P-base_anims
 SKELFIRE2:
 	DD SKELFIRE2_SUB-base_anims, 0
 SKELFIRE2_SUB:

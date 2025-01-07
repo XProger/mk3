@@ -191,7 +191,7 @@ WDRAG1:
 WDRAG1_SUB:
 	DD WDRAG1_IMG-lk_anitab1
 	DW 11, 7, -42, 0
-	DD _FSHADOW_P
+	DD _FSHADOW_P-base_anims
 WDRAG2:
 	DD WDRAG2_SUB-lk_anitab1, 0
 WDRAG2_SUB:
