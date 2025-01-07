@@ -160,56 +160,12 @@ a_blow_ice:
 	DD ani_slani_sleep
 	DD ICEBLOW11-sz_anitab1
 	DD 0
-;a_lift_n_freeze
-;	DW SZICEBREAK1-sz_anitab1
-;	DW SZICEBREAK2-sz_anitab1
-;	DW SZICEBREAK3-sz_anitab1
-;	DW SZICEBREAK4-sz_anitab1
-;	DW SZICEBREAK5-sz_anitab1
-;	DW 0
-;	DW ani_sladd
-;	DW ICEMAN1-sz_anitab1
-;	DW SZICEBREAK6-sz_anitab1
-;	DW ani_slani
-;	DW ICEMAN2-sz_anitab1
-;	DW SZICEBREAK7-sz_anitab1
-;	DW ani_slani
-;	DW ICEMAN3-sz_anitab1
-;	DW SZICEBREAK8-sz_anitab1
-;	DW ani_slani_sleep
-;	DW ICEMAN4-sz_anitab1
-;	DW 0
-;	DW ani_slani_sleep
-;	DW ICEMANHIT1-sz_anitab1
-;	DW ani_slani_sleep
-;	DW ICEMANHIT2-sz_anitab1
-;	DW ani_slani_sleep
-;	DW ICEMANHIT3-sz_anitab1
-;	DW ani_slani_sleep
-;	DW ICEMANHIT4-sz_anitab1
-;	DW 0
-;	DW ICEMANHIT1-sz_anitab1
-;	DW ICEMANHIT2-sz_anitab1
-;	DW ICEMANHIT3-sz_anitab1
-;	DW ICEMANHIT4-sz_anitab1
-;	DW 0
-;a_boomer
-;	DW ICEMAN1-sz_anitab1
-;	DW BOOM1-sz_anitab1
-;	DW BOOM2-sz_anitab1
-;	DW BOOM3-sz_anitab1
-;	DW BOOM4-sz_anitab1
-;	DW BOOM3-sz_anitab1
-;	DW BOOM2-sz_anitab1
-;	DW BOOM3-sz_anitab1
-;	DW BOOM4-sz_anitab1
-;	DW 0
 ICETHUD1:
 	DD ICETHUD1_SUB-sz_anitab1, 0
 ICETHUD1_SUB:
 	DD ICETHUD1_IMG-sz_anitab1
 	DW 120, 26, 59, -14
-	DD   _SZICE_P
+	DD _SZICE_P-base_anims
 ICETHUD2:
 	DD ICETHUD2_SUB-sz_anitab1, 0
 ICETHUD2_SUB:
@@ -250,107 +206,6 @@ ICETHUD9:
 ICETHUD9_SUB:
 	DD ICETHUD9_IMG-sz_anitab1
 	DW 167, 29, 94, -20
-;SZICEBREAK1
-;	DW SZICEBREAK1_SUB-sz_anitab1, 0
-;SZICEBREAK1_SUB
-;	DW SZICEBREAK1_IMG-sz_anitab1
-;	DH 55, 107, 17, -8
-;SZICEBREAK2
-;	DW SZICEBREAK2_SUB-sz_anitab1, 0
-;SZICEBREAK2_SUB
-;	DW SZICEBREAK2_IMG-sz_anitab1
-;	DH 70, 100, 17, -15
-;SZICEBREAK3
-;	DW SZICEBREAK3_SUB-sz_anitab1, 0
-;SZICEBREAK3_SUB
-;	DW SZICEBREAK3_IMG-sz_anitab1
-;	DH 64, 121, 17, 4
-;SZICEBREAK4
-;	DW SZICEBREAK4_SUB-sz_anitab1, 0
-;SZICEBREAK4_SUB
-;	DW SZICEBREAK4_IMG-sz_anitab1
-;	DH 44, 134, 18, 18
-;SZICEBREAK5
-;	DW SZICEBREAK5_SUB-sz_anitab1, 0
-;SZICEBREAK5_SUB
-;	DW SZICEBREAK5_IMG-sz_anitab1
-;	DH 43, 133, 17, 17
-;ICEMAN1
-;	DW ICEMAN1_SUB-sz_anitab1, 0
-;ICEMAN1_SUB
-;	DW ICEMAN1_IMG-sz_anitab1
-;	DH 134, 34, 58, 37
-;	dw   _SZICE_P
-;SZICEBREAK6
-;	DW SZICEBREAK6_SUB-sz_anitab1, 0
-;SZICEBREAK6_SUB
-;	DW SZICEBREAK6_IMG-sz_anitab1
-;	DH 48, 133, 22, 17
-;ICEMAN2
-;	DW ICEMAN2_SUB-sz_anitab1, 0
-;ICEMAN2_SUB
-;	DW ICEMAN2_IMG-sz_anitab1
-;	DH 150, 39, 69, 33
-;SZICEBREAK7
-;	DW SZICEBREAK7_SUB-sz_anitab1, 0
-;SZICEBREAK7_SUB
-;	DW SZICEBREAK7_IMG-sz_anitab1
-;	DH 90, 107, 42, -8
-;ICEMAN3
-;	DW ICEMAN3_SUB-sz_anitab1, 0
-;ICEMAN3_SUB
-;	DW ICEMAN3_IMG-sz_anitab1
-;	DH 175, 65, 85, 9
-;SZICEBREAK8
-;	DW SZICEBREAK8_SUB-sz_anitab1, 0
-;SZICEBREAK8_SUB
-;	DW SZICEBREAK8_IMG-sz_anitab1
-;	DH 53, 99, 22, -16
-;ICEMAN4
-;	DW ICEMAN4_SUB-sz_anitab1, 0
-;ICEMAN4_SUB
-;	DW ICEMAN4_IMG-sz_anitab1
-;	DH 167, 77, 88, -26
-;ICEMANHIT1
-;	DW ICEMANHIT1_SUB-sz_anitab1, 0
-;ICEMANHIT1_SUB
-;	DW ICEMANHIT1_IMG-sz_anitab1
-;	DH 46, 65, -46, -48
-;ICEMANHIT2
-;	DW ICEMANHIT2_SUB-sz_anitab1, 0
-;ICEMANHIT2_SUB
-;	DW ICEMANHIT2_IMG-sz_anitab1
-;	DH 70, 45, -36, -74
-;ICEMANHIT3
-;	DW ICEMANHIT3_SUB-sz_anitab1, 0
-;ICEMANHIT3_SUB
-;	DW ICEMANHIT3_IMG-sz_anitab1
-;	DH 100, 27, -21, -96
-;ICEMANHIT4
-;	DW ICEMANHIT4_SUB-sz_anitab1, 0
-;ICEMANHIT4_SUB
-;	DW ICEMANHIT4_IMG-sz_anitab1
-;	DH 113, 24, -13, -100
-;BOOM1
-;	DW BOOM1_SUB-sz_anitab1, 0
-;BOOM1_SUB
-;	DW BOOM1_IMG-sz_anitab1
-;	DH 119, 28, 54, 34
-;BOOM2
-;	DW BOOM2_SUB-sz_anitab1, 0
-;BOOM2_SUB
-;	DW BOOM2_IMG-sz_anitab1
-;	DH 121, 32, 55, 37
-;BOOM3
-;	DW BOOM3_SUB-sz_anitab1, 0
-;BOOM3_SUB
-;	DW BOOM3_IMG-sz_anitab1
-;	DH 122, 35, 58, 37
-;BOOM4
-;	DW BOOM4_SUB-sz_anitab1, 0
-;BOOM4_SUB
-;	DW BOOM4_IMG-sz_anitab1
-;	DH 123, 38, 58, 38
 SZBLOWICE1:
 	DD SZBLOWICE1_SUB-sz_anitab1, 0
 SZBLOWICE1_SUB:
@@ -366,7 +221,7 @@ ICEBLOW1:
 ICEBLOW1_SUB:
 	DD ICEBLOW1_IMG-sz_anitab1
 	DW 31, 11, -27, -14
-	DD   _ICEBLOW_P
+	DD _ICEBLOW_P-base_anims
 ICEBLOW2:
 	DD ICEBLOW2_SUB-sz_anitab1, 0
 ICEBLOW2_SUB:

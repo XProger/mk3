@@ -147,7 +147,7 @@ POLAR1:
 POLAR1_SUB:
 	DD POLAR1_IMG-sz_anitab1
 	DW 45, 109, 14, -6
-	DD	_POLAR_P
+	DD _POLAR_P-base_anims
 POLAR3:
 	DD POLAR3_SUB-sz_anitab1, 0
 POLAR3_SUB:
