@@ -28,6 +28,8 @@ BEGIN_CHAR
     ALIGN 4
     include common\skull.psi
     ALIGN 4
+    include common\flesh.pal
+    ALIGN 4
     include common\bloodxp.psx
     ALIGN 4
     include common\bloodxp.psi

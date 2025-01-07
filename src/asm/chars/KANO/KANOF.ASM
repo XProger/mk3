@@ -32,5 +32,7 @@ BEGIN_CHAR
     include common\fatal.psx
     ALIGN 4
     include common\fatal.psi
+    ALIGN 4
+    include common\flesh.pal
 
 END_CHAR

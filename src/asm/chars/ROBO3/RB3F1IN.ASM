@@ -29,6 +29,8 @@ BEGIN_CHAR
     ALIGN 4
     include common\skull.psi
     ALIGN 4
+    include common\flesh.pal    
+    ALIGN 4
     include common\fatal.psx
     ALIGN 4
     include common\fatal.psi

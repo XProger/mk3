@@ -143,7 +143,7 @@ SHARK1:
 SHARK1_SUB:
 	DD SHARK1_IMG-robo2_anitab1
 	DW 57, 111, 18, -10
-	DD	_SHARK_P
+	DD _SHARK_P-base_anims
 SHARK3:
 	DD SHARK3_SUB-robo2_anitab1, 0
 SHARK3_SUB:
