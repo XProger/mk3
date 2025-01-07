@@ -38,7 +38,7 @@ SKELRIP1:
 SKELRIP1_SUB:
 	DD SKELRIP1_IMG-base_anims
 	DW 74, 105, 48, -10
-	DD   _SKELRIP_P
+	DD _SKELRIP_P-base_anims
 SKELRIP2:
 	DD SKELRIP2_SUB-base_anims, 0
 SKELRIP2_SUB:
@@ -54,7 +54,7 @@ OBRIP1:
 OBRIP1_SUB:
 	DD OBRIP1_IMG-base_anims
 	DW 51, 104, 24, -16
-	DD   _OBFLA_P
+	DD _OBFLA_P-base_anims
 OBRIP2:
 	DD OBRIP2_SUB-base_anims, 0
 OBRIP2_SUB:
@@ -70,7 +70,7 @@ OBRIP4:
 OBRIP4_SUB:
 	DD OBRIP4_IMG-base_anims
 	DW 143, 104, 125, -16
-	DD   _OBFLB_P
+	DD _OBFLB_P-base_anims
 OBRIP5:
 	DD OBRIP5_SUB-base_anims, 0
 OBRIP5_SUB:

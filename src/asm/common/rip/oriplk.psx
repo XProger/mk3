@@ -38,7 +38,7 @@ SKELRIP1:
 SKELRIP1_SUB:
 	DD SKELRIP1_IMG-base_anims
 	DW 74, 105, 48, -10
-	DD   _SKELRIP_P
+	DD _SKELRIP_P-base_anims
 SKELRIP2:
 	DD SKELRIP2_SUB-base_anims, 0
 SKELRIP2_SUB:
@@ -54,7 +54,7 @@ LURIP1:
 LURIP1_SUB:
 	DD LURIP1_IMG-base_anims
 	DW 66, 99, 44, -13
-	DD   _LUFLA_P
+	DD _LUFLA_P-base_anims
 LURIP2:
 	DD LURIP2_SUB-base_anims, 0
 LURIP2_SUB:
@@ -70,7 +70,7 @@ LURIP4:
 LURIP4_SUB:
 	DD LURIP4_IMG-base_anims
 	DW 146, 99, 127, -13
-	DD   _LUFLA_P
+	DD _LUFLA_P-base_anims
 LURIP5:
 	DD LURIP5_SUB-base_anims, 0
 LURIP5_SUB:

@@ -17,7 +17,7 @@ a_leg2:
 LEG_B01:
 	DD LEG_B01_IMG-base_anims
 	DW 18, 31, 9, 15
-	DD   _BODY_P
+	DD _BODY_P-base_anims
 LEG_B02:
 	DD LEG_B02_IMG-base_anims
 	DW 14, 33, 10, 14

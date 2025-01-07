@@ -16,7 +16,7 @@ a_skull:
 SKULL01:
 	DD SKULL01_IMG-base_anims
 	DW 15, 14, 8, 8
-	DD   _BODY_P
+	DD _BODY_P-base_anims
 SKULL02:
 	DD SKULL02_IMG-base_anims
 	DW 17, 14, 9, 8

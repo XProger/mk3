@@ -6,7 +6,7 @@ baby_text:
 BABWITCH:
 	DD BABWITCH_IMG-base_anims
 	DW 29, 51, 0, 0
-	DD   _BABY2_P
+	DD _BABY2_P-base_anims
 a_ground_explode:
 	DD FLOORXPD1-base_anims
 	DD FLOORXPD3-base_anims
@@ -26,7 +26,7 @@ FLOORXPD1:
 FLOORXPD1_SUB:
 	DD FLOORXPD1_IMG-base_anims
 	DW 68, 69, 33, 66
-	DD _FXFIRE_P
+	DD _FXFIRE_P-base_anims
 FLOORXPD3:
 	DD FLOORXPD3_SUB-base_anims, 0
 FLOORXPD3_SUB:

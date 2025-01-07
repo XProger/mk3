@@ -38,7 +38,7 @@ SKELRIP1:
 SKELRIP1_SUB:
 	DD SKELRIP1_IMG-base_anims
 	DW 74, 105, 48, -10
-	DD   _SKELRIP_P
+	DD _SKELRIP_P-base_anims
 SKELRIP2:
 	DD SKELRIP2_SUB-base_anims, 0
 SKELRIP2_SUB:
@@ -54,7 +54,7 @@ TSRIP1:
 TSRIP1_SUB:
 	DD TSRIP1_IMG-base_anims
 	DW 49, 105, 16, -3
-	DD   _TSFLA_P
+	DD _TSFLA_P-base_anims
 TSRIP2:
 	DD TSRIP2_SUB-base_anims, 0
 TSRIP2_SUB:
@@ -70,7 +70,7 @@ TSRIP4:
 TSRIP4_SUB:
 	DD TSRIP4_IMG-base_anims
 	DW 133, 105, 106, -4
-	DD   _TSFLB_P
+	DD _TSFLB_P-base_anims
 TSRIP5:
 	DD TSRIP5_SUB-base_anims, 0
 TSRIP5_SUB:

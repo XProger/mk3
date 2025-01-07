@@ -26,7 +26,7 @@ a_arm_land:
 ARM01:
 	DD ARM01_IMG-base_anims
 	DW 18, 22, 10, 11
-	DD   _BODY_P
+	DD _BODY_P-base_anims
 ARM02:
 	DD ARM02_IMG-base_anims
 	DW 11, 21, 6, 10

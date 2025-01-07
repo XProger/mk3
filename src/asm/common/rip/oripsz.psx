@@ -38,7 +38,7 @@ SKELRIP1:
 SKELRIP1_SUB:
 	DD SKELRIP1_IMG-base_anims
 	DW 74, 105, 48, -10
-	DD   _SKELRIP_P
+	DD _SKELRIP_P-base_anims
 SKELRIP2:
 	DD SKELRIP2_SUB-base_anims, 0
 SKELRIP2_SUB:
@@ -54,7 +54,7 @@ SZRIP1:
 SZRIP1_SUB:
 	DD SZRIP1_IMG-base_anims
 	DW 60, 101, 30, -13
-	DD   _SUBFL_P
+	DD _SUBFL_P-base_anims
 SZRIP2:
 	DD SZRIP2_SUB-base_anims, 0
 SZRIP2_SUB:
@@ -70,7 +70,7 @@ SZRIP4:
 SZRIP4_SUB:
 	DD SZRIP4_IMG-base_anims
 	DW 141, 101, 114, -13
-	DD   _SUBFLB_P
+	DD _SUBFLB_P-base_anims
 SZRIP5:
 	DD SZRIP5_SUB-base_anims, 0
 SZRIP5_SUB:

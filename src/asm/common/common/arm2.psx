@@ -17,7 +17,7 @@ a_arm2:
 ARM_B01:
 	DD ARM_B01_IMG-base_anims
 	DW 13, 25, 6, 14
-	DD   _BODY_P
+	DD _BODY_P-base_anims
 ARM_B02:
 	DD ARM_B02_IMG-base_anims
 	DW 23, 18, 11, 10

@@ -38,7 +38,7 @@ SKELRIP1:
 SKELRIP1_SUB:
 	DD SKELRIP1_IMG-base_anims
 	DW 74, 105, 48, -10
-	DD   _SKELRIP_P
+	DD _SKELRIP_P-base_anims
 SKELRIP2:
 	DD SKELRIP2_SUB-base_anims, 0
 SKELRIP2_SUB:
@@ -54,7 +54,7 @@ JXRIP1:
 JXRIP1_SUB:
 	DD JXRIP1_IMG-base_anims
 	DW 62, 102, 34, -28
-	DD   _JAXFLA_P
+	DD _JAXFLA_P-base_anims
 JXRIP2:
 	DD JXRIP2_SUB-base_anims, 0
 JXRIP2_SUB:
@@ -70,7 +70,7 @@ JXRIP4:
 JXRIP4_SUB:
 	DD JXRIP4_IMG-base_anims
 	DW 138, 102, 114, -28
-	DD   _JAXFLB_P
+	DD _JAXFLB_P-base_anims
 JXRIP5:
 	DD JXRIP5_SUB-base_anims, 0
 JXRIP5_SUB:

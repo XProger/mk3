@@ -16,7 +16,7 @@ a_pork:
 PORK01:
 	DD PORK01_IMG-base_anims
 	DW 14, 20, 7, 9
-	DD   _BODY_P
+	DD _BODY_P-base_anims
 PORK02:
 	DD PORK02_IMG-base_anims
 	DW 16, 13, 8, 6

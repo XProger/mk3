@@ -152,7 +152,7 @@ WASP1:
 WASP1_SUB:
 	DD WASP1_IMG-lia_anitab1
 	DW 44, 107, 13, -8
-	DD   _WASP_P
+	DD _WASP_P-base_anims
 WASP3:
 	DD WASP3_SUB-lia_anitab1, 0
 WASP3_SUB:

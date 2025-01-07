@@ -38,7 +38,7 @@ SKELRIP1:
 SKELRIP1_SUB:
 	DD SKELRIP1_IMG-base_anims
 	DW 74, 105, 48, -10
-	DD   _SKELRIP_P
+	DD _SKELRIP_P-base_anims
 SKELRIP2:
 	DD SKELRIP2_SUB-base_anims, 0
 SKELRIP2_SUB:
@@ -54,7 +54,7 @@ KARIP1:
 KARIP1_SUB:
 	DD KARIP1_IMG-base_anims
 	DW 66, 108, 34, -10
-	DD   _KANOFLA_P
+	DD _KANOFLA_P-base_anims
 KARIP2:
 	DD KARIP2_SUB-base_anims, 0
 KARIP2_SUB:
@@ -70,7 +70,7 @@ KARIP4:
 KARIP4_SUB:
 	DD KARIP4_IMG-base_anims
 	DW 137, 107, 112, -10
-	DD   _KANOFLB_P
+	DD _KANOFLB_P-base_anims
 KARIP5:
 	DD KARIP5_SUB-base_anims, 0
 KARIP5_SUB:

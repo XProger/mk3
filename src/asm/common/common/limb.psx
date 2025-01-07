@@ -17,7 +17,7 @@ a_limb:
 XLIMB01:
 	DD XLIMB01_IMG-base_anims
 	DW 25, 23, 12, 9
-	DD   _BODY_P
+	DD _BODY_P-base_anims
 XLIMB02:
 	DD XLIMB02_IMG-base_anims
 	DW 31, 15, 16, 7

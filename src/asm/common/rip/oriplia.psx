@@ -47,7 +47,7 @@ SKELRIP1:
 SKELRIP1_SUB:
 	DD SKELRIP1_IMG-base_anims
 	DW 74, 105, 48, -10
-	DD   _SKELRIP_P
+	DD _SKELRIP_P-base_anims
 SKELRIP2:
 	DD SKELRIP2_SUB-base_anims, 0
 SKELRIP2_SUB:
@@ -63,19 +63,19 @@ LIA2_LARIP1:
 LIA2_LARIP1_SUB:
 	DD LIA2_LARIP1_IMG-base_anims
 	DW 78, 96, 46, -21
-	DD   _LIALTFA_P
+	DD _LIALTFA_P-base_anims
 LIA2_LARIP4:
 	DD LIA2_LARIP4_SUB-base_anims, 0
 LIA2_LARIP4_SUB:
 	DD LIA2_LARIP4_IMG-base_anims
 	DW 151, 96, 123, -21
-	DD   _LIALTFA_P
+	DD _LIALTFA_P-base_anims
 LARIP1:
 	DD LARIP1_SUB-base_anims, 0
 LARIP1_SUB:
 	DD LARIP1_IMG-base_anims
 	DW 78, 96, 46, -21
-	DD   _LIAFLA_P
+	DD _LIAFLA_P-base_anims
 LARIP2:
 	DD LARIP2_SUB-base_anims, 0
 LARIP2_SUB:
@@ -91,7 +91,7 @@ LARIP4:
 LARIP4_SUB:
 	DD LARIP4_IMG-base_anims
 	DW 151, 96, 123, -21
-	DD   _LIAFLA_P
+	DD _LIAFLA_P-base_anims
 LARIP5:
 	DD LARIP5_SUB-base_anims, 0
 LARIP5_SUB:

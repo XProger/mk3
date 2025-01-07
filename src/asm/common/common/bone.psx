@@ -16,7 +16,7 @@ a_bone:
 BONE01:
 	DD BONE01_IMG-base_anims
 	DW 8, 21, 5, 12
-	DD   _BODY_P
+	DD _BODY_P-base_anims
 BONE02:
 	DD BONE02_IMG-base_anims
 	DW 11, 14, 5, 8
