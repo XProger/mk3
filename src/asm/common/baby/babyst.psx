@@ -6,7 +6,7 @@ baby_text:
 BABTSUNG:
 	DD BABTSUNG_IMG-base_anims
 	DW 22, 41, 0, 0
-	DD   _BABY11_P-base_anims
+	DD _BABY11_P-base_anims
 a_ground_explode:
 	DD FLOORXPD1-base_anims
 	DD FLOORXPD3-base_anims
