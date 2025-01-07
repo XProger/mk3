@@ -180,7 +180,7 @@ HORN1:
 HORN1_SUB:
 	DD HORN1_IMG-robo3_anitab1
 	DW 12, 21, -5, -28
-	DD   _BIGHORN_P
+	DD _BIGHORN_P-base_anims
 HORN2:
 	DD HORN2_SUB-robo3_anitab1, 0
 HORN2_SUB:

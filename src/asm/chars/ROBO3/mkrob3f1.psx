@@ -121,36 +121,6 @@ robo3_anitab2:
 
 a_zap:
 a_dummy:
-;a_chest_open
-;	DW RBCHEST1-robo3_anitab1
-;	DW RBCHEST2-robo3_anitab1
-;	DW 0
-;a_bomb
-;	DW RRBOMB1-robo3_anitab1
-;	DW RRBOMB2-robo3_anitab1
-;	DW RRBOMB3-robo3_anitab1
-;	DW RRBOMB4-robo3_anitab1
-;	DW RRBOMB5-robo3_anitab1
-;	DW RRBOMB6-robo3_anitab1
-;	DW RRBOMB1-robo3_anitab1
-;	DW RRBOMB1-robo3_anitab1
-;	DW RRBOMB1-robo3_anitab1
-;	DW RRBOMB1-robo3_anitab1
-;	DW ani_jump
-;	DW a_bomb-robo3_anitab1
-;	DW 0
-;	DW PULSE1-robo3_anitab1
-;	DW PULSE2-robo3_anitab1
-;	DW PULSE3-robo3_anitab1
-;	DW PULSE4-robo3_anitab1
-;	DW PULSE5-robo3_anitab1
-;	DW PULSE6-robo3_anitab1
-;	DW 0
-;a_earth
-;	DW EARTH1-robo3_anitab1
-;	DW ani_swpal
-;	DW EARTH2-robo3_anitab1
-;	DW 0
 a_arm_bomb:
 	DD RBSHOLDER1-robo3_anitab1
 	DD ani_sladd
@@ -182,78 +152,6 @@ a_arm_bomb:
 a_smbomb:
 	DD SMBOMB1A-robo3_anitab1
 	DD 0
-;RBCHEST1
-;	DW RBCHEST1_SUB-robo3_anitab1, 0
-;RBCHEST1_SUB
-;	DW RBCHEST1_IMG-robo3_anitab1
-;	DH 46, 115, 19, -5
-;RBCHEST2
-;	DW RBCHEST2_SUB-robo3_anitab1, 0
-;RBCHEST2_SUB
-;	DW RBCHEST2_IMG-robo3_anitab1
-;	DH 47, 113, 20, -7
-;RRBOMB1
-;	DW RRBOMB1_SUB-robo3_anitab1, 0
-;RRBOMB1_SUB
-;	DW RRBOMB1_IMG-robo3_anitab1
-;	DH 14, 13, 0, 0
-;	dw   _ROBOMB_P
-;RRBOMB2
-;	DW RRBOMB2_SUB-robo3_anitab1, 0
-;RRBOMB2_SUB
-;	DW RRBOMB2_IMG-robo3_anitab1
-;	DH 14, 13, 0, 0
-;RRBOMB3
-;	DW RRBOMB3_SUB-robo3_anitab1, 0
-;RRBOMB3_SUB
-;	DW RRBOMB3_IMG-robo3_anitab1
-;	DH 14, 13, 0, 0
-;RRBOMB4
-;	DW RRBOMB4_SUB-robo3_anitab1, 0
-;RRBOMB4_SUB
-;	DW RRBOMB4_IMG-robo3_anitab1
-;	DH 14, 13, 0, 0
-;RRBOMB5
-;	DW RRBOMB5_SUB-robo3_anitab1, 0
-;RRBOMB5_SUB
-;	DW RRBOMB5_IMG-robo3_anitab1
-;	DH 14, 13, 0, 0
-;RRBOMB6
-;	DW RRBOMB6_SUB-robo3_anitab1, 0
-;RRBOMB6_SUB
-;	DW RRBOMB6_IMG-robo3_anitab1
-;	DH 14, 13, 0, 0
-;PULSE1
-;	DW PULSE1_SUB-robo3_anitab1, 0
-;PULSE1_SUB
-;	DW PULSE1_IMG-robo3_anitab1
-;	DH 15, 13, 1, 0
-;PULSE2
-;	DW PULSE2_SUB-robo3_anitab1, 0
-;PULSE2_SUB
-;	DW PULSE2_IMG-robo3_anitab1
-;	DH 17, 13, 2, 0
-;PULSE3
-;	DW PULSE3_SUB-robo3_anitab1, 0
-;PULSE3_SUB
-;	DW PULSE3_IMG-robo3_anitab1
-;	DH 18, 13, 2, 0
-;PULSE4
-;	DW PULSE4_SUB-robo3_anitab1, 0
-;PULSE4_SUB
-;	DW PULSE4_IMG-robo3_anitab1
-;	DH 20, 13, 3, 0
-;PULSE5
-;	DW PULSE5_SUB-robo3_anitab1, 0
-;PULSE5_SUB
-;	DW PULSE5_IMG-robo3_anitab1
-;	DH 18, 13, 2, 0
-;PULSE6
-;	DW PULSE6_SUB-robo3_anitab1, 0
-;PULSE6_SUB
-;	DW PULSE6_IMG-robo3_anitab1
-;	DH 15, 13, 1, 0
-;
 RBSHOLDER1:
 	DD RBSHOLDER1_SUB-robo3_anitab1,0
 RBSHOLDER1_SUB:
@@ -264,7 +162,7 @@ ARM1:
 ARM1_SUB:
 	DD ARM1_IMG-robo3_anitab1
 	DW 28, 29, 6, 0
-	DD _SMMCARM_P
+	DD _SMMCARM_P-base_anims
 ARM2:
 	DD ARM2_SUB-robo3_anitab1, 0
 ARM2_SUB:
@@ -315,19 +213,7 @@ ARM11:
 ARM11_SUB:
 	DD ARM11_IMG-robo3_anitab1
 	DW 24, 15, 6, -13
-;EARTH1
-;	DW EARTH1_SUB-robo3_anitab1, 0
-;EARTH1_SUB
-;	DW EARTH1_IMG-robo3_anitab1
-;	DH 47, 46, 23, 23
-;	dw   _EARTH01P
-;EARTH2
-;	DW EARTH2_SUB-robo3_anitab1, 0
-;EARTH2_SUB
-;	DW EARTH2_IMG-robo3_anitab1
-;	DH 138, 133, 70, 69
-;	dw   _EARTH02P
 SMBOMB1A:
 	DD SMBOMB1A_IMG-robo3_anitab1
 	DW 15, 27, -99, -4
-	DD	_SMMCARM_P
+	DD _SMMCARM_P-base_anims

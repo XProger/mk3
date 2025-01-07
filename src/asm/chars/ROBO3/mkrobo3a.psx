@@ -149,7 +149,7 @@ BULL1:
 BULL1_SUB:
 	DD BULL1_IMG-robo3_anitab1
 	DW 55, 113, 26, -8
-	DD   _BULL_P
+	DD _BULL_P-base_anims
 BULL3:
 	DD BULL3_SUB-robo3_anitab1, 0
 BULL3_SUB:
