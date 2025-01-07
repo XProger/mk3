@@ -239,14 +239,14 @@ SBDEATHKISS11_SUB:
 SPARKISS1:
 	DD SPARKISS1_IMG-sonya_anitab1
 	DW 48, 53, 14, 1
-	DD   _SPARKIS_P
+	DD _SPARKIS_P-base_anims
 SPARKISS2:
 	DD SPARKISS2_IMG-sonya_anitab1
 	DW 48, 53, 14, 1
 KISSORB1:
 	DD KISSORB1_IMG-sonya_anitab1
 	DW 6, 5, -11, -19
-	DD   _KISSORB_P
+	DD _KISSORB_P-base_anims
 KISSORB2:
 	DD KISSORB2_IMG-sonya_anitab1
 	DW 10, 8, -16, -19
@@ -297,7 +297,7 @@ SBALL1:
 SBALL1_SUB:
 	DD SBALL1_IMG-sonya_anitab1
 	DW 25, 23, -56, -39
-	DD _ENGPINK_P
+	DD _ENGPINK_P-base_anims
 SBALL2:
 	DD SBALL2_SUB-sonya_anitab1, 0
 SBALL2_SUB:
@@ -373,4 +373,4 @@ SGUTZ:
 SGUTZ_SUB:
 	DD SGUTZ_IMG-sonya_anitab1
 	DW 70, 31, -101, -95
-	DD _GUTS_P
+	DD _GUTS_P-base_anims

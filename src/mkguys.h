@@ -337,13 +337,9 @@ extern uint16 JAXPOW_P[];
 
 /* sonya pal */
 extern uint16 SBGREEN_P[];
-extern uint16 sbENG_p[];
-extern uint16 sbzap_p[];
-extern uint16 dROP_p[];
-extern uint16 SPARKIS_P[];
-extern uint16 KISSORB_P[];
 extern uint16 SBLTBLU_P[];
-extern uint16 sbENG2_p[];
+extern uint16 SBENG_P[];
+extern uint16 SBENG2_P[];
 
 /* lao pal */
 extern uint16 KUNG_P[];

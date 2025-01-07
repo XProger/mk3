@@ -154,33 +154,6 @@ j_orb:
 	DD ani_jump
 	DD j_orb-sonya_anitab1
 	DD 0
-;a_sonya_energy_ball
-;	DW SBALL1-sonya_anitab1
-;	DW SBALL2-sonya_anitab1
-;	DW SBALL3-sonya_anitab1
-;	DW SBALL4-sonya_anitab1
-;	DW SBALL5-sonya_anitab1
-;	DW SBALL6-sonya_anitab1
-;	DW SBALL7-sonya_anitab1
-;	DW 0
-;j_sball
-;	DW SBALL8-sonya_anitab1
-;	DW SBALL9-sonya_anitab1
-;	DW SBALL10-sonya_anitab1
-;	DW SBALL11-sonya_anitab1
-;	DW ani_jump
-;	DW j_sball-sonya_anitab1
-;	DW 0
-;	DW SBALL12-sonya_anitab1
-;	DW SBALL13-sonya_anitab1
-;	DW SBALL14-sonya_anitab1
-;	DW 0
-;	DW SBALL15-sonya_anitab1
-;	DW 0
-;a_gutz
-;	DW ani_swpal
-;	DW SGUTZ-sonya_anitab1
-;	DW 0
 SBDEATHKISS1:
 	DD SBDEATHKISS1_SUB-sonya_anitab1, 0
 SBDEATHKISS1_SUB:
@@ -239,14 +212,14 @@ SBDEATHKISS11_SUB:
 SPARKISS1:
 	DD SPARKISS1_IMG-sonya_anitab1
 	DW 48, 53, 14, 1
-	DD   _SPARKIS_P
+	DD _SPARKIS_P-base_anims
 SPARKISS2:
 	DD SPARKISS2_IMG-sonya_anitab1
 	DW 48, 53, 14, 1
 KISSORB1:
 	DD KISSORB1_IMG-sonya_anitab1
 	DW 6, 5, -11, -19
-	DD   _KISSORB_P
+	DD _KISSORB_P-base_anims
 KISSORB2:
 	DD KISSORB2_IMG-sonya_anitab1
 	DW 10, 8, -16, -19
@@ -292,86 +265,3 @@ KISSORB15:
 KISSORB16:
 	DD KISSORB16_IMG-sonya_anitab1
 	DW 23, 21, -28, -19
-;SBALL1
-;	DW SBALL1_SUB-sonya_anitab1, 0
-;SBALL1_SUB
-;	DW SBALL1_IMG-sonya_anitab1
-;	DH 25, 23, -56, -39
-;	dw	ENGPINK_P
-;SBALL2
-;	DW SBALL2_SUB-sonya_anitab1, 0
-;SBALL2_SUB
-;	DW SBALL2_IMG-sonya_anitab1
-;	DH 15, 13, -69, -43
-;SBALL3
-;	DW SBALL3_SUB-sonya_anitab1, 0
-;SBALL3_SUB
-;	DW SBALL3_IMG-sonya_anitab1
-;	DH 22, 13, -77, -43
-;SBALL4
-;	DW SBALL4_SUB-sonya_anitab1, 0
-;SBALL4_SUB
-;	DW SBALL4_IMG-sonya_anitab1
-;	DH 52, 12, -77, -44
-;SBALL5
-;	DW SBALL5_SUB-sonya_anitab1, 0
-;SBALL5_SUB
-;	DW SBALL5_IMG-sonya_anitab1
-;	DH 16, 14, -129, -43
-;SBALL6
-;	DW SBALL6_SUB-sonya_anitab1, 0
-;SBALL6_SUB
-;	DW SBALL6_IMG-sonya_anitab1
-;	DH 40, 54, -117, -23
-;SBALL7
-;	DW SBALL7_SUB-sonya_anitab1, 0
-;SBALL7_SUB
-;	DW SBALL7_IMG-sonya_anitab1
-;	DH 66, 94, -104, -3
-;SBALL8
-;	DW SBALL8_SUB-sonya_anitab1, 0
-;SBALL8_SUB
-;	DW SBALL8_IMG-sonya_anitab1
-;	DH 91, 133, -91, 15
-;SBALL9
-;	DW SBALL9_SUB-sonya_anitab1, 0
-;SBALL9_SUB
-;	DW SBALL9_IMG-sonya_anitab1
-;	DH 91, 134, -91, 15
-;SBALL10
-;	DW SBALL10_SUB-sonya_anitab1, 0
-;SBALL10_SUB
-;	DW SBALL10_IMG-sonya_anitab1
-;	DH 91, 134, -91, 15
-;SBALL11
-;	DW SBALL11_SUB-sonya_anitab1, 0
-;SBALL11_SUB
-;	DW SBALL11_IMG-sonya_anitab1
-;	DH 91, 134, -91, 15
-;SBALL12
-;	DW SBALL12_SUB-sonya_anitab1, 0
-;SBALL12_SUB
-;	DW SBALL12_IMG-sonya_anitab1
-;	DH 91, 114, -91, -4
-;SBALL13
-;	DW SBALL13_SUB-sonya_anitab1, 0
-;SBALL13_SUB
-;	DW SBALL13_IMG-sonya_anitab1
-;	DH 91, 89, -91, -30
-;SBALL14
-;	DW SBALL14_SUB-sonya_anitab1, 0
-;SBALL14_SUB
-;	DW SBALL14_IMG-sonya_anitab1
-;	DH 91, 62, -91, -58
-;SBALL15
-;	DW SBALL15_SUB-sonya_anitab1, 0
-;SBALL15_SUB
-;	DW SBALL15_IMG-sonya_anitab1
-;	DH 99, 43, -86, -82
-;SGUTZ
-;	DW SGUTZ_SUB-sonya_anitab1, 0
-;SGUTZ_SUB
-;	DW SGUTZ_IMG-sonya_anitab1
-;	DH 70, 31, -101, -95
-;	dw GUTS_P
-

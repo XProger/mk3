@@ -1277,7 +1277,7 @@ SBSTANCE1:
 SBSTANCE1_SUB:
 	DD SBSTANCE1_IMG-_sonya_anitab1
 	DW 51, 108, 18, -10
-	DD   _SBGREEN_P
+	DD _SBGREEN_P-base_anims
 SBAIRPUNCH1:
 	DD SBAIRPUNCH1_SUB-_sonya_anitab1, 0
 SBAIRPUNCH1_SUB:
@@ -2158,7 +2158,7 @@ SBENG1:
 SBENG1_SUB:
 	DD SBENG1_IMG-_sonya_anitab1
 	DW 57, 112, 20, -9
-	DD   _sbENG_p
+	DD _SBENG_P-base_anims
 SBENG2:
 	DD SBENG2_SUB-_sonya_anitab1, 0
 SBENG2_SUB:
@@ -2179,7 +2179,7 @@ SBENG5:
 SBENG5_SUB:
 	DD SBENG5_IMG-_sonya_anitab1
 	DW 34, 23, -27, -30
-	DD   _sbzap_p
+	DD _SBZAP_P-base_anims
 SBTHROWPRO4:
 	DD SBTHROWPRO4_SUB-_sonya_anitab1, 0
 SBTHROWPRO4_SUB:
@@ -2188,7 +2188,7 @@ SBTHROWPRO4_SUB:
 SBDROP01:
 	DD SBDROP01_IMG-_sonya_anitab1
 	DW 7, 12, 4, 3
-	DD   _dROP_p
+	DD _DROP_P-base_anims
 SBDROP02:
 	DD SBDROP02_IMG-_sonya_anitab1
 	DW 6, 12, 3, 3

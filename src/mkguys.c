@@ -1058,8 +1058,8 @@ void lineup_number_2(void)
 void sonya_zap_pal(void)
 {
 	if ((current_proc->pa8)->oflags2 & M_UGLY_PAL)
-		player_swpal(current_proc,sbENG2_p,current_proc->pa8);		// we are using ugly pal, correct color
-	else player_swpal(current_proc,sbENG_p,current_proc->pa8);
+		player_swpal(current_proc,SBENG2_P,current_proc->pa8);		// we are using ugly pal, correct color
+	else player_swpal(current_proc,SBENG_P,current_proc->pa8);
 	return;
 }
 
