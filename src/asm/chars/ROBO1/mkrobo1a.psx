@@ -140,7 +140,7 @@ BAT1:
 BAT1_SUB:
 	DD BAT1_IMG-robo_anitab1
 	DW 55, 113, 26, -8
-	DD   _BAT_P
+	DD _BAT_P-base_anims
 BAT3:
 	DD BAT3_SUB-robo_anitab1, 0
 BAT3_SUB:

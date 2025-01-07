@@ -404,8 +404,8 @@ extern uint16 BGPAL1_P[];
 extern uint16 noob_p[];
 
 /* smoke palette */
-extern uint16 SMOKE1_P[];
-extern uint16 SMOKE2_P[];
+extern uint16 R3PAL1_P[];
+extern uint16 R3PAL2_P[];
 
 /*
  *	MACROS

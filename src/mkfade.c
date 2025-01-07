@@ -135,8 +135,8 @@ uint16 *death_fade_excludes[] =
 	TSYEL_P,		// 12 - shang tsun
 	LKRED_P,		// 13 - kang
 	BGPAL1_P,	// 14 - shao kahn
-	SMOKE1_P,
-	SMOKE2_P,
+	R3PAL1_P,
+	R3PAL2_P,
 
 	KANOBLU_P,	//  0 - kano
 	SBLTBLU_P,	//  1 - sonya

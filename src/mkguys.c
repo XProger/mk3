@@ -87,7 +87,7 @@ void *character_palettes_1[] = {
 	FGRED_P,			//11 - she goro
 	TSYEL_P,			//12 - shang tsun
 	LKRED_P,			//13 - kang
-	SMOKE1_P,			//14 - smoke
+	R3PAL1_P,			//14 - smoke
 	MOTARO_P,			//15 - motaro
 	BGPAL1_P,			// 16 - shao kahn
 	noob_p				// 17 - noob palette
@@ -108,7 +108,7 @@ void *character_palettes_2[] = {
 	FGBLUE_P,		// 11 - she goro
 	TSRED_P,		// 12 - shang tsung
 	LKYELO_P,		// 13 - kang
-	SMOKE2_P,		// 14 - smoke
+	R3PAL2_P,		// 14 - smoke
 	MOTARO_P,		// 15 - motaro
 	BGPAL1_P,		// 16 - shao kahn
 	noob_p	 		// 17 - noob palette

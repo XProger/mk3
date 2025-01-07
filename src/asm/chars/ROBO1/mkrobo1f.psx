@@ -172,32 +172,6 @@ a_crush_blood:
 	DD ROBOBLOOD18-robo_anitab1
 	DD ROBOBLOOD19-robo_anitab1
 	DD 0
-;a_flame_on
-;	DW RBFLAMEON1-robo_anitab1
-;	DW RBFLAMEON2-robo_anitab1
-;	DW RBFLAMEON3-robo_anitab1
-;	DW RBFLAMEON3-robo_anitab1
-;	DW RBFLAMEON3-robo_anitab1
-;	DW ani_sound
-;	DW $1f
-;	DW ani_sladd
-;	DW RFIRE1-robo_anitab1
-;	DW ani_slani_sleep
-;	DW RFIRE1-robo_anitab1
-;	DW ani_slani_sleep
-;	DW RFIRE2-robo_anitab1
-;	DW ani_slani_sleep
-;	DW RFIRE3-robo_anitab1
-;	DW ani_slani_sleep
-;	DW RFIRE4-robo_anitab1
-;	DW ani_slani_sleep
-;	DW RFIRE5-robo_anitab1
-;	DW ani_slani_sleep
-;	DW RFIRE6-robo_anitab1
-;	DW 0
-;	DW RBFLAMEON2-robo_anitab1
-;	DW RBFLAMEON1-robo_anitab1
-;	DW 0
 a_4bar:
 	DD RBCRUSH4BAR-robo_anitab1
 	DD 0
@@ -216,7 +190,7 @@ CRARM1:
 CRARM1_SUB:
 	DD CRARM1_IMG-robo_anitab1
 	DW 34, 12, -1, -33
-	DD   _RCRUSH_P
+	DD _RCRUSH_P-base_anims
 CRARM2:
 	DD CRARM2_SUB-robo_anitab1, 0
 CRARM2_SUB:
@@ -269,7 +243,7 @@ ROBOBLOOD1:
 ROBOBLOOD1_SUB:
 	DD ROBOBLOOD1_IMG-robo_anitab1
 	DW 75, 20, -59, -31
-	DD   _RBLOOD_P
+	DD _RBLOOD_P-base_anims
 ROBOBLOOD2:
 	DD ROBOBLOOD2_SUB-robo_anitab1, 0
 ROBOBLOOD2_SUB:
@@ -360,56 +334,10 @@ ROBOBLOOD19:
 ROBOBLOOD19_SUB:
 	DD ROBOBLOOD19_IMG-robo_anitab1
 	DW 222, 19, -18, -109
-;RBFLAMEON1
-;	DW RBFLAMEON1_SUB-robo_anitab1, 0
-;RBFLAMEON1_SUB
-;	DW RBFLAMEON1_IMG-robo_anitab1
-;	DH 52, 111, 20, -11
-;RBFLAMEON2
-;	DW RBFLAMEON2_SUB-robo_anitab1, 0
-;RBFLAMEON2_SUB
-;	DW RBFLAMEON2_IMG-robo_anitab1
-;	DH 51, 105, 22, -16
-;RBFLAMEON3
-;	DW RBFLAMEON3_SUB-robo_anitab1, 0
-;RBFLAMEON3_SUB
-;	DW RBFLAMEON3_IMG-robo_anitab1
-;	DH 65, 94, 21, -27
-;RFIRE1
-;	DW RFIRE1_SUB-robo_anitab1, 0
-;RFIRE1_SUB
-;	DW RFIRE1_IMG-robo_anitab1
-;	DH 30, 9, -40, -34
-;	dw _SKELFIR_P
-;RFIRE2
-;	DW RFIRE2_SUB-robo_anitab1, 0
-;RFIRE2_SUB
-;	DW RFIRE2_IMG-robo_anitab1
-;	DH 44, 12, -40, -31
-;RFIRE3
-;	DW RFIRE3_SUB-robo_anitab1, 0
-;RFIRE3_SUB
-;	DW RFIRE3_IMG-robo_anitab1
-;	DH 64, 15, -40, -29
-;RFIRE4
-;	DW RFIRE4_SUB-robo_anitab1, 0
-;RFIRE4_SUB
-;	DW RFIRE4_IMG-robo_anitab1
-;	DH 87, 18, -40, -26
-;RFIRE5
-;	DW RFIRE5_SUB-robo_anitab1, 0
-;RFIRE5_SUB
-;	DW RFIRE5_IMG-robo_anitab1
-;	DH 138, 24, -40, -20
-;RFIRE6
-;	DW RFIRE6_SUB-robo_anitab1, 0
-;RFIRE6_SUB
-;	DW RFIRE6_IMG-robo_anitab1
-;	DH 122, 46, -64, -11
 RBCRUSH4BAR:
 	DD RBCRUSH4BAR_IMG-robo_anitab1
 	DW 7, 128, -54, 9
-	DD	_RCRUSH_P
+	DD _RCRUSH_P-base_anims
 
 
 

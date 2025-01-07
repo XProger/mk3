@@ -1380,7 +1380,7 @@ RBSTANCE1:
 RBSTANCE1_SUB:
 	DD RBSTANCE1_IMG-robo1_anitab1
 	DW 55, 113, 26, -8
-	DD   _R1PAL1_P
+	DD _R1PAL1_P-base_anims
 RBSTANCE2:
 	DD RBSTANCE2_SUB-robo1_anitab1, 0
 RBSTANCE2_SUB:
@@ -2221,7 +2221,7 @@ RBMECARM1:
 RBMECARM1_SUB:
 	DD RBMECARM1_IMG-robo1_anitab1
 	DW 8, 6, 7, -21
-	DD   _MECARM_P
+	DD _MECARM_P-base_anims
 RBMECARM2:
 	DD RBMECARM2_SUB-robo1_anitab1, 0
 RBMECARM2_SUB:
@@ -2322,7 +2322,7 @@ ROBOSHOCK1:
 ROBOSHOCK1_SUB:
 	DD ROBOSHOCK1_IMG-robo1_anitab1
 	DW 54, 110, 28, -13
-	DD   _ROBSHKB_P
+	DD _ROBSHKB_P-base_anims
 RBSTUNNED1:
 	DD RBSTUNNED1_SUB-robo1_anitab1, 0
 RBSTUNNED1_SUB:
@@ -2428,7 +2428,7 @@ rocket1:
 rocket1_SUB:
 	DD rocket1_IMG-robo1_anitab1
 	DW 10, 37, 5, 11
-	DD   _ROCKET_P
+	DD _ROCKET_P-base_anims
 rocket2:
 	DD rocket2_SUB-robo1_anitab1, 0
 rocket2_SUB:
@@ -2602,7 +2602,7 @@ RBCHEST2_SUB:
 BOLT1:
 	DD BOLT1_IMG-robo1_anitab1
 	DW 4, 3, 3, 2
-	DD   _ROBSHKB_P
+	DD _ROBSHKB_P-base_anims
 BOLT2:
 	DD BOLT2_IMG-robo1_anitab1
 	DW 6, 5, 5, 4
@@ -2652,7 +2652,7 @@ RBAIRPUNCH5_SUB:
 TARGET1:
 	DD TARGET1_IMG-robo1_anitab1
 	DW 30, 26, 0, 0
-	DD   _TARGET_P
+	DD _TARGET_P-base_anims
 TARGET2:
 	DD TARGET2_IMG-robo1_anitab1
 	DW 30, 26, 0, 0
