@@ -262,7 +262,7 @@ BUBGUM1:
 BUBGUM1_SUB:
 	DD BUBGUM1_IMG-kano_anitab1
 	DW 5, 4, -7, -6
-	DD   _BUBBLE_P
+	DD _BUBBLE_P-base_anims
 BUBGUM2:
 	DD BUBGUM2_SUB-kano_anitab1, 0
 BUBGUM2_SUB:

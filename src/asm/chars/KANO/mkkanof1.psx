@@ -306,7 +306,7 @@ a_kano_rip_skel:
 ;LASEREYE1_SUB
 ;	DW LASEREYE1_IMG-kano_anitab1
 ;	DH 4, 4, -16, -8
-;	dw   LASEREY_P
+;	dw LASEREY_P-base_anims
 ;LASEREYE2
 ;	DW LASEREYE2_SUB-kano_anitab1, 0
 ;LASEREYE2_SUB
@@ -437,7 +437,7 @@ MAINBONE1:
 MAINBONE1_SUB:
 	DD MAINBONE1_IMG-kano_anitab1
 	DW 22, 20, -58, -16
-	DD _SKELLS_P
+	DD _SKELLS_P-base_anims
 KNRIPSKEL6:
 	DD KNRIPSKEL6_SUB-kano_anitab1, 0
 KNRIPSKEL6_SUB:

@@ -16,7 +16,7 @@ a_rib_cage:
 CAGE01:
 	DD CAGE01_IMG-base_anims
 	DW 21, 21, 12, 8
-	DD _CAGE_P
+	DD _CAGE_P-base_anims
 CAGE02:
 	DD CAGE02_IMG-base_anims
 	DW 23, 20, 14, 7

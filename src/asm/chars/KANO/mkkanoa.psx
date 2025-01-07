@@ -160,7 +160,7 @@ SPIDER1:
 SPIDER1_SUB:
 	DD SPIDER1_IMG-kano_anitab1
 	DW 57, 109, 25, -8
-	DD   _SPIDER_P
+	DD _SPIDER_P-base_anims
 SPIDER3:
 	DD SPIDER3_SUB-kano_anitab1, 0
 SPIDER3_SUB:
