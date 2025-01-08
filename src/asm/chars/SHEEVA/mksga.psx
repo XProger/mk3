@@ -140,7 +140,7 @@ SCORP1:
 SCORP1_SUB:
 	DD SCORP1_IMG-sg_anitab1
 	DW 62, 121, 25, -8
-	DD   _SCORP_P
+	DD _SCORP_P-base_anims
 SCORP3:
 	DD SCORP3_SUB-sg_anitab1, 0
 SCORP3_SUB:
