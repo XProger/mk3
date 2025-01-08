@@ -509,10 +509,6 @@ void load_perm_art(void);
 #define q_yes return(SYSTEM_CARRY_SET)
 #define q_no return(SYSTEM_CARRY_CLR)
 
-// use SCORE_P as base palette to calc the actual hw offset
-// TODO x64 fix hardcoded PSX palette address
-#define FIX_ADDR_PSX(addr) if ((sint32)addr < 0) { addr = (void*)((intptr_t)SCORE_P + (intptr_t)addr - 0x80010000); }
-
 #define SET_BLUE(rgb)  ((rgb) & (0x1f<<10))
 #define SET_GREEN(rgb)  ((rgb) & (0x1f<<5))
 #define SET_RED(rgb)  ((rgb) & 0x1f)

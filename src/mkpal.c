@@ -201,7 +201,6 @@ uint16 get_fore_pal(uint16 *pal_id)
 	uint16 cx,cy;
 
     ASSERT((sint32)pal_id > 0); // TODO recompile PSX data
-    FIX_ADDR_PSX(pal_id);
 
 	palptr=palram;
 
