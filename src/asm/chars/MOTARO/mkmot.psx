@@ -195,7 +195,6 @@ a_getup:
 	DD MOGETUP6-mot_anitab1
 	DD MOGETUP7-mot_anitab1
 	DD MOGETUP8-mot_anitab1
-;	DW MOGETUP9-mot_anitab1
 	DD MOSTANCE1-mot_anitab1
 	DD 0
 a_mot_zap:
@@ -670,11 +669,6 @@ MOGETUP8:
 MOGETUP8_SUB:
 	DD MOGETUP8_IMG-mot_anitab1
 	DW 156, 145, 106, -2
-;MOGETUP9
-;	DW MOGETUP9_SUB-mot_anitab1, 0
-;MOGETUP9_SUB
-;	DW MOGETUP9_IMG-mot_anitab1
-;	DH 136, 146, 106, -1
 MOLEG21:
 	DD MOLEG21_SUB-mot_anitab1, 0
 MOLEG21_SUB:

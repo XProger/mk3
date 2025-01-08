@@ -64,7 +64,7 @@ j_deathf1:
 DEATHA1:
 	DD DEATHA1_IMG-sk_anitab1
 	DW 100, 106, -55, 81
-	DD _DEATHA1P
+	DD _DEATHA1_P-base_anims
 DEATHA2:
 	DD DEATHA2_IMG-sk_anitab1
 	DW 84, 90, -59, 64
@@ -77,64 +77,64 @@ DEATHA4:
 DEATHA5:
 	DD DEATHA5_IMG-sk_anitab1
 	DW 83, 92, 0, 0
-	DD _DEATHA1P
+	DD _DEATHA1_P-base_anims
 DEATHA6:
 	DD DEATHA6_IMG-sk_anitab1
 	DW 84, 92, 0, 0
 DEATHB1:
 	DD DEATHB1_IMG-sk_anitab1
 	DW 110, 5, 0, 0
-	DD _DEATHA1P
+	DD _DEATHA1_P-base_anims
 DEATHB2:
 	DD DEATHB2_IMG-sk_anitab1
 	DW 109, 3, 0, 0
 DEATHC1:
 	DD DEATHC1_IMG-sk_anitab1
 	DW 58, 60, -37, -110
-	DD _DEATHA1P
+	DD _DEATHA1_P-base_anims
 DEATHC2:
 	DD DEATHC2_IMG-sk_anitab1
 	DW 59, 66, 0, 0
-	DD _DEATHA1P
+	DD _DEATHA1_P-base_anims
 DEATHC3:
 	DD DEATHC3_IMG-sk_anitab1
 	DW 60, 66, 0, 0
 DEATHD1:
 	DD DEATHD1_IMG-sk_anitab1
 	DW 100, 58, 158, -92
-	DD _DEATHA1P
+	DD _DEATHA1_P-base_anims
 DEATHD2:
 	DD DEATHD2_IMG-sk_anitab1
 	DW 105, 60, 0, 0
-	DD _DEATHA1P
+	DD _DEATHA1_P-base_anims
 DEATHD3:
 	DD DEATHD3_IMG-sk_anitab1
 	DW 104, 58, 0, 0
 DEATHE1:
 	DD DEATHE1_IMG-sk_anitab1
 	DW 107, 45, 166, -4
-	DD _DEATHA1P
+	DD _DEATHA1_P-base_anims
 DEATHE2:
 	DD DEATHE2_IMG-sk_anitab1
 	DW 100, 31, 158, -19
 DEATHE3:
 	DD DEATHE3_IMG-sk_anitab1
 	DW 104, 31, 0, 0
-	DD _DEATHA1P
+	DD _DEATHA1_P-base_anims
 DEATHE4:
 	DD DEATHE4_IMG-sk_anitab1
 	DW 104, 31, 0, 0
 DEATHF1:
 	DD DEATHF1_IMG-sk_anitab1
 	DW 57, 64, 0, 0
-	DD _DEATHA1P
+	DD _DEATHA1_P-base_anims
 DEATHF2:
 	DD DEATHF2_IMG-sk_anitab1
 	DW 57, 64, 0, 0
 TOPBEAM1:
 	DD TOPBEAM1_IMG-sk_anitab1
 	DW 13, 46, 0, 0
-	DD _DEATHA1P
+	DD _DEATHA1_P-base_anims
 TOPBEAM2:
 	DD TOPBEAM2_IMG-sk_anitab1
 	DW 14, 45, 0, 0
