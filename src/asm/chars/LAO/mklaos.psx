@@ -230,7 +230,7 @@ KLFRIEND17_SUB:
 LAODOG1:
 	DD LAODOG1_IMG-lao_anitab1
 	DW 50, 30, -1, -1
-	DD   _LAODOG_P
+	DD _LAODOG_P-base_anims
 LAODOG2:
 	DD LAODOG2_IMG-lao_anitab1
 	DW 50, 30, -1, -2
@@ -249,4 +249,4 @@ LAODOG6:
 FETCHHAT2:
 	DD FETCHHAT2_IMG-lao_anitab1
 	DW 32, 17, 15, 10
-	DD _FETCH_P
+	DD _FETCH_P-base_anims
