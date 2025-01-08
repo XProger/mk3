@@ -141,7 +141,7 @@ FLAME1:
 FLAME1_SUB:
 	DD FLAME1_IMG-_ind_panitab1
 	DW 46, 45, 32, 24
-	DD   _GRNFLM_P
+	DD _GRNFLM_P-_ind_panitab1
 FLAME2:
 	DD FLAME2_SUB-_ind_panitab1, 0
 FLAME2_SUB:

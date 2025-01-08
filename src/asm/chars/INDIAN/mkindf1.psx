@@ -125,44 +125,6 @@ ind_anitab2:
 	DD 0
 	DD 0
 a_dummy:
-;a_sky_light
-;	DW INSKYLIGHT2-ind_anitab1
-;	DW INSKYLIGHT4-ind_anitab1
-;	DW 0
-;	DW INSKYLIGHT5-ind_anitab1
-;	DW INSKYLIGHT6-ind_anitab1
-;	DW INSKYLIGHT7-ind_anitab1
-;	DW INSKYLIGHT8-ind_anitab1
-;	DW INSKYLIGHT9-ind_anitab1
-;	DW 0
-;a_sky_zap
-;	DW ZAP2-ind_anitab1
-;	DW ZAP3-ind_anitab1
-;	DW ZAP4-ind_anitab1
-;	DW ZAP5-ind_anitab1
-;	DW ZAP6-ind_anitab1
-;	DW ZAP7-ind_anitab1
-;	DW ZAP8-ind_anitab1
-;	DW ZAP9-ind_anitab1
-;	DW ZAP8-ind_anitab1
-;	DW ZAP7-ind_anitab1
-;	DW ZAP8-ind_anitab1
-;	DW ZAP9-ind_anitab1
-;	DW ZAP8-ind_anitab1
-;	DW ZAP7-ind_anitab1
-;	DW ZAP8-ind_anitab1
-;	DW ZAP9-ind_anitab1
-;	DW ZAP8-ind_anitab1
-;	DW ZAP7-ind_anitab1
-;	DW ZAP8-ind_anitab1
-;	DW ZAP9-ind_anitab1
-;	DW ZAP10-ind_anitab1
-;	DW ZAP11-ind_anitab1
-;	DW ZAP12-ind_anitab1
-;	DW ZAP13-ind_anitab1
-;	DW ZAP14-ind_anitab1
-;	DW ZAP15-ind_anitab1
-;	DW 0
 a_overhead_chop:
 	DD INAXEFATAL1-ind_anitab1
 	DD INAXEFATAL2-ind_anitab1
@@ -296,113 +258,6 @@ a_LUBZZ:
 	DD RBBZZ3-ind_anitab1
 	DD RBBZZ4-ind_anitab1
 	DD 0
-;INSKYLIGHT2
-;	DW INSKYLIGHT2_SUB-ind_anitab1, 0
-;INSKYLIGHT2_SUB
-;	DW INSKYLIGHT2_IMG-ind_anitab1
-;	DH 50, 111, 16, -5
-;INSKYLIGHT4
-;	DW INSKYLIGHT4_SUB-ind_anitab1, 0
-;INSKYLIGHT4_SUB
-;	DW INSKYLIGHT4_IMG-ind_anitab1
-;	DH 54, 138, 18, 20
-;INSKYLIGHT5
-;	DW INSKYLIGHT5_SUB-ind_anitab1, 0
-;INSKYLIGHT5_SUB
-;	DW INSKYLIGHT5_IMG-ind_anitab1
-;	DH 63, 124, 18, 7
-;INSKYLIGHT6
-;	DW INSKYLIGHT6_SUB-ind_anitab1, 0
-;INSKYLIGHT6_SUB
-;	DW INSKYLIGHT6_IMG-ind_anitab1
-;	DH 74, 102, 18, -14
-;INSKYLIGHT7
-;	DW INSKYLIGHT7_SUB-ind_anitab1, 0
-;INSKYLIGHT7_SUB
-;	DW INSKYLIGHT7_IMG-ind_anitab1
-;	DH 79, 81, 18, -36
-;INSKYLIGHT8
-;	DW INSKYLIGHT8_SUB-ind_anitab1, 0
-;INSKYLIGHT8_SUB
-;	DW INSKYLIGHT8_IMG-ind_anitab1
-;	DH 77, 67, 17, -49
-;INSKYLIGHT9
-;	DW INSKYLIGHT9_SUB-ind_anitab1, 0
-;INSKYLIGHT9_SUB
-;	DW INSKYLIGHT9_IMG-ind_anitab1
-;	DH 65, 56, 16, -60
-;ZAP2
-;	DW ZAP2_SUB-ind_anitab1, 0
-;ZAP2_SUB
-;	DW ZAP2_IMG-ind_anitab1
-;	DH 6, 144, 2, 222
-;	dw _ZAP_P
-;ZAP3
-;	DW ZAP3_SUB-ind_anitab1, 0
-;ZAP3_SUB
-;	DW ZAP3_IMG-ind_anitab1
-;	DH 48, 206, 23, 207
-;ZAP4
-;	DW ZAP4_SUB-ind_anitab1, 0
-;ZAP4_SUB
-;	DW ZAP4_IMG-ind_anitab1
-;	DH 88, 221, 42, 222
-;	dw _ZAP_P
-;ZAP5
-;	DW ZAP5_SUB-ind_anitab1, 0
-;ZAP5_SUB
-;	DW ZAP5_IMG-ind_anitab1
-;	DH 124, 224, 62, 223
-;ZAP6
-;	DW ZAP6_SUB-ind_anitab1, 0
-;ZAP6_SUB
-;	DW ZAP6_IMG-ind_anitab1
-;	DH 116, 222, 57, 223
-;ZAP7
-;	DW ZAP7_SUB-ind_anitab1, 0
-;ZAP7_SUB
-;	DW ZAP7_IMG-ind_anitab1
-;	DH 74, 222, 36, 223
-;ZAP8
-;	DW ZAP8_SUB-ind_anitab1, 0
-;ZAP8_SUB
-;	DW ZAP8_IMG-ind_anitab1
-;	DH 74, 222, 36, 223
-;ZAP9
-;	DW ZAP9_SUB-ind_anitab1, 0
-;ZAP9_SUB
-;	DW ZAP9_IMG-ind_anitab1
-;	DH 74, 222, 36, 223
-;ZAP10
-;	DW ZAP10_SUB-ind_anitab1, 0
-;ZAP10_SUB
-;	DW ZAP10_IMG-ind_anitab1
-;	DH 74, 222, 36, 223
-;ZAP11
-;	DW ZAP11_SUB-ind_anitab1, 0
-;ZAP11_SUB
-;	DW ZAP11_IMG-ind_anitab1
-;	DH 74, 222, 36, 223
-;ZAP12
-;	DW ZAP12_SUB-ind_anitab1, 0
-;ZAP12_SUB
-;	DW ZAP12_IMG-ind_anitab1
-;	DH 74, 222, 36, 223
-;ZAP13
-;	DW ZAP13_SUB-ind_anitab1, 0
-;ZAP13_SUB
-;	DW ZAP13_IMG-ind_anitab1
-;	DH 39, 221, 18, 222
-;ZAP14
-;	DW ZAP14_SUB-ind_anitab1, 0
-;ZAP14_SUB
-;	DW ZAP14_IMG-ind_anitab1
-;	DH 23, 190, 10, 207
-;ZAP15
-;	DW ZAP15_SUB-ind_anitab1, 0
-;ZAP15_SUB
-;	DW ZAP15_IMG-ind_anitab1
-;	DH 6, 144, 2, 222
 INAXEFATAL1:
 	DD INAXEFATAL1_SUB-ind_anitab1, 0
 INAXEFATAL1_SUB:
@@ -428,7 +283,7 @@ INLIGHTNG1:
 INLIGHTNG1_SUB:
 	DD INLIGHTNG1_IMG-ind_anitab1
 	DW 80, 82, -15, 105
-	DD   _LIGHTNG_P
+	DD _LIGHTNG_P-base_anims
 INLIGHTNG2:
 	DD INLIGHTNG2_SUB-ind_anitab1, 0
 INLIGHTNG2_SUB:

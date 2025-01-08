@@ -150,7 +150,7 @@ WOLF1:
 WOLF1_SUB:
 	DD WOLF1_IMG-ind_anitab1
 	DW 52, 106, 21, -10
-	DD   _WOLF_P
+	DD _WOLF_P-base_anims
 WOLF3:
 	DD WOLF3_SUB-ind_anitab1, 0
 WOLF3_SUB:
