@@ -20,7 +20,7 @@ j_fatal:
 FATALITY01:
     DD FATALITY01_IMG-base_anims
     DW 102, 1, -1, 0
-    DD _FATAL_P
+    DD _FATAL_P-base_anims
 FATALITY02:
     DD FATALITY02_IMG-base_anims
     DW 102, 8, -1, 0

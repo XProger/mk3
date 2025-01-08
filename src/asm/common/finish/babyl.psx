@@ -12,32 +12,32 @@ baby_text:
 BABALITY1:
     DD BABALITY1_IMG-base_anims
     DW 33, 29, 0, 0
-    DD   _BABYB_P
+    DD _BABYB_P-base_anims
 BABALITY2:
     DD BABALITY2_IMG-base_anims
     DW 31, 29, 0, 0
-    DD   _BABYA_P
+    DD _BABYA_P-base_anims
 BABALITY3:
     DD BABALITY3_IMG-base_anims
     DW 29, 29, 0, 0
-    DD   _BABYB_P
+    DD _BABYB_P-base_anims
 BABALITY4:
     DD BABALITY4_IMG-base_anims
     DW 27, 29, 0, 0
-    DD   _BABYA_P
+    DD _BABYA_P-base_anims
 BABALITY5:
     DD BABALITY5_IMG-base_anims
     DW 28, 29, 0, 0
-    DD   _BABYL_P
+    DD _BABYL_P-base_anims
 BABALITY6:
     DD BABALITY6_IMG-base_anims
     DW 30, 30, 0, 0
-    DD   _BABYI_P
+    DD _BABYI_P-base_anims
 BABALITY7:
     DD BABALITY7_IMG-base_anims
     DW 32, 29, 0, 0
-    DD   _BABYT_P
+    DD _BABYT_P-base_anims
 BABALITY8:
     DD BABALITY8_IMG-base_anims
     DW 34, 29, 0, 0
-    DD   _BABYY_P
+    DD _BABYY_P-base_anims

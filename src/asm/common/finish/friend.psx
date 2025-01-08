@@ -49,7 +49,7 @@ FRIEN1:
 FRIEN1_SUB:
     DD FRIEN1_IMG-base_anims
     DW 102, 49, 102, 11
-    DD   _FRIEN_P
+    DD _FRIEN_P-base_anims
 FRIEN2:
     DD FRIEN2_SUB-base_anims, 0
 FRIEN2_SUB:
@@ -75,7 +75,7 @@ DSHIP1:
 DSHIP1_SUB:
     DD DSHIP1_IMG-base_anims
     DW 98, 51, 0, 12
-    DD   _DSHIP_P
+    DD _DSHIP_P-base_anims
 DSHIP2:
     DD DSHIP2_SUB-base_anims, 0
 DSHIP2_SUB:
