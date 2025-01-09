@@ -57,8 +57,6 @@ extern uint16 LOADING_P[];
 
 void force_char(void)
 {
-    // TODO restore selected p2 char
-    p2_char = p1_char;
 // Not used or working bogus
 	return;
 }

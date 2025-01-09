@@ -4,17 +4,6 @@ set ML_EXE="C:\MASM615\ML.EXE"
 set OBJCOPY_EXE="C:\msys64\mingw64\bin\objcopy.exe"
 set DUMPBIN_EXE="C:\Program Files (x86)\Microsoft Visual Studio\VC98\Bin\DUMPBIN.EXE"
 
-rmdir /S /Q %OBJ_DIR% 2>NUL
-mkdir %OBJ_DIR% 2>NUL
-
-::for /d /r %%a in (*) do (
-::    for %%i in (%%a\*.asm) do (
-::		cd %%~nxa
-::		call :char %%~nxa %%~ni
-::		cd ..
-::    )
-::)
-
 call :conv attract\title ATTRACT MKTITLE
 call :conv attract\option ATTRACT MKOPTION
 call :conv attract\psel ATTRACT MKPSEL
@@ -37,7 +26,7 @@ EXIT /B
 	%OBJCOPY_EXE% -O binary %~1\%~3.obj ..\..\bin\%~2\%~3.OVL
 	%DUMPBIN_EXE% /SYMBOLS /NOLOGO "%~1\%~3.obj" | findstr "External" > temp.txt
 
-	rm %~1\%~3.obj 2>NUL
+	::rm %~1\%~3.obj 2>NUL
 	rm temp_split.txt 2>NUL
 
 	for /f "tokens=1-6 delims=| " %%a in (temp.txt) do (
