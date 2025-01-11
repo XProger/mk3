@@ -33,28 +33,14 @@
  * 			P I T / T H R O N E  S T U F F 					*
  ************************************************************/
 
-/********************
- Externals
- ********************/
-extern void *pit_anims[];
-extern void *a_saw[];
-extern void *SAW2[];
-extern void *SAW4[];
-extern void *SAW6[];
-extern void *THRONEWALL[];
-
-ADDRESS *pit_perm_list[]=
-{
-	(ADDRESS *)SAW2,
-	(ADDRESS *)SAW4,
-	(ADDRESS *)SAW6,
-	(ADDRESS *)THRONEWALL,
-	NULL
-};
+#define SAW2        GET_ITEM_REL(pit_perm_list, 0)
+#define SAW4        GET_ITEM_REL(pit_perm_list, 1)
+#define SAW6        GET_ITEM_REL(pit_perm_list, 2)
+#define THRONEWALL  GET_ITEM_REL(pit_perm_list, 3)
 
 void calla_pit(void)
 {
-	alloc_vram_perm_bg_list((ADDRESS *)pit_perm_list,&pit_anims);
+	alloc_vram_perm_bg_list((ADDRESS *)&pit_perm_list,&pit_anims);
 	return;
 }
 
@@ -101,7 +87,7 @@ void build_pit_saw(void)
 	/* build3 */
 	do
 	{
-		gso_dmawnz(obj,(ADDRESS)SAW2,pit_anims,0);
+		gso_dmawnz(obj,(ADDRESS)SAW2,&pit_anims,0);
 		alloc_cache((OIMGTBL *)SAW2,&pit_anims,obj);
 		obj->oypos.u.intpos=current_proc->pdata.p_ganiy+6;
 		obj->oxpos.u.intpos=ta9;
@@ -122,7 +108,7 @@ void saw_spin_proc(void)
 {
 	while ( 1 )
 	{
-		current_proc->pa9=(ADDRESS*)a_saw;
+		current_proc->pa9=(ADDRESS*)&a_saw;
 		framew(3);
 	}
 }
@@ -155,16 +141,16 @@ void pit_scroll_proc(void)
 	/* NOW... we put up the grad wall */
 	//gso_dmawnz_ns(obj,(ADDRESS)THRONEWALL,pit_anims,0);			// left side slab
 	//alloc_cache(THRONEWALL,&pit_anims,obj);
-	gso_dmawnz_ns(obj,(ADDRESS)&THRONEWALL,pit_anims,0);			// left side slab
-	alloc_cache((OIMGTBL *)&THRONEWALL,&pit_anims,obj);
+	gso_dmawnz_ns(obj,(ADDRESS)THRONEWALL,&pit_anims,0);			// left side slab
+	alloc_cache((OIMGTBL *)THRONEWALL,&pit_anims,obj);
 	set_xy_coordinates(obj,0,SCY(0xfe)+21);
 	oa9=obj;
 	insert_object(obj,&baklst4);
 
-	//gso_dmawnz_ns(obj,(ADDRESS)THRONEWALL,pit_anims,0);			// right side slab
+	//gso_dmawnz_ns(obj,(ADDRESS)THRONEWALL,&pit_anims,0);			// right side slab
 	//alloc_cache(THRONEWALL,&pit_anims,obj);
-	gso_dmawnz_ns(obj,(ADDRESS)&THRONEWALL,pit_anims,0);			// right side slab
-	alloc_cache((OIMGTBL *)&THRONEWALL,&pit_anims,obj);
+	gso_dmawnz_ns(obj,(ADDRESS)THRONEWALL,&pit_anims,0);			// right side slab
+	alloc_cache((OIMGTBL *)THRONEWALL,&pit_anims,obj);
 	flip_single(obj);
 	obj->oypos.u.intpos=oa9->oypos.u.intpos;
 	obj->oxpos.u.intpos=oa9->oxpos.u.intpos+oa9->osize.u.xpos;

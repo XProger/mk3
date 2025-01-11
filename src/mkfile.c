@@ -305,9 +305,9 @@ char *level_texture_filename[]=
 	"BKGDS\\ARTBRIG.BIN",             // 4, bridge
 	"BKGDS\\ARTSOUL.BIN",             // 5, soul & balcony & hidden nowall
 	(char *)NO_FILE,                  // 6, bell
-	"BKGDS\\ARTTEMP.BIN",             // 7, temple
-	"BKGDS\\ARTGRAV.BIN",             // 8, grave
-	"BKGDS\\ARTPIT.BIN",              // 9, pit
+	(char *)NO_FILE,                  // 7, temple
+	(char *)NO_FILE,                  // 8, grave
+	(char *)NO_FILE,                  // 9, pit
 	"ATTRACT\\ARTBUYIN.BIN",          // 10, buyin
 	(char *)NO_FILE,                  // 11, bio
 	(char *)NO_FILE,                  // 12, load via SELECT

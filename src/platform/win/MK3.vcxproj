@@ -160,7 +160,6 @@
     <MASM Include="..\..\asm\mkmock.asm" />
     <MASM Include="..\..\asm\mknames.asm" />
     <MASM Include="..\..\asm\mkpalrgb.asm" />
-    <MASM Include="..\..\asm\mkpit.asm" />
     <MASM Include="..\..\asm\mkportal.asm" />
     <MASM Include="..\..\asm\mksbst.asm" />
     <MASM Include="..\..\asm\mkscombo.asm" />

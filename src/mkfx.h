@@ -76,7 +76,6 @@ typedef struct gexplode
 	sint16 g_x;			// x coord offset of dude
 	sint16 g_y;			// y coord offset of dude
 	sint16 g_grav;		// gravity
-	void *g_simg;		// starting image
 	void *g_anim;		// animation table
 	sint16 g_xvrange;	// x vel range (sll 8)
 	sint16 g_xvmin;		// x vel min (sll 8)

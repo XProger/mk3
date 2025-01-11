@@ -188,9 +188,6 @@
     <MASM Include="..\..\asm\mkpalrgb.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mkpit.asm">
-      <Filter>asm</Filter>
-    </MASM>
     <MASM Include="..\..\asm\mkportal.asm">
       <Filter>asm</Filter>
     </MASM>

@@ -49,21 +49,6 @@ extern void *hit_s[];
 extern void *combo_heap[];
 extern void *TOASTY[];
 
-/* gut anims */
-extern void *pit_anims[];
-extern void *ARM_B01[];
-extern void *a_arm2[];
-extern void *LEG01[];
-extern void *a_leg[];
-extern void *BONE01[];
-extern void *a_bone[];
-extern void *CAGE01[];
-extern void *a_rib_cage[];
-extern void *SKULL01[];
-extern void *a_skull[];
-extern void *PORK01[];
-extern void *a_pork[];
-
 /* mercy stuff */
 extern void *MERCY_01[];
 extern OIMGTBL MERCY_13;
@@ -140,7 +125,6 @@ extern void *TOWER_MEDIUM01[];
 extern void *TOWER_LARGE01[];
 
 /* blood */
-extern void *a_blood_explode[];
 extern void *blood_anims[];
 
 /* danger */
@@ -1068,12 +1052,38 @@ void sonya_animal_fx(void)
 ******************************************************************************/
 GEXPLODE ge_pit_mulch[]=
 {
-	{1,SCX(0),SCY(0x20),SCY(0x4000),ARM_B01,a_arm2,(SCX(0x201)&0xfffe)+1,SCX(0x00),SCY(0x700),SCY(0x300),3,4},
-	{1,SCX(0),SCY(0x20),SCY(0x4000),LEG01,a_leg,(SCX(0x201)&0xfffe)+1,SCX(0x00),SCY(0x700),SCY(0x300),3,4},
-	{3,SCX(0x0),SCY(0x40),SCY(0x4000),BONE01,a_bone,(SCX(0x401)&0xfffe)+1,SCX(0x00),SCY(0x600),SCY(0x200),3,4},
-	{2,SCX(0x0),SCY(0x40),SCY(0x4000),PORK01,a_pork,(SCX(0x401)&0xfffe)+1,SCX(0x00),SCY(0x600),SCY(0x200),3,4},
-	{0}
+    {1, SCX(0),   SCY(0x20), SCY(0x4000), &a_arm2,  (SCX(0x201) & 0xfffe) + 1, SCX(0x00), SCY(0x700), SCY(0x300), 3, 4},
+    {1, SCX(0),   SCY(0x20), SCY(0x4000), &a_leg,   (SCX(0x201) & 0xfffe) + 1, SCX(0x00), SCY(0x700), SCY(0x300), 3, 4},
+    {3, SCX(0x0), SCY(0x40), SCY(0x4000), &a_bone,  (SCX(0x401) & 0xfffe) + 1, SCX(0x00), SCY(0x600), SCY(0x200), 3, 4},
+    {2, SCX(0x0), SCY(0x40), SCY(0x4000), &a_pork,  (SCX(0x401) & 0xfffe) + 1, SCX(0x00), SCY(0x600), SCY(0x200), 3, 4},
+    {0}
 };
+
+// TODO use only ge_floor but different anims
+GEXPLODE ge_floor[]=
+{
+    {5, 0x0000, 0x0020, SCY(0x4000), &a_small_rock,         (SCX(0x0200) & 0xfffe) + 1, SCX(0x0000), SCY(0x0d00), SCY(0x0600), 3, 0},
+    {6, 0x0000, 0x0020, SCY(0x4000), &a_med_rock,           (SCX(0x0200) & 0xfffe) + 1, SCX(0x0100), SCY(0x0600), SCY(0x0400), 3, 1},
+    {2, 0x0000, 0x0020, SCY(0x4000), &a_large_rock,         (SCX(0x0200) & 0xfffe) + 1, SCX(0x0000), SCY(0x0c00), SCY(0x0600), 3, 2},
+    {0}
+};
+
+GEXPLODE ge_city_floor[]=
+{
+    {5, 0x0000, 0x0020, SCY(0x4000), &a_city_small_rock,    (SCX(0x0200) & 0xfffe) + 1, SCX(0x0000), SCY(0x0d00), SCY(0x0600), 3, 0},
+    {6, 0x0000, 0x0020, SCY(0x4000), &a_city_med_rock,      (SCX(0x0200) & 0xfffe) + 1, SCX(0x0100), SCY(0x0600), SCY(0x0400), 3, 1},
+    {2, 0x0000, 0x0020, SCY(0x4000), &a_city_large_rock,    (SCX(0x0200) & 0xfffe) + 1, SCX(0x0000), SCY(0x0c00), SCY(0x0600), 3, 2},
+    {0}
+};
+
+GEXPLODE ge_tower_floor[]=
+{
+    {5, 0x0000, 0x0020, SCY(0x4000), &a_tower_small_rock,   (SCX(0x0200) & 0xfffe) + 1, SCX(0x0000), SCY(0x0d00), SCY(0x0600), 3, 0},
+    {6, 0x0000, 0x0020, SCY(0x4000), &a_tower_med_rock,     (SCX(0x0200) & 0xfffe) + 1, SCX(0x0100), SCY(0x0600), SCY(0x0400), 3, 1},
+    {2, 0x0000, 0x0020, SCY(0x4000), &a_tower_large_rock,   (SCX(0x0200) & 0xfffe) + 1, SCX(0x0000), SCY(0x0c00), SCY(0x0600), 3, 2},
+    {0}
+};
+
 
 void pit_mulch(void)
 {
@@ -1112,7 +1122,7 @@ void pit_blood_explode_proc(void)
 	OBJECT *oa11=current_proc->pa8;
 	OBJECT *obj;
 
-	current_proc->pa9=(ADDRESS*)a_blood_explode;
+	current_proc->pa9=(ADDRESS*)&a_blood_explode;
 	gmo_proc(&pit_anims);
 	obj=current_proc->pa8;
 
@@ -3025,35 +3035,6 @@ void shadow_dummy_proc(void)
 }
 
 /******************************************************************************
-******************************************************************************/
-
-GEXPLODE ge_floor[]=
-{
-	{5,0x0000,0x0020,SCY(0x4000),SMALL01,a_small_rock,(SCX(0x0200)&0xfffe)+1,SCX(0x0000),SCY(0x0d00),SCY(0x0600),3,0},
-	{6,0x0000,0x0020,SCY(0x4000),MEDIUM01,a_med_rock,(SCX(0x0200)&0xfffe)+1,SCX(0x0100),SCY(0x0600),SCY(0x0400),3,1},
-	{2,0x0000,0x0020,SCY(0x4000),LARGE01,a_large_rock,(SCX(0x0200)&0xfffe)+1,SCX(0x0000),SCY(0x0c00),SCY(0x0600),3,2},
-	{0}
-};
-
-GEXPLODE ge_city_floor[]=
-{
-	{5,0x0000,0x0020,SCY(0x4000),CITY_SMALL01,a_city_small_rock,(SCX(0x0200)&0xfffe)+1,SCX(0x0000),SCY(0x0d00),SCY(0x0600),3,0},
-	{6,0x0000,0x0020,SCY(0x4000),CITY_MEDIUM01,a_city_med_rock,(SCX(0x0200)&0xfffe)+1,SCX(0x0100),SCY(0x0600),SCY(0x0400),3,1},
-	{2,0x0000,0x0020,SCY(0x4000),CITY_LARGE01,a_city_large_rock,(SCX(0x0200)&0xfffe)+1,SCX(0x0000),SCY(0x0c00),SCY(0x0600),3,2},
-	{0}
-};
-
-GEXPLODE ge_tower_floor[]=
-{
-	{5,0x0000,0x0020,SCY(0x4000),TOWER_SMALL01,a_tower_small_rock,(SCX(0x0200)&0xfffe)+1,SCX(0x0000),SCY(0x0d00),SCY(0x0600),3,0},
-	{6,0x0000,0x0020,SCY(0x4000),TOWER_MEDIUM01,a_tower_med_rock,(SCX(0x0200)&0xfffe)+1,SCX(0x0100),SCY(0x0600),SCY(0x0400),3,1},
-	{2,0x0000,0x0020,SCY(0x4000),TOWER_LARGE01,a_tower_large_rock,(SCX(0x0200)&0xfffe)+1,SCX(0x0000),SCY(0x0c00),SCY(0x0600),3,2},
-	{0}
-};
-
-
-
-/******************************************************************************
  Function: void floor_explode(void)
 
  By: David Schwartz
@@ -3278,9 +3259,10 @@ void spawn_1_piece(GEXPLODE *gtbl,short xpos,short ypos,uint16 flip,void *heap)
 	OBJECT *obj;
 	PROCESS *ptemp;
 	sint32 min,range;
+    ADDRESS img = (ADDRESS)GET_ITEM_REL(heap, 0);
 
-	gso_dmawnz(obj,(ADDRESS)gtbl->g_simg,heap,0);
- 	alloc_cache(gtbl->g_simg,heap,obj);
+	gso_dmawnz(obj,img,heap,0);
+ 	alloc_cache(img,heap,obj);
 
 	min=(gtbl->g_xvmin)<<7;
 	range=(gtbl->g_xvrange & 0xfffe)<<8;				// rid "do a flip bit"

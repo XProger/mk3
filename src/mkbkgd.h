@@ -464,6 +464,17 @@ extern void *dlists_end2[];
 #define a_moon                  player_heap[0x000009C8]
 #define grave_anims             player_heap[0x000009C8]
 
+// mkpit
+#define pit_module              player_heap[0x000009F8]
+#define pit_perm_list           player_heap[0x00000A60]
+#define pit_anims               player_heap[0x00000A74]
+#define a_saw                   player_heap[0x00000A78]
+#define a_arm2                  player_heap[0x00000AE0]
+#define a_leg                   player_heap[0x00000B1C]
+#define a_bone                  player_heap[0x00000B70]
+#define a_blood_explode         player_heap[0x00000BB4]
+#define a_pork                  player_heap[0x00000BDC]
+
 extern	sint32 roof_module[];
 extern	sint32 subway_module[];
 extern	sint32 street_module[];
@@ -471,7 +482,6 @@ extern	sint32 bridge_module[];
 extern	sint32 tower_module[];
 
 extern	sint32 soul_module[];
-extern	sint32 pit_module[];
 extern	sint32 bank_module[];
 extern	sint32 portal_module[];
 extern	sint32 nowall_module[];
