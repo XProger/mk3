@@ -673,7 +673,7 @@ uint32 get_walk_info_f(void)
 {
 	OBJECT *obj=current_proc->pa8;
 
-	static short walk_forward_info[][2] = {
+	static sint32 walk_forward_info[][2] = {
 		/* anim speed, velocity */
 		{5,SCX(0x3800)},	//  0 - kano
 		{5,SCX(0x3000)},	//  1 - sonya
@@ -722,7 +722,7 @@ uint32 get_walk_info_b(void)
 {
 	OBJECT *obj=current_proc->pa8;
 
-	static short walk_backward_info[][2] = {
+	static sint32 walk_backward_info[][2] = {
 		/* anim speed, velocity */
 		{5,SCX(0x2400)},	// 0 - kano
 		{5,SCX(0x2400)},	// 1 - sonya

@@ -507,20 +507,20 @@ void create_1_piece(void *pa7,short pa0,short pa1,short pa2)
 			swpal(pal,obj);
 	}
 
-	/* cone3 */
-	if (pa2)
-	{
-		flip_multi(obj);
-		obj->oxvel.pos=-SSPEED;
-		obj->oxpos.u.intpos=(pa0*SCF_X/100)-(-SDIST);
-		obj->oypos.u.intpos=pa1*SCF_Y/100;
-	}
-	else
-	{
-		obj->oxvel.pos=SSPEED;
-		obj->oxpos.u.intpos=(pa0*SCF_X/100)-(SDIST);
-		obj->oypos.u.intpos=pa1*SCF_Y/100;
-	}
+    /* cone3 */
+    if (pa2)
+    {
+        flip_multi(obj);
+        obj->oxvel.pos = -SSPEED;
+        obj->oxpos.u.intpos = SCX(pa0) + SDIST;
+        obj->oypos.u.intpos = SCY(pa1);
+    }
+    else
+    {
+        obj->oxvel.pos = SSPEED;
+        obj->oxpos.u.intpos = SCX(pa0) - SDIST;
+        obj->oypos.u.intpos = SCY(pa1);
+    }
 
 	set_noscroll(obj);
 

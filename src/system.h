@@ -118,15 +118,25 @@ typedef uint16 (*FUNCW)();                      /* void function with a word ret
 #define LOCKUP ASSERT(0)
 
 /* scale macros */
-#define SCF_X 80                                                        /* scale factor percent x */
-#define SCF_Y 85                                                        /* scale factor percent y */
+#define NO_SCALE_DIV
 
-#define SCALE_FACTOR_X ((float)SCF_X/100)                       /* scale factor between sony and arcade X */
-#define SCALE_FACTOR_Y ((float)SCF_Y/100)                       /* scale factor between sony and arcade Y */
+#ifdef NO_SCALE_DIV
+    #define SCF_X (((sint32)80 << 10) / 100)               /* scale factor percent x */
+    #define SCF_Y (((sint32)85 << 10) / 100)               /* scale factor percent y */
+
+    #define SCX(_x) ((SCF_X * (_x)) >> 10)
+    #define SCY(_y) ((SCF_Y * (_y)) >> 10)
+#else
+    #define SCF_X 80                                                        /* scale factor percent x */
+    #define SCF_Y 85                                                        /* scale factor percent y */
+
+    #define SCALE_FACTOR_X ((float)SCF_X/100)                       /* scale factor between sony and arcade X */
+    #define SCALE_FACTOR_Y ((float)SCF_Y/100)                       /* scale factor between sony and arcade Y */
 
 
-#define SCX(_x) ((sint32)(SCALE_FACTOR_X*(sint32)(_x)))
-#define SCY(_y) ((sint32)(SCALE_FACTOR_Y*(sint32)(_y)))
+    #define SCX(_x) ((sint32)(SCALE_FACTOR_X*(sint32)(_x)))
+    #define SCY(_y) ((sint32)(SCALE_FACTOR_Y*(sint32)(_y)))
+#endif
 
 #define SCX_V(_x,_v) ((sint32)((_v)*(sint32)(_x)))
 #define SCY_V(_y,_v) ((sint32)((_v)*(sint32)(_y)))

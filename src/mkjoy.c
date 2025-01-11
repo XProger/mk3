@@ -1885,15 +1885,20 @@ uint16 strike_check(STRKTBL *strkinfo,uint16 testflag)
 	if ((current_proc->pdata.p_otherguy)->oflags2 & M_NOCOL)
 		return(SYSTEM_CARRY_CLR);				// he is invincible --> no collision allowed
 
-	/* setup attack collision box */
-	tl_attack.u.ypos=obj->oypos.u.intpos+strkinfo->syoff*SCF_Y/100;		// top left ypos
+    /* setup attack collision box */
+    tl_attack.u.ypos = obj->oypos.u.intpos + SCY(strkinfo->syoff);		// top left ypos
 
-	if (obj->oflags & M_FLIPH)
-		tl_attack.u.xpos=obj->oxpos.u.intpos-strkinfo->sxoff*SCF_X/100;	// flipped then strike box is xpos-xoff
-	else tl_attack.u.xpos=obj->oxpos.u.intpos+(strkinfo->sxoff-strkinfo->sxsize)*SCF_X/100;	// no flip strike box is xpos+(xoff-xsize)
+    if (obj->oflags & M_FLIPH)
+    {
+        tl_attack.u.xpos = obj->oxpos.u.intpos - SCX(strkinfo->sxoff);	// flipped then strike box is xpos-xoff
+    }
+    else
+    {
+        tl_attack.u.xpos = obj->oxpos.u.intpos + SCX(strkinfo->sxoff - strkinfo->sxsize);	// no flip strike box is xpos+(xoff-xsize)
+    }
 
-	lr_attack.u.xpos=tl_attack.u.xpos+strkinfo->sxsize*SCF_X/100;
-	lr_attack.u.ypos=tl_attack.u.ypos+strkinfo->sysize*SCF_Y/100;
+    lr_attack.u.xpos = tl_attack.u.xpos + SCX(strkinfo->sxsize);
+    lr_attack.u.ypos = tl_attack.u.ypos + SCY(strkinfo->sysize);
 
 #if COLLISION_BOX
 	if (testflag==0)
