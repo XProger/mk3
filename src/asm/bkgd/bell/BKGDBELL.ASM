@@ -276,12 +276,12 @@ _bell_module:
     DD  _skew_7
 
     ALIGN 4
-    PUBLIC _bell_vram_list
-_bell_vram_list:
-    DD _BELLHOLE2   - _bell_vram_list
-    DD _BELLHOLE1A  - _bell_vram_list
-    DD _BELLHOLE1B  - _bell_vram_list
-    DD _EJBSPIKE    - _bell_vram_list
+    PUBLIC _bell_perm_list
+_bell_perm_list:
+    DD _BELLHOLE2   - _bell_perm_list
+    DD _BELLHOLE1A  - _bell_perm_list
+    DD _BELLHOLE1B  - _bell_perm_list
+    DD _EJBSPIKE    - _bell_perm_list
     DD 0
 
 ;*********************************

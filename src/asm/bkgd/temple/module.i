@@ -1,9 +1,9 @@
-	;CNOP 0, 4
+	ALIGN 4
 temple4BMOD:
 	DW   491,   161
-	DD    54, temple4_BLK, MKTEMP2z_HDR, _MKTEMP2x_CLT
+	DD    54, temple4_BLK - temple4BMOD, MKTEMP2z_HDR - temple4BMOD, _MKTEMP2x_CLT - temple4BMOD
 
-	;CNOP 0, 4
+	ALIGN 4
 temple4_BLK:
 	DW    32,    64,    64, 00900H,    15
 	DW    33,    33,    64, 00900H,    17
@@ -60,12 +60,12 @@ temple4_BLK:
 	DW   418,   120,    64, 00910H,    16
 	DW   427,    63,    64, 00910H,    15
 
-	;CNOP 0, 4
+	ALIGN 4
 temple1BMOD:
 	DW  1004,    93
-	DD    21, temple1_BLK, MKTEMP2z_HDR, _MKTEMP2x_CLT
+	DD    21, temple1_BLK - temple1BMOD, MKTEMP2z_HDR - temple1BMOD, _MKTEMP2x_CLT - temple1BMOD
 
-	;CNOP 0, 4
+	ALIGN 4
 temple1_BLK:
 	DW    22,    10,    64, 00100H,     0
 	DW    69,    10,    64, 00100H,     1
@@ -89,12 +89,12 @@ temple1_BLK:
 	DW   895,    10,    64, 00110H,     0
 	DW   942,    10,    64, 00110H,    50
 
-	;CNOP 0, 4
+	ALIGN 4
 temple2BMOD:
 	DW   605,    89
-	DD     7, temple2_BLK, MKTEMP2z_HDR, _MKTEMP2x_CLT
+	DD     7, temple2_BLK - temple2BMOD, MKTEMP2z_HDR - temple2BMOD, _MKTEMP2x_CLT - temple2BMOD
 
-	;CNOP 0, 4
+	ALIGN 4
 temple2_BLK:
 	DW    18,    10,    64, 00500H,    13
 	DW   138,    10,    64, 00500H,    13
@@ -104,12 +104,12 @@ temple2_BLK:
 	DW   425,    10,    64, 00510H,    13
 	DW   545,    10,    64, 00510H,    13
 
-	;CNOP 0, 4
+	ALIGN 4
 temple3BMOD:
 	DW   854,   227
-	DD    40, temple3_BLK, MKTEMP2z_HDR, _MKTEMP2x_CLT
+	DD    40, temple3_BLK - temple3BMOD, MKTEMP2z_HDR - temple3BMOD, _MKTEMP2x_CLT - temple3BMOD
 
-	;CNOP 0, 4
+	ALIGN 4
 temple3_BLK:
 	DW    48,    35,    64, 00200H,     3
 	DW    57,    86,    64, 00600H,     4
@@ -152,12 +152,12 @@ temple3_BLK:
 	DW   755,   182,    64, 00610H,     7
 	DW   761,   117,    64, 00610H,     8
 
-	;CNOP 0, 4
+	ALIGN 4
 temple0BMOD:
 	DW  1220,    53
-	DD    11, temple0_BLK, MKTEMP2z_HDR, _MKTEMP2x_CLT
+	DD    11, temple0_BLK - temple0BMOD, MKTEMP2z_HDR - temple0BMOD, _MKTEMP2x_CLT - temple0BMOD
 
-	;CNOP 0, 4
+	ALIGN 4
 temple0_BLK:
 	DW     9,     9,    64, 00A00H,     2
 	DW   129,     9,    64, 00A00H,     2
@@ -171,7 +171,7 @@ temple0_BLK:
 	DW  1089,     9,    64, 00A00H,     2
 	DW  1194,     9,    64, 00A00H,     2
 
-	;CNOP 0, 4
+	ALIGN 4
 MKTEMP2z_HDR:
 	DW     0,   133,    27,    48,    64
 	DW     0,   197,    48,    48,    64

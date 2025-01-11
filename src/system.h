@@ -118,9 +118,9 @@ typedef uint16 (*FUNCW)();                      /* void function with a word ret
 #define LOCKUP ASSERT(0)
 
 /* scale macros */
-#define NO_SCALE_DIV
+//#define NO_SCALE_DIV
 
-#ifdef NO_SCALE_DIV
+#ifdef NO_SCALE_DIV // not enough precission for bg scroll
     #define SCF_X (((sint32)80 << 10) / 100)               /* scale factor percent x */
     #define SCF_Y (((sint32)85 << 10) / 100)               /* scale factor percent y */
 

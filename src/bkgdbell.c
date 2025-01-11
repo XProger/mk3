@@ -30,13 +30,10 @@
 #include "mkjoy.h"
 #include "mktext.h"
 
-#define BELLHOLE2   0
-#define BELLHOLE1A  1
-#define BELLHOLE1B  2
-#define EJBSPIKE    3
-
-#define BELL_VRAM_LIST(index) (void*)((ADDRESS*)&bell_vram_list + (ADDRESS)(((sint32*)&bell_vram_list)[(index)]))
-
+#define BELLHOLE2   GET_ITEM_REL(bell_perm_list, 0)
+#define BELLHOLE1A  GET_ITEM_REL(bell_perm_list, 1)
+#define BELLHOLE1B  GET_ITEM_REL(bell_perm_list, 2)
+#define EJBSPIKE    GET_ITEM_REL(bell_perm_list, 3)
 
 /* Prototypes */
 void calla_bell(void);
@@ -60,7 +57,7 @@ void calla_bell(void);
 ******************************************************************************/
 void calla_bell(void)
 {
-	alloc_vram_perm_bg_list((ADDRESS*)&bell_vram_list,&bell_anims);
+	alloc_vram_perm_bg_list((ADDRESS*)&bell_perm_list,&bell_anims);
 	return;
 }
 
@@ -293,10 +290,9 @@ copy81:
 OBJECT *make_a_spike(void)
 {
 	OBJECT *obj;
-    void *spike = BELL_VRAM_LIST(EJBSPIKE);
 
-	gso_dmawnz(obj,(ADDRESS)spike,&bell_anims,0);
-	alloc_cache((OIMGTBL *)spike,&bell_anims,obj);
+	gso_dmawnz(obj,(ADDRESS)EJBSPIKE,&bell_anims,0);
+	alloc_cache((OIMGTBL*)EJBSPIKE,&bell_anims,obj);
 	obj->oxpos.u.intpos=(sint16)current_proc->a3;
 	obj->oypos.u.intpos=SCY(0xa80)+12;
 	current_proc->a3+=SCX(15);			// spike spacing
@@ -330,7 +326,7 @@ void fix_broken_pieces(OBJECT *pa8)
 	{
 		pa8->oheap=&bell_anims;
 		current_proc->pa8=pa8;
-		animate(SINGLE_ANI,(OIMGTBL*)BELL_VRAM_LIST(BELLHOLE2),pa8->oflags);
+		animate(SINGLE_ANI,(OIMGTBL*)BELLHOLE2,pa8->oflags);
 		if (current_proc->a3)
 			flip_single(pa8);
 
@@ -350,13 +346,13 @@ void fix_broken_pieces(OBJECT *pa8)
 
 void floor_piece(void)
 {
-	flr2((OIMGTBL*)BELL_VRAM_LIST(BELLHOLE2));
+	flr2((OIMGTBL*)BELLHOLE2);
 }
 
 void broken_floor_a(void)
 {
 	current_proc->a7-=SCY(25);
-	flr2((OIMGTBL*)BELL_VRAM_LIST(BELLHOLE1A));
+	flr2((OIMGTBL*)BELLHOLE1A);
 	current_proc->a7+=SCY(25);
 	return;
 }
@@ -364,7 +360,7 @@ void broken_floor_a(void)
 void broken_floor_b(void)
 {
 	current_proc->a7-=SCY(25);
-	flr2((OIMGTBL*)BELL_VRAM_LIST(BELLHOLE1B));
+	flr2((OIMGTBL*)BELLHOLE1B);
 	current_proc->a7+=SCY(25);
 	return;
 }

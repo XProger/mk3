@@ -101,45 +101,45 @@ _psel_module:
     DD END_LIST
 
     ALIGN 4
-    PUBLIC _psel_vram_list
-_psel_vram_list:
-    DD _HDSHANG    - _psel_vram_list
-    DD _HDSUBZERO  - _psel_vram_list
-    DD _HDSWAT     - _psel_vram_list
-    DD _HDBRIDE    - _psel_vram_list
-    DD _HDJAX      - _psel_vram_list
-    DD _HDLAO      - _psel_vram_list
-    DD _HDSONYA    - _psel_vram_list
-    DD _HDKANO     - _psel_vram_list
-    DD _HDMUSTARD  - _psel_vram_list
-    DD _HDLIUKANG  - _psel_vram_list
-    DD _HDSHEGORO  - _psel_vram_list
-    DD _HDINDIAN   - _psel_vram_list
-    DD _HDKETCHUP  - _psel_vram_list
-    DD _HDTUSKAN   - _psel_vram_list
-    DD _HDSHAO     - _psel_vram_list
-    DD _HDMOTARO   - _psel_vram_list
-    DD _HDSMOKE    - _psel_vram_list
-    DD _HDQUESTION - _psel_vram_list
-    DD _BOX_01     - _psel_vram_list
-    DD _BOX_02     - _psel_vram_list
-    DD _BOX_03     - _psel_vram_list
-    DD _BOX_04     - _psel_vram_list
-    DD _BOX_05     - _psel_vram_list
-    DD _BOX_06     - _psel_vram_list
-    DD _BOX_07     - _psel_vram_list
-    DD _BOX_08     - _psel_vram_list
-    DD _BOX_09     - _psel_vram_list
-    DD _SCURSOR    - _psel_vram_list
-    DD _MKCOIN_01  - _psel_vram_list
-    DD _MKCOIN_02  - _psel_vram_list
-    DD _MKCOIN_03  - _psel_vram_list
-    DD _MKCOIN_04  - _psel_vram_list
-    DD _MKCOIN_05  - _psel_vram_list
-    DD _MKCOIN_06  - _psel_vram_list
-    DD _MKCOIN_07  - _psel_vram_list
-    DD _MKCOIN_08  - _psel_vram_list
-    DD _MKCOIN_09  - _psel_vram_list
+    PUBLIC _psel_perm_list
+_psel_perm_list:
+    DD _HDSHANG    - _psel_perm_list
+    DD _HDSUBZERO  - _psel_perm_list
+    DD _HDSWAT     - _psel_perm_list
+    DD _HDBRIDE    - _psel_perm_list
+    DD _HDJAX      - _psel_perm_list
+    DD _HDLAO      - _psel_perm_list
+    DD _HDSONYA    - _psel_perm_list
+    DD _HDKANO     - _psel_perm_list
+    DD _HDMUSTARD  - _psel_perm_list
+    DD _HDLIUKANG  - _psel_perm_list
+    DD _HDSHEGORO  - _psel_perm_list
+    DD _HDINDIAN   - _psel_perm_list
+    DD _HDKETCHUP  - _psel_perm_list
+    DD _HDTUSKAN   - _psel_perm_list
+    DD _HDSHAO     - _psel_perm_list
+    DD _HDMOTARO   - _psel_perm_list
+    DD _HDSMOKE    - _psel_perm_list
+    DD _HDQUESTION - _psel_perm_list
+    DD _BOX_01     - _psel_perm_list
+    DD _BOX_02     - _psel_perm_list
+    DD _BOX_03     - _psel_perm_list
+    DD _BOX_04     - _psel_perm_list
+    DD _BOX_05     - _psel_perm_list
+    DD _BOX_06     - _psel_perm_list
+    DD _BOX_07     - _psel_perm_list
+    DD _BOX_08     - _psel_perm_list
+    DD _BOX_09     - _psel_perm_list
+    DD _SCURSOR    - _psel_perm_list
+    DD _MKCOIN_01  - _psel_perm_list
+    DD _MKCOIN_02  - _psel_perm_list
+    DD _MKCOIN_03  - _psel_perm_list
+    DD _MKCOIN_04  - _psel_perm_list
+    DD _MKCOIN_05  - _psel_perm_list
+    DD _MKCOIN_06  - _psel_perm_list
+    DD _MKCOIN_07  - _psel_perm_list
+    DD _MKCOIN_08  - _psel_perm_list
+    DD _MKCOIN_09  - _psel_perm_list
     DD 0
 
 ;*********************************
@@ -215,41 +215,41 @@ _ladder_module:
     DD 0                    ; no floor here !!
 
     ALIGN 4
-    PUBLIC _ladder_vram_list
-_ladder_vram_list:
-    DD _MKBRICK     - _ladder_vram_list
-    DD _MKBRICK2    - _ladder_vram_list
-    DD _UPEVILA     - _ladder_vram_list
-    DD _UPEVILB     - _ladder_vram_list
-    DD _HDSHANG     - _ladder_vram_list
-    DD _HDSUBZERO   - _ladder_vram_list
-    DD _HDSWAT      - _ladder_vram_list
-    DD _HDBRIDE     - _ladder_vram_list
-    DD _HDJAX       - _ladder_vram_list
-    DD _HDLAO       - _ladder_vram_list
-    DD _HDSONYA     - _ladder_vram_list
-    DD _HDKANO      - _ladder_vram_list
-    DD _HDMUSTARD   - _ladder_vram_list
-    DD _HDLIUKANG   - _ladder_vram_list
-    DD _HDSHEGORO   - _ladder_vram_list
-    DD _HDINDIAN    - _ladder_vram_list
-    DD _HDKETCHUP   - _ladder_vram_list
-    DD _HDTUSKAN    - _ladder_vram_list
-    DD _HDSMOKE     - _ladder_vram_list
-    DD _HDSHAO      - _ladder_vram_list
-    DD _HDMOTARO    - _ladder_vram_list
-    DD _MKCOIN_01   - _ladder_vram_list
-    DD _MKCOIN_02   - _ladder_vram_list
-    DD _MKCOIN_03   - _ladder_vram_list
-    DD _MKCOIN_04   - _ladder_vram_list
-    DD _MKCOIN_05   - _ladder_vram_list
-    DD _MKCOIN_06   - _ladder_vram_list
-    DD _MKCOIN_07   - _ladder_vram_list
-    DD _MKCOIN_08   - _ladder_vram_list
-    DD _MKCOIN_09   - _ladder_vram_list
-    DD _TXT_NOVICE  - _ladder_vram_list
-    DD _TXT_MASTER  - _ladder_vram_list
-    DD _TXT_WARRIOR - _ladder_vram_list
+    PUBLIC _ladder_perm_list
+_ladder_perm_list:
+    DD _MKBRICK     - _ladder_perm_list
+    DD _MKBRICK2    - _ladder_perm_list
+    DD _UPEVILA     - _ladder_perm_list
+    DD _UPEVILB     - _ladder_perm_list
+    DD _HDSHANG     - _ladder_perm_list
+    DD _HDSUBZERO   - _ladder_perm_list
+    DD _HDSWAT      - _ladder_perm_list
+    DD _HDBRIDE     - _ladder_perm_list
+    DD _HDJAX       - _ladder_perm_list
+    DD _HDLAO       - _ladder_perm_list
+    DD _HDSONYA     - _ladder_perm_list
+    DD _HDKANO      - _ladder_perm_list
+    DD _HDMUSTARD   - _ladder_perm_list
+    DD _HDLIUKANG   - _ladder_perm_list
+    DD _HDSHEGORO   - _ladder_perm_list
+    DD _HDINDIAN    - _ladder_perm_list
+    DD _HDKETCHUP   - _ladder_perm_list
+    DD _HDTUSKAN    - _ladder_perm_list
+    DD _HDSMOKE     - _ladder_perm_list
+    DD _HDSHAO      - _ladder_perm_list
+    DD _HDMOTARO    - _ladder_perm_list
+    DD _MKCOIN_01   - _ladder_perm_list
+    DD _MKCOIN_02   - _ladder_perm_list
+    DD _MKCOIN_03   - _ladder_perm_list
+    DD _MKCOIN_04   - _ladder_perm_list
+    DD _MKCOIN_05   - _ladder_perm_list
+    DD _MKCOIN_06   - _ladder_perm_list
+    DD _MKCOIN_07   - _ladder_perm_list
+    DD _MKCOIN_08   - _ladder_perm_list
+    DD _MKCOIN_09   - _ladder_perm_list
+    DD _TXT_NOVICE  - _ladder_perm_list
+    DD _TXT_MASTER  - _ladder_perm_list
+    DD _TXT_WARRIOR - _ladder_perm_list
     DD 0
 
 ;*********************************

@@ -171,7 +171,6 @@
     <MASM Include="..\..\asm\mkstry2.asm" />
     <MASM Include="..\..\asm\mkstry3.asm" />
     <MASM Include="..\..\asm\mkszstry.asm" />
-    <MASM Include="..\..\asm\mktemp.asm" />
     <MASM Include="..\..\asm\mktextdt.asm" />
     <MASM Include="..\..\asm\mkverse.asm" />
   </ItemGroup>

@@ -11,6 +11,7 @@ call :conv attract\selvic ATTRACT MKSELVIC
 
 :: input_dir output_dir filename
 call :conv BKGD\BELL BKGDS BKGDBELL
+call :conv BKGD\TEMPLE BKGDS BKGDTEMP
 
 rm temp_split.txt 2>NUL
 rm temp.txt 2>NUL
@@ -26,7 +27,7 @@ EXIT /B
 	%OBJCOPY_EXE% -O binary %~1\%~3.obj ..\..\bin\%~2\%~3.OVL
 	%DUMPBIN_EXE% /SYMBOLS /NOLOGO "%~1\%~3.obj" | findstr "External" > temp.txt
 
-	::rm %~1\%~3.obj 2>NUL
+	rm %~1\%~3.obj 2>NUL
 	rm temp_split.txt 2>NUL
 
 	for /f "tokens=1-6 delims=| " %%a in (temp.txt) do (

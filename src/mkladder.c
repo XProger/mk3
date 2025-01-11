@@ -360,7 +360,7 @@ void mk_ladder(void)
 	f_doscore=0;
 
 	do_background(BKGD_LADDER_MOD);
-	alloc_vram_perm_bg_list((ADDRESS *)&ladder_vram_list,&psel_anims);		// load in perms frames
+	alloc_vram_perm_bg_list((ADDRESS *)&ladder_perm_list,&psel_anims);		// load in perms frames
 
 	/* load sound stuff */
 	sound_module_load(SMOD_LADDER);

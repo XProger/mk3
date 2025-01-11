@@ -402,6 +402,8 @@ extern void *dlists_end2[];
 #define get_ceiling_block2(_lab) gcb3(_lab)
 #define get_ceiling_block1(_lab) gcb3(_lab)
 
+#define GET_ITEM_REL(list, index) (void*)(((ADDRESS)&(list) + ((sint32*)&(list))[index]))
+
 #define USE_OVERLAYS
 
 #ifdef USE_OVERLAYS // use overlays
@@ -422,9 +424,9 @@ extern void *dlists_end2[];
 
 // mkpsel
 #define psel_module             player_heap[0x000001E0]
-#define psel_vram_list          player_heap[0x0000020C]
+#define psel_perm_list          player_heap[0x0000020C]
 #define ladder_module           player_heap[0x000003B8]
-#define ladder_vram_list        player_heap[0x000003FC]
+#define ladder_perm_list        player_heap[0x000003FC]
 #define a_box_flip              player_heap[0x00000484]
 #define psel_anims              player_heap[0x00000484]
 #define a_badge_spin            player_heap[0x000004D0]
@@ -444,14 +446,20 @@ extern void *dlists_end2[];
 
 // mkbell
 #define bell_module             player_heap[0x00000658]
-#define bell_vram_list          player_heap[0x00000700]
+#define bell_perm_list          player_heap[0x00000700]
 #define bell2_module            player_heap[0x00000900]
 #define bell_anims              player_heap[0x00000954]
+
+// mktemp
+#define temple_module           player_heap[0x0000079C]
+#define temple_perm_list        player_heap[0x00000824]
+#define temple_anims            player_heap[0x00000854]
+#define a_tflame                player_heap[0x00000854]
+#define a_candle_flame          player_heap[0x00000874]
 
 extern	sint32 roof_module[];
 extern	sint32 subway_module[];
 extern	sint32 street_module[];
-extern	sint32 temple_module[];
 extern	sint32 bridge_module[];
 extern	sint32 tower_module[];
 
@@ -514,39 +522,9 @@ extern	sint32 hscore_module[];
 extern	sint32 mockpit_module[];
 
 #else
-extern void *FRAME01[];
-extern void *POLE01[];
-extern void *options_anims[];
-extern void *a_opt_dragon[];
-extern void *a_logo[];
-extern void *a_credit[];
-extern uint16 optextbg_PAL[];
-
-extern sint32 psel_vram_list[];
-extern sint32 ladder_vram_list[];
-extern sint32 psel_anims[];
-extern sint32 a_box_flip[];
-extern sint32 a_badge_spin[];
-extern sint32 MKCOIN_01[];
-extern sint32 BOX_01[];
-extern sint32 SCURSOR[];
-extern sint32 MKBRICK[];
-extern sint32 MKBRICK2[];
-extern sint32 UPEVILA[];
-extern sint32 UPEVILB[];
-extern sint32 ochar_order_mugs[];
-extern sint32 ochar_picked_palettes[];
-extern sint32 emh_images[];
-
-extern sint32 *character_sel_anitabs[];
-
-extern sint32 bell_anims[];
-extern sint32 bell_vram_list[];
-
 extern	sint32 roof_module[];
 extern	sint32 subway_module[];
 extern	sint32 street_module[];
-extern	sint32 temple_module[];
 extern	sint32 bridge_module[];
 extern	sint32 tower_module[];
 extern	sint32 bell_module[];

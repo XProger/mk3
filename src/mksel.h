@@ -93,8 +93,8 @@ void badge_spinner(void);
 
 void select_background(void);
 
-#define OCHAR_ORDER_MUG(index) ((ADDRESS)&ochar_order_mugs + ((sint32*)&ochar_order_mugs)[(index)])
-#define OCHAR_PICKED_PALETTE(index) ((void*)((ADDRESS)&ochar_picked_palettes + ((sint32*)&ochar_picked_palettes)[(index)]))
+#define OCHAR_ORDER_MUG(index) (ADDRESS)GET_ITEM_REL(ochar_order_mugs, index)
+#define OCHAR_PICKED_PALETTE(index) (void*)GET_ITEM_REL(ochar_picked_palettes, index)
 
 /* externs */
 

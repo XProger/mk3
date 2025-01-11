@@ -172,7 +172,7 @@ void player_select(void)
 	init_background_module(&psel_module);
 
 	multi_plane();
-	alloc_vram_perm_bg_list((ADDRESS*)&psel_vram_list,&psel_anims);		// load in perms frames
+	alloc_vram_perm_bg_list((ADDRESS*)&psel_perm_list,&psel_anims);		// load in perms frames
 
 	/* load sound stuff */
 	sound_module_load(SMOD_SELECT);
