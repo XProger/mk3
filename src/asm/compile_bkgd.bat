@@ -10,8 +10,9 @@ call :conv attract\psel ATTRACT MKPSEL
 call :conv attract\selvic ATTRACT MKSELVIC
 
 :: input_dir output_dir filename
-call :conv BKGD\BELL BKGDS BKGDBELL
-call :conv BKGD\TEMPLE BKGDS BKGDTEMP
+call :conv bkgd\bell BKGDS BKGDBELL
+call :conv bkgd\temple BKGDS BKGDTEMP
+call :conv bkgd\grave BKGDS BKGDGRAV
 
 rm temp_split.txt 2>NUL
 rm temp.txt 2>NUL

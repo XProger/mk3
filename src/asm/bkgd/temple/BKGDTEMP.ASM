@@ -17,7 +17,7 @@ BEGIN_BKGD
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include module.i
+    include mod.i
 
     ALIGN 4
     PUBLIC _temple_module
@@ -172,10 +172,10 @@ _KANDLE1_TPG:
     DW 0,    49,    37,    0
 
 _PAL:
-    include palette.i
+    include pal.i
 
 _IMG:
-    include tpages.i
-    include floor.i
+    include img.i
+    include flr.i
 
 END_BKGD

@@ -167,9 +167,6 @@
     <MASM Include="..\..\asm\mkgrad.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mkgrav.asm">
-      <Filter>asm</Filter>
-    </MASM>
     <MASM Include="..\..\asm\mkhscore.asm">
       <Filter>asm</Filter>
     </MASM>

@@ -22,6 +22,8 @@
 #include "mksound.h"
 #include "valloc.h"
 
+#define MOONA28 GET_ITEM_REL(grave_perm_list, 13)
+
 /* Prototypes */
 void grave_calla(void);
 void moon_proc(void);
@@ -30,108 +32,6 @@ void moon_proc(void);
  * 			G R A V E  S T U F F 							*
  ************************************************************/
 
-/********************
- Externals
- ********************/
-extern void *grave_anims[];
-extern void *a_moon[];
-extern void *MOONA1[];
-extern void *MOONA2[];
-extern void *MOONA3[];
-extern void *MOONA4[];
-extern void *MOONA5[];
-extern void *MOONA6[];
-extern void *MOONA7[];
-extern void *MOONA8[];
-extern void *MOONA9[];
-extern void *MOONA10[];
-extern void *MOONA11[];
-extern void *MOONA12[];
-extern void *MOONA13[];
-extern void *MOONA14[];
-extern void *MOONA15[];
-extern void *MOONA16[];
-extern void *MOONA17[];
-extern void *MOONA18[];
-extern void *MOONA19[];
-extern void *MOONA20[];
-extern void *MOONA21[];
-extern void *MOONA22[];
-extern void *MOONA23[];
-extern void *MOONA24[];
-extern void *MOONA25[];
-extern void *MOONA26[];
-extern void *MOONA27[];
-extern void *MOONA28[];
-extern void *BOON[];
-extern void *BERAN[];
-extern void *TOBIAS[];
-extern void *MICHIC[];
-extern void *GOSKIE[];
-extern void *VOGEL[];
-extern void *LYDY[];
-extern void *MAY[];
-extern void *MILLER[];
-extern void *SCHWARTZ[];
-extern void *GUIDO[];
-extern void *ABBOT[];
-/********************
- ********************/
-
-void *tomb_stones1[]=
-{
-	BOON,
-	BERAN,
-	TOBIAS,
-	GOSKIE
-};
-
-void *tomb_stones2[]=
-{
-	GOSKIE,
-	BOON,
-	VOGEL,
-	MICHIC
-};
-
-void *tomb_stones3[]=
-{
-	BERAN,
-	MILLER,
-	TOBIAS,
-	MICHIC
-};
-
-
-void *tomb_stones4[]=
-{
-	GUIDO,
-	MAY,
-	SCHWARTZ,
-	MILLER
-};
-
-void *tomb_stones5[]=
-{
-	GUIDO,
-	BOON,
-	SCHWARTZ,
-	TOBIAS
-};
-
-void *tomb_stones6[]=
-{
-	MILLER,
-	MAY,
-	VOGEL,
-	BERAN
-};
-
-ADDRESS *tomb_table[]=
-{
-	(ADDRESS *)tomb_stones1,(ADDRESS *)tomb_stones2,(ADDRESS *)tomb_stones3,(ADDRESS *)tomb_stones4,(ADDRESS *)tomb_stones5,(ADDRESS *)tomb_stones6
-};
-
 short tomb_spots[]=
 {
 	-SCX(0x100),
@@ -139,37 +39,6 @@ short tomb_spots[]=
 	SCX(0x100),
 	SCX(0x200),
 	SCX(0x300)
-};
-
-ADDRESS *grave_perm_list[]=
-{
-	(ADDRESS *)MOONA2,
-	(ADDRESS *)MOONA4,
-	(ADDRESS *)MOONA6,
-	(ADDRESS *)MOONA8,
-	(ADDRESS *)MOONA10,
-	(ADDRESS *)MOONA12,
-	(ADDRESS *)MOONA14,
-	(ADDRESS *)MOONA16,
-	(ADDRESS *)MOONA18,
-	(ADDRESS *)MOONA20,
-	(ADDRESS *)MOONA22,
-	(ADDRESS *)MOONA24,
-	(ADDRESS *)MOONA26,
-	(ADDRESS *)MOONA28,
-	(ADDRESS *)BOON,
-	(ADDRESS *)BERAN,
-	(ADDRESS *)TOBIAS,
-	(ADDRESS *)MICHIC,
-	(ADDRESS *)GOSKIE,
-	(ADDRESS *)VOGEL,
-	(ADDRESS *)LYDY,
-	(ADDRESS *)MAY,
-	(ADDRESS *)MILLER,
-	(ADDRESS *)SCHWARTZ,
-	(ADDRESS *)GUIDO,
-	(ADDRESS *)ABBOT,
-	NULL
 };
 
 /******************************************************************************
@@ -189,12 +58,13 @@ void grave_calla(void)
 {
 	OBJECT *obj;
 	PROCESS *ptemp;
-	ADDRESS *tombtbl;
+	sint32 frame_off;
+    sint32 frame;
 
-	alloc_vram_perm_bg_list((ADDRESS *)grave_perm_list,&grave_anims);
+	alloc_vram_perm_bg_list((ADDRESS *)&grave_perm_list,&grave_anims);
 
 	/* set moon process */
-	gso_dmawnz_ns(obj,(ADDRESS)MOONA28,grave_anims,0);
+	gso_dmawnz_ns(obj,(ADDRESS)MOONA28,&grave_anims,0);
 	set_xy_coordinates(obj,0x60,0x20-6);
 	alloc_cache(MOONA28,&grave_anims,obj);
 
@@ -203,16 +73,17 @@ void grave_calla(void)
 	insert_object(obj,&baklst8);
 
 	current_proc->a11=4;
-	tombtbl=tomb_table[randu(6)-1]; 	// add our names
+	frame_off = (randu(6) - 1) * 4; 	// add our names
 	//tombtbl=tomb_table[0];
 
 	/* tomb3 */
 	do
 	{
-		gso_dmawnz(obj,(ADDRESS)(tombtbl[current_proc->a11-1]),grave_anims,0);
+        frame = (ADDRESS)GET_ITEM_REL(tomb_table, frame_off + current_proc->a11 - 1);
+		gso_dmawnz(obj,frame,&grave_anims,0);
 		obj->oxpos.u.intpos=worldtlx[1].u.intpos+tomb_spots[current_proc->a11-1];
 		obj->oypos.u.intpos=ground_y-SCY(0x58)-1;
-		alloc_cache(tombtbl[current_proc->a11-1],&grave_anims,obj);
+		alloc_cache(frame,&grave_anims,obj);
 
 		insert_object(obj,&baklst9);
 	}
@@ -240,7 +111,7 @@ void moon_proc(void)
 	{
 		process_sleep(randu_minimum(0x40,0x40));
 
-		current_proc->pa9=(ADDRESS*)a_moon;
+		current_proc->pa9=(ADDRESS*)&a_moon;
 		framew(8);
 	}
 }

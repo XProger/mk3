@@ -457,13 +457,19 @@ extern void *dlists_end2[];
 #define a_tflame                player_heap[0x00000854]
 #define a_candle_flame          player_heap[0x00000874]
 
+// mkgrav
+#define grave_module            player_heap[0x0000085C]
+#define grave_perm_list         player_heap[0x000008FC]
+#define tomb_table              player_heap[0x00000968]
+#define a_moon                  player_heap[0x000009C8]
+#define grave_anims             player_heap[0x000009C8]
+
 extern	sint32 roof_module[];
 extern	sint32 subway_module[];
 extern	sint32 street_module[];
 extern	sint32 bridge_module[];
 extern	sint32 tower_module[];
 
-extern	sint32 grave_module[];
 extern	sint32 soul_module[];
 extern	sint32 pit_module[];
 extern	sint32 bank_module[];
