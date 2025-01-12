@@ -483,7 +483,7 @@ __EXTERN__ uint16 game_map_tbl[MAP_TBL_ENTRIES];			// table for non fight modes
 //WIN95: FIX_REMOVED_EXECESS_HEAPS 
 //#define DECOMP_BUFFER_SIZE	(1024*50)			/* # of bytes in image decomp buffer */
 #define DECOMP_BUFFER_SIZE	(1024*80)			/* # of bytes in image decomp buffer */
-__EXTERN__ uint32 image_dcomp_buffer[DECOMP_BUFFER_SIZE/4];  // holds both image decomp buffers
+__EXTERN__ uint32 image_dcomp_buffer[DECOMP_BUFFER_SIZE/4];  // holds both image decomp buffers // TODO remove decomp
 __EXTERN__ uint32 *idcomp_ptr;							   // decomp buffer ptr to next free area
 __EXTERN__ uint32 *idcomp_base;
 
@@ -499,7 +499,9 @@ typedef struct {
     sint32 size;
 } OVL_HEADER;
 
-__EXTERN__ OVL_HEADER *ovl;
+__EXTERN__ OVL_HEADER *ovl_last;
+__EXTERN__ OVL_HEADER ovl;
+__EXTERN__ void *ovl_last_start;
 __EXTERN__ void *ovl_start;
 
 /*

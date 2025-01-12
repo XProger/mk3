@@ -700,7 +700,9 @@ OVL goverlay_table[]=
 
 int generic_overlay_load(uint16 overnum)
 {
-    CallOnBigStack((void*)app_fread, goverlay_table[overnum].ovl_file, ASYNC_LOAD, player_heap + ovl->size); // TODO overwrite img and pal sections
+    CallOnBigStack((void*)app_fread, goverlay_table[overnum].ovl_file, ASYNC_LOAD, player_heap + ovl.size); // TODO overwrite img and pal sections
+    memcpy(&ovl, ovl_last, sizeof(OVL_HEADER));
+    ovl_start = ovl_last_start;
     return(0);
 }
 
@@ -794,7 +796,9 @@ int level_overlay_load(uint16 level)
         return(0);
 
     CallOnBigStack((void*)app_fread, level_overlay_table[level], 0, player_heap);
-    p1_heap = &player_heap[ovl->size];
+    memcpy(&ovl, ovl_last, sizeof(OVL_HEADER));
+    ovl_start = ovl_last_start;
+    p1_heap = &player_heap[ovl.size];
 
     return(0);
 }

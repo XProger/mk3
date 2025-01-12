@@ -180,15 +180,7 @@ void opt_main(void)
 	if ( f_music > 1 )
 		f_music = 1;
 
-	//file_load_message();
-
-	/* load background textures so that no disk access */
-	load_bkgd=BKGD_MK3_OPTION;
-	sony_graphics_setup();
-	bkgd_texture_load(bkgd_base_x,BACK_TEXTURE_BASE_Y);
-
 	/* load texture graphics overlay for options */
-	//generic_overlay_load(OVL_OPTIONS);
 	option_tpage=GetTPage(TEXTURE_MODE,TRANS_RATE,bkgd_base_x+128+128+128,BACK_TEXTURE_BASE_Y);		// -NOTE- ART FILES CHANGES MAKE SURE UPDATE TPAGE LOCATION
 
 	/* generic sound effects load */

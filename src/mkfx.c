@@ -3259,7 +3259,7 @@ void spawn_1_piece(GEXPLODE *gtbl,short xpos,short ypos,uint16 flip,void *heap)
 	OBJECT *obj;
 	PROCESS *ptemp;
 	sint32 min,range;
-    ADDRESS img = (ADDRESS)GET_ITEM_REL(heap, 0);
+    ADDRESS img = (ADDRESS)heap + ((ADDRESS*)gtbl->g_anim)[0];
 
 	gso_dmawnz(obj,img,heap,0);
  	alloc_cache(img,heap,obj);

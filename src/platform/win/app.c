@@ -2,6 +2,8 @@
 #include "mkbkgd.h"
 #include "mkopt.h"
 #include "mkfile.h"
+#include "mkos.h"
+#include "mkgame.h"
 
 #include <windows.h>
 
@@ -69,6 +71,15 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
             // TODO player 2 keys
                 case VK_BACK   : btn = PAD2_START; break;
                 case 'P'       : btn = PAD2_CROSS; break;
+
+
+            // cheats
+                case VK_F1:
+                    p1_bar = 0;
+                    break;
+                case VK_F2:
+                    p2_bar = 0;
+                    break;
             }
 
             if (msg != WM_KEYUP && msg != WM_SYSKEYUP) {
@@ -156,8 +167,8 @@ void app_fread(char *name, sint32 sync, void *buf)
     fread(buf, 1, size, f);
     fclose(f);
 
-    ovl = (OVL_HEADER*)((uint8*)buf + size - sizeof(OVL_HEADER));
-    ovl_start = buf;
+    ovl_last = (OVL_HEADER*)((uint8*)buf + size - sizeof(OVL_HEADER));
+    ovl_last_start = buf;
 }
 
 void app_messages(void)

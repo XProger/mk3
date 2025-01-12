@@ -611,12 +611,8 @@ static const void* dlists_table[] = {
 ******************************************************************************/
 void do_background(uint16 background_mod)
 {
-	load_bkgd=background_mod;                       // set correct load background module #
-
-	init_background_module(table_o_mods[load_bkgd]);
-
-//WIN95	process_sleep(1);
-// THIS WAS CAUSEING THE SCREEN TO FLASH 
+    load_bkgd = background_mod;
+    init_background_module(table_o_mods[load_bkgd]);
 
 	CREATE(PID_BACKG,background_routine);
 	return;
@@ -910,7 +906,7 @@ void init_background_module(void *module_ptr)
 	/* load in module TEXTURE data, SONY ADDITION */
 	//bkgd_texture_load(bkgd_base_x,BACK_TEXTURE_BASE_Y);
 
-    vram_texture_load(bkgd_base_x, BACK_TEXTURE_BASE_Y, (ADDRESS*)((ADDRESS)ovl_start + ovl->img_off));
+    vram_texture_load(bkgd_base_x, BACK_TEXTURE_BASE_Y, (ADDRESS*)((ADDRESS)ovl_start + ovl.img_off));
 
 	return;
 }

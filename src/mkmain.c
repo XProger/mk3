@@ -571,7 +571,7 @@ void clear_combo_ram(void)
 void game_init(void)
 {
     // TODO restore random background
-    curback = BKGD_BELL_MOD;// randu(9);							/* background 0 */
+    curback = BKGD_PIT_MOD;// randu(9);							/* background 0 */
 
 	f_secret=0;
 	f_shadows=0;
