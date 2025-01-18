@@ -605,7 +605,7 @@ void update_control_panel(void)
 	cdb->primcnt++;
 	cdb->ot_ptr++;								/* next priority level */
 
-	for (loop=0;loop<SCORE_RAM_CNT;loop++)
+	for (loop = SCORE_RAM_CNT - 1; loop >= 0; loop--)
 	{
 		sr_ptr=score_ram+loop;
 
@@ -721,6 +721,7 @@ void update_control_panel(void)
 					sprt->x0=sr_ptr->x0;
 					sprt->y0=sr_ptr->y0;
 
+                    // TODO score bars transparency
 					if (sr_ptr==entry_21 || sr_ptr==entry_22) 			// set semi trans for score bar
 						SetSemiTrans(sprt,1);
 					else SetSemiTrans(sprt,0);

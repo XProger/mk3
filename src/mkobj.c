@@ -224,10 +224,10 @@ void insert_object(OBJECT *obj,OBJECT **obj_list)
 		if ((cur_obj=cur_obj->olink) != NULL)
 		{
 			 /* sort first come last registered */
-			if (obj->ozval > cur_obj->ozval) break;
+			if (obj->ozval < cur_obj->ozval) break;
 
 			if ((obj->ozval == cur_obj->ozval) &&
-				(obj->oypos.pos > cur_obj->oypos.pos)) break;
+				(obj->oypos.pos <= cur_obj->oypos.pos)) break;
 		}
 	}
 	while(cur_obj != NULL );
@@ -733,8 +733,8 @@ void yzsort(void)
 ******************************************************************************/
 void sort_list(OBJECT **obj_list)
 {
-	short lowz=0x7fff;
-	sint32 lowy=0x7fffffff;
+	sint16 lowz=-1;
+	sint32 lowy=-1;
 
 	OBJECT *prev_obj;				// A4
 	OBJECT *cur_obj;				// A2
@@ -748,25 +748,7 @@ void sort_list(OBJECT **obj_list)
 
 	do
 	{
-
-#if 0
-		if ( (cur_obj->ozval>lowz) || (cur_obj->ozval==lowz && cur_obj->oypos.pos<lowy))
-		{
-			/* priswap */
-			prev_obj->olink=cur_obj;
-			obj->olink=cur_obj->olink;
-			cur_obj->olink=obj;
-			prev_obj=cur_obj;
-		}
-		else {
-			/* priok */
-			lowz=cur_obj->ozval;
-			lowy=cur_obj->oypos.pos;
-			prev_obj=obj;
-			obj=cur_obj;
-		}
-#else
-		if (cur_obj->ozval<lowz || (cur_obj->ozval==lowz && cur_obj->oypos.pos<=lowy))
+		if (cur_obj->ozval>lowz || (cur_obj->ozval==lowz && cur_obj->oypos.pos>=lowy))
 		{
 			/* priok */
 			lowz=cur_obj->ozval;
@@ -783,7 +765,6 @@ void sort_list(OBJECT **obj_list)
 			cur_obj->olink=obj;
 			prev_obj=cur_obj;
 		}
-#endif
 	}
 	while((cur_obj=obj->olink)!=NULL );
 

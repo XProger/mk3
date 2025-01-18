@@ -1054,8 +1054,9 @@ int DrawSync(int mode)
 
 void AddPrim(P_TAG *ot, P_TAG *p)
 {
-    p->addr = ot->addr;
-    ot->addr = p;
+    DrawPrim(p);
+    //p->addr = ot->addr;
+    //ot->addr = p;
 }
 
 void SetPolyF4(POLY_F4 *p)
