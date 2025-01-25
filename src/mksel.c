@@ -187,8 +187,6 @@ void player_select(void)
 	async_overlay_load(OVL_SELECT);
 #endif
 //***************************************************************************
-	DISPLAY_OFF;
-
 	f_start=0;					// flag: dont fight !!
 	p1_char=p2_char=0xffff;			// null the characters
 
@@ -256,8 +254,6 @@ void player_select(void)
 	obj->oslink=NULL;					// last object = 0 list
 
 	p15_centered(txt_select_msg,SCX(0xc8),SCY(0xb)+8);
-
-	DISPLAY_ON;
 
 	if ( f_music )
 	{

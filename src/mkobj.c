@@ -315,12 +315,14 @@ extern int kludge_death_count;
 extern int kludge_smoke_spear;
 extern OBJECT* kludge_obj;
 extern int kludge_obj_pos;
+
 void display_object_lists(XYTYPE *world,OBJECT *object_ptr)
 {
-XYTYPE objpos;
-P_RAM *pram_ptr;
-uint16 oflags2;
-uint32 scx,scy;
+    XYTYPE objpos;
+    P_RAM *pram_ptr;
+    uint16 oflags2;
+    sint32 scx,scy;
+    PRIM prim;
 
 	while (object_ptr->olink !=NULL)
 	{
@@ -368,49 +370,38 @@ uint32 scx,scy;
 					{
 #endif
 						/* add object to OT */
-						SetSemiTrans(cdb->curr_prim,0);
+						prim.trans=0;
 
 						if (object_ptr->oscale.u.xpos==0x0100)
 							scx=object_ptr->header.t_width;
-						else scx=(object_ptr->header.t_width<<8)/object_ptr->oscale.u.xpos;
+						else
+                            scx=(object_ptr->header.t_width<<8)/object_ptr->oscale.u.xpos;
 
 						if (object_ptr->oscale.u.ypos==0x0100)
 							scy=object_ptr->header.t_height;
-						else scy=(object_ptr->header.t_height<<8)/object_ptr->oscale.u.ypos;
+						else
+                            scy=(object_ptr->header.t_height<<8)/object_ptr->oscale.u.ypos;
 
+                        // TODO jax ground grow Y offset
 						switch ((object_ptr->oflags & (M_FLIPH+M_FLIPV))>>4)
 						{
-							case 0:		// no flip
-								setXY4(cdb->curr_prim, \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos),(objpos.u.ypos-pram_ptr->prpos.u.ypos), \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos)+scx,(objpos.u.ypos-pram_ptr->prpos.u.ypos), \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos),(objpos.u.ypos-pram_ptr->prpos.u.ypos+scy), \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos)+scx,(objpos.u.ypos-pram_ptr->prpos.u.ypos)+scy);
+							case 0: // no flip
+								setXYWH(prim, objpos.u.xpos - pram_ptr->prpos.u.xpos, objpos.u.ypos - pram_ptr->prpos.u.ypos, scx, scy);
 								break;
-							case 1:		// H flip
-								setXY4(cdb->curr_prim, \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos)+scx,(objpos.u.ypos-pram_ptr->prpos.u.ypos), \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos),(objpos.u.ypos-pram_ptr->prpos.u.ypos), \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos)+scx,(objpos.u.ypos-pram_ptr->prpos.u.ypos)+scy, \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos),(objpos.u.ypos-pram_ptr->prpos.u.ypos+scy));
+							case 1: // H flip
+								setXYWH(prim, objpos.u.xpos - pram_ptr->prpos.u.xpos + scx, objpos.u.ypos - pram_ptr->prpos.u.ypos, -scx, scy);
 								break;
-							case 2:		// V flip
-								setXY4(cdb->curr_prim, \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos)+scx,(objpos.u.ypos-pram_ptr->prpos.u.ypos)+scy, \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos),(objpos.u.ypos-pram_ptr->prpos.u.ypos+scy), \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos)+scx,(objpos.u.ypos-pram_ptr->prpos.u.ypos), \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos),(objpos.u.ypos-pram_ptr->prpos.u.ypos));
+							case 2: // V flip
+								ASSERT(0); // og bug?
+								setXYWH(prim, objpos.u.xpos - pram_ptr->prpos.u.xpos, objpos.u.ypos - pram_ptr->prpos.u.ypos + scy, scx, -scy);
 								break;
 							case 3: // H & V flip
-								setXY4(cdb->curr_prim, \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos),(objpos.u.ypos-pram_ptr->prpos.u.ypos+scy), \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos)+scx,(objpos.u.ypos-pram_ptr->prpos.u.ypos)+scy, \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos),(objpos.u.ypos-pram_ptr->prpos.u.ypos), \
-									(objpos.u.xpos-pram_ptr->prpos.u.xpos)+scx,(objpos.u.ypos-pram_ptr->prpos.u.ypos));
+								ASSERT(0); // og bug?
+								setXYWH(prim, objpos.u.xpos - pram_ptr->prpos.u.xpos + scx, objpos.u.ypos - pram_ptr->prpos.u.ypos + scy, -scx, -scy);
 								break;
 						}
 
-						SetUVWH(cdb->curr_prim,object_ptr->header.t_xoffset,	\
+						setUVWH(prim,object_ptr->header.t_xoffset,	\
 								object_ptr->header.t_yoffset, \
 								object_ptr->header.t_width, \
 								object_ptr->header.t_height);
@@ -429,23 +420,20 @@ if ( kludge_smoke_spear )
 
 		if ( ((object_ptr->oflags & (M_FLIPH+M_FLIPV))>>4) == 0 )
 		{
-			cdb->curr_prim->x0  = kludge_obj_pos - world->u.xpos;
-			cdb->curr_prim->u0 += kludge_obj_pos - world->u.xpos;
+			prim.x  = kludge_obj_pos - world->u.xpos;
+			prim.u += kludge_obj_pos - world->u.xpos;
 		}
 		else
 		{
-			cdb->curr_prim->x0  = kludge_obj_pos - world->u.xpos;
-			cdb->curr_prim->u0 += 320 - (kludge_obj_pos - world->u.xpos);
+			prim.x  = kludge_obj_pos - world->u.xpos;
+			prim.u += 320 - (kludge_obj_pos - world->u.xpos);
 		}
 	}
 }
-						cdb->curr_prim->clut=object_ptr->opal;
-						cdb->curr_prim->tpage=object_ptr->header.tpage;
+						prim.clut=object_ptr->opal;
+						prim.tpage=object_ptr->header.tpage;
 
-						cdb->primcnt++;
-
-				   		AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
-						cdb->curr_prim++;						/* next prim */
+				   		DrawPrim(&prim);
 #if !MULTI_OFF
 						pram_ptr++;								/* next part of multipart image */
 					}
@@ -456,23 +444,22 @@ if ( kludge_smoke_spear )
 			{
 				if (object_ptr->oflags & M_BOX_POLY)
 				{
-
+                    // TODO smoke spear?
 					/* this is a complete hack to get colors, dont ask why just fix in update */
-					if ( object_ptr->header.t_xoffset & 0x1f )
-					{
-						SetSemiTrans(cdb->box_ptr,0);
-						setRGB0(cdb->box_ptr,0x80|(uint8)object_ptr->header.t_xoffset,(uint8)object_ptr->header.t_yoffset,(uint8)object_ptr->header.t_width);
-					}
-					else
-					{
-						SetSemiTrans(cdb->box_ptr,1);
-						setRGB0(cdb->box_ptr,0x80|(uint8)object_ptr->header.t_xoffset,0x80|(uint8)object_ptr->header.t_yoffset,(uint8)object_ptr->header.t_width);
-					}
+					//if ( object_ptr->header.t_xoffset & 0x1f )
+					//{
+					//	SetSemiTrans(cdb->box_ptr,0);
+					//	setRGB0(cdb->box_ptr,0x80|(uint8)object_ptr->header.t_xoffset,(uint8)object_ptr->header.t_yoffset,(uint8)object_ptr->header.t_width);
+					//}
+					//else
+					//{
+					//	SetSemiTrans(cdb->box_ptr,1);
+					//	setRGB0(cdb->box_ptr,0x80|(uint8)object_ptr->header.t_xoffset,0x80|(uint8)object_ptr->header.t_yoffset,(uint8)object_ptr->header.t_width);
+					//}
 
-					setXYWH(cdb->box_ptr,objpos.u.xpos,objpos.u.ypos,object_ptr->osize.u.xpos,object_ptr->osize.u.ypos);
-					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,(P_TAG*)cdb->box_ptr);
-					cdb->box_ptr++;
+					//setXYWH(cdb->box_ptr,objpos.u.xpos,objpos.u.ypos,object_ptr->osize.u.xpos,object_ptr->osize.u.ypos);
+					//DrawPrim((P_TAG*)cdb->box_ptr);
+					//cdb->box_ptr++;
 				}
 				else
 				{
@@ -480,67 +467,47 @@ if ( kludge_smoke_spear )
  * SINGLE PART OBJECT
  *****************************/
 					/* on screen check */
-
-					/* add object to OT */
-					SetSemiTrans(cdb->curr_prim,0);
+					prim.trans=0;
 
 					if (object_ptr->oscale.u.xpos==0x0100)
 						scx=object_ptr->header.t_width;
-					else scx=(object_ptr->header.t_width<<8)/object_ptr->oscale.u.xpos;
+					else
+                        scx=(object_ptr->header.t_width<<8)/object_ptr->oscale.u.xpos;
 
 					if (object_ptr->oscale.u.ypos==0x0100)
 						scy=object_ptr->header.t_height;
-					else scy=(object_ptr->header.t_height<<8)/object_ptr->oscale.u.ypos;
+					else
+                        scy=(object_ptr->header.t_height<<8)/object_ptr->oscale.u.ypos;
 
 					switch ((object_ptr->oflags & (M_FLIPH+M_FLIPV))>>4)
 					{
-						case 0:		// no flip
-							setXY4(cdb->curr_prim, \
-								objpos.u.xpos,objpos.u.ypos, \
-								objpos.u.xpos+scx,objpos.u.ypos, \
-								objpos.u.xpos,objpos.u.ypos+scy, \
-								objpos.u.xpos+scx,objpos.u.ypos+scy);
+						case 0: // no flip
+							setXYWH(prim, objpos.u.xpos, objpos.u.ypos, scx, scy);
 							break;
-						case 1:		// H flip
-							setXY4(cdb->curr_prim, \
-								objpos.u.xpos+scx,objpos.u.ypos, \
-								objpos.u.xpos,objpos.u.ypos, \
-								objpos.u.xpos+scx,objpos.u.ypos+scy, \
-								objpos.u.xpos,objpos.u.ypos+scy);
+						case 1: // H flip
+							setXYWH(prim, objpos.u.xpos + scx, objpos.u.ypos, -scx, scy);
 							break;
 						case 2: // V flip
-							setXY4(cdb->curr_prim, \
-								objpos.u.xpos,objpos.u.ypos+scy, \
-								objpos.u.xpos+scx,objpos.u.ypos+scy, \
-								objpos.u.xpos,objpos.u.ypos, \
-								objpos.u.xpos+scx,objpos.u.ypos);
+							setXYWH(prim, objpos.u.xpos, objpos.u.ypos + scy, scx, -scy);
 							break;
-						case 3:		// H & V flip
-							setXY4(cdb->curr_prim, \
-								objpos.u.xpos+scx,objpos.u.ypos+scy, \
-								objpos.u.xpos,objpos.u.ypos+scy, \
-								objpos.u.xpos+scx,objpos.u.ypos, \
-								objpos.u.xpos,objpos.u.ypos);
+						case 3: // H & V flip
+                            setXYWH(prim, objpos.u.xpos + scx, objpos.u.ypos + scy, -scx, -scy);
 							break;
 					}
 
-					SetUVWH(cdb->curr_prim,object_ptr->header.t_xoffset,	\
+					setUVWH(prim,object_ptr->header.t_xoffset,	\
 							object_ptr->header.t_yoffset, \
 							object_ptr->header.t_width, \
 							object_ptr->header.t_height);
 
-					cdb->curr_prim->clut=object_ptr->opal;
-					cdb->curr_prim->tpage=object_ptr->header.tpage;
+					prim.clut=object_ptr->opal;
+					prim.tpage=object_ptr->header.tpage;
 
-					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
-
-					cdb->curr_prim++;						/* next primitive */
+					DrawPrim(&prim);
 				}
 			}
 		}
 	}
-	cdb->ot_ptr++;								/* next priority level */
 	return;
 }
 
@@ -790,6 +757,7 @@ void shadow_code(OBJECT *obj,short sadj)
 	XYTYPE objpos;
 	P_RAM *pram_ptr;
 	short ypos,dist;
+    PRIM prim;
 
 	/* object shadow code  */
 	if (obj->oflags2 & M_SHADOW)
@@ -811,51 +779,35 @@ void shadow_code(OBJECT *obj,short sadj)
 
 			switch ((obj->oflags & (M_FLIPH+M_FLIPV))>>4)
 			{
-				case 0:		// no flip
-					setXY4(cdb->curr_prim, \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos),ypos-dist, \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos)+obj->header.t_width,ypos-dist, \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos),ypos-dist+(obj->header.t_height>>2), \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos)+obj->header.t_width,ypos-dist+(obj->header.t_height>>2));
+				case 0: // no flip
+					setXYWH(prim, objpos.u.xpos - pram_ptr->prpos.u.xpos, ypos - dist, obj->header.t_width, obj->header.t_height >> 2);
 					break;
-				case 1:		// H flip
-					setXY4(cdb->curr_prim, \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos)+obj->header.t_width,ypos-dist, \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos),ypos-dist, \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos)+obj->header.t_width,ypos-dist+(obj->header.t_height>>2), \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos),ypos-dist+(obj->header.t_height>>2));
+				case 1: // H flip
+					setXYWH(prim, objpos.u.xpos - pram_ptr->prpos.u.xpos + obj->header.t_width, ypos - dist, -(sint32)obj->header.t_width, obj->header.t_height >> 2);
 					break;
-				case 2:		// V flip
-					setXY4(cdb->curr_prim, \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos)+obj->header.t_width,ypos-dist+(obj->header.t_height>>2), \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos),ypos-dist+(obj->header.t_height>>2), \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos)+obj->header.t_width,ypos-dist, \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos),ypos-dist);
+				case 2: // V flip
+					ASSERT(0); // og bug?
+					setXYWH(prim, objpos.u.xpos - pram_ptr->prpos.u.xpos, ypos - dist + (obj->header.t_height >> 2), obj->header.t_width, -(obj->header.t_height >> 2));
 					break;
 				case 3: // H & V flip
-					setXY4(cdb->curr_prim, \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos),ypos-dist+(obj->header.t_height>>2), \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos)+obj->header.t_width,ypos-dist+(obj->header.t_height>>2), \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos),ypos-dist, \
-						(objpos.u.xpos-pram_ptr->prpos.u.xpos)+obj->header.t_width,ypos-dist);
+					ASSERT(0); // og bug?
+					setXYWH(prim, objpos.u.xpos - pram_ptr->prpos.u.xpos + obj->header.t_width, ypos - dist + (obj->header.t_height >> 2), -(sint32)obj->header.t_width, -(sint32)(obj->header.t_height >> 2));
 					break;
 			}
 
-			SetUVWH(cdb->curr_prim,obj->header.t_xoffset,	\
+			setUVWH(prim,obj->header.t_xoffset,	\
 					obj->header.t_yoffset, \
 					obj->header.t_width, \
 					obj->header.t_height);
 
 			/* enable transluceny on shadows */
-			SetSemiTrans(cdb->curr_prim,1);
-			cdb->curr_prim->tpage=(obj->header.tpage & (~(3<<5))) | (3<<5);
+			prim.trans=1;
+			prim.tpage=(obj->header.tpage & (~(3<<5))) | (3<<5);
 
-			cdb->curr_prim->clut=shadow_clt;
-			cdb->curr_prim->tpage=obj->header.tpage;
+			prim.clut=shadow_clt;
+			prim.tpage=obj->header.tpage;
 
-			cdb->primcnt++;
-			AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
-			cdb->curr_prim++;						/* next prim */
+			DrawPrim(&prim);
 
 #if !MULTI_OFF
 			pram_ptr++;								/* next part of multipart image */
@@ -967,8 +919,6 @@ void floor_code_setup(void)
 	LoadImagePSX(&rect, (uint32*)floor_draw_buf);
 	//LOADIMAGE(&rect, (ADDRESS *)dbr);
 
-	DrawSync(0);
-
 	/* draw right half */
 	flrcnt=skew_height+12;					// b4 = # of lines to DMA out
 	start=skew_sag;
@@ -1016,46 +966,30 @@ void floor_code_setup(void)
 ******************************************************************************/
 void floor_code(void)
 {
-	RECT_PSX area;
-	SPRT *sprt;
+	PRIM prim;
 
 	if (f_skew==0)						// skew ground check
 		return;
 
-	/* change default tpage directive */
-	setRECT(&area,0,0,256,256);
-	SetDrawMode(&(cdb->dm_floor),0,0,control_floor_tpage,&area);
-	cdb->primcnt++;
-	AddPrim(cdb->ot_ptr,(P_TAG*)&(cdb->dm_floor));
-	cdb->ot_ptr++;								/* next priority level */
+    // set common params
+    prim.clut = skew_constpal;
+    prim.tpage = control_floor_tpage;
+    prim.w = prim.du = (uint8)(FLR_BUFFER_X);
+    prim.h = prim.dv = (uint8)(skew_height - 1 + 12);
+    prim.y = (skew_y - worldtly.u.intpos);
 
 	/* load buffer left */
-	sprt=&(cdb->floor[0]);
-	sprt->clut=skew_constpal;
-
-	sprt->u0=(uint8)(FLR_L_BASE_X%128)/2;
-	sprt->v0=(uint8)(FLR_L_BASE_Y%256);
-	sprt->w=(uint8)(FLR_BUFFER_X);
-	sprt->h=(uint8)(skew_height-1+12);
-	sprt->x0=0;
-	sprt->y0=(skew_y-worldtly.u.intpos);
-	cdb->primcnt++;
-	AddPrim(cdb->ot_ptr,(P_TAG*)sprt);							// add to order table
+	prim.u=(uint8)(FLR_L_BASE_X%128)/2;
+	prim.v=(uint8)(FLR_L_BASE_Y%256);
+	prim.x=0;
+	prim.y=(skew_y-worldtly.u.intpos);
+	DrawPrim(&prim);							// add to order table
 
 	/* load buffer right */
-	sprt=&(cdb->floor[1]);
-	sprt->clut=skew_constpal;
-
-	sprt->u0=(uint8)(FLR_R_BASE_X%128)/2;
-	sprt->v0=(uint8)(FLR_R_BASE_Y%256);
-	sprt->w=(uint8)(FLR_BUFFER_X);
-	sprt->h=(uint8)(skew_height-1+12);
-	sprt->x0=160;
-	sprt->y0=(skew_y-worldtly.u.intpos);
-	cdb->primcnt++;
-	AddPrim(cdb->ot_ptr,(P_TAG*)sprt);							// add to order table
-
-	cdb->ot_ptr++;								/* next priority level */
+	prim.u=(uint8)(FLR_R_BASE_X%128)/2;
+	prim.v=(uint8)(FLR_R_BASE_Y%256);
+	prim.x=160;
+	DrawPrim(&prim);							// add to order table
 
 	return;
 }
@@ -1095,37 +1029,4 @@ uint16 scrtst(OBJECT *obj)
 		return(SYSTEM_ZERO_CLR);
 
 	return(SYSTEM_ZERO_SET);
-}
-
-/******************************************************************************
- Function: void SetUVWH(POLY_FT4 *ft4, int u0, int v0, int w, int h)
-
- By: David Schwartz
-
- Date: Jan 1995
-
- Parameters: None
-
- Returns: None
-
- Description:	set the uv coord for a poly ft4 fixing half pixel sony bug
-******************************************************************************/
-void SetUVWH(POLY_FT4 *ft4, int u0, int v0, int w, int h)
-{
-	int dx=ft4->x3 - ft4->x0;
-	int dy=ft4->y3 - ft4->y0;
-
-	if (dx<0) {				/* if flipped to X, move u0 */
-		if (--u0<0)			/* if u0 < 0, move w instead of u0 */
-			u0=0, w--;
-	}
-	if (dy<0) {				/* if flipped to Y, move v0 */
-		if (--v0<0)			/* if v0 < 0, move h instead of v0 */
-			v0=0, h--;
-	}
-
-	if (u0+w > 255) w--;	/* correct W, H */
-	if (v0+h > 255) h--;
-
-	setUVWH(ft4,u0,v0,w,h);		/* set location */
 }

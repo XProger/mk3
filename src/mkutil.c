@@ -217,11 +217,13 @@ void sans_repell_3(void)
 ******************************************************************************/
 void clr_scrn(void)
 {
+    // TODO specific clear screen?
+#if 0
 #if SONY_PSX
 	DrawSync(0);                                                                    // wait for everything to finish
 
 	cdb = &db;
-	cdb->curr_prim=cdb->obj_prim;                           /* setup prim ptr */
+	curr_prim=cdb->obj_prim;                           /* setup prim ptr */
 	cdb->box_ptr=cdb->box_prim;                                     /* setup prim ptr for boxes */
 	cdb->ot_ptr=cdb->ot+1;                                          /* set ot ptr */
 	ClearOTag(cdb->ot+1, OTSIZE-1);                         /* clear ordering table, leave clear primitive */
@@ -229,6 +231,7 @@ void clr_scrn(void)
 	PutDispEnv(&cdb->disp);                 /* update display environment */
 	CallOnBigStack((void*)DrawOTag, cdb->ot);                                                              /* draw */
 	DrawSync(0);                                                                    // wait for everything to finish
+#endif
 #endif
 
 	return;
@@ -1897,34 +1900,6 @@ void grab_screen(void)
 }
 
 /******************************************************************************
- Function: void sync_wait_dma_q(void)
-
- By: David Schwartz
-
- Date: Nov 1994
-
- Parameters: None
-
- Returns: None
-
- Description:   Wait until all dmas in que have been processed
-******************************************************************************/
-void sync_wait_dma_q(void)
-{
-	uint16 curtick=irq_timer;
-
-//	while (curtick==irq_timer);             // wait until next vblank
-
-	//-NOTE- if we have a dma que then need a test for dma finished!
-	DrawSync(0);
-
-	curtick=irq_timer;
-//	while (curtick==irq_timer);
-
-	return;
-}
-
-/******************************************************************************
  Function: void move_object_list(OBJECT **objsrc,OBJECT **objdest)
 
  By: David Schwartz
@@ -2650,10 +2625,6 @@ void freeze_2_pages(void)
 	f_auto_erase=0;
 
 	process_sleep(2);
-
-	//DISPLAY_OFF;
-
-	sync_wait_dma_q();
 
 	grab_screen();
 

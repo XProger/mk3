@@ -363,10 +363,6 @@ void process_dispatch()
 
 	POLLING;
 
-	timer_interrupt();
-
-	irq_timer=0;
-
 #ifndef BLOCK_MEMOVERFLOW_CHECK
 	{
 	int loop;
@@ -444,32 +440,3 @@ void process_sleep(sint32 sleep_time)
 
 	return;
 }
-
-/******************************************************************************
- Function: timer_interrupt()
-
- By: David Schwartz
-
- Date: Aug 8, 1994
-
- Parameters: None
-
- Returns: None
-
- Description:	This function runs once every time through the exec loop (MAIN DISPATCHER)
-			    It is responsible for updating a timer.  This routine can be used for auditing
-				and other timeing issues if needed.
-******************************************************************************/
-void timer_interrupt(void)
-{
-	timecnt +=irq_timer;
-
-	if (timecnt>ONE_SECOND)
-	{
-		timecnt=0;
-	}
-
-	return;
-}
-
-

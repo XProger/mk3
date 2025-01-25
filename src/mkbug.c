@@ -44,7 +44,7 @@ void debug_grid(void)
 		setRGB0(&cdb->lines[test],0,128,0);
 		setXY2(&cdb->lines[test],0,test*43/2+16,320,test*43/2+16);
 	cdb->primcnt++;
-		AddPrim(cdb->ot_ptr,&cdb->lines[test]); 
+		DrawPrim(&cdb->lines[test]); 
 	}
 
 	/* blue vert lines */
@@ -54,7 +54,7 @@ void debug_grid(void)
 		setRGB0(&cdb->lines[test],0,0,128);
 		setXY2(&cdb->lines[test],(test-11)*32,0,(test-11)*32,240);
 	cdb->primcnt++;
-		AddPrim(cdb->ot_ptr,&cdb->lines[test]); 
+		DrawPrim(&cdb->lines[test]); 
 	}
 #endif /* DEBUG_GRID */
 
@@ -82,25 +82,25 @@ void profiler(void)
 			setRGB0(cdb->box_ptr,0,128,0);			// base line (1 vblank)
 			setXYWH(cdb->box_ptr,12,32,12+240/2,6);
 	cdb->primcnt++;
-			AddPrim(cdb->ot_ptr,cdb->box_ptr); 
+			DrawPrim(cdb->box_ptr); 
 			cdb->box_ptr++;
 
 			setRGB0(cdb->box_ptr,128,128,0);			// base line (2 vblank)
 			setXYWH(cdb->box_ptr,12+240/2,32,12+240/2,6);
 	cdb->primcnt++;
-			AddPrim(cdb->ot_ptr,cdb->box_ptr); 
+			DrawPrim(cdb->box_ptr); 
 			cdb->box_ptr++;
 
 			setRGB0(cdb->box_ptr,0,0,128);			// current line CPU
 			setXYWH(cdb->box_ptr,12,24,12+(prof_end-prof_start)/2,8);
 	cdb->primcnt++;
-			AddPrim(cdb->ot_ptr,cdb->box_ptr); 
+			DrawPrim(cdb->box_ptr); 
 			cdb->box_ptr++;
 
 			setRGB0(cdb->box_ptr,80,45,14);			// current line drawing
 			setXYWH(cdb->box_ptr,12+(prof_end-prof_start)/2,24,12+(prof_draw_end-prof_draw_start)/2,8);
 	cdb->primcnt++;
-			AddPrim(cdb->ot_ptr,cdb->box_ptr); 
+			DrawPrim(cdb->box_ptr); 
 			cdb->box_ptr++;
 
 
@@ -110,7 +110,7 @@ void profiler(void)
 			setRGB0(cdb->box_ptr,128,0,0);			// max line
 			setXYWH(cdb->box_ptr,12,38,12+prof_max/2,8);
 	cdb->primcnt++;
-			AddPrim(cdb->ot_ptr,cdb->box_ptr); 
+			DrawPrim(cdb->box_ptr); 
 			cdb->box_ptr++;
 
 		}

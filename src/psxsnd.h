@@ -10,6 +10,12 @@
 //#define SRAM_FIGHTER_1 221312
 //#define SRAM_FIGHTER_2 370752
 
+#define SND_FADE_TIME 250
+
+void track_set_vol(sint32 vol);
+void track_fade(sint32 msec, sint32 destvol);
+sint32 track_fade_status(void);
+
 #define SOUNDLOADDATA_SELECT     0
 #define SOUNDLOADDATA_HIDGAME    1
 #define SOUNDLOADDATA_RAND       2

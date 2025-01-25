@@ -123,7 +123,6 @@ OBJECT *get_multi_obj(ADDRESS *,void *,void *,uint16);
 OBJECT *object_setup(OIMGTBL *frame, void *heapptr, void *palram, uint16 getpal);
 OBJECT *gbo_dmawnz(OIMGTBL *frame,void *heapptr,void *palram);
 void grab_screen(void);
-void sync_wait_dma_q(void);
 void move_object_list(OBJECT **,OBJECT **);
 void delolist(OBJECT **);
 void lineup_on_a9(sint16 pa9);

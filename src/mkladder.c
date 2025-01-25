@@ -7,7 +7,6 @@
 
  Mortal Kombat III vs Routines
 ******************************************************************************/
-extern int f_block_flip;
 
 /* INCLUDES */
 #include "system.h"
@@ -427,10 +426,8 @@ void mk_ladder(void)
 //WIN95 MOVED HIGHER UP 
 //WIN95	file_load_message(4);
 //WIN95	process_sleep(2);
-	f_block_flip = 1;
 	freeze_2_pages();
 	murder_myoinit_score();
-	f_block_flip = 0;
 #endif
 
 	return;

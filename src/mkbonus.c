@@ -23,7 +23,7 @@
 #include "mkfile.h"
 #include "mktext.h"
 #include "mksound.h"
-#include "psxspu.h"
+#include "psxsnd.h"
 
 #include "mkfade.h"
 
@@ -115,7 +115,7 @@ void bonus_count(void)
 
 
 	/* load after fight sound effects */
-  	psxspu_start_cd_fade(2*FADE_TIME,0);
+  	track_fade(2*SND_FADE_TIME,0);
 
 	if ( p1_bar!=p2_bar )
 	{
@@ -129,7 +129,7 @@ void bonus_count(void)
 		play_ending_chord();
 
 	count=0;
-	while(psxspu_get_cd_fade_status() && (++count)<4*55)		// wait until fade done to prevent popping
+	while(track_fade_status() && (++count)<4*55)		// wait until fade done to prevent popping
 		process_sleep(1);
 
 	process_sleep(1);
@@ -139,7 +139,7 @@ void bonus_count(void)
 		current_proc->pa8=(winner_status==1)?p1_obj:p2_obj;
 		/* load graphic data */
 
-		psxspu_set_cd_vol(0); 					// make sure volume is zero so no delay can happen
+		track_set_vol(0); 					// make sure volume is zero so no delay can happen
 		psxcd_stop();
 
 		count=0;
@@ -273,12 +273,12 @@ void bonus_count(void)
 
 //WIN95			wait_for_bonusv(340+winner_wait[get_winner_ochar]);	// make sure name is said completely
 				wait_for_bonusv(120);
-	  			psxspu_start_cd_fade(FADE_TIME,0);					// kill volume so next tune happens quicker
+	  			track_fade(SND_FADE_TIME,0);					// kill volume so next tune happens quicker
 			}
 		}
 		else
 		{
-	  		psxspu_start_cd_fade(FADE_TIME/2,0);					// kill volume so next tune happens quicker
+	  		track_fade(SND_FADE_TIME/2,0);					// kill volume so next tune happens quicker
 			/* stay awhile for a computer victory, NEED for streams */
 			process_sleep(0x28);
 		}
@@ -300,7 +300,7 @@ void bonus_count(void)
 
 			process_sleep(2);
 			wait_for_bonusv(fatal_wait[current_proc->a0]);
-  			psxspu_start_cd_fade(FADE_TIME,0);					// kill volume so next tune happens quicker
+  			track_fade(SND_FADE_TIME,0);					// kill volume so next tune happens quicker
 		}
 	}
 	else

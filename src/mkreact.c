@@ -27,7 +27,7 @@
 #include "mksound.h"
 #include "mkfatal.h"
 #include "valloc.h"
-#include "psxspu.h"
+#include "psxsnd.h"
 
 #include "mkr1.h"
 
@@ -1158,7 +1158,7 @@ void r_uppercut(void)
 		/* background_death */
 		gstate=GS_PITFALL;				// new game state
 
-		psxspu_start_cd_fade(FADE_TIME,0);
+		track_fade(SND_FADE_TIME,0);
 
 		if (curback==BKGD_PIT_MOD)
 			fall_down_pit();

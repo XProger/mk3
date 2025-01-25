@@ -26,7 +26,7 @@
 #include "mkpal.h"
 #include "mkfile.h"
 #include "mksound.h"
-#include "psxspu.h"
+#include "psxsnd.h"
 #include "valloc.h"
 #include "mkobj.h"
 
@@ -1008,13 +1008,7 @@ void vram_texture_load(uint16 tsx,uint16 tsy,ADDRESS *text_tbl)
 		LoadImagePSX(&frame,(uint32*)text_info);                            /* load data */
 
 		frame.x +=128;                                          /* move to next texture pos */
-
-#if BACKGROUND_COMPRESS
-		DrawSync(0);                                            // make sure we dont overwrite
-#endif
 	}
-
-	DrawSync(0);                            // make sure everything gets loaded before we allow heap ram to get trashed
 
 //#if BACKGROUND_COMPRESS
 	idcomp_ptr=idcomp_temp;
@@ -1632,7 +1626,7 @@ void background_blast(void)
 
     obj = NULL;
 
-    psxspu_start_cd_fade(FADE_TIME,0);
+    track_fade(SND_FADE_TIME,0);
 
 	stop_scrolling();
 

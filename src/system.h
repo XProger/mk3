@@ -171,134 +171,15 @@ typedef struct {
 	short w, h;		/* width and height */
 } RECT_PSX;
 
-/*
- * Environment 
- */
 typedef struct {
-	uint32	tag;
-	uint32	code[15];
-} DR_ENV;				/* Packed Drawing Environment */
-	       
-typedef struct {
-	RECT_PSX	clip;		/* clip area */
-	short	ofs[2];		/* drawing offset */
-	RECT_PSX	tw;		/* texture window */
-	uint16 tpage;		/* texture page */	
-	uint8	dtd;		/* dither flag (0:off, 1:on) */
-	uint8	dfe;		/* flag to draw on display area (0:off 1:on) */
-	uint8	isbg;		/* enable to auto-clear */
-	uint8	r0, g0, b0;	/* initital background color */
-	DR_ENV	dr_env;		/* reserved */
-} DRAWENV;
-	       
-typedef struct {
-	RECT_PSX	disp;		/* display area */
-	RECT_PSX	screen;		/* display start point */
-	uint8	isinter;	/* interlace 0: off 1: on */
-	uint8	isrgb24;	/* RGB24 bit mode */
-	uint8	pad0, pad1;	/* reserved */
-} DISPENV;
-
-/*
- * Polygon Primitive Definitions
- */
-typedef struct _P_TAG {
-	struct _P_TAG *addr;
-	uint32 len;
-	uint8 r0, g0, b0, code;
-} P_TAG;
-
-typedef struct {
-	P_TAG *addr;
-	uint32 len;
-	uint8	r0, g0, b0, code;
-	short	x0, 	y0;
-	short	x1,	y1;
-	short	x2,	y2;
-	short	x3,	y3;
-} POLY_F4;				/* Flat Quadrangle */
-
-typedef struct {
-	P_TAG *addr;
-	uint32 len;
-	uint8	r0, g0, b0, code;
-	short	x0, 	y0;
-	uint8	u0, v0;	uint16	clut;
-	short	x1,	y1;
-	uint8	u1, v1;	uint16	tpage;
-	short	x2,	y2;
-	uint8	u2, v2;	uint16	pad1;
-	short	x3,	y3;
-	uint8	u3, v3;	uint16	pad2;
-} POLY_FT4;				/* Flat Textured Quadrangle */
-
-/*
- * Sprite Primitive Definitions
- */
-typedef struct {
-	P_TAG *addr;
-	uint32 len;
-	uint8	r0, g0, b0, code;
-	short	x0, 	y0;
-	uint8	u0, v0;	uint16	clut;
-	short	w,	h;
-} SPRT;					/* free size Sprite */
-
-/*
- *  Special Primitive Definitions
- */
-typedef struct {
-	P_TAG *addr;
-	uint32	code[2];
-} DR_MODE;				/* Drawing Mode */
-
-typedef struct {
-	P_TAG *addr;
-	uint32	code[2];
-} DR_TWIN;				/* Texture Window */
-	       
-typedef struct {
-	P_TAG *addr;
-	uint32	code[2];
-} DR_AREA;				/* Drawing Area */
-	       
-typedef struct {
-	P_TAG *addr;
-	uint32	code[2];
-} DR_OFFSET;				/* Drawing Offset */
-	       
-typedef struct {			/* MoveImage */
-	P_TAG *addr;
-	uint32	code[5];
-} DR_MOVE;
-
-typedef struct {			/* LoadImagePSX */
-	P_TAG *addr;
-	uint32	code[3];
-	uint32	p[13];
-} DR_LOAD;
-
-typedef	struct {
-	P_TAG *addr;
-	uint32	code[1];
-} DR_TPAGE;				/* Drawing TPage */
-
-typedef struct {
-        P_TAG *addr;
-        uint32  code[2];
-} DR_STP;                               /* Drawing STP */
-
-/*
- * Block Fill Primitive Definitions
- */
-typedef struct {
-	struct P_TAG *addr;
-	uint32 len;
-	uint8 r0, g0, b0, code;
-	uint16 x0, y0;
-	uint16 w, h;
-} BLK_FILL;				/* Clear Frame Buffer */
-typedef BLK_FILL CLEAR;			/* for old version */
+    sint32 x, y;
+    sint32 w, h;
+    uint32 u, v;
+    uint32 du, dv;
+    uint32 clut;
+    uint32 tpage;
+    uint32 trans;
+} PRIM;
 
 /* fixed point 16.16 union */
 typedef union u_pos {
@@ -339,8 +220,6 @@ typedef struct o_color {
  *	DEFINITIONS
  */
 
-#define SONY_PAD_ID 1					/* type of joystick hooked up */
-
 #define MAP_TBL_ENTRIES 16				/* 16 bits for each pad */
 
 #define SCORE_RAM_CNT	22				/* # of sprites needed for the control panel */
@@ -352,12 +231,6 @@ typedef struct o_color {
 #define SONY_GRAPH_DEBUG 0
 #define SONY_HBLANK 0
 #endif /* DEBUG */
-
-#define OTSIZE	250								/* size of ording table */
-
-#define OBJPRIM_SIZE 220						/* # of drawing primitives per buffer */
-
-#define BOXPRIM_SIZE 10							/* number of box prim to draw */
 
 #define TEXTURE_MODE 1							/* 0=4 bit, 1=8bit, 2=15 bit */
 
@@ -420,35 +293,7 @@ typedef struct o_color {
 #define SCRNENDX SCRRGT
 #define SCRNENDY SCRBOT
 
-// TODO remove PSX shit
-/* draw buffer primitive */
-typedef struct {
-	DRAWENV	draw;					/* draw environment */
-	DISPENV disp;					/* display environment */
-	P_TAG ot[OTSIZE];				/* ordering table */
-	P_TAG *ot_ptr;					/* ordering table ptr */
-	POLY_FT4 obj_prim[OBJPRIM_SIZE];	/* drawing primitives */
-	POLY_FT4 *curr_prim;
-	BLK_FILL clear;
-	uint32 primcnt;
-
-	DR_MODE	dm_score;						/* needed to change tpage during draw */
-	SPRT cp[SCORE_RAM_CNT];
-
-	DR_MODE dm_floor;						/* change tpage for floor */
-	SPRT floor[2];							/* floor left/right buffers */
-
-	POLY_F4	box_prim[BOXPRIM_SIZE];	/* used to draw box primitives */
-	POLY_F4 *box_ptr;
-
-#if DEBUG_GRID
-	LINE_F2 lines[22];
-#endif
-} DB;
-
-
 // context switch register storage 
-
 typedef struct c_reg {
 	ADDRESS c_wakeup;
 	ADDRESS c_stackptr;
@@ -467,8 +312,6 @@ typedef struct c_reg {
 /*
  *	RAM
  */
-__EXTERN__ DB db;							/* double buffer environment */
-__EXTERN__ DB *cdb;							/* current draw buffer */
 __EXTERN__ uint16 bkgd_base_tpage;			/* base texture page for backgrounds */
 __EXTERN__ uint16 control_floor_tpage;		/* tpage info for control panel texture page & floors */
 __EXTERN__ uint16 load_tpage;				/* loading message tpage */
@@ -529,37 +372,20 @@ void load_perm_art(void);
 #define GET_GREEN(rgb)  (((rgb) & 0x3e0)>>5)
 #define GET_RED(rgb)  ((rgb) & 0x1f)
 
-#define SET_RGB(r,g,b) (32*32*(b)+32*(g)+(r))
-
-#define DISPLAY_OFF	displayon=0,SetDispMask(0)
-#define DISPLAY_ON displayon=1,SetDispMask(1)
-
 #define GET_BYTE(b) *(*(uint8**)&(b))
 #define GET_WORD(w) *(*(uint16**)&(w))
 #define GET_LONG(l) *(*(uint32**)&(l))
 
 #define COMPUTE_ADDR(_base,_offset) ((uint8 *)(_base)+(sint32)(_offset))
 
-extern DISPENV *PutDispEnv(DISPENV *env);
-extern DISPENV *SetDefDispEnv(DISPENV *env, int x, int y, int w, int h);
-extern DRAWENV *PutDrawEnv(DRAWENV *env);
-extern DRAWENV *SetDefDrawEnv(DRAWENV *env, int x, int y, int w, int h);
-extern void SetBlockFill(BLK_FILL *p);
-extern int DrawSync(int mode);
+#define x_min(a,b) ((a)<(b)?(a):(b))
+#define x_max(a,b) ((a)>(b)?(a):(b))
+
 extern int LoadImagePSX(RECT_PSX *rect, uint32 *p);
-extern P_TAG *ClearOTag(P_TAG *ot, int n);
 extern uint16 GetClut(int x, int y) ;
 extern uint16 GetTPage(int tp, int abr, int x, int y) ;
 extern uint16 LoadTPage(uint32 *pix, int tp, int abr, int x, int y, int w, int h);
-extern void AddPrim(P_TAG *ot, P_TAG *p);
-extern void DrawOTag(P_TAG *p);
-extern void DrawPrim(P_TAG *prim);
-extern void SetDispMask(int mask);
-extern void SetDrawMode(DR_MODE *p, int dfe, int dtd, int tpage, RECT_PSX *tw);
-extern void SetPolyF4(POLY_F4 *p) ;
-extern void SetPolyFT4(POLY_FT4 *p) ;
-extern void SetSemiTrans(void *p, int abe) ;
-extern void SetSprt(SPRT *p) ;
+extern void DrawPrim(PRIM *p);
 
 void unsonyRLE(uint8 *src, uint8 **dst);
 void expand_simpleRLE(uint8 *src, uint8 **dst);
@@ -575,17 +401,9 @@ typedef struct {
 extern uint32 pad_state;
 extern uint32 pad_hit_state;
 
-void PadInit(uint32 pad);
-uint32 PadRead(uint32 pad);
+uint32 input_get_state(void);
 
-void CdFlush(void);
-void FlushCache(void);
 int CheckForDefautNoKeys(int buttonix);
-void EnterCriticalSection_PSX(void);
-void ExitCriticalSection_PSX(void);
-
-int VSync(int mode);
-void* VSyncCallback(void (*f)(void));
 
 char* MapStartKeyToString(int player);
 
@@ -607,12 +425,6 @@ void sound_fill(void);
 
 void draw_clear(void);
 void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color);
-void draw_sprite(sint32 x0, sint32 y0, sint32 x1, sint32 y1, sint32 u0, sint32 v0, sint32 u1, sint32 v1, uint32 color, uint32 tpage, uint32 clut);
-
-#define setRGB0(p,_r0,_g0,_b0)\
-    (p)->r0 = _r0,\
-    (p)->g0 = _g0,\
-    (p)->b0 = _b0
 
 #define setRECT(r,_x,_y,_w,_h)\
     (r)->x = _x,\
@@ -620,30 +432,12 @@ void draw_sprite(sint32 x0, sint32 y0, sint32 x1, sint32 y1, sint32 u0, sint32 v
     (r)->w = _w,\
     (r)->h = _h
 
-#define setXY0(p,_x0,_y0)\
-    (p)->x0 = (_x0),\
-    (p)->y0 = (_y0)
+#define setXYWH(p,_x,_y,_w,_h)\
+    (p).x = (_x),      (p).y = (_y),\
+    (p).w = (_w),      (p).h = (_h)
 
-#define setXY4(p,_x0,_y0,_x1,_y1,_x2,_y2,_x3,_y3)\
-    (p)->x0 = (_x0), (p)->y0 = (_y0),\
-    (p)->x1 = (_x1), (p)->y1 = (_y1),\
-    (p)->x2 = (_x2), (p)->y2 = (_y2),\
-    (p)->x3 = (_x3), (p)->y3 = (_y3)
-
-#define setWH(p,_w,_h)\
-    (p)->w = _w,\
-    (p)->h = _h
-
-#define setXYWH(p,_x0,_y0,_w,_h)\
-    (p)->x0 = (_x0),      (p)->y0 = (_y0),\
-    (p)->x1 = (_x0)+(_w), (p)->y1 = (_y0),\
-    (p)->x2 = (_x0),      (p)->y2 = (_y0)+(_h),\
-    (p)->x3 = (_x0)+(_w), (p)->y3 = (_y0)+(_h)
-
-#define setUVWH(p,_u0,_v0,_w,_h)\
-    (p)->u0 = (_u0),      (p)->v0 = (_v0),\
-    (p)->u1 = (_u0)+(_w), (p)->v1 = (_v0),\
-    (p)->u2 = (_u0),      (p)->v2 = (_v0)+(_h),\
-    (p)->u3 = (_u0)+(_w), (p)->v3 = (_v0)+(_h)
+#define setUVWH(p,_u,_v,_du,_dv)\
+    (p).u  = (_u),      (p).v  = (_v),\
+    (p).du = (_du),     (p).dv = (_dv)
 
 #endif /* __system_h__ */

@@ -46,24 +46,6 @@ void stack_switch_bits(uint32,uint16);
 ******************************************************************************/
 void init_sony_system(void)
 {
-	int loop;
-	//RECT_PSX clear;
-	BLK_FILL clr;
-
-	//PadInit(0);											/* reset pad */
-	//ResetGraph(0);										/* reset graphics subsystem(0:cold,1:warm) */
-	//SetGraphDebug(0);									/* graph debug mode */
-
-	SetBlockFill(&clr);
-	setRGB0(&clr,0,0,0);
-	setXY0(&clr,0,0);
-	setWH(&clr,1024,512);
-	DrawPrim((P_TAG *)&clr);
-
-	/* initialize environment for double buffer */
-	SetDefDrawEnv(&db.draw,BUF0_X_COORD,BUF0_Y_COORD,BUFFER_WIDTH,BUFFER_HEIGHT);		/* buffer 0 */
-	SetDefDispEnv(&db.disp,BUF1_X_COORD,BUF1_Y_COORD,BUFFER_WIDTH,BUFFER_HEIGHT);
-
 #if PAL_VERSION==1
 /*these are the offsets of the active screen area from the top left of the  */
 /*screen  pal(320*256)= 21      ntsc(320*240) = 28 */
@@ -74,55 +56,6 @@ void init_sony_system(void)
 /*this line sets the hardware to pal mode */
 	SetVideoMode(MODE_PAL);
 #endif
-
-	/* clear ordering tables */
- 	ClearOTag(db.ot, OTSIZE);
-
-	/* setup buffer systems */
-	cdb = &db;
-	cdb->curr_prim=cdb->obj_prim;				/* set first poly prim */
-	cdb->ot_ptr=cdb->ot+1;						/* set ot ptr */
-
-	/* set auto clear false for draw buffer */
-	db.draw.isbg=0;
-
-	/* setup clear primitives */
-	SetBlockFill(&db.clear);					/* setup & and CLEAR primitive, buf 0*/
-	db.clear.x0=BUF0_X_COORD;
-	db.clear.y0=BUF0_Y_COORD;
-	db.clear.w=BUFFER_WIDTH;
-	db.clear.h=BUFFER_HEIGHT;
-	setRGB0(&db.clear,0,0,0);
-	cdb->primcnt++;
-	AddPrim(db.ot, (P_TAG*)&db.clear);
-
-	/* initialize primitives */
-	for (loop=0;loop<OBJPRIM_SIZE;loop++)
-	{
-		SetPolyFT4(&db.obj_prim[loop]);
-		setRGB0(&db.obj_prim[loop],128,128,128);
-	}
-
-	/* init control panel sprites primitives */
-	for (loop=0;loop<SCORE_RAM_CNT;loop++ )
-	{
-		SetSprt(&db.cp[loop]);
-		setRGB0(&db.cp[loop],128,128,128);
-	}
-
-	/* init floor sprites */
-	SetSprt(&db.floor[0]);
-	setRGB0(&db.floor[0],128,128,128);
-
-	SetSprt(&db.floor[1]);
-	setRGB0(&db.floor[1],128,128,128);
-
-	/* init box primitives */
-	for (loop=0;loop<BOXPRIM_SIZE;loop++)
-	{
-		SetPolyF4(&db.box_prim[loop]);					// buffer 0 bar 0
-		setRGB0(&db.box_prim[loop],128,128,128);
-	}
 
 	/* init joy remap stuff */
 	game_map_tbl[0]=pad1_map_tbl[0]=pad2_map_tbl[0]=0x0004;			//r1,block
@@ -145,30 +78,6 @@ void init_sony_system(void)
 	game_map_tbl[14]=pad1_map_tbl[14]=pad2_map_tbl[14]=0x4000;		//down
 	game_map_tbl[15]=pad1_map_tbl[15]=pad2_map_tbl[15]=0x8000;		//left
 
-/*********************************************************
- ** 			CRITICAL SECTION CODE 					**
- *********************************************************/
-	EnterCriticalSection_PSX();
-
-	/* Setup Vblank Interrupt Triggering */
-#if 0
-	vbEvent=OpenEvent(RCntCNT3,EvSpINT,EvMdINTR,mk_vblank_int);
-	DisableEvent(vbEvent);
-	SetRCnt(RCntCNT3);
-#endif
-	VSyncCallback(mk_vblank_int);
-
-	/* hblank counter, used for rnd #s */
-#ifdef TODO_HBLANK // rseed?
-	SetRCnt(RCntCNT1,32767,RCntMdNOINTR);
-	StartRCnt(RCntCNT1);
-#endif
-
-	ExitCriticalSection_PSX();
-/*********************************************************
- ** 			CRITICAL SECTION CODE 					**
- *********************************************************/
-
 	return;
 }
 
@@ -189,7 +98,6 @@ void init_sony_system(void)
 				3) screen drawing and switching stuff
 				4) coin handling processing (MIGHT BE ARCADE SPECIFIC ONLY)
 ******************************************************************************/
-static uint16 irq_tick;
 extern short or1;
 
 void mk_vblank_int(void)
@@ -197,15 +105,11 @@ void mk_vblank_int(void)
 	JOYPAD swprev1,swprev2;
 	JOYPAD sw0,swstate;
 
-	/* vblank book keeping */
-	irq_timer++;
-	if ( f_pause<PAUSE_OFF )
-		irq_tick++;
-	tick=(irq_tick*55)/60;
+    tick++;
 
 	/* switch scan routines */
-	swcurr.padvalue=PadRead(SONY_PAD_ID);		/* read current joystick (P2:P1) */
-	or1+=(swcurr.u.p1pad+swcurr.u.p2pad);
+	swcurr.padvalue=input_get_state();		/* read current joystick (P2:P1) */
+	or1+=(swcurr.u.p1pad+swcurr.u.p2pad);       // TODO use proper randomize?
 
 	/* remap input to correct values */
 	if ( gstate==GS_FIGHTING || gstate==GS_ROUND_INTRO)
@@ -884,12 +788,10 @@ void load_perm_art(void)
 	/* load control panel graphics */
 	texture_level_load(LVL_CONTROL,SYNC_LOAD);
 	control_floor_tpage=LoadTPage((uint32*)p2_heap,TEXTURE_MODE,0,CP_TEXT_X,CP_TEXT_Y,256,256);		// 0 trans for score bar
-	DrawSync(0);
 
 	/* load loading message graphics */
 	texture_level_load(LVL_LOADING,SYNC_LOAD);
 	load_tpage=LoadTPage((uint32*)p2_heap,TEXTURE_MODE,0,LOADING_BASE_X,LOADING_BASE_Y,256,70);		// 0 trans for score bar
-	DrawSync(0);
 
 	/* load text graphics */
 	setup_text_fonts();
@@ -897,186 +799,8 @@ void load_perm_art(void)
 	return;
 }
 
-
-// wrapper implementation
-int f_block_flip;
-int iWinDisableESC;
-int Loop_Time;
-
-sint32 draw_tpage;
-
-#define x_min(a,b) ((a)<(b)?(a):(b))
-#define x_max(a,b) ((a)>(b)?(a):(b))
-
 uint32 pad_state;
 uint32 pad_hit_state;
-
-void PadInit(uint32 pad)
-{
-    pad_state = pad_hit_state = 0;
-}
-
-void SetDispMask(int mask)
-{
-
-}
-
-DISPENV *PutDispEnv(DISPENV *env)
-{
-    return NULL;
-}
-
-DISPENV *SetDefDispEnv(DISPENV *env, int x, int y, int w, int h)
-{
-    return NULL;
-}
-
-DRAWENV *PutDrawEnv(DRAWENV *env)
-{
-    return NULL;
-}
-
-DRAWENV *SetDefDrawEnv(DRAWENV *env, int x, int y, int w, int h)
-{
-    return NULL;
-}
-
-void SetDrawMode(DR_MODE *p, int dfe, int dtd, int tpage, RECT_PSX *tw)
-{
-    draw_tpage = tpage;
-}
-
-void SetBlockFill(BLK_FILL *p)
-{
-    p->code = 0x02;
-}
-
-P_TAG *ClearOTag(P_TAG *ot, int n)
-{
-    // clear object table in forwards direction
-    P_TAG *i, *j;
-    int count;
-
-    for (i = (ot), j = (ot + 1), count = 1; count < n; i++, j++, count++)
-    {
-        i->addr = j;
-        i->code = 0;
-    }
-    i->addr = NULL;
-
-    return(i);
-}
-
-void DrawOTag(P_TAG *p)
-{
-    while (p)
-    {
-        if (p->code != 0)
-        {
-            DrawPrim(p);
-        }
-        p = p->addr;
-    }
-}
-
-#define swap(a,b) { sint32 _t = a; a = b; b = _t; }
-
-void DrawFT4(POLY_FT4 *p)
-{
-    sint32 x0 = p->x0;
-    sint32 x1 = p->x1;
-    sint32 y0 = p->y0;
-    sint32 y2 = p->y2;
-
-    sint32 u0 = p->u0;
-    sint32 u1 = p->u1;
-
-    sint32 v0 = p->v0;
-    sint32 v2 = p->v2;
-
-    if (x0 > x1) // h flip
-    {
-        swap(x0, x1);
-        swap(u0, u1);
-    }
-
-    if (y0 > y2) // v flip
-    {
-        swap(y0, y2);
-        swap(v0, v2);
-    }
-
-    ASSERT(p->y0 == p->y1);
-    ASSERT(p->x0 == p->x2); // smoke
-
-    draw_sprite(x0, y0, x1, y2, u0, v0, u1, v2, 0x808080, p->tpage, p->clut);
-}
-
-void DrawPrim(P_TAG *prim)
-{
-    sint32 code = (prim->code) & 0xfc;
-
-    switch (code)
-    {
-        case 0x02: // Fill
-        {
-            BLK_FILL *p = (BLK_FILL*)prim;
-            draw_box(p->x0, p->y0, p->x0 + p->w, p->y0 + p->h, p->b0 | (p->g0 << 8) | (p->r0 << 16) | 0xFF000000);
-            break;
-        }
-        case 0x28: // F4
-        {
-            POLY_F4 *p = (POLY_F4*)prim;
-            draw_box(p->x0, p->y0, p->x3, p->y3, p->b0 | (p->g0 << 8) | (p->r0 << 16) | 0xFF000000);
-            break;
-        }
-        case 0x2C: // FT4
-        {
-            POLY_FT4 *p = (POLY_FT4*)prim;
-            DrawFT4(p);
-            break;
-        }
-        case 0x64:
-        {
-            SPRT *p = (SPRT*)prim;
-            draw_sprite(p->x0, p->y0, p->x0 + p->w, p->y0 + p->h, p->u0, p->v0, p->u0 + p->w, p->v0 + p->h, 0x808080, draw_tpage, p->clut);
-            //DrawBox(p->x0, p->y0, p->x0 + p->w, p->y0 + p->h, p->b0 | (p->g0 << 8) | (p->r0 << 16) | 0xFF000000);
-            break;
-        }
-    }
-}
-
-int DrawSync(int mode)
-{
-    // TODO
-    return 0;
-}
-
-void AddPrim(P_TAG *ot, P_TAG *p)
-{
-    DrawPrim(p);
-    //p->addr = ot->addr;
-    //ot->addr = p;
-}
-
-void SetPolyF4(POLY_F4 *p)
-{
-    p->code = 0x28;
-}
-
-void SetPolyFT4(POLY_FT4 *p)
-{
-    p->code = 0x2C;
-}
-
-void SetSemiTrans(void *p, int abe)
-{
-}
-
-void SetSprt(SPRT *p)
-{
-    p->code = 0x64;
-}
 
 uint16 GetClut(int x, int y)
 {
@@ -1123,16 +847,6 @@ void LoadMk3Palette(uint16 *srcpal,int nelem, int x,int y)
     LoadImagePSX(&rect, (uint32*)srcpal);
 }
 
-void CdFlush(void)
-{
-    // empty
-}
-
-void FlushCache(void)
-{
-    // empty
-}
-
 int CheckForDefautNoKeys(int buttonix)
 {
     // WTF?
@@ -1142,16 +856,6 @@ int CheckForDefautNoKeys(int buttonix)
 void ClearKeyBuffer(void)
 {
     // WTF?
-}
-
-void EnterCriticalSection_PSX(void)
-{
-
-}
-
-void ExitCriticalSection_PSX(void)
-{
-
 }
 
 char *GetKeyString(int keyval)
@@ -1207,91 +911,9 @@ uint32 GetKeyNowait(void)
     return 0;
 }
 
-int VSync(int mode)
-{
-    return 0;
-}
-
-void* VSyncCallback(void (*f)(void))
-{
-    return NULL;
-}
-
 char* MapStartKeyToString(int player)
 {
     return "";
-}
-
-// PSX SPU
-uint32 end_of_sram;
-
-void psxspu_init(void)
-{
-}
-
-void psxspu_init_reverb(sint32  rev_mode, short depthleft, short depthright, sint32  delay, sint32  feedback)
-{
-}
-
-void psxspu_set_reverb_depth(short depthleft, short depthright)
-{
-}
-
-void psxspu_fadeengine(void)
-{
-}
-
-void psxspu_set_master_vol(int vol)
-{
-}
-
-int psxspu_get_master_vol(void)
-{
-    return 0;
-}
-
-void psxspu_start_master_fade(int msec,int destvol)
-{
-}
-
-void psxspu_stop_master_fade(void)
-{
-}
-
-//returns zero when fade is done
-int psxspu_get_master_fade_status(void)
-{
-    return 0;
-}
-
-void psxspu_set_cd_vol(int vol)
-{
-}
-
-int psxspu_get_cd_vol(void)
-{
-    return 0;
-}
-
-void psxspu_start_cd_fade(int msec,int destvol)
-{
-}
-
-void psxspu_stop_cd_fade(void)
-{
-}
-
-int psxspu_get_cd_fade_status(void)
-{
-    return 0;
-}
-
-void psxspu_setcdmixon(void)
-{
-}
-
-void psxspu_setcdmixoff(void)
-{
 }
 
 // PSX CD

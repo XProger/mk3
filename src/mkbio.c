@@ -106,7 +106,6 @@ void mk3_bio(void)
 	multi_plane();
 
 	triple_sound(0x28+c_amode_bio);						// lets say there name!!
-	DISPLAY_ON;
 
 	process_sleep(0x40*6);
 

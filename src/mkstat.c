@@ -30,7 +30,6 @@
 #include "mksound.h"
 #include "mkfile.h"
 #include "mkfatal.h"
-#include "psxspu.h"
 #include "valloc.h"
 #include "mkdrone.h"
 
@@ -172,7 +171,7 @@ void baby_start_pause(void)
 {
 	OBJECT *obj=current_proc->pa8;
 
-	psxspu_start_cd_fade(FADE_TIME,0);
+	track_fade(SND_FADE_TIME,0);
 
 	init_death_blow(FAT_BABY);
 	pose_a9(0,ANIM_STANCE);

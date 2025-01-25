@@ -67,8 +67,6 @@ void enter_initials(void)
 	process_sleep(2);
 	dlists=dlists_bogus;
 
-	DISPLAY_ON;
-
 	process_sleep(3);
 	mk3_gradient(RED_GRAD);
 	play_generic_tune(TRK_YOUWIN);			// SCA3(0x45)
@@ -470,7 +468,6 @@ void erasebox(void)
 extern uint16 *all_palettes[];
 void print_rankings(void)
 {
-	DISPLAY_OFF;
 	high_score_background();
 	process_sleep(4);
 	high_score_text();

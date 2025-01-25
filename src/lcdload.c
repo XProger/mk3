@@ -2,7 +2,6 @@
 // Update 20/10/2019 [GEC]
 
 #include "psxcd.h"
-#include "psxspu.h"
 #include "wessapi.h"
 #include "lcdload.h"
 #include "wessarc.h"

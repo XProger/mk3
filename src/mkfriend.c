@@ -26,7 +26,6 @@
 #include "mkcanned.h"
 #include "mkfile.h"
 #include "valloc.h"
-#include "psxspu.h"
 
 #include "moves.h"
 #include "mkreact.h"
@@ -77,7 +76,7 @@ void friendship_start_pause(void)
 {
 	OBJECT *obj=current_proc->pa8;
 
-	psxspu_start_cd_fade(FADE_TIME,0);
+	track_fade(SND_FADE_TIME,0);
 
 	init_death_blow(FAT_FRIEND);
 

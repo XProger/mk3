@@ -592,18 +592,9 @@ void position_p2_bar(void)
 void update_control_panel(void)
 {
 	short loop;
-	short sindex=0;
 	CPENTRY *sr_ptr;
-	SPRT *sprt;
 	CPTPAGE *cp;
-	RECT_PSX area;
-
-	setRECT(&area,0,0,255,255);
-	/* change default tpage directive */
-	SetDrawMode(&(cdb->dm_score),0,0,control_floor_tpage,&area);
-	AddPrim(cdb->ot_ptr,(P_TAG*)&(cdb->dm_score));
-	cdb->primcnt++;
-	cdb->ot_ptr++;								/* next priority level */
+    PRIM prim;
 
 	for (loop = SCORE_RAM_CNT - 1; loop >= 0; loop--)
 	{
@@ -616,124 +607,105 @@ void update_control_panel(void)
 				case P1_BACKPWR_SPEC:
 					cp=control_panel_info+ENERGY_FILL_BAR;
 //WIN95 COMPENSATE FOR PLAYSTATION ALIGN BUG
-//WIN95					setXYWH(cdb->curr_prim,sr_ptr->x0+2,sr_ptr->y0+1,(p1_bar_view*80/100)-1,POWERBAR_Y_SIZE);
-					setXYWH(cdb->curr_prim,sr_ptr->x0+1,sr_ptr->y0+1,SCX(p1_bar_view),POWERBAR_Y_SIZE);
-					cdb->curr_prim->clut=score_pal;
-					cdb->curr_prim->tpage=control_floor_tpage;
-					setUVWH(cdb->curr_prim,cp->u0,cp->v0,cp->w,cp->h);
-					SetSemiTrans(cdb->curr_prim,0);
-					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
-					cdb->curr_prim++;						/* next prim */
+//WIN95					setXYWH(prim,sr_ptr->x0+2,sr_ptr->y0+1,(p1_bar_view*80/100)-1,POWERBAR_Y_SIZE);
+					setXYWH(prim,sr_ptr->x0+1,sr_ptr->y0+1,SCX(p1_bar_view),POWERBAR_Y_SIZE);
+					prim.clut=score_pal;
+					prim.tpage=control_floor_tpage;
+					setUVWH(prim,cp->u0,cp->v0,cp->w,cp->h);
+					prim.trans=0;
+					DrawPrim(&prim);
 					break;
 
 				case P2_BACKPWR_SPEC:
 					cp=control_panel_info+ENERGY_FILL_BAR;
 //WIN95 COMPENSATE FOR PLAYSTATION ALIGN BUG
-//WIN95					setXYWH(cdb->curr_prim,sr_ptr->x0+1-(p2_bar_view*80/100),sr_ptr->y0+1,(p2_bar_view*80/100)-1,POWERBAR_Y_SIZE);
-					setXYWH(cdb->curr_prim,sr_ptr->x0-SCX(p2_bar_view),sr_ptr->y0+1,SCX(p2_bar_view),POWERBAR_Y_SIZE);
-					cdb->curr_prim->clut=score_pal;
-					cdb->curr_prim->tpage=control_floor_tpage;
-					setUVWH(cdb->curr_prim,cp->u0,cp->v0,cp->w,cp->h);
-					SetSemiTrans(cdb->curr_prim,0);
-					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
-					cdb->curr_prim++;						/* next prim */
+//WIN95					setXYWH(prim,sr_ptr->x0+1-(p2_bar_view*80/100),sr_ptr->y0+1,(p2_bar_view*80/100)-1,POWERBAR_Y_SIZE);
+					setXYWH(prim,sr_ptr->x0-SCX(p2_bar_view),sr_ptr->y0+1,SCX(p2_bar_view),POWERBAR_Y_SIZE);
+					prim.clut=score_pal;
+					prim.tpage=control_floor_tpage;
+					setUVWH(prim,cp->u0,cp->v0,cp->w,cp->h);
+					prim.trans=0;
+					DrawPrim(&prim);
 					break;
 
 				case P1_TURBO_SPEC:
 					cp=control_panel_info+TURBO_FILL_BAR;
-					setXYWH(cdb->curr_prim,sr_ptr->x0,sr_ptr->y0,SCX(p1_turbo_view),TURBOBAR_Y_SIZE);
-					cdb->curr_prim->clut=score_pal;
-					cdb->curr_prim->tpage=control_floor_tpage;
-					setUVWH(cdb->curr_prim,cp->u0,cp->v0,cp->w,cp->h);
-					SetSemiTrans(cdb->curr_prim,0);
-					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
-					cdb->curr_prim++;						/* next prim */
+					setXYWH(prim,sr_ptr->x0,sr_ptr->y0,SCX(p1_turbo_view),TURBOBAR_Y_SIZE);
+					prim.clut=score_pal;
+					prim.tpage=control_floor_tpage;
+					setUVWH(prim,cp->u0,cp->v0,cp->w,cp->h);
+					prim.trans=0;
+					DrawPrim(&prim);
 					break;
 
 				case P2_TURBO_SPEC:
 					cp=control_panel_info+TURBO_FILL_BAR;
-					setXYWH(cdb->curr_prim,sr_ptr->x0-SCX(p2_turbo_view),sr_ptr->y0,SCX(p2_turbo_view),TURBOBAR_Y_SIZE);
-					cdb->curr_prim->clut=score_pal;
-					cdb->curr_prim->tpage=control_floor_tpage;
-					setUVWH(cdb->curr_prim,cp->u0,cp->v0,cp->w,cp->h);
-					SetSemiTrans(cdb->curr_prim,0);
-					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
-					cdb->curr_prim++;						/* next prim */
+					setXYWH(prim,sr_ptr->x0-SCX(p2_turbo_view),sr_ptr->y0,SCX(p2_turbo_view),TURBOBAR_Y_SIZE);
+					prim.clut=score_pal;
+					prim.tpage=control_floor_tpage;
+					setUVWH(prim,cp->u0,cp->v0,cp->w,cp->h);
+					prim.trans=0;
+					DrawPrim(&prim);
 					break;
 
 				case P1_NAME_SPEC:
-					sprt=&(cdb->cp[sindex++]);
-					sprt->clut=score_pal;
-					sprt->u0=P1_NAME_TXT_X;
-					sprt->v0=P1_NAME_TXT_Y;
-					sprt->w=name_wh[p1_name_char][0];
-					sprt->h=name_wh[p1_name_char][1];
-					sprt->x0=sr_ptr->x0;
-					sprt->y0=sr_ptr->y0+18;
-					SetSemiTrans(sprt,0);
-					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,(P_TAG*)sprt);							// add to order table
+					prim.clut=score_pal;
+					prim.u=P1_NAME_TXT_X;
+					prim.v=P1_NAME_TXT_Y;
+					prim.w=prim.du=name_wh[p1_name_char][0];
+					prim.h=prim.dv=name_wh[p1_name_char][1];
+					prim.x=sr_ptr->x0;
+					prim.y=sr_ptr->y0+18;
+                    prim.tpage = control_floor_tpage;
+					prim.trans=0;
+					DrawPrim(&prim);							// add to order table
 					break;
 				case P2_NAME_SPEC:
-					sprt=&(cdb->cp[sindex++]);
-					sprt->clut=score_pal;
-					sprt->u0=P2_NAME_TXT_X;
-					sprt->v0=P2_NAME_TXT_Y;
-					sprt->w=name_wh[p2_name_char][0];
-					sprt->h=name_wh[p2_name_char][1];
-					sprt->x0=sr_ptr->x0+2;
-					sprt->y0=sr_ptr->y0+18;
-					SetSemiTrans(sprt,0);
-					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,(P_TAG*)sprt);							// add to order table
+					prim.clut=score_pal;
+					prim.u=P2_NAME_TXT_X;
+					prim.v=P2_NAME_TXT_Y;
+					prim.w=prim.du=name_wh[p2_name_char][0];
+					prim.h=prim.dv=name_wh[p2_name_char][1];
+					prim.x=sr_ptr->x0+2;
+					prim.y=sr_ptr->y0+18;
+                    prim.tpage = control_floor_tpage;
+					prim.trans=0;
+					DrawPrim(&prim);							// add to order table
 					break;
 				case BAR_NULL:
 					break;
 				case PWRBAR_RA:			// special to flip texture
 					cp=control_panel_info+sr_ptr->cpentry-1;
-					setXY4(cdb->curr_prim, \
-							sr_ptr->x0+cp->w,sr_ptr->y0, \
-							sr_ptr->x0,sr_ptr->y0, \
-							sr_ptr->x0+cp->w,sr_ptr->y0+cp->h, \
-							sr_ptr->x0,sr_ptr->y0+cp->h);
-					cdb->curr_prim->clut=score_pal;
-					cdb->curr_prim->tpage=control_floor_tpage;
-					SetUVWH(cdb->curr_prim,cp->u0,cp->v0,cp->w,cp->h);
-					SetSemiTrans(cdb->curr_prim,1);
-					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
-					cdb->curr_prim++;						/* next prim */
+                    setXYWH(prim, sr_ptr->x0 + cp->w, sr_ptr->y0, -(sint32)cp->w, cp->h);
+					prim.clut=score_pal;
+					prim.tpage=control_floor_tpage;
+					setUVWH(prim,cp->u0,cp->v0,cp->w,cp->h);
+					prim.trans=1;
+					DrawPrim(&prim);
 					break;
 
 				default:
-					sprt=&(cdb->cp[sindex++]);
 					cp=control_panel_info+sr_ptr->cpentry;
 
-					sprt->clut=score_pal;
-					sprt->u0=cp->u0;
-					sprt->v0=cp->v0;
-					sprt->w=cp->w;
-					sprt->h=cp->h;
-					sprt->x0=sr_ptr->x0;
-					sprt->y0=sr_ptr->y0;
+					prim.clut=score_pal;
+					prim.u=cp->u0;
+					prim.v=cp->v0;
+					prim.w=prim.du=cp->w;
+					prim.h=prim.dv=cp->h;
+					prim.x=sr_ptr->x0;
+					prim.y=sr_ptr->y0;
+                    prim.tpage = control_floor_tpage;
 
                     // TODO score bars transparency
 					if (sr_ptr==entry_21 || sr_ptr==entry_22) 			// set semi trans for score bar
-						SetSemiTrans(sprt,1);
-					else SetSemiTrans(sprt,0);
+						prim.trans=1;
+					else prim.trans=0;
 
-					cdb->primcnt++;
-					AddPrim(cdb->ot_ptr,(P_TAG*)sprt);							// add to order table
+					DrawPrim(&prim);							// add to order table
 					break;
 			}
 		}
 	}
-
-	cdb->ot_ptr++;								/* next priority level */
 
 	return;
 }
@@ -839,8 +811,6 @@ void load_control_page(void)
 	bkgd_base_tpage=load_tpage;		// fool routine to where bkgds are
 	alloc_vram_perm_bg_list((ADDRESS *)misc_perm_list,&combo_heap);
 	bkgd_base_tpage=pchar;					// restore bkgd tpage
-
-	DrawSync(0);
 
 	return;
 }

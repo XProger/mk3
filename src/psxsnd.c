@@ -236,4 +236,19 @@ void PsxSoundExit(void)
     // nothing to do
 }
 
+// PSX SPU
+void track_set_vol(sint32 vol)
+{
+    // TODO track volume
+}
 
+void track_fade(sint32 msec, sint32 destvol)
+{
+    // TODO track fade
+}
+
+sint32 track_fade_status(void)
+{
+    // TODO track status
+    return 0;
+}

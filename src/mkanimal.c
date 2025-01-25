@@ -30,7 +30,6 @@
 #include "mkfile.h"
 #include "mksound.h"
 #include "valloc.h"
-#include "psxspu.h"
 
 #include "psxsnd.h"
 #include "mkfade.h"
@@ -80,7 +79,7 @@ void animality_start_pause(void)
 {
 	OBJECT *obj=current_proc->pa8;
 
-	psxspu_start_cd_fade(FADE_TIME,0);
+	track_fade(SND_FADE_TIME,0);
 
 	init_death_blow(FAT_ANIMALITY);
 

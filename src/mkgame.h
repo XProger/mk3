@@ -677,8 +677,6 @@ __EXTERN__ sint16 clk_ones;				/* clock ones digit */
 __EXTERN__ sint16 p1_shadadj;				/* player 1 shadow y adjustment ! */
 __EXTERN__ sint16 p2_shadadj;				/* player 2 shadow y adjustment ! */
 
-__EXTERN__ uint16 displayon;				/* display on or off */
-
 __EXTERN__ uint16 shadow_clt;				/* clt id for shadows */
 
 

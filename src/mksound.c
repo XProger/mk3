@@ -21,7 +21,6 @@
 #include "wessapi.h"
 
 #include "mkutil.h"
-#include "psxspu.h"
 
 #define TS_FEET_LAND	RSND_FS3
 #define TS_SK_SHOW_MERCY 0
@@ -1506,7 +1505,7 @@ void sound_driver_config(void)
 	/* configure cd volume */
 	wess_master_mus_vol_set(cd_vol_tbl[f_music]>>7);
 
-	psxspu_set_cd_vol(cd_vol_tbl[f_music]);				// set cd music volume
+	track_set_vol(cd_vol_tbl[f_music]);				// set cd music volume
 	psxcd_set_stereo(f_stereo);
 	psxcd_set_loop_volume(cd_vol_tbl[f_music]);		// set loop music
 

@@ -99,7 +99,6 @@ extern char txt_gods[];
 void show_page_o_the_godz(void)
 {
 	murder_myoinit_score();
-	DISPLAY_OFF;
 	process_sleep(3);
 
 	load_bkgd=BKGD_END_GODS;								// load gods screen
@@ -113,7 +112,6 @@ void show_page_o_the_godz(void)
 
 	pds_centered_soff(txt_gods,SCX(0xc7),SCY(0xa6));
 
-	DISPLAY_ON;
 	process_sleep(40*15);
 	return;
 }
@@ -133,7 +131,6 @@ void show_page_o_the_godz(void)
 void show_ending_story(uint16 pa0)
 {
 	murder_myoinit_score();
-	DISPLAY_OFF;
 	process_sleep(3);
 
 	load_bkgd=pa0+BKGD_END_KANO;								// load correct BIO
@@ -148,8 +145,6 @@ void show_ending_story(uint16 pa0)
 	/* display first part of story */
 	dlists=dlists_end1;
 	multi_plane();
-	process_sleep(2);
-	DISPLAY_ON;
 	process_sleep(0x40*10);
 
 	/* display second part of story */
@@ -158,7 +153,6 @@ void show_ending_story(uint16 pa0)
 	process_sleep(0x40*10);
 
 	/* time to exit */
-	DISPLAY_OFF;
 	process_sleep(2);
 	return;
 }
@@ -199,7 +193,6 @@ void arcade_page(void)
 
 	gstate=GS_UNLOCK_SMOKE;
 
-	DISPLAY_OFF;
 	clr_scrn();
 	murder_myoinit_score();
 	dlists=dlists_bogus;
@@ -266,16 +259,12 @@ void KLUGE_fadein_jsrp(uint16 pa10)
 
 	fadeblak(all_palettes);				// fade all pal black (instant)
 	process_sleep(5);							// akllow time for process to die out
-//	DISPLAY_ON;
 
 	fadein(all_palettes);				// fade in
 
 	ptemp=CREATE(PID_FADE,skyup);
 	ptemp->pa9=(void*)0x800;
 	ptemp->a10=irqskye;
-
-	process_sleep(1); //WIN95: PREVENT SCREEN FLASH (3) to work!!!!
-//	DISPLAY_ON;
 
 	if ( pa10 > 2 )
 		fade_sleep_a0(pa10-2);
@@ -366,10 +355,8 @@ void smoke_page(void)
 
 	//pds_centered(txt_end_gameover,SCX(0xc8),SCY(0x10)+16);
 
-	DISPLAY_OFF;
 	KLUGE_fadein_jsrp(10);			// pause after fade
 	process_sleep(1);
-	DISPLAY_ON;
 
 	/* ultimate_scan */
 	CREATE(PID_SMOKE_TIMER,count_down_timer);
@@ -395,7 +382,7 @@ void smoke_page(void)
 
 		/* set buttons based on real buttons pressed, trick orig system */
 		pmask=cmask;
-		cmask=PadRead(SONY_PAD_ID);
+		cmask=input_get_state();
 		trick_buttons(cmask,pmask);
 
 		setup_direction((MASK_JUP<<16)|MASK_JUP);			// p1 up
@@ -1187,7 +1174,6 @@ void mk3_cast_o_characters(void)
 
     p1 = p2 = NULL;
 
-	DISPLAY_ON;
 	murder_myoinit();
 	DONT_SHOW_SCORES;
 

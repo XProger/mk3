@@ -134,7 +134,6 @@
     <ClInclude Include="..\..\moves.h" />
     <ClInclude Include="..\..\psxcd.h" />
     <ClInclude Include="..\..\psxsnd.h" />
-    <ClInclude Include="..\..\psxspu.h" />
     <ClInclude Include="..\..\system.h" />
     <ClInclude Include="..\..\valloc.h" />
     <ClInclude Include="..\..\wessapi.h" />

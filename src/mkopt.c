@@ -7,7 +7,6 @@
 
  Mortal Kombat III SONY OPTION SCREENS ROUTINES
 ******************************************************************************/
-extern int iWinDisableESC;
 
 /* INCLUDES */
 #include "system.h"
@@ -198,7 +197,6 @@ current_proc->pdata.p_store1 = OPT_CREDIT;
 
 	for(;;)
 	{
-		DISPLAY_OFF;
 		murder_myoinit_score();
 
         do_background(BKGD_MK3_OPTION);
@@ -335,14 +333,12 @@ else
 
 				break;
 			case OPT_CONTROL:		// joystick configuration
-iWinDisableESC = 1;
 				murder_myoinit_score();
 				opt_pad_setup(opt_p1bridge,pad1_map_tbl);
 				opt_pad_setup(opt_p2bridge,pad2_map_tbl);
 				option_select(OPT_SCRN_CONTROLS);
 				opt_pad_remap(opt_p1bridge,pad1_map_tbl);
 				opt_pad_remap(opt_p2bridge,pad2_map_tbl);
-iWinDisableESC = 0;
 				break;
 			case OPT_CREDIT:
 				murder_myoinit_score();
@@ -1132,8 +1128,6 @@ done:
 #undef VALID_BUTTONS
 }
 
-extern int Loop_Time;
-
 static void opt_p2control(void)
 {
 	current_proc->a11=OPT_SCRN_CONTROLS2;
@@ -1155,8 +1149,6 @@ static void init_scrn_controls()
 	Emu.kludgeflags |= KLUDGE_DRAWPIC;
 	Load8BitPicture("bkgds\\mkconfig.bin",player_heap);
 #endif
-	//WIN95: HORRIBLE HACK TO RESTART SOUND AFTER LOADING FROM DISK
-	Loop_Time = 1;
 
 	pic = (KludgePic *)player_heap;
 	Ko.hilite_color = pic->psxclut[25];

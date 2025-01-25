@@ -139,7 +139,6 @@ void hidden_game(void)
 
 	send_code_a3(0x45);
 
-	DISPLAY_ON;
 	fadein_jsrp(0x40*5);
 #endif
 //*******************************************************************************
@@ -466,7 +465,7 @@ void start_enemy_missile(void)
 {
 	OBJECT *obj=current_proc->pa8;
 
-	if ( missile_count<(BOXPRIM_SIZE-7) )
+	if ( missile_count < 3 )
 	{
 		make_solid_object(0x001c,3,6);
 		set_xy_coordinates(current_proc->pa8,obj->oxpos.u.intpos+SCX(4),obj->oypos.u.intpos);

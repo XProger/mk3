@@ -432,7 +432,6 @@ void setup_text_fonts(void)
 	texture_level_load(LVL_FONTS,SYNC_LOAD);
 	LoadImagePSX(&frame,(uint32*)p2_heap);
 	font_lists[0].f_tpage=font_lists[1].f_tpage=font_lists[2].f_tpage=GetTPage(TEXTURE_MODE,TRANS_RATE,FONT_15_BASE_X,FONT_15_BASE_Y);
-	DrawSync(0);
 	return;
 }
 

@@ -803,7 +803,6 @@ int level_overlay_load(uint16 level)
     return(0);
 }
 
-extern uint16 displayon;
 extern uint16 LOADING_P[];
 void file_load_message(uint16 load_num)
 {
@@ -812,7 +811,6 @@ void file_load_message(uint16 load_num)
 		f_load=load_num;
 #if VS_OFF
 		clr_scrn();
-		DISPLAY_ON;
 #endif
 		get_fore_pal(LOADING_P);
 		process_sleep(2);

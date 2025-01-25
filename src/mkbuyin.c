@@ -7,7 +7,6 @@
 
  Mortal Kombat III buyin Routines
 ******************************************************************************/
-extern int f_block_flip;
 
 /* INCLUDES */
 #include "system.h"
@@ -85,9 +84,7 @@ void do_buyin(void)
 
 	process_sleep(4);				// allow flash_msg to settle in
 
-
 	/* freeze the screen */
-f_block_flip = 1;
 	freeze_2_pages();
 
 	background_clear();
@@ -164,8 +161,6 @@ f_block_flip = 1;
 
 	f_novel=0;						// allow menu movement
 
-	DISPLAY_ON;
-
 	tsound(3);				// doors closing sound
 
 	/* buyin2 */
@@ -174,8 +169,6 @@ f_block_flip = 1;
 		process_sleep(1);
 	}
 	while(f_novel==0);				// still sliding menu in ?
-
-f_block_flip = 0;
 
 	tsound(4);					// door slam sound
 

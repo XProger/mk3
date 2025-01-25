@@ -12,11 +12,6 @@ void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
 {
     sint32 i;
 
-    minX += cdb->draw.ofs[0];
-    maxX += cdb->draw.ofs[0];
-    minY += cdb->draw.ofs[1];
-    maxY += cdb->draw.ofs[1];
-
     if (minX > maxX)
     {
         i = maxX;
@@ -67,60 +62,92 @@ void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
     }
 }
 
-void draw_sprite_slow(sint32 x0, sint32 y0, sint32 x1, sint32 y1, sint32 u0, sint32 v0, sint32 u1, sint32 v1, uint32 color, uint32 tpage, uint32 clut)
+void DrawPrim(PRIM *p)
 {
-    sint32 x, y;
+    sint32 x = p->x;
+    sint32 y = p->y;
+    sint32 w = p->w;
+    sint32 h = p->h;
+    sint32 u = p->u;
+    sint32 v = p->v;
+    sint32 du = p->du;
+    sint32 dv = p->dv;
+    uint32 tpage = p->tpage;
+    uint32 clut = p->clut;
+    uint32 trans = p->trans;
+
     uint8 index;
     uint16 clut_color;
-    uint8 r, g, b;
-    sint32 u, v;
+    uint32 r, g, b;
     uint16 *clut_ptr = EMU_VRAM + (((clut & 0x3F) << 4) + (clut >> 6) * 1024);
+    sint32 ix, iy;
+    sint32 iu, iv;
 
-    for (y = y0; y < y1; y++)
+    sint32 x0, y0;
+    sint32 x1, y1;
+
+    // TODO fix PSX specific
+    if (w < 0) {                /* if flipped to X, move u0 */
+        if (--u < 0)            /* if u0 < 0, move w instead of u0 */
+            u = 0, w--;
+    }
+    if (h < 0) {                /* if flipped to Y, move v0 */
+        if (--v < 0)            /* if v0 < 0, move h instead of v0 */
+            v = 0, h--;
+    }
+
+    if (u + w > 255) w--;	/* correct W, H */
+    if (v + h > 255) h--;
+
+    x0 = x_min(BUFFER_WIDTH  - 1, x_max(0, x_min(x, x + w)));
+    y0 = x_min(BUFFER_HEIGHT - 1, x_max(0, x_min(y, y + h)));
+    x1 = x_min(BUFFER_WIDTH  - 1, x_max(0, x_max(x, x + w)));
+    y1 = x_min(BUFFER_HEIGHT - 1, x_max(0, x_max(y, y + h)));
+
+    if (x0 == x1 || y0 == y1)
+        return;
+
+    du <<= 16;
+    dv <<= 16;
+
+    du /= w;
+    dv /= h;
+
+    for (iy = y0; iy < y1; iy++)
     {
-        for (x = x0; x < x1; x++)
+        for (ix = x0; ix < x1; ix++)
         {
-            if (x >= 0 && y >= 0 && x < BUFFER_WIDTH && y < BUFFER_HEIGHT)
+            iu = u + (du * (ix - x) >> 16);
+            iv = v + (dv * (iy - y) >> 16);
+
+            iu += (tpage & 15) << (6 + 1);
+            iv += (tpage & 16) << 4;
+
+            index = ((uint8*)EMU_VRAM)[iu + iv * (1024 * 2)];
+
+            if (index == 0)
+                continue;
+
+            clut_color = clut_ptr[index];
+
+            r = (0x1F & clut_color) << 3;
+            g = (0x1F & (clut_color >> 5)) << 3;
+            b = (0x1F & (clut_color >> 10)) << 3;
+
+            if (trans)
             {
-                u = u0 + (u1 - u0) * (x - x0) / (x1 - x0);
-                v = v0 + (v1 - v0) * (y - y0) / (y1 - y0);
-
-                u += (tpage & 15) << (6 + 1);
-                v += (tpage & 16) << 4;
-
-                index = ((uint8*)EMU_VRAM)[u + v * (1024 * 2)];
-
-                if (index == 0)
-                    continue;
-
-                clut_color = clut_ptr[index];
-
-                r = (0x1F & clut_color) << 3;
-                g = (0x1F & (clut_color >> 5)) << 3;
-                b = (0x1F & (clut_color >> 10)) << 3;
-
-                //SCREEN[x + y * BUFFER_WIDTH] = index | (index << 8) | (index << 16) | 0xFF000000;// 0xFFFFFFFF;
-                SCREEN[x + y * BUFFER_WIDTH] = b | (g << 8) | (r << 16) | 0xFF000000;// 0xFFFFFFFF;
+                uint32 scr = SCREEN[ix + iy * BUFFER_WIDTH];
+                r += 0xFF & (scr >> 16);
+                g += 0xFF & (scr >> 8);
+                b += 0xFF & scr;
+                
+                r >>= 1;
+                g >>= 1;
+                b >>= 1;
             }
+
+            SCREEN[ix + iy * BUFFER_WIDTH] = b | (g << 8) | (r << 16) | 0xFF000000;// 0xFFFFFFFF;
         }
-    }
-}
-
-void draw_sprite_fast(sint32 x0, sint32 y0, sint32 x1, sint32 y1, sint32 u0, sint32 v0, sint32 u1, sint32 v1, uint32 color, uint32 tpage, uint32 clut)
-{
-    // TODO optimize
-    draw_sprite_slow(x0, y0, x1, y1, u0, v0, u1, v1, color, tpage, clut);
-}
-
-void draw_sprite(sint32 x0, sint32 y0, sint32 x1, sint32 y1, sint32 u0, sint32 v0, sint32 u1, sint32 v1, uint32 color, uint32 tpage, uint32 clut)
-{
-    if (x1 - x0 == abs(u1 - u0) && y1 - y0 == abs(v1 - v0))
-    {
-        draw_sprite_fast(x0, y0, x1, y1, u0, v0, u1, v1, color, tpage, clut);
-    }
-    else
-    {
-        draw_sprite_slow(x0, y0, x1, y1, u0, v0, u1, v1, color, tpage, clut);
     }
 
     //draw_box(x0, y0, x1, y1, 0xFF00FF00);

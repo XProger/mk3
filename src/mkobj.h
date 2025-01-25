@@ -185,8 +185,6 @@ void shadow_code(OBJECT *,short);
 void floor_code(void);
 uint16 scrtst(OBJECT *);
 
-void SetUVWH(POLY_FT4 *ft4, int u0, int v0, int w, int h);
-
 /*
  *	MACROS
  */

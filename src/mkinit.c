@@ -149,6 +149,7 @@ int main(void)
 	FUNC swproc_func;
 	FUNC disp_func;
 	ADDRESS *display_list;
+    PRIM prim;
 
 //BuildSoundFiles();
 
@@ -178,8 +179,6 @@ int main(void)
 
     app_init();
 
-	PadInit(0);											/* reset pad */
-
 	/* Setup file system */
 #ifndef BLOCK_FILE_IO
 	module_io_init();
@@ -195,8 +194,6 @@ int main(void)
 
 	// Load permanet sounds 
 	//PsxSoundLoadDataLoadPerm(20);
-
-	VSync(0);							// init vscync stuff
 
 	/* Initialize Game System and Stacks Switches */
 	main_init();
@@ -220,14 +217,6 @@ int main(void)
 	if (cdb->primcnt>primmax)
 		primmax=cdb->primcnt;
 #endif
-		/* perform page flipping if needed */
-		cdb = &db;
-		cdb->curr_prim=cdb->obj_prim;				/* setup prim ptr */
-		cdb->primcnt=0;
-		cdb->box_ptr=cdb->box_prim;					/* setup prim ptr for boxes */
-		cdb->ot_ptr=cdb->ot+1;						/* set ot ptr */
-	 	ClearOTag(cdb->ot+1, OTSIZE-1);				/* clear ordering table, leave clear primitive */
-
 		/* setup image compression base, based on gstate */
 		idcomp_ptr=idcomp_base;
 
@@ -384,29 +373,27 @@ int main(void)
 		switch ( f_load )
 		{
 			case 1: //VS
-				setXYWH(cdb->curr_prim,114,50,92,14);
-				SetUVWH(cdb->curr_prim,92,LOADING_BASE_Y+30,92,14);
+				setXYWH(prim,114,50,92,14);
+				setUVWH(prim,92,LOADING_BASE_Y+30,92,14);
 				break;
 			case 4: //LADDER
-				setXYWH(cdb->curr_prim,114,79,92,14);
-				SetUVWH(cdb->curr_prim,92,LOADING_BASE_Y+30,92,14);
+				setXYWH(prim,114,79,92,14);
+				setUVWH(prim,92,LOADING_BASE_Y+30,92,14);
 				break;
 			case 2:	// SELECT
-				setXYWH(cdb->curr_prim,114,SCY(0xec)+12,92,14);
-				SetUVWH(cdb->curr_prim,92,LOADING_BASE_Y+30,92,14);
+				setXYWH(prim,114,SCY(0xec)+12,92,14);
+				setUVWH(prim,92,LOADING_BASE_Y+30,92,14);
 				break;
 			case 3: // MAIN
-				setXYWH(cdb->curr_prim,83,108,153,23);
-				SetUVWH(cdb->curr_prim,92,LOADING_BASE_Y,153,23);
+				setXYWH(prim,83,108,153,23);
+				setUVWH(prim,92,LOADING_BASE_Y,153,23);
 				break;
 		}
 
-		cdb->curr_prim->clut=get_fore_pal(LOADING_P);	//loading_pal;
-		cdb->curr_prim->tpage=load_tpage;
-		SetSemiTrans(cdb->curr_prim,0);
-		cdb->primcnt++;
-		AddPrim(cdb->ot_ptr,(P_TAG*)cdb->curr_prim);
-		cdb->curr_prim++;						/* next prim */
+		prim.clut=get_fore_pal(LOADING_P);	//loading_pal;
+		prim.tpage=load_tpage;
+		prim.trans=0;
+		DrawPrim(&prim);
 	}
 
 //******************************************************************
@@ -421,9 +408,6 @@ int main(void)
 		prof_draw_start=prof_end=GetRCnt(RCntCNT1);
 #endif
 
-		DrawSync(0);									// wait for everything to finish
-
-
 #if PROFILE
 		prof_draw_end=GetRCnt(RCntCNT1);
 		vend=tick-vstart;
@@ -432,38 +416,35 @@ int main(void)
 #endif
 
 
-		/* Object Sort Routine, synced to irq_timer needed here */
+		/* Object Sort Routine */
 		yzsort();
-		
-		PutDrawEnv(&cdb->draw); 		/* update drawing environment */
-		PutDispEnv(&cdb->disp); 		/* update display environment */
-		
+
 		/* update buffers and start draw */
-		if ( irqskye & 0x8000 )
-		{
-			setRGB0(&cdb->clear,GET_RED(irqskye)|0x80,GET_GREEN(irqskye)|0x80,GET_BLUE(irqskye)|0x80);
-		}
-		else
-		{
-			setRGB0(&cdb->clear,GET_RED(irqskye),GET_GREEN(irqskye),GET_BLUE(irqskye));
-		}
-		
-		if ( f_white==1 )
-		{
-			/* generate a white screen */
-			DrawPrim((P_TAG*)&cdb->clear);
-		}
-		else
-		{
-			if (f_auto_erase)
-				DrawOTag(cdb->ot);				/* draw */
-			else 
-				DrawOTag(cdb->ot+1);			/* draw w/no clear */
-		}
+        // TODO clear by color?
+		//if ( irqskye & 0x8000 )
+		//{
+		//	setRGB0(&cdb->clear,GET_RED(irqskye)|0x80,GET_GREEN(irqskye)|0x80,GET_BLUE(irqskye)|0x80);
+		//}
+		//else
+		//{
+		//	setRGB0(&cdb->clear,GET_RED(irqskye),GET_GREEN(irqskye),GET_BLUE(irqskye));
+		//}
+        // TODO white screen
+		//if ( f_white==1 )
+		//{
+		//	/* generate a white screen */
+		//	DrawPrim((P_TAG*)&cdb->clear);
+		//}
+		//else
+		//{ // TODO auto erase?
+		//	if (f_auto_erase)
+		//		DrawOTag(cdb->ot);				/* draw */
+		//	else 
+		//		DrawOTag(cdb->ot+1);			/* draw w/no clear */
+		//}
 		
 		// blt or flip frame 
-        if (displayon)
-            app_blit();
+        app_blit();
 	}
 
 	return 0;
@@ -551,11 +532,7 @@ void update_bar_common(uint16 *bar,uint16 *bar_view,uint16 *bram,uint16 type)
 ******************************************************************************/
 void main_init(void)
 {
-	BLK_FILL clr;
-
-#ifdef SONY_PSX
 	init_sony_system();					/* init game platform */
-#endif
 
 	idcomp_base=image_dcomp_buffer;		/* init decompression buffer base */
 
@@ -565,25 +542,9 @@ void main_init(void)
 	/* clear overlay stuff */
 	load_bkgd=0xffff;					// set to nada loaded
 	load_level=LVL_NONE;				// no data loaded at pheap_loadaddr
-
-	/* clear screen */
-	SetBlockFill(&clr);
-	setRGB0(&clr,0,0,0);
-	setXY0(&clr,BUF0_X_COORD,BUF0_Y_COORD);
-	setWH(&clr,BUFFER_WIDTH,BUFFER_HEIGHT);
-	DrawPrim((P_TAG*)&clr);
-
-	SetBlockFill(&clr);
-	setRGB0(&clr,0,0,0);
-	setXY0(&clr,BUF1_X_COORD,BUF1_Y_COORD);
-	setWH(&clr,BUFFER_WIDTH,BUFFER_HEIGHT);
-	DrawPrim((P_TAG*)&clr);
-
-//WIN95: Generate a random seed 
 {
 	sint32 time = timer_get_time();
-randomize((sint16)time,(sint16)time>>16);
-//randomize(1,1);
+    randomize((sint16)time,(sint16)time>>16);
 }
 
 #if CD_DEBUG
@@ -605,14 +566,6 @@ randomize((sint16)time,(sint16)time>>16);
 	f_load=0;
 	p1_heap_char=p2_heap_char=0xffff;
 //WIN95:	f_shang_morph=MORPH_QUASI;
-
-#ifdef SONY_PSX
-//	EnterCriticalSection();
-//	EnableEvent(vbEvent);
-//	ExitCriticalSection();
-
-	DISPLAY_ON;
-#endif
 
 	return;
 }
@@ -696,7 +649,6 @@ void wipeout(void)
 	clr_scrn();
 	process_sleep(1);
 	irqskye=0;
-	DISPLAY_ON;
 
 	return;
 }
@@ -1211,8 +1163,6 @@ void shadow_p1p2(void)
 		shadow_code(p1_obj,p1_shadadj);
 
 		shadow_code(p2_obj,p2_shadadj);
-
-		cdb->ot_ptr++;								/* next priority level */
 	}
 }
 

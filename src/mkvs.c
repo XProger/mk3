@@ -25,7 +25,7 @@
 #include "valloc.h"
 #include "mkfade.h"
 #include "mkfile.h"
-#include "psxspu.h"
+#include "psxsnd.h"
 
 #include "mkladder.h"
 
@@ -102,7 +102,6 @@ void vs_or_ladder(void)
 	//play_generic_stream(TRK_VS);			// SCA3(0x35), mortal sans!!
 
 	f_load=0;
-	DISPLAY_OFF;
 
 	CREATE(PID_FX,mk_bat_signal);
 	CREATE(PID_FX,mk_bat_signal_f);
@@ -452,11 +451,6 @@ void slide_in_huge_players(void)
 	/* slide6 */
 	f_novel=0;
 
-	//WIN95: SUPER HACK !!!! STOP THE FLASH 
-	DISPLAY_OFF;
-	process_sleep(3);
-	DISPLAY_ON;
-
 	process_sleep(((SDIST/(SSPEED/0x10000))-8)-3);
 
 	f_novel=1;
@@ -753,8 +747,8 @@ void check_button(OBJECT *obj)
 void cd_preload_fade(void)
 {
 	/* kill fade so loads are more async */
-  psxspu_start_cd_fade(FADE_TIME,0);
-  while(psxspu_get_cd_fade_status())
+  track_fade(SND_FADE_TIME,0);
+  while(track_fade_status())
 		process_sleep(1);
 	psxcd_stop();
   while(psxcd_waiting_for_pause())

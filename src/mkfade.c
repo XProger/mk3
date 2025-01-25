@@ -312,7 +312,6 @@ void newfade(uint16 *pa0,uint16 *pa1)
 void fadein_white_jsrp(void)
 {
 	fadewhite(sans_boonpal);
-	DISPLAY_ON;
 	fadein_white(all_palettes);
 
 	CREATE(PID_FADE,white_2_blax);
@@ -423,8 +422,6 @@ void fast_fadein_jsrp(uint16 pa10)
 	process_sleep(5);					// allow time for process to die out
 
 	fade_in_fast();
-	process_sleep(1);	//WIN95: SUPER HACK!!!!	// allow time for process to die out
-	DISPLAY_ON;
 
 	if ( pa10 > 1 );
 		fade_sleep_a0(pa10-1);
@@ -451,16 +448,12 @@ void fadein_jsrp(uint16 pa10)
 
 	fadeblak(all_palettes);				// fade all pal black (instant)
 	process_sleep(5);							// akllow time for process to die out
-//	DISPLAY_ON;
 
 	fadein(all_palettes);				// fade in
 
 	ptemp=CREATE(PID_FADE,skyup);
 	ptemp->pa9=(void*)0x800;
 	ptemp->a10=irqskye;
-
-	process_sleep(2); //WIN95: PREVENT SCREEN FLASH (3) to work!!!!
-	DISPLAY_ON;
 
 	if ( pa10 > 2 )
 		fade_sleep_a0(pa10-2);

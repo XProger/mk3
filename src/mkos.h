@@ -114,7 +114,6 @@ __EXTERN__ PROCESS *free_head;				/* ptr to head of available process list */
 __EXTERN__ PROCESS *current_proc;			/* ptr to the ptr of the current process */
 __EXTERN__ PROCESS process_ram[NUM_PROCESS];	/* memory allocation for all processes */
 __EXTERN__ CONTEXT_PSX main_context;			/* storage for main context switcher */
-__EXTERN__ volatile uint16 irq_timer;						/* irq timer */
 __EXTERN__ volatile uint16 tick;							/* game clock tick counter */
 
 #if MK_EJBBUG
@@ -133,7 +132,6 @@ PROCESS *process_exist(uint16,uint16);
 void process_suicide(void);
 void process_dispatch(void);
 void process_sleep(sint32);
-void timer_interrupt(void);
 
 // in context.asm  note the "int" return types.  This hopefully wil flag the MSVC compiler that EAX is trashed
 // by these functions.

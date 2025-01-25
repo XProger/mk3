@@ -945,7 +945,7 @@ void fx_mercy(void)
 	process_sleep(0x30);
 
 //WIN95:
-//  while(psxspu_get_cd_fade_status())
+//  while(track_fade_status())
 //		process_sleep(1);
 //
 //	play_generic_stream(triple_sndtab[current_proc->a10+0x4e]);			// tsound(0x5d)

@@ -205,7 +205,6 @@ void amode_story(uint16 pa0)
 	init_background_module(table_o_mods[load_bkgd]);
 	multi_plane();
 
-	DISPLAY_ON;
 	process_sleep(0x40*12);
 	smooth_black_retp();
 }
@@ -235,7 +234,6 @@ char *quote_table[]=
 };
 void quote(void)
 {
-	DISPLAY_OFF;	//WIN95: HACK FADE !!!!
 	sony_graphics_setup();
 	amode_init_no_score();
 	pds_centered(quote_table[randu(3) - 1],SCX(0xc8),SCY(0x70));
@@ -360,7 +358,7 @@ void title_page(void)
 	object_initialize();
 	do_background(BKGD_MK3_TITLE);
 	//pds_centered(revnum,160,224);
-	process_sleep(0x40*5);
+	//process_sleep(0x40*5);
 	smooth_black_retp();
 #endif
 	return;
@@ -727,7 +725,6 @@ void coin_page(void)
 	if (coinflag==0)
 	{
 		murder_myoinit();
-		DISPLAY_ON;
 		do_background(BKGD_MK3_COIN);
 		coinflag=1;
 	}

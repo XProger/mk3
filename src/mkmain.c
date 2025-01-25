@@ -42,7 +42,6 @@
 #include "mkend.h"
 #include "mkhstd.h"
 #include "mkfile.h"
-#include "psxspu.h"
 #include "psxsnd.h"
 #include "mkbio.h"
 #include "mkbuyin.h"
@@ -150,7 +149,6 @@ void start_entry(uint16 *pstate,uint16 poffset)
 		 
 			/* gover_game_start */
 			murder_myoinit_score();
-			DISPLAY_ON;
 
 			c_1p_tries=0;
 
@@ -666,12 +664,6 @@ uint16 play_1_round(void)
 
 	setup_score_ram();
 
-#if VS_OFF
-	/* arcade display flow */
-	DISPLAY_OFF;						// -VSON- remove if leave vs or ladder screen up
-#endif
-
-
 	if ( round_num==0 && f_load==0)
 	{
 		file_load_message(3);
@@ -724,7 +716,6 @@ uint16 play_1_round(void)
 	start_shadows();
 
 	f_load=0;
-	DISPLAY_OFF;
 
 //	psxcd_seek_for_play_at((f_music==0)?TRK_FIGHT:get_background_tune(),(f_no_sfx==0)?2:300);
 //	psxcd_play_at((f_music==0)?TRK_FIGHT:get_background_tune(),cd_vol_tbl[f_music],(f_no_sfx==0)?2:300);
@@ -754,11 +745,6 @@ uint16 play_1_round(void)
 
 	while ( f_sync==0 )
 		process_sleep(1);
-
-//SKIP_INTRO:
-#if MK_EJBBUG
-	DISPLAY_ON;
-#endif
 
 //POST_SEC_TRASH:
 
@@ -972,7 +958,7 @@ void master_proc_mercy(void)
 	SHOW_SCORES;
 
 	/* fade down tune to prevent popping */
-  	psxspu_start_cd_fade(FADE_TIME*2,0);
+  	track_fade(SND_FADE_TIME*2,0);
 
 	(create_fx(FX_MERCY))->a10=current_proc->a10;			// pass merciful character
 
@@ -2219,7 +2205,6 @@ void barge_in_message(void)
 	MURDER;
 
 	freeze_2_pages();
-	DISPLAY_ON;
 
 	lm_setup(pf_entered);
 
@@ -2275,7 +2260,7 @@ void pause_setup(uint16 poffset)
 	p15_centered(txt_paused,160,75);		// print pause message
 
 	/* change all PID_FADE process to PID_PAUSE_FADE */
-  psxspu_start_cd_fade(FADE_TIME,0);			// fade volume of cd
+  track_fade(SND_FADE_TIME,0);			// fade volume of cd
 
 	//if (f_blast==0 && process_exist(PID_ROCK,0xffff)==NULL)
 	//	pause_dimmer();						// fade screen, if not blasting through background, (pause bug)
@@ -2319,7 +2304,7 @@ void pause_hold(uint16 poffset)
 	/* pause music and kill effects */
 	wess_seq_stopall();
 
-	//psxspu_start_cd_fade(FADE_TIME/2,0);
+	//track_fade(SND_FADE_TIME/2,0);
 	//process_sleep(1);
 	psxcd_pause();
 
@@ -2353,7 +2338,7 @@ void pause_hold(uint16 poffset)
 		while ( psxcd_seeking_for_play() )
 			process_sleep(1);
 
-		psxspu_start_cd_fade(2000,cd_vol_tbl[f_music]);
+		track_fade(2000,cd_vol_tbl[f_music]);
 #endif
 	}
 
@@ -2838,7 +2823,6 @@ void hidden_game_load(void)
 	pds_centered_soff(txt_space_game_intro,160,SCY(0x50)-8-10);
 
 	while ( psxcd_seeking_for_play());
-	DISPLAY_ON;
 	fadein_jsrp(0x40*6);
 
 	generic_overlay_load(OVL_SINVADE);

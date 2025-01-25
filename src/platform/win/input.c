@@ -133,7 +133,7 @@ void input_update(void)
 
 void app_messages(void);
 
-uint32 PadRead(uint32 pad)
+uint32 input_get_state(void)
 {
     pad_hit_state = 0;
     app_messages();
