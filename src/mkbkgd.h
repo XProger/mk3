@@ -549,7 +549,15 @@ extern void *dlists_end2[];
 
 #define TOWER_MEDIUM01          GET_ITEM_REL(tower_perm_list, 18)
 
-extern	sint32 bridge_module[];
+// mkbrig
+#define bridge_module           player_heap[0x00000338]
+#define bridge_perm_list        player_heap[0x00000398]
+#define bridge_anims            player_heap[0x00000428]
+#define a_paper1                player_heap[0x00000428]
+#define a_big_paper             player_heap[0x00000450]
+#define a_lil_paper             player_heap[0x0000047C]
+#define a_leaf                  player_heap[0x000004A8]
+
 extern	sint32 portal_module[];
 extern	sint32 buyin_module[];
 extern	sint32 vs_module[];
@@ -604,76 +612,6 @@ extern	sint32 hscore_module[];
 extern	sint32 mockpit_module[];
 
 #else
-extern	sint32 roof_module[];
-extern	sint32 subway_module[];
-extern	sint32 street_module[];
-extern	sint32 bridge_module[];
-extern	sint32 tower_module[];
-extern	sint32 bell_module[];
-extern	sint32 bell2_module[];
-extern	sint32 grave_module[];
-extern	sint32 soul_module[];
-extern	sint32 pit_module[];
-extern	sint32 bank_module[];
-extern	sint32 portal_module[];
-extern	sint32 nowall_module[];
-extern	sint32 buyin_module[];
-extern	sint32 ladder_module[];
-extern	sint32 vs_module[];
-extern	sint32 coin_module[];
-extern	sint32 psel_module[];
-extern	sint32 kanobio_module[];
-extern	sint32 sonyabio_module[];
-extern	sint32 jaxbio_module[];
-extern	sint32 indbio_module[];
-extern	sint32 subbio_module[];
-extern	sint32 swatbio_module[];
-extern	sint32 liabio_module[];
-extern	sint32 robo1bio_module[];
-extern	sint32 robo2bio_module[];
-extern	sint32 laobio_module[];
-extern	sint32 tuskbio_module[];
-extern	sint32 sgbio_module[];
-extern	sint32 stbio_module[];
-extern	sint32 lkbio_module[];
-extern	sint32 kanoend_module[];
-extern	sint32 sonyaend_module[];
-extern	sint32 jaxend_module[];
-extern	sint32 indianend_module[];
-extern	sint32 subzeroend_module[];
-extern	sint32 swatend_module[];
-extern	sint32 liaend_module[];
-extern	sint32 robo1end_module[];
-extern	sint32 robo2end_module[];
-extern	sint32 laoend_module[];
-extern	sint32 tuskend_module[];
-extern	sint32 sheevaend_module[];
-extern	sint32 shangend_module[];
-extern	sint32 lkangend_module[];
-extern	sint32 smokeend_module[];
-extern	sint32 godsend_module[];
-extern	sint32 options_module[];
-extern	sint32 optcoin_module[];
-extern	sint32 title_module[];
-extern	sint32 raidfly_module[];
-extern	sint32 story2a_module[];
-extern	sint32 story2b_module[];
-extern	sint32 story2c_module[];
-extern	sint32 story3a_module[];
-extern	sint32 story3b_module[];
-extern	sint32 story3c_module[];
-extern	sint32 story3d_module[];
-extern	sint32 storykn_module[];
-extern	sint32 storysz_module[];
-extern	sint32 storylk_module[];
-extern	sint32 redgrad_module[];
-extern	sint32 greengrad_module[];
-extern	sint32 bluegrad_module[];
-extern	sint32 skdie1_module[];
-extern	sint32 skdie2_module[];
-extern	sint32 skdiepit_module[];
-extern	sint32 hscore_module[];
-extern	sint32 mockpit_module[];
 
 #endif
 

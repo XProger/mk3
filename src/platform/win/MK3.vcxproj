@@ -142,7 +142,6 @@
     <MASM Include="..\..\asm\context.asm" />
     <MASM Include="..\..\asm\mkbiodt.asm" />
     <MASM Include="..\..\asm\mkbloodt.asm" />
-    <MASM Include="..\..\asm\mkbrig.asm" />
     <MASM Include="..\..\asm\mkbuydt.asm" />
     <MASM Include="..\..\asm\mkcoin.asm" />
     <MASM Include="..\..\asm\mkdteam.asm" />

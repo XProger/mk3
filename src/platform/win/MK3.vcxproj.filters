@@ -138,9 +138,6 @@
     <MASM Include="..\..\asm\mkbloodt.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mkbrig.asm">
-      <Filter>asm</Filter>
-    </MASM>
     <MASM Include="..\..\asm\mkbuydt.asm">
       <Filter>asm</Filter>
     </MASM>
