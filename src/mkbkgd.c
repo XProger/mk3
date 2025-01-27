@@ -1604,10 +1604,6 @@ void *bgnd_move_table[]=
  Description:   transition when blasting through one background
 			    to another
 ******************************************************************************/
-extern void *soul_anims[];
-extern void *SOUL_STBREAK3[];
-extern void *SOUL_STBREAK2[];
-extern void *SOUL_STBREAK1[];
 
 void background_blast(void)
 {
@@ -1915,8 +1911,7 @@ OBJECT *gcb3(void *frame)
 		{
 			if ( load_level==LVL_SOUL )
 			{
-                ASSERT(0); // ptr
-				gso_dmawnz(obj,(ADDRESS)frame,soul_anims,0);
+				gso_dmawnz(obj,(ADDRESS)frame,&soul_anims,0);
 				alloc_cache(frame,&soul_anims,obj);
 			}
 

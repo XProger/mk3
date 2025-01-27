@@ -160,7 +160,6 @@
     <MASM Include="..\..\asm\mkportal.asm" />
     <MASM Include="..\..\asm\mkscombo.asm" />
     <MASM Include="..\..\asm\mkskend.asm" />
-    <MASM Include="..\..\asm\mksoul.asm" />
     <MASM Include="..\..\asm\mkstk.asm" />
     <MASM Include="..\..\asm\mkstry2.asm" />
     <MASM Include="..\..\asm\mkstry3.asm" />

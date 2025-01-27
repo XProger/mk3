@@ -57,17 +57,6 @@ extern void *mercy_anims[];
 extern uint16 MERCY_P[];
 extern uint16 MERCYA_P[];
 
-/* rocks balcony */
-extern void *tower_anims[];
-extern void *soul_anims[];
-extern void *a_tower_small_rock[];
-extern void *a_tower_med_rock[];
-extern void *a_tower_large_rock[];
-extern void *a_tower_crumple[];
-extern void *TOWER_SMALL01[];
-extern void *TOWER_MEDIUM01[];
-extern void *TOWER_LARGE01[];
-
 /* blood */
 extern void *blood_anims[];
 
@@ -3203,7 +3192,7 @@ void spawn_1_piece(GEXPLODE *gtbl,short xpos,short ypos,uint16 flip,void *heap)
 	OBJECT *obj;
 	PROCESS *ptemp;
 	sint32 min,range;
-    ADDRESS img = (ADDRESS)heap + ((ADDRESS*)gtbl->g_anim)[0];
+    ADDRESS img = (ADDRESS)heap + ((sint32*)gtbl->g_anim)[0];
 
 	gso_dmawnz(obj,img,heap,0);
  	alloc_cache(img,heap,obj);
@@ -3399,8 +3388,7 @@ void rock_crumble(void)
 		{
 			if ( load_level==LVL_SOUL )
 			{
-                ASSERT(0); // ptr
-				current_proc->pa9=(ADDRESS*)a_tower_crumple;
+				current_proc->pa9=(ADDRESS*)&a_tower_crumple;
 			}
 		}
 	}
@@ -3493,8 +3481,7 @@ void spit_in_half(void)
 		{
 			if ( load_level==LVL_SOUL )
 			{
-                ASSERT(0); // ptr
-				gso_dmawnz(obj,(ADDRESS)TOWER_MEDIUM01,tower_anims,0);
+				gso_dmawnz(obj,(ADDRESS)TOWER_MEDIUM01,&tower_anims,0);
 			}
 		}
 	}
@@ -3521,8 +3508,7 @@ void spit_in_half(void)
 		{
 			if ( load_level==LVL_SOUL )
 			{
-                ASSERT(0); // ptr
-				ptemp->pa9=(ADDRESS*)a_tower_med_rock;
+				ptemp->pa9=(ADDRESS*)&a_tower_med_rock;
 			}
 		}
 	}

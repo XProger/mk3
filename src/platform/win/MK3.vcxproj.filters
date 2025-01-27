@@ -192,9 +192,6 @@
     <MASM Include="..\..\asm\mkskend.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mksoul.asm">
-      <Filter>asm</Filter>
-    </MASM>
     <MASM Include="..\..\asm\mkstk.asm">
       <Filter>asm</Filter>
     </MASM>

@@ -526,12 +526,31 @@ extern void *dlists_end2[];
 #define CSTORM01                GET_ITEM_REL(city_perm_list, 8)
 #define CITY_MEDIUM01           GET_ITEM_REL(city_perm_list, 26)
 
-extern	sint32 bridge_module[];
-extern	sint32 tower_module[];
+// mksoul
+#define soul_module             player_heap[0x00000C0C]
+#define tower_module            player_heap[0x00000CA0]
+#define nowall_module           player_heap[0x00000D28]
+#define soul_perm_list          player_heap[0x00000DAC]
+#define tower_perm_list         player_heap[0x00000DEC]
+#define soul_anims              player_heap[0x00000EC8]
+#define a_soul_na_do            player_heap[0x00000F10]
+#define a_torch                 player_heap[0x0000103C]
+#define tower_anims             player_heap[0x0000103C]
+#define a_tower_small_rock      player_heap[0x00001558]
+#define a_tower_med_rock        player_heap[0x00001590]
+#define a_tower_large_rock      player_heap[0x000015C8]
+#define a_tower_crumple         player_heap[0x00001600]
+#define soflor_addr             player_heap[0x0002AD7C]
 
-extern	sint32 soul_module[];
+#define SONADO1                 GET_ITEM_REL(soul_perm_list, 0)
+#define SOUL_STBREAK1           GET_ITEM_REL(soul_perm_list, 12)
+#define SOUL_STBREAK2           GET_ITEM_REL(soul_perm_list, 13)
+#define SOUL_STBREAK3           GET_ITEM_REL(soul_perm_list, 14)
+
+#define TOWER_MEDIUM01          GET_ITEM_REL(tower_perm_list, 18)
+
+extern	sint32 bridge_module[];
 extern	sint32 portal_module[];
-extern	sint32 nowall_module[];
 extern	sint32 buyin_module[];
 extern	sint32 vs_module[];
 extern	sint32 coin_module[];

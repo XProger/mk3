@@ -275,14 +275,12 @@ void find_last_frame(void)
 			 the obj parameter can have current_proc->pa8 and obj to use set to two different
 			 things.
 ******************************************************************************/
-extern uint8 *soflor_addr;
 void animate2(OBJECT *obj,ADDRESS *framelist)
 {
 	OIMGTBL *frame;
 	P_RAM *pram_ptr;
 	RECT_PSX frame_info;
-	uint8 *temp;
-
+    uint8 *addr, *temp_ptr;
 
 	pram_ptr=(P_RAM *)obj->oimg;
 
@@ -347,10 +345,9 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
 		  */
 			if ( obj->ochar==FT_MOTARO && gstate!=GS_BUYIN)
 			{
-				temp=soflor_addr;
-				unbetterSimpleRLE((uint8*)pram_ptr->prsagptr,&soflor_addr);
-				soflor_addr=temp;
-				pram_ptr->prsagptr=(ADDRESS)soflor_addr;
+				addr = temp_ptr = &soflor_addr + (*(sint32*)&soflor_addr);
+				unbetterSimpleRLE((uint8*)pram_ptr->prsagptr,&addr);
+				pram_ptr->prsagptr=(ADDRESS)temp_ptr;
 			}
 			else
 			{
