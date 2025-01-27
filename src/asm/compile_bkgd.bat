@@ -18,6 +18,7 @@ call :conv bkgd\subway BKGDS BKGDSBST
 call :conv bkgd\city BKGDS BKGDCITY
 call :conv bkgd\soul BKGDS BKGDSOUL
 call :conv bkgd\bridge BKGDS BKGDBRIG
+call :conv bkgd\hidden BKGDS BKGDPORT
 
 rm temp_split.txt 2>NUL
 rm temp.txt 2>NUL

@@ -558,7 +558,14 @@ extern void *dlists_end2[];
 #define a_lil_paper             player_heap[0x0000047C]
 #define a_leaf                  player_heap[0x000004A8]
 
-extern	sint32 portal_module[];
+// mkportal
+#define portal_module           player_heap[0x000001E4]
+#define portal_perm_list        player_heap[0x00000238]
+#define portal_anims            player_heap[0x00000274]
+#define a_portal_zap            player_heap[0x00000274]
+
+#define PORTAL01                GET_ITEM_REL(portal_perm_list, 0)
+
 extern	sint32 buyin_module[];
 extern	sint32 vs_module[];
 extern	sint32 coin_module[];
