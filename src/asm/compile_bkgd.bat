@@ -19,6 +19,7 @@ call :conv bkgd\city BKGDS BKGDCITY
 call :conv bkgd\soul BKGDS BKGDSOUL
 call :conv bkgd\bridge BKGDS BKGDBRIG
 call :conv bkgd\hidden BKGDS BKGDPORT
+call :conv bkgd\mockpit BKGDS BKGDMOCK
 
 rm temp_split.txt 2>NUL
 rm temp.txt 2>NUL

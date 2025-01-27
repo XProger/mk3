@@ -49,21 +49,21 @@ _portal_module:
 
     PUBLIC _portal_perm_list
 _portal_perm_list:
-	DD _PORTAL01 - _portal_perm_list
-	DD _PORTAL02 - _portal_perm_list
-	DD _PORTAL03 - _portal_perm_list
-	DD _PORTAL04 - _portal_perm_list
-	DD _PORTAL05 - _portal_perm_list
-	DD _PORTAL06 - _portal_perm_list
-	DD _PORTAL07 - _portal_perm_list
-	DD _PORTAL08 - _portal_perm_list
-	DD _PORTAL09 - _portal_perm_list
-	DD _PORTAL11 - _portal_perm_list
-	DD _PORTAL12 - _portal_perm_list
-	DD _PORTAL13 - _portal_perm_list
-	DD _PORTAL14 - _portal_perm_list
-	DD _PORTAL17 - _portal_perm_list
-	DD 0
+    DD _PORTAL01 - _portal_perm_list
+    DD _PORTAL02 - _portal_perm_list
+    DD _PORTAL03 - _portal_perm_list
+    DD _PORTAL04 - _portal_perm_list
+    DD _PORTAL05 - _portal_perm_list
+    DD _PORTAL06 - _portal_perm_list
+    DD _PORTAL07 - _portal_perm_list
+    DD _PORTAL08 - _portal_perm_list
+    DD _PORTAL09 - _portal_perm_list
+    DD _PORTAL11 - _portal_perm_list
+    DD _PORTAL12 - _portal_perm_list
+    DD _PORTAL13 - _portal_perm_list
+    DD _PORTAL14 - _portal_perm_list
+    DD _PORTAL17 - _portal_perm_list
+    DD 0
 
 
 ;*********************************

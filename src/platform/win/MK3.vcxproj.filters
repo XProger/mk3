@@ -171,9 +171,6 @@
     <MASM Include="..\..\asm\mkmarkdt.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mkmock.asm">
-      <Filter>asm</Filter>
-    </MASM>
     <MASM Include="..\..\asm\mknames.asm">
       <Filter>asm</Filter>
     </MASM>

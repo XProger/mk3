@@ -474,6 +474,11 @@ extern void *dlists_end2[];
 #define a_blood_explode         player_heap[0x00000BB4]
 #define a_pork                  player_heap[0x00000BDC]
 
+#define SAW2                    GET_ITEM_REL(pit_perm_list, 0)
+#define SAW4                    GET_ITEM_REL(pit_perm_list, 1)
+#define SAW6                    GET_ITEM_REL(pit_perm_list, 2)
+#define THRONEWALL              GET_ITEM_REL(pit_perm_list, 3)
+
 // mksbst
 #define subway_module           player_heap[0x00000934]
 #define street_module           player_heap[0x000009B8]
@@ -566,6 +571,9 @@ extern void *dlists_end2[];
 
 #define PORTAL01                GET_ITEM_REL(portal_perm_list, 0)
 
+// mkmock
+#define mockpit_module          player_heap[0x000004C0]
+
 extern	sint32 buyin_module[];
 extern	sint32 vs_module[];
 extern	sint32 coin_module[];
@@ -616,7 +624,6 @@ extern	sint32 skdie1_module[];
 extern	sint32 skdie2_module[];
 extern	sint32 skdiepit_module[];
 extern	sint32 hscore_module[];
-extern	sint32 mockpit_module[];
 
 #else
 

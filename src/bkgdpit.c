@@ -33,11 +33,6 @@
  * 			P I T / T H R O N E  S T U F F 					*
  ************************************************************/
 
-#define SAW2        GET_ITEM_REL(pit_perm_list, 0)
-#define SAW4        GET_ITEM_REL(pit_perm_list, 1)
-#define SAW6        GET_ITEM_REL(pit_perm_list, 2)
-#define THRONEWALL  GET_ITEM_REL(pit_perm_list, 3)
-
 void calla_pit(void)
 {
 	alloc_vram_perm_bg_list((ADDRESS *)&pit_perm_list,&pit_anims);
