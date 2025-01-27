@@ -505,12 +505,31 @@ extern void *dlists_end2[];
 #define STORM01                 GET_ITEM_REL(street_perm_list, 0)
 #define MEDIUM01                GET_ITEM_REL(street_perm_list, 53)
 
-extern	sint32 roof_module[];
+// mkcity
+#define bank_module             player_heap[0x0000097C]
+#define roof_module             player_heap[0x000009D4]
+#define bank_perm_list          player_heap[0x00000A70]
+#define city_perm_list          player_heap[0x00000A80]
+#define bank_anims              player_heap[0x00000B7C]
+#define a_burn                  player_heap[0x00000BC4]
+#define city_anims              player_heap[0x00000BC4]
+#define a_storm_city            player_heap[0x00000BEC]
+#define a_city_small_rock       player_heap[0x000011AC]
+#define a_city_med_rock         player_heap[0x000011E4]
+#define a_city_large_rock       player_heap[0x0000121C]
+#define a_city_crumple          player_heap[0x00001254]
+
+#define BANK_STBREAK1           GET_ITEM_REL(bank_perm_list, 0)
+#define BANK_STBREAK2           GET_ITEM_REL(bank_perm_list, 1)
+#define BANK_STBREAK3           GET_ITEM_REL(bank_perm_list, 2)
+
+#define CSTORM01                GET_ITEM_REL(city_perm_list, 8)
+#define CITY_MEDIUM01           GET_ITEM_REL(city_perm_list, 26)
+
 extern	sint32 bridge_module[];
 extern	sint32 tower_module[];
 
 extern	sint32 soul_module[];
-extern	sint32 bank_module[];
 extern	sint32 portal_module[];
 extern	sint32 nowall_module[];
 extern	sint32 buyin_module[];

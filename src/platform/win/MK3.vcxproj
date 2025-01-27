@@ -144,7 +144,6 @@
     <MASM Include="..\..\asm\mkbloodt.asm" />
     <MASM Include="..\..\asm\mkbrig.asm" />
     <MASM Include="..\..\asm\mkbuydt.asm" />
-    <MASM Include="..\..\asm\mkcity.asm" />
     <MASM Include="..\..\asm\mkcoin.asm" />
     <MASM Include="..\..\asm\mkdteam.asm" />
     <MASM Include="..\..\asm\mkenddt.asm" />

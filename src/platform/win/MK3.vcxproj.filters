@@ -144,9 +144,6 @@
     <MASM Include="..\..\asm\mkbuydt.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mkcity.asm">
-      <Filter>asm</Filter>
-    </MASM>
     <MASM Include="..\..\asm\mkcoin.asm">
       <Filter>asm</Filter>
     </MASM>

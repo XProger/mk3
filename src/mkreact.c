@@ -1181,7 +1181,7 @@ void r_uppercut(void)
 				blast_entry(0xe4,&street_module,dlists_subway_to_street,1);		// blast_through_subway
 
 			if (curback==BKGD_BANK_MOD)
-				blast_entry(SCY(0x125),roof_module,dlists_bank_to_roof,3);			// blast_through_bank
+				blast_entry(SCY(0x125),&roof_module,dlists_bank_to_roof,3);			// blast_through_bank
 
 			if (curback==BKGD_SOUL_MOD)
 				blast_entry(SCY(0x125),tower_module,dlists_soul_to_tower,4);				// blast_through_soul

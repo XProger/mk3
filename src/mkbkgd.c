@@ -1604,10 +1604,6 @@ void *bgnd_move_table[]=
  Description:   transition when blasting through one background
 			    to another
 ******************************************************************************/
-extern void *bank_anims[];
-extern void *BANK_STBREAK3[];
-extern void *BANK_STBREAK2[];
-extern void *BANK_STBREAK1[];
 extern void *soul_anims[];
 extern void *SOUL_STBREAK3[];
 extern void *SOUL_STBREAK2[];
@@ -1912,13 +1908,14 @@ OBJECT *gcb3(void *frame)
 	{
 		if ( load_level==LVL_BANK )
 		{
-			gso_dmawnz(obj,(ADDRESS)frame,bank_anims,0);
+			gso_dmawnz(obj,(ADDRESS)frame,&bank_anims,0);
 			alloc_cache(frame,&bank_anims,obj);
 		}
 		else
 		{
 			if ( load_level==LVL_SOUL )
 			{
+                ASSERT(0); // ptr
 				gso_dmawnz(obj,(ADDRESS)frame,soul_anims,0);
 				alloc_cache(frame,&soul_anims,obj);
 			}
@@ -3106,7 +3103,6 @@ void create_dumb_animators(DTBL_INITA *tbl,void *heap)
 	{
 		current_proc->pa9=tbl->a_list;
 		current_proc->a5=(ADDRESS)COMPUTE_ADDR(heap,GET_LONG(current_proc->pa9)++);      // check for correctness
-
 		gso_dmawnz(obj,(ADDRESS)current_proc->a5,heap,0);
 		set_xy_coordinates(obj,tbl->x,tbl->y);
 		alloc_cache((void *)current_proc->a5,heap,obj);

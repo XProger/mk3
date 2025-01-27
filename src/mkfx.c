@@ -57,17 +57,6 @@ extern void *mercy_anims[];
 extern uint16 MERCY_P[];
 extern uint16 MERCYA_P[];
 
-/* rocks city */
-extern void *city_anims[];
-extern void *bank_anims[];
-extern void *a_city_small_rock[];
-extern void *a_city_med_rock[];
-extern void *a_city_large_rock[];
-extern void *a_city_crumple[];
-extern void *CITY_SMALL01[];
-extern void *CITY_MEDIUM01[];
-extern void *CITY_LARGE01[];
-
 /* rocks balcony */
 extern void *tower_anims[];
 extern void *soul_anims[];
@@ -3404,8 +3393,7 @@ void rock_crumble(void)
 	{
 		if ( load_level==LVL_CITY )
 		{
-            ASSERT(0); // ptr
-			current_proc->pa9=(ADDRESS*)a_city_crumple;
+			current_proc->pa9=(ADDRESS*)&a_city_crumple;
 		}
 		else
 		{
@@ -3499,12 +3487,13 @@ void spit_in_half(void)
 	{
 		if ( load_level==LVL_CITY )
 		{
-			gso_dmawnz(obj,(ADDRESS)CITY_MEDIUM01,city_anims,0);
+			gso_dmawnz(obj,(ADDRESS)CITY_MEDIUM01,&city_anims,0);
 		}
 		else
 		{
 			if ( load_level==LVL_SOUL )
 			{
+                ASSERT(0); // ptr
 				gso_dmawnz(obj,(ADDRESS)TOWER_MEDIUM01,tower_anims,0);
 			}
 		}
@@ -3526,8 +3515,7 @@ void spit_in_half(void)
 	{
 		if ( load_level==LVL_CITY )
 		{
-            ASSERT(0); // ptr
-			ptemp->pa9=(ADDRESS*)a_city_med_rock;
+			ptemp->pa9=(ADDRESS*)&a_city_med_rock;
 		}
 		else
 		{
