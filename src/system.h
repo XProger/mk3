@@ -347,6 +347,8 @@ __EXTERN__ OVL_HEADER ovl;
 __EXTERN__ void *ovl_last_start;
 __EXTERN__ void *ovl_start;
 
+int CallOnBigStack(void *func,...);  // up to 4 arguments handled
+
 /*
  *	PROTOTYPES
  */

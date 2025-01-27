@@ -72,7 +72,6 @@
     <ClCompile Include="draw.c" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\bigstack.h" />
     <ClInclude Include="..\..\lcdload.h" />
     <ClInclude Include="..\..\mk3snd.h" />
     <ClInclude Include="..\..\mkamode.h" />
@@ -188,9 +187,6 @@
       <Filter>asm</Filter>
     </MASM>
     <MASM Include="..\..\asm\mkportal.asm">
-      <Filter>asm</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mksbst.asm">
       <Filter>asm</Filter>
     </MASM>
     <MASM Include="..\..\asm\mkscombo.asm">

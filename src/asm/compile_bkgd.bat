@@ -14,6 +14,7 @@ call :conv bkgd\bell BKGDS BKGDBELL
 call :conv bkgd\temple BKGDS BKGDTEMP
 call :conv bkgd\grave BKGDS BKGDGRAV
 call :conv bkgd\throne BKGDS BKGDPIT
+call :conv bkgd\subway BKGDS BKGDSBST
 
 rm temp_split.txt 2>NUL
 rm temp.txt 2>NUL

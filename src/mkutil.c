@@ -28,7 +28,6 @@
 #include "psxsnd.h"
 
 #include "mkobj.h"
-#include "bigstack.h"
 
 /******************************************************************************
  Function: void back_to_normal(void)
@@ -1826,6 +1825,12 @@ OBJECT *gbo_dmawnz(OIMGTBL *frame,void *heapptr,void *palram)
 //		palram=(frame+1)->isagptr;
 	if (palram == 0)
 		palram=(frame+1)->isagptr;
+
+    // TODO move into get_fore_pal or something
+    if ((ADDRESS)palram < 0x400000)
+    {
+        palram = (uint8*)heapptr + (ADDRESS)palram;
+    }
 
 	obj->opal=get_back_pal((uint16 *)palram);
 

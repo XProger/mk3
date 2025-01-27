@@ -75,11 +75,11 @@ extern void *LEAF8[];
 
 DTBL_INIT paper_table [] = 
 {
-	{3,PAPER1,-SCX(0x0050)+8,SCY(0x00b0)+16,a_paper1,&baklst4},
-	{4,PAPER1,SCX(0x0050)+8,SCY(0x00b0)+16,a_paper1,&baklst4},
-	{3,PAPER1,SCX(0x0100)+8,SCY(0x00b4)+16,a_paper1,&baklst4},
-	{5,PAPER1,SCX(0x01d0)+8,SCY(0x00ad)+16,a_paper1,&baklst4},
-	{4,PAPER1,SCX(0x02a0)+8,SCY(0x00b0)+16,a_paper1,&baklst4},
+	{3,-SCX(0x0050)+8,SCY(0x00b0)+16,a_paper1,&baklst4},
+	{4,SCX(0x0050)+8,SCY(0x00b0)+16,a_paper1,&baklst4},
+	{3,SCX(0x0100)+8,SCY(0x00b4)+16,a_paper1,&baklst4},
+	{5,SCX(0x01d0)+8,SCY(0x00ad)+16,a_paper1,&baklst4},
+	{4,SCX(0x02a0)+8,SCY(0x00b0)+16,a_paper1,&baklst4},
 	{0}
 };
 

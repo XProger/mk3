@@ -27,7 +27,6 @@ extern sint32 sonyf1_data[];
 #include "mkos.h"
 
 #include "mkpal.h"
-#include "bigstack.h"
 
 extern uint32 system_marker;
 extern uint16 f_load;

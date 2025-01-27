@@ -217,7 +217,6 @@ typedef struct oinit_tbl {
 /* dumb animator w init table struct */
 typedef struct dtbl_init {
 	uint16 ani_speed;
-	void *img;
 	short x;
 	short y;
 	void *a_list;
@@ -475,9 +474,38 @@ extern void *dlists_end2[];
 #define a_blood_explode         player_heap[0x00000BB4]
 #define a_pork                  player_heap[0x00000BDC]
 
+// mksbst
+#define subway_module           player_heap[0x00000934]
+#define street_module           player_heap[0x000009B8]
+#define subway_perm_list        player_heap[0x00000A34]
+#define street_perm_list        player_heap[0x00000B6C]
+#define train_pieces            player_heap[0x00000CD4]
+#define unlit_object_table      player_heap[0x00000CE0]
+#define lit_object_table        player_heap[0x00000E40]
+#define street_anims            player_heap[0x00000FA0]
+#define a_storm                 player_heap[0x00001208]
+#define a_paper1_strt           player_heap[0x000012A4]
+#define a_big_paper_strt        player_heap[0x000012CC]
+#define a_lil_paper_strt        player_heap[0x000012F8]
+#define a_leaf_strt             player_heap[0x00001324]
+#define a_small_rock            player_heap[0x00001A98]
+#define a_med_rock              player_heap[0x00001AD0]
+#define a_large_rock            player_heap[0x00001B08]
+#define a_crumple               player_heap[0x00001B40]
+#define subflor_addr            player_heap[0x00001B74]
+
+#define bkgd_subway_anims       street_anims
+#define BKRAIL                  GET_ITEM_REL(subway_perm_list, 0)
+#define FRTRAIL                 GET_ITEM_REL(subway_perm_list, 1)
+#define RAILGLEAM               GET_ITEM_REL(subway_perm_list, 2)
+#define STBREAK1                GET_ITEM_REL(subway_perm_list, 26)
+#define STBREAK2                GET_ITEM_REL(subway_perm_list, 27)
+#define STBREAK3                GET_ITEM_REL(subway_perm_list, 28)
+
+#define STORM01                 GET_ITEM_REL(street_perm_list, 0)
+#define MEDIUM01                GET_ITEM_REL(street_perm_list, 53)
+
 extern	sint32 roof_module[];
-extern	sint32 subway_module[];
-extern	sint32 street_module[];
 extern	sint32 bridge_module[];
 extern	sint32 tower_module[];
 

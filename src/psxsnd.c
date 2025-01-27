@@ -4,7 +4,6 @@
 #include "mkfile.h"
 #include "wessapi.h"
 #include "wessarc.h"
-#include "bigstack.h"
 
 #define CHUNKSIZE 2048
 

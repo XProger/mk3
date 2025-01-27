@@ -57,51 +57,6 @@ extern void *mercy_anims[];
 extern uint16 MERCY_P[];
 extern uint16 MERCYA_P[];
 
-/* animality */
-#if 0
-extern void *ANIMALITY01[];
-extern void *a_animality[];
-extern void *animal_anims[];
-#endif
-
-/* fatality */
-#if 0
-extern void *FATALITY01[];
-extern void *a_fatality_drip[];
-extern void *fatality_anims[];
-#endif
-
-/* baby stuff */
-#if 0
-extern void *baby_anims[];
-extern void *BABALITY1[];
-extern void *BABALITY2[];
-extern void *BABALITY3[];
-extern void *BABALITY4[];
-extern void *BABALITY5[];
-extern void *BABALITY6[];
-extern void *BABALITY7[];
-extern void *BABALITY8[];
-#endif
-
-/* friendship stuff */
-#if 0
-extern void *friend_anims[];
-extern void *a_friend[];
-extern void *a_ship[];
-#endif
-
-/* rocks street */
-extern void *bkgd_subway_anims[];
-extern void *street_anims[];
-extern void *a_small_rock[];
-extern void *a_med_rock[];
-extern void *a_large_rock[];
-extern void *a_crumple[];
-extern void *SMALL01[];
-extern void *MEDIUM01[];
-extern void *LARGE01[];
-
 /* rocks city */
 extern void *city_anims[];
 extern void *bank_anims[];
@@ -603,9 +558,9 @@ void subway_rox(void)
 
 	shake_a11(0xa,0x10);
 
-	do_rox(8,5,a_small_rock);
-	do_rox(7,5,a_med_rock);
-	do_rox(3,5,a_large_rock);
+	do_rox(8,5,&a_small_rock);
+	do_rox(7,5,&a_med_rock);
+	do_rox(3,5,&a_large_rock);
 
 	process_suicide();
 }
@@ -617,7 +572,7 @@ void do_rox(uint16 pa0,uint16 pa6,void *pa11)
 
 	do
 	{
-		gso_dmawnz(obj,(ADDRESS)COMPUTE_ADDR(&bkgd_subway_anims,GET_LONG(pa11)),bkgd_subway_anims,0);
+		gso_dmawnz(obj,(ADDRESS)COMPUTE_ADDR(&bkgd_subway_anims,GET_LONG(pa11)),&bkgd_subway_anims,0);
 		alloc_cache(COMPUTE_ADDR(&bkgd_subway_anims,GET_LONG(pa11)),&bkgd_subway_anims,obj);
 
 		obj->oxpos.u.intpos=((OBJECT*)current_proc->a10)->oxpos.u.intpos;
@@ -3443,18 +3398,20 @@ void rock_crumble(void)
 
 	if ( load_level==LVL_SUBWAY_STREET )
 	{
-		current_proc->pa9=(ADDRESS*)a_crumple;
+		current_proc->pa9=(ADDRESS*)&a_crumple;
 	}
 	else
 	{
 		if ( load_level==LVL_CITY )
 		{
+            ASSERT(0); // ptr
 			current_proc->pa9=(ADDRESS*)a_city_crumple;
 		}
 		else
 		{
 			if ( load_level==LVL_SOUL )
 			{
+                ASSERT(0); // ptr
 				current_proc->pa9=(ADDRESS*)a_tower_crumple;
 			}
 		}
@@ -3536,7 +3493,7 @@ void spit_in_half(void)
 
 	if ( load_level==LVL_SUBWAY_STREET )
 	{
-		gso_dmawnz(obj,(ADDRESS)MEDIUM01,street_anims,0);
+		gso_dmawnz(obj,(ADDRESS)MEDIUM01,&street_anims,0);
 	}
 	else
 	{
@@ -3563,18 +3520,20 @@ void spit_in_half(void)
 	ptemp->pdata.p_ganiy=current_proc->pdata.p_ganiy;
 	if ( load_level==LVL_SUBWAY_STREET )
 	{
-		ptemp->pa9=(ADDRESS*)a_med_rock;
+		ptemp->pa9=(ADDRESS*)&a_med_rock;
 	}
 	else
 	{
 		if ( load_level==LVL_CITY )
 		{
+            ASSERT(0); // ptr
 			ptemp->pa9=(ADDRESS*)a_city_med_rock;
 		}
 		else
 		{
 			if ( load_level==LVL_SOUL )
 			{
+                ASSERT(0); // ptr
 				ptemp->pa9=(ADDRESS*)a_tower_med_rock;
 			}
 		}

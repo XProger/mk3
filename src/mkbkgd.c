@@ -1030,11 +1030,11 @@ void vram_texture_load(uint16 tsx,uint16 tsy,ADDRESS *text_tbl)
  Description:   setup floor info parameters
 ******************************************************************************/
 
-extern uint8 *subflor_addr;
 void setup_floor_info(void *modptr)
 {
 	uint8 *srcfloor;
 	uint16 *temp;
+    uint8 *addr, *temp_ptr;
 
 	/* #1 - sag */
 	srcfloor = (uint8*)modtbl_ptr + (GET_LONG(modptr)++);                    // centered
@@ -1043,14 +1043,14 @@ void setup_floor_info(void *modptr)
 	{
 		if ( f_street==0 )
 		{
-			temp=(uint16*)subflor_addr;
-			unbetterSimpleRLE(srcfloor,&subflor_addr);
-			subflor_addr=srcfloor=(uint8*)temp;
+            addr = temp_ptr = &subflor_addr + (*(sint32*)&subflor_addr);
+			unbetterSimpleRLE(srcfloor, &addr);
+			srcfloor = temp_ptr;
 			f_street=1;
 		}
 		else
 		{
-			srcfloor=subflor_addr;
+			srcfloor = &subflor_addr;
 		}
 	}
 
@@ -1604,10 +1604,6 @@ void *bgnd_move_table[]=
  Description:   transition when blasting through one background
 			    to another
 ******************************************************************************/
-extern void *bkgd_subway_anims[];
-extern void *STBREAK3[];
-extern void *STBREAK2[];
-extern void *STBREAK1[];
 extern void *bank_anims[];
 extern void *BANK_STBREAK3[];
 extern void *BANK_STBREAK2[];
@@ -1909,7 +1905,7 @@ OBJECT *gcb3(void *frame)
 
 	if ( load_level==LVL_SUBWAY_STREET )
 	{
-		gso_dmawnz(obj,(ADDRESS)frame,bkgd_subway_anims,0);
+		gso_dmawnz(obj,(ADDRESS)frame,&bkgd_subway_anims,0);
 		alloc_cache(frame,&bkgd_subway_anims,obj);
 	}
 	else
@@ -3068,8 +3064,8 @@ void create_dumb_animators_w(DTBL_INIT *tbl,void *heap)
 
 	while (tbl->ani_speed !=0)
 	{
-		current_proc->a5=(ADDRESS)tbl->img;
-		gso_dmawnz(obj,(ADDRESS)current_proc->a5,heap,0);
+		current_proc->a5=(ADDRESS)(*(sint32*)tbl->a_list + (ADDRESS)heap);
+		gso_dmawnz(obj,current_proc->a5,heap,0);
 		alloc_cache((void *)current_proc->a5,heap,obj);
 
 		current_proc->pa9=tbl->a_list;
