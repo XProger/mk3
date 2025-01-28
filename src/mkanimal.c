@@ -90,12 +90,6 @@ void animality_start_pause(void)
 	/* sleep for fade */
 	process_sleep(0x20);
 
-#if _CD_VERSION_ == 1
-	while ( psxcd_async_on() )
-		process_sleep(1);                               // what for async load to complete
-	module_os_close(&module_int);                    // make sure to close async file
-#endif
-
 	/* load animality sound data */
 	if ( obj==p1_obj )
 		PsxSoundLoadFighter1Animality(p1_obj->ochar);

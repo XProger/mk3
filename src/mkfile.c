@@ -37,9 +37,11 @@ extern uint16 g_marker;
 /******************************************************************************
  Low level File IO Routines
 ******************************************************************************/
-
 int LoadBinToVram(char *path,int x,int y)
 {
+#if 1
+    // TODO rework BIN dumps
+#else
     void *tbuff;
     FILE *f;
     sint32 size;
@@ -58,144 +60,9 @@ int LoadBinToVram(char *path,int x,int y)
     vram_texture_load(x,y,(ADDRESS*)tbuff); // place textures in memory
 
     free(tbuff);
-
+#endif
     return(0);
 }
-
-#ifndef BLOCK_FILE_IO
-/******************************************************************************
- Function: int module_io_init(void)
-
- By: David Schwartz
-
- Date: March 1995
-
- Parameters: None
-
- Returns: error code (0=NONE)
-
- Description:   Init File IO System
-******************************************************************************/
-int module_io_init(void)
-{
-    return 0;
-}
-
-/******************************************************************************
- Function: File_IO_Struct *module_os_open(char *filename)
-
- By: David Schwartz
-
- Date: March 1995
-
- Parameters: filename - full filename of file to open
-
- Returns: handle to file to access
-
- Description:   Open the given file in read binary mode
-******************************************************************************/
-File_IO_Struct *module_os_open(const char *filename)
-{
-    module_int = fopen(filename, "rb");
-    ASSERT(module_int);
-    return(&module_int);
-}
-
-/******************************************************************************
- Function: int module_os_read(void *destptr,int readbytes,File_IO_Struct *fileptr)
-
- By: David Schwartz
-
- Date: March 1995
-
- Parameters: destptr - destination to store file input
-			 readbytes - # of bytes to read
-			 fileptr - handle to correct file
-
- Returns: error code (0=None)
-
- Description:   Read in the correct number of bytes from a file and store data
-******************************************************************************/
-int module_os_read(void *destptr,int readbytes,File_IO_Struct *fileptr)
-{
-    if (readbytes==0)
-        return 0;
-
-    return fread(destptr, 1, readbytes, *fileptr);
-}
-
-/******************************************************************************
- Function: int module_os_seek(File_IO_Struct *fileptr,int seekpos,int seekmode)
-
- By: David Schwartz
-
- Date: March 1995
-
- Parameters: fileptr - file handle
-			 seekpos - seek offset
-			 seekmode - (0 - rel to start)
-						(1 - rel to current fp)
-						(2 - rel to end)
-
- Returns: error code (0=None)
-
- Description:   seek to position within a file
-******************************************************************************/
-int module_os_seek(File_IO_Struct *fileptr,int seekpos,int seekmode)
-{
-    return fseek(*fileptr, seekpos, seekmode);
-}
-
-/******************************************************************************
- Function: int module_os_size(File_IO_Struct *fileptr)
-
- By: David Schwartz
-
- Date: March 1995
-
- Parameters: fileptr - file handle
-
- Returns: error code (0=None)
-
- Description:   Determine length of file
-******************************************************************************/
-int module_os_size(File_IO_Struct *fileptr)
-{
-    sint32 old_pos, size;
-    old_pos = (sint32)ftell(*fileptr);
-    fseek(*fileptr, 0, SEEK_END);
-    size = (sint32)ftell(*fileptr);
-    fseek(*fileptr, old_pos, SEEK_SET);
-    return size;
-}
-
-int module_os_tell(File_IO_Struct *fileptr)
-{
-    return (sint32)ftell(*fileptr);
-}
-
-/******************************************************************************
- Function: int module_os_close(File_IO_Struct *fileptr)
-
- By: David Schwartz
-
- Date: March 1995
-
- Parameters: fileptr - file handle
-
- Returns: error code (0=None)
-
- Description:   close a file
-******************************************************************************/
-int module_os_close(File_IO_Struct *fileptr)
-{
-    if (fileptr)
-    {
-        fclose(*fileptr);
-    }
-    return 0;
-}
-#endif
 
 /******************************************************************************
  Routines used by code to load in files at various times
@@ -648,34 +515,23 @@ char *texture_fx[]=
 
 uint8 *special_fx_load(uint16 fxtype)
 {
-    // TODO app_fread async?
-	File_IO_Struct *pfile;
-	int length;
 	uint8 *dest;
 
-	/* retrieve file bin data */
-	pfile=module_os_open(texture_fx[fxtype]);
-	length=module_os_size(pfile);
 	/* place art at end of loser buffer */
 	if ((uint32 *)finish_heap_ptr>=(uint32 *)p2_heap)
 	{
 		/* player 1 lost, stick at end of his heap */
-		dest=p2_heap-length;                            // place at end of p1 heap minus size of data to load
+		dest=p2_heap;                           // place at end of p1 heap minus size of data to load
 	}
 	else
 	{
 		/* player 2 lost, stick at end of his heap */
-		dest=&player_heap[PLAYER_HEAP_SIZE]-length;                             // place at end of heap minus size of data
+		dest=&player_heap[PLAYER_HEAP_SIZE];    // place at end of heap minus size of data
 	}
 
-	dest-=((uint32)dest & 0x3);                                               // make sure we are uint32 aligned
+    CallOnBigStack((void*)app_fread, texture_fx[fxtype], FATAL_LOAD, dest);
 
-	/* load up art */
-	module_os_read(dest,length,pfile);
-
-	module_os_close(pfile);
-
-	return(dest);
+	return finish_heap_ptr;
 }
 
 /******************************************************************************

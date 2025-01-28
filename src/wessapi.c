@@ -253,6 +253,7 @@ int conditional_read(int    readflag,
                      char **ptrtomem,
                      int    readsize)
 {
+#if 0
     int readrequest,readresult;
 
     if(readflag)
@@ -285,6 +286,7 @@ int conditional_read(int    readflag,
             return(0);
         }
     }
+#endif
     return (1);
 }
 
@@ -293,6 +295,7 @@ int wess_load_module (char *wmd_filename,
                       int memory_allowance,
                       int **settings_tag_lists)
 {
+#if 0
     int i,j,k,n,z,types,num,indx,loadit;
     int tracks_toload;
     int readrequest,readresult;
@@ -900,7 +903,7 @@ int wess_load_module (char *wmd_filename,
     wmd_end = pmem;
     module_loaded = 1;
     //SeqOn = 1;
-
+#endif
     return (1);
 }
 

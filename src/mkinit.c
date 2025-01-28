@@ -179,10 +179,6 @@ int main(void)
 
     app_init();
 
-	/* Setup file system */
-#ifndef BLOCK_FILE_IO
-	module_io_init();
-#endif
 	psxcd_init();
 
 	/* WMS Sound System Init */

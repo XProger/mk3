@@ -748,9 +748,6 @@ void shao_kahn_death_fx(void)
 	process_sleep(0x50);
 	while ( psxcd_async_on() )
 		process_sleep(1);
-#ifndef BLOCK_FILE_IO
-	module_os_close(&module_int);
-#endif 
 	bkgd_preload=1;
 #else
 	process_sleep(0x50);
@@ -1205,9 +1202,6 @@ void mk3_cast_o_characters(void)
 		character_texture_load(p1_char,CHAR_NORMAL,p1_heap,ASYNC_LOAD);
 		while ( psxcd_async_on() )
 			process_sleep(1);
-#ifndef BLOCK_FILE_IO
-		module_os_close(&module_int);			// make sure to close async file
-#endif
 		obj1=current_proc->pa8=make_player_obj(p1_char,SHADOW_MODE,PLAYER1_TYPE,p1_heap,0);
 		(current_proc->pa8)->ochar=p1_char;
 		get_player_palette(character_palettes_1);
@@ -1223,9 +1217,6 @@ void mk3_cast_o_characters(void)
 			character_texture_load(p2_char,CHAR_NORMAL,p2_heap,ASYNC_LOAD);
 			while ( psxcd_async_on() )
 				process_sleep(1);
-#ifndef BLOCK_FILE_IO
-			module_os_close(&module_int);			// make sure to close async file
-#endif
 			obj2=current_proc->pa8=make_player_obj(p2_char,SHADOW_MODE,PLAYER2_TYPE,p2_heap,0);
 			get_player_palette(character_palettes_1);
 			(current_proc->pa8)->ochar=p2_char;

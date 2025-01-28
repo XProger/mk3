@@ -3619,7 +3619,6 @@ void fatality_start_pause(void)
 #if _CD_VERSION_ == 1
 	while ( psxcd_async_on() )
 		process_sleep(1);				// what for async load to complete
-	module_os_close(&module_int);			// make sure to close async file
 #endif
 
  	/* load fatality sound data */

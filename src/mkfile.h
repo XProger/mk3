@@ -142,7 +142,6 @@ typedef struct ovl
 /*
  *	RAM
  */
-__EXTERN__ File_IO_Struct module_int;
 
 __EXTERN__ uint8 load_level;				// current level in load_addr area
 __EXTERN__ uint8 load_pal;				// current img palette overlay loaded (0-NTSC, 1-RGB)
@@ -154,14 +153,6 @@ __EXTERN__ void *player_heap_ptr;		// remember what my heap ptr was before fatal
  */
 
 int LoadBinToVram(char *path,int x,int y); // by peter k.
-
-int module_io_init(void);
-File_IO_Struct *module_os_open(const char *filename);
-int module_os_read(void *destptr,int readbytes,File_IO_Struct *fileptr);
-int module_os_seek(File_IO_Struct *fileptr,int seekpos,int seekmode);
-int module_os_size(File_IO_Struct *fileptr);
-int module_os_tell(File_IO_Struct *fileptr);
-int module_os_close(File_IO_Struct *fileptr);
 
 int texture_level_load(uint16 level,uint16 sync);
 int character_texture_load(uint16 pchar,uint16 type,void *dest,uint16 sync);
