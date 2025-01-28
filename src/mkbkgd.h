@@ -403,9 +403,6 @@ extern void *dlists_end2[];
 
 #define GET_ITEM_REL(list, index) (void*)(((ADDRESS)&(list) + ((sint32*)&(list))[index]))
 
-#define USE_OVERLAYS
-
-#ifdef USE_OVERLAYS // use overlays
 // mktitle
 #define title_module            player_heap[0x00000040]
 #define raidfly_module          player_heap[0x000000C8]
@@ -574,6 +571,18 @@ extern void *dlists_end2[];
 // mkmock
 #define mockpit_module          player_heap[0x000004C0]
 
+// mksken
+#define skdie1_module           player_heap[0x000003E4]
+#define skdie2_module           player_heap[0x0000045C]
+#define skdiepit_module         player_heap[0x000004C4]
+#define skend_perm_list         player_heap[0x0000052C]
+#define a_sknado                player_heap[0x00000568]
+#define sk_anims                player_heap[0x00000568]
+#define a_storm_shao            player_heap[0x00000630]
+
+#define SSTORM01                GET_ITEM_REL(skend_perm_list, 8)
+
+// TODO convert modules
 extern	sint32 buyin_module[];
 extern	sint32 vs_module[];
 extern	sint32 coin_module[];
@@ -620,14 +629,6 @@ extern	sint32 storylk_module[];
 extern	sint32 redgrad_module[];
 extern	sint32 greengrad_module[];
 extern	sint32 bluegrad_module[];
-extern	sint32 skdie1_module[];
-extern	sint32 skdie2_module[];
-extern	sint32 skdiepit_module[];
 extern	sint32 hscore_module[];
-
-#else
-
-#endif
-
 
 #endif /* __mk_bkgd_h__ */

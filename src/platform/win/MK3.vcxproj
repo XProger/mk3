@@ -156,7 +156,6 @@
     <MASM Include="..\..\asm\mknames.asm" />
     <MASM Include="..\..\asm\mkpalrgb.asm" />
     <MASM Include="..\..\asm\mkscombo.asm" />
-    <MASM Include="..\..\asm\mkskend.asm" />
     <MASM Include="..\..\asm\mkstk.asm" />
     <MASM Include="..\..\asm\mkstry2.asm" />
     <MASM Include="..\..\asm\mkstry3.asm" />

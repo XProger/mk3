@@ -180,9 +180,6 @@
     <MASM Include="..\..\asm\mkscombo.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mkskend.asm">
-      <Filter>asm</Filter>
-    </MASM>
     <MASM Include="..\..\asm\mkstk.asm">
       <Filter>asm</Filter>
     </MASM>

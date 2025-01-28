@@ -20,6 +20,7 @@ call :conv bkgd\soul BKGDS BKGDSOUL
 call :conv bkgd\bridge BKGDS BKGDBRIG
 call :conv bkgd\hidden BKGDS BKGDPORT
 call :conv bkgd\mockpit BKGDS BKGDMOCK
+call :conv bkgd\shao BKGDS BKGDSKEN
 
 rm temp_split.txt 2>NUL
 rm temp.txt 2>NUL

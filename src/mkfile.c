@@ -164,12 +164,12 @@ uint8 table_o_levels[]=
 
 char *level_texture_filename[]=
 {
-	"BKGDS\\ARTSBST.BIN",             // 0, subway & street
+	(char *)NO_FILE,                  // 0, subway & street
 	(char *)NO_FILE,                  // 1, bank
-	"BKGDS\\ARTCITY.BIN",             // 2, city & bank
+	(char *)NO_FILE,                  // 2, city & bank
 	(char *)NO_FILE,                  // 3, balcony (hidden)
-	"BKGDS\\ARTBRIG.BIN",             // 4, bridge
-	"BKGDS\\ARTSOUL.BIN",             // 5, soul & balcony & hidden nowall
+	(char *)NO_FILE,                  // 4, bridge
+	(char *)NO_FILE,                  // 5, soul & balcony & hidden nowall
 	(char *)NO_FILE,                  // 6, bell
 	(char *)NO_FILE,                  // 7, temple
 	(char *)NO_FILE,                  // 8, grave
@@ -206,7 +206,7 @@ char *level_texture_filename[]=
 	"BKGDS\\CONTROLP.BIN",          // 39,
 	"BKGDS\\FONT.BIN",              // 40,
 	"BKGDS\\LOADING.BIN",           // 41,
-	"BKGDS\\ARTPORTA.BIN",          // 42,
+	(char *)NO_FILE,                // 42,
 	(char *)NO_FILE,                // 43, colored gradients (loaded elsewhere)
 	(char *)NO_FILE,                // 44, kano ending <- endingS DO NOT HAVE SEPERATE TEXTURE FILES
 	(char *)NO_FILE,                // 45, sonya ending
@@ -224,10 +224,9 @@ char *level_texture_filename[]=
 	(char *)NO_FILE,                // 57, lkang ending
 	(char *)NO_FILE,                // 58, smoke ending
 	(char *)NO_FILE,                // 59, gods ending
-	"BKGDS\\ARTSKEND.BIN",          // 60, skdie endings
+	(char *)NO_FILE,                // 60, skdie endings
 	"ATTRACT\\ARTHSCOR.BIN",        // 61, high score background plate
-	"BKGDS\\ARTMOCK.BIN",           // 62, mock pit
-
+	(char *)NO_FILE,                // 62, mock pit
 };
 
 int texture_level_load(uint16 level, uint16 sync)
@@ -650,10 +649,21 @@ int level_overlay_load(uint16 level)
     if (level_overlay_table[level] == (char *)NO_FILE)
         return(0);
 
+    // TODO mksken hack, use custom heap address for modules
+    if (level == 60)
+    {
+        memcpy(p2_heap, p1_heap, PLAYER_HEAP_SIZE / 2);
+        p1_heap = p2_heap;
+    }
+
     CallOnBigStack((void*)app_fread, level_overlay_table[level], 0, player_heap);
     memcpy(&ovl, ovl_last, sizeof(OVL_HEADER));
     ovl_start = ovl_last_start;
-    p1_heap = &player_heap[ovl.size];
+
+    if (level != 60)
+    {
+        p1_heap = &player_heap[ovl.size];
+    }
 
     return(0);
 }
