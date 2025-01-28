@@ -568,8 +568,7 @@ void clear_combo_ram(void)
 ******************************************************************************/
 void game_init(void)
 {
-    // TODO restore random background
-    curback = BKGD_PIT_MOD;// randu(9);							/* background 0 */
+    curback = randu(9);					/* background 0 */
 
 	f_secret=0;
 	f_shadows=0;
@@ -2358,7 +2357,7 @@ void pause_hold(uint16 poffset)
 
  Description:	start a background tune playing
 ******************************************************************************/
-uint8 round_1_tunes[]=
+uint8 round_tunes[]=
 {
 	TRK_SUBWAY,				// 0 -
 	TRK_STREET,				// 1 -
@@ -2371,21 +2370,6 @@ uint8 round_1_tunes[]=
 	TRK_CHURCH,				// 8 -
 	TRK_GRAVE,				// 9 -
 	TRK_PIT,				// A -
-};
-
-uint8 round_23_tunes[]=
-{
-	TRK_SUBWAY,				// 0 -
-	TRK_STREET,				// 1 -
-	TRK_BANK,				// 2 -
-	TRK_ROOF,				// 3 -
-	TRK_PIT,				// 4 -
-	TRK_BRIDGE,				// 5 -
-	TRK_SOUL,				// 6 -
-	TRK_ROOF,				// 7 -
-	TRK_CHURCH,				// 8 -
-	TRK_GRAVE,				// 9 -
-	TRK_PIT				// A -
 };
 
 #if 0
@@ -2446,9 +2430,7 @@ uint16 get_background_tune(void)
 		}
 		else
 		{
-			if (round_num==1)
-				return(round_1_tunes[curback]);
-			else return(round_23_tunes[curback]);
+			return(round_tunes[curback]);
 		}
 	}
 }
