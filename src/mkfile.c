@@ -164,19 +164,19 @@ uint8 table_o_levels[]=
 
 char *level_texture_filename[]=
 {
-	(char *)NO_FILE,                  // 0, subway & street
-	(char *)NO_FILE,                  // 1, bank
-	(char *)NO_FILE,                  // 2, city & bank
-	(char *)NO_FILE,                  // 3, balcony (hidden)
-	(char *)NO_FILE,                  // 4, bridge
-	(char *)NO_FILE,                  // 5, soul & balcony & hidden nowall
-	(char *)NO_FILE,                  // 6, bell
-	(char *)NO_FILE,                  // 7, temple
-	(char *)NO_FILE,                  // 8, grave
-	(char *)NO_FILE,                  // 9, pit
-	"ATTRACT\\ARTBUYIN.BIN",          // 10, buyin
-	(char *)NO_FILE,                  // 11, bio
-	(char *)NO_FILE,                  // 12, load via SELECT
+	(char *)NO_FILE,                // 0, subway & street
+	(char *)NO_FILE,                // 1, bank
+	(char *)NO_FILE,                // 2, city & bank
+	(char *)NO_FILE,                // 3, balcony (hidden)
+	(char *)NO_FILE,                // 4, bridge
+	(char *)NO_FILE,                // 5, soul & balcony & hidden nowall
+	(char *)NO_FILE,                // 6, bell
+	(char *)NO_FILE,                // 7, temple
+	(char *)NO_FILE,                // 8, grave
+	(char *)NO_FILE,                // 9, pit
+	(char *)NO_FILE,                // 10, buyin
+	(char *)NO_FILE,                // 11, bio
+	(char *)NO_FILE,                // 12, load via SELECT
 	"VS\\ARTVERSE.BIN",             // 13, vs
 	"ATTRACT\\ARTCOIN.BIN",         // 14, coin
 	(char *)NO_FILE,                // 15, player select

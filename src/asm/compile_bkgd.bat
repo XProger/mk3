@@ -8,6 +8,7 @@ call :conv attract\title ATTRACT MKTITLE
 call :conv attract\option ATTRACT MKOPTION
 call :conv attract\psel ATTRACT MKPSEL
 call :conv attract\selvic ATTRACT MKSELVIC
+call :conv attract\buyin ATTRACT MKBUYDT
 
 :: input_dir output_dir filename
 call :conv bkgd\bell BKGDS BKGDBELL

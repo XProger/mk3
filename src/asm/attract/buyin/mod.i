@@ -1,9 +1,9 @@
-	;CNOP 0, 4
+	ALIGN 4
 buyintopBMOD:
 	DW   350,   159
-	DD    13, buyintop_BLK, mkbuyin_HDR, _mkbuyin_CLT
+	DD    13, buyintop_BLK - buyintopBMOD, mkbuyin_HDR - buyintopBMOD, _mkbuyin_CLT - buyintopBMOD
 
-	;CNOP 0, 4
+	ALIGN 4
 buyintop_BLK:
 	DW    15,     8,    64, 00000H,     2
 	DW    15,   123,   100, 00000H,     3
@@ -19,12 +19,12 @@ buyintop_BLK:
 	DW   291,   123,   100, 00000H,    19
 	DW   294,     8,    64, 00000H,    20
 
-	;CNOP 0, 4
+	ALIGN 4
 buyinbotBMOD:
 	DW   354,   161
-	DD    10, buyinbot_BLK, mkbuyin_HDR, _mkbuyin_CLT
+	DD    10, buyinbot_BLK - buyinbotBMOD, mkbuyin_HDR - buyinbotBMOD, _mkbuyin_CLT - buyinbotBMOD
 
-	;CNOP 0, 4
+	ALIGN 4
 buyinbot_BLK:
 	DW    18,    16,    64, 00000H,     1
 	DW    18,    33,   100, 00000H,     0
@@ -37,7 +37,7 @@ buyinbot_BLK:
 	DW   258,    16,    64, 00000H,    18
 	DW   323,    33,    64, 00000H,    21
 
-	;CNOP 0, 4
+	ALIGN 4
 mkbuyin_HDR:
 	DW     0,   233,   162,    20,     4
 	DW     0,   169,     1,    80,   136

@@ -440,6 +440,9 @@ extern void *dlists_end2[];
 // mkselvic
 #define character_sel_anitabs   ((sint32*)ovl_start)
 
+// mkbuydt
+#define buyin_module            player_heap[0x000001EC]
+
 // mkbell
 #define bell_module             player_heap[0x00000658]
 #define bell_perm_list          player_heap[0x00000700]
@@ -583,7 +586,6 @@ extern void *dlists_end2[];
 #define SSTORM01                GET_ITEM_REL(skend_perm_list, 8)
 
 // TODO convert modules
-extern	sint32 buyin_module[];
 extern	sint32 vs_module[];
 extern	sint32 coin_module[];
 extern	sint32 kanobio_module[];

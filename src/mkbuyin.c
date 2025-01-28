@@ -95,7 +95,7 @@ void do_buyin(void)
 	DONT_SHOW_SCORES;
 
 	load_bkgd=BKGD_MK3_BUYIN;
-	init_background_module(buyin_module);
+	init_background_module(&buyin_module);
 	multi_plane();
 
 	/* player 1 text */
