@@ -354,7 +354,7 @@ TRAIN3:
 
 //TRAIN2:
 	//gso_dmawnz_ns(obj,(ADDRESS)train_frame=(ADDRESS)train_pieces[(uint16)current_proc->a5-1],&bkgd_subway_anims,0);
-	obj=gbo_dmawnz(train_frame=(OIMGTBL *)GET_ITEM_REL(train_pieces, (uint16)current_proc->a5-1),&bkgd_subway_anims,0);
+	obj=gbo_dmawnz(train_frame=(OIMGTBL *)GET_ITEM(train_pieces, train_pieces, (uint16)current_proc->a5-1),&bkgd_subway_anims,0);
 	set_noscroll(obj);
 	obj->oid=OID_FX;						// mark train as an effect so that we can kill it later
 	obj->oflags2|=M_YLOCK;

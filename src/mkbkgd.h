@@ -401,7 +401,7 @@ extern void *dlists_end2[];
 #define get_ceiling_block2(_lab) gcb3(_lab)
 #define get_ceiling_block1(_lab) gcb3(_lab)
 
-#define GET_ITEM_REL(list, index) (void*)(((ADDRESS)&(list) + ((sint32*)&(list))[index]))
+#define GET_ITEM(heap, list, index) (void*)(((ADDRESS)&(heap) + ((sint32*)&(list))[index]))
 
 // mktitle
 #define title_module            player_heap[0x00000040]
@@ -437,17 +437,43 @@ extern void *dlists_end2[];
 #define ochar_picked_palettes   player_heap[0x0000091C]
 #define emh_images              player_heap[0x00000960]
 
+#define OCHAR_ORDER_MUG(index)      (ADDRESS)GET_ITEM(ochar_order_mugs, ochar_order_mugs, index)
+#define OCHAR_PICKED_PALETTE(index) (void*)GET_ITEM(ochar_picked_palettes, ochar_picked_palettes, index)
+
 // mkselvic
 #define character_sel_anitabs   ((sint32*)ovl_start)
 
 // mkbuydt
 #define buyin_module            player_heap[0x000001EC]
 
+// mkverse
+#define vs_module               player_heap[0x00000050]
+#define a_mklight               player_heap[0x0000007C]
+#define vs_anims                player_heap[0x0000007C]
+#define symbol_table            player_heap[0x000001C8]
+#define a_vs_v                  player_heap[0x000002A4]
+#define a_vs_s                  player_heap[0x0000037C]
+#define battle_digits           player_heap[0x00000474]
+
+#define BURNV1                  GET_ITEM(vs_anims, a_vs_v, 0)
+#define BURNS1                  GET_ITEM(vs_anims, a_vs_s, 0)
+#define MKLIGHT1                GET_ITEM(vs_anims, a_mklight, 0)
+#define I_DRAGON                GET_ITEM(vs_anims, symbol_table, 0)
+#define BOX2                    GET_ITEM(vs_anims, symbol_table, 10)
+
+#define BATTLE0                 GET_ITEM(vs_anims, battle_digits, 0)
+#define BATTLE                  ((void*)((ADDRESS)BATTLE0 - 16))
+
 // mkbell
 #define bell_module             player_heap[0x00000658]
 #define bell_perm_list          player_heap[0x00000700]
 #define bell2_module            player_heap[0x00000900]
 #define bell_anims              player_heap[0x00000954]
+
+#define BELLHOLE2               GET_ITEM(bell_perm_list, bell_perm_list, 0)
+#define BELLHOLE1A              GET_ITEM(bell_perm_list, bell_perm_list, 1)
+#define BELLHOLE1B              GET_ITEM(bell_perm_list, bell_perm_list, 2)
+#define EJBSPIKE                GET_ITEM(bell_perm_list, bell_perm_list, 3)
 
 // mktemp
 #define temple_module           player_heap[0x0000079C]
@@ -456,12 +482,26 @@ extern void *dlists_end2[];
 #define a_tflame                player_heap[0x00000854]
 #define a_candle_flame          player_heap[0x00000874]
 
+#define SKTORCH1                GET_ITEM(temple_perm_list, temple_perm_list, 0)
+#define SKTORCH2                GET_ITEM(temple_perm_list, temple_perm_list, 1)
+#define SKTORCH3                GET_ITEM(temple_perm_list, temple_perm_list, 2)
+#define SKTORCH4                GET_ITEM(temple_perm_list, temple_perm_list, 3)
+#define SKTORCH5                GET_ITEM(temple_perm_list, temple_perm_list, 4)
+#define SKTORCH6                GET_ITEM(temple_perm_list, temple_perm_list, 5)
+#define wik1                    GET_ITEM(temple_perm_list, temple_perm_list, 6)
+#define wik2                    GET_ITEM(temple_perm_list, temple_perm_list, 7)
+#define wik3                    GET_ITEM(temple_perm_list, temple_perm_list, 8)
+#define wik4                    GET_ITEM(temple_perm_list, temple_perm_list, 9)
+#define KANDLE1                 GET_ITEM(temple_perm_list, temple_perm_list, 10)
+
 // mkgrav
 #define grave_module            player_heap[0x0000085C]
 #define grave_perm_list         player_heap[0x000008FC]
 #define tomb_table              player_heap[0x00000968]
 #define a_moon                  player_heap[0x000009C8]
 #define grave_anims             player_heap[0x000009C8]
+
+#define MOONA28                 GET_ITEM(grave_perm_list, grave_perm_list, 13)
 
 // mkpit
 #define pit_module              player_heap[0x000009F8]
@@ -474,10 +514,10 @@ extern void *dlists_end2[];
 #define a_blood_explode         player_heap[0x00000BB4]
 #define a_pork                  player_heap[0x00000BDC]
 
-#define SAW2                    GET_ITEM_REL(pit_perm_list, 0)
-#define SAW4                    GET_ITEM_REL(pit_perm_list, 1)
-#define SAW6                    GET_ITEM_REL(pit_perm_list, 2)
-#define THRONEWALL              GET_ITEM_REL(pit_perm_list, 3)
+#define SAW2                    GET_ITEM(pit_perm_list, pit_perm_list, 0)
+#define SAW4                    GET_ITEM(pit_perm_list, pit_perm_list, 1)
+#define SAW6                    GET_ITEM(pit_perm_list, pit_perm_list, 2)
+#define THRONEWALL              GET_ITEM(pit_perm_list, pit_perm_list, 3)
 
 // mksbst
 #define subway_module           player_heap[0x00000934]
@@ -500,15 +540,15 @@ extern void *dlists_end2[];
 #define subflor_addr            player_heap[0x00001B74]
 
 #define bkgd_subway_anims       street_anims
-#define BKRAIL                  GET_ITEM_REL(subway_perm_list, 0)
-#define FRTRAIL                 GET_ITEM_REL(subway_perm_list, 1)
-#define RAILGLEAM               GET_ITEM_REL(subway_perm_list, 2)
-#define STBREAK1                GET_ITEM_REL(subway_perm_list, 26)
-#define STBREAK2                GET_ITEM_REL(subway_perm_list, 27)
-#define STBREAK3                GET_ITEM_REL(subway_perm_list, 28)
+#define BKRAIL                  GET_ITEM(subway_perm_list, subway_perm_list, 0)
+#define FRTRAIL                 GET_ITEM(subway_perm_list, subway_perm_list, 1)
+#define RAILGLEAM               GET_ITEM(subway_perm_list, subway_perm_list, 2)
+#define STBREAK1                GET_ITEM(subway_perm_list, subway_perm_list, 26)
+#define STBREAK2                GET_ITEM(subway_perm_list, subway_perm_list, 27)
+#define STBREAK3                GET_ITEM(subway_perm_list, subway_perm_list, 28)
 
-#define STORM01                 GET_ITEM_REL(street_perm_list, 0)
-#define MEDIUM01                GET_ITEM_REL(street_perm_list, 53)
+#define STORM01                 GET_ITEM(street_perm_list, street_perm_list, 0)
+#define MEDIUM01                GET_ITEM(street_perm_list, street_perm_list, 53)
 
 // mkcity
 #define bank_module             player_heap[0x0000097C]
@@ -524,12 +564,12 @@ extern void *dlists_end2[];
 #define a_city_large_rock       player_heap[0x0000121C]
 #define a_city_crumple          player_heap[0x00001254]
 
-#define BANK_STBREAK1           GET_ITEM_REL(bank_perm_list, 0)
-#define BANK_STBREAK2           GET_ITEM_REL(bank_perm_list, 1)
-#define BANK_STBREAK3           GET_ITEM_REL(bank_perm_list, 2)
+#define BANK_STBREAK1           GET_ITEM(bank_perm_list, bank_perm_list, 0)
+#define BANK_STBREAK2           GET_ITEM(bank_perm_list, bank_perm_list, 1)
+#define BANK_STBREAK3           GET_ITEM(bank_perm_list, bank_perm_list, 2)
 
-#define CSTORM01                GET_ITEM_REL(city_perm_list, 8)
-#define CITY_MEDIUM01           GET_ITEM_REL(city_perm_list, 26)
+#define CSTORM01                GET_ITEM(city_perm_list, city_perm_list, 8)
+#define CITY_MEDIUM01           GET_ITEM(city_perm_list, city_perm_list, 26)
 
 // mksoul
 #define soul_module             player_heap[0x00000C0C]
@@ -547,12 +587,12 @@ extern void *dlists_end2[];
 #define a_tower_crumple         player_heap[0x00001600]
 #define soflor_addr             player_heap[0x0002AD7C]
 
-#define SONADO1                 GET_ITEM_REL(soul_perm_list, 0)
-#define SOUL_STBREAK1           GET_ITEM_REL(soul_perm_list, 12)
-#define SOUL_STBREAK2           GET_ITEM_REL(soul_perm_list, 13)
-#define SOUL_STBREAK3           GET_ITEM_REL(soul_perm_list, 14)
+#define SONADO1                 GET_ITEM(soul_perm_list, soul_perm_list, 0)
+#define SOUL_STBREAK1           GET_ITEM(soul_perm_list, soul_perm_list, 12)
+#define SOUL_STBREAK2           GET_ITEM(soul_perm_list, soul_perm_list, 13)
+#define SOUL_STBREAK3           GET_ITEM(soul_perm_list, soul_perm_list, 14)
 
-#define TOWER_MEDIUM01          GET_ITEM_REL(tower_perm_list, 18)
+#define TOWER_MEDIUM01          GET_ITEM(tower_perm_list, tower_perm_list, 18)
 
 // mkbrig
 #define bridge_module           player_heap[0x00000338]
@@ -569,7 +609,7 @@ extern void *dlists_end2[];
 #define portal_anims            player_heap[0x00000274]
 #define a_portal_zap            player_heap[0x00000274]
 
-#define PORTAL01                GET_ITEM_REL(portal_perm_list, 0)
+#define PORTAL01                GET_ITEM(portal_perm_list, portal_perm_list, 0)
 
 // mkmock
 #define mockpit_module          player_heap[0x000004C0]
@@ -583,10 +623,9 @@ extern void *dlists_end2[];
 #define sk_anims                player_heap[0x00000568]
 #define a_storm_shao            player_heap[0x00000630]
 
-#define SSTORM01                GET_ITEM_REL(skend_perm_list, 8)
+#define SSTORM01                GET_ITEM(skend_perm_list, skend_perm_list, 8)
 
 // TODO convert modules
-extern	sint32 vs_module[];
 extern	sint32 coin_module[];
 extern	sint32 kanobio_module[];
 extern	sint32 sonyabio_module[];

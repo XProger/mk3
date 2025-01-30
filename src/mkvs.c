@@ -29,8 +29,6 @@
 
 #include "mkladder.h"
 
-extern OIMGTBL *battle_digits[];
-
 /******************************************************************************
  Function: void vs_or_ladder(void)
 
@@ -87,7 +85,7 @@ void vs_or_ladder(void)
 
 	/* load background data */
 	load_bkgd=BKGD_VS_MOD;
-	init_background_module(vs_module);
+	init_background_module(&vs_module);
 	multi_plane();
 	dlists=dlists_bogus;
 
@@ -183,18 +181,18 @@ void mk_vs(void)
 {
 	OBJECT *obj;
 
-	gso_dmawnz_ns(obj,(ADDRESS)BURNV1,vs_anims,0);
+	gso_dmawnz_ns(obj,(ADDRESS)BURNV1,&vs_anims,0);
 	set_xy_coordinates(obj,SCX(0xab),SCY(0x50)+4);
 	alloc_cache(BURNV1,&vs_anims,obj);
 	insert_object(obj,&objlst);
-	current_proc->pa9=(ADDRESS*)a_vs_v;
+	current_proc->pa9=(ADDRESS*)&a_vs_v;
 	framew(2);
 
-	gso_dmawnz_ns(obj,(ADDRESS)BURNS1,vs_anims,0);
+	gso_dmawnz_ns(obj,(ADDRESS)BURNS1,&vs_anims,0);
 	set_xy_coordinates(obj,SCX(0xd3),SCY(0x50)+4);
 	alloc_cache(BURNS1,&vs_anims,obj);
 	insert_object(obj,&objlst);
-	current_proc->pa9=(ADDRESS*)a_vs_s;
+	current_proc->pa9=(ADDRESS*)&a_vs_s;
 	framew(2);
 
 	process_suicide();
@@ -218,7 +216,7 @@ void mk_battle(void)
 	OBJECT *obj;
 	uint16 b0,b1,b2;
 
-	gso_dmawnz_ns(obj,(ADDRESS)BATTLE,vs_anims,0);
+	gso_dmawnz_ns(obj,(ADDRESS)BATTLE,&vs_anims,0);
 	obj->oypos.u.intpos=10+4;
 	center_obj_x(obj);
 	alloc_cache(BATTLE,&vs_anims,obj);
@@ -292,12 +290,12 @@ void do_mk_number(uint16 pa0)
 {
 	OBJECT *obj;
 
-	gso_dmawnz_ns(obj,(ADDRESS)BATTLE0,vs_anims,0);
+	gso_dmawnz_ns(obj,(ADDRESS)BATTLE0,&vs_anims,0);
 	set_xy_coordinates(obj,SCX(0xc8),SCY(0x20)+4+3);
 	alloc_cache(BATTLE0,&vs_anims,obj);
 	insert_object(obj,&objlst);
 
-	animate(SINGLE_ANI,battle_digits[pa0],obj->oflags);
+	animate(SINGLE_ANI, GET_ITEM(vs_anims, battle_digits, pa0), obj->oflags);
 }
 
 /******************************************************************************
@@ -321,7 +319,7 @@ void mk_bat_signal_f(void)
 	flip_single(obj);
 
 	/* signal4 */
-	current_proc->pa9=(ADDRESS*)a_mklight;
+	current_proc->pa9=(ADDRESS*)&a_mklight;
 	framew(4);
 
 	process_suicide();
@@ -347,7 +345,7 @@ void mk_bat_signal(void)
 	obj=make_a_mk_light((sint16)0xfffe,4);
 
 	/* signal4 */
-	current_proc->pa9=(ADDRESS*)a_mklight;
+	current_proc->pa9=(ADDRESS*)&a_mklight;
 	framew(4);
 
 	process_suicide();
@@ -371,38 +369,13 @@ OBJECT *make_a_mk_light(short pa9x,short pa9y)
 {
 	OBJECT *obj;
 
-	gso_dmawnz_ns(obj,(ADDRESS)MKLIGHT1,vs_anims,0);
+	gso_dmawnz_ns(obj,(ADDRESS)MKLIGHT1,&vs_anims,0);
 	set_xy_coordinates(obj,pa9x,pa9y);
 	alloc_cache(BATTLE0,&vs_anims,obj);
 	insert_object(obj,&objlst);
 
 	return(obj);
 }
-
-
-#if 0 // these are in the overlay bin files and not referenced
-VPIECE *ochar_pieces[] =
-{
-	kano_pieces,
-	sonya_pieces,
-	jax_pieces,
-	ind_pieces,
-	sz_pieces,
-	swat_pieces,
-
-	lia_pieces,
-	robo1_pieces,
-	robo2_pieces,
-	lao_pieces,
-	tusk_pieces,
-
-	sg_pieces,
-	st_pieces,
-	lk_pieces,
-	smoke_pieces,
-	sonya_pieces
-};
-#endif
 
 /******************************************************************************
  Function: void slide_in_huge_players(void)
@@ -543,7 +516,7 @@ void combination_proc(void)
 	ADDRESS *ta3;
 	OBJECT *obj;
 
-	gso_dmawnz_ns(obj,(ADDRESS)BOX2,vs_anims,0);
+	gso_dmawnz_ns(obj,(ADDRESS)BOX2,&vs_anims,0);
 	alloc_cache(BOX2,&vs_anims,obj);
 
 	obj->ozval=1;
@@ -561,7 +534,7 @@ void combination_proc(void)
 	/* cproc5 */
 	do
 	{
-		gso_dmawnz_ns(obj,(ADDRESS)I_DRAGON,vs_anims,0);
+		gso_dmawnz_ns(obj,(ADDRESS)I_DRAGON,&vs_anims,0);
 		alloc_cache(I_DRAGON,&vs_anims,obj);
 		obj->oxpos.u.intpos=((OBJECT *)current_proc->pa9)->oxpos.u.intpos+current_proc->a6;
 		obj->oypos.u.intpos=((OBJECT *)current_proc->pa9)->oypos.u.intpos+2;
@@ -736,7 +709,7 @@ void check_button(OBJECT *obj)
 				break;
 		}
 
-		current_proc->a1=(ADDRESS)COMPUTE_ADDR(vs_anims,symbol_table[offset]);
+		current_proc->a1=(ADDRESS)GET_ITEM(vs_anims, symbol_table, offset);
 		swpal((void*)*(uint32*)(((OIMGTBL*)current_proc->a1)+1), obj);
 		animate(SINGLE_ANI,(OIMGTBL*)current_proc->a1,obj->oflags);
 	}

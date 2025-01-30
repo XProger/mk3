@@ -1211,22 +1211,22 @@ void background_routine(void)
 
  Description:   This routine processes the multiple planes
 ******************************************************************************/
+static const PLANETBL plane_table_info[] =
+{
+	{&bakbit1[0], &baklst1, &worldtly, &worldtlx[1], &bak1mods},
+	{&bakbit2[0], &baklst2, &worldtly, &worldtlx[2], &bak2mods},
+	{&bakbit3[0], &baklst3, &worldtly, &worldtlx[3], &bak3mods},
+	{&bakbit4[0], &baklst4, &worldtly, &worldtlx[4], &bak4mods},
+	{&bakbit5[0], &baklst5, &worldtly, &worldtlx[5], &bak5mods},
+	{&bakbit6[0], &baklst6, &worldtly, &worldtlx[6], &bak6mods},
+	{&bakbit7[0], &baklst7, &worldtly, &worldtlx[7], &bak7mods},
+	{&bakbit8[0], &baklst8, &worldtly, &worldtlx[8], &bak8mods}
+};
+
 void multi_plane(void)
 {
-	static PLANETBL plane_table_info[] =
-	{
-		{&bakbit1[0], &baklst1, &worldtly, &worldtlx[1], &bak1mods},
-		{&bakbit2[0], &baklst2, &worldtly, &worldtlx[2], &bak2mods},
-		{&bakbit3[0], &baklst3, &worldtly, &worldtlx[3], &bak3mods},
-		{&bakbit4[0], &baklst4, &worldtly, &worldtlx[4], &bak4mods},
-		{&bakbit5[0], &baklst5, &worldtly, &worldtlx[5], &bak5mods},
-		{&bakbit6[0], &baklst6, &worldtly, &worldtlx[6], &bak6mods},
-		{&bakbit7[0], &baklst7, &worldtly, &worldtlx[7], &bak7mods},
-		{&bakbit8[0], &baklst8, &worldtly, &worldtlx[8], &bak8mods}
-	};
-
 	int l;
-	PLANETBL *plane;
+	const PLANETBL *plane;
 	uint32 bmod;
 	XYTYPE disptl,displr;
 

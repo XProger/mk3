@@ -22,18 +22,6 @@
 #include "mksound.h"
 #include "valloc.h"
 
-#define SKTORCH1    GET_ITEM_REL(temple_perm_list, 0)
-#define SKTORCH2    GET_ITEM_REL(temple_perm_list, 1)
-#define SKTORCH3    GET_ITEM_REL(temple_perm_list, 2)
-#define SKTORCH4    GET_ITEM_REL(temple_perm_list, 3)
-#define SKTORCH5    GET_ITEM_REL(temple_perm_list, 4)
-#define SKTORCH6    GET_ITEM_REL(temple_perm_list, 5)
-#define wik1        GET_ITEM_REL(temple_perm_list, 6)
-#define wik2        GET_ITEM_REL(temple_perm_list, 7)
-#define wik3        GET_ITEM_REL(temple_perm_list, 8)
-#define wik4        GET_ITEM_REL(temple_perm_list, 9)
-#define KANDLE1     GET_ITEM_REL(temple_perm_list, 10)
-
 /* local prototypes */
 void temple_calla(void);
 void candle_flame(void);

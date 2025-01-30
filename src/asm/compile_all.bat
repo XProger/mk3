@@ -23,6 +23,7 @@ mkdir %BIN_PATH%\SONYA 2>NUL
 mkdir %BIN_PATH%\SUBZERO 2>NUL
 mkdir %BIN_PATH%\SWAT 2>NUL
 mkdir %BIN_PATH%\TUSK 2>NUL
+mkdir %BIN_PATH%\VS 2>NUL
 
 call compile_fxdata
 call compile_chars

@@ -30,11 +30,6 @@
 #include "mkjoy.h"
 #include "mktext.h"
 
-#define BELLHOLE2   GET_ITEM_REL(bell_perm_list, 0)
-#define BELLHOLE1A  GET_ITEM_REL(bell_perm_list, 1)
-#define BELLHOLE1B  GET_ITEM_REL(bell_perm_list, 2)
-#define EJBSPIKE    GET_ITEM_REL(bell_perm_list, 3)
-
 /* Prototypes */
 void calla_bell(void);
 

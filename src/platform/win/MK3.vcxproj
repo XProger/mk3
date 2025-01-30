@@ -160,7 +160,6 @@
     <MASM Include="..\..\asm\mkstry3.asm" />
     <MASM Include="..\..\asm\mkszstry.asm" />
     <MASM Include="..\..\asm\mktextdt.asm" />
-    <MASM Include="..\..\asm\mkverse.asm" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>

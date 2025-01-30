@@ -22,8 +22,6 @@
 #include "mksound.h"
 #include "valloc.h"
 
-#define MOONA28 GET_ITEM_REL(grave_perm_list, 13)
-
 /* Prototypes */
 void grave_calla(void);
 void moon_proc(void);
@@ -79,7 +77,7 @@ void grave_calla(void)
 	/* tomb3 */
 	do
 	{
-        frame = (ADDRESS)GET_ITEM_REL(tomb_table, frame_off + current_proc->a11 - 1);
+        frame = (ADDRESS)GET_ITEM(tomb_table, tomb_table, frame_off + current_proc->a11 - 1);
 		gso_dmawnz(obj,frame,&grave_anims,0);
 		obj->oxpos.u.intpos=worldtlx[1].u.intpos+tomb_spots[current_proc->a11-1];
 		obj->oypos.u.intpos=ground_y-SCY(0x58)-1;
