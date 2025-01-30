@@ -240,10 +240,10 @@ _bell_module:
     DW  0 ; - 320/2                 ; initial world x
     DW  0fef0H                      ; scroll left limit
     DW  120 + 160                   ; scroll right limit
-    DD  _calla_bell                 ; routine to call
-    DD  bell_scroll                 ; scroll table
+    DD  calla_bell                  ; routine to call
+    DD  scroll_bell                 ; scroll table
     DD  dlists_bell
-    DD  _bakmods
+    DD  bakmods
     DD  MKBELL1BMOD - _bell_module         ; _baklst1 = fore rope
     DW  000H,0ffb0H
     DD  MKBELL2BMOD - _bell_module         ; _baklst2 = fore wall
@@ -260,20 +260,20 @@ _bell_module:
     DW  020H,023H
 
     DD  CENTER_X
-    DD  MKBELL1BMOD - _bell_module,_worldtlx1
-    DD  MKBELL2BMOD - _bell_module,_worldtlx2
-    DD  MKBELL3BMOD - _bell_module,_worldtlx3
-    DD  MKBELL4BMOD - _bell_module,_worldtlx4
-    DD  MKBELL5BMOD - _bell_module,_worldtlx5
-    DD  MKBELL6BMOD - _bell_module,_worldtlx6
-    DD  MKBELL7BMOD - _bell_module,_worldtlx7
+    DD  MKBELL1BMOD - _bell_module,worldtlx1
+    DD  MKBELL2BMOD - _bell_module,worldtlx2
+    DD  MKBELL3BMOD - _bell_module,worldtlx3
+    DD  MKBELL4BMOD - _bell_module,worldtlx4
+    DD  MKBELL5BMOD - _bell_module,worldtlx5
+    DD  MKBELL6BMOD - _bell_module,worldtlx6
+    DD  MKBELL7BMOD - _bell_module,worldtlx7
     DD  END_LIST
 
     DD  FL_BELL - _bell_module              ; sag
     DD  _BELFLR_P - _bell_module            ; palette for floor
     DD  65                                  ; floor height
-    DD  _scrollx2                           ; which scroll variable to follow
-    DD  _skew_7
+    DD  scrollx2                            ; which scroll variable to follow
+    DD  skew_7
 
     ALIGN 4
     PUBLIC _bell_perm_list
@@ -360,11 +360,11 @@ _bell2_module:
     DW  320                     ; initial world x
     DW  0                       ; scroll left limit
     DW  640                     ; scroll right limit
-    DD  _calla_bell             ; routine to call
-    DD  bell_scroll             ; scroll table
+    DD  calla_bell              ; routine to call
+    DD  scroll_bell             ; scroll table
     DD  dlists_bell
 
-    DD  _bakmods
+    DD  bakmods
     DD  SKIP_BAKMOD             ; _baklst1 =
     DD  SKIP_BAKMOD             ; _baklst2 =
     DD  SKIP_BAKMOD             ; _baklst3 =
@@ -376,7 +376,7 @@ _bell2_module:
     DW  000H, - 070H
 
     DD  CENTER_X
-    DD  MKTOWERBMOD - _bell2_module,_worldtlx8
+    DD  MKTOWERBMOD - _bell2_module,worldtlx8
     DD  0,0
 
 ;*********************************

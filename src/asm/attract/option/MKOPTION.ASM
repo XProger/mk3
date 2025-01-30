@@ -55,10 +55,10 @@ _options_module:
     DW 000h                 ; initial worldx
     DW -0500h               ; scroll left limit
     DW 0500h                ; scroll right limit
-    DD _calla_return
-    DD _no_scroll           ; scroll table
-    DD _dlists_bogus
-    DD _bakmods
+    DD calla_return
+    DD scroll_no            ; scroll table
+    DD dlists_bogus
+    DD bakmods
     DD logomodBMOD - _options_module
     DW 0fff6h,0fff0h
     DD 0ffffffffh
@@ -125,10 +125,10 @@ _optcoin_module:
     DW 0                    ; initial worldx
     DW 0                    ; scroll left limit
     DW 0                    ; scroll right limit
-    DD _calla_return
-    DD _no_scroll           ; scroll table
-    DD _dlists_buyin
-    DD _bakmods
+    DD calla_return
+    DD scroll_no            ; scroll table
+    DD dlists_buyin
+    DD bakmods
     DD coinmodBMOD - _optcoin_module
     DW 0ffbeh,0ff98h
     DD FORCE_EXIT

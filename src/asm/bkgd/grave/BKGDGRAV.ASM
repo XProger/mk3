@@ -29,11 +29,11 @@ _grave_module:
     DW  0                               ; scroll left limit
     DW  580                             ; scroll right limit
 
-    DD  _grave_calla                    ; routine to call
-    DD  grave_scroll                    ; scroll table
+    DD  calla_grave                     ; routine to call
+    DD  scroll_grave                    ; scroll table
     DD  dlists_grave
 
-    DD  _bakmods
+    DD  bakmods
     DD  GRAVE1BMOD - _grave_module      ; _baklst1 = front grass
     DW  000H,009H
     DD  GRAVE2BMOD - _grave_module      ; _baklst2 = shovel
@@ -50,19 +50,19 @@ _grave_module:
     DW  000H,039H
 
     DD  CENTER_X
-    DD  GRAVE1BMOD - _grave_module,_worldtlx1
-    DD  GRAVE2BMOD - _grave_module,_worldtlx2
-    DD  GRAVE3BMOD - _grave_module,_worldtlx3
-    DD  GRAVE4BMOD - _grave_module,_worldtlx4
-    DD  GRAVE6BMOD - _grave_module,_worldtlx6
-    DD  GRAVE7BMOD - _grave_module,_worldtlx7
+    DD  GRAVE1BMOD - _grave_module,worldtlx1
+    DD  GRAVE2BMOD - _grave_module,worldtlx2
+    DD  GRAVE3BMOD - _grave_module,worldtlx3
+    DD  GRAVE4BMOD - _grave_module,worldtlx4
+    DD  GRAVE6BMOD - _grave_module,worldtlx6
+    DD  GRAVE7BMOD - _grave_module,worldtlx7
     DD  0
 
     DD  FL_GRAVE - _grave_module        ; sag
     DD  _CEMFLR_P - _grave_module       ; palette for floor
     DD  36                              ; floor height
-    DD  _scrollx1                       ; which scroll variable to follow
-    DD  _skew_7
+    DD  scrollx1                        ; which scroll variable to follow
+    DD  skew_7
 
     PUBLIC _grave_perm_list
 _grave_perm_list:

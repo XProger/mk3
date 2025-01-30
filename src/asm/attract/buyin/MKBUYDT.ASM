@@ -29,11 +29,11 @@ _buyin_module:
     DW  -050H               ; scroll left limit
     DW  0fffH               ; scroll right limit
 
-    DD  _calla_return
-    DD  _no_scroll          ; scroll table
-    DD  _dlists_buyin
+    DD  calla_return
+    DD  scroll_no           ; scroll table
+    DD  dlists_buyin
 
-    DD  _bakmods
+    DD  bakmods
     DD  buyintopBMOD - _buyin_module
     DW  0fff7H,-24+5
     DD  buyinbotBMOD - _buyin_module

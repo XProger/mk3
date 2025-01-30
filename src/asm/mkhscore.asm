@@ -50,10 +50,10 @@ _hscore_module:
     DW   - 0500H              ; scroll left limit
     DW  0500H               ; scroll right limit
 
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_bogus
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no           ; scroll table
+    DD  dlists_bogus
+    DD  bakmods
 
     DD  STEELMODBMOD - _hscore_module
     DW  0fffeH,007H

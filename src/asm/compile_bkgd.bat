@@ -4,25 +4,25 @@ set ML_EXE="C:\MASM615\ML.EXE"
 set OBJCOPY_EXE="C:\msys64\mingw64\bin\objcopy.exe"
 set DUMPBIN_EXE="C:\Program Files (x86)\Microsoft Visual Studio\VC98\Bin\DUMPBIN.EXE"
 
-::call :conv attract\title ATTRACT MKTITLE
-::call :conv attract\option ATTRACT MKOPTION
-::call :conv attract\psel ATTRACT MKPSEL
-::call :conv attract\selvic ATTRACT MKSELVIC
-::call :conv attract\buyin ATTRACT MKBUYDT
+call :conv attract\title ATTRACT MKTITLE
+call :conv attract\option ATTRACT MKOPTION
+call :conv attract\psel ATTRACT MKPSEL
+call :conv attract\selvic ATTRACT MKSELVIC
+call :conv attract\buyin ATTRACT MKBUYDT
 call :conv attract\vs VS MKVERSE
 
 :: input_dir output_dir filename
-::call :conv bkgd\bell BKGDS BKGDBELL
-::call :conv bkgd\temple BKGDS BKGDTEMP
-::call :conv bkgd\grave BKGDS BKGDGRAV
-::call :conv bkgd\throne BKGDS BKGDPIT
-::call :conv bkgd\subway BKGDS BKGDSBST
-::call :conv bkgd\city BKGDS BKGDCITY
-::call :conv bkgd\soul BKGDS BKGDSOUL
-::call :conv bkgd\bridge BKGDS BKGDBRIG
-::call :conv bkgd\hidden BKGDS BKGDPORT
-::call :conv bkgd\mockpit BKGDS BKGDMOCK
-::call :conv bkgd\shao BKGDS BKGDSKEN
+call :conv bkgd\bell BKGDS BKGDBELL
+call :conv bkgd\temple BKGDS BKGDTEMP
+call :conv bkgd\grave BKGDS BKGDGRAV
+call :conv bkgd\throne BKGDS BKGDPIT
+call :conv bkgd\subway BKGDS BKGDSBST
+call :conv bkgd\city BKGDS BKGDCITY
+call :conv bkgd\soul BKGDS BKGDSOUL
+call :conv bkgd\bridge BKGDS BKGDBRIG
+call :conv bkgd\hidden BKGDS BKGDPORT
+call :conv bkgd\mockpit BKGDS BKGDMOCK
+call :conv bkgd\shao BKGDS BKGDSKEN
 
 rm temp_split.txt 2>NUL
 rm temp.txt 2>NUL

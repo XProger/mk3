@@ -38,10 +38,10 @@ _kanoend_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no      	; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  kanomodBMOD
     DW  0ffd8H,0ffd0H
     DD  text1BMOD
@@ -86,10 +86,10 @@ _sonyaend_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  sonyamodBMOD
     DW  0ffd8H,0ffd0H
     DD  sontext1BMOD
@@ -133,10 +133,10 @@ _jaxend_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  jaxmodBMOD
     DW  0ffd8H,0ffd0H
     DD  jaxtext1BMOD
@@ -181,10 +181,10 @@ _indianend_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  indymodBMOD
     DW  0ffd8H,0ffd0H
     DD  wolftext1BMOD
@@ -229,10 +229,10 @@ _subzeroend_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  submodBMOD
     DW  0ffd8H,0ffd0H
     DD  subtext1BMOD
@@ -277,10 +277,10 @@ _swatend_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  copmodBMOD
     DW  0ffd8H,0ffd0H
     DD  coptext1BMOD
@@ -325,10 +325,10 @@ _liaend_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  sinmodBMOD
     DW  0ffd8H,0ffd0H
     DD  sintext1BMOD
@@ -374,10 +374,10 @@ _robo1end_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  sekmodBMOD
     DW  0ffd8H,0ffd0H
     DD  sektext1BMOD
@@ -423,10 +423,10 @@ _robo2end_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  cyraxmodBMOD
     DW  0ffd8H,0ffd0H
     DD  cyrtext1BMOD
@@ -473,10 +473,10 @@ _laoend_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  kungmodBMOD
     DW  0ffd8H,0ffd0H
     DD  kungtxt1BMOD
@@ -522,10 +522,10 @@ _tuskend_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  kabalmodBMOD
     DW  0ffd8H,0ffd0H
     DD  kabaltextBMOD
@@ -571,10 +571,10 @@ _sheevaend_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  shemodBMOD
     DW  0ffd8H,0ffd0H
     DD  shetext1BMOD
@@ -619,10 +619,10 @@ _shangend_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  shanmodBMOD
     DW  0ffd8H,0ffd0H
     DD  shantxt1BMOD
@@ -667,10 +667,10 @@ _lkangend_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  kangmodBMOD
     DW  0ffd8H,0ffd0H
     DD  kangtxt1BMOD
@@ -715,10 +715,10 @@ _smokeend_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  smokemodBMOD
     DW  0ffd8H,0ffd0H
     DD  smktxt1BMOD
@@ -763,10 +763,10 @@ _godsend_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  godmodBMOD
     DW  0ffe6H,0ffd0H
     DD  FORCE_EXIT

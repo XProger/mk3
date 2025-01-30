@@ -44,10 +44,10 @@ _title_module:
     DW  0                   ; initial worldx
     DW  0                   ; scroll left limit
     DW  0                   ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll          ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no           ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  titlemodBMOD - _title_module
     DW  16,16
     DD  FORCE_EXIT
@@ -87,10 +87,10 @@ _raidfly_module:
     DW  0                   ; initial worldx
     DW  0                   ; scroll left limit
     DW  0                   ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll          ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no           ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  raid2modBMOD - _raidfly_module
     DW   - 16,8
     DD  FORCE_EXIT

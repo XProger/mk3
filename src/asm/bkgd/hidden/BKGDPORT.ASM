@@ -29,11 +29,11 @@ _portal_module:
     DW  0                   ; scroll left limit
     DW  640                 ; scroll right limit
 
-    DD  _mk3_calla          ; routine: make lightning proc
-    DD  portal_scroll       ; scroll table
+    DD  calla_mk3           ; routine: make lightning proc
+    DD  scroll_portal       ; scroll table
     DD  dlists_portal
 
-    DD  _bakmods
+    DD  bakmods
     DD  SKIP_BAKMOD                     ; _baklst1 = skip (lightning)
     DD  HIDDEN1BMOD - _portal_module    ; _baklst2 = floor
     DW  000H,0b0H
@@ -41,9 +41,9 @@ _portal_module:
     DW  000H,0FFF0H
 
     DD  CENTER_X
-    DD  HIDDEN2BMOD - _portal_module,_worldtlx1
-    DD  HIDDEN1BMOD - _portal_module,_worldtlx2
-    DD  HIDDEN2BMOD - _portal_module,_worldtlx3
+    DD  HIDDEN2BMOD - _portal_module,worldtlx1
+    DD  HIDDEN1BMOD - _portal_module,worldtlx2
+    DD  HIDDEN2BMOD - _portal_module,worldtlx3
     DD  0,0
 
 

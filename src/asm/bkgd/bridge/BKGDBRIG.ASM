@@ -30,11 +30,11 @@ _bridge_module:
     DW 8                    ; scroll left limit
     DW 632                  ; scroll right limit
 
-    DD _bridge_calla
-    DD bridge_scroll        ; scroll table
+    DD calla_bridge
+    DD scroll_bridge        ; scroll table
     DD dlists_bridge
 
-    DD _bakmods
+    DD bakmods
     DD BRIDGE1BMOD - _bridge_module ; _baklst1 = bridge
     DW 0ffffh,0ffdeh
     DD BRIDGE2BMOD - _bridge_module ; _baklst2 = buildings
@@ -43,15 +43,15 @@ _bridge_module:
     DW 0140h,0dh
 
     DD CENTER_X
-    DD BRIDGE1BMOD - _bridge_module,_worldtlx1
-    DD BRIDGE1BMOD - _bridge_module,_worldtlx4
+    DD BRIDGE1BMOD - _bridge_module,worldtlx1
+    DD BRIDGE1BMOD - _bridge_module,worldtlx4
     DD 0
 
     DD FL_BRIDG - _bridge_module    ; sag
     DD _BRGRD_P - _bridge_module    ; palette for floor
     DD 43
-    DD _scrollx1
-    DD _skew_7
+    DD scrollx1
+    DD skew_7
 
 
     PUBLIC _bridge_perm_list

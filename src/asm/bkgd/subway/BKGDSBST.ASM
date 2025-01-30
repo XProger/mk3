@@ -29,11 +29,11 @@ _subway_module:
     DW  0 + 64              ; scroll left limit
     DW  944 - 64 ;999       ; scroll right limit
 
-    DD  _calla_subway
-    DD  subway_scroll       ; scroll table
+    DD  calla_subway
+    DD  scroll_subway       ; scroll table
     DD  dlists_subway
 
-    DD  _bakmods
+    DD  bakmods
     DD  SKIP_BAKMOD         ; _baklst1 = skip (players)
     DD  SKIP_BAKMOD         ; _baklst2 = skip (gleam)
     DD  SKIP_BAKMOD         ; _baklst3 = skip (gleam)
@@ -45,18 +45,18 @@ _subway_module:
     DW  000H,023H + 16 + 1
 
     DD  CENTER_X
-    DD  SUBWAY1BMOD - _subway_module,_worldtlx1   ; gleam
-    DD  SUBWAY1BMOD - _subway_module,_worldtlx2   ; gleam
-    DD  SUBWAY1BMOD - _subway_module,_worldtlx4   ; lit/unlit
-    DD  SUBWAY1BMOD - _subway_module,_worldtlx5   ; front plane
-    DD  SUBWAY2BMOD - _subway_module,_worldtlx7   ; blurry back wall
+    DD  SUBWAY1BMOD - _subway_module,worldtlx1   ; gleam
+    DD  SUBWAY1BMOD - _subway_module,worldtlx2   ; gleam
+    DD  SUBWAY1BMOD - _subway_module,worldtlx4   ; lit/unlit
+    DD  SUBWAY1BMOD - _subway_module,worldtlx5   ; front plane
+    DD  SUBWAY2BMOD - _subway_module,worldtlx7   ; blurry back wall
     DD  END_LIST                ; endlist
 
     DD  _subflor_FLR - _subway_module   ; sag
     DD  _subflor_PAL - _subway_module   ; palette for floor
     DD  72                      ; floor height
-    DD  _scrollx5               ; which scroll variable to follow
-    DD  _skew_7
+    DD  scrollx5                ; which scroll variable to follow
+    DD  skew_7
 
 ;*****************
 ;*  module: street                                      *
@@ -71,11 +71,11 @@ _street_module:
     DW  320         ; initial world x
     DW  0           ; scroll left limit
     DW  694         ; scroll right limit
-    DD  _calla_street
-    DD  street_scroll       ; scroll table
+    DD  calla_street
+    DD  scroll_street       ; scroll table
     DD  dlists_street
 
-    DD  _bakmods
+    DD  bakmods
     DD  street1BMOD - _street_module     ; _baklst1 = strip ontop of floor
     DW  000H,14 - 010H
     DD  street2BMOD - _street_module     ; _baklst2 = small street
@@ -87,17 +87,17 @@ _street_module:
     DW  0fff8H,02aH - 010H
 
     DD  CENTER_X
-    DD  street1BMOD - _street_module,_worldtlx1
-    DD  street2BMOD - _street_module,_worldtlx2
-    DD  street3BMOD - _street_module,_worldtlx3
-    DD  street4BMOD - _street_module,_worldtlx5
+    DD  street1BMOD - _street_module,worldtlx1
+    DD  street2BMOD - _street_module,worldtlx2
+    DD  street3BMOD - _street_module,worldtlx3
+    DD  street4BMOD - _street_module,worldtlx5
     DD  END_LIST
 
     DD  _street_FLR - _street_module    ; sag
     DD  _street_PAL - _street_module    ; palette for floor
     DD  43  ;51                         ; skew height
-    DD  _scrollx1                       ; which scroll variable to follow
-    DD  _skew_7
+    DD  scrollx1                        ; which scroll variable to follow
+    DD  skew_7
 
     PUBLIC _subway_perm_list
 _subway_perm_list:

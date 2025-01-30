@@ -29,11 +29,11 @@ _soul_module:
     DW  0                       ; scroll left limit
     DW  640                     ; scroll right limit
 
-    DD  _calla_soul             ; routine to call
-    DD  soul_scroll             ; scroll table
+    DD  calla_soul              ; routine to call
+    DD  scroll_soul             ; scroll table
     DD  dlists_soul
 
-    DD  _bakmods
+    DD  bakmods
     DD  SOUL1BMOD - _soul_module    ; _baklst1 = small lower teeth
     DW  000H,083H
     DD  SOUL2BMOD - _soul_module    ; _baklst2 = soul monsters
@@ -48,19 +48,19 @@ _soul_module:
     DW  006H,26
 
     DD  CENTER_X
-    DD  SOUL1BMOD - _soul_module,_worldtlx1
-    DD  SOUL2BMOD - _soul_module,_worldtlx2
-    DD  SOUL3BMOD - _soul_module,_worldtlx3
-    DD  SOUL3BMOD - _soul_module,_worldtlx4
-    DD  SOUL4BMOD - _soul_module,_worldtlx5
-    DD  SOUL5BMOD - _soul_module,_worldtlx6
+    DD  SOUL1BMOD - _soul_module,worldtlx1
+    DD  SOUL2BMOD - _soul_module,worldtlx2
+    DD  SOUL3BMOD - _soul_module,worldtlx3
+    DD  SOUL3BMOD - _soul_module,worldtlx4
+    DD  SOUL4BMOD - _soul_module,worldtlx5
+    DD  SOUL5BMOD - _soul_module,worldtlx6
     DD  END_LIST
 
     DD  _soflor_FLR - _soul_module  ; sag
     DD  _soflor_PAL - _soul_module  ; palette for floor
     DD  38                          ; floor height
-    DD  _scrollx1                   ; which scroll variable to follow
-    DD  _skew_7
+    DD  scrollx1                   ; which scroll variable to follow
+    DD  skew_7
 
 
     ALIGN 4
@@ -73,11 +73,11 @@ _tower_module:
     DW  010H                ; scroll left limit
     DW  0268H               ; scroll right limit
 
-    DD  _calla_tower
-    DD  tower_scroll        ; scroll table
+    DD  calla_tower
+    DD  scroll_tower        ; scroll table
     DD  dlists_tower
 
-    DD  _bakmods
+    DD  bakmods
     DD  BALCONY1BMOD - _tower_module    ; _baklst1 = front walls
     DW  0ffd8H,0ffeeH - 44
     DD  BALCONY2BMOD - _tower_module    ; _baklst2 = 2 side walls
@@ -90,18 +90,18 @@ _tower_module:
     DW  000H,030H
 
     DD  CENTER_X
-    DD  BALCONY1BMOD - _tower_module,_worldtlx1
-    DD  BALCONY2BMOD - _tower_module,_worldtlx2
-    DD  BALCONY3BMOD - _tower_module,_worldtlx3
-    DD  BALCONY4BMOD - _tower_module,_worldtlx4
-    DD  BALCONY5BMOD - _tower_module,_worldtlx5
+    DD  BALCONY1BMOD - _tower_module,worldtlx1
+    DD  BALCONY2BMOD - _tower_module,worldtlx2
+    DD  BALCONY3BMOD - _tower_module,worldtlx3
+    DD  BALCONY4BMOD - _tower_module,worldtlx4
+    DD  BALCONY5BMOD - _tower_module,worldtlx5
     DD  END_LIST
 
     DD  FL_TOWER - _tower_module    ; sag
     DD  _BALCO_P - _tower_module    ; palette for floor
     DD  64
-    DD  _scrollx1
-    DD  _skew_7
+    DD  scrollx1
+    DD  skew_7
 
 
     ALIGN 4
@@ -114,11 +114,11 @@ _nowall_module:
     DW  010H                ; scroll left limit
     DW  0268H               ; scroll right limit
 
-    DD  _calla_return
-    DD  tower_scroll        ; scroll table
+    DD  calla_return
+    DD  scroll_tower        ; scroll table
     DD  dlists_tower
 
-    DD  _bakmods
+    DD  bakmods
     DD  SKIP_BAKMOD                     ; _baklst1 = front walls
     DD  BALCONY2BMOD - _nowall_module   ; _baklst2 = 2 side walls
     DW  08H,0ffe0H
@@ -130,18 +130,18 @@ _nowall_module:
     DW  000H,030H
 
     DD  CENTER_X
-    DD  BALCONY1BMOD - _nowall_module,_worldtlx1
-    DD  BALCONY2BMOD - _nowall_module,_worldtlx2
-    DD  BALCONY3BMOD - _nowall_module,_worldtlx3
-    DD  BALCONY4BMOD - _nowall_module,_worldtlx4
-    DD  BALCONY5BMOD - _nowall_module,_worldtlx5
+    DD  BALCONY1BMOD - _nowall_module,worldtlx1
+    DD  BALCONY2BMOD - _nowall_module,worldtlx2
+    DD  BALCONY3BMOD - _nowall_module,worldtlx3
+    DD  BALCONY4BMOD - _nowall_module,worldtlx4
+    DD  BALCONY5BMOD - _nowall_module,worldtlx5
     DD  END_LIST
 
     DD  FL_TOWER - _nowall_module       ; sag
     DD  _BALCO_P - _nowall_module       ; palette for floor
     DD  64
-    DD  _scrollx1
-    DD  _skew_7
+    DD  scrollx1
+    DD  skew_7
 
 
     PUBLIC _soul_perm_list

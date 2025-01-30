@@ -90,11 +90,11 @@ _psel_module:
     DW -050h                ; scroll left limit
     DW 0fffh                ; scroll right limit
 
-    DD _calla_return
-    DD _no_scroll           ; scroll table
+    DD calla_return
+    DD scroll_no            ; scroll table
     DD dlists_psel
 
-    DD _bakmods
+    DD bakmods
     DD MKSELECTBMOD - _psel_module
     DW 0ffe8h,0ffe8h
     DD 0ffffffffh
@@ -197,11 +197,11 @@ _ladder_module:
     DW -0500h               ; scroll left limit
     DW 0500h                ; scroll right limit
 
-    DD _calla_return
-    DD _no_scroll           ; scroll table
+    DD calla_return
+    DD scroll_no            ; scroll table
     DD dlists_ladder
 
-    DD _bakmods
+    DD bakmods
     DD SKIP_BAKMOD          ; _baklst1 = lightning
     DD SKIP_BAKMOD          ; _baklst2 =
     DD SKIP_BAKMOD          ; _baklst3 =

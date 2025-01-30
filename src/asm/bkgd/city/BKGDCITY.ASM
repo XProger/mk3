@@ -29,26 +29,26 @@ _bank_module:
     DW  0                   ; scroll left limit
     DW  960-320             ; scroll right limit
 
-    DD  _calla_bank
-    DD  bank_scroll         ; scroll table
+    DD  calla_bank
+    DD  scroll_bank         ; scroll table
     DD  dlists_bank
 
-    DD  _bakmods
+    DD  bakmods
     DD  BANK1BMOD - _bank_module    ; _baklst1 = wall / windows
     DW  012H,0ffffH
     DD  BANK2BMOD - _bank_module    ; _baklst2 = sky line (tower)
     DW  00H,057H
 
     DD  CENTER_X
-    DD  BANK1BMOD - _bank_module,_worldtlx1
-    DD  BANK2BMOD - _bank_module,_worldtlx2
+    DD  BANK1BMOD - _bank_module,worldtlx1
+    DD  BANK2BMOD - _bank_module,worldtlx2
     DD  END_LIST
 
     DD  FL_BANK - _bank_module      ; sag
     DD  _CITYFLR_P - _bank_module   ; palette for floor
     DD  43
-    DD  _scrollx1
-    DD  _skew_7
+    DD  scrollx1
+    DD  skew_7
 
     ALIGN 4
     PUBLIC _roof_module
@@ -60,11 +60,11 @@ _roof_module:
     DW  020H                ; scroll left limit
     DW  630                 ; scroll right limit
 
-    DD  _calla_city         ; routine to call
-    DD  city_scroll         ; scroll table
+    DD  calla_city         ; routine to call
+    DD  scroll_city         ; scroll table
     DD  dlists_roof
 
-    DD  _bakmods
+    DD  bakmods
     DD  mkcity1BMOD - _roof_module  ; _baklst1 = gargoyles
     DW  000H,029H
     DD  mkcity2BMOD - _roof_module  ; _baklst2 = wall
@@ -78,20 +78,20 @@ _roof_module:
     DW  0fffeH,06dH
 
     DD  CENTER_X
-    DD  mkcity1BMOD - _roof_module,_worldtlx1
-    DD  mkcity2BMOD - _roof_module,_worldtlx2
-    DD  mkcity3BMOD - _roof_module,_worldtlx3
-    DD  mkcity4BMOD - _roof_module,_worldtlx4
-    DD  mkcity4BMOD - _roof_module,_worldtlx5
-    DD  mkcity5BMOD - _roof_module,_worldtlx6
-    DD  mkcity5BMOD - _roof_module,_worldtlx7
+    DD  mkcity1BMOD - _roof_module,worldtlx1
+    DD  mkcity2BMOD - _roof_module,worldtlx2
+    DD  mkcity3BMOD - _roof_module,worldtlx3
+    DD  mkcity4BMOD - _roof_module,worldtlx4
+    DD  mkcity4BMOD - _roof_module,worldtlx5
+    DD  mkcity5BMOD - _roof_module,worldtlx6
+    DD  mkcity5BMOD - _roof_module,worldtlx7
     DD  END_LIST
 
     DD  FL_CITY - _roof_module      ; sag
     DD  _CITYFLR_P - _roof_module   ; palette for floor
     DD  43                          ; floor height
-    DD  _scrollx2                   ; which scroll variable to follow
-    DD  _skew_7
+    DD  scrollx2                    ; which scroll variable to follow
+    DD  skew_7
 
 
     PUBLIC _bank_perm_list

@@ -29,11 +29,11 @@ _temple_module:
     DW  32                  ; scroll left limit
     DW  600                 ; scroll right limit
 
-    DD  _temple_calla
-    DD  temple_scroll       ; scroll table
+    DD  calla_temple
+    DD  scroll_temple       ; scroll table
     DD  dlists_temple
 
-    DD  _bakmods
+    DD  bakmods
     DD  temple1BMOD - _temple_module    ; _baklst1 = railing
     DW  014H,05fH + 08H
     DD  temple2BMOD - _temple_module    ; _baklst2 = poles table
@@ -46,18 +46,18 @@ _temple_module:
     DW  000H,0c8H
 
     DD  CENTER_X
-    DD  temple1BMOD - _temple_module,_worldtlx1
-    DD  temple3BMOD - _temple_module,_worldtlx3
-    DD  temple4BMOD - _temple_module,_worldtlx4
-    DD  temple0BMOD - _temple_module,_worldtlx5
-    DD  temple2BMOD - _temple_module,_worldtlx7
+    DD  temple1BMOD - _temple_module,worldtlx1
+    DD  temple3BMOD - _temple_module,worldtlx3
+    DD  temple4BMOD - _temple_module,worldtlx4
+    DD  temple0BMOD - _temple_module,worldtlx5
+    DD  temple2BMOD - _temple_module,worldtlx7
     DD  0
 
     DD  FL_TEMP - _temple_module        ; sag
     DD  _templfl_p - _temple_module     ; palette for floor
     DD  51  ; + 10                      ; skew height
-    DD  _scrollx1                       ; which scroll variable to follow
-    DD  _skew_7
+    DD  scrollx1                        ; which scroll variable to follow
+    DD  skew_7
 
     ALIGN 4
     PUBLIC _temple_perm_list

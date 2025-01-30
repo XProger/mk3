@@ -29,11 +29,11 @@ _pit_module:
     DW  0                           ; scroll left limit
     DW  640                         ; scroll right limit
 
-    DD  _calla_pit                  ; routine to call
-    DD  pit_scroll                  ; scroll table
+    DD  calla_pit                   ; routine to call
+    DD  scroll_pit                  ; scroll table
     DD  dlists_pit
 
-    DD  _bakmods
+    DD  bakmods
     DD  MKPIT1BMOD - _pit_module    ; _baklst1 = floor
     DW  018H,0ffe2H
     DD  MKPIT2BMOD - _pit_module    ; _baklst2 = side nose
@@ -44,10 +44,10 @@ _pit_module:
     DW  0fff0H,01eH + 10
 
     DD  CENTER_X
-    DD  MKPIT1BMOD - _pit_module,_worldtlx1
-    DD  MKPIT2BMOD - _pit_module,_worldtlx2
-    DD  MKPIT3BMOD - _pit_module,_worldtlx3
-    DD  MKPIT4BMOD - _pit_module,_worldtlx4
+    DD  MKPIT1BMOD - _pit_module,worldtlx1
+    DD  MKPIT2BMOD - _pit_module,worldtlx2
+    DD  MKPIT3BMOD - _pit_module,worldtlx3
+    DD  MKPIT4BMOD - _pit_module,worldtlx4
     DD  0,0
 
     ALIGN 4

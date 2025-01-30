@@ -42,10 +42,10 @@ _redgrad_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  redmodBMOD
     DW  0fff2H,0fff8H
     DD  FORCE_EXIT
@@ -60,10 +60,10 @@ _greengrad_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  greenmodBMOD
     DW  0fff2H,0fff8H
     DD  FORCE_EXIT
@@ -78,10 +78,10 @@ _bluegrad_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  blumodBMOD
     DW  0fff2H,0fff8H
     DD  FORCE_EXIT

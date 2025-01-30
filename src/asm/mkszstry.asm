@@ -46,10 +46,10 @@ _storysz_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  cyraxmodBMOD
     DW  0ffe6H,0ffd8H
     DD  FORCE_EXIT

@@ -47,10 +47,10 @@ _subbio_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  submodBMOD
     DW  0fff4H,4
     DD  FORCE_EXIT
@@ -90,10 +90,10 @@ _liabio_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no      	; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  sindelmodBMOD
     DW  0fff4H,4
     DD  FORCE_EXIT
@@ -134,10 +134,10 @@ _lkbio_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  kangmodBMOD
     DW  0fff4H,4
     DD  FORCE_EXIT
@@ -177,10 +177,10 @@ _stbio_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no           ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  shangmodBMOD
     DW  0fff4H,4
     DD  FORCE_EXIT
@@ -220,10 +220,10 @@ _sgbio_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  sheevamodBMOD
     DW  0fff4H,4
     DD  FORCE_EXIT
@@ -262,10 +262,10 @@ _tuskbio_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  kabalmodBMOD
     DW  0fff4H,4
     DD  FORCE_EXIT
@@ -303,10 +303,10 @@ _robo1bio_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  sektormodBMOD
     DW  0fff4H,4
     DD  FORCE_EXIT
@@ -345,10 +345,10 @@ _swatbio_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  copmodBMOD
     DW  0fff4H,4
     DD  FORCE_EXIT
@@ -387,10 +387,10 @@ _kanobio_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  kanomodBMOD
     DW  0fff4H,4
     DD  FORCE_EXIT
@@ -430,10 +430,10 @@ _sonyabio_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  sonyamodBMOD
     DW  0fff4H,4
     DD  FORCE_EXIT
@@ -472,10 +472,10 @@ _indbio_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  indymodBMOD
     DW  0fff4H,4
     DD  FORCE_EXIT
@@ -514,10 +514,10 @@ _robo2bio_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  cyraxmodBMOD
     DW  0fff4H,4
     DD  FORCE_EXIT
@@ -556,10 +556,10 @@ _jaxbio_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  jaxmodBMOD
     DW  0fff4H,4
     DD  FORCE_EXIT
@@ -598,10 +598,10 @@ _laobio_module:
     DW  0               ; initial worldx
     DW  0               ; scroll left limit
     DW  0               ; scroll right limit
-    DD  _calla_return
-    DD  _no_scroll           ; scroll table
-    DD  _dlists_buyin
-    DD  _bakmods
+    DD  calla_return
+    DD  scroll_no       ; scroll table
+    DD  dlists_buyin
+    DD  bakmods
     DD  kungmodBMOD
     DW  0fff4H,4
     DD  FORCE_EXIT
