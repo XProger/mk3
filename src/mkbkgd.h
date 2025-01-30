@@ -433,6 +433,22 @@ extern void *dlists_end2[];
 // mkszstry
 #define storysz_module          player_heap[0x000001E4]
 
+// mkbio
+#define indbio_module           player_heap[0x00000000]
+#define jaxbio_module           player_heap[0x00000000]
+#define kanobio_module          player_heap[0x00000000]
+#define laobio_module           player_heap[0x00000000]
+#define liabio_module           player_heap[0x00000000]
+#define lkbio_module            player_heap[0x00000000]
+#define robo1bio_module         player_heap[0x00000000]
+#define robo2bio_module         player_heap[0x00000000]
+#define sgbio_module            player_heap[0x00000000]
+#define sonyabio_module         player_heap[0x00000000]
+#define stbio_module            player_heap[0x00000000]
+#define swatbio_module          player_heap[0x00000000]
+#define subbio_module           player_heap[0x00000000]
+#define tuskbio_module          player_heap[0x00000000]
+
 // mkoption
 #define options_module          player_heap[0x00000090]
 #define optcoin_module          player_heap[0x00000224]
@@ -652,20 +668,6 @@ extern void *dlists_end2[];
 #define SSTORM01                GET_ITEM(skend_perm_list, skend_perm_list, 8)
 
 // TODO convert modules
-extern	sint32 kanobio_module[];
-extern	sint32 sonyabio_module[];
-extern	sint32 jaxbio_module[];
-extern	sint32 indbio_module[];
-extern	sint32 subbio_module[];
-extern	sint32 swatbio_module[];
-extern	sint32 liabio_module[];
-extern	sint32 robo1bio_module[];
-extern	sint32 robo2bio_module[];
-extern	sint32 laobio_module[];
-extern	sint32 tuskbio_module[];
-extern	sint32 sgbio_module[];
-extern	sint32 stbio_module[];
-extern	sint32 lkbio_module[];
 extern	sint32 kanoend_module[];
 extern	sint32 sonyaend_module[];
 extern	sint32 jaxend_module[];

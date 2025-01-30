@@ -140,7 +140,6 @@
   </ItemGroup>
   <ItemGroup>
     <MASM Include="..\..\asm\context.asm" />
-    <MASM Include="..\..\asm\mkbiodt.asm" />
     <MASM Include="..\..\asm\mkbloodt.asm" />
     <MASM Include="..\..\asm\mkdteam.asm" />
     <MASM Include="..\..\asm\mkenddt.asm" />

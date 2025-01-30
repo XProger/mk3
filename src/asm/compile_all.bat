@@ -4,6 +4,7 @@ set BIN_PATH=..\..\bin
 
 mkdir %BIN_PATH% 2>NUL
 mkdir %BIN_PATH%\ATTRACT 2>NUL
+mkdir %BIN_PATH%\BIOS 2>NUL
 mkdir %BIN_PATH%\BKGDS 2>NUL
 mkdir %BIN_PATH%\FXDATA 2>NUL
 mkdir %BIN_PATH%\INDIAN 2>NUL
@@ -29,3 +30,4 @@ call compile_fxdata
 call compile_chars
 call compile_bkgd
 call compile_vs
+call compile_bio

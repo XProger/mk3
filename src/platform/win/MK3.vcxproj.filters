@@ -132,9 +132,6 @@
     <MASM Include="..\..\asm\context.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mkbiodt.asm">
-      <Filter>asm</Filter>
-    </MASM>
     <MASM Include="..\..\asm\mkbloodt.asm">
       <Filter>asm</Filter>
     </MASM>
