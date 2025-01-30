@@ -10,6 +10,8 @@ call :conv attract\psel ATTRACT MKPSEL
 call :conv attract\selvic ATTRACT MKSELVIC
 call :conv attract\buyin ATTRACT MKBUYDT
 call :conv attract\vs VS MKVERSE
+call :conv attract\hscore ATTRACT MKHSCORE
+call :conv attract\coin ATTRACT MKCOIN
 
 :: input_dir output_dir filename
 call :conv bkgd\bell BKGDS BKGDBELL

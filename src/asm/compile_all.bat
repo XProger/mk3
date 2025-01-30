@@ -28,3 +28,4 @@ mkdir %BIN_PATH%\VS 2>NUL
 call compile_fxdata
 call compile_chars
 call compile_bkgd
+call compile_vs

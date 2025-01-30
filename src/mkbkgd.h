@@ -407,6 +407,12 @@ extern void *dlists_end2[];
 #define title_module            player_heap[0x00000040]
 #define raidfly_module          player_heap[0x000000C8]
 
+// mkhscore
+#define hscore_module           player_heap[0x00000050]
+
+// mkcoin
+#define coin_module             player_heap[0x00000160]
+
 // mkoption
 #define options_module          player_heap[0x00000090]
 #define optcoin_module          player_heap[0x00000224]
@@ -626,7 +632,6 @@ extern void *dlists_end2[];
 #define SSTORM01                GET_ITEM(skend_perm_list, skend_perm_list, 8)
 
 // TODO convert modules
-extern	sint32 coin_module[];
 extern	sint32 kanobio_module[];
 extern	sint32 sonyabio_module[];
 extern	sint32 jaxbio_module[];
@@ -670,6 +675,5 @@ extern	sint32 storylk_module[];
 extern	sint32 redgrad_module[];
 extern	sint32 greengrad_module[];
 extern	sint32 bluegrad_module[];
-extern	sint32 hscore_module[];
 
 #endif /* __mk_bkgd_h__ */

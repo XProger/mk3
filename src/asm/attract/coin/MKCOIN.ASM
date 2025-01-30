@@ -10,37 +10,20 @@
 ; Mortal Kombat III coin Module
 ;******************************************************************************/
 
-     
+    include overlay.i
 
-;l14: group
-    ;section    .bkgddata_l14
-
-    include mkchar.i
-    include mkbkgd.i
-
-    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
-
-;*********************************
-;**         PALETTES
-;*********************************
-    ALIGN 4
-    include palsrc\coinpal.mas
-
-;*********************************
-;**         ANIMATIONS          **
-;*********************************
-    ALIGN 4
+BEGIN_BKGD
 
 ;*********************************
 ;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include attract\coin\mk3coin.mod
+    include MKCOIN.MOD
 
     ALIGN 4
     PUBLIC _coin_module
 _coin_module:
-    DW  NULL_IRQSKYE        ; autoerase color
+    DW  NULL_IRQSKYE    ; autoerase color
     DW  0               ; initial world y
     DW  0               ; ground y
     DW  0               ; initial worldx
@@ -50,12 +33,16 @@ _coin_module:
     DD  scroll_no       ; scroll table
     DD  dlists_buyin
     DD  bakmods
-    DD  coinmodBMOD
+    DD  coinmodBMOD - _coin_module
     DW  0ffbeH,0ff98H
     DD  FORCE_EXIT
     DD  0
 
+_PAL:
+    include MKCOIN.PAL
 
+    ALIGN 4
+_IMG:
+    include MKCOIN.IMG
 
-    _DATA ENDS
-    end
+END_BKGD

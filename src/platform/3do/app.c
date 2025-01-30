@@ -9,7 +9,7 @@ int context_jump(CONTEXT_PSX *to)
 	return 0;
 }
 
-uint32 PadRead(uint32 pad)
+uint32 input_get_state(void)
 {
 	return 0;
 }
@@ -79,7 +79,7 @@ void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
 	//
 }
 
-void draw_sprite(sint32 x0, sint32 y0, sint32 x1, sint32 y1, sint32 u0, sint32 v0, sint32 u1, sint32 v1, uint32 color, uint32 tpage, uint32 clut)
+void DrawPrim(PRIM *p)
 {
 	//
 }

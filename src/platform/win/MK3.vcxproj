@@ -142,13 +142,11 @@
     <MASM Include="..\..\asm\context.asm" />
     <MASM Include="..\..\asm\mkbiodt.asm" />
     <MASM Include="..\..\asm\mkbloodt.asm" />
-    <MASM Include="..\..\asm\mkcoin.asm" />
     <MASM Include="..\..\asm\mkdteam.asm" />
     <MASM Include="..\..\asm\mkenddt.asm" />
     <MASM Include="..\..\asm\mkexplod.asm" />
     <MASM Include="..\..\asm\mkfight.asm" />
     <MASM Include="..\..\asm\mkgrad.asm" />
-    <MASM Include="..\..\asm\mkhscore.asm" />
     <MASM Include="..\..\asm\mkknstry.asm" />
     <MASM Include="..\..\asm\mklkstry.asm" />
     <MASM Include="..\..\asm\mkmarkdt.asm" />

@@ -138,9 +138,6 @@
     <MASM Include="..\..\asm\mkbloodt.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mkcoin.asm">
-      <Filter>asm</Filter>
-    </MASM>
     <MASM Include="..\..\asm\mkdteam.asm">
       <Filter>asm</Filter>
     </MASM>
@@ -154,9 +151,6 @@
       <Filter>asm</Filter>
     </MASM>
     <MASM Include="..\..\asm\mkgrad.asm">
-      <Filter>asm</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mkhscore.asm">
       <Filter>asm</Filter>
     </MASM>
     <MASM Include="..\..\asm\mkknstry.asm">
