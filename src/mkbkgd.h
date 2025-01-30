@@ -413,6 +413,26 @@ extern void *dlists_end2[];
 // mkcoin
 #define coin_module             player_heap[0x00000160]
 
+// mkknstry
+#define storykn_module          player_heap[0x000001E4]
+
+// mklkstry
+#define storylk_module          player_heap[0x000001E4]
+
+// mkstry2
+#define story2a_module          player_heap[0x000005AC]
+#define story2b_module          player_heap[0x000005D8]
+#define story2c_module          player_heap[0x00000604]
+
+// mkstry3
+#define story3a_module          player_heap[0x00000790]
+#define story3b_module          player_heap[0x000007BC]
+#define story3c_module          player_heap[0x000007E8]
+#define story3d_module          player_heap[0x00000814]
+
+// mkszstry
+#define storysz_module          player_heap[0x000001E4]
+
 // mkoption
 #define options_module          player_heap[0x00000090]
 #define optcoin_module          player_heap[0x00000224]
@@ -662,16 +682,6 @@ extern	sint32 shangend_module[];
 extern	sint32 lkangend_module[];
 extern	sint32 smokeend_module[];
 extern	sint32 godsend_module[];
-extern	sint32 story2a_module[];
-extern	sint32 story2b_module[];
-extern	sint32 story2c_module[];
-extern	sint32 story3a_module[];
-extern	sint32 story3b_module[];
-extern	sint32 story3c_module[];
-extern	sint32 story3d_module[];
-extern	sint32 storykn_module[];
-extern	sint32 storysz_module[];
-extern	sint32 storylk_module[];
 extern	sint32 redgrad_module[];
 extern	sint32 greengrad_module[];
 extern	sint32 bluegrad_module[];

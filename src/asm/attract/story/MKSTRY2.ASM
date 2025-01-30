@@ -9,38 +9,20 @@
 ; Mortal Kombat III Story 2 Module
 ;******************************************************************************/
 
-     
+    include overlay.i
 
-;l17: group
-    ;section    .bkgddata_l17
-
-    include mkchar.i
-    include mkbkgd.i
-
-    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
+BEGIN_BKGD
 
 ;*********************************
-;**         PALETTES
+;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include palsrc\stry2pal.mas
-
-;*********************************
-;**         ANIMATIONS          **
-;*********************************
-    ALIGN 4
-
-;*********************************
-;**      MODULE DATA  STORY 2A
-;*********************************
-    ALIGN 4
-    include attract\story\story2\grnkahn.mod
+    include MKSTRY2.MOD
 
     ALIGN 4
     PUBLIC _story2a_module
-
 _story2a_module:
-    DW  NULL_IRQSKYE        ; autoerase color
+    DW  NULL_IRQSKYE    ; autoerase color
     DW  0               ; initial world y
     DW  0               ; ground y
     DW  0               ; initial worldx
@@ -50,22 +32,15 @@ _story2a_module:
     DD  scroll_no       ; scroll table
     DD  dlists_buyin
     DD  bakmods
-    DD  kahnmodBMOD
+    DD  kahnmodBMOD - _story2a_module
     DW  0ffe0H,0ffd8H
     DD  FORCE_EXIT
     DD  0
 
-;*********************************
-;**      MODULE DATA  STORY 2B
-;*********************************
-    ALIGN 4
-    include attract\story\story2\lia.mod
-
     ALIGN 4
     PUBLIC _story2b_module
-
 _story2b_module:
-    DW  NULL_IRQSKYE        ; autoerase color
+    DW  NULL_IRQSKYE    ; autoerase color
     DW  0               ; initial world y
     DW  0               ; ground y
     DW  0               ; initial worldx
@@ -75,22 +50,15 @@ _story2b_module:
     DD  scroll_no       ; scroll table
     DD  dlists_buyin
     DD  bakmods
-    DD  liamodBMOD
+    DD  liamodBMOD - _story2b_module
     DW  0ffe6H,0ffd8H
     DD  FORCE_EXIT
     DD  0
-
-;*********************************
-;**      MODULE DATA  STORY 2C
-;*********************************
-    ALIGN 4
-    include attract\story\story2\earth.mod
 
     ALIGN 4
     PUBLIC _story2c_module
-
 _story2c_module:
-    DW  NULL_IRQSKYE        ; autoerase color
+    DW  NULL_IRQSKYE    ; autoerase color
     DW  0               ; initial world y
     DW  0               ; ground y
     DW  0               ; initial worldx
@@ -100,12 +68,15 @@ _story2c_module:
     DD  scroll_no       ; scroll table
     DD  dlists_buyin
     DD  bakmods
-    DD  earthmodBMOD
+    DD  earthmodBMOD - _story2c_module
     DW  0ffe6H,0ffd8H
     DD  FORCE_EXIT
     DD  0
 
+_PAL:
+    include MKSTRY2.PAL
 
+_IMG:
+    include MKSTRY2.IMG
 
-    _DATA ENDS
-    end
+END_BKGD

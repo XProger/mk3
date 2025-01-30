@@ -153,12 +153,6 @@
     <MASM Include="..\..\asm\mkgrad.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mkknstry.asm">
-      <Filter>asm</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mklkstry.asm">
-      <Filter>asm</Filter>
-    </MASM>
     <MASM Include="..\..\asm\mkmarkdt.asm">
       <Filter>asm</Filter>
     </MASM>
@@ -172,15 +166,6 @@
       <Filter>asm</Filter>
     </MASM>
     <MASM Include="..\..\asm\mkstk.asm">
-      <Filter>asm</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mkstry2.asm">
-      <Filter>asm</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mkstry3.asm">
-      <Filter>asm</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mkszstry.asm">
       <Filter>asm</Filter>
     </MASM>
     <MASM Include="..\..\asm\mktextdt.asm">

@@ -1,17 +1,17 @@
-	;CNOP 0, 4
-kahnmodBMOD:
+	ALIGN 4
+escapemodBMOD:
 	DW   381,   312
-	DD    39, kahnmod_BLK, grnkahn_HDR, grnkahn_CLT
+	DD    39, escapemod_BLK - escapemodBMOD, escape_HDR - escapemodBMOD, escape_CLT - escapemodBMOD
 
-	;CNOP 0, 4
-kahnmod_BLK:
+	ALIGN 4
+escapemod_BLK:
 	DW     9,     6,    64, 00000H,     2
 	DW     9,    67,    64, 00000H,     0
 	DW     9,   179,    64, 00000H,     1
 	DW     9,   182,    64, 00000H,     2
 	DW     9,   243,    64, 00000H,     2
 	DW    26,    70,    64, 00100H,     3
-	DW    41,   188,    70, 00200H,     4
+	DW    44,   186,    70, 00200H,     4
 	DW    59,   182,    64, 00010H,     2
 	DW    60,     6,    64, 00000H,     2
 	DW    60,    67,    64, 00000H,     0
@@ -27,7 +27,7 @@ kahnmod_BLK:
 	DW   162,    67,    64, 00000H,     0
 	DW   162,   179,    64, 00000H,     1
 	DW   162,   243,    64, 00000H,     2
-	DW   181,   188,    70, 00200H,     5
+	DW   184,   186,    70, 00200H,     5
 	DW   189,    70,    64, 00100H,     6
 	DW   212,   182,    64, 00010H,     2
 	DW   213,     6,    64, 00000H,     2
@@ -45,12 +45,12 @@ kahnmod_BLK:
 	DW   315,   182,    64, 00000H,     2
 	DW   315,   243,    64, 00000H,     2
 
-	;CNOP 0, 4
-grnkahn_HDR:
-	DW     0,     1,   219,    52,     3
-	DW     0,    53,   219,    52,     3
-	DW     0,   165,    68,    52,    61
-	DW     0,     1,   110,   164,   109
-	DW     3,     1,   136,   140,    82
-	DW     3,     1,     1,   148,    82
-	DW     2,     1,     1,   160,   109
+	ALIGN 4
+escape_HDR:
+	DW     0,   165,     1,    52,     3
+	DW     0,   165,     4,    52,     3
+	DW     0,   165,     7,    52,    61
+	DW     0,     1,     1,   164,   109
+	DW     1,     1,     1,   140,    81
+	DW     1,     1,    82,   140,    81
+	DW     0,     1,   110,   160,   109

@@ -9,38 +9,20 @@
 ; Mortal Kombat III Story Subzero Module
 ;******************************************************************************/
 
-     
+    include overlay.i
 
-; l20: group
-    ; section   .bkgddata_l20
-
-    include mkchar.i
-    include mkbkgd.i
-
-    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
+BEGIN_BKGD
 
 ;*********************************
-;**         PALETTES
+;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include palsrc\stryspal.mas
-
-;*********************************
-;**         ANIMATIONS          **
-;*********************************
-    ALIGN 4
-
-;*********************************
-;**      MODULE DATA  STORY Sub Zero
-;*********************************
-    ALIGN 4
-    include attract\story\szstory\subrobo.mod
+    include MKSZSTRY.MOD
 
     ALIGN 4
     PUBLIC _storysz_module
-
 _storysz_module:
-    DW  NULL_IRQSKYE        ; autoerase color
+    DW  NULL_IRQSKYE    ; autoerase color
     DW  0               ; initial world y
     DW  0               ; ground y
     DW  0               ; initial worldx
@@ -50,12 +32,15 @@ _storysz_module:
     DD  scroll_no       ; scroll table
     DD  dlists_buyin
     DD  bakmods
-    DD  cyraxmodBMOD
+    DD  cyraxmodBMOD - _storysz_module
     DW  0ffe6H,0ffd8H
     DD  FORCE_EXIT
     DD  0
 
+_PAL:
+    include MKSZSTRY.PAL
 
+_IMG:
+    include MKSZSTRY.IMG
 
-    _DATA ENDS
-    end
+END_BKGD

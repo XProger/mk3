@@ -9,38 +9,20 @@
 ; Mortal Kombat III Story 2 Module
 ;******************************************************************************/
 
-     
+    include overlay.i
 
-;l18: group
-    ;section    .bkgddata_l18
-
-    include mkchar.i
-    include mkbkgd.i
-
-    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
+BEGIN_BKGD
 
 ;*********************************
-;**         PALETTES
+;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include palsrc\stry3pal.mas
-
-;*********************************
-;**         ANIMATIONS          **
-;*********************************
-    ALIGN 4
-
-;*********************************
-;**      MODULE DATA  STORY 3A
-;*********************************
-    ALIGN 4
-    include attract\story\story3\city.mod
+    include MKSTRY3.MOD
 
     ALIGN 4
     PUBLIC _story3a_module
-
 _story3a_module:
-    DW  NULL_IRQSKYE        ; autoerase color
+    DW  NULL_IRQSKYE    ; autoerase color
     DW  0               ; initial world y
     DW  0               ; ground y
     DW  0               ; initial worldx
@@ -50,20 +32,13 @@ _story3a_module:
     DD  scroll_no       ; scroll table
     DD  dlists_buyin
     DD  bakmods
-    DD  citymodBMOD
+    DD  citymodBMOD - _story3a_module
     DW  0ffe6H,0ffd8H
     DD  FORCE_EXIT
     DD  0
 
-;*********************************
-;**      MODULE DATA  STORY 3B
-;*********************************
-    ALIGN 4
-    include attract\story\story3\souls.mod
-
     ALIGN 4
     PUBLIC _story3b_module
-
 _story3b_module:
     DW  NULL_IRQSKYE        ; autoerase color
     DW  0               ; initial world y
@@ -75,20 +50,14 @@ _story3b_module:
     DD  scroll_no       ; scroll table
     DD  dlists_buyin
     DD  bakmods
-    DD  soulmodBMOD
+    DD  soulmodBMOD - _story3b_module
     DW  0ffe6H,0ffd8H
     DD  FORCE_EXIT
     DD  0
 
-;*********************************
-;**      MODULE DATA  STORY 3C
-;*********************************
-    ALIGN 4
-    include attract\story\story3\heroes.mod
 
     ALIGN 4
     PUBLIC _story3c_module
-
 _story3c_module:
     DW  NULL_IRQSKYE        ; autoerase color
     DW  0               ; initial world y
@@ -100,20 +69,13 @@ _story3c_module:
     DD  scroll_no       ; scroll table
     DD  dlists_buyin
     DD  bakmods
-    DD  heromodBMOD
+    DD  heromodBMOD - _story3c_module
     DW  0ffe6H,0ffd8H
     DD  FORCE_EXIT
     DD  0
 
-;*********************************
-;**      MODULE DATA  STORY 3D
-;*********************************
-    ALIGN 4
-    include attract\story\story3\centaurs.mod
-
     ALIGN 4
     PUBLIC _story3d_module
-
 _story3d_module:
     DW  NULL_IRQSKYE        ; autoerase color
     DW  0               ; initial world y
@@ -125,12 +87,15 @@ _story3d_module:
     DD  scroll_no       ; scroll table
     DD  dlists_buyin
     DD  bakmods
-    DD  centmodBMOD
+    DD  centmodBMOD - _story3d_module
     DW  0ffe6H,0ffd8H
     DD  FORCE_EXIT
     DD  0
 
+_PAL:
+    include MKSTRY3.PAL
 
+_IMG:
+    include MKSTRY3.IMG
 
-    _DATA ENDS
-    end
+END_BKGD

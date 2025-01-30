@@ -13,6 +13,12 @@ call :conv attract\vs VS MKVERSE
 call :conv attract\hscore ATTRACT MKHSCORE
 call :conv attract\coin ATTRACT MKCOIN
 
+call :conv attract\story ATTRACT MKKNSTRY
+call :conv attract\story ATTRACT MKLKSTRY
+call :conv attract\story ATTRACT MKSTRY2
+call :conv attract\story ATTRACT MKSTRY3
+call :conv attract\story ATTRACT MKSZSTRY
+
 :: input_dir output_dir filename
 call :conv bkgd\bell BKGDS BKGDBELL
 call :conv bkgd\temple BKGDS BKGDTEMP

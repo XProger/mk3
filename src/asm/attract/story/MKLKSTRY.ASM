@@ -6,41 +6,23 @@
 ;
 ; (C) Williams Entertainment
 ;
-; Mortal Kombat III Story Kano Module
+; Mortal Kombat III Story Liu Kang Module
 ;******************************************************************************/
 
-     
+    include overlay.i
 
-;l19: group
-    ;section .bkgddata_l19
-
-    include mkchar.i
-    include mkbkgd.i
-
-	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
+BEGIN_BKGD
 
 ;*********************************
-;**         PALETTES
+;**      MODULE DATA            **
 ;*********************************
     ALIGN 4
-    include palsrc\strykpal.mas
-
-;*********************************
-;**         ANIMATIONS          **
-;*********************************
-    ALIGN 4
-
-;*********************************
-;**      MODULE DATA  STORY Kano
-;*********************************
-    ALIGN 4
-    include attract\story\kanostor\escape.mod
+    include MKLKSTRY.MOD
 
     ALIGN 4
-    PUBLIC _storykn_module
-
-_storykn_module:
-    DW  NULL_IRQSKYE        ; autoerase color
+    PUBLIC _storylk_module
+_storylk_module:
+    DW  NULL_IRQSKYE    ; autoerase color
     DW  0               ; initial world y
     DW  0               ; ground y
     DW  0               ; initial worldx
@@ -50,12 +32,15 @@ _storykn_module:
     DD  scroll_no       ; scroll table
     DD  dlists_buyin
     DD  bakmods
-    DD  escapemodBMOD
+    DD  lotusmodBMOD - _storylk_module
     DW  0ffe6H,0ffd8H
     DD  FORCE_EXIT
     DD  0
 
+_PAL:
+    include MKLKSTRY.PAL
 
+_IMG:
+    include MKLKSTRY.IMG
 
-    _DATA ENDS
-    end
+END_BKGD
