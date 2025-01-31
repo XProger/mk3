@@ -481,6 +481,22 @@ extern void *dlists_end2[];
 #define enemy10                 (*(OIMGTBL*)&player_heap[0x0000014C])
 #define star                    (*(OIMGTBL*)&player_heap[0x0000015C])
 
+// mkdteam
+#define team_anims              player_heap[0x00000000]
+#define a_DAVE                  (*(OIMGTBL*)&player_heap[0x00000000])
+#define a_GREG                  (*(OIMGTBL*)&player_heap[0x00000010])
+#define a_GUIDO                 (*(OIMGTBL*)&player_heap[0x00000020])
+#define a_MARK                  (*(OIMGTBL*)&player_heap[0x00000030])
+#define a_ROB                   (*(OIMGTBL*)&player_heap[0x00000040])
+#define a_SCOTT                 (*(OIMGTBL*)&player_heap[0x00000050])
+#define T_DFORDEN               (*(OIMGTBL*)&player_heap[0x00000060])
+#define T_MICHIC                (*(OIMGTBL*)&player_heap[0x00000070])
+#define T_JOHNV                 (*(OIMGTBL*)&player_heap[0x00000080])
+#define T_BERAN                 (*(OIMGTBL*)&player_heap[0x00000090])
+#define T_ED                    (*(OIMGTBL*)&player_heap[0x000000A0])
+#define T_GOSKIE                (*(OIMGTBL*)&player_heap[0x000000B0])
+#define T_TOBIAS                (*(OIMGTBL*)&player_heap[0x000000C0])
+
 // mkoption
 #define options_module          player_heap[0x00000090]
 #define optcoin_module          player_heap[0x00000224]

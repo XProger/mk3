@@ -4,6 +4,8 @@ set ML_EXE="C:\MASM615\ML.EXE"
 set OBJCOPY_EXE="C:\msys64\mingw64\bin\objcopy.exe"
 set DUMPBIN_EXE="C:\Program Files (x86)\Microsoft Visual Studio\VC98\Bin\DUMPBIN.EXE"
 
+:: input_dir output_dir filename
+
 call :conv attract\title ATTRACT MKTITLE
 call :conv attract\option ATTRACT MKOPTION
 call :conv attract\psel ATTRACT MKPSEL
@@ -14,6 +16,7 @@ call :conv attract\hscore ATTRACT MKHSCORE
 call :conv attract\coin ATTRACT MKCOIN
 call :conv attract\gradient ATTRACT MKGRAD
 call :conv attract\arcade BKGDS BKGDMARK
+call :conv attract\chicteam ATTRACT MKDTEAM
 
 call :conv attract\story ATTRACT MKKNSTRY
 call :conv attract\story ATTRACT MKLKSTRY
@@ -21,7 +24,6 @@ call :conv attract\story ATTRACT MKSTRY2
 call :conv attract\story ATTRACT MKSTRY3
 call :conv attract\story ATTRACT MKSZSTRY
 
-:: input_dir output_dir filename
 call :conv bkgd\bell BKGDS BKGDBELL
 call :conv bkgd\temple BKGDS BKGDTEMP
 call :conv bkgd\grave BKGDS BKGDGRAV

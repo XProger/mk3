@@ -644,7 +644,12 @@ char *level_overlay_table[]=
 int level_overlay_load(uint16 level)
 {
     if (level >= ArrayCount(level_overlay_table))
+    {
+        ASSERT(0);
         return(-1);
+    }
+
+    load_level = level;
 
     if (level_overlay_table[level] == (char *)NO_FILE)
         return(0);

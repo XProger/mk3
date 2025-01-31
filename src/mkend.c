@@ -1533,21 +1533,6 @@ extern char txt_tonyg[];
 extern char txt_dave[];
 extern char txt_johnv[];
 
-extern OIMGTBL a_DAVE;
-extern OIMGTBL a_GREG;
-extern OIMGTBL a_GUIDO;
-extern OIMGTBL a_MARK;
-extern OIMGTBL a_ROB;
-extern OIMGTBL a_SCOTT;
-
-extern OIMGTBL T_DFORDEN;
-extern OIMGTBL T_MICHIC;
-extern OIMGTBL T_JOHNV;
-extern OIMGTBL T_BERAN;
-extern OIMGTBL T_ED;
-extern OIMGTBL T_GOSKIE;
-extern OIMGTBL T_TOBIAS;
-extern void *FACES_anims[];
 char txt_mk3_dteam[]="MK3 SONY DEVELOPMENT TEAM";
 char txt_mk_design[]="MORTAL KOMBAT 3 DESIGN TEAM";
 uint16 team_fade_in[]={0,0,8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128,0xffff};
@@ -1668,8 +1653,8 @@ void mk3_design_team(DTEAM *dptr)
 		/* draw face */
 		while ( dptr->x1!=-1 )
 		{
-			gso_dmawnz_ns(oa0,(ADDRESS)dptr->t1,FACES_anims,0);
-			alloc_cache((OIMGTBL *)dptr->t1,&FACES_anims,oa0);
+			gso_dmawnz_ns(oa0,(ADDRESS)dptr->t1,&team_anims,0);
+			alloc_cache((OIMGTBL *)dptr->t1,&team_anims,oa0);
 			animate(SINGLE_ANI,(OIMGTBL*)dptr->t1,oa0->oflags);
 			oa0->ozval=current_proc->a10;
 			current_proc->a10--;
@@ -1680,7 +1665,7 @@ void mk3_design_team(DTEAM *dptr)
 			ptemp=CREATE(PID_FADE,fadeproc);
 			pal=dptr->t1;
             pal = (uint16*)COMPUTE_ADDR(pal, sizeof(OIMGTBL));
-			pal=(uint16 *)GET_LONG(pal);
+			pal=(uint16 *)COMPUTE_ADDR(&team_anims, GET_LONG(pal));
 			ptemp->a11=(ADDRESS)team_fade_in;
 			ptemp->pa9=(void*)findpal(pal);
 			ptemp->pa8=(OBJECT*)pal;              // palette local
