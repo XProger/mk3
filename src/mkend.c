@@ -41,8 +41,6 @@
 
 #include "mkvs.h"
 
-//extern uint8 mock_heap[];// __attribute__ ((aligned(4)));
-
 void trick_buttons(int,int);
 
 /* local externs */
@@ -62,25 +60,6 @@ extern void *shangend_txt[];
 extern void *lkangend_txt[];
 extern void *smokeend_txt[];
 extern void *godsend_txt[];
-
-static void *end_texture_addr[]=
-{
-	"end\\kanoend.bin",    // kanoend_txt,
-	"end\\sonyaend.bin",   // sonyaend_txt,
-	"end\\jaxend.bin", 	  // jaxend_txt,
-	"end\\indyend.bin",	  // indianend_txt,
-	"end\\subend.bin",     // subzeroend_txt,
-	"end\\swatend.bin",    // swatend_txt,
-	"end\\liaend.bin",     // liaend_txt,
-	"end\\robo1end.bin",   // robo1end_txt,
-	"end\\robo2end.bin",   // robo2end_txt,
-	"end\\laoend.bin",     // laoend_txt,
-	"end\\tuskend.bin",    // tuskend_txt,
-	"end\\shevaend.bin",   // sheevaend_txt,
-	"end\\shangend.bin",   // shangend_txt,
-	"end\\lkangend.bin",   // lkangend_txt,
-	"end\\smokeend.bin",   // smokeend_txt
-};
 
 /******************************************************************************
  Function: void show_page_o_the_godz(void)
@@ -103,10 +82,6 @@ void show_page_o_the_godz(void)
 
 	load_bkgd=BKGD_END_GODS;								// load gods screen
 	init_background_module(table_o_mods[load_bkgd]);
-
-//  vram_texture_load(bkgd_base_x,BACK_TEXTURE_BASE_Y,(ADDRESS *)godsend_txt);
-	// place textures in memory
-	LoadBinToVram("end\\godsend.bin",bkgd_base_x,BACK_TEXTURE_BASE_Y);
 
 	multi_plane();
 
@@ -136,11 +111,6 @@ void show_ending_story(uint16 pa0)
 	load_bkgd=pa0+BKGD_END_KANO;								// load correct BIO
 	init_background_module(table_o_mods[load_bkgd]);
 //	play_generic_tune(TRK_SOUL);								// start tune from prev screen
-
-	//vram_texture_load(bkgd_base_x,BACK_TEXTURE_BASE_Y,end_texture_addr[pa0]);
-
-	// load and place textures in memory
-	LoadBinToVram(end_texture_addr[pa0],bkgd_base_x,BACK_TEXTURE_BASE_Y);
 
 	/* display first part of story */
 	dlists=dlists_end1;

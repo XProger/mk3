@@ -6,6 +6,7 @@ mkdir %BIN_PATH% 2>NUL
 mkdir %BIN_PATH%\ATTRACT 2>NUL
 mkdir %BIN_PATH%\BIOS 2>NUL
 mkdir %BIN_PATH%\BKGDS 2>NUL
+mkdir %BIN_PATH%\ENDINGS 2>NUL
 mkdir %BIN_PATH%\FXDATA 2>NUL
 mkdir %BIN_PATH%\INDIAN 2>NUL
 mkdir %BIN_PATH%\JAX 2>NUL
@@ -31,3 +32,4 @@ call compile_chars
 call compile_bkgd
 call compile_vs
 call compile_bio
+call compile_end

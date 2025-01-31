@@ -137,8 +137,7 @@ typedef FILE* File_IO_Struct;
  *	RAM
  */
 
-__EXTERN__ uint8 load_level;				// current level in load_addr area
-__EXTERN__ uint8 load_pal;				// current img palette overlay loaded (0-NTSC, 1-RGB)
+__EXTERN__ uint32 load_level;				// current level in load_addr area
 
 __EXTERN__ void *finish_heap_ptr;		// ptr for finishing heap info
 __EXTERN__ void *player_heap_ptr;		// remember what my heap ptr was before fatality

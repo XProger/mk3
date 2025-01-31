@@ -715,22 +715,22 @@ extern void *dlists_end2[];
 
 #define SSTORM01                GET_ITEM(skend_perm_list, skend_perm_list, 8)
 
-// TODO convert modules
-extern	sint32 kanoend_module[];
-extern	sint32 sonyaend_module[];
-extern	sint32 jaxend_module[];
-extern	sint32 indianend_module[];
-extern	sint32 subzeroend_module[];
-extern	sint32 swatend_module[];
-extern	sint32 liaend_module[];
-extern	sint32 robo1end_module[];
-extern	sint32 robo2end_module[];
-extern	sint32 laoend_module[];
-extern	sint32 tuskend_module[];
-extern	sint32 sheevaend_module[];
-extern	sint32 shangend_module[];
-extern	sint32 lkangend_module[];
-extern	sint32 smokeend_module[];
-extern	sint32 godsend_module[];
+// mkenddt
+#define kanoend_module          player_heap[0x00000000]
+#define sonyaend_module         player_heap[0x00000000]
+#define jaxend_module           player_heap[0x00000000]
+#define indianend_module        player_heap[0x00000000]
+#define subzeroend_module       player_heap[0x00000000]
+#define swatend_module          player_heap[0x00000000]
+#define liaend_module           player_heap[0x00000000]
+#define robo1end_module         player_heap[0x00000000]
+#define robo2end_module         player_heap[0x00000000]
+#define laoend_module           player_heap[0x00000000]
+#define tuskend_module          player_heap[0x00000000]
+#define sheevaend_module        player_heap[0x00000000]
+#define shangend_module         player_heap[0x00000000]
+#define lkangend_module         player_heap[0x00000000]
+#define smokeend_module         player_heap[0x00000000]
+#define godsend_module          player_heap[0x00000000]
 
 #endif /* __mk_bkgd_h__ */
