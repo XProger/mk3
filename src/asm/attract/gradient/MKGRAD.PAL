@@ -1,99 +1,43 @@
-;******************************************************************************
-;
-; By: David Schwartz
-;
-; Date: Jan 1995
-;
-; (C) Williams Entertainment
-;
-; Mortal Kombat III Gradient Modules
-;******************************************************************************/
-
-    include mkchar.i
-    include mkbkgd.i
-
-;*********************************
-;**         PALETTES
-;*********************************
-;    ALIGN 4
-    ;include palsrc\gradient.mas
-    EXTRN _gradientb_CLT:DWORD
-    EXTRN _gradientr_CLT:DWORD
-    EXTRN _gradientg_CLT:DWORD
-
-	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
-
-;*********************************
-;**         ANIMATIONS          **
-;*********************************
-
-;*********************************
-;**      MODULE DATA            **
-;*********************************
     ALIGN 4
-    include attract\gradient\gradient.mod
+_gradientb_CLT:
+    DD blupiece - _gradientb_CLT
+    DD blupiece - _gradientb_CLT
+    DD blupiece - _gradientb_CLT
+
+_gradientg_CLT:
+    DD grnpiece - _gradientg_CLT
+    DD grnpiece - _gradientg_CLT
+    DD grnpiece - _gradientg_CLT
+
+_gradientr_CLT:
+    DD redpiece - _gradientr_CLT
+    DD redpiece - _gradientr_CLT
+    DD redpiece - _gradientr_CLT
+
 
     ALIGN 4
-    PUBLIC _redgrad_module
-_redgrad_module:
-    DW  NULL_IRQSKYE        ; autoerase color
-    DW  0               ; initial world y
-    DW  0               ; ground y
-    DW  0               ; initial worldx
-    DW  0               ; scroll left limit
-    DW  0               ; scroll right limit
-    DD  calla_return
-    DD  scroll_no       ; scroll table
-    DD  dlists_buyin
-    DD  bakmods
-    DD  redmodBMOD
-    DW  0fff2H,0fff8H
-    DD  FORCE_EXIT
-    DD  0
+blupiece:
+    DD 30
+    DW 00000h, 00400h, 00800h, 01000h, 01000h, 01400h, 01800h, 02000h, 02000h, 02400h
+    DW 02800h, 03000h, 03400h, 03400h, 03800h, 04000h, 04400h, 04400h, 04800h, 05000h
+    DW 05400h, 05800h, 05800h, 06000h, 06400h, 06800h, 06800h, 07000h, 07400h, 08000h
 
     ALIGN 4
-    PUBLIC _greengrad_module
-_greengrad_module:
-    DW  NULL_IRQSKYE        ; autoerase color
-    DW  0               ; initial world y
-    DW  0               ; ground y
-    DW  0               ; initial worldx
-    DW  0               ; scroll left limit
-    DW  0               ; scroll right limit
-    DD  calla_return
-    DD  scroll_no       ; scroll table
-    DD  dlists_buyin
-    DD  bakmods
-    DD  greenmodBMOD
-    DW  0fff2H,0fff8H
-    DD  FORCE_EXIT
-    DD  0
+grnpiece:
+    DD 30
+    DW 00000h, 00020h, 00040h, 00080h, 00080h, 000A0h, 000C0h, 00100h, 00100h, 00120h
+    DW 00140h, 00180h, 001A0h, 001A0h, 001C0h, 00200h, 00220h, 00220h, 00240h, 00280h
+    DW 002A0h, 002C0h, 002C0h, 00300h, 00320h, 00340h, 00340h, 00380h, 003A0h, 08000h
 
     ALIGN 4
-    PUBLIC _bluegrad_module
-_bluegrad_module:
-    DW  NULL_IRQSKYE        ; autoerase color
-    DW  0               ; initial world y
-    DW  0               ; ground y
-    DW  0               ; initial worldx
-    DW  0               ; scroll left limit
-    DW  0               ; scroll right limit
-    DD  calla_return
-    DD  scroll_no       ; scroll table
-    DD  dlists_buyin
-    DD  bakmods
-    DD  blumodBMOD
-    DW  0fff2H,0fff8H
-    DD  FORCE_EXIT
-    DD  0
+redpiece:
+    DD 30
+    DW 00000h, 00001h, 00002h, 00004h, 00004h, 00005h, 00006h, 00008h, 00008h, 00009h
+    DW 0000Ah, 0000Ch, 0000Dh, 0000Dh, 0000Eh, 00010h, 00011h, 00011h, 00012h, 00014h
+    DW 00015h, 00016h, 00016h, 00018h, 00019h, 0001Ah, 0001Ah, 0001Ch, 0001Dh, 08000h
+
 
     ALIGN 4
-    PUBLIC _gradient_txt
-_gradient_txt:
-    include attract\gradient\gradient.TPG
-
-; smoke symbol stuff
-    ;CNOP 0, 4
 EIDRAG_P:
     DD 59
     DW 00000H, 003BFH, 00B7DH, 0033DH, 0171AH, 006FEH, 006FAH, 006BEH, 0061DH, 005FBH
@@ -103,7 +47,7 @@ EIDRAG_P:
     DW 0048CH, 014C9H, 0046BH, 004C7H, 0044AH, 00469H, 00468H, 00447H, 01083H, 00465H
     DW 00025H, 00843H, 00004H, 00441H, 00820H, 00421H, 00002H, 00420H, 08000H
 
-    ;CNOP 0, 4
+    ALIGN 4
 EIGORO_P:
     DD 57
     DW 00000H, 014A5H, 0190AH, 01D0AH, 0212BH, 0210AH, 0250AH, 0292BH, 0412CH, 02D2BH
@@ -113,7 +57,7 @@ EIGORO_P:
     DW 0756EH, 04D4CH, 0798FH, 07DB0H, 04D0AH, 0510AH, 0512BH, 0614CH, 0554CH, 0656DH
     DW 0712BH, 03509H, 03909H, 04109H, 01D2AH, 0150AH, 0192BH
 
-    ;CNOP 0, 4
+    ALIGN 4
 EIKAHN_P:
     DD 60
     DW 00000H, 08000H, 01492H, 01071H, 01894H, 01471H, 01068H, 01065H, 04630H, 07FFEH
@@ -123,7 +67,7 @@ EIKAHN_P:
     DW 00C63H, 01084H, 014A5H, 018C6H, 01CE7H, 02108H, 0294AH, 02D6BH, 035ADH, 039CEH
     DW 03DEFH, 04A52H, 04E73H, 05294H, 05AD6H, 06B5AH, 06F7BH, 0739CH, 07BDEH, 07FFFH
 
-    ;CNOP 0, 4
+    ALIGN 4
 EILIGHT_P:
     DD 64
     DW 00000H, 01067H, 01487H, 01467H, 01887H, 01C87H, 01C86H, 02086H, 0314BH, 02486H
@@ -134,7 +78,7 @@ EILIGHT_P:
     DW 06CC3H, 05CE4H, 04DACH, 045ACH, 02652H, 02A73H, 01AF8H, 003BFH, 0077DH, 00B7DH
     DW 02695H, 00A54H, 01D8EH, 00C67H
 
-    ;CNOP 0, 4
+    ALIGN 4
 EIMK_P:
     DD 64
     DW 00000H, 016FFH, 01A9FH, 016BEH, 012BEH, 052B7H, 0169DH, 04E96H, 0125DH, 0125BH
@@ -145,7 +89,7 @@ EIMK_P:
     DW 00CCAH, 00C89H, 018C5H, 00CA8H, 00869H, 018A3H, 014A4H, 00867H, 00C85H, 00846H
     DW 00824H, 00C42H, 00821H, 08000H
 
-    ;CNOP 0, 4
+    ALIGN 4
 EIQ_P:
     DD 63
     DW 00000H, 08000H, 05A96H, 04DAFH, 0312AH, 041AEH, 045CFH, 05653H, 04CEAH, 0494CH
@@ -156,7 +100,7 @@ EIQ_P:
     DW 022F8H, 03719H, 03F5BH, 011CFH, 02A95H, 032D7H, 03EB6H, 03611H, 04AB6H, 03E75H
     DW 04633H, 04A54H, 05AD7H
 
-    ;CNOP 0, 4
+    ALIGN 4
 EIRAID_P:
     DD 64
     DW 00000H, 08000H, 00822H, 0292AH, 03DCFH, 01CA6H, 045CFH, 0352AH, 06295H, 066B6H
@@ -167,7 +111,7 @@ EIRAID_P:
     DW 0367AH, 03637H, 01D2CH, 031F3H, 01950H, 029F7H, 025B4H, 0214EH, 031D2H, 00C87H
     DW 02595H, 00001H, 0294DH, 07FFFH
 
-    ;CNOP 0, 4
+    ALIGN 4
 EISKULL_P:
     DD 57
     DW 00000H, 08000H, 00001H, 00022H, 00C42H, 00443H, 00843H, 00C64H, 014A4H, 010A7H
@@ -177,7 +121,7 @@ EISKULL_P:
     DW 04E98H, 052B8H, 052D9H, 056FAH, 05F1AH, 0633AH, 03E9BH, 056FBH, 05F3BH, 06B5BH
     DW 05B1CH, 0635DH, 06F9DH, 06F9EH, 073DFH, 07BDFH, 07FFFH
 
-    ;CNOP 0, 4
+    ALIGN 4
 EITHREE_P:
     DD 59
     DW 00000H, 08000H, 00400H, 00820H, 00C60H, 00C62H, 01CE6H, 010A4H, 016DFH, 01A9CH
@@ -187,7 +131,7 @@ EITHREE_P:
     DW 052B9H, 01D35H, 0044BH, 01D3AH, 00CBBH, 00C90H, 014D8H, 00037H, 0045BH, 00878H
     DW 018FFH, 00C76H, 0084DH, 01089H, 0210BH, 039D3H, 05298H, 04211H, 02D6BH
 
-    ;CNOP 0, 4
+    ALIGN 4
 EIYIN_P:
     DD 62
     DW 00000H, 003BFH, 0039FH, 0035FH, 0031FH, 0031EH, 002DFH, 002FCH, 0029FH, 0027FH
@@ -197,89 +141,3 @@ EIYIN_P:
     DW 00114H, 00191H, 00152H, 00151H, 000B4H, 000F1H, 00093H, 000B1H, 0012EH, 0008FH
     DW 000CDH, 000EBH, 0006DH, 000AAH, 0004CH, 0004BH, 00066H, 00027H, 00004H, 00003H
     DW 00002H, 08000H
-
-    ALIGN 4
-    PUBLIC _ultimate_anims
-_ultimate_anims:
-    PUBLIC _smoke_symbol_table
-_smoke_symbol_table:
-    DD I_DRAGON - _ultimate_anims
-    DD I_MK - _ultimate_anims
-    DD I_YINYANG - _ultimate_anims
-    DD I_THREE - _ultimate_anims
-    DD I_QUESTION - _ultimate_anims
-    DD I_LIGHTNING - _ultimate_anims
-    DD I_GORO - _ultimate_anims
-    DD I_RAIDEN - _ultimate_anims
-    DD I_SHOKAHN - _ultimate_anims
-    DD I_SKULL - _ultimate_anims
-    DD 0
-
-I_DRAGON:
-    DD I_DRAGON_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EIDRAG_P
-I_MK:
-    DD I_MK_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EIMK_P
-I_YINYANG:
-    DD I_YINYANG_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EIYIN_P
-I_THREE:
-    DD I_THREE_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EITHREE_P
-I_QUESTION:
-    DD I_QUESTION_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EIQ_P
-I_LIGHTNING:
-    DD I_LIGHTNING_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EILIGHT_P
-I_GORO:
-    DD I_GORO_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EIGORO_P
-I_RAIDEN:
-    DD I_RAIDEN_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EIRAID_P
-I_SHOKAHN:
-    DD I_SHOKAHN_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EIKAHN_P
-I_SKULL:
-    DD I_SKULL_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EISKULL_P
-
-    ALIGN 4
-    include attract\end\mksymbol.psi
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    _DATA ENDS
-    end

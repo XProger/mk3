@@ -16,6 +16,7 @@
 /*
  *	DEFINITIONS
  */
+// TODO can we reduce it?
 #define NUM_PROCESS	94			/* total # of process in the system */
 
 /* p_comp_flag sync values */

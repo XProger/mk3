@@ -69,6 +69,7 @@ typedef unsigned int uint32;
 #define SYSTEM_ZERO_CLR 0x0001                          /* zero set bit off */
 #define SYSTEM_ZERO_MASK        (SYSTEM_ZERO_SET+SYSTEM_ZERO_CLR)       /* create mask for zero bits */
 
+// TODO use 256 words stack size
 #ifdef _DEBUG
 #define STKSIZE (4096)                                                   /* process stack size */
 #else
@@ -325,13 +326,13 @@ __EXTERN__ uint16 game_map_tbl[MAP_TBL_ENTRIES];			// table for non fight modes
 /* image decomp buffer area */
 //WIN95: FIX_REMOVED_EXECESS_HEAPS 
 //#define DECOMP_BUFFER_SIZE	(1024*50)			/* # of bytes in image decomp buffer */
+// TODO use hw RLE compression
 #define DECOMP_BUFFER_SIZE	(1024*80)			/* # of bytes in image decomp buffer */
 __EXTERN__ uint32 image_dcomp_buffer[DECOMP_BUFFER_SIZE/4];  // holds both image decomp buffers // TODO remove decomp
 __EXTERN__ uint32 *idcomp_ptr;							   // decomp buffer ptr to next free area
 __EXTERN__ uint32 *idcomp_base;
 
-extern uint8 player_heap[PLAYER_HEAP_SIZE]; // __attribute__ ((aligned(4)));
-extern char *pheap_loadaddr;
+__EXTERN__ uint8 player_heap[PLAYER_HEAP_SIZE]; // __attribute__ ((aligned(4)));
 
 __EXTERN__ uint8 *p1_heap;
 __EXTERN__ uint8 *p2_heap;
@@ -344,8 +345,8 @@ typedef struct {
 
 __EXTERN__ OVL_HEADER *ovl_last;
 __EXTERN__ OVL_HEADER ovl;
-__EXTERN__ void *ovl_last_start;
-__EXTERN__ void *ovl_start;
+__EXTERN__ uint8 *ovl_last_start;
+__EXTERN__ uint8 *ovl_start;
 
 int CallOnBigStack(void *func,...);  // up to 4 arguments handled
 

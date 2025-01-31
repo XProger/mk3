@@ -84,26 +84,6 @@ sint32 safe32mult(sint32 pa0,sint32 pa1);
 void make_stars(void);
 OBJECT *makestar(void);
 
-/* local externs */
-extern void *hidden_anims[];
-extern OIMGTBL ship1;
-extern OIMGTBL ship2;
-extern OIMGTBL ship3;
-extern OIMGTBL ship4;
-extern OIMGTBL enemy1;
-extern OIMGTBL enemy3;
-extern OIMGTBL enemy5;
-extern OIMGTBL enemy9;
-extern OIMGTBL expld1;
-extern OIMGTBL expld2;
-extern OIMGTBL expld3;
-extern OIMGTBL expld4;
-extern OIMGTBL expld5;
-extern OIMGTBL expld6;
-extern OIMGTBL expld7;
-extern OIMGTBL expld8;
-extern OIMGTBL star;
-
 uint16 missile_count;
 /******************************************************************************
  Function: void hidden_game(void)
@@ -149,7 +129,7 @@ void hidden_game(void)
 
 	murder_myoinit_score();
 	dlists=dlists_bogus;
-	CREATE(PID_PONG_SPEED,make_stars);
+	//CREATE(PID_PONG_SPEED,make_stars); // TODO fix yzsort
 	count_left=44;
 	irqskye=0;
 	p1_button=p2_button=0;
@@ -271,7 +251,7 @@ void create_player_2_ship(void)
 {
 	OBJECT *obj;
 
-	gso_dmawnz(obj,(ADDRESS)&ship3,hidden_anims,0);
+	gso_dmawnz(obj,(ADDRESS)&ship3,&hidden_anims,0);
 	alloc_cache(&ship3,&hidden_anims,obj);
 	set_xy_coordinates(obj,SCX(0x140),SCY(0xe0));
 	player_2_ship=obj;
@@ -283,7 +263,7 @@ void create_player_1_ship(void)
 {
 	OBJECT *obj;
 
-	gso_dmawnz(obj,(ADDRESS)&ship1,hidden_anims,0);
+	gso_dmawnz(obj,(ADDRESS)&ship1,&hidden_anims,0);
 	alloc_cache(&ship1,&hidden_anims,obj);
 	set_xy_coordinates(obj,SCX(0x50),SCY(0xe0));
 	player_1_ship=obj;
@@ -954,7 +934,7 @@ void create_baiters(void)
 		if (pa10->b_ypos<0)
 			return;
 
-		gso_dmawnz_ns(obj,(ADDRESS)pa10->b_frame,hidden_anims,0);
+		gso_dmawnz_ns(obj,(ADDRESS)pa10->b_frame,&hidden_anims,0);
 		alloc_cache(pa10->b_frame,&hidden_anims,obj);
 
 		obj->ochar=(uint16)pa10->b_xpos;
@@ -1121,7 +1101,7 @@ void ce4b(void)
 	OBJECT *obj;
 	XYTYPE temp;
 
-	gso_dmawnz(obj,(ADDRESS)&expld1,hidden_anims,0);
+	gso_dmawnz(obj,(ADDRESS)&expld1,&hidden_anims,0);
 	alloc_cache(&expld1,&hidden_anims,obj);
 	temp.yx=(uint32)current_proc->pa9;
 	set_xy_coordinates(obj,temp.u.xpos+2,temp.u.ypos+5);
@@ -1162,7 +1142,7 @@ void ce4s(void)
 	OBJECT *obj;
 	XYTYPE temp;
 
-	gso_dmawnz(obj,(ADDRESS)&expld6,hidden_anims,0);
+	gso_dmawnz(obj,(ADDRESS)&expld6,&hidden_anims,0);
 	alloc_cache(&expld1,&hidden_anims,obj);
 	temp.yx=(uint32)current_proc->pa9;
 	set_xy_coordinates(obj,temp.u.xpos,temp.u.ypos);
@@ -1243,7 +1223,7 @@ OBJECT *makestar(void)
 {
 	OBJECT *obj;
 
-	gso_dmawnz(obj,(ADDRESS)&star,hidden_anims,0);
+	gso_dmawnz(obj,(ADDRESS)&star,&hidden_anims,0);
 	alloc_cache(&star,&hidden_anims,obj);
 	obj->ozval=-100;
 	obj->oxpos.u.intpos=randu(SCX(400))-1;

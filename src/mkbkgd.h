@@ -449,6 +449,38 @@ extern void *dlists_end2[];
 #define subbio_module           player_heap[0x00000000]
 #define tuskbio_module          player_heap[0x00000000]
 
+// mkgrad
+#define redgrad_module          player_heap[0x00000084]
+#define greengrad_module        player_heap[0x000000B0]
+#define bluegrad_module         player_heap[0x000000DC]
+#define ultimate_anims          player_heap[0x00000108]
+
+// mkmarkdt
+#define hidden_anims            player_heap[0x00000000]
+#define expld1                  (*(OIMGTBL*)&player_heap[0x00000000])
+#define expld2                  (*(OIMGTBL*)&player_heap[0x00000010])
+#define expld3                  (*(OIMGTBL*)&player_heap[0x00000020])
+#define expld4                  (*(OIMGTBL*)&player_heap[0x00000030])
+#define expld5                  (*(OIMGTBL*)&player_heap[0x00000040])
+#define expld6                  (*(OIMGTBL*)&player_heap[0x00000050])
+#define expld7                  (*(OIMGTBL*)&player_heap[0x00000060])
+#define expld8                  (*(OIMGTBL*)&player_heap[0x00000070])
+#define ship1                   (*(OIMGTBL*)&player_heap[0x0000007C])
+#define ship2                   (*(OIMGTBL*)&player_heap[0x0000008C])
+#define ship3                   (*(OIMGTBL*)&player_heap[0x0000009C])
+#define ship4                   (*(OIMGTBL*)&player_heap[0x000000AC])
+#define enemy1                  (*(OIMGTBL*)&player_heap[0x000000BC])
+#define enemy2                  (*(OIMGTBL*)&player_heap[0x000000CC])
+#define enemy3                  (*(OIMGTBL*)&player_heap[0x000000DC])
+#define enemy4                  (*(OIMGTBL*)&player_heap[0x000000EC])
+#define enemy5                  (*(OIMGTBL*)&player_heap[0x000000FC])
+#define enemy6                  (*(OIMGTBL*)&player_heap[0x0000010C])
+#define enemy7                  (*(OIMGTBL*)&player_heap[0x0000011C])
+#define enemy8                  (*(OIMGTBL*)&player_heap[0x0000012C])
+#define enemy9                  (*(OIMGTBL*)&player_heap[0x0000013C])
+#define enemy10                 (*(OIMGTBL*)&player_heap[0x0000014C])
+#define star                    (*(OIMGTBL*)&player_heap[0x0000015C])
+
 // mkoption
 #define options_module          player_heap[0x00000090]
 #define optcoin_module          player_heap[0x00000224]
@@ -684,8 +716,5 @@ extern	sint32 shangend_module[];
 extern	sint32 lkangend_module[];
 extern	sint32 smokeend_module[];
 extern	sint32 godsend_module[];
-extern	sint32 redgrad_module[];
-extern	sint32 greengrad_module[];
-extern	sint32 bluegrad_module[];
 
 #endif /* __mk_bkgd_h__ */

@@ -12,7 +12,6 @@
 	_DATA SEGMENT PARA PUBLIC USE32 'DATA'
 
     include palsrc\imgpal.rgb
-    include palsrc\mkbkpal.rgb
 
 	_DATA ENDS
 	end

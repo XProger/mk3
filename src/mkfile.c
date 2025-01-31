@@ -546,15 +546,15 @@ uint8 *special_fx_load(uint16 fxtype)
 
  Description:   load specified overlay to correct area
 ******************************************************************************/
-OVL goverlay_table[]=
+const char* goverlay_table[]=
 {
-	{&pheap_loadaddr,"ATTRACT\\MKSELVIC.OVL"},                      // ovl 0 - select screen character stances & victories
-	{&pheap_loadaddr,"BKGDS\\BKGDMARK.OVL"}                         // ovl 1 - 'space invaders'
+	"ATTRACT\\MKSELVIC.OVL",                      // ovl 0 - select screen character stances & victories
+	"BKGDS\\BKGDMARK.OVL"                         // ovl 1 - 'space invaders'
 };
 
 int generic_overlay_load(uint16 overnum)
 {
-    CallOnBigStack((void*)app_fread, goverlay_table[overnum].ovl_file, ASYNC_LOAD, player_heap + ovl.size); // TODO overwrite img and pal sections
+    CallOnBigStack((void*)app_fread, goverlay_table[overnum], ASYNC_LOAD, player_heap + ovl.size); // TODO overwrite img and pal sections
     memcpy(&ovl, ovl_last, sizeof(OVL_HEADER));
     ovl_start = ovl_last_start;
     return(0);

@@ -172,8 +172,7 @@ void show_ending_story(uint16 pa0)
 ******************************************************************************/
 char txt_arcade1[]="ULTIMATE MK3 ARCADE KODE";
 char txt_end_gameover[]="GAME OVER";
-extern void *ultimate_anims[];
-extern void *smoke_symbol_table[];
+
 uint32 arcade_codes[]=
 {
 	0x227227,						// top of table most frequennt codes
@@ -229,8 +228,8 @@ void arcade_page(void)
 	{
 		sindex=(showcode>>((5-i)*4)) & 0xf;			// -2 factor to simulate mult by 4
 
-		current_proc->a1=(ADDRESS)COMPUTE_ADDR(ultimate_anims,smoke_symbol_table[sindex]);
-		gso_dmawnz(obj,(ADDRESS)current_proc->a1,ultimate_anims,0);
+		current_proc->a1=(ADDRESS)GET_ITEM(ultimate_anims, ultimate_anims, sindex);
+		gso_dmawnz(obj,(ADDRESS)current_proc->a1,&ultimate_anims,0);
 		alloc_cache((OIMGTBL *)current_proc->a1,&ultimate_anims,obj);
 		insert_object(obj,&objlst);
 		obj->oypos.u.intpos=((OBJECT *)current_proc->a10)->oypos.u.intpos+2;
@@ -294,8 +293,7 @@ uint16 the_code[]={1,1,1,1,1,1,0xffff};
 #else
 uint16 the_code[]={0,1,0,6,9,6,0xffff};
 #endif
-extern void *smoke_symbol_table[];
-extern void *ultimate_anims[];
+
 void smoke_page(void)
 {
 	OBJECT *obj;
@@ -340,8 +338,8 @@ void smoke_page(void)
 	/* smoke 3 */
 	do
 	{
-		current_proc->a1=(ADDRESS)COMPUTE_ADDR(ultimate_anims,smoke_symbol_table[0]);
-		gso_dmawnz(obj,(ADDRESS)current_proc->a1,ultimate_anims,0);
+		current_proc->a1=(ADDRESS)GET_ITEM(ultimate_anims, ultimate_anims, 0);
+		gso_dmawnz(obj,(ADDRESS)current_proc->a1,&ultimate_anims,0);
 		alloc_cache((OIMGTBL *)current_proc->a1,&ultimate_anims,obj);
 		insert_object(obj,&objlst);
 		obj->oypos.u.intpos=((OBJECT *)current_proc->a10)->oypos.u.intpos+2;
@@ -611,7 +609,7 @@ void smoke_check_button(OBJECT *obj)
 				break;
 		}
 
-		current_proc->a1=(ADDRESS)COMPUTE_ADDR(ultimate_anims,smoke_symbol_table[offset]);
+		current_proc->a1=(ADDRESS)GET_ITEM(ultimate_anims, ultimate_anims, offset);
 		swpal((void*)*(uint32*)(((OIMGTBL*)current_proc->a1)+1), obj);
 		animate(SINGLE_ANI,(OIMGTBL*)current_proc->a1,obj->oflags);
 	}

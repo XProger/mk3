@@ -479,7 +479,7 @@ void unsonyRLE(uint8 *src, uint8 **dst)
 	uint8 *packdata, *packlen;
 	uint16 *buffer;
 
-    ASSERT(0); // TODO unused?
+    // TODO only by BKGDMARK
 
 /*	static void *table[32] = {&&case2, &&case4, &&case6, &&case8, &&case10, &&case12,
 							  &&case14, &&case16, &&case18, &&case20, &&case22, &&case24,

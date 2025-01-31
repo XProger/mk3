@@ -130,7 +130,6 @@ void mk3_gradient(uint16 pa0)
 {
 	load_bkgd=BKGD_MK3_RGRAD+pa0;								// load correct gradient
 	init_background_module(table_o_mods[load_bkgd]);
-	vram_texture_load(bkgd_base_x,BACK_TEXTURE_BASE_Y,(ADDRESS*)gradient_txt);		// place textures in memory
 	multi_plane();
 	return;
 }

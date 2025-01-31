@@ -15,6 +15,16 @@
 #include "mkmain.h"
 #include "mkani.h"
 
+#ifndef BLOCK_MEMOVERFLOW_CHECK
+int pheap_beginmark = 0xFFFFFFFF;
+#endif
+
+#ifndef BLOCK_MEMOVERFLOW_CHECK
+int pheap_endmark   = 0xFFFFFFFF;
+#endif
+
+int InMainProc = 1;	// kludgy but will make a NULL
+
 /******************************************************************************
  Function: process_initialize()
 
@@ -349,11 +359,6 @@ void validate_process(void)
 	}
 }
 #endif
-
-extern int pheap_beginmark;
-extern int pheap_endmark;
-
-int InMainProc = 1;	// kludgy but will make a NULL
 
 void process_dispatch()
 {

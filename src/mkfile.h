@@ -27,12 +27,6 @@ typedef PsxCd_File File_IO_Struct;
 typedef FILE* File_IO_Struct;
 #endif
 
-typedef struct ovl
-{
-	char **ovl_addr;
-	char *ovl_file;
-} OVL;
-
 /* character data type */
 #define CHAR_BABY   0
 #define CHAR_NORMAL	1

@@ -24,7 +24,6 @@
     <ClCompile Include="..\..\bkgdsoul.c" />
     <ClCompile Include="..\..\bkgdtemp.c" />
     <ClCompile Include="..\..\lcdload.c" />
-    <ClCompile Include="..\..\loadaddr.c" />
     <ClCompile Include="..\..\mkamode.c" />
     <ClCompile Include="..\..\mkani.c" />
     <ClCompile Include="..\..\mkanimal.c" />
@@ -145,8 +144,6 @@
     <MASM Include="..\..\asm\mkenddt.asm" />
     <MASM Include="..\..\asm\mkexplod.asm" />
     <MASM Include="..\..\asm\mkfight.asm" />
-    <MASM Include="..\..\asm\mkgrad.asm" />
-    <MASM Include="..\..\asm\mkmarkdt.asm" />
     <MASM Include="..\..\asm\mknames.asm" />
     <MASM Include="..\..\asm\mkpalrgb.asm" />
     <MASM Include="..\..\asm\mkscombo.asm" />

@@ -12,6 +12,8 @@ call :conv attract\buyin ATTRACT MKBUYDT
 call :conv attract\vs VS MKVERSE
 call :conv attract\hscore ATTRACT MKHSCORE
 call :conv attract\coin ATTRACT MKCOIN
+call :conv attract\gradient ATTRACT MKGRAD
+call :conv attract\arcade BKGDS BKGDMARK
 
 call :conv attract\story ATTRACT MKKNSTRY
 call :conv attract\story ATTRACT MKLKSTRY

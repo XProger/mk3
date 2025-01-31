@@ -2807,6 +2807,10 @@ void hidden_game_load(void)
 	while ( psxcd_seeking_for_play());
 	fadein_jsrp(0x40*6);
 
+    // TODO rework overlay load pipeline
+    ovl.size = 0;
+    // -----
+
 	generic_overlay_load(OVL_SINVADE);
 	hidden_game();
 }
