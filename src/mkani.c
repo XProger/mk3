@@ -453,15 +453,15 @@ uint16 do_next_a9_frame(OBJECT *obj)
 
 			case ANI_ADJUSTX:		// animation script "adjust x" command
 				offset=(sint16)(GET_LONG(current_proc->pa9)++);
-				offset=offset*80/100;
+				offset=SCX(offset);
 				multi_adjust_xy(obj,(sint16)offset,0);
 				break;
 
 			case ANI_ADJUSTXY:	// animation script "adjust xy" command
 				offset=(sint16)GET_WORD(current_proc->pa9)++;
-				offset=offset*80/100;
+				offset=SCX(offset);
 				offset1=(sint16)GET_WORD(current_proc->pa9)++;
-				offset1=offset1*85/100;
+				offset1=SCY(offset1);
 				multi_adjust_xy(obj,offset,offset1);
 				break;
 
@@ -497,13 +497,13 @@ uint16 do_next_a9_frame(OBJECT *obj)
 			case ANI_OFFSET_XY:		// animation script offset xy
 				/* xoffset */
 				offset=(sint16)(GET_WORD(current_proc->pa9)++);
-				offset=offset*80/100;
+				offset=SCX(offset);
 				if (obj->oflags & M_FLIPH)
 					offset=-offset;
 				obj->oxpos.u.intpos=offset+(current_proc->pdata.p_otherguy)->oxpos.u.intpos;
 
 				offset=(sint16)(GET_WORD(current_proc->pa9)++);
-				offset=offset*85/100;
+				offset=SCY(offset);
 				obj->oypos.u.intpos=offset+(current_proc->pdata.p_otherguy)->oypos.u.intpos;
 				break;
 

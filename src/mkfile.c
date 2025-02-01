@@ -162,6 +162,7 @@ uint8 table_o_levels[]=
 ******************************************************************************/
 /* Format:      filename                                // level # */
 
+// TODO remove this path
 char *level_texture_filename[]=
 {
 	(char *)NO_FILE,                // 0, subway & street
@@ -177,8 +178,8 @@ char *level_texture_filename[]=
 	(char *)NO_FILE,                // 10, buyin
 	(char *)NO_FILE,                // 11, bio
 	(char *)NO_FILE,                // 12, load via SELECT
-	"VS\\ARTVERSE.BIN",             // 13, vs
-	"ATTRACT\\ARTCOIN.BIN",         // 14, coin
+	(char *)NO_FILE,                // 13, vs
+	(char *)NO_FILE,                // 14, coin
 	(char *)NO_FILE,                // 15, player select
 	(char *)NO_FILE,                // 16, title screen
 	(char *)NO_FILE,                // 17, kano bio <- BIOS DO NOT HAVE SEPERATE TEXTURE FILES
@@ -196,13 +197,13 @@ char *level_texture_filename[]=
 	(char *)NO_FILE,                // 29, shang bio
 	(char *)NO_FILE,                // 30, lkang bio
 	(char *)NO_FILE,                // 31, dragon options logo background
-	"ATTRACT\\ARTSTRY2.BIN",        // 32, story 2 stuff
-	"ATTRACT\\ARTSTRY3.BIN",        // 33, story 3 stuff
-	"ATTRACT\\ARTSTRYK.BIN",        // 34, kano story
-	"ATTRACT\\ARTSTRYS.BIN",        // 35, subzero story
-	"ATTRACT\\ARTSTRYL.BIN",        // 36, lkang story
+	(char *)NO_FILE,                // 32, story 2 stuff
+	(char *)NO_FILE,                // 33, story 3 stuff
+	(char *)NO_FILE,                // 34, kano story
+	(char *)NO_FILE,                // 35, subzero story
+	(char *)NO_FILE,                // 36, lkang story
 	(char *)NO_FILE,                // 37,
-	"ATTRACT\\OPTTEXT.BIN",         // 38,
+	(char *)NO_FILE,                // 38,
 	"BKGDS\\CONTROLP.BIN",          // 39,
 	"BKGDS\\FONT.BIN",              // 40,
 	"BKGDS\\LOADING.BIN",           // 41,
@@ -225,7 +226,7 @@ char *level_texture_filename[]=
 	(char *)NO_FILE,                // 58, smoke ending
 	(char *)NO_FILE,                // 59, gods ending
 	(char *)NO_FILE,                // 60, skdie endings
-	"ATTRACT\\ARTHSCOR.BIN",        // 61, high score background plate
+	(char *)NO_FILE,                // 61, high score background plate
 	(char *)NO_FILE,                // 62, mock pit
 };
 

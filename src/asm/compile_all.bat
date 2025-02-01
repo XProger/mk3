@@ -27,6 +27,7 @@ mkdir %BIN_PATH%\SWAT 2>NUL
 mkdir %BIN_PATH%\TUSK 2>NUL
 mkdir %BIN_PATH%\VS 2>NUL
 
+call compile_common
 call compile_fxdata
 call compile_chars
 call compile_bkgd

@@ -785,6 +785,8 @@ int DLoadImage(RECT *rect, u_sint32 *p)
 ******************************************************************************/
 void load_perm_art(void)
 {
+    // TODO combine FONT.BIN, CONTROLP.BIN and LOADING.BIN into COMMON.BIN
+
 	/* load control panel graphics */
 	texture_level_load(LVL_CONTROL,SYNC_LOAD);
 	control_floor_tpage=LoadTPage((uint32*)p2_heap,TEXTURE_MODE,0,CP_TEXT_X,CP_TEXT_Y,256,256);		// 0 trans for score bar

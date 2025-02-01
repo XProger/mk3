@@ -121,14 +121,6 @@ extern void floor_code_setup(void);
 uint16 primmax=0;
 extern uint16 watchdog;
 
-void save_overlay(const char *name, sint32 start[], sint32 end[])
-{
-    FILE *f = fopen(name, "wb");
-    ASSERT(f);
-    fwrite(start, 1, (intptr_t)end - (intptr_t)start, f);
-    fclose(f);
-}
-
 /******************************************************************************
  Function: void main(void)
 
