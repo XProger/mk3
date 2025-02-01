@@ -1,0 +1,34 @@
+    ALIGN 4
+    PUBLIC _character_sel_anitabs
+_character_sel_anitabs:
+    DD _kano_panitab1   - _character_sel_anitabs
+    DD _sonya_panitab1  - _character_sel_anitabs
+    DD _jax_panitab1    - _character_sel_anitabs
+    DD _ind_panitab1    - _character_sel_anitabs
+    DD _sz_panitab1     - _character_sel_anitabs
+    DD _swat_panitab1   - _character_sel_anitabs
+    DD _lia_panitab1    - _character_sel_anitabs
+    DD _robo1_panitab1  - _character_sel_anitabs
+    DD _robo2_panitab1  - _character_sel_anitabs
+    DD _lao_panitab1    - _character_sel_anitabs
+    DD _tusk_panitab1   - _character_sel_anitabs
+    DD _sg_panitab1     - _character_sel_anitabs
+    DD _st_panitab1     - _character_sel_anitabs
+    DD _lk_panitab1     - _character_sel_anitabs
+    DD _robo1_panitab1  - _character_sel_anitabs
+    DD _robo1_panitab1  - _character_sel_anitabs
+	
+    include MKSONYAP.ANI
+    include MKKANOP.ANI
+    include MKJAXP.ANI
+    include MKLIAP.ANI
+    include MKLKP.ANI
+    include MKSTP.ANI
+    include MKINDP.ANI
+    include MKSGP.ANI
+    include MKROBO1P.ANI
+    include MKROBO2P.ANI
+    include MKLAOP.ANI
+    include MKSZP.ANI
+    include MKSWATP.ANI
+    include MKTUSKP.ANI

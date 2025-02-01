@@ -1,0 +1,18 @@
+    ALIGN 4
+_IMG:
+    DD 0
+
+    include MKSONYAP.IMG
+    include MKKANOP.IMG
+    include MKJAXP.IMG
+    include MKLIAP.IMG
+    include MKLKP.IMG
+    include MKSTP.IMG
+    include MKINDP.IMG
+    include MKSGP.IMG
+    include MKROBO1P.IMG
+    include MKROBO2P.IMG
+    include MKLAOP.IMG
+    include MKSZP.IMG
+    include MKSWATP.IMG
+    include MKTUSKP.IMG

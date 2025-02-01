@@ -221,7 +221,7 @@ MKBELL_HDR:
     DW     0,   113,   177,    48,    70
     DW     2,   241,   193,     8,    55
 
-    ALIGN  4
+    ALIGN 4
 _MKBELL_CLT:
     DD BEMOON_P     - _MKBELL_CLT
     DD BELWAL_P     - _MKBELL_CLT
@@ -343,7 +343,7 @@ MKBELL2_HDR:
     DW     2,     1,    78,    64,    63
     DW     2,    69,     1,    68,    82
 
-    ALIGN  4
+    ALIGN 4
 _MKBELL2_CLT:
 	DD _BELFLR_P    - _MKBELL2_CLT
 	DD TOWOOD_P     - _MKBELL2_CLT

@@ -498,15 +498,15 @@ extern void *dlists_end2[];
 #define T_TOBIAS                (*(OIMGTBL*)&player_heap[0x000000C0])
 
 // mkoption
-#define options_module          player_heap[0x00000090]
-#define optcoin_module          player_heap[0x00000224]
+#define options_module          player_heap[0x00000000]
+#define optcoin_module          player_heap[0x0000002C]
 #define a_opt_dragon            player_heap[0x00000250]
 #define options_anims           player_heap[0x00000250]
 #define a_logo                  player_heap[0x00000314]
 #define a_credit                player_heap[0x00000474]
 #define FRAME01                 player_heap[0x000004EC]
 #define POLE01                  player_heap[0x000005EC]
-#define optextbg_PAL            player_heap[0x00057584]
+#define optextbg_PAL            player_heap[0x00000970]
 
 // mkpsel
 #define psel_module             player_heap[0x000001E0]
@@ -534,7 +534,7 @@ extern void *dlists_end2[];
 #define character_sel_anitabs   ((sint32*)ovl_start)
 
 // mkbuydt
-#define buyin_module            player_heap[0x000001EC]
+#define buyin_module            player_heap[0x00000000]
 
 // mkverse
 #define vs_module               player_heap[0x00000050]
