@@ -3,12 +3,12 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkind.psx
+    include mkind.ani
     ALIGN 4
-    include mkind.psi
+    include mkind.img
     ALIGN 4
     include mkind.pal
     ALIGN 4
-    include indb.psi
+    include indb.img
 
 END_CHAR

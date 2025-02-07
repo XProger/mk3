@@ -2,20 +2,20 @@
 
 BEGIN_CHAR
 
-    include mkswata.psx
+    include mkswata.ani
     ALIGN 4
-    include mkswata.psi
+    include mkswata.img
     ALIGN 4
     include mkswata.pal
     ALIGN 4
-    include half\ohalf.psx
+    include half\ohalf.ani
     ALIGN 4
-    include half\ohalf.psi
+    include half\ohalf.img
     ALIGN 4
     include half\ohalf.pal
     ALIGN 4
-    include common\animal.psx
+    include common\animal.ani
     ALIGN 4
-    include common\animal.psi
+    include common\animal.img
 
 END_CHAR

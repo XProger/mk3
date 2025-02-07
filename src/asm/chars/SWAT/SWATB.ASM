@@ -2,14 +2,14 @@
 
 BEGIN_CHAR
 
-    include mkswatb.psx
+    include mkswatb.ani
     ALIGN 4
-    include baby\babyswat.psx
+    include baby\babyswat.ani
     ALIGN 4
-    include baby\babyswat.psi
+    include baby\babyswat.img
     ALIGN 4
     include baby\babyswat.pal
     ALIGN 4
-    include baby\babyxpld.psi
+    include baby\babyxpld.img
 
 END_CHAR

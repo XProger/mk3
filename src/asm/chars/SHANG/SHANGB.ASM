@@ -3,14 +3,14 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkstb.psx
+    include mkstb.ani
     ALIGN 4
-    include baby\babyst.psx
+    include baby\babyst.ani
     ALIGN 4
-    include baby\babyst.psi
+    include baby\babyst.img
     ALIGN 4
     include baby\babyst.pal
     ALIGN 4
-    include baby\babyxpld.psi
+    include baby\babyxpld.img
 
 END_CHAR

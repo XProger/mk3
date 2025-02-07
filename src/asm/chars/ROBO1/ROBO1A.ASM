@@ -3,19 +3,19 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkrobo1a.psx
+    include mkrobo1a.ani
     ALIGN 4
-    include mkrobo1a.psi
+    include mkrobo1a.img
     ALIGN 4
     include mkrobo1a.pal
     ALIGN 4
-    include common\animal.psx
+    include common\animal.ani
     ALIGN 4
-    include common\animal.psi
+    include common\animal.img
     ALIGN 4
-    include cutup\ocutup.psx
+    include cutup\ocutup.ani
     ALIGN 4
-    include cutup\ocutup.psi
+    include cutup\ocutup.img
     ALIGN 4
     include cutup\ocutup.pal
 

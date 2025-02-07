@@ -3,9 +3,9 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include animal.psx
+    include animal.ani
     ALIGN 4
-    include animal.psi
+    include animal.img
     ALIGN 4
     include animal.pal
 

@@ -1,0 +1,248 @@
+st_anitab1:
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD a_duck-st_anitab1
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+st_anitab2:
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0	;ochar_floaters-base_anims
+	DD 0
+	DD 0	;a_soul_suck-st_anitab1
+	DD 0
+	DD 0
+
+	DD a_spike_slammer-st_anitab1
+	DD a_spike-st_anitab1
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD a_fatality_drip-base_anims	;33
+	DD a_blood_explode-base_anims	;34
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+a_dummy:
+a_spike_slammer:
+	DD TSSLAMSPIKE5-st_anitab1
+	DD TSSLAMSPIKE6-st_anitab1
+	DD TSSLAMSPIKE7-st_anitab1
+	DD TSSLAMSPIKE8-st_anitab1
+	DD TSSLAMSPIKE9-st_anitab1
+	DD 0
+	DD TSSLAMSPIKE10-st_anitab1
+	DD TSSLAMSPIKE12-st_anitab1
+	DD 0
+	DD ani_jump
+	DD a_spike_slam-st_anitab1
+
+a_spike_slam:
+	DD TSBACKFLIP12-st_anitab1
+	DD TSBACKFLIP13-st_anitab1
+	DD TSBACKFLIP14-st_anitab1
+	DD TSBACKFLIP15-st_anitab1
+	DD TSBACKFLIP16-st_anitab1
+	DD 0
+	DD TSBACKFLIP17-st_anitab1
+	DD 0
+a_duck:
+	DD TSDUCK1-st_anitab1
+	DD TSDUCK2-st_anitab1
+	DD TSDUCK3-st_anitab1
+	DD 0
+a_spike:
+	DD SPIKE9-st_anitab1
+	DD 0
+TSSLAMSPIKE5:
+	DD TSSLAMSPIKE5_SUB-st_anitab1, 0
+TSSLAMSPIKE5_SUB:
+	DD TSSLAMSPIKE5_IMG-st_anitab1
+	DW 62, 105, 33, -6
+TSSLAMSPIKE6:
+	DD TSSLAMSPIKE6_SUB-st_anitab1, 0
+TSSLAMSPIKE6_SUB:
+	DD TSSLAMSPIKE6_IMG-st_anitab1
+	DW 60, 108, 30, -2
+TSSLAMSPIKE7:
+	DD TSSLAMSPIKE7_SUB-st_anitab1, 0
+TSSLAMSPIKE7_SUB:
+	DD TSSLAMSPIKE7_IMG-st_anitab1
+	DW 59, 110, 30, -1
+TSSLAMSPIKE8:
+	DD TSSLAMSPIKE8_SUB-st_anitab1, 0
+TSSLAMSPIKE8_SUB:
+	DD TSSLAMSPIKE8_IMG-st_anitab1
+	DW 55, 120, 25, 9
+TSSLAMSPIKE9:
+	DD TSSLAMSPIKE9_SUB-st_anitab1, 0
+TSSLAMSPIKE9_SUB:
+	DD TSSLAMSPIKE9_IMG-st_anitab1
+	DW 49, 128, 17, 16
+TSSLAMSPIKE10:
+	DD TSSLAMSPIKE10_SUB-st_anitab1, 0
+TSSLAMSPIKE10_SUB:
+	DD TSSLAMSPIKE10_IMG-st_anitab1
+	DW 46, 122, 16, 10
+TSSLAMSPIKE12:
+	DD TSSLAMSPIKE12_SUB-st_anitab1, 0
+TSSLAMSPIKE12_SUB:
+	DD TSSLAMSPIKE12_IMG-st_anitab1
+	DW 79, 118, 19, 8
+SPIKE9:
+	DD SPIKE9_IMG-st_anitab1
+	DW 98, 37, 0, 0
+	DD	_SPIKE_P-base_anims
+
+TSBACKFLIP12:
+	DD TSBACKFLIP12_SUB-st_anitab1, 0
+TSBACKFLIP12_SUB:
+	DD TSBACKFLIP12_IMG-st_anitab1
+	DW 75, 105, 10, -2
+TSBACKFLIP13:
+	DD TSBACKFLIP13_SUB-st_anitab1, 0
+TSBACKFLIP13_SUB:
+	DD TSBACKFLIP13_IMG-st_anitab1
+	DW 45, 130, 10, 23
+TSBACKFLIP14:
+	DD TSBACKFLIP14_SUB-st_anitab1, 0
+TSBACKFLIP14_SUB:
+	DD TSBACKFLIP14_IMG-st_anitab1
+	DW 52, 99, 31, -6
+TSBACKFLIP15:
+	DD TSBACKFLIP15_SUB-st_anitab1, 0
+TSBACKFLIP15_SUB:
+	DD TSBACKFLIP15_IMG-st_anitab1
+	DW 65, 87, 42, -23
+TSBACKFLIP16:
+	DD TSBACKFLIP16_SUB-st_anitab1, 0
+TSBACKFLIP16_SUB:
+	DD TSBACKFLIP16_IMG-st_anitab1
+	DW 44, 68, 25, -42
+TSBACKFLIP17:
+	DD TSBACKFLIP17_SUB-st_anitab1, 0
+TSBACKFLIP17_SUB:
+	DD TSBACKFLIP17_IMG-st_anitab1
+	DW 50, 99, 27, -14
+TSDUCK1:
+	DD TSDUCK1_SUB-st_anitab1, 0
+TSDUCK1_SUB:
+	DD TSDUCK1_IMG-st_anitab1
+	DW 54, 92, 17, -16
+TSDUCK2:
+	DD TSDUCK2_SUB-st_anitab1, 0
+TSDUCK2_SUB:
+	DD TSDUCK2_IMG-st_anitab1
+	DW 50, 78, 18, -30
+TSDUCK3:
+	DD TSDUCK3_SUB-st_anitab1, 0
+TSDUCK3_SUB:
+	DD TSDUCK3_IMG-st_anitab1
+	DW 50, 65, 14, -44

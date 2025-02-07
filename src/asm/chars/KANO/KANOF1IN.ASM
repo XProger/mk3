@@ -3,18 +3,18 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkkanof1.psx
+    include mkkanof1.ani
     ALIGN 4
-    include mkkanof1.psi
+    include mkkanof1.img
     ALIGN 4
     include mkkanof1.pal
     ALIGN 4
-    include common\fatal.psx
+    include common\fatal.ani
     ALIGN 4
-    include common\fatal.psi
+    include common\fatal.img
     ALIGN 4
-    include reach\orind.psx
+    include reach\orind.ani
     ALIGN 4
-    include reach\orind.psi
+    include reach\orind.img
 
 END_CHAR

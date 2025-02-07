@@ -3,14 +3,14 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mktusks.psx
+    include mktusks.ani
     ALIGN 4
-    include mktusks.psi
+    include mktusks.img
     ALIGN 4
     include mktusks.pal
     ALIGN 4
-    include common\friend.psx
+    include common\friend.ani
     ALIGN 4
-    include common\friend.psi
+    include common\friend.img
 
 END_CHAR

@@ -3,16 +3,16 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mksgf.psx
+    include mksgf.ani
     ALIGN 4
-    include mksgf.psi
+    include mksgf.img
     ALIGN 4
-    include common\fatal.psx
+    include common\fatal.ani
     ALIGN 4
-    include common\fatal.psi
+    include common\fatal.img
     ALIGN 4
-    include pounded\opound.psx
+    include pounded\opound.ani
     ALIGN 4
-    include pounded\opound.psi
+    include pounded\opound.img
 
 END_CHAR

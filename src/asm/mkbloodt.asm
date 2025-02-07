@@ -297,7 +297,7 @@ SMDRIP9:
     DW 14, 4, 6,  - 9
     DD   _SMDRIP_P
 
-    include chars\blood\mkblood.psi
+    include chars\blood\mkblood.img
 
 
     _DATA ENDS

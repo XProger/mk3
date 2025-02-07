@@ -1,0 +1,267 @@
+robo2_anitab1:
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+robo2_anitab2:
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0	;a_tele_explode-robo2_anitab1
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD a_self_destruct-robo2_anitab1
+	DD 0	;a_helecopter-robo2_anitab1
+
+	DD 0
+	DD	0
+	DD 0	;ochar_cutups-base_anims
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0				; 30
+	DD 0
+	DD 0
+	DD a_fatality_drip-base_anims	;33
+	DD a_blood_explode-base_anims	;34
+	DD 0
+	DD a_arm2-base_anims
+	DD a_leg-base_anims
+	DD 0
+	DD a_bone-base_anims
+	DD 0
+	DD a_rib_cage-base_anims
+	DD a_skull-base_anims
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+a_zap:
+a_dummy:
+a_self_destruct:
+	DD RBDESTRUCT1-robo2_anitab1
+	DD RBDESTRUCT2-robo2_anitab1
+	DD ani_sladd
+	DD PLITE3-robo2_anitab1
+	DD RBDESTRUCT4-robo2_anitab1
+	DD 0
+	DD ani_slani
+	DD PLITE4-robo2_anitab1
+	DD RBDESTRUCT5-robo2_anitab1
+	DD ani_calla
+	DD beep_sound
+	DD ani_slani
+	DD PLITE5-robo2_anitab1
+	DD RBDESTRUCT6-robo2_anitab1
+	DD ani_slani
+	DD PLITE6-robo2_anitab1
+	DD RBDESTRUCT7-robo2_anitab1
+	DD ani_calla
+	DD beep_sound
+	DD ani_slani
+	DD PLITE5-robo2_anitab1
+	DD RBDESTRUCT6-robo2_anitab1
+	DD 0
+	DD ani_sladd
+	DD RBDISPLAY1-robo2_anitab1
+	DD RBLAFF1-robo2_anitab1
+	DD ani_slani
+	DD RBDISPLAY2-robo2_anitab1
+	DD RBLAFF2-robo2_anitab1
+	DD ani_slani
+	DD RBDISPLAY3-robo2_anitab1
+	DD RBLAFF3-robo2_anitab1
+	DD 0
+	DD ani_calla
+	DD robo_laugh_sound
+	DD RBLAFF4-robo2_anitab1
+	DD ani_slani
+	DD RBDISPLAY2-robo2_anitab1
+	DD RBLAFF5-robo2_anitab1
+	DD ani_slani
+	DD RBDISPLAY3-robo2_anitab1
+	DD RBLAFF6-robo2_anitab1
+	DD ani_slani
+	DD RBDISPLAY1-robo2_anitab1
+	DD RBLAFF5-robo2_anitab1
+	DD 0
+RBDESTRUCT1:
+	DD RBDESTRUCT1_SUB-robo2_anitab1, 0
+RBDESTRUCT1_SUB:
+	DD RBDESTRUCT1_IMG-robo2_anitab1
+	DW 65, 111, 27, -9
+RBDESTRUCT2:
+	DD RBDESTRUCT2_SUB-robo2_anitab1, 0
+RBDESTRUCT2_SUB:
+	DD RBDESTRUCT2_IMG-robo2_anitab1
+	DW 54, 111, 23, -9
+PLITE3:
+	DD PLITE3_SUB-robo2_anitab1, 0
+PLITE3_SUB:
+	DD PLITE3_IMG-robo2_anitab1
+	DW 26, 23, -1, -11
+	DD _PLITE_P-base_anims
+RBDESTRUCT4:
+	DD RBDESTRUCT4_SUB-robo2_anitab1, 0
+RBDESTRUCT4_SUB:
+	DD RBDESTRUCT4_IMG-robo2_anitab1
+	DW 50, 112, 18, -8
+PLITE4:
+	DD PLITE4_SUB-robo2_anitab1, 0
+PLITE4_SUB:
+	DD PLITE4_IMG-robo2_anitab1
+	DW 28, 26, -1, -11
+RBDESTRUCT5:
+	DD RBDESTRUCT5_SUB-robo2_anitab1, 0
+RBDESTRUCT5_SUB:
+	DD RBDESTRUCT5_IMG-robo2_anitab1
+	DW 47, 112, 17, -8
+PLITE5:
+	DD PLITE5_SUB-robo2_anitab1, 0
+PLITE5_SUB:
+	DD PLITE5_IMG-robo2_anitab1
+	DW 26, 26, -1, -12
+RBDESTRUCT6:
+	DD RBDESTRUCT6_SUB-robo2_anitab1, 0
+RBDESTRUCT6_SUB:
+	DD RBDESTRUCT6_IMG-robo2_anitab1
+	DW 46, 112, 17, -8
+PLITE6:
+	DD PLITE6_SUB-robo2_anitab1, 0
+PLITE6_SUB:
+	DD PLITE6_IMG-robo2_anitab1
+	DW 13, 9, -14, -25
+RBDESTRUCT7:
+	DD RBDESTRUCT7_SUB-robo2_anitab1, 0
+RBDESTRUCT7_SUB:
+	DD RBDESTRUCT7_IMG-robo2_anitab1
+	DW 47, 112, 17, -8
+RBDISPLAY1:
+	DD RBDISPLAY1_SUB-robo2_anitab1, 0
+RBDISPLAY1_SUB:
+	DD RBDISPLAY1_IMG-robo2_anitab1
+	DW 79, 85, -15, -39
+	DD _DISPLAY_P-base_anims
+RBLAFF1:
+	DD RBLAFF1_SUB-robo2_anitab1, 0
+RBLAFF1_SUB:
+	DD RBLAFF1_IMG-robo2_anitab1
+	DW 50, 111, 17, -9
+RBDISPLAY2:
+	DD RBDISPLAY2_SUB-robo2_anitab1, 0
+RBDISPLAY2_SUB:
+	DD RBDISPLAY2_IMG-robo2_anitab1
+	DW 90, 85, 44, -27
+RBLAFF2:
+	DD RBLAFF2_SUB-robo2_anitab1, 0
+RBLAFF2_SUB:
+	DD RBLAFF2_IMG-robo2_anitab1
+	DW 57, 111, 25, -9
+RBDISPLAY3:
+	DD RBDISPLAY3_SUB-robo2_anitab1, 0
+RBDISPLAY3_SUB:
+	DD RBDISPLAY3_IMG-robo2_anitab1
+	DW 123, 114, 54, -2
+RBLAFF3:
+	DD RBLAFF3_SUB-robo2_anitab1, 0
+RBLAFF3_SUB:
+	DD RBLAFF3_IMG-robo2_anitab1
+	DW 65, 111, 29, -9
+RBLAFF4:
+	DD RBLAFF4_SUB-robo2_anitab1, 0
+RBLAFF4_SUB:
+	DD RBLAFF4_IMG-robo2_anitab1
+	DW 71, 111, 33, -9
+RBLAFF5:
+	DD RBLAFF5_SUB-robo2_anitab1, 0
+RBLAFF5_SUB:
+	DD RBLAFF5_IMG-robo2_anitab1
+	DW 73, 111, 34, -9
+RBLAFF6:
+	DD RBLAFF6_SUB-robo2_anitab1, 0
+RBLAFF6_SUB:
+	DD RBLAFF6_IMG-robo2_anitab1
+	DW 76, 111, 35, -9

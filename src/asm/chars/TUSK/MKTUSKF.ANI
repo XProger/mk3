@@ -1,0 +1,215 @@
+tusk_anitab1:
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+tusk_anitab2:
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD a_tube-tusk_anitab1
+	DD 0	;a_sho_yo_ugly_face-tusk_anitab1
+	DD 0	;a_ugly_head-tusk_anitab1
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD ochar_floaters-base_anims
+	DD ochar_big_head-base_anims
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0				; 30
+	DD 0
+	DD 0
+	DD a_fatality_drip-base_anims	;33
+	DD 0
+	DD 0
+	DD a_arm2-base_anims
+	DD a_leg-base_anims
+	DD 0
+	DD a_bone-base_anims
+	DD 0
+	DD a_rib_cage-base_anims
+	DD a_skull-base_anims
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+a_dummy:
+a_tube:
+	DD TRTUBE1-tusk_anitab1
+	DD TRTUBE2-tusk_anitab1
+	DD TRTUBE3-tusk_anitab1
+	DD TRTUBE4-tusk_anitab1
+	DD TRTUBE5-tusk_anitab1
+	DD TRTUBE6-tusk_anitab1
+	DD 0
+	DD TRTUBE7-tusk_anitab1
+	DD TRTUBE8-tusk_anitab1
+	DD TRTUBE9-tusk_anitab1
+	DD TRTUBE10-tusk_anitab1
+	DD TRTUBE11-tusk_anitab1
+	DD TRTUBE12-tusk_anitab1
+	DD TRTUBE13-tusk_anitab1
+	DD 0
+	DD TRTUBE14-tusk_anitab1
+	DD TRTUBE15-tusk_anitab1
+	DD 0
+TRTUBE1:
+	DD TRTUBE1_SUB-tusk_anitab1, 0
+TRTUBE1_SUB:
+	DD TRTUBE1_IMG-tusk_anitab1
+	DW 57, 115, 18, -7
+TRTUBE2:
+	DD TRTUBE2_SUB-tusk_anitab1, 0
+TRTUBE2_SUB:
+	DD TRTUBE2_IMG-tusk_anitab1
+	DW 45, 115, 17, -6
+TRTUBE3:
+	DD TRTUBE3_SUB-tusk_anitab1, 0
+TRTUBE3_SUB:
+	DD TRTUBE3_IMG-tusk_anitab1
+	DW 57, 113, 16, -8
+TRTUBE4:
+	DD TRTUBE4_SUB-tusk_anitab1, 0
+TRTUBE4_SUB:
+	DD TRTUBE4_IMG-tusk_anitab1
+	DW 111, 115, 17, -6
+TRTUBE5:
+	DD TRTUBE5_SUB-tusk_anitab1, 0
+TRTUBE5_SUB:
+	DD TRTUBE5_IMG-tusk_anitab1
+	DW 151, 115, 17, -6
+TRTUBE6:
+	DD TRTUBE6_SUB-tusk_anitab1, 0
+TRTUBE6_SUB:
+	DD TRTUBE6_IMG-tusk_anitab1
+	DW 172, 115, 17, -6
+TRTUBE7:
+	DD TRTUBE7_SUB-tusk_anitab1, 0
+TRTUBE7_SUB:
+	DD TRTUBE7_IMG-tusk_anitab1
+	DW 177, 115, 17, -6
+TRTUBE8:
+	DD TRTUBE8_SUB-tusk_anitab1, 0
+TRTUBE8_SUB:
+	DD TRTUBE8_IMG-tusk_anitab1
+	DW 177, 115, 17, -6
+TRTUBE9:
+	DD TRTUBE9_SUB-tusk_anitab1, 0
+TRTUBE9_SUB:
+	DD TRTUBE9_IMG-tusk_anitab1
+	DW 177, 115, 17, -6
+TRTUBE10:
+	DD TRTUBE10_SUB-tusk_anitab1, 0
+TRTUBE10_SUB:
+	DD TRTUBE10_IMG-tusk_anitab1
+	DW 177, 115, 17, -6
+TRTUBE11:
+	DD TRTUBE11_SUB-tusk_anitab1, 0
+TRTUBE11_SUB:
+	DD TRTUBE11_IMG-tusk_anitab1
+	DW 177, 115, 17, -6
+TRTUBE12:
+	DD TRTUBE12_SUB-tusk_anitab1, 0
+TRTUBE12_SUB:
+	DD TRTUBE12_IMG-tusk_anitab1
+	DW 177, 115, 17, -6
+TRTUBE13:
+	DD TRTUBE13_SUB-tusk_anitab1, 0
+TRTUBE13_SUB:
+	DD TRTUBE13_IMG-tusk_anitab1
+	DW 177, 115, 17, -6
+TRTUBE14:
+	DD TRTUBE14_SUB-tusk_anitab1, 0
+TRTUBE14_SUB:
+	DD TRTUBE14_IMG-tusk_anitab1
+	DW 103, 115, 17, -6
+TRTUBE15:
+	DD TRTUBE15_SUB-tusk_anitab1, 0
+TRTUBE15_SUB:
+	DD TRTUBE15_IMG-tusk_anitab1
+	DW 46, 115, 14, -6

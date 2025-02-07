@@ -2,14 +2,14 @@
 
 BEGIN_CHAR
 
-	include mkswatf.psx
+	include mkswatf.ani
 	ALIGN 4
-	include mkswatf.psi
+	include mkswatf.img
 	ALIGN 4
 	include mkswatf.pal
 	ALIGN 4
-	include common\fatal.psx
+	include common\fatal.ani
 	ALIGN 4
-	include common\fatal.psi
+	include common\fatal.img
 
 END_CHAR

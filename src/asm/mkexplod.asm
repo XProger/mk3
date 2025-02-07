@@ -29,8 +29,8 @@
 
 	PUBLIC _explode_fx_anims
 _explode_fx_anims:
-	include chars\explode\mkexp.psx
-	include chars\explode\mkexp.psi
+	include chars\explode\mkexp.ani
+	include chars\explode\mkexp.img
 
 	_DATA ENDS
 	end

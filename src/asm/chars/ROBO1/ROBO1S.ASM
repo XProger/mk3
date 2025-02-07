@@ -3,14 +3,14 @@
 BEGIN_CHAR
 
 	ALIGN 4
-	include mkrobo1s.psx
+	include mkrobo1s.ani
 	ALIGN 4
-	include mkrobo1s.psi
+	include mkrobo1s.img
 	ALIGN 4
 	include mkrobo1s.pal
 	ALIGN 4
-	include common\friend.psx
+	include common\friend.ani
 	ALIGN 4
-	include common\friend.psi
+	include common\friend.img
 
 END_CHAR

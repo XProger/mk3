@@ -78,7 +78,7 @@ _name_anim_imgs:
 	DD N_SHAOKAHN_IMG
 	DD N_NOOBSAIBOT_IMG
 
-	include attract\misc\mkbgname.psi
+	include attract\misc\mkbgname.img
 
 	_DATA ENDS
 	end

@@ -2,14 +2,14 @@
 
 BEGIN_CHAR
 
-    include mklaob.psx
+    include mklaob.ani
     ALIGN 4
-    include baby\babylao.psx
+    include baby\babylao.ani
     ALIGN 4
-    include baby\babylao.psi
+    include baby\babylao.img
     ALIGN 4
     include baby\babylao.pal
     ALIGN 4
-    include baby\babyxpld.psi
+    include baby\babyxpld.img
 
 END_CHAR

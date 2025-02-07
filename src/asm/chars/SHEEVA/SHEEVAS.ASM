@@ -3,12 +3,12 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mksgs.psx
+    include mksgs.ani
     ALIGN 4
-    include mksgs.psi
+    include mksgs.img
     ALIGN 4
-    include common\friend.psx
+    include common\friend.ani
     ALIGN 4
-    include common\friend.psi
+    include common\friend.img
 
 END_CHAR

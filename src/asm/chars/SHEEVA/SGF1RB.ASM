@@ -3,24 +3,24 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mksgf1.psx
+    include mksgf1.ani
     ALIGN 4
-    include mksgf1.psi
+    include mksgf1.img
     ALIGN 4
-    include common\fatal.psx
+    include common\fatal.ani
     ALIGN 4
-    include common\fatal.psi
+    include common\fatal.img
     ALIGN 4
-    include reach\orrobo.psx
+    include reach\orrobo.ani
     ALIGN 4
-    include reach\orrobo.psi
+    include reach\orrobo.img
     ALIGN 4
-    include rip\oriprobo.psx
+    include rip\oriprobo.ani
     ALIGN 4
-    include rip\oriprobo.psi
+    include rip\oriprobo.img
     ALIGN 4
     include rip\oriprobo.pal
     ALIGN 4
-    include rip\oripskel.psi
+    include rip\oripskel.img
 
 END_CHAR

@@ -2,14 +2,14 @@
 
 BEGIN_CHAR
 
-    include mkinds.psx
+    include mkinds.ani
     ALIGN 4
-    include mkinds.psi
+    include mkinds.img
     ALIGN 4
     include mkinds.pal
     ALIGN 4
-    include common\friend.psx
+    include common\friend.ani
     ALIGN 4
-    include common\friend.psi
+    include common\friend.img
 
 END_CHAR

@@ -3,41 +3,41 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkrobo2a.psx
+    include mkrobo2a.ani
     ALIGN 4
-    include mkrobo2a.psi
+    include mkrobo2a.img
     ALIGN 4
     include mkrobo2a.pal
     ALIGN 4
-    include common\bloodxp.psx
+    include common\bloodxp.ani
     ALIGN 4
-    include common\bloodxp.psi
+    include common\bloodxp.img
     ALIGN 4
     include common\bloodxp.pal
     ALIGN 4
-    include common\animal.psx
+    include common\animal.ani
     ALIGN 4
-    include common\animal.psi
+    include common\animal.img
     ALIGN 4
-    include common\arm2.psx
+    include common\arm2.ani
     ALIGN 4
-    include common\arm2.psi
+    include common\arm2.img
     ALIGN 4
-    include common\leg.psx
+    include common\leg.ani
     ALIGN 4
-    include common\leg.psi
+    include common\leg.img
     ALIGN 4
-    include common\bone.psx
+    include common\bone.ani
     ALIGN 4
-    include common\bone.psi
+    include common\bone.img
     ALIGN 4
-    include common\cage.psx
+    include common\cage.ani
     ALIGN 4
-    include common\cage.psi
+    include common\cage.img
     ALIGN 4
-    include common\skull.psx
+    include common\skull.ani
     ALIGN 4
-    include common\skull.psi
+    include common\skull.img
     ALIGN 4
     include common\flesh.pal
 

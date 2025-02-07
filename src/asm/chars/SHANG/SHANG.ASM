@@ -3,12 +3,12 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkst.psx
+    include mkst.ani
     ALIGN 4
-    include mkst.psi
+    include mkst.img
     ALIGN 4
     include mkst.pal
     ALIGN 4
-    include tsb.psi
+    include tsb.img
 
 END_CHAR

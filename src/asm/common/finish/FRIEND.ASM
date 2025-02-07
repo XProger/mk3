@@ -3,9 +3,9 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include friend.psx
+    include friend.ani
     ALIGN 4
-    include friend.psi
+    include friend.img
     ALIGN 4
     include friend.pal
 

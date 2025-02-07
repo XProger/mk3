@@ -3,14 +3,14 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mksza.psx
+    include mksza.ani
     ALIGN 4
-    include mksza.psi
+    include mksza.img
     ALIGN 4
     include mksza.pal
     ALIGN 4
-    include common\animal.psx
+    include common\animal.ani
     ALIGN 4
-    include common\animal.psi
+    include common\animal.img
 
 END_CHAR

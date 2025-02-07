@@ -2,14 +2,14 @@
 
 BEGIN_CHAR
 
-    include mkindf1.psx
+    include mkindf1.ani
     ALIGN 4
-    include mkindf1.psi
+    include mkindf1.img
     ALIGN 4
     include mkindf1.pal
     ALIGN 4
-    include common\fatal.psx
+    include common\fatal.ani
     ALIGN 4
-    include common\fatal.psi
+    include common\fatal.img
 
 END_CHAR

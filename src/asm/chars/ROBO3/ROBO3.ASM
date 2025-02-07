@@ -3,14 +3,14 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkrobo3.psx
+    include mkrobo3.ani
     ALIGN 4
-    include mkrobo3.psi
+    include mkrobo3.img
     ALIGN 4
     include mkrobo3.pal
     ALIGN 4
-    include ..\robo2\mkgdexp.psi
+    include ..\robo2\mkgdexp.img
     ALIGN 4
-    include rbb.psi
+    include rbb.img
 
 END_CHAR

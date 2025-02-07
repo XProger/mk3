@@ -3,9 +3,9 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include fatal.psx
+    include fatal.ani
     ALIGN 4
-    include fatal.psi
+    include fatal.img
     ALIGN 4
     include fatal.pal
 

@@ -3,9 +3,9 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkmot.psx
+    include mkmot.ani
     ALIGN 4
-    include mkmot.psi
+    include mkmot.img
     ALIGN 4
     include mkmot.pal
 

@@ -3,12 +3,12 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkkano.psx
+    include mkkano.ani
     ALIGN 4
-    include mkkano.psi
+    include mkkano.img
     ALIGN 4
     include mkkano.pal
     ALIGN 4
-    include knb.psi
+    include knb.img
 
 END_CHAR

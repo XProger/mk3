@@ -1,0 +1,272 @@
+ind_anitab1:
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+ind_anitab2:
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD a_sky_light-ind_anitab1
+	DD a_sky_zap-ind_anitab1
+	DD 0	;a_overhead_chop-ind_anitab1
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0	;a_kano_shocked-ind_anitab1
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD a_fatality_drip-base_anims	;33
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+	DD 0
+a_dummy:
+a_sky_light:
+	DD INSKYLIGHT2-ind_anitab1
+	DD INSKYLIGHT4-ind_anitab1
+	DD 0
+	DD INSKYLIGHT5-ind_anitab1
+	DD INSKYLIGHT6-ind_anitab1
+	DD INSKYLIGHT7-ind_anitab1
+	DD INSKYLIGHT8-ind_anitab1
+	DD INSKYLIGHT9-ind_anitab1
+	DD 0
+a_sky_zap:
+	DD ZAP2-ind_anitab1
+	DD ZAP3-ind_anitab1
+	DD ZAP4-ind_anitab1
+	DD ZAP5-ind_anitab1
+	DD ZAP6-ind_anitab1
+	DD ZAP7-ind_anitab1
+	DD ZAP8-ind_anitab1
+	DD ZAP9-ind_anitab1
+	DD ZAP8-ind_anitab1
+	DD ZAP7-ind_anitab1
+	DD ZAP8-ind_anitab1
+	DD ZAP9-ind_anitab1
+	DD ZAP8-ind_anitab1
+	DD ZAP7-ind_anitab1
+	DD ZAP8-ind_anitab1
+	DD ZAP9-ind_anitab1
+	DD ZAP8-ind_anitab1
+	DD ZAP7-ind_anitab1
+	DD ZAP8-ind_anitab1
+	DD ZAP9-ind_anitab1
+	DD ZAP10-ind_anitab1
+	DD ZAP11-ind_anitab1
+	DD ZAP12-ind_anitab1
+	DD ZAP13-ind_anitab1
+	DD ZAP14-ind_anitab1
+	DD ZAP15-ind_anitab1
+	DD 0
+INSKYLIGHT2:
+	DD INSKYLIGHT2_SUB-ind_anitab1, 0
+INSKYLIGHT2_SUB:
+	DD INSKYLIGHT2_IMG-ind_anitab1
+	DW 50, 111, 16, -5
+INSKYLIGHT4:
+	DD INSKYLIGHT4_SUB-ind_anitab1, 0
+INSKYLIGHT4_SUB:
+	DD INSKYLIGHT4_IMG-ind_anitab1
+	DW 54, 138, 18, 20
+INSKYLIGHT5:
+	DD INSKYLIGHT5_SUB-ind_anitab1, 0
+INSKYLIGHT5_SUB:
+	DD INSKYLIGHT5_IMG-ind_anitab1
+	DW 63, 124, 18, 7
+INSKYLIGHT6:
+	DD INSKYLIGHT6_SUB-ind_anitab1, 0
+INSKYLIGHT6_SUB:
+	DD INSKYLIGHT6_IMG-ind_anitab1
+	DW 74, 102, 18, -14
+INSKYLIGHT7:
+	DD INSKYLIGHT7_SUB-ind_anitab1, 0
+INSKYLIGHT7_SUB:
+	DD INSKYLIGHT7_IMG-ind_anitab1
+	DW 79, 81, 18, -36
+INSKYLIGHT8:
+	DD INSKYLIGHT8_SUB-ind_anitab1, 0
+INSKYLIGHT8_SUB:
+	DD INSKYLIGHT8_IMG-ind_anitab1
+	DW 77, 67, 17, -49
+INSKYLIGHT9:
+	DD INSKYLIGHT9_SUB-ind_anitab1, 0
+INSKYLIGHT9_SUB:
+	DD INSKYLIGHT9_IMG-ind_anitab1
+	DW 65, 56, 16, -60
+ZAP2:
+	DD ZAP2_SUB-ind_anitab1, 0
+ZAP2_SUB:
+	DD ZAP2_IMG-ind_anitab1
+	DW 6, 144, 2, 222
+	DD _ZAP_P-base_anims
+ZAP3:
+	DD ZAP3_SUB-ind_anitab1, 0
+ZAP3_SUB:
+	DD ZAP3_IMG-ind_anitab1
+	DW 48, 206, 23, 207
+ZAP4:
+	DD ZAP4_SUB-ind_anitab1, 0
+ZAP4_SUB:
+	DD ZAP4_IMG-ind_anitab1
+	DW 88, 221, 42, 222
+	DD _ZAP_P-base_anims
+ZAP5:
+	DD ZAP5_SUB-ind_anitab1, 0
+ZAP5_SUB:
+	DD ZAP5_IMG-ind_anitab1
+	DW 124, 224, 62, 223
+ZAP6:
+	DD ZAP6_SUB-ind_anitab1, 0
+ZAP6_SUB:
+	DD ZAP6_IMG-ind_anitab1
+	DW 116, 222, 57, 223
+ZAP7:
+	DD ZAP7_SUB-ind_anitab1, 0
+ZAP7_SUB:
+	DD ZAP7_IMG-ind_anitab1
+	DW 74, 222, 36, 223
+ZAP8:
+	DD ZAP8_SUB-ind_anitab1, 0
+ZAP8_SUB:
+	DD ZAP8_IMG-ind_anitab1
+	DW 74, 222, 36, 223
+ZAP9:
+	DD ZAP9_SUB-ind_anitab1, 0
+ZAP9_SUB:
+	DD ZAP9_IMG-ind_anitab1
+	DW 74, 222, 36, 223
+ZAP10:
+	DD ZAP10_SUB-ind_anitab1, 0
+ZAP10_SUB:
+	DD ZAP10_IMG-ind_anitab1
+	DW 74, 222, 36, 223
+ZAP11:
+	DD ZAP11_SUB-ind_anitab1, 0
+ZAP11_SUB:
+	DD ZAP11_IMG-ind_anitab1
+	DW 74, 222, 36, 223
+ZAP12:
+	DD ZAP12_SUB-ind_anitab1, 0
+ZAP12_SUB:
+	DD ZAP12_IMG-ind_anitab1
+	DW 74, 222, 36, 223
+ZAP13:
+	DD ZAP13_SUB-ind_anitab1, 0
+ZAP13_SUB:
+	DD ZAP13_IMG-ind_anitab1
+	DW 39, 221, 18, 222
+ZAP14:
+	DD ZAP14_SUB-ind_anitab1, 0
+ZAP14_SUB:
+	DD ZAP14_IMG-ind_anitab1
+	DW 23, 190, 10, 207
+ZAP15:
+	DD ZAP15_SUB-ind_anitab1, 0
+ZAP15_SUB:
+	DD ZAP15_IMG-ind_anitab1
+	DW 6, 144, 2, 222

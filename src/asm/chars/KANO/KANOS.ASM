@@ -3,14 +3,14 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkkanos.psx
+    include mkkanos.ani
     ALIGN 4
-    include mkkanos.psi
+    include mkkanos.img
     ALIGN 4
     include mkkanos.pal
     ALIGN 4
-    include common\friend.psx
+    include common\friend.ani
     ALIGN 4
-    include common\friend.psi
+    include common\friend.img
 
 END_CHAR

@@ -3,12 +3,12 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkjax.psx
+    include mkjax.ani
     ALIGN 4
-    include mkjax.psi
+    include mkjax.img
     ALIGN 4
     include mkjax.pal
     ALIGN 4
-    include mkjaxb.psi
+    include mkjaxb.img
 
 END_CHAR

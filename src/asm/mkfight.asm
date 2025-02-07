@@ -38,7 +38,7 @@ _FINFITE1:
     DW 136 ,  39 ,  0 ,   - 32
     DD   _MKFIGHT_P
 
-    include chars\intros\fight\mkbfghtf.psi
+    include chars\intros\fight\mkbfghtf.img
 
 ;
 ; FINISH HIM MESSAGE OVERLAY
@@ -53,7 +53,7 @@ _FINHIM1:
     DW 222 ,  35 ,  0 ,   - 61
     DD _MKFIGHT_P
 
-    include chars\intros\finhim\mkbhimf.psi
+    include chars\intros\finhim\mkbhimf.img
 
 ;
 ; FINISH HER MESSAGE OVERLAY
@@ -67,7 +67,7 @@ _FINHER1:
     DD FINHER1_IMG - fight_anims
     DW 227 ,  36 ,  0 ,   - 61
     DD  _MKFIGHT_P
-    include chars\intros\finher\mkbherf.psi
+    include chars\intros\finher\mkbherf.img
 
 ;*************************************************************
 ; f3: group
@@ -148,7 +148,7 @@ _MERCY_13:
     DW 126 ,  34 ,  64 ,   - 98
     DD   _MERCY_P
 
-    include chars\intros\mercy\mercyf.psi
+    include chars\intros\mercy\mercyf.img
 
 ;*************************************************************
 ;f4 group
@@ -227,7 +227,7 @@ _MERCY_13:
 ;   DW FATALITY15_IMG - fatality_anims
 ;   DH 104 ,  35 ,  0 ,  0
 ;
-;   include chars\intros\fatal\fatal.psi
+;   include chars\intros\fatal\fatal.img
 ;
 ;;*************************************************************
 ;f5 group
@@ -328,7 +328,7 @@ _MERCY_13:
 ;   dw   BABY9C_P
 ;
 ;   CNOP 0 , 4
-;   include chars\babality\mkbaby.psi
+;   include chars\babality\mkbaby.img
 ;
 ;   CNOP 0 , 4
 ;   global baby_text
@@ -376,7 +376,7 @@ _MERCY_13:
 ;   DH 34 ,  29 ,  0 ,  0
 ;   dw   BABYY_P
 ;
-;   include chars\intros\baby\babality.psi
+;   include chars\intros\baby\babality.img
 ;
 ;;*************************************************************
 ;f6 group
@@ -440,7 +440,7 @@ _MERCY_13:
 ;   DW ANIMALITY12_IMG - animal_anims
 ;   DH 202 ,  35 ,  0 ,  0
 ;
-;   include chars\intros\animal\animal.psi
+;   include chars\intros\animal\animal.img
 ;
 ;;*************************************************************
 ;f7 group
@@ -552,7 +552,7 @@ _MERCY_13:
 ;   DW DSHIP5_IMG - friend_anims
 ;   DH 101 ,  23 ,  1 ,   - 1
 ;
-;   include chars\intros\friend\friend.psi
+;   include chars\intros\friend\friend.img
 ;
 ;*************************************************************
 ; f9: group

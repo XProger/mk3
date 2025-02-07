@@ -3,12 +3,12 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkswat.psx
+    include mkswat.ani
     ALIGN 4
-    include mkswat.psi
+    include mkswat.img
     ALIGN 4
     include mkswat.pal
     ALIGN 4
-    include swb.psi
+    include swb.img
 
 END_CHAR

@@ -3,15 +3,15 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkliaa.psx
+    include mkliaa.ani
     ALIGN 4
-    include mkliaa.psi
+    include mkliaa.img
     ALIGN 4
     include mkliaa.pal
     ALIGN 4
-    include common\animal.psx
+    include common\animal.ani
     ALIGN 4
-    include common\animal.psi
+    include common\animal.img
 
 END_CHAR
 

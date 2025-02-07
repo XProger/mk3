@@ -3,20 +3,20 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkstf.psx
+    include mkstf.ani
     ALIGN 4
-    include mkstf.psi
+    include mkstf.img
     ALIGN 4
     include mkstf.pal
     ALIGN 4
-    include common\bloodxp.psx
+    include common\bloodxp.ani
     ALIGN 4
-    include common\bloodxp.psi
+    include common\bloodxp.img
     ALIGN 4
     include common\bloodxp.pal
     ALIGN 4
-    include common\fatal.psx
+    include common\fatal.ani
     ALIGN 4
-    include common\fatal.psi
+    include common\fatal.img
 
 END_CHAR

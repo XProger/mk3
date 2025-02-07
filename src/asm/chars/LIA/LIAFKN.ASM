@@ -3,20 +3,20 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkliaf.psx
+    include mkliaf.ani
     ALIGN 4
-    include mkliaf.psi
+    include mkliaf.img
     ALIGN 4
-    include common\fatal.psx
+    include common\fatal.ani
     ALIGN 4
-    include common\fatal.psi
+    include common\fatal.img
     ALIGN 4
-    include rip\oripkn.psx
+    include rip\oripkn.ani
     ALIGN 4
-    include rip\oripkn.psi
+    include rip\oripkn.img
     ALIGN 4
     include rip\oripkn.pal
     ALIGN 4
-    include rip\oripskel.psi
+    include rip\oripskel.img
 
 END_CHAR

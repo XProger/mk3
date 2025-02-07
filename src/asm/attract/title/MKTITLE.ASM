@@ -97,10 +97,10 @@ _raidfly_module:
     DD  0
 
 _IMG:
-    include title.img
+    include MKTITLE.IMG
 
 _PAL:
-    include title.pal
+    include MKTITLE.PAL
 
 _END:
 

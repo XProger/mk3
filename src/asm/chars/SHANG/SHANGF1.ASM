@@ -3,18 +3,18 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkstf1.psx
+    include mkstf1.ani
     ALIGN 4
-    include mkstf1.psi
+    include mkstf1.img
     ALIGN 4
     include mkstf1.pal
     ALIGN 4
-    include common\fatal.psx
+    include common\fatal.ani
     ALIGN 4
-    include common\fatal.psi
+    include common\fatal.img
     ALIGN 4
-    include float\ofloat.psx
+    include float\ofloat.ani
     ALIGN 4
-    include float\ofloat.psi
+    include float\ofloat.img
 
 END_CHAR

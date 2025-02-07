@@ -3,23 +3,23 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkjaxf.psx
+    include mkjaxf.ani
     ALIGN 4
-    include mkjaxf.psi
+    include mkjaxf.img
     ALIGN 4
-    include common\bloodxp.psx
+    include common\bloodxp.ani
     ALIGN 4
-    include common\bloodxp.psi
+    include common\bloodxp.img
     ALIGN 4
     include common\bloodxp.pal
     ALIGN 4
-    include common\fatal.psx
+    include common\fatal.ani
     ALIGN 4
-    include common\fatal.psi
+    include common\fatal.img
     ALIGN 4
-    include cutup\ocutup.psx
+    include cutup\ocutup.ani
     ALIGN 4
-    include cutup\ocutup.psi
+    include cutup\ocutup.img
     ALIGN 4
     include cutup\ocutup.pal
 

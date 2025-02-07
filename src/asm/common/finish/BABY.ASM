@@ -3,9 +3,9 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include babyl.psx
+    include babyl.ani
     ALIGN 4
-    include babyl.psi
+    include babyl.img
     ALIGN 4
     include babyl.pal
 

@@ -2,14 +2,14 @@
 
 BEGIN_CHAR
 
-    include mklaoa.psx
+    include mklaoa.ani
     ALIGN 4
-    include mklaoa.psi
+    include mklaoa.img
     ALIGN 4
     include mklaoa.pal
     ALIGN 4
-    include common\animal.psx
+    include common\animal.ani
     ALIGN 4
-    include common\animal.psi
+    include common\animal.img
 
 END_CHAR

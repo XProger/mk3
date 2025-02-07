@@ -24,17 +24,17 @@ call :conv attract\story ATTRACT MKSTRY2
 call :conv attract\story ATTRACT MKSTRY3
 call :conv attract\story ATTRACT MKSZSTRY
 
-call :conv bkgd\bell BKGDS BKGDBELL
-call :conv bkgd\temple BKGDS BKGDTEMP
-call :conv bkgd\grave BKGDS BKGDGRAV
-call :conv bkgd\throne BKGDS BKGDPIT
-call :conv bkgd\subway BKGDS BKGDSBST
-call :conv bkgd\city BKGDS BKGDCITY
-call :conv bkgd\soul BKGDS BKGDSOUL
-call :conv bkgd\bridge BKGDS BKGDBRIG
-call :conv bkgd\hidden BKGDS BKGDPORT
-call :conv bkgd\mockpit BKGDS BKGDMOCK
-call :conv bkgd\shao BKGDS BKGDSKEN
+call :conv bkgd BKGDS BKGDBELL
+call :conv bkgd BKGDS BKGDTEMP
+call :conv bkgd BKGDS BKGDGRAV
+call :conv bkgd BKGDS BKGDPIT
+call :conv bkgd BKGDS BKGDSBST
+call :conv bkgd BKGDS BKGDCITY
+call :conv bkgd BKGDS BKGDSOUL
+call :conv bkgd BKGDS BKGDBRIG
+call :conv bkgd BKGDS BKGDPORT
+call :conv bkgd BKGDS BKGDMOCK
+call :conv bkgd BKGDS BKGDSKEN
 
 rm temp_split.txt 2>NUL
 rm temp.txt 2>NUL

@@ -3,15 +3,15 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mksk.psx
+    include mksk.ani
     ALIGN 4
-    include mksk.psi
+    include mksk.img
     ALIGN 4
     include mksk.pal
     ALIGN 4
-    include sklights.psx
+    include sklights.ani
     ALIGN 4
-    include sklights.psi
+    include sklights.img
     ALIGN 4
     include sklights.pal
 

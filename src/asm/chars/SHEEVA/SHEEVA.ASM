@@ -3,12 +3,12 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mksg.psx
+    include mksg.ani
     ALIGN 4
-    include mksg.psi
+    include mksg.img
     ALIGN 4
     include mksg.pal
     ALIGN 4
-    include sgb.psi
+    include sgb.img
 
 END_CHAR

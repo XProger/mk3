@@ -3,14 +3,14 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mkrobo2b.psx
+    include mkrobo2b.ani
     ALIGN 4
-    include baby\babyr2.psx
+    include baby\babyr2.ani
     ALIGN 4
-    include baby\babyr2.psi
+    include baby\babyr2.img
     ALIGN 4
     include baby\babyr2.pal
     ALIGN 4
-    include baby\babyxpld.psi
+    include baby\babyxpld.img
 
 END_CHAR

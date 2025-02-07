@@ -3,12 +3,12 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mksonya.psx
+    include mksonya.ani
     ALIGN 4
-    include mksonya.psi
+    include mksonya.img
     ALIGN 4
     include mksonya.pal
     ALIGN 4
-    include sbb.psi
+    include sbb.img
 
 END_CHAR

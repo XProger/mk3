@@ -3,43 +3,43 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mktuskf.psx
+    include mktuskf.ani
     ALIGN 4
-    include mktuskf.psi
+    include mktuskf.img
     ALIGN 4
-    include common\arm2.psx
+    include common\arm2.ani
     ALIGN 4
-    include common\arm2.psi
+    include common\arm2.img
     ALIGN 4
-    include common\leg.psx
+    include common\leg.ani
     ALIGN 4
-    include common\leg.psi
+    include common\leg.img
     ALIGN 4
-    include common\bone.psx
+    include common\bone.ani
     ALIGN 4
-    include common\bone.psi
+    include common\bone.img
     ALIGN 4
-    include common\cage.psx
+    include common\cage.ani
     ALIGN 4
-    include common\cage.psi
+    include common\cage.img
     ALIGN 4
-    include common\skull.psx
+    include common\skull.ani
     ALIGN 4
-    include common\skull.psi
+    include common\skull.img
     ALIGN 4
     include common\flesh.pal
     ALIGN 4
-    include common\fatal.psx
+    include common\fatal.ani
     ALIGN 4
-    include common\fatal.psi
+    include common\fatal.img
     ALIGN 4
-    include float\ofloat.psx
+    include float\ofloat.ani
     ALIGN 4
-    include float\ofloat.psi
+    include float\ofloat.img
     ALIGN 4
-    include bighead\obighead.psx
+    include bighead\obighead.ani
     ALIGN 4
-    include bighead\obighead.psi
+    include bighead\obighead.img
     ALIGN 4
     include bighead\obighead.pal
 

@@ -3,12 +3,12 @@
 BEGIN_CHAR
 
     ALIGN 4
-    include mklao.psx
+    include mklao.ani
     ALIGN 4
-    include mklao.psi
+    include mklao.img
     ALIGN 4
     include mklao.pal
     ALIGN 4
-    include klb.psi
+    include klb.img
 
 END_CHAR
