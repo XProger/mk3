@@ -821,12 +821,14 @@ uint16 LoadTPage(uint32 *pix, int tp, int abr, int x, int y, int w, int h)
     switch (tp)
     {
         case 0: // 4-bit
+            ASSERT(0);
             w >>= 2;
             break;
         case 1: // 8-bit
             w >>= 1;
             break;
         default: // 16-bit
+            ASSERT(0);
             break;
     }
 

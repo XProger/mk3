@@ -238,9 +238,6 @@ COMB8:
 
 		current_proc->a7=(ADDRESS)ctbl;
 
-#if SONY_PSX
-		/* -SONY- conv note code spcae is 0x8000000 or greater */
-#endif
 //WIN95	if ((uint32)ctbl->c_next >= 0x80000000)
 		if ((uint32)ctbl->c_next >= 0x400000)
 		{

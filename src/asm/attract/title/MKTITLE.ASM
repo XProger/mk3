@@ -102,15 +102,4 @@ _IMG:
 _PAL:
     include MKTITLE.PAL
 
-_END:
-
-    ALIGN 4
-; OVL_HEADER
-    DD _IMG - _START
-    DD _PAL - _START
-    DD _END - _START
-
-_MKTITLE_END:
-
-    _DATA ENDS
-    end
+END_BKGD

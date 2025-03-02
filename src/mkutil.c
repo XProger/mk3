@@ -217,22 +217,6 @@ void sans_repell_3(void)
 void clr_scrn(void)
 {
     // TODO specific clear screen?
-#if 0
-#if SONY_PSX
-	DrawSync(0);                                                                    // wait for everything to finish
-
-	cdb = &db;
-	curr_prim=cdb->obj_prim;                           /* setup prim ptr */
-	cdb->box_ptr=cdb->box_prim;                                     /* setup prim ptr for boxes */
-	cdb->ot_ptr=cdb->ot+1;                                          /* set ot ptr */
-	ClearOTag(cdb->ot+1, OTSIZE-1);                         /* clear ordering table, leave clear primitive */
-	PutDrawEnv(&cdb->draw);                 /* update drawing environment */
-	PutDispEnv(&cdb->disp);                 /* update display environment */
-	CallOnBigStack((void*)DrawOTag, cdb->ot);                                                              /* draw */
-	DrawSync(0);                                                                    // wait for everything to finish
-#endif
-#endif
-
 	return;
 }
 
@@ -1817,9 +1801,6 @@ OBJECT *gbo_dmawnz(OIMGTBL *frame,void *heapptr,void *palram)
 	obj->oheap=heapptr;
 
 	/* gbo3 */
-	//-NOTE- SONY PSX CODE DEPENDENT at 0x80000000
-#if SONY_PSX
-#endif
 //WIN95: FIX_HARD_SONY_MEMORY_ADDRESSES
 //	if ((sint32)((frame+1)->isagptr)<0)
 //		palram=(frame+1)->isagptr;

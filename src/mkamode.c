@@ -358,7 +358,7 @@ void title_page(void)
 	object_initialize();
 	do_background(BKGD_MK3_TITLE);
 	//pds_centered(revnum,160,224);
-	//process_sleep(0x40*5);
+	process_sleep(0x40*5);
 	smooth_black_retp();
 #endif
 	return;
