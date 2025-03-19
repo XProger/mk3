@@ -770,7 +770,6 @@ void cd_preload_bkgd(void)
 	}
 
     do_background(save_curback);
-	//texture_level_load(table_o_levels[save_curback],ASYNC_LOAD);
 	bkgd_preload=1;
 
 	return;

@@ -32,7 +32,7 @@ static int conditional_read(int    readflag,
 static void assigntrackstat(track_status *ptk_stat,
                             track_data *ptk_info);
 
-static File_IO_Struct *fp_wmd_file = 0;
+//static File_IO_Struct *fp_wmd_file = 0;
 
 //static int sysinit = 0;
 static int module_loaded = 0;

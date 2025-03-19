@@ -117,7 +117,6 @@ hString pds_right(char *pa8,short pa9x,short pa9y);
 hString pds_left(char *pa8,short pa9x,short pa9y);
 
 
-void setup_text_fonts(void);
 void lm_printf(FNTSETUP *);
 void lm_printf_p1(FNTSETUP *fnt_info,uint16 parm1);
 void printf_p1(char *msg,uint16 parm1);

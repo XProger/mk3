@@ -783,22 +783,31 @@ int DLoadImage(RECT *rect, u_sint32 *p)
 
  Description:	load in text fonts and control panel art (perm) only need to do once
 ******************************************************************************/
+typedef struct
+{
+    sint32 offset;
+    sint16 x, y, w, h;
+} TPAGE_INFO;
+
 void load_perm_art(void)
 {
-    // TODO combine FONT.BIN, CONTROLP.BIN and LOADING.BIN into COMMON.BIN
+    ADDRESS *ptr = (ADDRESS*)p2_heap;
+    TPAGE_INFO *info;
+    sint32 i, num_pages;
 
-	/* load control panel graphics */
-	texture_level_load(LVL_CONTROL,SYNC_LOAD);
-	control_floor_tpage=LoadTPage((uint32*)p2_heap,TEXTURE_MODE,0,CP_TEXT_X,CP_TEXT_Y,256,256);		// 0 trans for score bar
+    CallOnBigStack((void*)app_fread, "BKGDS\\COMMON.OVL", SYNC_LOAD, p2_heap);
 
-	/* load loading message graphics */
-	texture_level_load(LVL_LOADING,SYNC_LOAD);
-	load_tpage=LoadTPage((uint32*)p2_heap,TEXTURE_MODE,0,LOADING_BASE_X,LOADING_BASE_Y,256,70);		// 0 trans for score bar
+    num_pages = GET_LONG(ptr)++;
+    info = (TPAGE_INFO*)ptr;
 
-	/* load text graphics */
-	setup_text_fonts();
+    ASSERT(num_pages == ArrayCount(tpages));
 
-	return;
+    for (i = 0; i < num_pages; i++, info++)
+    {
+        tpages[i] = LoadTPage((uint32*)(p2_heap + info->offset), TEXTURE_MODE, 0, info->x, info->y, info->w, info->h);
+    }
+
+    font_lists[0].f_tpage = font_lists[1].f_tpage = font_lists[2].f_tpage = font_tpage;
 }
 
 uint32 pad_state;

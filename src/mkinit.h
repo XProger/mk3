@@ -46,7 +46,7 @@ __EXTERN__ int prof_draw_end;
 /*
  *	PROTOTYPES
  */
-int main(void);
+void mkinit(void);
 void main_init(void);
 void dipinit(void);
 void wipeout(void);

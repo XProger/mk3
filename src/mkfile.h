@@ -21,10 +21,12 @@
 #define CD_FILE	_CD_VERSION_
 #define PC_FILE	(CD_FILE^1)
 
+#if 0
 #if _CD_VERSION_ == 1
 typedef PsxCd_File File_IO_Struct;
 #else
 typedef FILE* File_IO_Struct;
+#endif
 #endif
 
 /* character data type */
@@ -105,9 +107,9 @@ typedef FILE* File_IO_Struct;
 #define LVL_LKSTORY			36
 
 #define LVL_OPTTEXT			38
-#define LVL_CONTROL			39
-#define LVL_FONTS			40
-#define LVL_LOADING		41
+#define LVL_COMMON			39
+#define _LVL_FONTS			40 // unused
+#define _LVL_LOADING		41 // unused
 
 #define LVL_PORTAL 			42
 #define LVL_GRADIENT		43
@@ -147,7 +149,6 @@ __EXTERN__ void *player_heap_ptr;		// remember what my heap ptr was before fatal
 
 int LoadBinToVram(char *path,int x,int y); // by peter k.
 
-int texture_level_load(uint16 level,uint16 sync);
 int character_texture_load(uint16 pchar,uint16 type,void *dest,uint16 sync);
 int generic_overlay_load(uint16 overnum);
 uint8 *special_fx_load(uint16 fxtype);

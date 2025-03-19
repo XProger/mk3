@@ -30,7 +30,7 @@ _a_dave_explode:
 _PUFF1:
 	DD PUFF1_IMG-_explode_anims
 	DW 14, 16, 6, 8
-	DD _PUFF_P
+	DD _PUFF_P-_explode_anims
 PUFF2:
 	DD PUFF2_IMG-_explode_anims
 	DW 16, 22, 7, 11
@@ -48,7 +48,7 @@ BIGXPLOD1:
 BIGXPLOD1_SUB:
 	DD BIGXPLOD1_IMG-_explode_anims
 	DW 54, 46, 27, 22
-	DD _XPLODZ_P
+	DD _XPLODZ_P-_explode_anims
 BIGXPLOD3:
 	DD BIGXPLOD3_SUB-_explode_anims, 0
 BIGXPLOD3_SUB:

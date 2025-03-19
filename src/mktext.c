@@ -408,34 +408,6 @@ hString pds_right(char *pa8,short pa9x,short pa9y)
 }
 
 /******************************************************************************
- Function: void setup_text_fonts(void)
-
- By: David Schwartz
-
- Date: Jan 1995
-
- Parameters: None
-
- Returns: None
-
- Description:	load in text fonts, setup to use printfs, etc
-******************************************************************************/
-void setup_text_fonts(void)
-{
-	RECT_PSX frame;
-
-	/* load fonts into VRAM */
-	frame.w=128;
-	frame.h=60;
-	frame.x=FONT_15_BASE_X;
-	frame.y=FONT_15_BASE_Y;
-	texture_level_load(LVL_FONTS,SYNC_LOAD);
-	LoadImagePSX(&frame,(uint32*)p2_heap);
-	font_lists[0].f_tpage=font_lists[1].f_tpage=font_lists[2].f_tpage=GetTPage(TEXTURE_MODE,TRANS_RATE,FONT_15_BASE_X,FONT_15_BASE_Y);
-	return;
-}
-
-/******************************************************************************
  Function: void lm_printf(FNTSETUP *fnt_info)
 
  By: David Schwartz

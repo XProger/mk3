@@ -11,8 +11,10 @@
 #ifndef __system_h__
 #define __system_h__
 
+#ifndef __3DO__
 #include <stddef.h>
 #include <stdio.h>
+#endif
 
 typedef signed char sint8;
 typedef signed short sint16;
@@ -79,7 +81,7 @@ typedef unsigned int uint32;
 /*
  * Debugging Macros
  */
-#if _DEBUG
+#ifdef _DEBUG
 #define CPRT(s) printf("%s\n", s)
 #else
 #define CPRT(s)
@@ -308,14 +310,20 @@ typedef struct c_reg {
 
 
 /* Player Heap Area */
+#ifdef __3DO__
+#define PLAYER_HEAP_SIZE	(2) // TODO remove
+#else
 #define PLAYER_HEAP_SIZE	((494500*2)*2) // TODO restore
+#endif
 
 /*
  *	RAM
  */
+__EXTERN__ uint16 tpages[3];
 __EXTERN__ uint16 bkgd_base_tpage;			/* base texture page for backgrounds */
-__EXTERN__ uint16 control_floor_tpage;		/* tpage info for control panel texture page & floors */
-__EXTERN__ uint16 load_tpage;				/* loading message tpage */
+#define control_floor_tpage tpages[0]		/* tpage info for control panel texture page & floors */
+#define font_tpage          tpages[1]		/* tpage font */
+#define load_tpage          tpages[2]		/* loading message tpage */
 
 __EXTERN__ sint32 vbEvent;					/* event # for vblank routine */
 
@@ -327,7 +335,12 @@ __EXTERN__ uint16 game_map_tbl[MAP_TBL_ENTRIES];			// table for non fight modes
 //WIN95: FIX_REMOVED_EXECESS_HEAPS 
 //#define DECOMP_BUFFER_SIZE	(1024*50)			/* # of bytes in image decomp buffer */
 // TODO use hw RLE compression
-#define DECOMP_BUFFER_SIZE	(1024*80)			/* # of bytes in image decomp buffer */
+#ifdef __3DO__
+    #define DECOMP_BUFFER_SIZE	4
+#else
+    #define DECOMP_BUFFER_SIZE	(1024*80)			/* # of bytes in image decomp buffer */
+#endif
+
 __EXTERN__ uint32 image_dcomp_buffer[DECOMP_BUFFER_SIZE/4];  // holds both image decomp buffers // TODO remove decomp
 __EXTERN__ uint32 *idcomp_ptr;							   // decomp buffer ptr to next free area
 __EXTERN__ uint32 *idcomp_base;
@@ -410,7 +423,6 @@ int CheckForDefautNoKeys(int buttonix);
 
 char* MapStartKeyToString(int player);
 
-void app_init(void);
 void app_blit(void);
 void app_sync(void);
 void app_fread(char *name, sint32 sync, void *buf);

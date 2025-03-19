@@ -9,16 +9,9 @@
 ; Mortal Kombat III Blood Animation Textures
 ;******************************************************************************/
 
-    include mkchar.i
+    include overlay.i
 
-    EXTRN _BLOOD_P:DWORD
-    EXTRN _BODY_P:DWORD
-    EXTRN _CAGE_P:DWORD
-    EXTRN _GBODY_P:DWORD
-    EXTRN _BLDXPD_P:DWORD
-    EXTRN _SMDRIP_P:DWORD
-
-    _DATA SEGMENT PARA PUBLIC USE32 'DATA'
+BEGIN_CHAR
 
     ALIGN 4
     PUBLIC _blood_anims
@@ -218,12 +211,12 @@ DRIP7:
 _STAB1:
     DD STAB1_IMG - _blood_anims
     DW 6, 9, 0, 5
-    DD   _BLOOD_P
+    DD   _BLOOD_P - _blood_anims
     PUBLIC _BIGBLD1
 _BIGBLD1:
     DD BIGBLD1_IMG - _blood_anims
     DW 14, 9, 5,  - 22
-    DD   _BLOOD_P
+    DD   _BLOOD_P - _blood_anims
 bludglob1:
     DD bludglob1_IMG - _blood_anims
     DW 6, 18, 0, 0
@@ -263,42 +256,54 @@ bludglob12:
 SMDRIP1:
     DD SMDRIP1_IMG - _blood_anims
     DW 2, 5, 0, 0
-    DD   _SMDRIP_P
+    DD   _SMDRIP_P - _blood_anims
 SMDRIP2:
     DD SMDRIP2_IMG - _blood_anims
     DW 2, 9, 0, 0
-    DD   _SMDRIP_P
+    DD   _SMDRIP_P - _blood_anims
 SMDRIP3:
     DD SMDRIP3_IMG - _blood_anims
     DW 2, 13, 0, 0
-    DD   _SMDRIP_P
+    DD   _SMDRIP_P - _blood_anims
 SMDRIP4:
     DD SMDRIP4_IMG - _blood_anims
     DW 2, 13, 0, 0
-    DD   _SMDRIP_P
+    DD   _SMDRIP_P - _blood_anims
 SMDRIP5:
     DD SMDRIP5_IMG - _blood_anims
     DW 2, 13, 0, 0
-    DD   _SMDRIP_P
+    DD   _SMDRIP_P - _blood_anims
 SMDRIP6:
     DD SMDRIP6_IMG - _blood_anims
     DW 2, 13, 0, 0
-    DD   _SMDRIP_P
+    DD   _SMDRIP_P - _blood_anims
 SMDRIP7:
     DD SMDRIP7_IMG - _blood_anims
     DW 2, 13, 0, 0
-    DD   _SMDRIP_P
+    DD   _SMDRIP_P - _blood_anims
 SMDRIP8:
     DD SMDRIP8_IMG - _blood_anims
     DW 7, 10, 3,  - 3
-    DD   _SMDRIP_P
+    DD   _SMDRIP_P - _blood_anims
 SMDRIP9:
     DD SMDRIP9_IMG - _blood_anims
     DW 14, 4, 6,  - 9
-    DD   _SMDRIP_P
+    DD   _SMDRIP_P - _blood_anims
 
+    ALIGN 4
+_PAL:
+_BLOOD_P: 
+    DD 15
+    DW 00000H, 0675CH, 0467BH, 0297AH, 0043EH, 00CBCH, 00C9CH, 010B7H, 00C98H, 00C95H
+    DW 01096H, 00430H, 00C8FH, 0042EH, 0042CH
+
+    ALIGN 4
+_SMDRIP_P: 
+    DD 4
+    DW 00000H, 0571DH, 010BAH, 01096H
+
+    ALIGN 4
+_IMG:
     include chars\blood\mkblood.img
 
-
-    _DATA ENDS
-    end
+END_CHAR

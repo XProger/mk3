@@ -930,20 +930,12 @@ void init_background_module(void *module_ptr)
 ******************************************************************************/
 void bkgd_texture_load(uint16 tsx,uint16 tsy)
 {
-	uint16 results;
-	//uint32 entry;
-
 	if (table_o_levels[load_bkgd]!=load_level && table_o_levels[load_bkgd]!=LVL_NONE)
 	{
 		/* set new level & load data into VRAM */
 		load_level=table_o_levels[load_bkgd];
 
-		if ( !bkgd_preload )
-			results=texture_level_load(load_level,SYNC_LOAD);
-		else 
-			results=0;
-
-		if (results==0)
+		if (bkgd_preload)
 			vram_texture_load(tsx,tsy,(ADDRESS *)p2_heap);
 
 		bkgd_preload=0;

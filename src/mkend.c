@@ -712,7 +712,8 @@ void shao_kahn_death_fx(void)
 
 #if FASTSHAO==1			// preload background texture data into heap
 	ta1=0;
-	texture_level_load(table_o_levels[BKGD_SKDIE1_MOD],ASYNC_LOAD);
+    ASSERT(0); // TODO or not TODO?
+	//texture_level_load(table_o_levels[BKGD_SKDIE1_MOD],ASYNC_LOAD);
 	process_sleep(0x50);
 	while ( psxcd_async_on() )
 		process_sleep(1);

@@ -122,7 +122,7 @@ uint16 primmax=0;
 extern uint16 watchdog;
 
 /******************************************************************************
- Function: void main(void)
+ Function: void mkmain(void)
 
  By: David Schwartz
 
@@ -134,7 +134,7 @@ extern uint16 watchdog;
 
  Description:	This is were the game starts.
 ******************************************************************************/
-int main(void)
+void mkinit(void)
 {
 	uint16 swindex;
 	uint16 swpid;
@@ -143,14 +143,8 @@ int main(void)
 	ADDRESS *display_list;
     PRIM prim;
 
-//BuildSoundFiles();
-
     p1_heap = &player_heap[0];
     p2_heap = &player_heap[PLAYER_HEAP_SIZE / 2];
-
-	//WIN95 Allocate heaps
-	#ifdef FORCE_ALLOCATES
-	#endif
 	
 #if PROFILE	  
 	int vstart,vend;
@@ -168,8 +162,6 @@ int main(void)
 #if COLLISION_BOX
 	f_colbox=0;
 #endif
-
-    app_init();
 
 	psxcd_init();
 
@@ -434,8 +426,6 @@ int main(void)
 		// blt or flip frame 
         app_blit();
 	}
-
-	return 0;
 }
 
 /******************************************************************************
