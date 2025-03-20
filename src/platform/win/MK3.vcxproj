@@ -66,6 +66,7 @@
     <ClCompile Include="..\..\mksony.c" />
     <ClCompile Include="..\..\mksound.c" />
     <ClCompile Include="..\..\mkstat.c" />
+    <ClCompile Include="..\..\mkstk.c" />
     <ClCompile Include="..\..\mktext.c" />
     <ClCompile Include="..\..\mkutil.c" />
     <ClCompile Include="..\..\mkvs.c" />
@@ -145,7 +146,6 @@
     <MASM Include="..\..\asm\mknames.asm" />
     <MASM Include="..\..\asm\mkpalrgb.asm" />
     <MASM Include="..\..\asm\mkscombo.asm" />
-    <MASM Include="..\..\asm\mkstk.asm" />
     <MASM Include="..\..\asm\mktextdt.asm" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

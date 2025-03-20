@@ -1765,7 +1765,7 @@ uint16 strike_check_box(OBJECT *obj,uint16 pa0,short pa1x,short pa1y,short pa2x,
 {
 	short damage;
 	short temp,bar_reduce,duck_flag;
-	STRKTBL *strkinfo;
+	const STRKTBL *strkinfo;
 
 	XYTYPE tl_attack,lr_attack;					// attackers box pos
 	XYTYPE tl_defend,lr_defend;					// defenders box pos
@@ -1871,7 +1871,7 @@ uint16 strike_check_box(OBJECT *obj,uint16 pa0,short pa1x,short pa1y,short pa2x,
 
  Description:	looks for collisions on "strike" routines
 ******************************************************************************/
-uint16 strike_check(STRKTBL *strkinfo,uint16 testflag)
+uint16 strike_check(const STRKTBL *strkinfo,uint16 testflag)
 {
 	short damage;
 	short temp,bar_reduce,duck_flag;

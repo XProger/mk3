@@ -14,7 +14,6 @@
     <ClCompile Include="..\..\bkgdsoul.c" />
     <ClCompile Include="..\..\bkgdtemp.c" />
     <ClCompile Include="..\..\lcdload.c" />
-    <ClCompile Include="..\..\loadaddr.c" />
     <ClCompile Include="..\..\mkamode.c" />
     <ClCompile Include="..\..\mkani.c" />
     <ClCompile Include="..\..\mkanimal.c" />
@@ -57,6 +56,7 @@
     <ClCompile Include="..\..\mksony.c" />
     <ClCompile Include="..\..\mksound.c" />
     <ClCompile Include="..\..\mkstat.c" />
+    <ClCompile Include="..\..\mkstk.c" />
     <ClCompile Include="..\..\mktext.c" />
     <ClCompile Include="..\..\mkutil.c" />
     <ClCompile Include="..\..\mkvs.c" />
@@ -135,22 +135,10 @@
     <MASM Include="..\..\asm\mkbloodt.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mkdteam.asm">
-      <Filter>asm</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mkenddt.asm">
-      <Filter>asm</Filter>
-    </MASM>
     <MASM Include="..\..\asm\mkexplod.asm">
       <Filter>asm</Filter>
     </MASM>
     <MASM Include="..\..\asm\mkfight.asm">
-      <Filter>asm</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mkgrad.asm">
-      <Filter>asm</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mkmarkdt.asm">
       <Filter>asm</Filter>
     </MASM>
     <MASM Include="..\..\asm\mknames.asm">
@@ -160,9 +148,6 @@
       <Filter>asm</Filter>
     </MASM>
     <MASM Include="..\..\asm\mkscombo.asm">
-      <Filter>asm</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mkstk.asm">
       <Filter>asm</Filter>
     </MASM>
     <MASM Include="..\..\asm\mktextdt.asm">

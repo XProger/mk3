@@ -4,6 +4,7 @@
 #include "mkfile.h"
 #include "mkos.h"
 #include "mkgame.h"
+#include "mkinit.h"
 
 #include <windows.h>
 
@@ -107,41 +108,6 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
     return 0;
 }
 
-void app_init(void)
-{
-	int wx, wy;
-    WNDCLASSEX wcex;
-    RECT r = { 0, 0, wnd_width, wnd_height };
-
-    AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, 0);
-    wx = (GetSystemMetrics(SM_CXSCREEN) - (r.right - r.left)) / 2;
-    wy = (GetSystemMetrics(SM_CYSCREEN) - (r.bottom - r.top)) / 2;
-
-    memset(&wcex, 0, sizeof(wcex));
-    wcex.cbSize         = sizeof(WNDCLASSEX);
-    wcex.style          = CS_HREDRAW | CS_VREDRAW;
-    wcex.hInstance      = GetModuleHandle(NULL);
-    wcex.hIcon          = LoadIcon(wcex.hInstance, "MAINICON");
-    wcex.hCursor        = LoadCursor(NULL, IDC_ARROW);
-    wcex.hbrBackground  = (HBRUSH)GetStockObject(BLACK_BRUSH);
-    wcex.lpszClassName  = "MK3";
-    wcex.hIconSm        = wcex.hIcon;
-    wcex.lpfnWndProc    = &app_proc;
-    RegisterClassEx(&wcex);
-
-    hWnd = CreateWindow("MK3", "Mortal Kombat 3", WS_OVERLAPPEDWINDOW, wx + r.left, wy + r.top, r.right - r.left, r.bottom - r.top, 0, 0, wcex.hInstance, 0);
-    hDC = GetDC(hWnd);
-
-    ShowWindow(hWnd, SW_SHOWDEFAULT);
-
-    sound_init();
-    input_init();
-    timer_init();
-
-    frame = timer_get_frame();
-    last_frame = frame - 1;
-}
-
 void app_fread(char *name, sint32 sync, void *buf)
 {
     sint32 size;
@@ -200,4 +166,43 @@ void app_sync(void)
         Sleep(1);
     }
     last_frame = frame;
+}
+
+int main(int argc, char **argv)
+{
+    int wx, wy;
+    WNDCLASSEX wcex;
+    RECT r = { 0, 0, wnd_width, wnd_height };
+
+    AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, 0);
+    wx = (GetSystemMetrics(SM_CXSCREEN) - (r.right - r.left)) / 2;
+    wy = (GetSystemMetrics(SM_CYSCREEN) - (r.bottom - r.top)) / 2;
+
+    memset(&wcex, 0, sizeof(wcex));
+    wcex.cbSize         = sizeof(WNDCLASSEX);
+    wcex.style          = CS_HREDRAW | CS_VREDRAW;
+    wcex.hInstance      = GetModuleHandle(NULL);
+    wcex.hIcon          = LoadIcon(wcex.hInstance, "MAINICON");
+    wcex.hCursor        = LoadCursor(NULL, IDC_ARROW);
+    wcex.hbrBackground  = (HBRUSH)GetStockObject(BLACK_BRUSH);
+    wcex.lpszClassName  = "MK3";
+    wcex.hIconSm        = wcex.hIcon;
+    wcex.lpfnWndProc    = &app_proc;
+    RegisterClassEx(&wcex);
+
+    hWnd = CreateWindow("MK3", "Mortal Kombat 3", WS_OVERLAPPEDWINDOW, wx + r.left, wy + r.top, r.right - r.left, r.bottom - r.top, 0, 0, wcex.hInstance, 0);
+    hDC = GetDC(hWnd);
+
+    ShowWindow(hWnd, SW_SHOWDEFAULT);
+
+    sound_init();
+    input_init();
+    timer_init();
+
+    frame = timer_get_frame();
+    last_frame = frame - 1;
+
+    mkinit();
+
+    return 0;
 }

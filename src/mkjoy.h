@@ -157,7 +157,7 @@ uint16 isa5(PROCESS *,uint16);
 short punch_strike_check(uint16 pa0);
 uint16 punch_sleep(uint16 sleeptime, sint32 strkoff);
 uint32 get_last_button(void);
-uint16 strike_check(STRKTBL *,uint16);
+uint16 strike_check(const STRKTBL *,uint16);
 uint16 strike_check_box(OBJECT *obj,uint16 pa0,short pa1x,short pa1y,short pa2x,short pa2y);
 uint16 bar_reducer(sint16,sint16*);
 void ochar_xlate_damage(uint16,sint16 *);

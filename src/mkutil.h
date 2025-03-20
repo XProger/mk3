@@ -39,10 +39,10 @@
 #define TH_SR		0x01					// takeover_him_routine: sr routine
 
 typedef struct s_strktbl {
-	short sxoff;							// lower right xoffset of collision box
-	short syoff;							// lower right yoffset of collision box
-	short sxsize;							// x size of collision box
-	short sysize;							// y size of collision box
+	sint16 sxoff;							// lower right xoffset of collision box
+	sint16 syoff;							// lower right yoffset of collision box
+	sint16 sxsize;							// x size of collision box
+	sint16 sysize;							// y size of collision box
 	uint16 sroutine;							// strike routine
 	uint16 sdamage;							// damage
 	uint16 sflags;							// various flags for strike
@@ -161,8 +161,8 @@ OBJECT *make_solid_object(uint16 pa0,uint16 pa3x,uint16 pa3y);
 void player_heap_adj(void);
 
 /* externals mkstk.s */
-extern STRKTBL **strike_tables[];
-extern STRKTBL *combo_strike_table[];
+extern const STRKTBL **strike_tables[];
+extern const STRKTBL *combo_strike_table[];
 
 /*
  *	MACROS
