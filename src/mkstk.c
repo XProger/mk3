@@ -359,7 +359,7 @@ static const STRKTBL *lk_strikes[] = {
     &stk_dummy              , // 14
     &stk_dummy              , //
     &stk_dummy              , //
-    &stk_dummy              , //
+    &stk_dummy                //
 };
 
 
@@ -568,7 +568,7 @@ static const STRKTBL *st_strikes[] = {
     &stk_dummy          , // 14
     &stk_dummy          , //
     &stk_dummy          , //
-    &stk_dummy          , //
+    &stk_dummy            //
 };
 
 
@@ -787,7 +787,7 @@ static const STRKTBL *sg_strikes[] = {
     &stk_dummy              , // 14
     &stk_dummy              , //
     &stk_dummy              , //
-    &stk_dummy              , //
+    &stk_dummy                //
 };
 
 
@@ -1462,7 +1462,7 @@ static const STRKTBL *robo_strikes[] = {
     &stk_ro_zap             , // 12
     &stk_ro_tele            , // 13
     &stk_ro_bomb            , // 14
-    &stk_spear              , // 15
+    &stk_spear                // 15
 };
 
 
@@ -1699,7 +1699,7 @@ static const STRKTBL *lia_strikes[] = {
     &stk_li_angle_zap       , // 12
     &stk_li_angle_zap2      , // 13
     &stk_li_angle_zap3      , // 14
-    &stk_li_forward         , // 15
+    &stk_li_forward           // 15
 };
 
 
@@ -1968,7 +1968,7 @@ static const STRKTBL *swat_strikes[] = {
     &stk_sw_prezap2         , // 14
     &stk_sw_zoom            , // 15
     &stk_sw_diag_zap2       , // 16
-    &stk_sw_stick_sweep     , // 17
+    &stk_sw_stick_sweep       // 17
 };
 
 
@@ -2187,7 +2187,7 @@ static const STRKTBL *sz_strikes[] = {
     &stk_dummy              , // 14
     &stk_dummy              , // 15
     &stk_dummy              , // 16
-    &stk_dummy              , // 17
+    &stk_dummy                // 17
 };
 
 
@@ -2223,7 +2223,7 @@ static const STRKTBL stk_ind_hi_punch = {
 };
 
 static const STRKTBL stk_ind_lo_punch = {
-    0x45+4      , // x offset of collision box
+    0x45 + 4    , // x offset of collision box
     0x1f        , // y offset of collision box
     0x37        , // x size of collision box
     0x1a        , // y size of collision box
@@ -2233,7 +2233,7 @@ static const STRKTBL stk_ind_lo_punch = {
 };
 
 static const STRKTBL stk_ind_sweep = {
-    0x6d+4      , // x offset of collision box
+    0x6d + 4    , // x offset of collision box
     0x68        , // y offset of collision box
     0x49        , // x size of collision box
     0x21        , // y size of collision box
@@ -2243,7 +2243,7 @@ static const STRKTBL stk_ind_sweep = {
 };
 
 static const STRKTBL stk_ind_duck_punch = {
-    0x45+4      , // x offset of collision box
+    0x45 + 4    , // x offset of collision box
     0x41        , // y offset of collision box
     0x37        , // x size of collision box
     0x1d        , // y size of collision box
@@ -2253,7 +2253,7 @@ static const STRKTBL stk_ind_duck_punch = {
 };
 
 static const STRKTBL stk_ind_duck_kickh = {
-    0x3b+4      , // x offset of collision box
+    0x3b + 4    , // x offset of collision box
     0x33        , // y offset of collision box
     0x3a        , // x size of collision box
     0x3c        , // y size of collision box
@@ -2263,7 +2263,7 @@ static const STRKTBL stk_ind_duck_kickh = {
 };
 
 static const STRKTBL stk_ind_duck_kickl = {
-    0x5e+4      , // x offset of collision box
+    0x5e + 4    , // x offset of collision box
     0x66        , // y offset of collision box
     0x46        , // x size of collision box
     0x20        , // y size of collision box
@@ -2293,7 +2293,7 @@ static const STRKTBL stk_ind_jump_punch = {
 };
 
 static const STRKTBL stk_ind_jump_kick = {
-    0x52+4      , // x offset of collision box
+    0x52 + 4    , // x offset of collision box
     0x04        , // y offset of collision box
     0x46        , // x size of collision box
     0x47        , // y size of collision box
@@ -2303,7 +2303,7 @@ static const STRKTBL stk_ind_jump_kick = {
 };
 
 static const STRKTBL stk_ind_flip_kick = {
-    0x52+4      , // x offset of collision box
+    0x52 + 4    , // x offset of collision box
     0x1b        , // y offset of collision box
     0x3c        , // x size of collision box
     0x37        , // y size of collision box
@@ -2313,7 +2313,7 @@ static const STRKTBL stk_ind_flip_kick = {
 };
 
 static const STRKTBL stk_ind_flip_punch = {
-    0x49+4      , // x offset of collision box
+    0x49 + 4    , // x offset of collision box
     0x19        , // y offset of collision box
     0x31        , // x size of collision box
     0x34        , // y size of collision box
@@ -2416,7 +2416,7 @@ static const STRKTBL *indian_strikes[] = {
     &stk_dummy              , // 14
     &stk_axe_up             , // 15
     &stk_dummy              , // 16
-    &stk_dummy              , // 17
+    &stk_dummy                // 17
 };
 
 
@@ -2642,13 +2642,13 @@ static const STRKTBL *jax_strikes[] = {
     &stk_dummy              , // 11
     &stk_jax_zap            , // 12
     &stk_jax_prezap         , // 13
-    &stk_noogy              , // 14
+    &stk_noogy                // 14
 };
 
 
 // Sonya strikes ================================
 static const STRKTBL stk_sonya_hikick = {
-    0x4b+8      , // x offset of collision box
+    0x4b + 8    , // x offset of collision box
     0x0f        , // y offset of collision box
     0x44        , // x size of collision box
     0x2e        , // y size of collision box
@@ -2658,7 +2658,7 @@ static const STRKTBL stk_sonya_hikick = {
 };
 
 static const STRKTBL stk_sonya_lokick = {
-    0x52+8      , // x offset of collision box
+    0x52 + 8    , // x offset of collision box
     0x30        , // y offset of collision box
     0x49        , // x size of collision box
     0x1f        , // y size of collision box
@@ -2668,7 +2668,7 @@ static const STRKTBL stk_sonya_lokick = {
 };
 
 static const STRKTBL stk_sonya_duck_punch = {
-    0x39+8      , // x offset of collision box
+    0x39 + 8    , // x offset of collision box
     0x40        , // y offset of collision box
     0x33        , // x size of collision box
     0x22        , // y size of collision box
@@ -2678,7 +2678,7 @@ static const STRKTBL stk_sonya_duck_punch = {
 };
 
 static const STRKTBL stk_sonya_duck_kickh = {
-    0x47+8      , // x offset of collision box
+    0x47 + 8    , // x offset of collision box
     0x33        , // y offset of collision box
     0x37        , // x size of collision box
     0x3e        , // y size of collision box
@@ -2688,7 +2688,7 @@ static const STRKTBL stk_sonya_duck_kickh = {
 };
 
 static const STRKTBL stk_sonya_duck_kickl = {
-    0x62+8      , // x offset of collision box
+    0x62 + 8    , // x offset of collision box
     0x6d        , // y offset of collision box
     0x46        , // x size of collision box
     0x1e        , // y size of collision box
@@ -2708,7 +2708,7 @@ static const STRKTBL stk_sonya_uppercut = {
 };
 
 static const STRKTBL stk_sonya_elbow = {
-    0x3d+8      , // x offset of collision box
+    0x3d + 8    , // x offset of collision box
     0x13        , // y offset of collision box
     0x29        , // x size of collision box
     0x27        , // y size of collision box
@@ -2718,7 +2718,7 @@ static const STRKTBL stk_sonya_elbow = {
 };
 
 static const STRKTBL stk_sonya_knee = {
-    0x40+8      , // x offset of collision box
+    0x40 + 8    , // x offset of collision box
     0x2e        , // y offset of collision box
     0x2b        , // x size of collision box
     0x37        , // y size of collision box
@@ -2728,7 +2728,7 @@ static const STRKTBL stk_sonya_knee = {
 };
 
 static const STRKTBL stk_sonya_roundh = {
-    0x48+8      , // x offset of collision box
+    0x48 + 8    , // x offset of collision box
     0x0d        , // y offset of collision box
     0x37        , // x size of collision box
     0x10        , // y size of collision box
@@ -2738,7 +2738,7 @@ static const STRKTBL stk_sonya_roundh = {
 };
 
 static const STRKTBL stk_sonya_sweep = {
-    0x5d+8      , // x offset of collision box
+    0x5d + 8    , // x offset of collision box
     0x6e        , // y offset of collision box
     0x49        , // x size of collision box
     0x1b        , // y size of collision box
@@ -2748,7 +2748,7 @@ static const STRKTBL stk_sonya_sweep = {
 };
 
 static const STRKTBL stk_sonya_flip_kick = {
-    0x41+8      , // x offset of collision box
+    0x41 + 8    , // x offset of collision box
     0x23        , // y offset of collision box
     0x42        , // x size of collision box
     0x22        , // y size of collision box
@@ -2758,7 +2758,7 @@ static const STRKTBL stk_sonya_flip_kick = {
 };
 
 static const STRKTBL stk_sonya_flip_punch = {
-    0x3e+8      , // x offset of collision box
+    0x3e + 8    , // x offset of collision box
     0x10        , // y offset of collision box
     0x31        , // x size of collision box
     0x31        , // y size of collision box
@@ -2768,7 +2768,7 @@ static const STRKTBL stk_sonya_flip_punch = {
 };
 
 static const STRKTBL stk_sonya_jump_punch = {
-    0x3e+8      , // x offset of collision box
+    0x3e + 8    , // x offset of collision box
     0x10        , // y offset of collision box
     0x31        , // x size of collision box
     0x31        , // y size of collision box
@@ -2778,7 +2778,7 @@ static const STRKTBL stk_sonya_jump_punch = {
 };
 
 static const STRKTBL stk_sonya_jump_kick = {
-    0x3e+8      , // x offset of collision box
+    0x3e + 8    , // x offset of collision box
     0x15        , // y offset of collision box
     0x39        , // x size of collision box
     0x3f        , // y size of collision box
@@ -2808,7 +2808,7 @@ static const STRKTBL stk_sonya_lo_punch = {
 };
 
 static const STRKTBL stk_sonya_leg = {
-    0x6b+8      , // x offset of collision box
+    0x6b + 8    , // x offset of collision box
     0x22        , // y offset of collision box
     0x48        , // x size of collision box
     0x4d        , // y size of collision box
@@ -3115,7 +3115,7 @@ static const STRKTBL *kano_strikes[] = {
     &stk_kano_swipe         , // 12
     &stk_kano_roll          , // 13 - kano ball roll
     &stk_kano_prezap        , // 14
-    &stk_kano_zap           , // 15
+    &stk_kano_zap             // 15
 };
 
 
@@ -3306,5 +3306,5 @@ const STRKTBL *combo_strike_table[] = {
     &stk_hard_combo2    , // 12
     &stk_combo3         , // 13
     &stk_combo4         , // 14
-    &stk_combo5         , // 15
+    &stk_combo5           // 15
 };

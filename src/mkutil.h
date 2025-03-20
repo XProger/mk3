@@ -43,7 +43,7 @@ typedef struct s_strktbl {
 	sint16 syoff;							// lower right yoffset of collision box
 	sint16 sxsize;							// x size of collision box
 	sint16 sysize;							// y size of collision box
-	uint16 sroutine;							// strike routine
+	uint16 sroutine;						// strike routine
 	uint16 sdamage;							// damage
 	uint16 sflags;							// various flags for strike
 } STRKTBL;

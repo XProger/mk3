@@ -42,119 +42,118 @@
 /******************************************************************************/
 
 /* located in mkcombo.s */
-extern uint16 scom_robo_zap1[];
-extern uint16 scom_robo_zap2[];
-extern uint16 scom_robo_net[];
-extern uint16 scom_bomb_mid[];
-extern uint16 scom_bomb_full[];
-extern uint16 scom_robo_tele[];
-extern uint16 scom_robo2_tele[];
-extern uint16 scom_robo_air_grab[];
-extern uint16 scom_fly[];
-extern uint16 scom_lia_anglez[];
-extern uint16 scom_dash[];
-extern uint16 scom_jax_zap2[];
-extern uint16 scom_jax_zap1[];
-extern uint16 scom_bike[];
-extern uint16 scom_ind_charge[];
-extern uint16 scom_sonya_zap[];
-extern uint16 scom_sky_zap_on[];
-extern uint16 scom_sky_zap_behind[];
-extern uint16 scom_sky_zap_front[];
-extern uint16 scom_sw_zap[];
-extern uint16 scom_lao_teleport[];
-extern uint16 scom_lao_angle_kick[];
-extern uint16 scom_lao_zap[];
-extern uint16 scom_axe_up[];
+extern const uint16 scom_robo_zap1[];
+extern const uint16 scom_robo_zap2[];
+extern const uint16 scom_robo_net[];
+extern const uint16 scom_bomb_mid[];
+#define scom_bomb_full scom_robo_tele
+extern const uint16 scom_robo_tele[];
+extern const uint16 scom_robo2_tele[];
+extern const uint16 scom_robo_air_grab[];
+extern const uint16 scom_fly[];
+extern const uint16 scom_lia_anglez[];
+extern const uint16 scom_dash[];
+extern const uint16 scom_jax_zap2[];
+extern const uint16 scom_jax_zap1[];
+extern const uint16 scom_bike[];
+extern const uint16 scom_ind_charge[];
+extern const uint16 scom_sonya_zap[];
+extern const uint16 scom_sky_zap_on[];
+extern const uint16 scom_sky_zap_behind[];
+extern const uint16 scom_sky_zap_front[];
+extern const uint16 scom_sw_zap[];
+extern const uint16 scom_lao_teleport[];
+extern const uint16 scom_lao_angle_kick[];
+extern const uint16 scom_lao_zap[];
 
 /* secret move externs */
-extern SMOVE sm_all_ro[];
-extern SMOVE sm_smoke_lkc[];
-extern SMOVE sm_smoke_uc[];
-extern SMOVE sm_smoke_dc[];
-extern SMOVE sm_smoke_hkc[];
-extern SMOVE sm_smoke_bc[];
-extern SMOVE sm_smoke_lpc[];
-extern SMOVE sm_smoke_rc[];
-extern SMOVE sm_kano_hpc[];
-extern SMOVE sm_kano_lpo[];
-extern SMOVE sm_kano_lkc[];
-extern SMOVE sm_kano_hpo[];
-extern SMOVE sm_robo2_uc[];
-extern SMOVE sm_robo1_dc[];
-extern SMOVE sm_robo1_uc[];
-extern SMOVE sm_robo_hkc[];
-extern SMOVE sm_robo_bc[];
-extern SMOVE sm_robo2_hpc[];
-extern SMOVE sm_robo2_dc[];
-extern SMOVE sm_robo2_rc[];
-extern SMOVE sm_lia_uc[];
-extern SMOVE sm_lia_hpc[];
-extern SMOVE sm_lia_bc[];
-extern SMOVE sm_lia_lpc[];
-extern SMOVE sm_sz_rc[];
-extern SMOVE sm_sz_uc[];
-extern SMOVE sm_sz_lpc[];
-extern SMOVE sm_sz_hkc[];
-extern SMOVE sm_ind_lpc[];
-extern SMOVE sm_ind_bc[];
-extern SMOVE sm_ind_dc[];
-extern SMOVE sm_ind_hpo[];
-extern SMOVE sm_ind_hpc[];
-extern SMOVE sm_ind_hkc[];
-extern SMOVE sm_sonya_hpc[];
-extern SMOVE sm_sonya_dc[];
-extern SMOVE sm_sonya_rc[];
-extern SMOVE sm_sonya_lpo[];
-extern SMOVE sm_sonya_lkc[];
-extern SMOVE sm_jax_lpc[];
-extern SMOVE sm_jax_lkc[];
-extern SMOVE sm_jax_bo[];
-extern SMOVE sm_jax_lpo[];
-extern SMOVE sm_sw_bc[];
-extern SMOVE sm_sw_lkc[];
-extern SMOVE sm_swat_hkc[];
-extern SMOVE sm_swat_lpc[];
-extern SMOVE sm_swat_hpc[];
-extern SMOVE sm_sg_bc[];
-extern SMOVE sm_sg_hko[];
-extern SMOVE sm_sg_lpc[];
-extern SMOVE sm_sg_hkc[];
-extern SMOVE sm_sg_hpc[];
-extern SMOVE sm_sg_uc[];
-extern SMOVE sm_lao_lkc[];
-extern SMOVE sm_lao_bc[];
-extern SMOVE sm_lao_hpc[];
-extern SMOVE sm_lao_dc[];
-extern SMOVE sm_lao_rc[];
-extern SMOVE sm_lk_dc[];
-extern SMOVE sm_lk_uc[];
-extern SMOVE sm_lk_bc[];
-extern SMOVE sm_lk_lkc[];
-extern SMOVE sm_lk_hkc[];
-extern SMOVE sm_lk_hpc[];
-extern SMOVE sm_lk_lko[];
-extern SMOVE sm_lk_lpc[];
-extern SMOVE sm_st_hpo[];
-extern SMOVE sm_st_lpo[];
-extern SMOVE sm_st_dc[];
-extern SMOVE sm_st_lko[];
-extern SMOVE sm_st_rc[];
-extern SMOVE sm_st_hkc[];
-extern SMOVE sm_st_uc[];
-extern SMOVE sm_st_bc[];
-extern SMOVE sm_st_lpc[];
-extern SMOVE sm_st_hpc[];
-extern SMOVE sm_tusk_hpo[];
-extern SMOVE sm_st_lkc[];
-extern SMOVE sm_tusk_uc[];
-extern SMOVE sm_tusk_hkc[];
-extern SMOVE sm_tusk_lkc[];
-extern SMOVE sm_tusk_bc[];
-extern SMOVE sm_tusk_rc[];
-extern SMOVE sm_tusk_zap[];
-extern SMOVE sm_kano_hkc[];
-extern SMOVE sm_kano_lpc[];
+extern const SMOVE sm_all_ro[];
+extern const SMOVE sm_smoke_lkc[];
+extern const SMOVE sm_smoke_uc[];
+extern const SMOVE sm_smoke_dc[];
+extern const SMOVE sm_smoke_hkc[];
+extern const SMOVE sm_smoke_bc[];
+extern const SMOVE sm_smoke_lpc[];
+extern const SMOVE sm_smoke_rc[];
+extern const SMOVE sm_kano_hpc[];
+extern const SMOVE sm_kano_lpo[];
+extern const SMOVE sm_kano_lkc[];
+extern const SMOVE sm_kano_hpo[];
+extern const SMOVE sm_robo2_uc[];
+extern const SMOVE sm_robo1_dc[];
+extern const SMOVE sm_robo1_uc[];
+extern const SMOVE sm_robo_hkc[];
+extern const SMOVE sm_robo_bc[];
+extern const SMOVE sm_robo2_hpc[];
+extern const SMOVE sm_robo2_dc[];
+extern const SMOVE sm_robo2_rc[];
+extern const SMOVE sm_lia_uc[];
+extern const SMOVE sm_lia_hpc[];
+extern const SMOVE sm_lia_bc[];
+extern const SMOVE sm_lia_lpc[];
+extern const SMOVE sm_sz_rc[];
+extern const SMOVE sm_sz_uc[];
+extern const SMOVE sm_sz_lpc[];
+extern const SMOVE sm_sz_hkc[];
+extern const SMOVE sm_ind_lpc[];
+extern const SMOVE sm_ind_bc[];
+extern const SMOVE sm_ind_dc[];
+extern const SMOVE sm_ind_hpo[];
+extern const SMOVE sm_ind_hpc[];
+extern const SMOVE sm_ind_hkc[];
+extern const SMOVE sm_sonya_hpc[];
+extern const SMOVE sm_sonya_dc[];
+extern const SMOVE sm_sonya_rc[];
+extern const SMOVE sm_sonya_lpo[];
+extern const SMOVE sm_sonya_lkc[];
+extern const SMOVE sm_jax_lpc[];
+extern const SMOVE sm_jax_lkc[];
+extern const SMOVE sm_jax_bo[];
+extern const SMOVE sm_jax_lpo[];
+extern const SMOVE sm_sw_bc[];
+extern const SMOVE sm_sw_lkc[];
+extern const SMOVE sm_swat_hkc[];
+extern const SMOVE sm_swat_lpc[];
+extern const SMOVE sm_swat_hpc[];
+extern const SMOVE sm_sg_bc[];
+extern const SMOVE sm_sg_hko[];
+extern const SMOVE sm_sg_lpc[];
+extern const SMOVE sm_sg_hkc[];
+extern const SMOVE sm_sg_hpc[];
+extern const SMOVE sm_sg_uc[];
+extern const SMOVE sm_lao_lkc[];
+extern const SMOVE sm_lao_bc[];
+extern const SMOVE sm_lao_hpc[];
+extern const SMOVE sm_lao_dc[];
+extern const SMOVE sm_lao_rc[];
+extern const SMOVE sm_lk_dc[];
+extern const SMOVE sm_lk_uc[];
+extern const SMOVE sm_lk_bc[];
+extern const SMOVE sm_lk_lkc[];
+extern const SMOVE sm_lk_hkc[];
+extern const SMOVE sm_lk_hpc[];
+extern const SMOVE sm_lk_lko[];
+extern const SMOVE sm_lk_lpc[];
+extern const SMOVE sm_st_hpo[];
+extern const SMOVE sm_st_lpo[];
+extern const SMOVE sm_st_dc[];
+extern const SMOVE sm_st_lko[];
+extern const SMOVE sm_st_rc[];
+extern const SMOVE sm_st_hkc[];
+extern const SMOVE sm_st_uc[];
+extern const SMOVE sm_st_bc[];
+extern const SMOVE sm_st_lpc[];
+extern const SMOVE sm_st_hpc[];
+extern const SMOVE sm_tusk_hpo[];
+extern const SMOVE sm_st_lkc[];
+extern const SMOVE sm_tusk_uc[];
+extern const SMOVE sm_tusk_hkc[];
+extern const SMOVE sm_tusk_lkc[];
+extern const SMOVE sm_tusk_bc[];
+extern const SMOVE sm_tusk_rc[];
+extern const SMOVE sm_tusk_zap[];
+extern const SMOVE sm_kano_hkc[];
+extern const SMOVE sm_kano_lpc[];
 
 /******************************************************************************/
 
@@ -2701,7 +2700,7 @@ uint16 is_my_proj_alive(void)
  Description:	routine to look and see if a certain joystick combo
                 was made.
 ******************************************************************************/
-uint16 stick_look_lr(uint16 p1_legal,uint16 p2_legal,uint16 *scom)
+uint16 stick_look_lr(uint16 p1_legal, uint16 p2_legal, const uint16 *scom)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -3190,9 +3189,9 @@ void allow_moves(void)
 
  Description:	perform a secret move search
 ******************************************************************************/
-void secret_move_search(SMOVE *pa14)
+void secret_move_search(const SMOVE *pa14)
 {
-	while (pa14->s_p1leg!=0)
+	while (1)
 	{
 		if (stick_look_lr(pa14->s_p1leg,pa14->s_p2leg,(uint16 *)&(pa14->s_time))==SYSTEM_CARRY_SET)
 		{
@@ -3236,6 +3235,10 @@ void secret_move_search(SMOVE *pa14)
 					babality_xfer(pa14->s_routine);
 			}
 		}
+
+        if (pa14->s_last)
+            break;
+
 		pa14++;
 	}
 
@@ -3753,7 +3756,7 @@ void do_mercy(void)
 
  Description:	adds a switch entry to the current queue and then checks player 1 and player 2 for valid codes
 ******************************************************************************/
-extern SMOVE sm_home_codes[];
+extern const SMOVE sm_home_codes[];
 void home_code_que(uint16 swoffset,uint32 *b_queue)
 {
 	switch_queue(swoffset,b_queue);
@@ -3764,10 +3767,10 @@ void home_code_que(uint16 swoffset,uint32 *b_queue)
 	process_suicide();
 }
 
-void home_code_check(uint16 ptype,SMOVE *pa14)
+void home_code_check(uint16 ptype, const SMOVE *pa14)
 {
 	uint16 legal;
-	while (pa14->s_p1leg!=0)
+	while (1)
 	{
 		legal=(ptype==0)?pa14->s_p1leg:pa14->s_p2leg;
 
@@ -3782,6 +3785,10 @@ void home_code_check(uint16 ptype,SMOVE *pa14)
 			pa14->s_routine();
 			break;
 		}
+
+        if (pa14->s_last)
+            break;
+
 		pa14++;
 	}
 

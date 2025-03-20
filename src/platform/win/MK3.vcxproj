@@ -60,6 +60,7 @@
     <ClCompile Include="..\..\mkr1.c" />
     <ClCompile Include="..\..\mkreact.c" />
     <ClCompile Include="..\..\mkrepell.c" />
+    <ClCompile Include="..\..\mkscombo.c" />
     <ClCompile Include="..\..\mkscore.c" />
     <ClCompile Include="..\..\mksel.c" />
     <ClCompile Include="..\..\mkslam.c" />
@@ -145,7 +146,6 @@
     <MASM Include="..\..\asm\mkfight.asm" />
     <MASM Include="..\..\asm\mknames.asm" />
     <MASM Include="..\..\asm\mkpalrgb.asm" />
-    <MASM Include="..\..\asm\mkscombo.asm" />
     <MASM Include="..\..\asm\mktextdt.asm" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

@@ -50,6 +50,7 @@
     <ClCompile Include="..\..\mkr1.c" />
     <ClCompile Include="..\..\mkreact.c" />
     <ClCompile Include="..\..\mkrepell.c" />
+    <ClCompile Include="..\..\mkscombo.c" />
     <ClCompile Include="..\..\mkscore.c" />
     <ClCompile Include="..\..\mksel.c" />
     <ClCompile Include="..\..\mkslam.c" />
@@ -145,9 +146,6 @@
       <Filter>asm</Filter>
     </MASM>
     <MASM Include="..\..\asm\mkpalrgb.asm">
-      <Filter>asm</Filter>
-    </MASM>
-    <MASM Include="..\..\asm\mkscombo.asm">
       <Filter>asm</Filter>
     </MASM>
     <MASM Include="..\..\asm\mktextdt.asm">

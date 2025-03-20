@@ -31,10 +31,12 @@
 /******************************************************************************/
 
 /* located in mkcombo.s */
-extern uint16 scom_axe_up[];
+extern const SMOVE sm_ind_hpc[];
+#define scom_axe_up ((const uint16*)(&sm_ind_hpc[0].s_time))
+
 /******************************************************************************/
 
-COMBO *ochar_elbow_combos[]=
+const COMBO *ochar_elbow_combos[]=
 {
 	ct_kano_elbow2,
 	ct_sonya_elbow2,
@@ -57,7 +59,7 @@ COMBO *ochar_elbow_combos[]=
 	ct_sz_elbow2
 };
 
-COMBO *ochar_knee_combos[]=
+const COMBO *ochar_knee_combos[]=
 {
 	ct_kano_knee2,
 	ct_sonya_knee2,
@@ -176,7 +178,7 @@ void do_elbow(void)
 
  Description:	process a combo table and perform if correct
 ******************************************************************************/
-void process_combo_table(COMBO *ctbl)
+void process_combo_table(const COMBO *ctbl)
 {
 	current_proc->a10=0;			// previouis button offset
 	current_proc->pdata.p_action=ACT_COMBO;			// define my action, combo mode
@@ -225,7 +227,7 @@ COMB8:
 	current_proc->a10=current_proc->a14;
 
 	if (ctbl->c_attack==CB_JUMP_ADDRESS)
-		(ctbl->c_next)();
+		((JUMPTBL)(ctbl->c_next))();
 
 	/* comba */
 	a9_combo_ani(ctbl->c_attack);
@@ -289,9 +291,9 @@ FUNCW requirement_table[]=
 
  Description:	scan a combo table and detrmine if valid combo started
 ******************************************************************************/
-uint16 combo_scan_a11(COMBO **ctbl)
+uint16 combo_scan_a11(const COMBO **ctbl)
 {
-	COMBO *ta11=*ctbl;
+	const COMBO *ta11=*ctbl;
 	uint16 *cbutton;
 
 	/* cscan1 */

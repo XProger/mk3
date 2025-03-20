@@ -48,7 +48,7 @@ typedef struct smove {
 	uint16 s_p1leg;			// p1 requirements, format change long->word
 	uint16 s_p2leg;			// p2 requirements, format change long->word
 	uint32 s_xfer;			// xfer type index, format change word->long
-	uint32 s_yes_no;			// yes/no routine
+	FUNCW s_yes_no;			// yes/no routine
 	FUNC s_routine;			// address of secret move
 
 	uint16 s_time;			// time for move
@@ -64,7 +64,7 @@ typedef struct smove {
 	uint16 s_l4;				// move left 4
 	uint16 s_l5;				// move left 5
 	uint16 s_l6;				// move left 6
-	uint16 s_pad;				// padding added to keep alignment
+	uint16 s_last;				// padding added to keep alignment
 } SMOVE;
 
 
@@ -319,7 +319,7 @@ void animality_xfer(FUNC anim_func);
 void babality_xfer(FUNC fatal_func);
 void special_xfer(uint16 xfertype,FUNC routine);
 uint16 is_my_proj_alive(void);
-uint16 stick_look_lr(uint16 p1_legal,uint16 p2_legal,uint16 *scom);
+uint16 stick_look_lr(uint16 p1_legal, uint16 p2_legal, const uint16 *scom);
 uint32 previous_q_entry(uint32 *qindex,uint32 *quebase);
 uint32 get_bcq_next_pointer(uint32 **quebase);
 uint32 get_jcq_next_pointer(uint32 **quebase);
@@ -337,6 +337,7 @@ void do_st_2_lao(void);
 void do_st_2_tusk(void);
 void do_st_2_sg(void);
 void do_st_2_lk(void);
+void do_st_2_smoke(void);
 void shang_morph(uint16 pa9);
 
 void init_special(OBJECT *obj);
@@ -347,12 +348,13 @@ void jump_up_land_jump(void);
 void do_jump_up(void *pa11);
 void jump_up_land_jsrp(void);
 void allow_moves(void);
-void secret_move_search(SMOVE *pa14);
+void secret_move_search(const SMOVE *pa14);
 void do_mercy(void);
 
 uint16 q_smoke_tele(void);
 uint16 q_spear_ok(void);
 uint16 q_robo_flame_fatal(void);
+uint16 q_robo_crush_fatal(void);
 uint16 q_taser_fatal(void);
 uint16 q_close_fatal(void);
 uint16 q_half_screen_fatal(void);
@@ -369,6 +371,7 @@ uint16 q_eatit_fatal(void);
 uint16 q_bubble_fatal(void);
 uint16 q_earth_fatal(void);
 uint16 q_st_spike_fatal(void);
+uint16 q_lk_mk_fatal(void);
 uint16 q_pit_fatal(void);
 uint16 q_inflate_fatal(void);
 uint16 q_swat_animal(void);
@@ -396,8 +399,8 @@ uint16 q_babality(void);
 uint16 q_animal_req(void);
 uint16 q_floor_blade(void);
 uint16 q_lk_friend(void);
-uint16 q_robo_crush(void);
 uint16 q_shang_morph_lk(void);
+uint16 q_shang_morph_smoke(void);
 uint16 q_shang_morph_sg(void);
 uint16 q_shang_morph_lao(void);
 uint16 q_shang_morph_robo1(void);
@@ -411,7 +414,7 @@ uint16 q_shang_morph_sz(void);
 uint16 q_shang_morph_lia(void);
 uint16 q_shang_morph(uint16 pa0);
 uint16 home_code_eval(uint16 ptype,uint16 p_legal,uint16 *scom);
-void home_code_check(uint16 ptype,SMOVE *pa14);
+void home_code_check(uint16 ptype, const SMOVE *pa14);
 void home_code_que(uint16 swoffset,uint32 *b_queue);
 void hc_free_play(void);
 void hc_smoke(void);
