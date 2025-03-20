@@ -11,7 +11,7 @@
 #include "moves.h"
 #include "mkcombo.h"
 
-const uint16 scom_robo_zap1[] = {
+const uint8 scom_robo_zap1[] = {
     0x20,        // time to do entire switch combo
     SW_RIGHT,
     SW_RIGHT,
@@ -27,7 +27,7 @@ const uint16 scom_robo_zap1[] = {
     0
 };
 
-const uint16 scom_robo_zap2[] = {
+const uint8 scom_robo_zap2[] = {
     0x16,
     SW_LEFT,
     SW_DOWN,
@@ -44,7 +44,7 @@ const uint16 scom_robo_zap2[] = {
     0
 };
 
-const uint16 scom_robo_net[] = {
+const uint8 scom_robo_net[] = {
     0x20,
     SW_LEFT,
     SW_LEFT,
@@ -60,7 +60,7 @@ const uint16 scom_robo_net[] = {
     0
 };
 
-const uint16 scom_bomb_mid[] = {
+const uint8 scom_bomb_mid[] = {
     0x18,
     SW_LEFT,
     SW_LEFT,
@@ -76,7 +76,7 @@ const uint16 scom_bomb_mid[] = {
     0
 };
 
-const uint16 scom_robo_tele[] = {
+const uint8 scom_robo_tele[] = {
     0x18,
     SW_RIGHT,
     SW_RIGHT,
@@ -92,7 +92,7 @@ const uint16 scom_robo_tele[] = {
     0
 };
 
-const uint16 scom_robo2_tele[] = {
+const uint8 scom_robo2_tele[] = {
     0x18,
     SW_DOWN,
     SW_RIGHT,
@@ -108,7 +108,7 @@ const uint16 scom_robo2_tele[] = {
     0
 };
 
-const uint16 scom_robo_air_grab[] = {
+const uint8 scom_robo_air_grab[] = {
     0x18,
     SW_RIGHT,
     SW_DOWN,
@@ -124,7 +124,7 @@ const uint16 scom_robo_air_grab[] = {
     0
 };
 
-const uint16 scom_fly[] = {
+const uint8 scom_fly[] = {
     0x28,
     SW_RIGHT,
     SW_LEFT,
@@ -140,7 +140,7 @@ const uint16 scom_fly[] = {
     0
 };
 
-const uint16 scom_lia_anglez[] = {
+const uint8 scom_lia_anglez[] = {
     0x12,
     SW_RIGHT,
     SW_DOWN,
@@ -156,7 +156,7 @@ const uint16 scom_lia_anglez[] = {
     0
 };
 
-const uint16 scom_dash[] = {
+const uint8 scom_dash[] = {
     0x10,
     SW_RIGHT,
     SW_RIGHT,
@@ -172,7 +172,7 @@ const uint16 scom_dash[] = {
     0
 };
 
-const uint16 scom_jax_zap2[] = {
+const uint8 scom_jax_zap2[] = {
     0x2a,
     SW_LEFT,
     SW_LEFT,
@@ -188,7 +188,7 @@ const uint16 scom_jax_zap2[] = {
     0
 };
 
-const uint16 scom_jax_zap1[] = {
+const uint8 scom_jax_zap1[] = {
     0x10,
     SW_RIGHT,
     SW_LEFT,
@@ -204,7 +204,7 @@ const uint16 scom_jax_zap1[] = {
     0
 };
 
-const uint16 scom_bike[] = {
+const uint8 scom_bike[] = {
     0x20,
     SW_DOWN,
     SW_LEFT,
@@ -220,7 +220,7 @@ const uint16 scom_bike[] = {
     0
 };
 
-const uint16 scom_ind_charge[] = {
+const uint8 scom_ind_charge[] = {
     0x18,
     SW_RIGHT,
     SW_RIGHT,
@@ -236,7 +236,7 @@ const uint16 scom_ind_charge[] = {
     0
 };
 
-const uint16 scom_sonya_zap[] = {
+const uint8 scom_sonya_zap[] = {
     0x18,
     SW_RIGHT,
     SW_DOWN,
@@ -252,7 +252,7 @@ const uint16 scom_sonya_zap[] = {
     0
 };
 
-const uint16 scom_sky_zap_on[] = {
+const uint8 scom_sky_zap_on[] = {
     0x20,
     SW_RIGHT,
     SW_DOWN,
@@ -268,7 +268,7 @@ const uint16 scom_sky_zap_on[] = {
     0
 };
 
-const uint16 scom_sky_zap_behind[] = {
+const uint8 scom_sky_zap_behind[] = {
     0x30,
     SW_RIGHT,
     SW_LEFT,
@@ -284,7 +284,7 @@ const uint16 scom_sky_zap_behind[] = {
     0
 };
 
-const uint16 scom_sky_zap_front[] = {
+const uint8 scom_sky_zap_front[] = {
     0x30,
     SW_LEFT,
     SW_RIGHT,
@@ -300,7 +300,7 @@ const uint16 scom_sky_zap_front[] = {
     0
 };
 
-const uint16 scom_sw_zap[] = {
+const uint8 scom_sw_zap[] = {
     0x24,
     SW_RIGHT,
     SW_RIGHT,
@@ -316,7 +316,7 @@ const uint16 scom_sw_zap[] = {
     0
 };
 
-const uint16 scom_lao_teleport[] = {
+const uint8 scom_lao_teleport[] = {
     0x10,
     SW_UP,
     SW_DOWN,
@@ -332,7 +332,7 @@ const uint16 scom_lao_teleport[] = {
     0
 };
 
-const uint16 scom_lao_angle_kick[] = {
+const uint8 scom_lao_angle_kick[] = {
     0x20,
     SW_DOWN,
     SW_UP,
@@ -348,7 +348,7 @@ const uint16 scom_lao_angle_kick[] = {
     0
 };
 
-const uint16 scom_lao_zap[] = {
+const uint8 scom_lao_zap[] = {
     0x18,
     SW_RIGHT,
     SW_LEFT,
@@ -370,9 +370,9 @@ const SMOVE sm_home_codes[] = {
     {
         P1B5,           // player 1 requirements
         P2B5,           // player 2 requirements
-        0,
         0,              // yes/no routine
         hc_free_play,   // address of secret move
+        0,
         0x50,
         SW_DOWN,
         SW_DOWN,
@@ -392,8 +392,8 @@ const SMOVE sm_home_codes[] = {
         P1B2,
         P2B2,
         0,
-        0,
         hc_smoke,
+        0,
         0x60,
         SW_UP,
         SW_LEFT,
@@ -413,8 +413,8 @@ const SMOVE sm_home_codes[] = {
         P1B2,
         P2B2,
         0,
-        0,
         hc_cheat1,
+        0,
         0x60,
         SW_BLOCK,
         SW_BLOCK,
@@ -434,8 +434,8 @@ const SMOVE sm_home_codes[] = {
         P1B5,
         P2B5,
         0,
-        0,
         hc_cheat,
+        0,
         0x58,
         SW_RUN,
         SW_BLOCK,
@@ -457,9 +457,9 @@ const SMOVE sm_all_ro[] = {
     {
         P1B5,
         P2B5,
-        X_MERCY,
         q_mercy_req,
         do_mercy,
+        X_MERCY,
         0x28,
         SW_DOWN,
         SW_DOWN,
@@ -483,9 +483,9 @@ const SMOVE sm_smoke_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_AIRBORN,
         q_smoke_tele,
         do_robo_tele,
+        X_AIRBORN,
         0x18,
         SW_RIGHT,
         SW_RIGHT,
@@ -504,9 +504,9 @@ const SMOVE sm_smoke_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_GROUND,
         q_pit_fatal,
         do_pit_fatality,
+        X_GROUND,
         0x20,
         SW_DOWN,
         SW_RIGHT,
@@ -528,9 +528,9 @@ const SMOVE sm_smoke_uc[] = {
     {
         P1B2 | P1B5,
         P2B2 | P2B5,
-        X_FATAL,
         q_eatit_fatal,
         do_fatality_2,
+        X_FATAL,
         0x30,
         SW_UP,
         SW_RIGHT,
@@ -552,9 +552,9 @@ const SMOVE sm_smoke_dc[] = {
     {
         P1B2 | P1B5,
         P2B2 | P2B5,
-        X_FATAL,
         q_earth_fatal,
         do_fatality_1,
+        X_FATAL,
         0x30,
         SW_DOWN,
         SW_RIGHT,
@@ -576,9 +576,9 @@ const SMOVE sm_smoke_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_FRIEND,
         q_smoke_friend,
         do_friendship,
+        X_FRIEND,
         0x2a,
         SW_HI_KICK,
         SW_RUN,
@@ -597,9 +597,9 @@ const SMOVE sm_smoke_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x28,
         SW_LEFT,
         SW_LEFT,
@@ -621,9 +621,9 @@ const SMOVE sm_smoke_bc[] = {
     {
         P1B2,
         P2B2,
-        X_ANIMAL,
         q_smoke_animal,
         do_animality,
+        X_ANIMAL,
         0x28,
         SW_RIGHT,
         SW_RIGHT,
@@ -645,9 +645,9 @@ const SMOVE sm_smoke_lpc[] = {
     {
         P1B1,
         P2B1,
-        X_GROUND,
         q_spear_ok,
         do_smoke_spear,
+        X_GROUND,
         0x14,
         SW_LEFT,
         SW_LEFT,
@@ -669,9 +669,9 @@ const SMOVE sm_smoke_rc[] = {
     {
         P1B5 | P1B2,
         P2B5 | P2B2,
-        X_GROUND,
         0,
         do_inviso,
+        X_GROUND,
         0x28,
         SW_UP,
         SW_UP,
@@ -695,9 +695,9 @@ const SMOVE sm_kano_hpc[] = {
     {
         P1B0 | P1B4,
         P2B0 | P2B4,
-        X_GROUND,
         0,
         do_kano_swipe,
+        X_GROUND,
         0x18,
         SW_RIGHT,
         SW_DOWN,
@@ -716,9 +716,9 @@ const SMOVE sm_kano_hpc[] = {
     {
         P1B0 | P1B4,
         P2B0 | P2B4,
-        X_GROUND,
         0,
         do_kano_zap,
+        X_GROUND,
         0x18,
         SW_LEFT,
         SW_DOWN,
@@ -740,9 +740,9 @@ const SMOVE sm_kano_lpo[] = {
     {
         P1B1,
         P2B1,
-        X_FATAL,
         q_skel_fatal,
         do_fatality_2,
+        X_FATAL,
         0x30,
         SW_RIGHT,
         SW_DOWN,
@@ -764,9 +764,9 @@ const SMOVE sm_kano_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x28,
         SW_DOWN,
         SW_DOWN,
@@ -785,9 +785,9 @@ const SMOVE sm_kano_lkc[] = {
     {
         P1B2 | P1B4,
         P2B2 | P2B4,
-        X_GROUND,
         q_pit_fatal,
         do_pit_fatality,
+        X_GROUND,
         0x28,
         SW_LEFT,
         SW_UP,
@@ -809,9 +809,9 @@ const SMOVE sm_kano_hpo[] = {
     {
         P1B0,
         P2B0,
-        X_ANIMAL,
         q_kano_animal,
         do_animality,
+        X_ANIMAL,
         0x28,
         SW_BLOCK,
         SW_BLOCK,
@@ -833,9 +833,9 @@ const SMOVE sm_kano_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_FATAL,
         q_half_screen_fatal,
         do_fatality_1,
+        X_FATAL,
         0x28,
         SW_HI_KICK,
         SW_BLOCK,
@@ -854,9 +854,9 @@ const SMOVE sm_kano_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_FRIEND,
         q_friend,
         do_friendship,
+        X_FRIEND,
         0x28,
         SW_HI_KICK,
         SW_RUN,
@@ -878,9 +878,9 @@ const SMOVE sm_kano_lpc[] = {
     {
         P1B1 | P1B4,
         P2B1 | P2B4,
-        X_GROUND,
         0,
         do_shake,
+        X_GROUND,
         0x18,
         SW_RIGHT,
         SW_DOWN,
@@ -904,9 +904,9 @@ const SMOVE sm_robo2_uc[] = {
     {
         P1B5,
         P2B5,
-        X_FRIEND,
         q_friend,
         do_friendship,
+        X_FRIEND,
         0x2a,
         SW_RUN,
         SW_RUN,
@@ -928,9 +928,9 @@ const SMOVE sm_robo1_dc[] = {
     {
         P1B5,
         P2B5,
-        X_FRIEND,
         q_dinger_friend,
         do_friendship,
+        X_FRIEND,
         0x2a,
         SW_RUN,
         SW_RUN,
@@ -949,9 +949,9 @@ const SMOVE sm_robo1_dc[] = {
     {
         P1B5,
         P2B5,
-        X_GROUND,
         q_pit_fatal,
         do_pit_fatality,
+        X_GROUND,
         0x20,
         SW_RUN,
         SW_RUN,
@@ -973,9 +973,9 @@ const SMOVE sm_robo1_uc[] = {
     {
         P1B2,
         P2B2,
-        X_ANIMAL,
         q_close_animal,
         do_animality,
+        X_ANIMAL,
         0x28,
         SW_UP,
         SW_DOWN,
@@ -997,9 +997,9 @@ const SMOVE sm_robo_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x28,
         SW_DOWN,
         SW_DOWN,
@@ -1021,9 +1021,9 @@ const SMOVE sm_robo_bc[] = {
     {
         P1B2,
         P2B2,
-        X_FATAL,
         q_robo_flame_fatal,
         do_fatality_2,
+        X_FATAL,
         0x28,
         SW_LEFT,
         SW_RIGHT,
@@ -1042,9 +1042,9 @@ const SMOVE sm_robo_bc[] = {
     {
         P1B2,
         P2B2,
-        X_FATAL,
         q_robo_crush_fatal,
         do_fatality_1,
+        X_FATAL,
         0x28,
         SW_BLOCK,
         SW_RUN,
@@ -1068,9 +1068,9 @@ const SMOVE sm_robo2_hpc[] = {
     {
         P1B0 | P1B2,
         P2B0 | P2B2,
-        X_FATAL,
         q_fatality_req,
         do_fatality_2,
+        X_FATAL,
         0x28,
         SW_DOWN,
         SW_UP,
@@ -1089,9 +1089,9 @@ const SMOVE sm_robo2_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x28,
         SW_LEFT,
         SW_RIGHT,
@@ -1113,9 +1113,9 @@ const SMOVE sm_robo2_dc[] = {
     {
         P1B2,
         P2B2,
-        X_ANIMAL,
         q_close_animal,
         do_animality,
+        X_ANIMAL,
         0x28,
         SW_DOWN,
         SW_DOWN,
@@ -1137,9 +1137,9 @@ const SMOVE sm_robo2_rc[] = {
     {
         P1B5,
         P2B5,
-        X_GROUND,
         q_pit_fatal,
         do_pit_fatality,
+        X_GROUND,
         0x12,
         SW_RUN,
         SW_BLOCK,
@@ -1158,9 +1158,9 @@ const SMOVE sm_robo2_rc[] = {
     {
         P1B5 | P1B2,
         P2B5 | P2B2,
-        X_FATAL,
         q_close_fatal,
         do_fatality_1,
+        X_FATAL,
         0x28,
         SW_UP,
         SW_RIGHT,
@@ -1184,9 +1184,9 @@ const SMOVE sm_lia_uc[] = {
     {
         P1B2,
         P2B2,
-        X_FRIEND,
         q_friend,
         do_friendship,
+        X_FRIEND,
         0x2a,
         SW_RUN,
         SW_RUN,
@@ -1205,9 +1205,9 @@ const SMOVE sm_lia_uc[] = {
     {
         P1B2,
         P2B2,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x28,
         SW_RUN,
         SW_RUN,
@@ -1229,9 +1229,9 @@ const SMOVE sm_lia_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_GROUND,
         q_lia_scream,
         do_lia_scream,
+        X_GROUND,
         0x20,
         SW_RIGHT,
         SW_RIGHT,
@@ -1250,9 +1250,9 @@ const SMOVE sm_lia_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_ANIMAL,
         q_animal_req,
         do_animality,
+        X_ANIMAL,
         0x2a,
         SW_UP,
         SW_RIGHT,
@@ -1274,9 +1274,9 @@ const SMOVE sm_lia_bc[] = {
     {
         P1B2,
         P2B2,
-        X_FATAL,
         q_lia_hair_fatal,
         do_fatality_2,
+        X_FATAL,
         0x30,
         SW_BLOCK,
         SW_RUN,
@@ -1295,9 +1295,9 @@ const SMOVE sm_lia_bc[] = {
     {
         P1B2 | P1B5,
         P2B2 | P2B5,
-        X_FATAL,
         q_scream_fatal,
         do_fatality_1,
+        X_FATAL,
         0x30,
         SW_BLOCK,
         SW_RUN,
@@ -1319,9 +1319,9 @@ const SMOVE sm_lia_lpc[] = {
     {
         P1B1,
         P2B1,
-        X_GROUND,
         0,
         do_lia_forward,
+        X_GROUND,
         0x18,
         SW_RIGHT,
         SW_RIGHT,
@@ -1340,9 +1340,9 @@ const SMOVE sm_lia_lpc[] = {
     {
         P1B1,
         P2B1,
-        X_GROUND,
         q_pit_fatal,
         do_pit_fatality,
+        X_GROUND,
         0x20,
         SW_DOWN,
         SW_DOWN,
@@ -1366,9 +1366,9 @@ const SMOVE sm_sz_rc[] = {
     {
         P1B5,
         P2B5,
-        X_FATAL,
         q_half_screen_fatal,
         do_fatality_1,
+        X_FATAL,
         0x28,
         SW_LEFT,
         SW_DOWN,
@@ -1387,9 +1387,9 @@ const SMOVE sm_sz_rc[] = {
     {
         P1B5,
         P2B5,
-        X_FATAL,
         q_close_fatal,
         do_fatality_2,
+        X_FATAL,
         0x28,
         SW_RUN,
         SW_BLOCK,
@@ -1411,9 +1411,9 @@ const SMOVE sm_sz_uc[] = {
     {
         P1B2 | P1B5,
         P2B2 | P2B5,
-        X_ANIMAL,
         q_close_animal,
         do_animality,
+        X_ANIMAL,
         0x28,
         SW_UP,
         SW_UP,
@@ -1432,9 +1432,9 @@ const SMOVE sm_sz_uc[] = {
     {
         P1B5,
         P2B5,
-        X_FRIEND,
         q_friend,
         do_friendship,
+        X_FRIEND,
         0x2a,
         SW_RUN,
         SW_RUN,
@@ -1456,9 +1456,9 @@ const SMOVE sm_sz_lpc[] = {
     {
         P1B1,
         P2B1,
-        X_AIRBORN,
         q_sz_decoy,
         do_sz_decoy,
+        X_AIRBORN,
         0x14,
         SW_LEFT,
         SW_DOWN,
@@ -1477,9 +1477,9 @@ const SMOVE sm_sz_lpc[] = {
     {
         P1B1,
         P2B1,
-        X_GROUND,
         q_sz_forward_zap,
         do_sz_forward_zap,
+        X_GROUND,
         0x14,
         SW_RIGHT,
         SW_DOWN,
@@ -1501,9 +1501,9 @@ const SMOVE sm_sz_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_GROUND,
         q_pit_fatal,
         do_pit_fatality,
+        X_GROUND,
         0x28,
         SW_RIGHT,
         SW_RIGHT,
@@ -1522,9 +1522,9 @@ const SMOVE sm_sz_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x28,
         SW_LEFT,
         SW_LEFT,
@@ -1548,9 +1548,9 @@ const SMOVE sm_ind_lpc[] = {
     {
         P1B1,
         P2B1,
-        X_GROUND,
         0,
         do_ind_zap,
+        X_GROUND,
         0x18,
         SW_LEFT,
         SW_DOWN,
@@ -1569,9 +1569,9 @@ const SMOVE sm_ind_lpc[] = {
     {
         P1B1,
         P2B1,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x28,
         SW_LEFT,
         SW_RIGHT,
@@ -1593,9 +1593,9 @@ const SMOVE sm_ind_bc[] = {
     {
         P1B2,
         P2B2,
-        X_GROUND,
         q_pit_fatal,
         do_pit_fatality,
+        X_GROUND,
         0x18,
         SW_BLOCK,
         SW_RUN,
@@ -1614,9 +1614,9 @@ const SMOVE sm_ind_bc[] = {
     {
         P1B2,
         P2B2,
-        X_FATAL,
         q_close_fatal,
         do_fatality_1,
+        X_FATAL,
         0x2a,
         SW_RIGHT,
         SW_LEFT,
@@ -1638,9 +1638,9 @@ const SMOVE sm_ind_dc[] = {
     {
         P1B2,
         P2B2,
-        X_ANIMAL,
         q_close_animal,
         do_animality,
+        X_ANIMAL,
         0x28,
         SW_DOWN,
         SW_DOWN,
@@ -1659,9 +1659,9 @@ const SMOVE sm_ind_dc[] = {
     {
         P1B5,
         P2B5,
-        X_FRIEND,
         q_ind_friend,
         do_friendship,
+        X_FRIEND,
         0x2a,
         SW_RUN,
         SW_RUN,
@@ -1683,9 +1683,9 @@ const SMOVE sm_ind_hpo[] = {
     {
         P1B0,
         P2B0,
-        X_FATAL,
         q_ind_axe_fatal,
         do_fatality_2,
+        X_FATAL,
         0x28,
         SW_DOWN,
         SW_LEFT,
@@ -1707,9 +1707,9 @@ const SMOVE sm_ind_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_GROUND,
         0,
         do_axe_up,
+        X_GROUND,
         0x18,       // scom_axe_up from here
         SW_RIGHT,
         SW_DOWN,
@@ -1731,9 +1731,9 @@ const SMOVE sm_ind_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_GROUND,
         0,
         do_reflect,
+        X_GROUND,
         0x20,
         SW_LEFT,
         SW_LEFT,
@@ -1757,9 +1757,9 @@ const SMOVE sm_sonya_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_GROUND,
         0,
         do_square_wave,
+        X_GROUND,
         0x18,
         SW_LEFT,
         SW_RIGHT,
@@ -1778,9 +1778,9 @@ const SMOVE sm_sonya_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_FATAL,
         q_pit_fatal,
         do_pit_fatality,
+        X_FATAL,
         0x22,
         SW_DOWN,
         SW_RIGHT,
@@ -1802,9 +1802,9 @@ const SMOVE sm_sonya_dc[] = {
     {
         P1B2 | P1B5,
         P2B2 | P2B5,
-        X_FATAL,
         q_bubble_fatal,
         do_fatality_2,
+        X_FATAL,
         0x30,
         SW_DOWN,
         SW_LEFT,
@@ -1826,9 +1826,9 @@ const SMOVE sm_sonya_rc[] = {
     {
         P1B5,
         P2B5,
-        X_FRIEND,
         q_sonya_friend,
         do_friendship,
+        X_FRIEND,
         0x2a,
         SW_DOWN,
         SW_LEFT,
@@ -1847,9 +1847,9 @@ const SMOVE sm_sonya_rc[] = {
     {
         P1B5,
         P2B5,
-        X_FATAL,
         q_fatality_req,
         do_fatality_1,
+        X_FATAL,
         0x28,
         SW_DOWN,
         SW_DOWN,
@@ -1871,9 +1871,9 @@ const SMOVE sm_sonya_lpo[] = {
     {
         P1B1,
         P2B1,
-        X_ANIMAL,
         q_close_animal,
         do_animality,
+        X_ANIMAL,
         0x28,
         SW_RIGHT,
         SW_DOWN,
@@ -1895,9 +1895,9 @@ const SMOVE sm_sonya_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x28,
         SW_RIGHT,
         SW_DOWN,
@@ -1921,9 +1921,9 @@ const SMOVE sm_jax_lpc[] = {
     {
         P1B1 | P1B4,
         P2B1 | P1B4,
-        X_GROUND,
         0,
         do_noogy,
+        X_GROUND,
         0x18,
         SW_RIGHT,
         SW_RIGHT,
@@ -1942,9 +1942,9 @@ const SMOVE sm_jax_lpc[] = {
     {
         P1B1,
         P2B1,
-        X_GROUND,
         q_pit_fatal,
         do_pit_fatality,
+        X_GROUND,
         0x28,
         SW_DOWN,
         SW_RIGHT,
@@ -1966,9 +1966,9 @@ const SMOVE sm_jax_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_FATAL,
         q_grow_fatal,
         do_fatality_2,
+        X_FATAL,
         0x30,
         SW_LO_KICK,
         SW_RUN,
@@ -1987,9 +1987,9 @@ const SMOVE sm_jax_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x28,
         SW_DOWN,
         SW_DOWN,
@@ -2008,9 +2008,9 @@ const SMOVE sm_jax_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_FRIEND,
         q_friend,
         do_friendship,
+        X_FRIEND,
         0x2a,
         SW_LO_KICK,
         SW_RUN,
@@ -2032,9 +2032,9 @@ const SMOVE sm_jax_bo[] = {
     {
         P1B2,
         P2B2,
-        X_FATAL,
         q_close_fatal,
         do_fatality_1,
+        X_FATAL,
         0x28,
         SW_UP,
         SW_RIGHT,
@@ -2056,9 +2056,9 @@ const SMOVE sm_jax_lpo[] = {
     {
         P1B1,
         P2B1,
-        X_ANIMAL,
         q_close_animal,
         do_animality,
+        X_ANIMAL,
         0x28,
         SW_RIGHT,
         SW_DOWN,
@@ -2082,9 +2082,9 @@ const SMOVE sm_sw_bc[] = {
     {
         P1B2 | P1B5,
         P2B2 | P2B5,
-        X_FATAL,
         q_close_fatal,
         do_fatality_2,
+        X_FATAL,
         0x30,
         SW_RIGHT,
         SW_DOWN,
@@ -2103,9 +2103,9 @@ const SMOVE sm_sw_bc[] = {
     {
         P1B2,
         P2B2,
-        X_ANIMAL,
         q_swat_animal,
         do_animality,
+        X_ANIMAL,
         0x28,
         SW_BLOCK,
         SW_RUN,
@@ -2127,9 +2127,9 @@ const SMOVE sm_sw_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_FATAL,
         q_taser_fatal,
         do_fatality_1,
+        X_FATAL,
         0x1f,
         SW_RIGHT,
         SW_RIGHT,
@@ -2148,9 +2148,9 @@ const SMOVE sm_sw_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_FRIEND,
         q_friend,
         do_friendship,
+        X_FRIEND,
         0x30,
         SW_LO_KICK,
         SW_RUN,
@@ -2172,9 +2172,9 @@ const SMOVE sm_swat_hkc[] = {
     {
         P1B2 | P1B3,
         P2B2 | P2B3,
-        X_GROUND,
         0,
         do_swat_zoom,
+        X_GROUND,
         0x1f,
         SW_RIGHT,
         SW_RIGHT,
@@ -2193,9 +2193,9 @@ const SMOVE sm_swat_hkc[] = {
     {
         P1B3 | P1B2,
         P2B3 | P2B2,
-        X_GROUND,
         q_pit_fatal,
         do_pit_fatality,
+        X_GROUND,
         0x28,
         SW_UP,
         SW_UP,
@@ -2217,9 +2217,9 @@ const SMOVE sm_swat_lpc[] = {
     {
         P1B1,
         P2B1,
-        X_GROUND,
         0,
         do_swat_bomb_lo,
+        X_GROUND,
         0x10,
         SW_LEFT,
         SW_DOWN,
@@ -2238,9 +2238,9 @@ const SMOVE sm_swat_lpc[] = {
     {
         P1B1,
         P2B1,
-        X_GROUND,
         0,
         do_stick_sweep,
+        X_GROUND,
         0x10,
         SW_LEFT,
         SW_RIGHT,
@@ -2259,9 +2259,9 @@ const SMOVE sm_swat_lpc[] = {
     {
         P1B1,
         P2B1,
-        X_FRIEND,
         q_friend,
         do_friendship,
+        X_FRIEND,
         0x28,
         SW_LO_PUNCH,
         SW_RUN,
@@ -2283,9 +2283,9 @@ const SMOVE sm_swat_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_GROUND,
         0,
         do_swat_bomb_hi,
+        X_GROUND,
         0x10,
         SW_LEFT,
         SW_DOWN,
@@ -2304,9 +2304,9 @@ const SMOVE sm_swat_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x28,
         SW_LEFT,
         SW_RIGHT,
@@ -2330,9 +2330,9 @@ const SMOVE sm_sg_bc[] = {
     {
         P1B2,
         P2B2,
-        X_ANIMAL,
         q_close_animal,
         do_animality,
+        X_ANIMAL,
         0x28,
         SW_BLOCK,
         SW_BLOCK,
@@ -2354,9 +2354,9 @@ const SMOVE sm_sg_hko[] = {
     {
         P1B3,
         P2B3,
-        X_FATAL,
         q_sherip_fatal,
         do_fatality_2,
+        X_FATAL,
         0x28,
         SW_RIGHT,
         SW_RIGHT,
@@ -2378,9 +2378,9 @@ const SMOVE sm_sg_lpc[] = {
     {
         P1B1,
         P2B1,
-        X_FATAL,
         q_close_fatal,
         do_fatality_1,
+        X_FATAL,
         0x28,
         SW_RIGHT,
         SW_DOWN,
@@ -2399,9 +2399,9 @@ const SMOVE sm_sg_lpc[] = {
     {
         P1B1,
         P2B1,
-        X_GROUND,
         q_pit_fatal,
         do_pit_fatality,
+        X_GROUND,
         0x28,
         SW_RIGHT,
         SW_DOWN,
@@ -2423,9 +2423,9 @@ const SMOVE sm_sg_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_GROUND,
         0,
         do_sg_quake,
+        X_GROUND,
         0x1a,
         SW_LEFT,
         SW_DOWN,
@@ -2444,9 +2444,9 @@ const SMOVE sm_sg_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x28,
         SW_LEFT,
         SW_DOWN,
@@ -2468,9 +2468,9 @@ const SMOVE sm_sg_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_GROUND,
         0,
         do_sg_zap,
+        X_GROUND,
         0x10,
         SW_RIGHT,
         SW_DOWN,
@@ -2489,9 +2489,9 @@ const SMOVE sm_sg_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_FRIEND,
         q_friend,
         do_friendship,
+        X_FRIEND,
         0x28,
         SW_RIGHT,
         SW_DOWN,
@@ -2513,9 +2513,9 @@ const SMOVE sm_sg_uc[] = {
     {
         P1B0 | P1B1 | P1B2 | P1B3 | P1B4,
         P2B0 | P2B1 | P2B2 | P2B3 | P2B4,
-        X_GROUND,
         q_pounce_ok_now,
         do_sg_pounce,
+        X_GROUND,
         0x10,
         SW_UP,
         SW_DOWN,
@@ -2539,9 +2539,9 @@ const SMOVE sm_lao_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_FRIEND,
         q_friend,
         do_friendship,
+        X_FRIEND,
         0x30,
         SW_LO_KICK,
         SW_RUN,
@@ -2560,9 +2560,9 @@ const SMOVE sm_lao_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_GROUND,
         q_pit_fatal,
         do_pit_fatality,
+        X_GROUND,
         0x28,
         SW_RIGHT,
         SW_RIGHT,
@@ -2584,9 +2584,9 @@ const SMOVE sm_lao_bc[] = {
     {
         P1B2,
         P2B2,
-        X_ANIMAL,
         q_close_animal,
         do_animality,
+        X_ANIMAL,
         0x28,
         SW_BLOCK,
         SW_RUN,
@@ -2608,9 +2608,9 @@ const SMOVE sm_lao_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_FATAL,
         q_lao_hat_fatal,
         do_fatality_2,
+        X_FATAL,
         0x30,
         SW_DOWN,
         SW_LEFT,
@@ -2629,9 +2629,9 @@ const SMOVE sm_lao_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x28,
         SW_RIGHT,
         SW_RIGHT,
@@ -2653,9 +2653,9 @@ const SMOVE sm_lao_dc[] = {
     {
         P1B0,
         P2B0,
-        X_FATAL,
         q_fatality_req,
         do_fatality_1,
+        X_FATAL,
         0x2a,
         SW_BLOCK,
         SW_RUN,
@@ -2677,9 +2677,9 @@ const SMOVE sm_lao_rc[] = {
     {
         P1B5,
         P2B5,
-        X_GROUND,
         0,
         do_lao_spin,
+        X_GROUND,
         0x10,
         SW_RIGHT,
         SW_DOWN,
@@ -2703,9 +2703,9 @@ const SMOVE sm_lk_dc[] = {
     {
         P1B2 | P1B5,
         P2B2 | P2B5,
-        X_FRIEND,
         q_lk_friend,
         do_friendship,
+        X_FRIEND,
         0x20,
         SW_RUN,
         SW_RUN,
@@ -2727,9 +2727,9 @@ const SMOVE sm_lk_uc[] = {
     {
         P1B2,
         P2B2,
-        X_ANIMAL,
         q_lk_animal,
         do_animality,
+        X_ANIMAL,
         0x30,
         SW_UP,
         SW_DOWN,
@@ -2751,9 +2751,9 @@ const SMOVE sm_lk_bc[] = {
     {
         P1B2 | P1B5,
         P2B2 | P2B5,
-        X_FATAL,
         q_lk_mk_fatal,
         do_fatality_2,
+        X_FATAL,
         0x30,
         SW_UP,
         SW_UP,
@@ -2775,9 +2775,9 @@ const SMOVE sm_lk_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_FATAL,
         q_fatality_req,
         do_fatality_1,
+        X_FATAL,
         0x30,
         SW_DOWN,
         SW_DOWN,
@@ -2796,9 +2796,9 @@ const SMOVE sm_lk_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_GROUND,
         q_pit_fatal,
         do_pit_fatality,
+        X_GROUND,
         0x28,
         SW_LO_KICK,
         SW_BLOCK,
@@ -2820,9 +2820,9 @@ const SMOVE sm_lk_hkc[] = {
     {
         P1B3 | P1B4,
         P2B3 | P2B4,
-        X_GROUND,
         0,
         do_super_kang,
+        X_GROUND,
         0x1e,
         SW_RIGHT,
         SW_RIGHT,
@@ -2841,9 +2841,9 @@ const SMOVE sm_lk_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x20,
         SW_DOWN,
         SW_DOWN,
@@ -2865,9 +2865,9 @@ const SMOVE sm_lk_hpc[] = {
     {
         P1B0 | P1B4,
         P2B0 | P2B4,
-        X_AIRBORN,
         0,
         lk_zap_hi,
+        X_AIRBORN,
         0x1a,
         SW_RIGHT,
         SW_RIGHT,
@@ -2889,9 +2889,9 @@ const SMOVE sm_lk_lko[] = {
     {
         P1B4,
         P2B4,
-        X_GROUND,
         q_bike_req,
         lk_bike_kick,
+        X_GROUND,
         0,
         0,
         0,
@@ -2913,9 +2913,9 @@ const SMOVE sm_lk_lpc[] = {
     {
         P1B1 | P1B4,
         P2B1 | P2B4,
-        X_GROUND,
         0,
         lk_zap_lo,
+        X_GROUND,
         0x1a,
         SW_RIGHT,
         SW_RIGHT,
@@ -2939,9 +2939,9 @@ const SMOVE sm_st_hpo[] = {
     {
         P1B0,
         P2B0,
-        X_ANIMAL,
         q_shang_animal,
         do_animality,
+        X_ANIMAL,
         0x22,
         SW_RUN,
         SW_RUN,
@@ -2963,9 +2963,9 @@ const SMOVE sm_st_lpo[] = {
     {
         P1B1,
         P2B1,
-        X_FATAL,
         q_st_spike_fatal,
         do_fatality_1,
+        X_FATAL,
         0x30,
         SW_DOWN,
         SW_RIGHT,
@@ -2984,9 +2984,9 @@ const SMOVE sm_st_lpo[] = {
     {
         P1B1 | P1B2 | P1B5,
         P2B1 | P2B2 | P2B5,
-        X_FATAL,
         q_close_fatal,
         do_fatality_2,
+        X_FATAL,
         0x30,
         SW_BLOCK,
         SW_RUN,
@@ -3008,9 +3008,9 @@ const SMOVE sm_st_dc[] = {
     {
         P1B2,
         P2B2,
-        X_GROUND,
         q_shang_morph_lk,
         do_st_2_lk,
+        X_GROUND,
         0x18,
         SW_DOWN,
         SW_RIGHT,
@@ -3029,9 +3029,9 @@ const SMOVE sm_st_dc[] = {
     {
         P1B2,
         P2B2,
-        X_FRIEND,
         q_friend,
         do_friendship,
+        X_FRIEND,
         0x28,
         SW_RUN,
         SW_RUN,
@@ -3053,9 +3053,9 @@ const SMOVE sm_st_lko[] = {
     {
         P1B5,
         P2B5,
-        X_GROUND,
         q_shang_morph_sg,
         do_st_2_sg,
+        X_GROUND,
         0x20,
         SW_RIGHT,
         SW_DOWN,
@@ -3077,9 +3077,9 @@ const SMOVE sm_st_rc[] = {
     {
         P1B5,
         P2B5,
-        X_GROUND,
         q_shang_morph_lao,
         do_st_2_lao,
+        X_GROUND,
         0x20,
         SW_RUN,
         SW_BLOCK,
@@ -3098,9 +3098,9 @@ const SMOVE sm_st_rc[] = {
     {
         P1B5,
         P2B5,
-        X_GROUND,
         q_shang_morph_robo1,
         do_st_2_robo1,
+        X_GROUND,
         0x20,
         SW_LEFT,
         SW_RIGHT,
@@ -3122,9 +3122,9 @@ const SMOVE sm_st_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_GROUND,
         q_shang_morph_swat,
         do_st_2_swat,
+        X_GROUND,
         0x20,
         SW_RIGHT,
         SW_RIGHT,
@@ -3143,9 +3143,9 @@ const SMOVE sm_st_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_GROUND,
         q_shang_morph_tusk,
         do_st_2_tusk,
+        X_GROUND,
         0x10,
         SW_HI_KICK,
         SW_BLOCK,
@@ -3167,9 +3167,9 @@ const SMOVE sm_st_uc[] = {
     {
         P1B2,
         P2B2,
-        X_GROUND,
         q_shang_morph_ind,
         do_st_2_ind,
+        X_GROUND,
         0x20,
         SW_UP,
         SW_UP,
@@ -3191,9 +3191,9 @@ const SMOVE sm_st_bc[] = {
     {
         P1B2,
         P2B2,
-        X_GROUND,
         q_shang_morph_robo2,
         do_st_2_robo2,
+        X_GROUND,
         0x13,
         SW_BLOCK,
         SW_BLOCK,
@@ -3212,9 +3212,9 @@ const SMOVE sm_st_bc[] = {
     {
         P1B2,
         P2B2,
-        X_GROUND,
         q_shang_morph_kano,
         do_st_2_kano,
+        X_GROUND,
         0x08,
         SW_RIGHT,
         SW_LEFT,
@@ -3236,9 +3236,9 @@ const SMOVE sm_st_lpc[] = {
     {
         P1B1,
         P2B1,
-        X_GROUND,
         q_shang_morph_jax,
         do_st_2_jax,
+        X_GROUND,
         0x1d,
         SW_DOWN,
         SW_RIGHT,
@@ -3257,9 +3257,9 @@ const SMOVE sm_st_lpc[] = {
     {
         P1B1 | P1B2,
         P2B1 | P2B2,
-        X_GROUND,
         q_pit_fatal,
         do_pit_fatality,
+        X_GROUND,
         0x28,
         SW_LEFT,
         SW_UP,
@@ -3281,9 +3281,9 @@ const SMOVE sm_st_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_GROUND,
         q_shang_morph_sz,
         do_st_2_sz,
+        X_GROUND,
         0x18,
         SW_RIGHT,
         SW_DOWN,
@@ -3302,9 +3302,9 @@ const SMOVE sm_st_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_GROUND,
         0,
         do_st_zap1,
+        X_GROUND,
         0x24,
         SW_LEFT,
         SW_LEFT,
@@ -3323,9 +3323,9 @@ const SMOVE sm_st_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_GROUND,
         0,
         do_st_zap2,
+        X_GROUND,
         0x28,
         SW_RIGHT,
         SW_LEFT,
@@ -3344,9 +3344,9 @@ const SMOVE sm_st_hpc[] = {
     {
         P1B0,
         P2B0,
-        X_GROUND,
         0,
         do_st_zap3,
+        X_GROUND,
         0x30,
         SW_RIGHT,
         SW_RIGHT,
@@ -3368,9 +3368,9 @@ const SMOVE sm_st_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_GROUND,
         q_shang_morph_lia,
         do_st_2_lia,
+        X_GROUND,
         0x18,
         SW_LEFT,
         SW_DOWN,
@@ -3389,9 +3389,9 @@ const SMOVE sm_st_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_GROUND,
         q_shang_morph_smoke,
         do_st_2_smoke,
+        X_GROUND,
         0x18,
         SW_DOWN,
         SW_LEFT,
@@ -3410,9 +3410,9 @@ const SMOVE sm_st_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_GROUND,
         0,
         do_summon,
+        X_GROUND,
         0x28,
         SW_LEFT,
         SW_LEFT,
@@ -3431,9 +3431,9 @@ const SMOVE sm_st_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x28,
         SW_LO_KICK,
         SW_RUN,
@@ -3456,9 +3456,9 @@ const SMOVE sm_tusk_hpo[] = {
     {
         P1B0,
         P2B0,
-        X_CLOSE_ANIMAL,
         q_kabal_animal,
         do_animality,
+        X_CLOSE_ANIMAL,
         0x28,
         SW_RIGHT,
         SW_DOWN,
@@ -3480,9 +3480,9 @@ const SMOVE sm_tusk_uc[] = {
     {
         P1B5,
         P2B5,
-        X_FRIEND,
         q_friend,
         do_friendship,
+        X_FRIEND,
         0x38,
         SW_RUN,
         SW_RUN,
@@ -3504,9 +3504,9 @@ const SMOVE sm_tusk_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_FATAL,
         q_close_fatal,
         do_fatality_2,
+        X_FATAL,
         0x30,
         SW_HI_KICK,
         SW_BLOCK,
@@ -3525,9 +3525,9 @@ const SMOVE sm_tusk_hkc[] = {
     {
         P1B3,
         P2B3,
-        X_GROUND,
         q_pit_fatal,
         do_pit_fatality,
+        X_GROUND,
         0x18,
         SW_HI_KICK,
         SW_BLOCK,
@@ -3549,9 +3549,9 @@ const SMOVE sm_tusk_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_GROUND,
         q_blurred_req,
         do_tusk_blur,
+        X_GROUND,
         0x12,
         SW_RIGHT,
         SW_LEFT,
@@ -3570,9 +3570,9 @@ const SMOVE sm_tusk_lkc[] = {
     {
         P1B4,
         P2B4,
-        X_BABY,
         q_babality,
         do_baby,
+        X_BABY,
         0x28,
         SW_LO_KICK,
         SW_RUN,
@@ -3594,9 +3594,9 @@ const SMOVE sm_tusk_bc[] = {
     {
         P1B2,
         P2B2,
-        X_FATAL,
         q_inflate_fatal,
         do_fatality_1,
+        X_FATAL,
         0x30,
         SW_RIGHT,
         SW_LEFT,
@@ -3618,9 +3618,9 @@ const SMOVE sm_tusk_rc[] = {
     {
         P1B5,
         P2B5,
-        X_GROUND,
         q_floor_blade,
         do_floor_blade,
+        X_GROUND,
         0x20,
         SW_LEFT,
         SW_LEFT,
@@ -3642,9 +3642,9 @@ const SMOVE sm_tusk_zap[] = {
     {
         P1B0,
         P2B0,
-        X_AIRBORN,
         0,
         do_tusk_zap,
+        X_AIRBORN,
         0x18,
         SW_LEFT,
         SW_LEFT,

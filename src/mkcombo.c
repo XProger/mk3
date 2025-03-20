@@ -32,7 +32,7 @@
 
 /* located in mkcombo.s */
 extern const SMOVE sm_ind_hpc[];
-#define scom_axe_up ((const uint16*)(&sm_ind_hpc[0].s_time))
+#define scom_axe_up ((const uint8*)(&sm_ind_hpc[0].s_time))
 
 /******************************************************************************/
 

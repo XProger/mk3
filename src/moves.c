@@ -42,29 +42,29 @@
 /******************************************************************************/
 
 /* located in mkcombo.s */
-extern const uint16 scom_robo_zap1[];
-extern const uint16 scom_robo_zap2[];
-extern const uint16 scom_robo_net[];
-extern const uint16 scom_bomb_mid[];
+extern const uint8 scom_robo_zap1[];
+extern const uint8 scom_robo_zap2[];
+extern const uint8 scom_robo_net[];
+extern const uint8 scom_bomb_mid[];
 #define scom_bomb_full scom_robo_tele
-extern const uint16 scom_robo_tele[];
-extern const uint16 scom_robo2_tele[];
-extern const uint16 scom_robo_air_grab[];
-extern const uint16 scom_fly[];
-extern const uint16 scom_lia_anglez[];
-extern const uint16 scom_dash[];
-extern const uint16 scom_jax_zap2[];
-extern const uint16 scom_jax_zap1[];
-extern const uint16 scom_bike[];
-extern const uint16 scom_ind_charge[];
-extern const uint16 scom_sonya_zap[];
-extern const uint16 scom_sky_zap_on[];
-extern const uint16 scom_sky_zap_behind[];
-extern const uint16 scom_sky_zap_front[];
-extern const uint16 scom_sw_zap[];
-extern const uint16 scom_lao_teleport[];
-extern const uint16 scom_lao_angle_kick[];
-extern const uint16 scom_lao_zap[];
+extern const uint8 scom_robo_tele[];
+extern const uint8 scom_robo2_tele[];
+extern const uint8 scom_robo_air_grab[];
+extern const uint8 scom_fly[];
+extern const uint8 scom_lia_anglez[];
+extern const uint8 scom_dash[];
+extern const uint8 scom_jax_zap2[];
+extern const uint8 scom_jax_zap1[];
+extern const uint8 scom_bike[];
+extern const uint8 scom_ind_charge[];
+extern const uint8 scom_sonya_zap[];
+extern const uint8 scom_sky_zap_on[];
+extern const uint8 scom_sky_zap_behind[];
+extern const uint8 scom_sky_zap_front[];
+extern const uint8 scom_sw_zap[];
+extern const uint8 scom_lao_teleport[];
+extern const uint8 scom_lao_angle_kick[];
+extern const uint8 scom_lao_zap[];
 
 /* secret move externs */
 extern const SMOVE sm_all_ro[];
@@ -2700,7 +2700,7 @@ uint16 is_my_proj_alive(void)
  Description:	routine to look and see if a certain joystick combo
                 was made.
 ******************************************************************************/
-uint16 stick_look_lr(uint16 p1_legal, uint16 p2_legal, const uint16 *scom)
+uint16 stick_look_lr(uint16 p1_legal, uint16 p2_legal, const uint8 *scom)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -2713,7 +2713,7 @@ uint16 stick_look_lr(uint16 p1_legal, uint16 p2_legal, const uint16 *scom)
 	if (illegal_button_check(obj,p1_legal,p2_legal)==SYSTEM_ZERO_SET)
 		return(SYSTEM_CARRY_CLR);
 
-	time=GET_WORD(scom)++;				// time frame allowed
+	time=*scom++;				// time frame allowed
 	if (time==0)
 		return(SYSTEM_CARRY_SET);
 
@@ -2729,7 +2729,7 @@ uint16 stick_look_lr(uint16 p1_legal, uint16 p2_legal, const uint16 *scom)
 	/* combo5 */
 	do
 	{
-		if ((swstate=GET_WORD(scom)++)==0) 			// get a switch state from table, zero->done
+		if ((swstate=*scom++)==0) 			// get a switch state from table, zero->done
 		{
 			/* combo7 */
 			if ((tickv-(prevval & 0xffff)) > time)
@@ -3193,7 +3193,7 @@ void secret_move_search(const SMOVE *pa14)
 {
 	while (1)
 	{
-		if (stick_look_lr(pa14->s_p1leg,pa14->s_p2leg,(uint16 *)&(pa14->s_time))==SYSTEM_CARRY_SET)
+		if (stick_look_lr(pa14->s_p1leg,pa14->s_p2leg,(uint8*)&(pa14->s_time))==SYSTEM_CARRY_SET)
 		{
 			if (pa14->s_yes_no!=0)
 			{
@@ -3774,7 +3774,7 @@ void home_code_check(uint16 ptype, const SMOVE *pa14)
 	{
 		legal=(ptype==0)?pa14->s_p1leg:pa14->s_p2leg;
 
-		if (home_code_eval(ptype,legal,(uint16 *)&(pa14->s_time))==SYSTEM_CARRY_SET)
+		if (home_code_eval(ptype,legal,(uint8*)&(pa14->s_time))==SYSTEM_CARRY_SET)
 		{
 			if (pa14->s_yes_no!=0)
 			{
@@ -3795,7 +3795,7 @@ void home_code_check(uint16 ptype, const SMOVE *pa14)
 	return;
 }
 
-uint16 home_code_eval(uint16 ptype,uint16 p_legal,uint16 *scom)
+uint16 home_code_eval(uint16 ptype, uint16 p_legal, const uint8 *scom)
 {
 	uint16 time,swstate,tickv;
 	uint32 *que;
@@ -3816,7 +3816,7 @@ uint16 home_code_eval(uint16 ptype,uint16 p_legal,uint16 *scom)
 	}
 
 	/* using SMOVE SCOM STRUCTURE BUT NO LEFT/RIGHT CODE IS UP TO 12 digits sint32 */
-	time=GET_WORD(scom)++;				// time frame allowed
+	time=*scom++;				// time frame allowed
 	if (time==0)
 		return(SYSTEM_CARRY_SET);
 
@@ -3834,7 +3834,7 @@ uint16 home_code_eval(uint16 ptype,uint16 p_legal,uint16 *scom)
 	/* combo5 */
 	do
 	{
-		if ((swstate=GET_WORD(scom)++)==0) 			// get a switch state from table, zero->done
+		if ((swstate=*scom++)==0) 			// get a switch state from table, zero->done
 		{
 			/* combo7 */
 			if ((tickv-(prevval & 0xffff)) > time)

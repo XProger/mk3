@@ -4830,8 +4830,8 @@ void wait_proj_pass(void)
 		ta5=ta0->pa8;										// a5 = proj obj
 		current_proc->a0=(ADDRESS)ta0->pdata.p_joyport;		// a0 = stk table
 		current_proc->a3=ta5->oxpos.u.intpos;
-		current_proc->a2=*((uint16 *)current_proc->a0);		// a2 = x offset (stk table)
-		current_proc->a4=*((uint16 *)(((uint16 *)current_proc->a0)+2));		// a4 = x size (stk table)
+		current_proc->a2=((STRKTBL*)current_proc->a0)->sxoff;   // a2 = x offset (stk table)
+		current_proc->a4=((STRKTBL*)current_proc->a0)->sxsize;  // a4 = x size (stk table)
 		if (ta5->oflags & M_FLIPH)
 		{
 			current_proc->a2=-current_proc->a2;
@@ -4990,7 +4990,6 @@ sint16 his_proj_front_x(void)
 {
 	PROCESS *ta7;
 	OBJECT *ta5;
-	volatile uint16 *ta0;
 
 	ta7=get_his_proj_proc();
 
@@ -4998,12 +4997,10 @@ sint16 his_proj_front_x(void)
 	if (ta7==NULL)
 		return(10000);
 
-	ta0=ta7->pdata.p_joyport;
-
 	ta5=ta7->pa8;			// a5 - proj obj
 	current_proc->a3=ta5->oxpos.u.intpos;
-	current_proc->a2=*ta0;		// a2 = x offset (stk table)
-	current_proc->a4=*(ta0+2);
+	current_proc->a2=((STRKTBL*)ta7->pdata.p_joyport)->sxoff;   // a2 = x offset (stk table)
+	current_proc->a4=((STRKTBL*)ta7->pdata.p_joyport)->sxsize;  // a4 = x size (stk table)
 	if (ta5->oflags & M_FLIPH)
 	{
 		current_proc->a2=-current_proc->a2;

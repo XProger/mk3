@@ -47,24 +47,24 @@
 typedef struct smove {
 	uint16 s_p1leg;			// p1 requirements, format change long->word
 	uint16 s_p2leg;			// p2 requirements, format change long->word
-	uint32 s_xfer;			// xfer type index, format change word->long
 	FUNCW s_yes_no;			// yes/no routine
 	FUNC s_routine;			// address of secret move
 
-	uint16 s_time;			// time for move
-	uint16 s_r1;				// move right 1
-	uint16 s_r2;				// move right 2
-	uint16 s_r3;				// move right 3
-	uint16 s_r4;				// move right 4
-	uint16 s_r5;				// move right 5
-	uint16 s_r6;				// move right 6
-	uint16 s_l1;				// move left 1
-	uint16 s_l2;				// move left 2
-	uint16 s_l3;				// move left 3
-	uint16 s_l4;				// move left 4
-	uint16 s_l5;				// move left 5
-	uint16 s_l6;				// move left 6
-	uint16 s_last;				// padding added to keep alignment
+	uint8 s_xfer;			// xfer type index, format change word->long
+	uint8 s_time;			// time for move
+	uint8 s_r1;				// move right 1
+	uint8 s_r2;				// move right 2
+	uint8 s_r3;				// move right 3
+	uint8 s_r4;				// move right 4
+	uint8 s_r5;				// move right 5
+	uint8 s_r6;				// move right 6
+	uint8 s_l1;				// move left 1
+	uint8 s_l2;				// move left 2
+	uint8 s_l3;				// move left 3
+	uint8 s_l4;				// move left 4
+	uint8 s_l5;				// move left 5
+	uint8 s_l6;				// move left 6
+	uint16 s_last;			// padding added to keep alignment
 } SMOVE;
 
 
@@ -319,7 +319,7 @@ void animality_xfer(FUNC anim_func);
 void babality_xfer(FUNC fatal_func);
 void special_xfer(uint16 xfertype,FUNC routine);
 uint16 is_my_proj_alive(void);
-uint16 stick_look_lr(uint16 p1_legal, uint16 p2_legal, const uint16 *scom);
+uint16 stick_look_lr(uint16 p1_legal, uint16 p2_legal, const uint8 *scom);
 uint32 previous_q_entry(uint32 *qindex,uint32 *quebase);
 uint32 get_bcq_next_pointer(uint32 **quebase);
 uint32 get_jcq_next_pointer(uint32 **quebase);
@@ -413,7 +413,7 @@ uint16 q_shang_morph_jax(void);
 uint16 q_shang_morph_sz(void);
 uint16 q_shang_morph_lia(void);
 uint16 q_shang_morph(uint16 pa0);
-uint16 home_code_eval(uint16 ptype,uint16 p_legal,uint16 *scom);
+uint16 home_code_eval(uint16 ptype, uint16 p_legal, const uint8 *scom);
 void home_code_check(uint16 ptype, const SMOVE *pa14);
 void home_code_que(uint16 swoffset,uint32 *b_queue);
 void hc_free_play(void);
