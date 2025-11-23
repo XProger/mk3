@@ -22,35 +22,35 @@ BEGIN_BKGD
     ALIGN 4
     PUBLIC _skdie1_module
 _skdie1_module:
-    DW  0               ; autoerase color
-    DW  000H            ; initial world y
-    DW  0d8H            ; ground y offset
-    DW  320             ; initial world x
-    DW  0               ; scroll left limit
-    DW  640             ; scroll right limit
+    SW 0               ; autoerase color
+    SW 000H            ; initial world y
+    SW 0d8H            ; ground y offset
+    SW 320             ; initial world x
+    SW 0               ; scroll left limit
+    SW 640             ; scroll right limit
 
-    DD  calla_skdie     ; routine: make lightning proc
-    DD  scroll_portal   ; scroll table
-    DD  dlists_roof2
+    SD calla_skdie     ; routine: make lightning proc
+    SD scroll_portal   ; scroll table
+    SD dlists_roof2
 
-    DD  bakmods
-    DD  citymodBMOD - _skdie1_module    ; _baklst1
-    DW  0fff5H,055H
-    DD  towermodBMOD - _skdie1_module   ; _baklst2
-    DW  0fff5H,068H
-    DD  bgcityBMOD - _skdie1_module     ; _baklst3
-    DW  0fff5H,07aH
+    SD bakmods
+    SD citymodBMOD - _skdie1_module    ; _baklst1
+    SW 0fff5H,055H
+    SD towermodBMOD - _skdie1_module   ; _baklst2
+    SW 0fff5H,068H
+    SD bgcityBMOD - _skdie1_module     ; _baklst3
+    SW 0fff5H,07aH
 
-    DD  CENTER_X
-    DD  bgcityBMOD   - _skdie1_module, worldtlx1
-    DD  citymodBMOD  - _skdie1_module, worldtlx2
-    DD  towermodBMOD - _skdie1_module, worldtlx3
-    DD  bgcityBMOD   - _skdie1_module, worldtlx4
-    DD  bgcityBMOD   - _skdie1_module, worldtlx5
-    DD  bgcityBMOD   - _skdie1_module, worldtlx6
-    DD  bgcityBMOD   - _skdie1_module, worldtlx7
-    DD  END_LIST
-    DD  0
+    SD CENTER_X
+    SD bgcityBMOD   - _skdie1_module, worldtlx1
+    SD citymodBMOD  - _skdie1_module, worldtlx2
+    SD towermodBMOD - _skdie1_module, worldtlx3
+    SD bgcityBMOD   - _skdie1_module, worldtlx4
+    SD bgcityBMOD   - _skdie1_module, worldtlx5
+    SD bgcityBMOD   - _skdie1_module, worldtlx6
+    SD bgcityBMOD   - _skdie1_module, worldtlx7
+    SD END_LIST
+    SD 0
 
 ;*********************************
 ;**      MODULE DATA SK END2
@@ -58,82 +58,82 @@ _skdie1_module:
     ALIGN 4
     PUBLIC _skdie2_module
 _skdie2_module:
-    DW  0               ; autoerase color
-    DW  000H            ; initial world y
-    DW  0d8H            ; ground y offset
-    DW  320             ; initial world x
-    DW  0               ; scroll left limit
-    DW  640             ; scroll right limit
-    DD  calla_return    ; routine: make lightning proc
-    DD  scroll_portal   ; scroll table
-    DD  dlists_roof2
+    SW 0               ; autoerase color
+    SW 000H            ; initial world y
+    SW 0d8H            ; ground y offset
+    SW 320             ; initial world x
+    SW 0               ; scroll left limit
+    SW 640             ; scroll right limit
+    SD calla_return    ; routine: make lightning proc
+    SD scroll_portal   ; scroll table
+    SD dlists_roof2
 
-    DD  bakmods
-    DD  citymodBMOD - _skdie2_module    ; _baklst1
-    DW  0fff5H,055H
-    DD  bgcityBMOD - _skdie2_module     ; _baklst3
-    DW  0fff5H,07aH
+    SD bakmods
+    SD citymodBMOD - _skdie2_module    ; _baklst1
+    SW 0fff5H,055H
+    SD bgcityBMOD - _skdie2_module     ; _baklst3
+    SW 0fff5H,07aH
 
-    DD  CENTER_X
-    DD  bgcityBMOD  - _skdie2_module, worldtlx1
-    DD  citymodBMOD - _skdie2_module, worldtlx2
-    DD  bgcityBMOD  - _skdie2_module, worldtlx4
-    DD  bgcityBMOD  - _skdie2_module, worldtlx5
-    DD  bgcityBMOD  - _skdie2_module, worldtlx6
-    DD  bgcityBMOD  - _skdie2_module, worldtlx7
-    DD  END_LIST
-    DD  0
+    SD CENTER_X
+    SD bgcityBMOD  - _skdie2_module, worldtlx1
+    SD citymodBMOD - _skdie2_module, worldtlx2
+    SD bgcityBMOD  - _skdie2_module, worldtlx4
+    SD bgcityBMOD  - _skdie2_module, worldtlx5
+    SD bgcityBMOD  - _skdie2_module, worldtlx6
+    SD bgcityBMOD  - _skdie2_module, worldtlx7
+    SD END_LIST
+    SD 0
 
     ALIGN 4
     PUBLIC _skdiepit_module
 _skdiepit_module:
-    DW  0               ; autoerase color
-    DW  000H            ; initial world y
-    DW  0d4H            ; ground y offset
-    DW  320             ; initial world x
-    DW  0               ; scroll left limit
-    DW  640             ; scroll right limit
+    SW 0               ; autoerase color
+    SW 000H            ; initial world y
+    SW 0d4H            ; ground y offset
+    SW 320             ; initial world x
+    SW 0               ; scroll left limit
+    SW 640             ; scroll right limit
 
-    DD  calla_return    ; routine to call
-    DD  scroll_pit      ; scroll table
-    DD  dlists_pit
+    SD calla_return    ; routine to call
+    SD scroll_pit      ; scroll table
+    SD dlists_pit
 
-    DD  bakmods
-    DD  MKPIT1BMOD - _skdiepit_module   ; _baklst1 = floor
-    DW  018H,0ffe2H
-    DD  MKPIT2BMOD - _skdiepit_module   ; _baklst2 = side nose
-    DW  000H,004H
-    DD  MKPIT3BMOD - _skdiepit_module   ; _baklst3 = lights
-    DW  0fff8H,066H
-    DD  MKPIT4BMOD - _skdiepit_module   ; _baklst4 = backplane
-    DW  0fff0H,01eH + 10
+    SD bakmods
+    SD MKPIT1BMOD - _skdiepit_module   ; _baklst1 = floor
+    SW 018H,0ffe2H
+    SD MKPIT2BMOD - _skdiepit_module   ; _baklst2 = side nose
+    SW 000H,004H
+    SD MKPIT3BMOD - _skdiepit_module   ; _baklst3 = lights
+    SW 0fff8H,066H
+    SD MKPIT4BMOD - _skdiepit_module   ; _baklst4 = backplane
+    SW 0fff0H,01eH + 10
 
-    DD  CENTER_X
-    DD  MKPIT1BMOD - _skdiepit_module, worldtlx1
-    DD  MKPIT2BMOD - _skdiepit_module, worldtlx2
-    DD  MKPIT3BMOD - _skdiepit_module, worldtlx3
-    DD  MKPIT4BMOD - _skdiepit_module, worldtlx4
-    DD  END_LIST
-    DD  0
+    SD CENTER_X
+    SD MKPIT1BMOD - _skdiepit_module, worldtlx1
+    SD MKPIT2BMOD - _skdiepit_module, worldtlx2
+    SD MKPIT3BMOD - _skdiepit_module, worldtlx3
+    SD MKPIT4BMOD - _skdiepit_module, worldtlx4
+    SD END_LIST
+    SD 0
   
   
     PUBLIC _skend_perm_list
 _skend_perm_list:
-	DD _SKNADO1  - _skend_perm_list
-	DD _SKNADO2  - _skend_perm_list
-	DD _SKNADO3  - _skend_perm_list
-	DD _SKNADO4  - _skend_perm_list
-	DD _SKNADO5  - _skend_perm_list
-	DD _SKNADO6  - _skend_perm_list
-	DD _SKNADO7  - _skend_perm_list
-	DD _SKNADO8  - _skend_perm_list
-	DD _SSTORM01 - _skend_perm_list
-	DD _SSTORM03 - _skend_perm_list
-	DD _SSTORM05 - _skend_perm_list
-	DD _SSTORM07 - _skend_perm_list
-	DD _SSTORM09 - _skend_perm_list
-	DD _SSTORM11 - _skend_perm_list 
-	DD 0
+	SD _SKNADO1  - _skend_perm_list
+	SD _SKNADO2  - _skend_perm_list
+	SD _SKNADO3  - _skend_perm_list
+	SD _SKNADO4  - _skend_perm_list
+	SD _SKNADO5  - _skend_perm_list
+	SD _SKNADO6  - _skend_perm_list
+	SD _SKNADO7  - _skend_perm_list
+	SD _SKNADO8  - _skend_perm_list
+	SD _SSTORM01 - _skend_perm_list
+	SD _SSTORM03 - _skend_perm_list
+	SD _SSTORM05 - _skend_perm_list
+	SD _SSTORM07 - _skend_perm_list
+	SD _SSTORM09 - _skend_perm_list
+	SD _SSTORM11 - _skend_perm_list 
+	SD 0
 
 
 ;*********************************
@@ -144,112 +144,112 @@ _skend_perm_list:
 _sk_anims:
     PUBLIC _a_sknado
 _a_sknado:
-    DD _SKNADO1 - _sk_anims
-    DD _SKNADO2 - _sk_anims
-    DD _SKNADO3 - _sk_anims
-    DD _SKNADO4 - _sk_anims
-    DD _SKNADO5 - _sk_anims
-    DD _SKNADO6 - _sk_anims
-    DD _SKNADO7 - _sk_anims
-    DD _SKNADO8 - _sk_anims
-    DD 0
+    SD _SKNADO1 - _sk_anims
+    SD _SKNADO2 - _sk_anims
+    SD _SKNADO3 - _sk_anims
+    SD _SKNADO4 - _sk_anims
+    SD _SKNADO5 - _sk_anims
+    SD _SKNADO6 - _sk_anims
+    SD _SKNADO7 - _sk_anims
+    SD _SKNADO8 - _sk_anims
+    SD 0
 
 _SKNADO1:
-    DD _SKNADO1_TPG - _sk_anims
-    DW 25, 61, 12, 60
-    DD SKNADO_P - _sk_anims
+    SD _SKNADO1_TPG - _sk_anims
+    SW 25, 61, 12, 60
+    SD SKNADO_P - _sk_anims
 _SKNADO1_TPG:
-    DW  3,    97,   113,    0
+    SW 3,    97,   113,    0
 
 _SKNADO2:
-    DD _SKNADO2_TPG - _sk_anims
-    DW 25, 60, 12, 59
+    SD _SKNADO2_TPG - _sk_anims
+    SW 25, 60, 12, 59
 _SKNADO2_TPG:
-    DW  3,   201,   167,    0
+    SW 3,   201,   167,    0
 
 _SKNADO3:
-    DD _SKNADO3_TPG - _sk_anims
-    DW 25, 60, 12, 59
+    SD _SKNADO3_TPG - _sk_anims
+    SW 25, 60, 12, 59
 _SKNADO3_TPG:
-    DW  4,    49,     1,    0
+    SW 4,    49,     1,    0
 
 _SKNADO4:
-    DD _SKNADO4_TPG - _sk_anims
-    DW 25, 60, 12, 59
+    SD _SKNADO4_TPG - _sk_anims
+    SW 25, 60, 12, 59
 _SKNADO4_TPG:
-    DW  4,   105,     1,    0
+    SW 4,   105,     1,    0
 
 _SKNADO5:
-    DD _SKNADO5_TPG - _sk_anims
-    DW 25, 60, 12, 58
+    SD _SKNADO5_TPG - _sk_anims
+    SW 25, 60, 12, 58
 _SKNADO5_TPG:
-    DW  3,    97,   174,    0
+    SW 3,    97,   174,    0
 
 _SKNADO6:
-    DD _SKNADO6_TPG - _sk_anims
-    DW 25, 60, 12, 59
+    SD _SKNADO6_TPG - _sk_anims
+    SW 25, 60, 12, 59
 _SKNADO6_TPG:
-    DW  3,   173,   167,    0
+    SW 3,   173,   167,    0
 
 _SKNADO7:
-    DD _SKNADO7_TPG - _sk_anims
-    DW 25, 60, 12, 59
+    SD _SKNADO7_TPG - _sk_anims
+    SW 25, 60, 12, 59
 _SKNADO7_TPG:
-    DW  4,    77,     1,    0
+    SW 4,    77,     1,    0
 
 _SKNADO8:
-    DD _SKNADO8_TPG - _sk_anims
-    DW 25, 60, 12, 59
+    SD _SKNADO8_TPG - _sk_anims
+    SW 25, 60, 12, 59
 _SKNADO8_TPG:
-    DW  4,   133,     1,    0
+    SW 4,   133,     1,    0
 
     PUBLIC _a_storm_shao
 _a_storm_shao:
-    DD _SSTORM01 - _sk_anims
-    DD _SSTORM03 - _sk_anims
-    DD _SSTORM05 - _sk_anims
-    DD _SSTORM07 - _sk_anims
-    DD _SSTORM09 - _sk_anims
-    DD _SSTORM11 - _sk_anims
-    DD ani_jump
-    DD _a_storm_shao - _sk_anims
+    SD _SSTORM01 - _sk_anims
+    SD _SSTORM03 - _sk_anims
+    SD _SSTORM05 - _sk_anims
+    SD _SSTORM07 - _sk_anims
+    SD _SSTORM09 - _sk_anims
+    SD _SSTORM11 - _sk_anims
+    SD ani_jump
+    SD _a_storm_shao - _sk_anims
 
 _SSTORM01:
-    DD _SSTORM01_TPG - _sk_anims
-    DW 165, 52,  - 15,  - 9
-    DD NUSTORM_P - _sk_anims
+    SD _SSTORM01_TPG - _sk_anims
+    SW 165, 52,  - 15,  - 9
+    SD NUSTORM_P - _sk_anims
 _SSTORM01_TPG:
-    DW  1,     1,   164,   0
+    SW 1,     1,   164,   0
 
 _SSTORM03:
-    DD _SSTORM03_TPG - _sk_anims
-    DW 151, 61,  - 15,  - 4
+    SD _SSTORM03_TPG - _sk_anims
+    SW 151, 61,  - 15,  - 4
 _SSTORM03_TPG:
-    DW  3,     1,     1,   0
+    SW 3,     1,     1,   0
 
 _SSTORM05:
-    DD _SSTORM05_TPG - _sk_anims
-    DW 173, 54,  - 9,  - 9
+    SD _SSTORM05_TPG - _sk_anims
+    SW 173, 54,  - 9,  - 9
 _SSTORM05_TPG:
-    DW  0,     1,   127,   0
+    SW 0,     1,   127,   0
 
 _SSTORM07:
-    DD _SSTORM07_TPG - _sk_anims
-    DW 162, 51,  - 6,  - 8
+    SD _SSTORM07_TPG - _sk_anims
+    SW 162, 51,  - 6,  - 8
 _SSTORM07_TPG:
-    DW  2,     1,     1,   0
+    SW 2,     1,     1,   0
 
 _SSTORM09:
-    DD _SSTORM09_TPG - _sk_anims
-    DW 155, 65,  - 20, 0
+    SD _SSTORM09_TPG - _sk_anims
+    SW 155, 65,  - 20, 0
 _SSTORM09_TPG:
-    DW  2,     1,    52,   0
+    SW 2,     1,    52,   0
 
 _SSTORM11:
-    DD _SSTORM11_TPG - _sk_anims
-    DW 177, 55,  - 14,  - 5
+    SD _SSTORM11_TPG - _sk_anims
+    SW 177, 55,  - 14,  - 5
 _SSTORM11_TPG:
-    DW  0,     1,    72,   0
+    SW 0,     1,    72,   0
 
 
 _PAL:

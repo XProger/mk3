@@ -1,5 +1,36 @@
 .386
 
+DD_BE MACRO args:VARARG
+    FOR arg, <args>
+        LOCAL v
+        v = arg
+        db 0FFh AND (v SHR 24)
+        db 0FFh AND (v SHR 16)
+        db 0FFh AND (v SHR 8)
+        db 0FFh AND (v)
+    ENDM
+ENDM
+
+DW_BE MACRO args:VARARG
+    FOR arg, <args>
+        LOCAL v
+        v = arg
+        db 0FFh AND (v SHR 8)
+        db 0FFh AND (v)
+    ENDM
+ENDM
+
+SB EQU db
+
+IFDEF BIG_ENDIAN
+    SD EQU DD_BE
+    SW EQU DW_BE
+ELSE
+    SD EQU DD
+    SW EQU DW
+ENDIF
+
+
 BEGIN_CHAR macro
     include mkchar.i
 

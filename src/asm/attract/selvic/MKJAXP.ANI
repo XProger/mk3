@@ -1,124 +1,124 @@
 _jax_panitab1:
-	DD a__jax_stance-_jax_panitab1
-	DD a__jax_dummy-_jax_panitab1
-	DD a__jax_dummy-_jax_panitab1
-	DD a__jax_dummy-_jax_panitab1
-	DD a__jax_dummy-_jax_panitab1
-	DD a__jax_dummy-_jax_panitab1
-	DD a__jax_dummy-_jax_panitab1
-	DD a__jax_dummy-_jax_panitab1
-	DD a__jax_dummy-_jax_panitab1
-	DD a__jax_dummy-_jax_panitab1
-	DD a__jax_dummy-_jax_panitab1
-	DD a__jax_dummy-_jax_panitab1
-	DD a__jax_dummy-_jax_panitab1
-	DD a__jax_victory-_jax_panitab1
+	SD a__jax_stance-_jax_panitab1
+	SD a__jax_dummy-_jax_panitab1
+	SD a__jax_dummy-_jax_panitab1
+	SD a__jax_dummy-_jax_panitab1
+	SD a__jax_dummy-_jax_panitab1
+	SD a__jax_dummy-_jax_panitab1
+	SD a__jax_dummy-_jax_panitab1
+	SD a__jax_dummy-_jax_panitab1
+	SD a__jax_dummy-_jax_panitab1
+	SD a__jax_dummy-_jax_panitab1
+	SD a__jax_dummy-_jax_panitab1
+	SD a__jax_dummy-_jax_panitab1
+	SD a__jax_dummy-_jax_panitab1
+	SD a__jax_victory-_jax_panitab1
 a__jax_dummy:
 a__jax_stance:
-	DD JXSTANCE1-_jax_panitab1
-	DD JXSTANCE2-_jax_panitab1
-	DD JXSTANCE3-_jax_panitab1
-	DD JXSTANCE4-_jax_panitab1
-	DD JXSTANCE5-_jax_panitab1
-	DD JXSTANCE6-_jax_panitab1
-	DD JXSTANCE7-_jax_panitab1
-	DD JXSTANCE8-_jax_panitab1
-	DD ani_jump
-	DD a__jax_stance-_jax_panitab1
+	SD JXSTANCE1-_jax_panitab1
+	SD JXSTANCE2-_jax_panitab1
+	SD JXSTANCE3-_jax_panitab1
+	SD JXSTANCE4-_jax_panitab1
+	SD JXSTANCE5-_jax_panitab1
+	SD JXSTANCE6-_jax_panitab1
+	SD JXSTANCE7-_jax_panitab1
+	SD JXSTANCE8-_jax_panitab1
+	SD ani_jump
+	SD a__jax_stance-_jax_panitab1
 a__jax_victory:
-	DD JXVICTORY6-_jax_panitab1
-	DD JXVICTORY7-_jax_panitab1
-	DD JXVICTORY8-_jax_panitab1
-	DD JXVICTORY9-_jax_panitab1
-	DD JXVICTORY10-_jax_panitab1
-	DD 0
+	SD JXVICTORY6-_jax_panitab1
+	SD JXVICTORY7-_jax_panitab1
+	SD JXVICTORY8-_jax_panitab1
+	SD JXVICTORY9-_jax_panitab1
+	SD JXVICTORY10-_jax_panitab1
+	SD 0
 JXSTANCE1:
-	DD JXSTANCE1_SUB-_jax_panitab1, 0
+	SD JXSTANCE1_SUB-_jax_panitab1, 0
 JXSTANCE1_SUB:
-	DD JXSTANCE1_IMG-_jax_panitab1
-	DW 60, 114, 28, -16
+	SD JXSTANCE1_IMG-_jax_panitab1
+	SW 60, 114, 28, -16
 JXSTANCE2:
-	DD JXSTANCE2_SUB-_jax_panitab1, 0
+	SD JXSTANCE2_SUB-_jax_panitab1, 0
 JXSTANCE2_SUB:
-	DD JXSTANCE2_IMG-_jax_panitab1
-	DW 58, 114, 26, -16
+	SD JXSTANCE2_IMG-_jax_panitab1
+	SW 58, 114, 26, -16
 JXSTANCE3:
-	DD JXSTANCE3_SUB-_jax_panitab1, 0
+	SD JXSTANCE3_SUB-_jax_panitab1, 0
 JXSTANCE3_SUB:
-	DD JXSTANCE3_IMG-_jax_panitab1
-	DW 58, 114, 26, -16
+	SD JXSTANCE3_IMG-_jax_panitab1
+	SW 58, 114, 26, -16
 JXSTANCE4:
-	DD JXSTANCE4_SUB-_jax_panitab1, 0
+	SD JXSTANCE4_SUB-_jax_panitab1, 0
 JXSTANCE4_SUB:
-	DD JXSTANCE4_IMG-_jax_panitab1
-	DW 58, 114, 26, -16
+	SD JXSTANCE4_IMG-_jax_panitab1
+	SW 58, 114, 26, -16
 JXSTANCE5:
-	DD JXSTANCE5_SUB-_jax_panitab1, 0
+	SD JXSTANCE5_SUB-_jax_panitab1, 0
 JXSTANCE5_SUB:
-	DD JXSTANCE5_IMG-_jax_panitab1
-	DW 62, 114, 30, -16
+	SD JXSTANCE5_IMG-_jax_panitab1
+	SW 62, 114, 30, -16
 JXSTANCE6:
-	DD JXSTANCE6_SUB-_jax_panitab1, 0
+	SD JXSTANCE6_SUB-_jax_panitab1, 0
 JXSTANCE6_SUB:
-	DD JXSTANCE6_IMG-_jax_panitab1
-	DW 62, 114, 30, -16
+	SD JXSTANCE6_IMG-_jax_panitab1
+	SW 62, 114, 30, -16
 JXSTANCE7:
-	DD JXSTANCE7_SUB-_jax_panitab1, 0
+	SD JXSTANCE7_SUB-_jax_panitab1, 0
 JXSTANCE7_SUB:
-	DD JXSTANCE7_IMG-_jax_panitab1
-	DW 63, 113, 31, -17
+	SD JXSTANCE7_IMG-_jax_panitab1
+	SW 63, 113, 31, -17
 JXSTANCE8:
-	DD JXSTANCE8_SUB-_jax_panitab1, 0
+	SD JXSTANCE8_SUB-_jax_panitab1, 0
 JXSTANCE8_SUB:
-	DD JXSTANCE8_IMG-_jax_panitab1
-	DW 62, 114, 30, -16
+	SD JXSTANCE8_IMG-_jax_panitab1
+	SW 62, 114, 30, -16
 JXVICTORY1:
-	DD JXVICTORY1_SUB-_jax_panitab1, 0
+	SD JXVICTORY1_SUB-_jax_panitab1, 0
 JXVICTORY1_SUB:
-	DD JXVICTORY1_IMG-_jax_panitab1
-	DW 77, 123, 33, -7
+	SD JXVICTORY1_IMG-_jax_panitab1
+	SW 77, 123, 33, -7
 JXVICTORY2:
-	DD JXVICTORY2_SUB-_jax_panitab1, 0
+	SD JXVICTORY2_SUB-_jax_panitab1, 0
 JXVICTORY2_SUB:
-	DD JXVICTORY2_IMG-_jax_panitab1
-	DW 82, 122, 34, -8
+	SD JXVICTORY2_IMG-_jax_panitab1
+	SW 82, 122, 34, -8
 JXVICTORY3:
-	DD JXVICTORY3_SUB-_jax_panitab1, 0
+	SD JXVICTORY3_SUB-_jax_panitab1, 0
 JXVICTORY3_SUB:
-	DD JXVICTORY3_IMG-_jax_panitab1
-	DW 73, 121, 31, -9
+	SD JXVICTORY3_IMG-_jax_panitab1
+	SW 73, 121, 31, -9
 JXVICTORY4:
-	DD JXVICTORY4_SUB-_jax_panitab1, 0
+	SD JXVICTORY4_SUB-_jax_panitab1, 0
 JXVICTORY4_SUB:
-	DD JXVICTORY4_IMG-_jax_panitab1
-	DW 49, 120, 21, -10
+	SD JXVICTORY4_IMG-_jax_panitab1
+	SW 49, 120, 21, -10
 JXVICTORY5:
-	DD JXVICTORY5_SUB-_jax_panitab1, 0
+	SD JXVICTORY5_SUB-_jax_panitab1, 0
 JXVICTORY5_SUB:
-	DD JXVICTORY5_IMG-_jax_panitab1
-	DW 45, 121, 17, -9
+	SD JXVICTORY5_IMG-_jax_panitab1
+	SW 45, 121, 17, -9
 JXVICTORY6:
-	DD JXVICTORY6_SUB-_jax_panitab1, 0
+	SD JXVICTORY6_SUB-_jax_panitab1, 0
 JXVICTORY6_SUB:
-	DD JXVICTORY6_IMG-_jax_panitab1
-	DW 79, 122, 34, -8
+	SD JXVICTORY6_IMG-_jax_panitab1
+	SW 79, 122, 34, -8
 JXVICTORY7:
-	DD JXVICTORY7_SUB-_jax_panitab1, 0
+	SD JXVICTORY7_SUB-_jax_panitab1, 0
 JXVICTORY7_SUB:
-	DD JXVICTORY7_IMG-_jax_panitab1
-	DW 97, 122, 46, -8
+	SD JXVICTORY7_IMG-_jax_panitab1
+	SW 97, 122, 46, -8
 JXVICTORY8:
-	DD JXVICTORY8_SUB-_jax_panitab1, 0
+	SD JXVICTORY8_SUB-_jax_panitab1, 0
 JXVICTORY8_SUB:
-	DD JXVICTORY8_IMG-_jax_panitab1
-	DW 68, 134, 30, 4
+	SD JXVICTORY8_IMG-_jax_panitab1
+	SW 68, 134, 30, 4
 JXVICTORY9:
-	DD JXVICTORY9_SUB-_jax_panitab1, 0
+	SD JXVICTORY9_SUB-_jax_panitab1, 0
 JXVICTORY9_SUB:
-	DD JXVICTORY9_IMG-_jax_panitab1
-	DW 54, 135, 23, 5
+	SD JXVICTORY9_IMG-_jax_panitab1
+	SW 54, 135, 23, 5
 JXVICTORY10:
-	DD JXVICTORY10_SUB-_jax_panitab1, 0
+	SD JXVICTORY10_SUB-_jax_panitab1, 0
 JXVICTORY10_SUB:
-	DD JXVICTORY10_IMG-_jax_panitab1
-	DW 58, 127, 26, -3
+	SD JXVICTORY10_IMG-_jax_panitab1
+	SW 58, 127, 26, -3

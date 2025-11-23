@@ -1,5 +1,7 @@
 @echo off
 
+rem set DEFINE=-DBIG_ENDIAN
+set DEFINE=
 set BIN_PATH=..\..\bin
 
 mkdir %BIN_PATH% 2>NUL

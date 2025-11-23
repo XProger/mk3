@@ -1,330 +1,330 @@
 lia_anitab1:
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 lia_anitab2:
-	DD 0	;a_lia_scream-lia_anitab1
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0	;a_lia_scream-lia_anitab1
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD a_top-lia_anitab1
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD a_top-lia_anitab1
+	SD 0
 
-	DD a_hair_wrap-lia_anitab1
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD a_hair_wrap-lia_anitab1
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0	;ochar_ripped_anis-base_anims
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0	;ochar_ripped_anis-base_anims
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD a_fatality_drip-base_anims	;33
-	DD a_blood_explode-base_anims	;34
-	DD 0
-	DD a_arm2-base_anims
-	DD a_leg-base_anims
-	DD 0
-	DD a_bone-base_anims
-	DD a_pork-base_anims
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD a_fatality_drip-base_anims	;33
+	SD a_blood_explode-base_anims	;34
+	SD 0
+	SD a_arm2-base_anims
+	SD a_leg-base_anims
+	SD 0
+	SD a_bone-base_anims
+	SD a_pork-base_anims
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 a_dummy:
 a_hair_wrap:
-	DD LILGHAIR1-lia_anitab1
-	DD LILGHAIR2-lia_anitab1
-	DD LILGHAIR3-lia_anitab1
-	DD LILGHAIR4-lia_anitab1
-	DD LILGHAIR5-lia_anitab1
-	DD LILGHAIR6-lia_anitab1
-	DD LILGHAIR7-lia_anitab1
-	DD LILGHAIR8-lia_anitab1
-	DD LILGHAIR9-lia_anitab1
-	DD LILGHAIR10-lia_anitab1
-	DD LILGHAIR11-lia_anitab1
-	DD LILGHAIR12-lia_anitab1
-	DD LILGHAIR13-lia_anitab1
-	DD 0
-	DD LILGHAIR14-lia_anitab1
-	DD LILGHAIR15-lia_anitab1
-	DD LILGHAIR16-lia_anitab1
-	DD LILGHAIR17-lia_anitab1
-	DD LILGHAIR18-lia_anitab1
-	DD LILGHAIR19-lia_anitab1
-	DD LILGHAIR20-lia_anitab1
-	DD 0
+	SD LILGHAIR1-lia_anitab1
+	SD LILGHAIR2-lia_anitab1
+	SD LILGHAIR3-lia_anitab1
+	SD LILGHAIR4-lia_anitab1
+	SD LILGHAIR5-lia_anitab1
+	SD LILGHAIR6-lia_anitab1
+	SD LILGHAIR7-lia_anitab1
+	SD LILGHAIR8-lia_anitab1
+	SD LILGHAIR9-lia_anitab1
+	SD LILGHAIR10-lia_anitab1
+	SD LILGHAIR11-lia_anitab1
+	SD LILGHAIR12-lia_anitab1
+	SD LILGHAIR13-lia_anitab1
+	SD 0
+	SD LILGHAIR14-lia_anitab1
+	SD LILGHAIR15-lia_anitab1
+	SD LILGHAIR16-lia_anitab1
+	SD LILGHAIR17-lia_anitab1
+	SD LILGHAIR18-lia_anitab1
+	SD LILGHAIR19-lia_anitab1
+	SD LILGHAIR20-lia_anitab1
+	SD 0
 a_top:
-	DD ani_swpal
-	DD SPINNER1-lia_anitab1
-	DD SPINNER2-lia_anitab1
-	DD SPINNER3-lia_anitab1
-	DD SPINNER4-lia_anitab1
-	DD SPINNER5-lia_anitab1
-	DD SPINNER6-lia_anitab1
-	DD ani_jump
-	DD a_top-lia_anitab1
-	DD 0
-	DD TOPGONE1-lia_anitab1
-	DD TOPGONE2-lia_anitab1
-	DD TOPGONE3-lia_anitab1
-	DD TOPGONE4-lia_anitab1
-	DD TOPGONE5-lia_anitab1
-	DD TOPGONE6-lia_anitab1
-	DD TOPGONE7-lia_anitab1
-	DD 0
+	SD ani_swpal
+	SD SPINNER1-lia_anitab1
+	SD SPINNER2-lia_anitab1
+	SD SPINNER3-lia_anitab1
+	SD SPINNER4-lia_anitab1
+	SD SPINNER5-lia_anitab1
+	SD SPINNER6-lia_anitab1
+	SD ani_jump
+	SD a_top-lia_anitab1
+	SD 0
+	SD TOPGONE1-lia_anitab1
+	SD TOPGONE2-lia_anitab1
+	SD TOPGONE3-lia_anitab1
+	SD TOPGONE4-lia_anitab1
+	SD TOPGONE5-lia_anitab1
+	SD TOPGONE6-lia_anitab1
+	SD TOPGONE7-lia_anitab1
+	SD 0
 LILGHAIR1:
-	DD LILGHAIR1_SUB-lia_anitab1, 0
+	SD LILGHAIR1_SUB-lia_anitab1, 0
 LILGHAIR1_SUB:
-	DD LILGHAIR1_IMG-lia_anitab1
-	DW 117, 76, 14, -40
+	SD LILGHAIR1_IMG-lia_anitab1
+	SW 117, 76, 14, -40
 LILGHAIR2:
-	DD LILGHAIR2_SUB-lia_anitab1, 0
+	SD LILGHAIR2_SUB-lia_anitab1, 0
 LILGHAIR2_SUB:
-	DD LILGHAIR2_IMG-lia_anitab1
-	DW 163, 72, 14, -44
+	SD LILGHAIR2_IMG-lia_anitab1
+	SW 163, 72, 14, -44
 LILGHAIR3:
-	DD LILGHAIR3_SUB-lia_anitab1, 0
+	SD LILGHAIR3_SUB-lia_anitab1, 0
 LILGHAIR3_SUB:
-	DD LILGHAIR3_IMG-lia_anitab1
-	DW 163, 73, 14, -44
+	SD LILGHAIR3_IMG-lia_anitab1
+	SW 163, 73, 14, -44
 LILGHAIR4:
-	DD LILGHAIR4_SUB-lia_anitab1, 0
+	SD LILGHAIR4_SUB-lia_anitab1, 0
 LILGHAIR4_SUB:
-	DD LILGHAIR4_IMG-lia_anitab1
-	DW 166, 73, 14, -44
+	SD LILGHAIR4_IMG-lia_anitab1
+	SW 166, 73, 14, -44
 LILGHAIR5:
-	DD LILGHAIR5_SUB-lia_anitab1, 0
+	SD LILGHAIR5_SUB-lia_anitab1, 0
 LILGHAIR5_SUB:
-	DD LILGHAIR5_IMG-lia_anitab1
-	DW 166, 73, 14, -44
+	SD LILGHAIR5_IMG-lia_anitab1
+	SW 166, 73, 14, -44
 LILGHAIR6:
-	DD LILGHAIR6_SUB-lia_anitab1, 0
+	SD LILGHAIR6_SUB-lia_anitab1, 0
 LILGHAIR6_SUB:
-	DD LILGHAIR6_IMG-lia_anitab1
-	DW 169, 73, 14, -44
+	SD LILGHAIR6_IMG-lia_anitab1
+	SW 169, 73, 14, -44
 LILGHAIR7:
-	DD LILGHAIR7_SUB-lia_anitab1, 0
+	SD LILGHAIR7_SUB-lia_anitab1, 0
 LILGHAIR7_SUB:
-	DD LILGHAIR7_IMG-lia_anitab1
-	DW 169, 73, 14, -44
+	SD LILGHAIR7_IMG-lia_anitab1
+	SW 169, 73, 14, -44
 LILGHAIR8:
-	DD LILGHAIR8_SUB-lia_anitab1, 0
+	SD LILGHAIR8_SUB-lia_anitab1, 0
 LILGHAIR8_SUB:
-	DD LILGHAIR8_IMG-lia_anitab1
-	DW 169, 73, 14, -44
+	SD LILGHAIR8_IMG-lia_anitab1
+	SW 169, 73, 14, -44
 LILGHAIR9:
-	DD LILGHAIR9_SUB-lia_anitab1, 0
+	SD LILGHAIR9_SUB-lia_anitab1, 0
 LILGHAIR9_SUB:
-	DD LILGHAIR9_IMG-lia_anitab1
-	DW 169, 75, 14, -42
+	SD LILGHAIR9_IMG-lia_anitab1
+	SW 169, 75, 14, -42
 LILGHAIR10:
-	DD LILGHAIR10_SUB-lia_anitab1, 0
+	SD LILGHAIR10_SUB-lia_anitab1, 0
 LILGHAIR10_SUB:
-	DD LILGHAIR10_IMG-lia_anitab1
-	DW 169, 88, 14, -29
+	SD LILGHAIR10_IMG-lia_anitab1
+	SW 169, 88, 14, -29
 LILGHAIR11:
-	DD LILGHAIR11_SUB-lia_anitab1, 0
+	SD LILGHAIR11_SUB-lia_anitab1, 0
 LILGHAIR11_SUB:
-	DD LILGHAIR11_IMG-lia_anitab1
-	DW 169, 107, 14, -10
+	SD LILGHAIR11_IMG-lia_anitab1
+	SW 169, 107, 14, -10
 LILGHAIR12:
-	DD LILGHAIR12_SUB-lia_anitab1, 0
+	SD LILGHAIR12_SUB-lia_anitab1, 0
 LILGHAIR12_SUB:
-	DD LILGHAIR12_IMG-lia_anitab1
-	DW 169, 114, 14, -3
+	SD LILGHAIR12_IMG-lia_anitab1
+	SW 169, 114, 14, -3
 LILGHAIR13:
-	DD LILGHAIR13_SUB-lia_anitab1, 0
+	SD LILGHAIR13_SUB-lia_anitab1, 0
 LILGHAIR13_SUB:
-	DD LILGHAIR13_IMG-lia_anitab1
-	DW 169, 124, 14, 7
+	SD LILGHAIR13_IMG-lia_anitab1
+	SW 169, 124, 14, 7
 LILGHAIR14:
-	DD LILGHAIR14_SUB-lia_anitab1, 0
+	SD LILGHAIR14_SUB-lia_anitab1, 0
 LILGHAIR14_SUB:
-	DD LILGHAIR14_IMG-lia_anitab1
-	DW 172, 107, 17, -10
+	SD LILGHAIR14_IMG-lia_anitab1
+	SW 172, 107, 17, -10
 LILGHAIR15:
-	DD LILGHAIR15_SUB-lia_anitab1, 0
+	SD LILGHAIR15_SUB-lia_anitab1, 0
 LILGHAIR15_SUB:
-	DD LILGHAIR15_IMG-lia_anitab1
-	DW 176, 108, 21, -9
+	SD LILGHAIR15_IMG-lia_anitab1
+	SW 176, 108, 21, -9
 LILGHAIR16:
-	DD LILGHAIR16_SUB-lia_anitab1, 0
+	SD LILGHAIR16_SUB-lia_anitab1, 0
 LILGHAIR16_SUB:
-	DD LILGHAIR16_IMG-lia_anitab1
-	DW 180, 119, 25, 2
+	SD LILGHAIR16_IMG-lia_anitab1
+	SW 180, 119, 25, 2
 LILGHAIR17:
-	DD LILGHAIR17_SUB-lia_anitab1, 0
+	SD LILGHAIR17_SUB-lia_anitab1, 0
 LILGHAIR17_SUB:
-	DD LILGHAIR17_IMG-lia_anitab1
-	DW 190, 148, 37, 31
+	SD LILGHAIR17_IMG-lia_anitab1
+	SW 190, 148, 37, 31
 LILGHAIR18:
-	DD LILGHAIR18_SUB-lia_anitab1, 0
+	SD LILGHAIR18_SUB-lia_anitab1, 0
 LILGHAIR18_SUB:
-	DD LILGHAIR18_IMG-lia_anitab1
-	DW 79, 159, 47, 42
+	SD LILGHAIR18_IMG-lia_anitab1
+	SW 79, 159, 47, 42
 LILGHAIR19:
-	DD LILGHAIR19_SUB-lia_anitab1, 0
+	SD LILGHAIR19_SUB-lia_anitab1, 0
 LILGHAIR19_SUB:
-	DD LILGHAIR19_IMG-lia_anitab1
-	DW 82, 135, 50, 18
+	SD LILGHAIR19_IMG-lia_anitab1
+	SW 82, 135, 50, 18
 LILGHAIR20:
-	DD LILGHAIR20_SUB-lia_anitab1, 0
+	SD LILGHAIR20_SUB-lia_anitab1, 0
 LILGHAIR20_SUB:
-	DD LILGHAIR20_IMG-lia_anitab1
-	DW 82, 98, 54, -19
+	SD LILGHAIR20_IMG-lia_anitab1
+	SW 82, 98, 54, -19
 TOPGONE1:
-	DD TOPGONE1_SUB-lia_anitab1, 0
+	SD TOPGONE1_SUB-lia_anitab1, 0
 TOPGONE1_SUB:
-	DD TOPGONE1_IMG-lia_anitab1
-	DW 54, 104, 29, -8
+	SD TOPGONE1_IMG-lia_anitab1
+	SW 54, 104, 29, -8
 TOPGONE2:
-	DD TOPGONE2_SUB-lia_anitab1, 0
+	SD TOPGONE2_SUB-lia_anitab1, 0
 TOPGONE2_SUB:
-	DD TOPGONE2_IMG-lia_anitab1
-	DW 55, 86, 29, -25
+	SD TOPGONE2_IMG-lia_anitab1
+	SW 55, 86, 29, -25
 TOPGONE3:
-	DD TOPGONE3_SUB-lia_anitab1, 0
+	SD TOPGONE3_SUB-lia_anitab1, 0
 TOPGONE3_SUB:
-	DD TOPGONE3_IMG-lia_anitab1
-	DW 54, 76, 28, -36
+	SD TOPGONE3_IMG-lia_anitab1
+	SW 54, 76, 28, -36
 TOPGONE4:
-	DD TOPGONE4_SUB-lia_anitab1, 0
+	SD TOPGONE4_SUB-lia_anitab1, 0
 TOPGONE4_SUB:
-	DD TOPGONE4_IMG-lia_anitab1
-	DW 56, 65, 30, -46
+	SD TOPGONE4_IMG-lia_anitab1
+	SW 56, 65, 30, -46
 TOPGONE5:
-	DD TOPGONE5_SUB-lia_anitab1, 0
+	SD TOPGONE5_SUB-lia_anitab1, 0
 TOPGONE5_SUB:
-	DD TOPGONE5_IMG-lia_anitab1
-	DW 56, 54, 31, -59
+	SD TOPGONE5_IMG-lia_anitab1
+	SW 56, 54, 31, -59
 TOPGONE6:
-	DD TOPGONE6_SUB-lia_anitab1, 0
+	SD TOPGONE6_SUB-lia_anitab1, 0
 TOPGONE6_SUB:
-	DD TOPGONE6_IMG-lia_anitab1
-	DW 51, 48, 29, -71
+	SD TOPGONE6_IMG-lia_anitab1
+	SW 51, 48, 29, -71
 TOPGONE7:
-	DD TOPGONE7_SUB-lia_anitab1, 0
+	SD TOPGONE7_SUB-lia_anitab1, 0
 TOPGONE7_SUB:
-	DD TOPGONE7_IMG-lia_anitab1
-	DW 47, 17, 26, -101
+	SD TOPGONE7_IMG-lia_anitab1
+	SW 47, 17, 26, -101
 SPINNER1:
-	DD SPINNER1_SUB-lia_anitab1, 0
+	SD SPINNER1_SUB-lia_anitab1, 0
 SPINNER1_SUB:
-	DD SPINNER1_IMG-lia_anitab1
-	DW 56, 110, 28, 0
-	DD _FLESH_P-base_anims
+	SD SPINNER1_IMG-lia_anitab1
+	SW 56, 110, 28, 0
+	SD _FLESH_P-base_anims
 SPINNER2:
-	DD SPINNER2_SUB-lia_anitab1, 0
+	SD SPINNER2_SUB-lia_anitab1, 0
 SPINNER2_SUB:
-	DD SPINNER2_IMG-lia_anitab1
-	DW 57, 110, 28, 0
+	SD SPINNER2_IMG-lia_anitab1
+	SW 57, 110, 28, 0
 SPINNER3:
-	DD SPINNER3_SUB-lia_anitab1, 0
+	SD SPINNER3_SUB-lia_anitab1, 0
 SPINNER3_SUB:
-	DD SPINNER3_IMG-lia_anitab1
-	DW 56, 110, 29, 0
+	SD SPINNER3_IMG-lia_anitab1
+	SW 56, 110, 29, 0
 SPINNER4:
-	DD SPINNER4_SUB-lia_anitab1, 0
+	SD SPINNER4_SUB-lia_anitab1, 0
 SPINNER4_SUB:
-	DD SPINNER4_IMG-lia_anitab1
-	DW 56, 110, 29, 0
+	SD SPINNER4_IMG-lia_anitab1
+	SW 56, 110, 29, 0
 SPINNER5:
-	DD SPINNER5_SUB-lia_anitab1, 0
+	SD SPINNER5_SUB-lia_anitab1, 0
 SPINNER5_SUB:
-	DD SPINNER5_IMG-lia_anitab1
-	DW 56, 110, 29, 0
+	SD SPINNER5_IMG-lia_anitab1
+	SW 56, 110, 29, 0
 SPINNER6:
-	DD SPINNER6_SUB-lia_anitab1, 0
+	SD SPINNER6_SUB-lia_anitab1, 0
 SPINNER6_SUB:
-	DD SPINNER6_IMG-lia_anitab1
-	DW 55, 110, 28, 0
+	SD SPINNER6_IMG-lia_anitab1
+	SW 55, 110, 28, 0
 

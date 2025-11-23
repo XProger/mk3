@@ -45,7 +45,7 @@ EXIT /B
 	SETLOCAL
 	pushd .
 	cd %~1
-	%ML_EXE% /I..\..\ /I..\ /c /coff /nologo %~3.asm
+	%ML_EXE% %DEFINE% /I..\..\ /I..\ /c /coff /nologo %~3.asm
 	popd
 	%OBJCOPY_EXE% -O binary %~1\%~3.obj ..\..\bin\%~2\%~3.OVL
 	%DUMPBIN_EXE% /SYMBOLS /NOLOGO "%~1\%~3.obj" | findstr "External" > temp.txt

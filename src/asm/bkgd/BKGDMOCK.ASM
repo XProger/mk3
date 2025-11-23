@@ -22,33 +22,33 @@ BEGIN_BKGD
     ALIGN 4
     PUBLIC _mockpit_module
 _mockpit_module:
-    DW  0               ; autoerase color
-    DW  000H            ; initial world y
-    DW  0d4H            ; ground y offset
-    DW  320             ; initial world x
-    DW  0               ; scroll left limit
-    DW  640             ; scroll right limit
+    SW 0               ; autoerase color
+    SW 000H            ; initial world y
+    SW 0d4H            ; ground y offset
+    SW 320             ; initial world x
+    SW 0               ; scroll left limit
+    SW 640             ; scroll right limit
 
-    DD  calla_return    ; routine to call
-    DD  scroll_pit      ; scroll table
-    DD  dlists_pit
+    SD calla_return    ; routine to call
+    SD scroll_pit      ; scroll table
+    SD dlists_pit
 
-    DD  bakmods
-    DD  MKPIT1BMOD - _mockpit_module    ; _baklst1 = floor
-    DW  018H,0ffe2H
-    DD  MKPIT2BMOD - _mockpit_module    ; _baklst2 = side nose
-    DW  000H,004H
-    DD  MKPIT3BMOD - _mockpit_module    ; _baklst3 = lights
-    DW  0fff8H,066H
-    DD  MKPIT4BMOD - _mockpit_module    ; _baklst4 = backplane
-    DW  0fff0H,01eH + 10
+    SD bakmods
+    SD MKPIT1BMOD - _mockpit_module    ; _baklst1 = floor
+    SW 018H,0ffe2H
+    SD MKPIT2BMOD - _mockpit_module    ; _baklst2 = side nose
+    SW 000H,004H
+    SD MKPIT3BMOD - _mockpit_module    ; _baklst3 = lights
+    SW 0fff8H,066H
+    SD MKPIT4BMOD - _mockpit_module    ; _baklst4 = backplane
+    SW 0fff0H,01eH + 10
 
-    DD  CENTER_X
-    DD  MKPIT1BMOD - _mockpit_module,worldtlx1
-    DD  MKPIT2BMOD - _mockpit_module,worldtlx2
-    DD  MKPIT3BMOD - _mockpit_module,worldtlx3
-    DD  MKPIT4BMOD - _mockpit_module,worldtlx4
-    DD  0,0
+    SD CENTER_X
+    SD MKPIT1BMOD - _mockpit_module,worldtlx1
+    SD MKPIT2BMOD - _mockpit_module,worldtlx2
+    SD MKPIT3BMOD - _mockpit_module,worldtlx3
+    SD MKPIT4BMOD - _mockpit_module,worldtlx4
+    SD 0,0
 
 _PAL:
     include BKGDMOCK.PAL

@@ -1,6 +1,6 @@
     ALIGN 4
 _IMG:
-    DD 0
+    SD 0
 
     include MKSONYAP.IMG
     include MKKANOP.IMG

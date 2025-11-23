@@ -1,162 +1,162 @@
 lao_anitab1:
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 lao_anitab2:
-	DD 0
-	DD 0
-	DD 0	;a_spin-lao_anitab1
-	DD 0	;a_lao_top-lao_anitab1
-	DD a_hat_slice_throw-lao_anitab1
+	SD 0
+	SD 0
+	SD 0	;a_spin-lao_anitab1
+	SD 0	;a_lao_top-lao_anitab1
+	SD a_hat_slice_throw-lao_anitab1
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD ochar_cutups-base_anims
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD ochar_cutups-base_anims
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0				; 30
-	DD 0
-	DD 0
-	DD a_fatality_drip-base_anims	;33
-	DD 0	;a_blood_explode-base_anims	;34
-	DD 0
-	DD 0	;a_arm2-base_anims
-	DD 0	;a_leg-base_anims
-	DD 0
-	DD 0	;a_bone-base_anims
-	DD 0
-	DD 0	;a_rib_cage-base_anims
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0				; 30
+	SD 0
+	SD 0
+	SD a_fatality_drip-base_anims	;33
+	SD 0	;a_blood_explode-base_anims	;34
+	SD 0
+	SD 0	;a_arm2-base_anims
+	SD 0	;a_leg-base_anims
+	SD 0
+	SD 0	;a_bone-base_anims
+	SD 0
+	SD 0	;a_rib_cage-base_anims
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 a_projectile:
 a_dummy:
 a_hat_slice_throw:
-	DD KLHATSLICE1-lao_anitab1
-	DD KLHATSLICE2-lao_anitab1
-	DD KLHATSLICE3-lao_anitab1
-	DD KLHATSLICE4-lao_anitab1
-	DD KLHATSLICE6-lao_anitab1
-	DD 0
-	DD SLICEHAT-lao_anitab1
-	DD 0
+	SD KLHATSLICE1-lao_anitab1
+	SD KLHATSLICE2-lao_anitab1
+	SD KLHATSLICE3-lao_anitab1
+	SD KLHATSLICE4-lao_anitab1
+	SD KLHATSLICE6-lao_anitab1
+	SD 0
+	SD SLICEHAT-lao_anitab1
+	SD 0
 KLHATSLICE1:
-	DD KLHATSLICE1_SUB-lao_anitab1, 0
+	SD KLHATSLICE1_SUB-lao_anitab1, 0
 KLHATSLICE1_SUB:
-	DD KLHATSLICE1_IMG-lao_anitab1
-	DW 74, 104, 38, -9
+	SD KLHATSLICE1_IMG-lao_anitab1
+	SW 74, 104, 38, -9
 KLHATSLICE2:
-	DD KLHATSLICE2_SUB-lao_anitab1, 0
+	SD KLHATSLICE2_SUB-lao_anitab1, 0
 KLHATSLICE2_SUB:
-	DD KLHATSLICE2_IMG-lao_anitab1
-	DW 79, 79, 41, -34
+	SD KLHATSLICE2_IMG-lao_anitab1
+	SW 79, 79, 41, -34
 KLHATSLICE3:
-	DD KLHATSLICE3_SUB-lao_anitab1, 0
+	SD KLHATSLICE3_SUB-lao_anitab1, 0
 KLHATSLICE3_SUB:
-	DD KLHATSLICE3_IMG-lao_anitab1
-	DW 74, 63, 35, -50
+	SD KLHATSLICE3_IMG-lao_anitab1
+	SW 74, 63, 35, -50
 KLHATSLICE4:
-	DD KLHATSLICE4_SUB-lao_anitab1, 0
+	SD KLHATSLICE4_SUB-lao_anitab1, 0
 KLHATSLICE4_SUB:
-	DD KLHATSLICE4_IMG-lao_anitab1
-	DW 79, 43, 39, -70
+	SD KLHATSLICE4_IMG-lao_anitab1
+	SW 79, 43, 39, -70
 KLHATSLICE6:
-	DD KLHATSLICE6_SUB-lao_anitab1, 0
+	SD KLHATSLICE6_SUB-lao_anitab1, 0
 KLHATSLICE6_SUB:
-	DD KLHATSLICE6_IMG-lao_anitab1
-	DW 76, 56, 27, -56
+	SD KLHATSLICE6_IMG-lao_anitab1
+	SW 76, 56, 27, -56
 SLICEHAT:
-	DD SLICEHAT_SUB-lao_anitab1, 0
+	SD SLICEHAT_SUB-lao_anitab1, 0
 SLICEHAT_SUB:
-	DD SLICEHAT_IMG-lao_anitab1
-	DW 43, 24, 23, 13
-	DD _SHAT_P-base_anims
+	SD SLICEHAT_IMG-lao_anitab1
+	SW 43, 24, 23, 13
+	SD _SHAT_P-base_anims

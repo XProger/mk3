@@ -22,56 +22,56 @@ BEGIN_BKGD
     ALIGN 4
     PUBLIC _redgrad_module
 _redgrad_module:
-    DW  NULL_IRQSKYE    ; autoerase color
-    DW  0               ; initial world y
-    DW  0               ; ground y
-    DW  0               ; initial worldx
-    DW  0               ; scroll left limit
-    DW  0               ; scroll right limit
-    DD  calla_return
-    DD  scroll_no       ; scroll table
-    DD  dlists_buyin
-    DD  bakmods
-    DD  redmodBMOD - _redgrad_module
-    DW  0fff2H,0fff8H
-    DD  FORCE_EXIT
-    DD  0
+    SW NULL_IRQSKYE    ; autoerase color
+    SW 0               ; initial world y
+    SW 0               ; ground y
+    SW 0               ; initial worldx
+    SW 0               ; scroll left limit
+    SW 0               ; scroll right limit
+    SD calla_return
+    SD scroll_no       ; scroll table
+    SD dlists_buyin
+    SD bakmods
+    SD redmodBMOD - _redgrad_module
+    SW 0fff2H,0fff8H
+    SD FORCE_EXIT
+    SD 0
 
     ALIGN 4
     PUBLIC _greengrad_module
 _greengrad_module:
-    DW  NULL_IRQSKYE    ; autoerase color
-    DW  0               ; initial world y
-    DW  0               ; ground y
-    DW  0               ; initial worldx
-    DW  0               ; scroll left limit
-    DW  0               ; scroll right limit
-    DD  calla_return
-    DD  scroll_no       ; scroll table
-    DD  dlists_buyin
-    DD  bakmods
-    DD  greenmodBMOD - _greengrad_module
-    DW  0fff2H,0fff8H
-    DD  FORCE_EXIT
-    DD  0
+    SW NULL_IRQSKYE    ; autoerase color
+    SW 0               ; initial world y
+    SW 0               ; ground y
+    SW 0               ; initial worldx
+    SW 0               ; scroll left limit
+    SW 0               ; scroll right limit
+    SD calla_return
+    SD scroll_no       ; scroll table
+    SD dlists_buyin
+    SD bakmods
+    SD greenmodBMOD - _greengrad_module
+    SW 0fff2H,0fff8H
+    SD FORCE_EXIT
+    SD 0
 
     ALIGN 4
     PUBLIC _bluegrad_module
 _bluegrad_module:
-    DW  NULL_IRQSKYE    ; autoerase color
-    DW  0               ; initial world y
-    DW  0               ; ground y
-    DW  0               ; initial worldx
-    DW  0               ; scroll left limit
-    DW  0               ; scroll right limit
-    DD  calla_return
-    DD  scroll_no       ; scroll table
-    DD  dlists_buyin
-    DD  bakmods
-    DD  blumodBMOD - _bluegrad_module
-    DW  0fff2H,0fff8H
-    DD  FORCE_EXIT
-    DD  0
+    SW NULL_IRQSKYE    ; autoerase color
+    SW 0               ; initial world y
+    SW 0               ; ground y
+    SW 0               ; initial worldx
+    SW 0               ; scroll left limit
+    SW 0               ; scroll right limit
+    SD calla_return
+    SD scroll_no       ; scroll table
+    SD dlists_buyin
+    SD bakmods
+    SD blumodBMOD - _bluegrad_module
+    SW 0fff2H,0fff8H
+    SD FORCE_EXIT
+    SD 0
 
 ;*********************************
 ;**         ANIMATIONS          **
@@ -79,58 +79,58 @@ _bluegrad_module:
     ALIGN 4
     PUBLIC _ultimate_anims
 _ultimate_anims:
-    DD I_DRAGON     - _ultimate_anims
-    DD I_MK         - _ultimate_anims
-    DD I_YINYANG    - _ultimate_anims
-    DD I_THREE      - _ultimate_anims
-    DD I_QUESTION   - _ultimate_anims
-    DD I_LIGHTNING  - _ultimate_anims
-    DD I_GORO       - _ultimate_anims
-    DD I_RAIDEN     - _ultimate_anims
-    DD I_SHOKAHN    - _ultimate_anims
-    DD I_SKULL      - _ultimate_anims
-    DD 0
+    SD I_DRAGON     - _ultimate_anims
+    SD I_MK         - _ultimate_anims
+    SD I_YINYANG    - _ultimate_anims
+    SD I_THREE      - _ultimate_anims
+    SD I_QUESTION   - _ultimate_anims
+    SD I_LIGHTNING  - _ultimate_anims
+    SD I_GORO       - _ultimate_anims
+    SD I_RAIDEN     - _ultimate_anims
+    SD I_SHOKAHN    - _ultimate_anims
+    SD I_SKULL      - _ultimate_anims
+    SD 0
 
 I_DRAGON:
-    DD I_DRAGON_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EIDRAG_P - _ultimate_anims
+    SD I_DRAGON_IMG - _ultimate_anims
+    SW 17, 14, 0, 0
+    SD EIDRAG_P - _ultimate_anims
 I_MK:
-    DD I_MK_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EIMK_P - _ultimate_anims
+    SD I_MK_IMG - _ultimate_anims
+    SW 17, 14, 0, 0
+    SD EIMK_P - _ultimate_anims
 I_YINYANG:
-    DD I_YINYANG_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EIYIN_P - _ultimate_anims
+    SD I_YINYANG_IMG - _ultimate_anims
+    SW 17, 14, 0, 0
+    SD EIYIN_P - _ultimate_anims
 I_THREE:
-    DD I_THREE_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EITHREE_P - _ultimate_anims
+    SD I_THREE_IMG - _ultimate_anims
+    SW 17, 14, 0, 0
+    SD EITHREE_P - _ultimate_anims
 I_QUESTION:
-    DD I_QUESTION_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EIQ_P - _ultimate_anims
+    SD I_QUESTION_IMG - _ultimate_anims
+    SW 17, 14, 0, 0
+    SD EIQ_P - _ultimate_anims
 I_LIGHTNING:
-    DD I_LIGHTNING_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EILIGHT_P - _ultimate_anims
+    SD I_LIGHTNING_IMG - _ultimate_anims
+    SW 17, 14, 0, 0
+    SD EILIGHT_P - _ultimate_anims
 I_GORO:
-    DD I_GORO_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EIGORO_P - _ultimate_anims
+    SD I_GORO_IMG - _ultimate_anims
+    SW 17, 14, 0, 0
+    SD EIGORO_P - _ultimate_anims
 I_RAIDEN:
-    DD I_RAIDEN_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EIRAID_P - _ultimate_anims
+    SD I_RAIDEN_IMG - _ultimate_anims
+    SW 17, 14, 0, 0
+    SD EIRAID_P - _ultimate_anims
 I_SHOKAHN:
-    DD I_SHOKAHN_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EIKAHN_P - _ultimate_anims
+    SD I_SHOKAHN_IMG - _ultimate_anims
+    SW 17, 14, 0, 0
+    SD EIKAHN_P - _ultimate_anims
 I_SKULL:
-    DD I_SKULL_IMG - _ultimate_anims
-    DW 17, 14, 0, 0
-    DD EISKULL_P - _ultimate_anims
+    SD I_SKULL_IMG - _ultimate_anims
+    SW 17, 14, 0, 0
+    SD EISKULL_P - _ultimate_anims
 
 _PAL:
     include MKGRAD.PAL

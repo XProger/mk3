@@ -1,198 +1,198 @@
 lia_anitab1:
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 lia_anitab2:
-	DD a_lia_scream-lia_anitab1
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD a_lia_scream-lia_anitab1
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0	;a_top-lia_anitab1
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0	;a_top-lia_anitab1
+	SD 0
 
-	DD 0	;a_hair_wrap-lia_anitab1
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0	;a_hair_wrap-lia_anitab1
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD ochar_ripped_anis-base_anims
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD ochar_ripped_anis-base_anims
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD a_fatality_drip-base_anims	;33
-	DD 0	;a_blood_explode-base_anims	;34
-	DD 0
-	DD 0	;a_arm2-base_anims
-	DD 0	;a_leg-base_anims
-	DD 0
-	DD 0	;a_bone-base_anims
-	DD 0	;a_pork-base_anims
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD a_fatality_drip-base_anims	;33
+	SD 0	;a_blood_explode-base_anims	;34
+	SD 0
+	SD 0	;a_arm2-base_anims
+	SD 0	;a_leg-base_anims
+	SD 0
+	SD 0	;a_bone-base_anims
+	SD 0	;a_pork-base_anims
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 a_dummy:
 a_lia_scream:
-	DD LIMOUTHPRO1-lia_anitab1
-	DD LIMOUTHPRO2-lia_anitab1
-	DD LIMOUTHPRO3-lia_anitab1
-	DD LIMOUTHPRO5-lia_anitab1
-	DD 0
+	SD LIMOUTHPRO1-lia_anitab1
+	SD LIMOUTHPRO2-lia_anitab1
+	SD LIMOUTHPRO3-lia_anitab1
+	SD LIMOUTHPRO5-lia_anitab1
+	SD 0
 j_scream:
-	DD LIMOUTHPRO6-lia_anitab1
-	DD LIMOUTHPRO7-lia_anitab1
-	DD LIMOUTHPRO8-lia_anitab1
-	DD LIMOUTHPRO9-lia_anitab1
-	DD LIMOUTHPRO10-lia_anitab1
-	DD LIMOUTHPRO11-lia_anitab1
-	DD LIMOUTHPRO12-lia_anitab1
-	DD LIMOUTHPRO5-lia_anitab1
-	DD ani_jump
-	DD j_scream-lia_anitab1
-	DD 0
-	DD LIMOUTHPRO3-lia_anitab1
-	DD LIMOUTHPRO2-lia_anitab1
-	DD LIMOUTHPRO1-lia_anitab1
-	DD 0
+	SD LIMOUTHPRO6-lia_anitab1
+	SD LIMOUTHPRO7-lia_anitab1
+	SD LIMOUTHPRO8-lia_anitab1
+	SD LIMOUTHPRO9-lia_anitab1
+	SD LIMOUTHPRO10-lia_anitab1
+	SD LIMOUTHPRO11-lia_anitab1
+	SD LIMOUTHPRO12-lia_anitab1
+	SD LIMOUTHPRO5-lia_anitab1
+	SD ani_jump
+	SD j_scream-lia_anitab1
+	SD 0
+	SD LIMOUTHPRO3-lia_anitab1
+	SD LIMOUTHPRO2-lia_anitab1
+	SD LIMOUTHPRO1-lia_anitab1
+	SD 0
 LIMOUTHPRO1:
-	DD LIMOUTHPRO1_SUB-lia_anitab1, 0
+	SD LIMOUTHPRO1_SUB-lia_anitab1, 0
 LIMOUTHPRO1_SUB:
-	DD LIMOUTHPRO1_IMG-lia_anitab1
-	DW 48, 109, 22, -8
+	SD LIMOUTHPRO1_IMG-lia_anitab1
+	SW 48, 109, 22, -8
 LIMOUTHPRO2:
-	DD LIMOUTHPRO2_SUB-lia_anitab1, 0
+	SD LIMOUTHPRO2_SUB-lia_anitab1, 0
 LIMOUTHPRO2_SUB:
-	DD LIMOUTHPRO2_IMG-lia_anitab1
-	DW 66, 107, 22, -9
+	SD LIMOUTHPRO2_IMG-lia_anitab1
+	SW 66, 107, 22, -9
 LIMOUTHPRO3:
-	DD LIMOUTHPRO3_SUB-lia_anitab1, 0
+	SD LIMOUTHPRO3_SUB-lia_anitab1, 0
 LIMOUTHPRO3_SUB:
-	DD LIMOUTHPRO3_IMG-lia_anitab1
-	DW 63, 96, 24, -20
+	SD LIMOUTHPRO3_IMG-lia_anitab1
+	SW 63, 96, 24, -20
 LIMOUTHPRO5:
-	DD LIMOUTHPRO5_SUB-lia_anitab1, 0
+	SD LIMOUTHPRO5_SUB-lia_anitab1, 0
 LIMOUTHPRO5_SUB:
-	DD LIMOUTHPRO5_IMG-lia_anitab1
-	DW 61, 89, 24, -27
+	SD LIMOUTHPRO5_IMG-lia_anitab1
+	SW 61, 89, 24, -27
 LIMOUTHPRO6:
-	DD LIMOUTHPRO6_SUB-lia_anitab1, 0
+	SD LIMOUTHPRO6_SUB-lia_anitab1, 0
 LIMOUTHPRO6_SUB:
-	DD LIMOUTHPRO6_IMG-lia_anitab1
-	DW 61, 89, 24, -27
+	SD LIMOUTHPRO6_IMG-lia_anitab1
+	SW 61, 89, 24, -27
 LIMOUTHPRO7:
-	DD LIMOUTHPRO7_SUB-lia_anitab1, 0
+	SD LIMOUTHPRO7_SUB-lia_anitab1, 0
 LIMOUTHPRO7_SUB:
-	DD LIMOUTHPRO7_IMG-lia_anitab1
-	DW 61, 89, 24, -27
+	SD LIMOUTHPRO7_IMG-lia_anitab1
+	SW 61, 89, 24, -27
 LIMOUTHPRO8:
-	DD LIMOUTHPRO8_SUB-lia_anitab1, 0
+	SD LIMOUTHPRO8_SUB-lia_anitab1, 0
 LIMOUTHPRO8_SUB:
-	DD LIMOUTHPRO8_IMG-lia_anitab1
-	DW 61, 89, 24, -27
+	SD LIMOUTHPRO8_IMG-lia_anitab1
+	SW 61, 89, 24, -27
 LIMOUTHPRO9:
-	DD LIMOUTHPRO9_SUB-lia_anitab1, 0
+	SD LIMOUTHPRO9_SUB-lia_anitab1, 0
 LIMOUTHPRO9_SUB:
-	DD LIMOUTHPRO9_IMG-lia_anitab1
-	DW 61, 89, 24, -27
+	SD LIMOUTHPRO9_IMG-lia_anitab1
+	SW 61, 89, 24, -27
 LIMOUTHPRO10:
-	DD LIMOUTHPRO10_SUB-lia_anitab1, 0
+	SD LIMOUTHPRO10_SUB-lia_anitab1, 0
 LIMOUTHPRO10_SUB:
-	DD LIMOUTHPRO10_IMG-lia_anitab1
-	DW 61, 89, 24, -27
+	SD LIMOUTHPRO10_IMG-lia_anitab1
+	SW 61, 89, 24, -27
 LIMOUTHPRO11:
-	DD LIMOUTHPRO11_SUB-lia_anitab1, 0
+	SD LIMOUTHPRO11_SUB-lia_anitab1, 0
 LIMOUTHPRO11_SUB:
-	DD LIMOUTHPRO11_IMG-lia_anitab1
-	DW 61, 89, 24, -27
+	SD LIMOUTHPRO11_IMG-lia_anitab1
+	SW 61, 89, 24, -27
 LIMOUTHPRO12:
-	DD LIMOUTHPRO12_SUB-lia_anitab1, 0
+	SD LIMOUTHPRO12_SUB-lia_anitab1, 0
 LIMOUTHPRO12_SUB:
-	DD LIMOUTHPRO12_IMG-lia_anitab1
-	DW 61, 89, 24, -27
+	SD LIMOUTHPRO12_IMG-lia_anitab1
+	SW 61, 89, 24, -27

@@ -1,234 +1,234 @@
 kano_anitab1:
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 kano_anitab2:
-	DD 0
-	DD 0
-	DD 0
-	DD 0	;a_shoot_lazer-kano_anitab1
-	DD a_kano_rip_skel-kano_anitab1
+	SD 0
+	SD 0
+	SD 0
+	SD 0	;a_shoot_lazer-kano_anitab1
+	SD a_kano_rip_skel-kano_anitab1
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0	;a_kano_shocked-kano_anitab1
-	DD 0
-	DD 0
-	DD ochar_reached-base_anims
-	DD 0
+	SD 0	;a_kano_shocked-kano_anitab1
+	SD 0
+	SD 0
+	SD ochar_reached-base_anims
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD a_fatality_drip-base_anims	;33
-	DD 0	;a_blood_explode-base_anims	;34
-	DD 0
-	DD 0	;a_arm2-base_anims
-	DD 0	;a_leg-base_anims
-	DD 0
-	DD 0	;a_bone-base_anims
-	DD 0
-	DD 0	;a_rib_cage-base_anims
-	DD 0	;a_skull-base_anims
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD a_fatality_drip-base_anims	;33
+	SD 0	;a_blood_explode-base_anims	;34
+	SD 0
+	SD 0	;a_arm2-base_anims
+	SD 0	;a_leg-base_anims
+	SD 0
+	SD 0	;a_bone-base_anims
+	SD 0
+	SD 0	;a_rib_cage-base_anims
+	SD 0	;a_skull-base_anims
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
 a_dummy:
 a_kano_rip_skel:
-	DD KNRIPSKEL1-kano_anitab1
-	DD KNRIPSKEL2-kano_anitab1
-	DD KNRIPSKEL3-kano_anitab1
-	DD KNRIPSKEL4-kano_anitab1
-	DD 0
-	DD KNRIPSKEL5-kano_anitab1
-	DD ani_sladd
-	DD MAINBONE1-kano_anitab1
-	DD KNRIPSKEL6-kano_anitab1
-	DD ani_slani
-	DD MAINBONE2-kano_anitab1
-	DD KNRIPSKEL7-kano_anitab1
-	DD ani_slani
-	DD MAINBONE3-kano_anitab1
-	DD KNRIPSKEL7-kano_anitab1
-	DD ani_slani
-	DD MAINBONE4-kano_anitab1
-	DD KNRIPSKEL8-kano_anitab1
-	DD ani_slani
-	DD MAINBONE5-kano_anitab1
-	DD KNRIPSKEL9-kano_anitab1
-	DD ani_slani
-	DD MAINBONE6-kano_anitab1
-	DD KNRIPSKEL9-kano_anitab1
-	DD 0
+	SD KNRIPSKEL1-kano_anitab1
+	SD KNRIPSKEL2-kano_anitab1
+	SD KNRIPSKEL3-kano_anitab1
+	SD KNRIPSKEL4-kano_anitab1
+	SD 0
+	SD KNRIPSKEL5-kano_anitab1
+	SD ani_sladd
+	SD MAINBONE1-kano_anitab1
+	SD KNRIPSKEL6-kano_anitab1
+	SD ani_slani
+	SD MAINBONE2-kano_anitab1
+	SD KNRIPSKEL7-kano_anitab1
+	SD ani_slani
+	SD MAINBONE3-kano_anitab1
+	SD KNRIPSKEL7-kano_anitab1
+	SD ani_slani
+	SD MAINBONE4-kano_anitab1
+	SD KNRIPSKEL8-kano_anitab1
+	SD ani_slani
+	SD MAINBONE5-kano_anitab1
+	SD KNRIPSKEL9-kano_anitab1
+	SD ani_slani
+	SD MAINBONE6-kano_anitab1
+	SD KNRIPSKEL9-kano_anitab1
+	SD 0
 KNRIPSKEL1:
-	DD KNRIPSKEL1_SUB-kano_anitab1, 0
+	SD KNRIPSKEL1_SUB-kano_anitab1, 0
 KNRIPSKEL1_SUB:
-	DD KNRIPSKEL1_IMG-kano_anitab1
-	DW 90, 106, 49, -11
+	SD KNRIPSKEL1_IMG-kano_anitab1
+	SW 90, 106, 49, -11
 KNRIPSKEL2:
-	DD KNRIPSKEL2_SUB-kano_anitab1, 0
+	SD KNRIPSKEL2_SUB-kano_anitab1, 0
 KNRIPSKEL2_SUB:
-	DD KNRIPSKEL2_IMG-kano_anitab1
-	DW 81, 115, 39, -2
+	SD KNRIPSKEL2_IMG-kano_anitab1
+	SW 81, 115, 39, -2
 KNRIPSKEL3:
-	DD KNRIPSKEL3_SUB-kano_anitab1, 0
+	SD KNRIPSKEL3_SUB-kano_anitab1, 0
 KNRIPSKEL3_SUB:
-	DD KNRIPSKEL3_IMG-kano_anitab1
-	DW 53, 145, 18, 26
+	SD KNRIPSKEL3_IMG-kano_anitab1
+	SW 53, 145, 18, 26
 KNRIPSKEL4:
-	DD KNRIPSKEL4_SUB-kano_anitab1, 0
+	SD KNRIPSKEL4_SUB-kano_anitab1, 0
 KNRIPSKEL4_SUB:
-	DD KNRIPSKEL4_IMG-kano_anitab1
-	DW 77, 124, 18, 6
+	SD KNRIPSKEL4_IMG-kano_anitab1
+	SW 77, 124, 18, 6
 KNRIPSKEL5:
-	DD KNRIPSKEL5_SUB-kano_anitab1, 0
+	SD KNRIPSKEL5_SUB-kano_anitab1, 0
 KNRIPSKEL5_SUB:
-	DD KNRIPSKEL5_IMG-kano_anitab1
-	DW 96, 103, 19, -14
+	SD KNRIPSKEL5_IMG-kano_anitab1
+	SW 96, 103, 19, -14
 MAINBONE1:
-	DD MAINBONE1_SUB-kano_anitab1, 0
+	SD MAINBONE1_SUB-kano_anitab1, 0
 MAINBONE1_SUB:
-	DD MAINBONE1_IMG-kano_anitab1
-	DW 22, 20, -58, -16
-	DD _SKELLS_P-base_anims
+	SD MAINBONE1_IMG-kano_anitab1
+	SW 22, 20, -58, -16
+	SD _SKELLS_P-base_anims
 KNRIPSKEL6:
-	DD KNRIPSKEL6_SUB-kano_anitab1, 0
+	SD KNRIPSKEL6_SUB-kano_anitab1, 0
 KNRIPSKEL6_SUB:
-	DD KNRIPSKEL6_IMG-kano_anitab1
-	DW 89, 103, 22, -14
+	SD KNRIPSKEL6_IMG-kano_anitab1
+	SW 89, 103, 22, -14
 MAINBONE2:
-	DD MAINBONE2_SUB-kano_anitab1, 0
+	SD MAINBONE2_SUB-kano_anitab1, 0
 MAINBONE2_SUB:
-	DD MAINBONE2_IMG-kano_anitab1
-	DW 56, 68, -28, 14
+	SD MAINBONE2_IMG-kano_anitab1
+	SW 56, 68, -28, 14
 KNRIPSKEL7:
-	DD KNRIPSKEL7_SUB-kano_anitab1, 0
+	SD KNRIPSKEL7_SUB-kano_anitab1, 0
 KNRIPSKEL7_SUB:
-	DD KNRIPSKEL7_IMG-kano_anitab1
-	DW 62, 133, 22, 14
+	SD KNRIPSKEL7_IMG-kano_anitab1
+	SW 62, 133, 22, 14
 MAINBONE3:
-	DD MAINBONE3_SUB-kano_anitab1, 0
+	SD MAINBONE3_SUB-kano_anitab1, 0
 MAINBONE3_SUB:
-	DD MAINBONE3_IMG-kano_anitab1
-	DW 82, 83, -25, 12
+	SD MAINBONE3_IMG-kano_anitab1
+	SW 82, 83, -25, 12
 MAINBONE4:
-	DD MAINBONE4_SUB-kano_anitab1, 0
+	SD MAINBONE4_SUB-kano_anitab1, 0
 MAINBONE4_SUB:
-	DD MAINBONE4_IMG-kano_anitab1
-	DW 46, 115, 25, 9
+	SD MAINBONE4_IMG-kano_anitab1
+	SW 46, 115, 25, 9
 KNRIPSKEL8:
-	DD KNRIPSKEL8_SUB-kano_anitab1, 0
+	SD KNRIPSKEL8_SUB-kano_anitab1, 0
 KNRIPSKEL8_SUB:
-	DD KNRIPSKEL8_IMG-kano_anitab1
-	DW 54, 128, 23, 9
+	SD KNRIPSKEL8_IMG-kano_anitab1
+	SW 54, 128, 23, 9
 MAINBONE5:
-	DD MAINBONE5_SUB-kano_anitab1, 0
+	SD MAINBONE5_SUB-kano_anitab1, 0
 MAINBONE5_SUB:
-	DD MAINBONE5_IMG-kano_anitab1
-	DW 38, 120, 57, 14
+	SD MAINBONE5_IMG-kano_anitab1
+	SW 38, 120, 57, 14
 KNRIPSKEL9:
-	DD KNRIPSKEL9_SUB-kano_anitab1, 0
+	SD KNRIPSKEL9_SUB-kano_anitab1, 0
 KNRIPSKEL9_SUB:
-	DD KNRIPSKEL9_IMG-kano_anitab1
-	DW 60, 133, 37, 15
+	SD KNRIPSKEL9_IMG-kano_anitab1
+	SW 60, 133, 37, 15
 MAINBONE6:
-	DD MAINBONE6_SUB-kano_anitab1, 0
+	SD MAINBONE6_SUB-kano_anitab1, 0
 MAINBONE6_SUB:
-	DD MAINBONE6_IMG-kano_anitab1
-	DW 38, 119, 51, 14
+	SD MAINBONE6_IMG-kano_anitab1
+	SW 38, 119, 51, 14

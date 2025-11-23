@@ -1,163 +1,163 @@
 lk_anitab1:
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 lk_anitab2:
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0	;a_kang_fire-lk_anitab1
-	DD a_reform-lk_anitab1
-	DD 0
-	DD 0
-	DD 0
+	SD 0	;a_kang_fire-lk_anitab1
+	SD a_reform-lk_anitab1
+	SD 0
+	SD 0
+	SD 0
 
-	DD MK1GAME-lk_anitab1
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD MK1GAME-lk_anitab1
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0	;a_sb_skeleton_burn-base_anims
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0	;a_sb_skeleton_burn-base_anims
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0				; 30
-	DD 0
-	DD 0
-	DD a_fatality_drip-base_anims	;33
-	DD a_blood_explode-base_anims	;34
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0				; 30
+	SD 0
+	SD 0
+	SD a_fatality_drip-base_anims	;33
+	SD a_blood_explode-base_anims	;34
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 a_dummy:
 a_reform:
-	DD LKREFORM1-lk_anitab1
-	DD LKREFORM2-lk_anitab1
-	DD LKREFORM3-lk_anitab1
-	DD LKREFORM4-lk_anitab1
-	DD LKREFORM5-lk_anitab1
-	DD LKREFORM6-lk_anitab1
-	DD 0
+	SD LKREFORM1-lk_anitab1
+	SD LKREFORM2-lk_anitab1
+	SD LKREFORM3-lk_anitab1
+	SD LKREFORM4-lk_anitab1
+	SD LKREFORM5-lk_anitab1
+	SD LKREFORM6-lk_anitab1
+	SD 0
 MK1GAME:
-	DD MK1GAME_IMG-lk_anitab1
-	DW 85, 167, 0, 0
-	DD _MK1GAME_P-base_anims
+	SD MK1GAME_IMG-lk_anitab1
+	SW 85, 167, 0, 0
+	SD _MK1GAME_P-base_anims
 LKREFORM1:
-	DD LKREFORM1_SUB-lk_anitab1, 0
+	SD LKREFORM1_SUB-lk_anitab1, 0
 LKREFORM1_SUB:
-	DD LKREFORM1_IMG-lk_anitab1
-	DW 42, 87, 16, -8
+	SD LKREFORM1_IMG-lk_anitab1
+	SW 42, 87, 16, -8
 LKREFORM2:
-	DD LKREFORM2_SUB-lk_anitab1, 0
+	SD LKREFORM2_SUB-lk_anitab1, 0
 LKREFORM2_SUB:
-	DD LKREFORM2_IMG-lk_anitab1
-	DW 38, 81, 15, -13
+	SD LKREFORM2_IMG-lk_anitab1
+	SW 38, 81, 15, -13
 LKREFORM3:
-	DD LKREFORM3_SUB-lk_anitab1, 0
+	SD LKREFORM3_SUB-lk_anitab1, 0
 LKREFORM3_SUB:
-	DD LKREFORM3_IMG-lk_anitab1
-	DW 35, 105, 14, -5
+	SD LKREFORM3_IMG-lk_anitab1
+	SW 35, 105, 14, -5
 LKREFORM4:
-	DD LKREFORM4_SUB-lk_anitab1, 0
+	SD LKREFORM4_SUB-lk_anitab1, 0
 LKREFORM4_SUB:
-	DD LKREFORM4_IMG-lk_anitab1
-	DW 37, 102, 15, -4
+	SD LKREFORM4_IMG-lk_anitab1
+	SW 37, 102, 15, -4
 LKREFORM5:
-	DD LKREFORM5_SUB-lk_anitab1, 0
+	SD LKREFORM5_SUB-lk_anitab1, 0
 LKREFORM5_SUB:
-	DD LKREFORM5_IMG-lk_anitab1
-	DW 37, 109, 15, -2
+	SD LKREFORM5_IMG-lk_anitab1
+	SW 37, 109, 15, -2
 LKREFORM6:
-	DD LKREFORM6_SUB-lk_anitab1, 0
+	SD LKREFORM6_SUB-lk_anitab1, 0
 LKREFORM6_SUB:
-	DD LKREFORM6_IMG-lk_anitab1
-	DW 37, 109, 15, -3
+	SD LKREFORM6_IMG-lk_anitab1
+	SW 37, 109, 15, -3

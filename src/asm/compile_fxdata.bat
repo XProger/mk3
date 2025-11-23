@@ -16,7 +16,7 @@ EXIT /B
 
 :fxdata
 	SETLOCAL
-	%ML_EXE% /I..\..\ /c /coff /nologo %~1.asm
+	%ML_EXE% %DEFINE% /I..\..\ /c /coff /nologo %~1.asm
 	%OBJCOPY_EXE% -O binary %~1.obj ..\..\..\..\bin\FXDATA\%~1.BIN
 	rm %~1.obj 2>NUL
 	ENDLOCAL

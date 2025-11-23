@@ -22,22 +22,22 @@ BEGIN_BKGD
     ALIGN 4
     PUBLIC _hscore_module
 _hscore_module:
-    DW  0               ; autoerase color
-    DW  000H                ; initial world y
-    DW  000H                    ; ground y
-    DW  000H                ; initial worldx
-    DW   - 0500H              ; scroll left limit
-    DW  0500H               ; scroll right limit
+    SW 0               ; autoerase color
+    SW 000H                ; initial world y
+    SW 000H                    ; ground y
+    SW 000H                ; initial worldx
+    SW - 0500H              ; scroll left limit
+    SW 0500H               ; scroll right limit
 
-    DD  calla_return
-    DD  scroll_no           ; scroll table
-    DD  dlists_bogus
-    DD  bakmods
+    SD calla_return
+    SD scroll_no           ; scroll table
+    SD dlists_bogus
+    SD bakmods
 
-    DD  STEELMODBMOD - _hscore_module
-    DW  0fffeH,007H
-    DD  0ffffffffH
-    DD  0               ; no floor here !!
+    SD STEELMODBMOD - _hscore_module
+    SW 0fffeH,007H
+    SD 0ffffffffH
+    SD 0               ; no floor here !!
 
 _PAL:
     include MKHSCORE.PAL

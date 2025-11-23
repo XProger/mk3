@@ -4,347 +4,347 @@ _options_anims:
     ALIGN 4
     PUBLIC _a_opt_dragon
 _a_opt_dragon:
-    DD ani_swpal
-    DD _POLE01-_options_anims
-    DD ani_swpal
-    DD POLE02-_options_anims
-    DD ani_swpal
-    DD POLE03-_options_anims
-    DD ani_swpal
-    DD POLE04-_options_anims
-    DD ani_swpal
-    DD POLE05-_options_anims
-    DD ani_swpal
-    DD POLE06-_options_anims
-    DD ani_swpal
-    DD POLE07-_options_anims
-    DD ani_swpal
-    DD POLE08-_options_anims
-    DD ani_swpal
-    DD POLE09-_options_anims
-    DD ani_swpal
-    DD POLE10-_options_anims
-    DD ani_swpal
-    DD POLE11-_options_anims
-    DD ani_swpal
-    DD POLE12-_options_anims
-    DD ani_swpal
-    DD POLE13-_options_anims
-    DD ani_swpal
-    DD POLE14-_options_anims
-    DD ani_swpal
-    DD POLE15-_options_anims
-    DD ani_swpal
-    DD POLE16-_options_anims
-    DD ani_swpal
-    DD POLE17-_options_anims
-    DD ani_swpal
-    DD POLE18-_options_anims
-    DD ani_swpal
-    DD POLE19-_options_anims
-    DD ani_swpal
-    DD POLE20-_options_anims
-    DD ani_swpal
-    DD POLE21-_options_anims
-    DD ani_swpal
-    DD POLE22-_options_anims
-    DD ani_swpal
-    DD POLE23-_options_anims
-    DD ani_swpal
-    DD POLE24-_options_anims
-    DD 0
+    SD ani_swpal
+    SD _POLE01-_options_anims
+    SD ani_swpal
+    SD POLE02-_options_anims
+    SD ani_swpal
+    SD POLE03-_options_anims
+    SD ani_swpal
+    SD POLE04-_options_anims
+    SD ani_swpal
+    SD POLE05-_options_anims
+    SD ani_swpal
+    SD POLE06-_options_anims
+    SD ani_swpal
+    SD POLE07-_options_anims
+    SD ani_swpal
+    SD POLE08-_options_anims
+    SD ani_swpal
+    SD POLE09-_options_anims
+    SD ani_swpal
+    SD POLE10-_options_anims
+    SD ani_swpal
+    SD POLE11-_options_anims
+    SD ani_swpal
+    SD POLE12-_options_anims
+    SD ani_swpal
+    SD POLE13-_options_anims
+    SD ani_swpal
+    SD POLE14-_options_anims
+    SD ani_swpal
+    SD POLE15-_options_anims
+    SD ani_swpal
+    SD POLE16-_options_anims
+    SD ani_swpal
+    SD POLE17-_options_anims
+    SD ani_swpal
+    SD POLE18-_options_anims
+    SD ani_swpal
+    SD POLE19-_options_anims
+    SD ani_swpal
+    SD POLE20-_options_anims
+    SD ani_swpal
+    SD POLE21-_options_anims
+    SD ani_swpal
+    SD POLE22-_options_anims
+    SD ani_swpal
+    SD POLE23-_options_anims
+    SD ani_swpal
+    SD POLE24-_options_anims
+    SD 0
 
     PUBLIC _a_logo
 _a_logo:
-    DD ani_swpal                    ; start
-    DD _FRAME01-_options_anims
-    DD ani_swpal
-    DD FRAME02-_options_anims
-    DD ani_swpal
-    DD FRAME03-_options_anims
-    DD ani_swpal
-    DD FRAME04-_options_anims
-    DD ani_swpal
-    DD FRAME05-_options_anims
-    DD 0
+    SD ani_swpal                    ; start
+    SD _FRAME01-_options_anims
+    SD ani_swpal
+    SD FRAME02-_options_anims
+    SD ani_swpal
+    SD FRAME03-_options_anims
+    SD ani_swpal
+    SD FRAME04-_options_anims
+    SD ani_swpal
+    SD FRAME05-_options_anims
+    SD 0
 
-    DD ani_swpal                    ; game configure
-    DD FRAME05-_options_anims
-    DD ani_swpal
-    DD FRAME06-_options_anims
-    DD ani_swpal
-    DD FRAME07-_options_anims
-    DD ani_swpal
-    DD FRAME08-_options_anims
-    DD ani_swpal
-    DD FRAME09-_options_anims
-    DD 0
+    SD ani_swpal                    ; game configure
+    SD FRAME05-_options_anims
+    SD ani_swpal
+    SD FRAME06-_options_anims
+    SD ani_swpal
+    SD FRAME07-_options_anims
+    SD ani_swpal
+    SD FRAME08-_options_anims
+    SD ani_swpal
+    SD FRAME09-_options_anims
+    SD 0
 
-    DD ani_swpal                    ; control config
-    DD FRAME09-_options_anims
-    DD ani_swpal
-    DD FRAME10-_options_anims
-    DD ani_swpal
-    DD FRAME11-_options_anims
-    DD ani_swpal
-    DD FRAME12-_options_anims
-    DD ani_swpal
-    DD FRAME13-_options_anims
-    DD 0
+    SD ani_swpal                    ; control config
+    SD FRAME09-_options_anims
+    SD ani_swpal
+    SD FRAME10-_options_anims
+    SD ani_swpal
+    SD FRAME11-_options_anims
+    SD ani_swpal
+    SD FRAME12-_options_anims
+    SD ani_swpal
+    SD FRAME13-_options_anims
+    SD 0
 
-    DD ani_swpal                    ; sound & music
-    DD FRAME13-_options_anims
-    DD ani_swpal
-    DD FRAME14-_options_anims
-    DD ani_swpal
-    DD FRAME15-_options_anims
-    DD ani_swpal
-    DD FRAME16-_options_anims
-    DD ani_swpal
-    DD _FRAME01-_options_anims
-    DD 0
+    SD ani_swpal                    ; sound & music
+    SD FRAME13-_options_anims
+    SD ani_swpal
+    SD FRAME14-_options_anims
+    SD ani_swpal
+    SD FRAME15-_options_anims
+    SD ani_swpal
+    SD FRAME16-_options_anims
+    SD ani_swpal
+    SD _FRAME01-_options_anims
+    SD 0
 
-    DD ani_swpal                    ; start
-    DD FRAME05-_options_anims
-    DD ani_swpal
-    DD FRAME04-_options_anims
-    DD ani_swpal
-    DD FRAME03-_options_anims
-    DD ani_swpal
-    DD FRAME02-_options_anims
-    DD ani_swpal
-    DD _FRAME01-_options_anims
-    DD 0
+    SD ani_swpal                    ; start
+    SD FRAME05-_options_anims
+    SD ani_swpal
+    SD FRAME04-_options_anims
+    SD ani_swpal
+    SD FRAME03-_options_anims
+    SD ani_swpal
+    SD FRAME02-_options_anims
+    SD ani_swpal
+    SD _FRAME01-_options_anims
+    SD 0
 
-    DD ani_swpal                    ; game configure
-    DD FRAME09-_options_anims
-    DD ani_swpal
-    DD FRAME08-_options_anims
-    DD ani_swpal
-    DD FRAME07-_options_anims
-    DD ani_swpal
-    DD FRAME06-_options_anims
-    DD ani_swpal
-    DD FRAME05-_options_anims
-    DD 0
+    SD ani_swpal                    ; game configure
+    SD FRAME09-_options_anims
+    SD ani_swpal
+    SD FRAME08-_options_anims
+    SD ani_swpal
+    SD FRAME07-_options_anims
+    SD ani_swpal
+    SD FRAME06-_options_anims
+    SD ani_swpal
+    SD FRAME05-_options_anims
+    SD 0
 
-    DD ani_swpal                    ; control config
-    DD FRAME13-_options_anims
-    DD ani_swpal
-    DD FRAME12-_options_anims
-    DD ani_swpal
-    DD FRAME11-_options_anims
-    DD ani_swpal
-    DD FRAME10-_options_anims
-    DD ani_swpal
-    DD FRAME09-_options_anims
-    DD 0
+    SD ani_swpal                    ; control config
+    SD FRAME13-_options_anims
+    SD ani_swpal
+    SD FRAME12-_options_anims
+    SD ani_swpal
+    SD FRAME11-_options_anims
+    SD ani_swpal
+    SD FRAME10-_options_anims
+    SD ani_swpal
+    SD FRAME09-_options_anims
+    SD 0
 
-    DD ani_swpal                    ; sound & music
-    DD _FRAME01-_options_anims
-    DD ani_swpal
-    DD FRAME16-_options_anims
-    DD ani_swpal
-    DD FRAME15-_options_anims
-    DD ani_swpal
-    DD FRAME14-_options_anims
-    DD ani_swpal
-    DD FRAME13-_options_anims
-    DD 0
+    SD ani_swpal                    ; sound & music
+    SD _FRAME01-_options_anims
+    SD ani_swpal
+    SD FRAME16-_options_anims
+    SD ani_swpal
+    SD FRAME15-_options_anims
+    SD ani_swpal
+    SD FRAME14-_options_anims
+    SD ani_swpal
+    SD FRAME13-_options_anims
+    SD 0
 
     PUBLIC _a_credit
 _a_credit:
-    DD ani_swpal                    ; start -> credits
-    DD _FRAME01-_options_anims
-    DD ani_swpal
-    DD QUEST1-_options_anims
-    DD ani_swpal
-    DD QUEST2-_options_anims
-    DD ani_swpal
-    DD QUEST4-_options_anims
-    DD 0
+    SD ani_swpal                    ; start -> credits
+    SD _FRAME01-_options_anims
+    SD ani_swpal
+    SD QUEST1-_options_anims
+    SD ani_swpal
+    SD QUEST2-_options_anims
+    SD ani_swpal
+    SD QUEST4-_options_anims
+    SD 0
 
-    DD ani_swpal                    ; credits -> start
-    DD QUEST4-_options_anims
-    DD ani_swpal
-    DD QUEST2-_options_anims
-    DD ani_swpal
-    DD QUEST1-_options_anims
-    DD ani_swpal
-    DD _FRAME01-_options_anims
-    DD 0
+    SD ani_swpal                    ; credits -> start
+    SD QUEST4-_options_anims
+    SD ani_swpal
+    SD QUEST2-_options_anims
+    SD ani_swpal
+    SD QUEST1-_options_anims
+    SD ani_swpal
+    SD _FRAME01-_options_anims
+    SD 0
 
 QUEST1:
-    DD QUEST1_IMG-_options_anims
-    DW 86, 71, 43, 70
-    DD QUEST1P-_options_anims
+    SD QUEST1_IMG-_options_anims
+    SW 86, 71, 43, 70
+    SD QUEST1P-_options_anims
 QUEST2:
-    DD QUEST2_IMG-_options_anims
-    DW 88, 78, 44, 70
-    DD QUEST2P-_options_anims
+    SD QUEST2_IMG-_options_anims
+    SW 88, 78, 44, 70
+    SD QUEST2P-_options_anims
 QUEST4:
-    DD QUEST4_IMG-_options_anims
-    DW 87, 71, 44, 69
-    DD QUEST4P-_options_anims
+    SD QUEST4_IMG-_options_anims
+    SW 87, 71, 44, 69
+    SD QUEST4P-_options_anims
 	PUBLIC _FRAME01
 _FRAME01:
-    DD _FRAME01_IMG-_options_anims
-    DW 87, 71, 44, 69
-    DD FRAME01P-_options_anims
+    SD _FRAME01_IMG-_options_anims
+    SW 87, 71, 44, 69
+    SD FRAME01P-_options_anims
 FRAME02:
-    DD FRAME02_IMG-_options_anims
-    DW 102, 77, 51, 70
-    DD FRAME02P-_options_anims
+    SD FRAME02_IMG-_options_anims
+    SW 102, 77, 51, 70
+    SD FRAME02P-_options_anims
 FRAME03:
-    DD FRAME03_IMG-_options_anims
-    DW 109, 79, 54, 71
-    DD FRAME03P-_options_anims
+    SD FRAME03_IMG-_options_anims
+    SW 109, 79, 54, 71
+    SD FRAME03P-_options_anims
 FRAME04:
-    DD FRAME04_IMG-_options_anims
-    DW 102, 77, 51, 70
-    DD FRAME04P-_options_anims
+    SD FRAME04_IMG-_options_anims
+    SW 102, 77, 51, 70
+    SD FRAME04P-_options_anims
 FRAME05:
-    DD FRAME05_IMG-_options_anims
-    DW 87, 71, 44, 69
-    DD FRAME05P-_options_anims
+    SD FRAME05_IMG-_options_anims
+    SW 87, 71, 44, 69
+    SD FRAME05P-_options_anims
 FRAME06:
-    DD FRAME06_IMG-_options_anims
-    DW 102, 77, 51, 70
-    DD FRAME06P-_options_anims
+    SD FRAME06_IMG-_options_anims
+    SW 102, 77, 51, 70
+    SD FRAME06P-_options_anims
 FRAME07:
-    DD FRAME07_IMG-_options_anims
-    DW 109, 80, 54, 71
-    DD FRAME07P-_options_anims
+    SD FRAME07_IMG-_options_anims
+    SW 109, 80, 54, 71
+    SD FRAME07P-_options_anims
 FRAME08:
-    DD FRAME08_IMG-_options_anims
-    DW 100, 77, 51, 70
-    DD FRAME08P-_options_anims
+    SD FRAME08_IMG-_options_anims
+    SW 100, 77, 51, 70
+    SD FRAME08P-_options_anims
 FRAME09:
-    DD FRAME09_IMG-_options_anims
-    DW 88, 71, 44, 69
-    DD FRAME09P-_options_anims
+    SD FRAME09_IMG-_options_anims
+    SW 88, 71, 44, 69
+    SD FRAME09P-_options_anims
 FRAME10:
-    DD FRAME10_IMG-_options_anims
-    DW 102, 77, 51, 70
-    DD FRAME10P-_options_anims
+    SD FRAME10_IMG-_options_anims
+    SW 102, 77, 51, 70
+    SD FRAME10P-_options_anims
 FRAME11:
-    DD FRAME11_IMG-_options_anims
-    DW 109, 80, 54, 71
-    DD FRAME11P-_options_anims
+    SD FRAME11_IMG-_options_anims
+    SW 109, 80, 54, 71
+    SD FRAME11P-_options_anims
 FRAME12:
-    DD FRAME12_IMG-_options_anims
-    DW 100, 77, 51, 70
-    DD FRAME12P-_options_anims
+    SD FRAME12_IMG-_options_anims
+    SW 100, 77, 51, 70
+    SD FRAME12P-_options_anims
 FRAME13:
-    DD FRAME13_IMG-_options_anims
-    DW 87, 71, 44, 69
-    DD FRAME13P-_options_anims
+    SD FRAME13_IMG-_options_anims
+    SW 87, 71, 44, 69
+    SD FRAME13P-_options_anims
 FRAME14:
-    DD FRAME14_IMG-_options_anims
-    DW 103, 77, 51, 70
-    DD FRAME14P-_options_anims
+    SD FRAME14_IMG-_options_anims
+    SW 103, 77, 51, 70
+    SD FRAME14P-_options_anims
 FRAME15:
-    DD FRAME15_IMG-_options_anims
-    DW 109, 80, 54, 71
-    DD FRAME15P-_options_anims
+    SD FRAME15_IMG-_options_anims
+    SW 109, 80, 54, 71
+    SD FRAME15P-_options_anims
 FRAME16:
-    DD FRAME16_IMG-_options_anims
-    DW 100, 77, 50, 70
-    DD FRAME16P-_options_anims
+    SD FRAME16_IMG-_options_anims
+    SW 100, 77, 50, 70
+    SD FRAME16P-_options_anims
 	PUBLIC _POLE01
 _POLE01:
-    DD _POLE01_IMG-_options_anims
-    DW 114, 100, 58, 100
-    DD POLE01P-_options_anims
+    SD _POLE01_IMG-_options_anims
+    SW 114, 100, 58, 100
+    SD POLE01P-_options_anims
 POLE02:
-    DD POLE02_IMG-_options_anims
-    DW 112, 100, 57, 100
-    DD POLE02P-_options_anims
+    SD POLE02_IMG-_options_anims
+    SW 112, 100, 57, 100
+    SD POLE02P-_options_anims
 POLE03:
-    DD POLE03_IMG-_options_anims
-    DW 102, 100, 52, 100
-    DD POLE03P-_options_anims
+    SD POLE03_IMG-_options_anims
+    SW 102, 100, 52, 100
+    SD POLE03P-_options_anims
 POLE04:
-    DD POLE04_IMG-_options_anims
-    DW 84, 100, 43, 100
-    DD POLE04P-_options_anims
+    SD POLE04_IMG-_options_anims
+    SW 84, 100, 43, 100
+    SD POLE04P-_options_anims
 POLE05:
-    DD POLE05_IMG-_options_anims
-    DW 62, 100, 32, 100
-    DD POLE05P-_options_anims
+    SD POLE05_IMG-_options_anims
+    SW 62, 100, 32, 100
+    SD POLE05P-_options_anims
 POLE06:
-    DD POLE06_IMG-_options_anims
-    DW 35, 100, 18, 100
-    DD POLE06P-_options_anims
+    SD POLE06_IMG-_options_anims
+    SW 35, 100, 18, 100
+    SD POLE06P-_options_anims
 POLE07:
-    DD POLE07_IMG-_options_anims
-    DW 16, 100, 8, 100
-    DD POLE07P-_options_anims
+    SD POLE07_IMG-_options_anims
+    SW 16, 100, 8, 100
+    SD POLE07P-_options_anims
 POLE08:
-    DD POLE08_IMG-_options_anims
-    DW 36, 100, 18, 100
-    DD POLE08P-_options_anims
+    SD POLE08_IMG-_options_anims
+    SW 36, 100, 18, 100
+    SD POLE08P-_options_anims
 POLE09:
-    DD POLE09_IMG-_options_anims
-    DW 63, 100, 31, 100
-    DD POLE09P-_options_anims
+    SD POLE09_IMG-_options_anims
+    SW 63, 100, 31, 100
+    SD POLE09P-_options_anims
 POLE10:
-    DD POLE10_IMG-_options_anims
-    DW 85, 101, 42, 100
-    DD POLE10P-_options_anims
+    SD POLE10_IMG-_options_anims
+    SW 85, 101, 42, 100
+    SD POLE10P-_options_anims
 POLE11:
-    DD POLE11_IMG-_options_anims
-    DW 101, 100, 50, 100
-    DD POLE11P-_options_anims
+    SD POLE11_IMG-_options_anims
+    SW 101, 100, 50, 100
+    SD POLE11P-_options_anims
 POLE12:
-    DD POLE12_IMG-_options_anims
-    DW 111, 100, 55, 100
-    DD POLE12P-_options_anims
+    SD POLE12_IMG-_options_anims
+    SW 111, 100, 55, 100
+    SD POLE12P-_options_anims
 POLE13:
-    DD POLE13_IMG-_options_anims
-    DW 114, 100, 56, 100
-    DD POLE13P-_options_anims
+    SD POLE13_IMG-_options_anims
+    SW 114, 100, 56, 100
+    SD POLE13P-_options_anims
 POLE14:
-    DD POLE14_IMG-_options_anims
-    DW 111, 100, 55, 100
-    DD POLE14P-_options_anims
+    SD POLE14_IMG-_options_anims
+    SW 111, 100, 55, 100
+    SD POLE14P-_options_anims
 POLE15:
-    DD POLE15_IMG-_options_anims
-    DW 101, 100, 50, 100
-    DD POLE15P-_options_anims
+    SD POLE15_IMG-_options_anims
+    SW 101, 100, 50, 100
+    SD POLE15P-_options_anims
 POLE16:
-    DD POLE16_IMG-_options_anims
-    DW 85, 100, 42, 100
-    DD POLE16P-_options_anims
+    SD POLE16_IMG-_options_anims
+    SW 85, 100, 42, 100
+    SD POLE16P-_options_anims
 POLE17:
-    DD POLE17_IMG-_options_anims
-    DW 62, 100, 31, 100
-    DD POLE17P-_options_anims
+    SD POLE17_IMG-_options_anims
+    SW 62, 100, 31, 100
+    SD POLE17P-_options_anims
 POLE18:
-    DD POLE18_IMG-_options_anims
-    DW 36, 100, 18, 100
-    DD POLE18P-_options_anims
+    SD POLE18_IMG-_options_anims
+    SW 36, 100, 18, 100
+    SD POLE18P-_options_anims
 POLE19:
-    DD POLE19_IMG-_options_anims
-    DW 16, 100, 8, 100
-    DD POLE19P-_options_anims
+    SD POLE19_IMG-_options_anims
+    SW 16, 100, 8, 100
+    SD POLE19P-_options_anims
 POLE20:
-    DD POLE20_IMG-_options_anims
-    DW 36, 100, 18, 100
-    DD POLE20P-_options_anims
+    SD POLE20_IMG-_options_anims
+    SW 36, 100, 18, 100
+    SD POLE20P-_options_anims
 POLE21:
-    DD POLE21_IMG-_options_anims
-    DW 62, 101, 31, 100
-    DD POLE21P-_options_anims
+    SD POLE21_IMG-_options_anims
+    SW 62, 101, 31, 100
+    SD POLE21P-_options_anims
 POLE22:
-    DD POLE22_IMG-_options_anims
-    DW 85, 100, 43, 100
-    DD POLE22P-_options_anims
+    SD POLE22_IMG-_options_anims
+    SW 85, 100, 43, 100
+    SD POLE22P-_options_anims
 POLE23:
-    DD POLE23_IMG-_options_anims
-    DW 101, 100, 51, 100
-    DD POLE23P-_options_anims
+    SD POLE23_IMG-_options_anims
+    SW 101, 100, 51, 100
+    SD POLE23P-_options_anims
 POLE24:
-    DD POLE24_IMG-_options_anims
-    DW 112, 100, 57, 100
-    DD POLE24P-_options_anims
+    SD POLE24_IMG-_options_anims
+    SW 112, 100, 57, 100
+    SD POLE24P-_options_anims

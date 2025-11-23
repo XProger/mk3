@@ -1,333 +1,333 @@
 swat_anitab1:
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD a_fflip-swat_anitab1
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD a_fflip-swat_anitab1
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 swat_anitab2:
-	DD 0
-	DD 0
-	DD 0
-	DD 0	;a_taser-swat_anitab1
-	DD a_set_bomb-swat_anitab1
+	SD 0
+	SD 0
+	SD 0
+	SD 0	;a_taser-swat_anitab1
+	SD a_set_bomb-swat_anitab1
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0	;a_kano_shocked-swat_anitab1
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0	;a_kano_shocked-swat_anitab1
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0				; 30
-	DD 0
-	DD 0
-	DD a_fatality_drip-base_anims	;33
-	DD a_blood_explode-base_anims	;34
-	DD 0
-	DD a_arm2-base_anims
-	DD a_leg-base_anims
-	DD 0
-	DD a_bone-base_anims
-	DD 0
-	DD a_rib_cage-base_anims
-	DD a_skull-base_anims
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0				; 30
+	SD 0
+	SD 0
+	SD a_fatality_drip-base_anims	;33
+	SD a_blood_explode-base_anims	;34
+	SD 0
+	SD a_arm2-base_anims
+	SD a_leg-base_anims
+	SD 0
+	SD a_bone-base_anims
+	SD 0
+	SD a_rib_cage-base_anims
+	SD a_skull-base_anims
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 a_projectile:
 a_dummy:
 a_fflip:
-	DD OBJUMPFLIP1-swat_anitab1
-	DD OBJUMPFLIP2-swat_anitab1
-	DD OBJUMPFLIP3-swat_anitab1
-	DD OBJUMPFLIP4-swat_anitab1
-	DD OBJUMPFLIP5-swat_anitab1
-	DD OBJUMPFLIP6-swat_anitab1
-	DD OBJUMPFLIP7-swat_anitab1
-	DD OBJUMPFLIP8-swat_anitab1
-	DD ani_jump
-	DD a_fflip+(32/8)-swat_anitab1
+	SD OBJUMPFLIP1-swat_anitab1
+	SD OBJUMPFLIP2-swat_anitab1
+	SD OBJUMPFLIP3-swat_anitab1
+	SD OBJUMPFLIP4-swat_anitab1
+	SD OBJUMPFLIP5-swat_anitab1
+	SD OBJUMPFLIP6-swat_anitab1
+	SD OBJUMPFLIP7-swat_anitab1
+	SD OBJUMPFLIP8-swat_anitab1
+	SD ani_jump
+	SD a_fflip+(32/8)-swat_anitab1
 a_set_bomb:
-	DD OBSETBOMB1-swat_anitab1
-	DD ani_adjustx
-	DD 00aH
-	DD OBSETBOMB2-swat_anitab1
-	DD ani_adjustx
-	DD 00aH
-	DD OBSETBOMB3-swat_anitab1
-	DD ani_adjustx
-	DD 00aH
-	DD OBSETBOMB4-swat_anitab1
-	DD ani_adjustx
-	DD 00aH
-	DD OBSETBOMB5-swat_anitab1
-	DD OBSETBOMB6-swat_anitab1
-	DD OBSETBOMB5-swat_anitab1
-	DD OBSETBOMB4-swat_anitab1
-	DD OBSETBOMB5-swat_anitab1
-	DD OBSETBOMB6-swat_anitab1
-	DD 0
-	DD OBCOVEREAR1-swat_anitab1
-	DD OBCOVEREAR2-swat_anitab1
-	DD OBCOVEREAR3-swat_anitab1
-	DD OBCOVEREAR4-swat_anitab1
-	DD 0
-	DD EXPLO1-swat_anitab1
-	DD MWICK1-swat_anitab1
-	DD MWICK2-swat_anitab1
-	DD MWICK3-swat_anitab1
-	DD MWICK4-swat_anitab1
-	DD MWICK5-swat_anitab1
-	DD MWICK6-swat_anitab1
-	DD MWICK7-swat_anitab1
-	DD MWICK8-swat_anitab1
-	DD MWICK9-swat_anitab1
-	DD MWICK10-swat_anitab1
-	DD MWICK11-swat_anitab1
-	DD 0
-	DD ani_swpal
-	DD SWBOOM-swat_anitab1
-	DD 0
-	DD EXPLO1-swat_anitab1
+	SD OBSETBOMB1-swat_anitab1
+	SD ani_adjustx
+	SD 00aH
+	SD OBSETBOMB2-swat_anitab1
+	SD ani_adjustx
+	SD 00aH
+	SD OBSETBOMB3-swat_anitab1
+	SD ani_adjustx
+	SD 00aH
+	SD OBSETBOMB4-swat_anitab1
+	SD ani_adjustx
+	SD 00aH
+	SD OBSETBOMB5-swat_anitab1
+	SD OBSETBOMB6-swat_anitab1
+	SD OBSETBOMB5-swat_anitab1
+	SD OBSETBOMB4-swat_anitab1
+	SD OBSETBOMB5-swat_anitab1
+	SD OBSETBOMB6-swat_anitab1
+	SD 0
+	SD OBCOVEREAR1-swat_anitab1
+	SD OBCOVEREAR2-swat_anitab1
+	SD OBCOVEREAR3-swat_anitab1
+	SD OBCOVEREAR4-swat_anitab1
+	SD 0
+	SD EXPLO1-swat_anitab1
+	SD MWICK1-swat_anitab1
+	SD MWICK2-swat_anitab1
+	SD MWICK3-swat_anitab1
+	SD MWICK4-swat_anitab1
+	SD MWICK5-swat_anitab1
+	SD MWICK6-swat_anitab1
+	SD MWICK7-swat_anitab1
+	SD MWICK8-swat_anitab1
+	SD MWICK9-swat_anitab1
+	SD MWICK10-swat_anitab1
+	SD MWICK11-swat_anitab1
+	SD 0
+	SD ani_swpal
+	SD SWBOOM-swat_anitab1
+	SD 0
+	SD EXPLO1-swat_anitab1
 OBSETBOMB1:
-	DD OBSETBOMB1_SUB-swat_anitab1, 0
+	SD OBSETBOMB1_SUB-swat_anitab1, 0
 OBSETBOMB1_SUB:
-	DD OBSETBOMB1_IMG-swat_anitab1
-	DW 40, 116, 13, -5
+	SD OBSETBOMB1_IMG-swat_anitab1
+	SW 40, 116, 13, -5
 OBSETBOMB2:
-	DD OBSETBOMB2_SUB-swat_anitab1, 0
+	SD OBSETBOMB2_SUB-swat_anitab1, 0
 OBSETBOMB2_SUB:
-	DD OBSETBOMB2_IMG-swat_anitab1
-	DW 50, 116, 6, -2
+	SD OBSETBOMB2_IMG-swat_anitab1
+	SW 50, 116, 6, -2
 OBSETBOMB3:
-	DD OBSETBOMB3_SUB-swat_anitab1, 0
+	SD OBSETBOMB3_SUB-swat_anitab1, 0
 OBSETBOMB3_SUB:
-	DD OBSETBOMB3_IMG-swat_anitab1
-	DW 52, 115, 13, -4
+	SD OBSETBOMB3_IMG-swat_anitab1
+	SW 52, 115, 13, -4
 OBSETBOMB4:
-	DD OBSETBOMB4_SUB-swat_anitab1, 0
+	SD OBSETBOMB4_SUB-swat_anitab1, 0
 OBSETBOMB4_SUB:
-	DD OBSETBOMB4_IMG-swat_anitab1
-	DW 48, 116, 13, -3
+	SD OBSETBOMB4_IMG-swat_anitab1
+	SW 48, 116, 13, -3
 OBSETBOMB5:
-	DD OBSETBOMB5_SUB-swat_anitab1, 0
+	SD OBSETBOMB5_SUB-swat_anitab1, 0
 OBSETBOMB5_SUB:
-	DD OBSETBOMB5_IMG-swat_anitab1
-	DW 49, 116, 13, -3
+	SD OBSETBOMB5_IMG-swat_anitab1
+	SW 49, 116, 13, -3
 OBSETBOMB6:
-	DD OBSETBOMB6_SUB-swat_anitab1, 0
+	SD OBSETBOMB6_SUB-swat_anitab1, 0
 OBSETBOMB6_SUB:
-	DD OBSETBOMB6_IMG-swat_anitab1
-	DW 48, 116, 13, -3
+	SD OBSETBOMB6_IMG-swat_anitab1
+	SW 48, 116, 13, -3
 OBCOVEREAR1:
-	DD OBCOVEREAR1_SUB-swat_anitab1, 0
+	SD OBCOVEREAR1_SUB-swat_anitab1, 0
 OBCOVEREAR1_SUB:
-	DD OBCOVEREAR1_IMG-swat_anitab1
-	DW 52, 110, 19, -9
+	SD OBCOVEREAR1_IMG-swat_anitab1
+	SW 52, 110, 19, -9
 OBCOVEREAR2:
-	DD OBCOVEREAR2_SUB-swat_anitab1, 0
+	SD OBCOVEREAR2_SUB-swat_anitab1, 0
 OBCOVEREAR2_SUB:
-	DD OBCOVEREAR2_IMG-swat_anitab1
-	DW 62, 108, 30, -11
+	SD OBCOVEREAR2_IMG-swat_anitab1
+	SW 62, 108, 30, -11
 OBCOVEREAR3:
-	DD OBCOVEREAR3_SUB-swat_anitab1, 0
+	SD OBCOVEREAR3_SUB-swat_anitab1, 0
 OBCOVEREAR3_SUB:
-	DD OBCOVEREAR3_IMG-swat_anitab1
-	DW 66, 99, 33, -19
+	SD OBCOVEREAR3_IMG-swat_anitab1
+	SW 66, 99, 33, -19
 OBCOVEREAR4:
-	DD OBCOVEREAR4_SUB-swat_anitab1, 0
+	SD OBCOVEREAR4_SUB-swat_anitab1, 0
 OBCOVEREAR4_SUB:
-	DD OBCOVEREAR4_IMG-swat_anitab1
-	DW 70, 88, 37, -30
+	SD OBCOVEREAR4_IMG-swat_anitab1
+	SW 70, 88, 37, -30
 EXPLO1:
-	DD EXPLO1_SUB-swat_anitab1, 0
+	SD EXPLO1_SUB-swat_anitab1, 0
 EXPLO1_SUB:
-	DD EXPLO1_IMG-swat_anitab1
-	DW 34, 35, 17, 13
-	DD _DYNO_P-base_anims
+	SD EXPLO1_IMG-swat_anitab1
+	SW 34, 35, 17, 13
+	SD _DYNO_P-base_anims
 MWICK1:
-	DD MWICK1_SUB-swat_anitab1, 0
+	SD MWICK1_SUB-swat_anitab1, 0
 MWICK1_SUB:
-	DD MWICK1_IMG-swat_anitab1
-	DW 26, 65, 38, -11
-	DD _WICK_P-base_anims
+	SD MWICK1_IMG-swat_anitab1
+	SW 26, 65, 38, -11
+	SD _WICK_P-base_anims
 MWICK2:
-	DD MWICK2_SUB-swat_anitab1, 0
+	SD MWICK2_SUB-swat_anitab1, 0
 MWICK2_SUB:
-	DD MWICK2_IMG-swat_anitab1
-	DW 23, 63, 34, -11
+	SD MWICK2_IMG-swat_anitab1
+	SW 23, 63, 34, -11
 MWICK3:
-	DD MWICK3_SUB-swat_anitab1, 0
+	SD MWICK3_SUB-swat_anitab1, 0
 MWICK3_SUB:
-	DD MWICK3_IMG-swat_anitab1
-	DW 19, 65, 30, -11
+	SD MWICK3_IMG-swat_anitab1
+	SW 19, 65, 30, -11
 MWICK4:
-	DD MWICK4_SUB-swat_anitab1, 0
+	SD MWICK4_SUB-swat_anitab1, 0
 MWICK4_SUB:
-	DD MWICK4_IMG-swat_anitab1
-	DW 18, 67, 29, -11
+	SD MWICK4_IMG-swat_anitab1
+	SW 18, 67, 29, -11
 MWICK5:
-	DD MWICK5_SUB-swat_anitab1, 0
+	SD MWICK5_SUB-swat_anitab1, 0
 MWICK5_SUB:
-	DD MWICK5_IMG-swat_anitab1
-	DW 22, 67, 34, -11
+	SD MWICK5_IMG-swat_anitab1
+	SW 22, 67, 34, -11
 MWICK6:
-	DD MWICK6_SUB-swat_anitab1, 0
+	SD MWICK6_SUB-swat_anitab1, 0
 MWICK6_SUB:
-	DD MWICK6_IMG-swat_anitab1
-	DW 26, 66, 37, -11
+	SD MWICK6_IMG-swat_anitab1
+	SW 26, 66, 37, -11
 MWICK7:
-	DD MWICK7_SUB-swat_anitab1, 0
+	SD MWICK7_SUB-swat_anitab1, 0
 MWICK7_SUB:
-	DD MWICK7_IMG-swat_anitab1
-	DW 19, 66, 30, -11
+	SD MWICK7_IMG-swat_anitab1
+	SW 19, 66, 30, -11
 MWICK8:
-	DD MWICK8_SUB-swat_anitab1, 0
+	SD MWICK8_SUB-swat_anitab1, 0
 MWICK8_SUB:
-	DD MWICK8_IMG-swat_anitab1
-	DW 19, 66, 30, -11
+	SD MWICK8_IMG-swat_anitab1
+	SW 19, 66, 30, -11
 MWICK9:
-	DD MWICK9_SUB-swat_anitab1, 0
+	SD MWICK9_SUB-swat_anitab1, 0
 MWICK9_SUB:
-	DD MWICK9_IMG-swat_anitab1
-	DW 20, 67, 31, -10
+	SD MWICK9_IMG-swat_anitab1
+	SW 20, 67, 31, -10
 MWICK10:
-	DD MWICK10_SUB-swat_anitab1, 0
+	SD MWICK10_SUB-swat_anitab1, 0
 MWICK10_SUB:
-	DD MWICK10_IMG-swat_anitab1
-	DW 19, 66, 30, -11
+	SD MWICK10_IMG-swat_anitab1
+	SW 19, 66, 30, -11
 MWICK11:
-	DD MWICK11_SUB-swat_anitab1, 0
+	SD MWICK11_SUB-swat_anitab1, 0
 MWICK11_SUB:
-	DD MWICK11_IMG-swat_anitab1
-	DW 8, 40, 30, -37
+	SD MWICK11_IMG-swat_anitab1
+	SW 8, 40, 30, -37
 SWBOOM:
-	DD SWBOOM_SUB-swat_anitab1, 0
+	SD SWBOOM_SUB-swat_anitab1, 0
 SWBOOM_SUB:
-	DD SWBOOM_IMG-swat_anitab1
-	DW 141, 117, 70, 59
-	DD _HUGE_P-base_anims
+	SD SWBOOM_IMG-swat_anitab1
+	SW 141, 117, 70, 59
+	SD _HUGE_P-base_anims
 OBJUMPFLIP1:
-	DD OBJUMPFLIP1_SUB-swat_anitab1, 0
+	SD OBJUMPFLIP1_SUB-swat_anitab1, 0
 OBJUMPFLIP1_SUB:
-	DD OBJUMPFLIP1_IMG-swat_anitab1
-	DW 40, 122, 0, 3
+	SD OBJUMPFLIP1_IMG-swat_anitab1
+	SW 40, 122, 0, 3
 OBJUMPFLIP2:
-	DD OBJUMPFLIP2_SUB-swat_anitab1, 0
+	SD OBJUMPFLIP2_SUB-swat_anitab1, 0
 OBJUMPFLIP2_SUB:
-	DD OBJUMPFLIP2_IMG-swat_anitab1
-	DW 40, 54, 3, -6
+	SD OBJUMPFLIP2_IMG-swat_anitab1
+	SW 40, 54, 3, -6
 OBJUMPFLIP3:
-	DD OBJUMPFLIP3_SUB-swat_anitab1, 0
+	SD OBJUMPFLIP3_SUB-swat_anitab1, 0
 OBJUMPFLIP3_SUB:
-	DD OBJUMPFLIP3_IMG-swat_anitab1
-	DW 46, 52, 6, -11
+	SD OBJUMPFLIP3_IMG-swat_anitab1
+	SW 46, 52, 6, -11
 OBJUMPFLIP4:
-	DD OBJUMPFLIP4_SUB-swat_anitab1, 0
+	SD OBJUMPFLIP4_SUB-swat_anitab1, 0
 OBJUMPFLIP4_SUB:
-	DD OBJUMPFLIP4_IMG-swat_anitab1
-	DW 50, 43, 18, -8
+	SD OBJUMPFLIP4_IMG-swat_anitab1
+	SW 50, 43, 18, -8
 OBJUMPFLIP5:
-	DD OBJUMPFLIP5_SUB-swat_anitab1, 0
+	SD OBJUMPFLIP5_SUB-swat_anitab1, 0
 OBJUMPFLIP5_SUB:
-	DD OBJUMPFLIP5_IMG-swat_anitab1
-	DW 49, 48, 18, -2
+	SD OBJUMPFLIP5_IMG-swat_anitab1
+	SW 49, 48, 18, -2
 OBJUMPFLIP6:
-	DD OBJUMPFLIP6_SUB-swat_anitab1, 0
+	SD OBJUMPFLIP6_SUB-swat_anitab1, 0
 OBJUMPFLIP6_SUB:
-	DD OBJUMPFLIP6_IMG-swat_anitab1
-	DW 45, 53, 9, 8
+	SD OBJUMPFLIP6_IMG-swat_anitab1
+	SW 45, 53, 9, 8
 OBJUMPFLIP7:
-	DD OBJUMPFLIP7_SUB-swat_anitab1, 0
+	SD OBJUMPFLIP7_SUB-swat_anitab1, 0
 OBJUMPFLIP7_SUB:
-	DD OBJUMPFLIP7_IMG-swat_anitab1
-	DW 50, 43, 5, -2
+	SD OBJUMPFLIP7_IMG-swat_anitab1
+	SW 50, 43, 5, -2
 OBJUMPFLIP8:
-	DD OBJUMPFLIP8_SUB-swat_anitab1, 0
+	SD OBJUMPFLIP8_SUB-swat_anitab1, 0
 OBJUMPFLIP8_SUB:
-	DD OBJUMPFLIP8_IMG-swat_anitab1
-	DW 46, 48, 2, 1
+	SD OBJUMPFLIP8_IMG-swat_anitab1
+	SW 46, 48, 2, 1

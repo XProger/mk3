@@ -16,7 +16,7 @@ EXIT /B
 
 :vs
 	SETLOCAL
-	%ML_EXE% /I..\..\ /I..\..\common\ /c /coff /nologo /Fo"%~2.obj" %~2.asm
+	%ML_EXE% %DEFINE% /I..\..\ /I..\..\common\ /c /coff /nologo /Fo"%~2.obj" %~2.asm
 	%OBJCOPY_EXE% -O binary %~2.obj ..\..\..\..\bin\%~1\%~2.BIN
 	rm %~2.obj 2>NUL
 	ENDLOCAL

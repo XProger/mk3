@@ -1,274 +1,274 @@
 sz_anitab1:
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 sz_anitab2:
-	DD 0
-	DD 0
-	DD 0
-	DD a_blow_ice-sz_anitab1
-	DD a_ice_thudd-sz_anitab1
+	SD 0
+	SD 0
+	SD 0
+	SD a_blow_ice-sz_anitab1
+	SD a_ice_thudd-sz_anitab1
 
-	DD 0	;a_lift_n_freeze-sz_anitab1
-	DD 0	;a_boomer-sz_anitab1
-	DD 0
-	DD 0
-	DD 0
+	SD 0	;a_lift_n_freeze-sz_anitab1
+	SD 0	;a_boomer-sz_anitab1
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 
-	DD 0
-	DD 0
-	DD 0
-	DD a_fatality_drip-base_anims	;33
-	DD 0	;a_blood_explode-base_anims	;34
-	DD 0
-	DD 0	;a_arm2-base_anims
-	DD 0	;a_leg-base_anims
-	DD 0
-	DD 0	;a_bone-base_anims
-	DD 0
-	DD 0	;a_rib_cage-base_anims
-	DD 0	;a_skull-base_anims
-	DD 0
-	DD 0
-	DD 0
-	DD 0
+	SD 0
+	SD 0
+	SD 0
+	SD a_fatality_drip-base_anims	;33
+	SD 0	;a_blood_explode-base_anims	;34
+	SD 0
+	SD 0	;a_arm2-base_anims
+	SD 0	;a_leg-base_anims
+	SD 0
+	SD 0	;a_bone-base_anims
+	SD 0
+	SD 0	;a_rib_cage-base_anims
+	SD 0	;a_skull-base_anims
+	SD 0
+	SD 0
+	SD 0
+	SD 0
 a_projectile:
 a_dummy:
 a_ice_thudd:
-	DD ICETHUD1-sz_anitab1
-	DD ICETHUD2-sz_anitab1
-	DD ICETHUD3-sz_anitab1
-	DD ICETHUD4-sz_anitab1
-	DD ICETHUD5-sz_anitab1
-	DD ICETHUD6-sz_anitab1
-	DD ICETHUD7-sz_anitab1
-	DD ICETHUD8-sz_anitab1
-	DD ICETHUD9-sz_anitab1
-	DD 0
+	SD ICETHUD1-sz_anitab1
+	SD ICETHUD2-sz_anitab1
+	SD ICETHUD3-sz_anitab1
+	SD ICETHUD4-sz_anitab1
+	SD ICETHUD5-sz_anitab1
+	SD ICETHUD6-sz_anitab1
+	SD ICETHUD7-sz_anitab1
+	SD ICETHUD8-sz_anitab1
+	SD ICETHUD9-sz_anitab1
+	SD 0
 a_blow_ice:
-	DD SZBLOWICE1-sz_anitab1
-	DD SZBLOWICE2-sz_anitab1
-	DD ani_sladd
-	DD ICEBLOW1-sz_anitab1
-	DD ani_slani_sleep
-	DD ICEBLOW1-sz_anitab1
-	DD ani_slani_sleep
-	DD ICEBLOW2-sz_anitab1
-	DD ani_slani_sleep
-	DD ICEBLOW3-sz_anitab1
-	DD ani_slani_sleep
-	DD ICEBLOW4-sz_anitab1
-	DD ani_slani_sleep
-	DD ICEBLOW5-sz_anitab1
-	DD 0
-	DD ani_slani_sleep
-	DD ICEBLOW6-sz_anitab1
-	DD ani_slani_sleep
-	DD ICEBLOW7-sz_anitab1
-	DD ani_slani_sleep
-	DD ICEBLOW8-sz_anitab1
-	DD ani_slani_sleep
-	DD ICEBLOW9-sz_anitab1
-	DD ani_slani_sleep
-	DD ICEBLOW10-sz_anitab1
-	DD ani_slani_sleep
-	DD ICEBLOW11-sz_anitab1
-	DD 0
+	SD SZBLOWICE1-sz_anitab1
+	SD SZBLOWICE2-sz_anitab1
+	SD ani_sladd
+	SD ICEBLOW1-sz_anitab1
+	SD ani_slani_sleep
+	SD ICEBLOW1-sz_anitab1
+	SD ani_slani_sleep
+	SD ICEBLOW2-sz_anitab1
+	SD ani_slani_sleep
+	SD ICEBLOW3-sz_anitab1
+	SD ani_slani_sleep
+	SD ICEBLOW4-sz_anitab1
+	SD ani_slani_sleep
+	SD ICEBLOW5-sz_anitab1
+	SD 0
+	SD ani_slani_sleep
+	SD ICEBLOW6-sz_anitab1
+	SD ani_slani_sleep
+	SD ICEBLOW7-sz_anitab1
+	SD ani_slani_sleep
+	SD ICEBLOW8-sz_anitab1
+	SD ani_slani_sleep
+	SD ICEBLOW9-sz_anitab1
+	SD ani_slani_sleep
+	SD ICEBLOW10-sz_anitab1
+	SD ani_slani_sleep
+	SD ICEBLOW11-sz_anitab1
+	SD 0
 ICETHUD1:
-	DD ICETHUD1_SUB-sz_anitab1, 0
+	SD ICETHUD1_SUB-sz_anitab1, 0
 ICETHUD1_SUB:
-	DD ICETHUD1_IMG-sz_anitab1
-	DW 120, 26, 59, -14
-	DD _SZICE_P-base_anims
+	SD ICETHUD1_IMG-sz_anitab1
+	SW 120, 26, 59, -14
+	SD _SZICE_P-base_anims
 ICETHUD2:
-	DD ICETHUD2_SUB-sz_anitab1, 0
+	SD ICETHUD2_SUB-sz_anitab1, 0
 ICETHUD2_SUB:
-	DD ICETHUD2_IMG-sz_anitab1
-	DW 135, 31, 68, -12
+	SD ICETHUD2_IMG-sz_anitab1
+	SW 135, 31, 68, -12
 ICETHUD3:
-	DD ICETHUD3_SUB-sz_anitab1, 0
+	SD ICETHUD3_SUB-sz_anitab1, 0
 ICETHUD3_SUB:
-	DD ICETHUD3_IMG-sz_anitab1
-	DW 143, 37, 74, -8
+	SD ICETHUD3_IMG-sz_anitab1
+	SW 143, 37, 74, -8
 ICETHUD4:
-	DD ICETHUD4_SUB-sz_anitab1, 0
+	SD ICETHUD4_SUB-sz_anitab1, 0
 ICETHUD4_SUB:
-	DD ICETHUD4_IMG-sz_anitab1
-	DW 147, 32, 78, -13
+	SD ICETHUD4_IMG-sz_anitab1
+	SW 147, 32, 78, -13
 ICETHUD5:
-	DD ICETHUD5_SUB-sz_anitab1, 0
+	SD ICETHUD5_SUB-sz_anitab1, 0
 ICETHUD5_SUB:
-	DD ICETHUD5_IMG-sz_anitab1
-	DW 154, 28, 82, -18
+	SD ICETHUD5_IMG-sz_anitab1
+	SW 154, 28, 82, -18
 ICETHUD6:
-	DD ICETHUD6_SUB-sz_anitab1, 0
+	SD ICETHUD6_SUB-sz_anitab1, 0
 ICETHUD6_SUB:
-	DD ICETHUD6_IMG-sz_anitab1
-	DW 160, 26, 88, -20
+	SD ICETHUD6_IMG-sz_anitab1
+	SW 160, 26, 88, -20
 ICETHUD7:
-	DD ICETHUD7_SUB-sz_anitab1, 0
+	SD ICETHUD7_SUB-sz_anitab1, 0
 ICETHUD7_SUB:
-	DD ICETHUD7_IMG-sz_anitab1
-	DW 164, 28, 90, -20
+	SD ICETHUD7_IMG-sz_anitab1
+	SW 164, 28, 90, -20
 ICETHUD8:
-	DD ICETHUD8_SUB-sz_anitab1, 0
+	SD ICETHUD8_SUB-sz_anitab1, 0
 ICETHUD8_SUB:
-	DD ICETHUD8_IMG-sz_anitab1
-	DW 166, 29, 92, -20
+	SD ICETHUD8_IMG-sz_anitab1
+	SW 166, 29, 92, -20
 ICETHUD9:
-	DD ICETHUD9_SUB-sz_anitab1, 0
+	SD ICETHUD9_SUB-sz_anitab1, 0
 ICETHUD9_SUB:
-	DD ICETHUD9_IMG-sz_anitab1
-	DW 167, 29, 94, -20
+	SD ICETHUD9_IMG-sz_anitab1
+	SW 167, 29, 94, -20
 SZBLOWICE1:
-	DD SZBLOWICE1_SUB-sz_anitab1, 0
+	SD SZBLOWICE1_SUB-sz_anitab1, 0
 SZBLOWICE1_SUB:
-	DD SZBLOWICE1_IMG-sz_anitab1
-	DW 50, 110, 18, -7
+	SD SZBLOWICE1_IMG-sz_anitab1
+	SW 50, 110, 18, -7
 SZBLOWICE2:
-	DD SZBLOWICE2_SUB-sz_anitab1, 0
+	SD SZBLOWICE2_SUB-sz_anitab1, 0
 SZBLOWICE2_SUB:
-	DD SZBLOWICE2_IMG-sz_anitab1
-	DW 51, 108, 18, -8
+	SD SZBLOWICE2_IMG-sz_anitab1
+	SW 51, 108, 18, -8
 ICEBLOW1:
-	DD ICEBLOW1_SUB-sz_anitab1, 0
+	SD ICEBLOW1_SUB-sz_anitab1, 0
 ICEBLOW1_SUB:
-	DD ICEBLOW1_IMG-sz_anitab1
-	DW 31, 11, -27, -14
-	DD _ICEBLOW_P-base_anims
+	SD ICEBLOW1_IMG-sz_anitab1
+	SW 31, 11, -27, -14
+	SD _ICEBLOW_P-base_anims
 ICEBLOW2:
-	DD ICEBLOW2_SUB-sz_anitab1, 0
+	SD ICEBLOW2_SUB-sz_anitab1, 0
 ICEBLOW2_SUB:
-	DD ICEBLOW2_IMG-sz_anitab1
-	DW 72, 25, -26, -8
+	SD ICEBLOW2_IMG-sz_anitab1
+	SW 72, 25, -26, -8
 ICEBLOW3:
-	DD ICEBLOW3_SUB-sz_anitab1, 0
+	SD ICEBLOW3_SUB-sz_anitab1, 0
 ICEBLOW3_SUB:
-	DD ICEBLOW3_IMG-sz_anitab1
-	DW 128, 48, -26, 0
+	SD ICEBLOW3_IMG-sz_anitab1
+	SW 128, 48, -26, 0
 ICEBLOW4:
-	DD ICEBLOW4_SUB-sz_anitab1, 0
+	SD ICEBLOW4_SUB-sz_anitab1, 0
 ICEBLOW4_SUB:
-	DD ICEBLOW4_IMG-sz_anitab1
-	DW 132, 65, -35, 3
+	SD ICEBLOW4_IMG-sz_anitab1
+	SW 132, 65, -35, 3
 ICEBLOW5:
-	DD ICEBLOW5_SUB-sz_anitab1, 0
+	SD ICEBLOW5_SUB-sz_anitab1, 0
 ICEBLOW5_SUB:
-	DD ICEBLOW5_IMG-sz_anitab1
-	DW 122, 90, -58, 6
+	SD ICEBLOW5_IMG-sz_anitab1
+	SW 122, 90, -58, 6
 ICEBLOW6:
-	DD ICEBLOW6_SUB-sz_anitab1, 0
+	SD ICEBLOW6_SUB-sz_anitab1, 0
 ICEBLOW6_SUB:
-	DD ICEBLOW6_IMG-sz_anitab1
-	DW 88, 111, -98, 9
+	SD ICEBLOW6_IMG-sz_anitab1
+	SW 88, 111, -98, 9
 ICEBLOW7:
-	DD ICEBLOW7_SUB-sz_anitab1, 0
+	SD ICEBLOW7_SUB-sz_anitab1, 0
 ICEBLOW7_SUB:
-	DD ICEBLOW7_IMG-sz_anitab1
-	DW 86, 140, -105, 16
+	SD ICEBLOW7_IMG-sz_anitab1
+	SW 86, 140, -105, 16
 ICEBLOW8:
-	DD ICEBLOW8_SUB-sz_anitab1, 0
+	SD ICEBLOW8_SUB-sz_anitab1, 0
 ICEBLOW8_SUB:
-	DD ICEBLOW8_IMG-sz_anitab1
-	DW 87, 159, -115, 31
+	SD ICEBLOW8_IMG-sz_anitab1
+	SW 87, 159, -115, 31
 ICEBLOW9:
-	DD ICEBLOW9_SUB-sz_anitab1, 0
+	SD ICEBLOW9_SUB-sz_anitab1, 0
 ICEBLOW9_SUB:
-	DD ICEBLOW9_IMG-sz_anitab1
-	DW 91, 166, -119, 40
+	SD ICEBLOW9_IMG-sz_anitab1
+	SW 91, 166, -119, 40
 ICEBLOW10:
-	DD ICEBLOW10_SUB-sz_anitab1, 0
+	SD ICEBLOW10_SUB-sz_anitab1, 0
 ICEBLOW10_SUB:
-	DD ICEBLOW10_IMG-sz_anitab1
-	DW 96, 169, -124, 41
+	SD ICEBLOW10_IMG-sz_anitab1
+	SW 96, 169, -124, 41
 ICEBLOW11:
-	DD ICEBLOW11_SUB-sz_anitab1, 0
+	SD ICEBLOW11_SUB-sz_anitab1, 0
 ICEBLOW11_SUB:
-	DD ICEBLOW11_IMG-sz_anitab1
-	DW 82, 167, -139, 39
+	SD ICEBLOW11_IMG-sz_anitab1
+	SW 82, 167, -139, 39

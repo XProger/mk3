@@ -1,22 +1,22 @@
     ALIGN 4
     PUBLIC _character_sel_anitabs
 _character_sel_anitabs:
-    DD _kano_panitab1   - _character_sel_anitabs
-    DD _sonya_panitab1  - _character_sel_anitabs
-    DD _jax_panitab1    - _character_sel_anitabs
-    DD _ind_panitab1    - _character_sel_anitabs
-    DD _sz_panitab1     - _character_sel_anitabs
-    DD _swat_panitab1   - _character_sel_anitabs
-    DD _lia_panitab1    - _character_sel_anitabs
-    DD _robo1_panitab1  - _character_sel_anitabs
-    DD _robo2_panitab1  - _character_sel_anitabs
-    DD _lao_panitab1    - _character_sel_anitabs
-    DD _tusk_panitab1   - _character_sel_anitabs
-    DD _sg_panitab1     - _character_sel_anitabs
-    DD _st_panitab1     - _character_sel_anitabs
-    DD _lk_panitab1     - _character_sel_anitabs
-    DD _robo1_panitab1  - _character_sel_anitabs
-    DD _robo1_panitab1  - _character_sel_anitabs
+    SD _kano_panitab1   - _character_sel_anitabs
+    SD _sonya_panitab1  - _character_sel_anitabs
+    SD _jax_panitab1    - _character_sel_anitabs
+    SD _ind_panitab1    - _character_sel_anitabs
+    SD _sz_panitab1     - _character_sel_anitabs
+    SD _swat_panitab1   - _character_sel_anitabs
+    SD _lia_panitab1    - _character_sel_anitabs
+    SD _robo1_panitab1  - _character_sel_anitabs
+    SD _robo2_panitab1  - _character_sel_anitabs
+    SD _lao_panitab1    - _character_sel_anitabs
+    SD _tusk_panitab1   - _character_sel_anitabs
+    SD _sg_panitab1     - _character_sel_anitabs
+    SD _st_panitab1     - _character_sel_anitabs
+    SD _lk_panitab1     - _character_sel_anitabs
+    SD _robo1_panitab1  - _character_sel_anitabs
+    SD _robo1_panitab1  - _character_sel_anitabs
 	
     include MKSONYAP.ANI
     include MKKANOP.ANI
