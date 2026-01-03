@@ -2,13 +2,12 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mklao.ani
-    ALIGN 4
-    include mklao.img
-    ALIGN 4
+PAL
     include mklao.pal
-    ALIGN 4
+IMG
+    include mklao.img
     include klb.img
 
 END_CHAR

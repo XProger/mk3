@@ -2,13 +2,12 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mksonya.ani
-    ALIGN 4
-    include mksonya.img
-    ALIGN 4
+PAL
     include mksonya.pal
-    ALIGN 4
+IMG
+    include mksonya.img
     include sbb.img
 
 END_CHAR

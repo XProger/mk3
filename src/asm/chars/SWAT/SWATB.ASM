@@ -2,14 +2,13 @@
 
 BEGIN_CHAR
 
+ANI
     include mkswatb.ani
-    ALIGN 4
     include baby\babyswat.ani
-    ALIGN 4
-    include baby\babyswat.img
-    ALIGN 4
+PAL
     include baby\babyswat.pal
-    ALIGN 4
+IMG
+    include baby\babyswat.img
     include baby\babyxpld.img
 
 END_CHAR

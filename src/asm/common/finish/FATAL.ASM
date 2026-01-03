@@ -2,11 +2,11 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include fatal.ani
-    ALIGN 4
-    include fatal.img
-    ALIGN 4
+PAL
     include fatal.pal
+IMG
+    include fatal.img
 
 END_CHAR

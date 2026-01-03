@@ -2,19 +2,14 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkrob1f1.ani
-    ALIGN 4
-    include mkrob1f1.img
-    ALIGN 4
     include common\skelfire.ani
-    ALIGN 4
-    include common\skelfire.img
-    ALIGN 4
-    include common\skelfire.pal
-    ALIGN 4
     include common\fatal.ani
-    ALIGN 4
-    include common\fatal.img
+PAL
+    include common\skelfire.pal
+IMG
+    include mkrob1f1.img
+    include common\skelfire.img
 
 END_CHAR

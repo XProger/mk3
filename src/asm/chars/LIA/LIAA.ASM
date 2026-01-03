@@ -9,7 +9,6 @@ PAL
     include common\animal.ani
 IMG
     include mkliaa.img
-    include common\animal.img
 
 END_CHAR
 

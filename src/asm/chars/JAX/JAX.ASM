@@ -2,13 +2,12 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkjax.ani
-    ALIGN 4
-    include mkjax.img
-    ALIGN 4
+PAL
     include mkjax.pal
-    ALIGN 4
+IMG
+    include mkjax.img
     include mkjaxb.img
 
 END_CHAR

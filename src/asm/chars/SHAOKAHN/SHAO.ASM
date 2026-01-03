@@ -2,17 +2,14 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mksk.ani
-    ALIGN 4
-    include mksk.img
-    ALIGN 4
-    include mksk.pal
-    ALIGN 4
     include sklights.ani
-    ALIGN 4
-    include sklights.img
-    ALIGN 4
+PAL
+    include mksk.pal
     include sklights.pal
+IMG
+    include mksk.img
+    include sklights.img
 
 END_CHAR

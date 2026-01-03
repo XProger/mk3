@@ -2,15 +2,13 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mktuskb.ani
-    ALIGN 4
     include baby\babytusk.ani
-    ALIGN 4
-    include baby\babytusk.img
-    ALIGN 4
+PAL
     include baby\babytusk.pal
-    ALIGN 4
+IMG
+    include baby\babytusk.img
     include baby\babyxpld.img
 
 END_CHAR

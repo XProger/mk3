@@ -2,15 +2,12 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkszf.ani
-    ALIGN 4
-    include mkszf.img
-    ALIGN 4
-    include mkszf.pal
-    ALIGN 4
     include common\fatal.ani
-    ALIGN 4
-    include common\fatal.img
+PAL
+    include mkszf.pal
+IMG
+    include mkszf.img
 
 END_CHAR

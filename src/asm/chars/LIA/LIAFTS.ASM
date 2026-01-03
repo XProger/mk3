@@ -12,7 +12,6 @@ IMG
     include rip\oriptusk.img
     include rip\oripskel.img
     include mkliaf.img
-    include common\fatal.img
 
 END_CHAR
 

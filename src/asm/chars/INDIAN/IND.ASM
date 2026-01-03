@@ -2,13 +2,12 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkind.ani
-    ALIGN 4
-    include mkind.img
-    ALIGN 4
+PAL
     include mkind.pal
-    ALIGN 4
+IMG
+    include mkind.img
     include indb.img
 
 END_CHAR

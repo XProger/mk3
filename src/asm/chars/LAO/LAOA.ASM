@@ -2,14 +2,12 @@
 
 BEGIN_CHAR
 
+ANI
     include mklaoa.ani
-    ALIGN 4
-    include mklaoa.img
-    ALIGN 4
-    include mklaoa.pal
-    ALIGN 4
     include common\animal.ani
-    ALIGN 4
-    include common\animal.img
+PAL
+    include mklaoa.pal
+IMG
+    include mklaoa.img
 
 END_CHAR

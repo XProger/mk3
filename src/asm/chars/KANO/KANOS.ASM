@@ -2,15 +2,12 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkkanos.ani
-    ALIGN 4
-    include mkkanos.img
-    ALIGN 4
-    include mkkanos.pal
-    ALIGN 4
     include common\friend.ani
-    ALIGN 4
-    include common\friend.img
+PAL
+    include mkkanos.pal
+IMG
+    include mkkanos.img
 
 END_CHAR

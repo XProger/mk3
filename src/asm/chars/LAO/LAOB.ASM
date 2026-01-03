@@ -2,14 +2,13 @@
 
 BEGIN_CHAR
 
+ANI
     include mklaob.ani
-    ALIGN 4
     include baby\babylao.ani
-    ALIGN 4
-    include baby\babylao.img
-    ALIGN 4
+PAL
     include baby\babylao.pal
-    ALIGN 4
+IMG
+    include baby\babylao.img
     include baby\babyxpld.img
 
 END_CHAR

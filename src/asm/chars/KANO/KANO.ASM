@@ -2,13 +2,12 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkkano.ani
-    ALIGN 4
-    include mkkano.img
-    ALIGN 4
+PAL
     include mkkano.pal
-    ALIGN 4
+IMG
+    include mkkano.img
     include knb.img
 
 END_CHAR

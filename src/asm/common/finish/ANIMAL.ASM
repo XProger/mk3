@@ -2,11 +2,11 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include animal.ani
-    ALIGN 4
-    include animal.img
-    ALIGN 4
+PAL
     include animal.pal
+IMG
+    include animal.img
 
 END_CHAR

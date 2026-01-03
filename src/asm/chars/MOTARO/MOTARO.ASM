@@ -2,11 +2,11 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkmot.ani
-    ALIGN 4
-    include mkmot.img
-    ALIGN 4
+PAL
     include mkmot.pal
+IMG
+    include mkmot.img
 
 END_CHAR

@@ -2,49 +2,29 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkrobo1f.ani
-    ALIGN 4
-    include mkrobo1f.img
-    ALIGN 4
-    include mkrobo1f.pal
-    ALIGN 4
     include common\arm.ani
-    ALIGN 4
-    include common\arm.img
-    ALIGN 4
     include common\leg.ani
-    ALIGN 4
-    include common\leg.img
-    ALIGN 4
     include common\arm2.ani
-    ALIGN 4
-    include common\arm2.img
-    ALIGN 4
     include common\leg2.ani
-    ALIGN 4
-    include common\leg2.img
-    ALIGN 4
     include common\limb.ani
-    ALIGN 4
-    include common\limb.img
-    ALIGN 4
     include common\bone.ani
-    ALIGN 4
-    include common\bone.img
-    ALIGN 4
     include common\cage.ani
-    ALIGN 4
-    include common\cage.img
-    ALIGN 4
     include common\skull.ani
-    ALIGN 4
-    include common\skull.img
-    ALIGN 4
-    include common\flesh.pal
-    ALIGN 4
     include common\fatal.ani
-    ALIGN 4
-    include common\fatal.img
+PAL
+    include mkrobo1f.pal
+    include common\flesh.pal
+IMG
+    include mkrobo1f.img
+    include common\arm.img
+    include common\leg.img
+    include common\arm2.img
+    include common\leg2.img
+    include common\limb.img
+    include common\bone.img
+    include common\cage.img
+    include common\skull.img
 
 END_CHAR

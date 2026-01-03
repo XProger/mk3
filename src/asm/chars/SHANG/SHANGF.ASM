@@ -2,21 +2,15 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkstf.ani
-    ALIGN 4
-    include mkstf.img
-    ALIGN 4
-    include mkstf.pal
-    ALIGN 4
     include common\bloodxp.ani
-    ALIGN 4
-    include common\bloodxp.img
-    ALIGN 4
-    include common\bloodxp.pal
-    ALIGN 4
     include common\fatal.ani
-    ALIGN 4
-    include common\fatal.img
+PAL
+    include mkstf.pal
+    include common\bloodxp.pal
+IMG
+    include mkstf.img
+    include common\bloodxp.img
 
 END_CHAR

@@ -2,13 +2,11 @@
 
 BEGIN_CHAR
 
-	ALIGN 4
-	include mkrobo2s.ani
-	ALIGN 4
-	include mkrobo2s.img
-	ALIGN 4
-	include common\friend.ani
-	ALIGN 4
-	include common\friend.img
+ANI
+    include mkrobo2s.ani
+    include common\friend.ani
+PAL
+IMG
+    include mkrobo2s.img
 
 END_CHAR

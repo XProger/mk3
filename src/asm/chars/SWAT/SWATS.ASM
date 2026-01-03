@@ -2,14 +2,12 @@
 
 BEGIN_CHAR
 
+ANI
     include mkswats.ani
-    ALIGN 4
-    include mkswats.img
-    ALIGN 4
-    include mkswats.pal
-    ALIGN 4
     include common\friend.ani
-    ALIGN 4
-    include common\friend.img
+PAL
+    include mkswats.pal
+IMG
+    include mkswats.img
 
 END_CHAR

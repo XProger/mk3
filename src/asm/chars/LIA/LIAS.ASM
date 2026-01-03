@@ -9,6 +9,5 @@ PAL
     include mklias.pal
 IMG
     include mklias.img
-    include common\friend.img
 
 END_CHAR

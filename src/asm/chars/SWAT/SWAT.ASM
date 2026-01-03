@@ -2,13 +2,12 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkswat.ani
-    ALIGN 4
-    include mkswat.img
-    ALIGN 4
+PAL
     include mkswat.pal
-    ALIGN 4
+IMG
+    include mkswat.img
     include swb.img
 
 END_CHAR

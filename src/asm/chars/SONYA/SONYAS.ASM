@@ -2,13 +2,11 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mksonyas.ani
-    ALIGN 4
-    include mksonyas.img
-    ALIGN 4
     include common/friend.ani
-    ALIGN 4
-    include common/friend.img
+PAL
+IMG
+    include mksonyas.img
 
 END_CHAR

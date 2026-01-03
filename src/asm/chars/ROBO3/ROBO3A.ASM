@@ -2,15 +2,12 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkrobo3a.ani
-    ALIGN 4
-    include mkrobo3a.img
-    ALIGN 4
-    include mkrobo3a.pal
-    ALIGN 4
     include common\animal.ani
-    ALIGN 4
-    include common\animal.img
+PAL
+    include mkrobo3a.pal
+IMG
+    include mkrobo3a.img
 
 END_CHAR

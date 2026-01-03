@@ -20,6 +20,5 @@ IMG
     include common\bone.img
     include common\pork.img
     include common\bloodxp.img
-    include common\fatal.img
 
 END_CHAR

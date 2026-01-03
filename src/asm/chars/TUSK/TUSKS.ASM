@@ -2,15 +2,12 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mktusks.ani
-    ALIGN 4
-    include mktusks.img
-    ALIGN 4
-    include mktusks.pal
-    ALIGN 4
     include common\friend.ani
-    ALIGN 4
-    include common\friend.img
+PAL
+    include mktusks.pal
+IMG
+    include mktusks.img
 
 END_CHAR

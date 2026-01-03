@@ -2,13 +2,12 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkrobo2.ani
-    ALIGN 4
-    include mkrobo2.img
-    ALIGN 4
+PAL
     include mkrobo2.pal
-    ALIGN 4
+IMG
+    include mkrobo2.img
     include rbb.img
 
 END_CHAR

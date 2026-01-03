@@ -2,25 +2,17 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mksgf1.ani
-    ALIGN 4
-    include mksgf1.img
-    ALIGN 4
     include common\fatal.ani
-    ALIGN 4
-    include common\fatal.img
-    ALIGN 4
     include reach\orsz.ani
-    ALIGN 4
-    include reach\orsz.img
-    ALIGN 4
     include rip\oripsz.ani
-    ALIGN 4
-    include rip\oripsz.img
-    ALIGN 4
+PAL
     include rip\oripsz.pal
-    ALIGN 4
+IMG
+    include mksgf1.img
+    include reach\orsz.img
+    include rip\oripsz.img
     include rip\oripskel.img
 
 END_CHAR

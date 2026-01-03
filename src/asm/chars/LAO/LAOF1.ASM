@@ -2,21 +2,15 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mklaof1.ani
-    ALIGN 4
-    include mklaof1.img
-    ALIGN 4
-    include mklaof1.pal
-    ALIGN 4
     include common\fatal.ani
-    ALIGN 4
-    include common\fatal.img
-    ALIGN 4
     include cutup\ocutup.ani
-    ALIGN 4
-    include cutup\ocutup.img
-    ALIGN 4
+PAL
+    include mklaof1.pal
     include cutup\ocutup.pal
+IMG
+    include mklaof1.img
+    include cutup\ocutup.img
 
 END_CHAR

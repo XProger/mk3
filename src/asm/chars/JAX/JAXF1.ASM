@@ -2,19 +2,14 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkjaxf1.ani
-    ALIGN 4
-    include mkjaxf1.img
-    ALIGN 4
     include common\bloodxp.ani
-    ALIGN 4
-    include common\bloodxp.img
-    ALIGN 4
-    include common\bloodxp.pal
-    ALIGN 4
     include common\fatal.ani
-    ALIGN 4
-    include common\fatal.img
+PAL
+    include common\bloodxp.pal
+IMG
+    include mkjaxf1.img
+    include common\bloodxp.img
 
 END_CHAR

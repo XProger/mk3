@@ -2,21 +2,15 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkkanoa.ani
-    ALIGN 4
-    include mkkanoa.img
-    ALIGN 4
-    include mkkanoa.pal
-    ALIGN 4
     include common\bloodxp.ani
-    ALIGN 4
-    include common\bloodxp.img
-    ALIGN 4
-    include common\bloodxp.pal
-    ALIGN 4
     include common\animal.ani
-    ALIGN 4
-    include common\animal.img
+PAL
+    include mkkanoa.pal
+    include common\bloodxp.pal
+IMG
+    include mkkanoa.img
+    include common\bloodxp.img
 
 END_CHAR

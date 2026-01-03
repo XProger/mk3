@@ -2,15 +2,12 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkrobo3f.ani
-    ALIGN 4
-    include mkrobo3f.img
-    ALIGN 4
-    include mkrobo3f.pal
-    ALIGN 4
     include common\fatal.ani
-    ALIGN 4
-    include common\fatal.img
+PAL
+    include mkrobo3f.pal
+IMG
+    include mkrobo3f.img
 
 END_CHAR

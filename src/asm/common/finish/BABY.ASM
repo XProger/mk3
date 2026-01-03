@@ -2,11 +2,11 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include babyl.ani
-    ALIGN 4
-    include babyl.img
-    ALIGN 4
+PAL
     include babyl.pal
+IMG
+    include babyl.img
 
 END_CHAR

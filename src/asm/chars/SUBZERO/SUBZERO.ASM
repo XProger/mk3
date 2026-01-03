@@ -2,13 +2,12 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mksz.ani
-    ALIGN 4
-    include mksz.img
-    ALIGN 4
+PAL
     include mksz.pal
-    ALIGN 4
+IMG
+    include mksz.img
 	include szb.img
 
 END_CHAR

@@ -2,13 +2,11 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkjaxs.ani
-    ALIGN 4
-    include mkjaxs.img
-    ALIGN 4
     include common\friend.ani
-    ALIGN 4
-    include common\friend.img
+PAL
+IMG
+    include mkjaxs.img
 
 END_CHAR
