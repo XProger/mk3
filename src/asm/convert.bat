@@ -20,9 +20,9 @@ if /I '%INPUT%'=='2' goto :convert
 goto :select
 
 :convert
-set ML_EXE="C:\MASM615\ML.EXE"
+set ML_EXE="C:\msys64\mingw64\bin\uasm.exe"
 set OBJCOPY_EXE="C:\msys64\mingw64\bin\objcopy.exe"
-set DUMPBIN_EXE="C:\Program Files (x86)\Microsoft Visual Studio\VC98\Bin\DUMPBIN.EXE"
+set OBJDUMP_EXE="C:\msys64\mingw64\bin\objdump.exe"
 
 mkdir %BIN_PATH% 2>nul
 mkdir %BIN_PATH%\ATTRACT 2>nul
@@ -66,7 +66,7 @@ pushd .
 cd common
 
 for %%i in (*.asm) do (
-    call :bin ..\%BIN_PATH%\BKGDS\%%~ni.OVL %%~ni "/I..\"
+    call :bin ..\%BIN_PATH%\BKGDS\%%~ni.OVL %%~ni "-I../"
 )
 
 popd
@@ -77,7 +77,7 @@ pushd .
 cd common\finish
 
 for %%i in (*.asm) do (
-    call :bin ..\..\%BIN_PATH%\FXDATA\%%~ni.BIN %%~ni "/I..\..\"
+    call :bin ..\..\%BIN_PATH%\FXDATA\%%~ni.BIN %%~ni "-I..\..\"
 )
 
 popd
@@ -91,7 +91,7 @@ for /d /r %%a in (*) do (
     for %%i in (%%a\*.asm) do (
         pushd .
         cd %%~nxa
-        call :bin ..\..\%BIN_PATH%\%%~nxa\%%~ni.BIN %%~ni "/I..\..\ /I..\..\common\"
+        call :bin ..\..\%BIN_PATH%\%%~nxa\%%~ni.BIN %%~ni "-I..\..\ -I..\..\common\"
         popd
     )
 )
@@ -104,7 +104,7 @@ pushd .
 cd attract/vs
 
 for %%i in (vs*.asm) do (
-    call :bin ..\..\%BIN_PATH%\VS\%%~ni.BIN %%~ni "/I..\..\ /I..\..\common\"
+    call :bin ..\..\%BIN_PATH%\VS\%%~ni.BIN %%~ni "-I..\..\ -I..\..\common\"
 )
 
 popd
@@ -115,7 +115,7 @@ pushd .
 cd attract/bio
 
 for %%i in (*.asm) do (
-    call :bin ..\..\%BIN_PATH%\BIOS\%%~ni.BIN %%~ni "/I..\..\ /I..\..\common\"
+    call :bin ..\..\%BIN_PATH%\BIOS\%%~ni.BIN %%~ni "-I..\..\ -I..\..\common\"
 )
 
 popd
@@ -126,7 +126,7 @@ pushd .
 cd attract/end
 
 for %%i in (*.asm) do (
-    call :bin ..\..\%BIN_PATH%\ENDINGS\%%~ni.BIN %%~ni "/I..\..\ /I..\..\common\"
+    call :bin ..\..\%BIN_PATH%\ENDINGS\%%~ni.BIN %%~ni "-I..\..\ -I..\..\common\"
 )
 
 popd
@@ -169,7 +169,7 @@ exit /b 0
 exit /b 0
 
 :bin
-    %ML_EXE% %DEFINE% %~3 /c /coff /nologo /Fo"%~2.obj" %~2.asm
+    %ML_EXE% %DEFINE% %~3 -coff -nologo /Fo"%~2.obj" %~2.asm
     %OBJCOPY_EXE% -O binary %~2.obj %~1
     rm %~2.obj 2>nul
 exit /b 0
@@ -178,22 +178,22 @@ exit /b 0
     setlocal
     pushd .
     cd %~1
-    %ML_EXE% %DEFINE% /I..\..\ /I..\ /c /coff /nologo %~3.asm
+    %ML_EXE% %DEFINE% -I..\..\ -I..\ -coff -nologo %~3.asm
     popd
     %OBJCOPY_EXE% -O binary %~1\%~3.obj %BIN_PATH%\%~2\%~3.OVL
-    %DUMPBIN_EXE% /SYMBOLS /NOLOGO "%~1\%~3.obj" | findstr "External" > temp.txt
+    %OBJDUMP_EXE% -t "%~1\%~3.obj" | findstr /c:"(nx 0)" > temp.txt
 
     rm %~1\%~3.obj 2>nul
     rm temp_split.txt 2>nul
 
-    for /f "tokens=1-6 delims=| " %%a in (temp.txt) do (
-        echo %%b %%f >> temp_split.txt
+    for /f "tokens=9,10" %%g in (temp.txt) do (
+        echo %%g %%h >> temp_split.txt
     )
 
     sort temp_split.txt > temp.txt
 
-    for /f "tokens=1-2 delims=| " %%a in (temp.txt) do (
-        echo #define %%b        player_heap[0x%%a]
+    for /f "tokens=1-2" %%a in (temp.txt) do (
+        echo #define %%b        player_heap[%%a]
     )
 
     rm temp_split.txt 2>nul
