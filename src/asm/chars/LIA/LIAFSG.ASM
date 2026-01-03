@@ -2,21 +2,16 @@
 
 BEGIN_CHAR
 
-    ALIGN 4
+ANI
     include mkliaf.ani
-    ALIGN 4
-    include mkliaf.img
-    ALIGN 4
     include common\fatal.ani
-    ALIGN 4
-    include common\fatal.img
-    ALIGN 4
     include rip\oripsg.ani
-    ALIGN 4
-    include rip\oripsg.img
-    ALIGN 4
+PAL
     include rip\oripsg.pal
-    ALIGN 4
+IMG
+    include rip\oripsg.img
     include rip\oripskel.img
+    include mkliaf.img
+    include common\fatal.img
 
 END_CHAR

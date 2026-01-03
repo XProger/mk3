@@ -35,8 +35,8 @@ BEGIN_CHAR macro
     include mkchar.i
 
     _DATA SEGMENT PARA PUBLIC USE32 'DATA'
+_START:
 base_anims:
-
 endm
 
 END_CHAR macro
@@ -62,4 +62,19 @@ _END:
 	
     _DATA ENDS
     end
+endm
+
+ANI macro
+    ALIGN 4
+_ANI:
+endm
+
+PAL macro
+    ALIGN 4
+_PAL:
+endm
+
+IMG macro
+    ALIGN 4
+_IMG:
 endm

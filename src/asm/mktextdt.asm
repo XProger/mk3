@@ -14,6 +14,51 @@ SD EQU DD
 SW EQU DW
 SB EQU DB
 
+; names
+ft_kano             equ 0
+ft_sonya            equ 1
+ft_jax              equ 2
+ft_indian           equ 3
+ft_subzero          equ 4
+ft_swat             equ 5
+ft_lia              equ 6
+ft_robo1            equ 7
+ft_robo2            equ 8
+ft_lao              equ 9
+ft_tusk             equ 10
+ft_sg               equ 11        ; she goro
+ft_st               equ 12        ; shang tsu
+ft_lk               equ 13        ; liu kang
+ft_smoke            equ 14
+ft_motaro           equ 15
+ft_sk               equ 16
+ft_noob             equ 17
+
+; FONT INFO
+FONT15              equ 0         ; 15 pt italic
+FONT7               equ 1         ; 7 pt italic
+FONT7N              equ 2         ; 7 pt normal
+
+; TEXT ROUTINES
+STRCNRMOS           equ 0
+STRCNRMOS_SCR       equ 1
+STRLNRMOS_SCR       equ 2
+STRRNRMOS_SCR       equ 3
+STRCNRMO_SCR        equ 4
+STRLNRMO_SCR        equ 5
+STRRNRMO_SCR        equ 6
+
+; FLASH STUFF
+END_STUFF           equ 00000h
+RGB_BLACK           equ 08000h
+RGB_RED             equ 0001fh
+RGB_BLUE            equ 07c00h
+RGB_WHITE           equ 07fffh
+RGB_GREY            equ 00636h
+RGB_YELLOW          equ 003ffh
+RGB_GREEN           equ 00380h
+RGB_DARK_BLUE       equ 05000h
+
 	include mkchar.i
 	include mkbkgd.i
 
