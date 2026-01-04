@@ -346,6 +346,7 @@ __EXTERN__ uint32 *idcomp_ptr;							   // decomp buffer ptr to next free area
 __EXTERN__ uint32 *idcomp_base;
 
 __EXTERN__ uint8 player_heap[PLAYER_HEAP_SIZE]; // __attribute__ ((aligned(4)));
+__EXTERN__ uint8 common_heap[3 * 16 * 1024];
 
 __EXTERN__ uint8 *p1_heap;
 __EXTERN__ uint8 *p2_heap;

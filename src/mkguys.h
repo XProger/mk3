@@ -296,13 +296,8 @@ void stun_speed_6(void);
 void set_a10_to_him(void);
 void set_a10_to_slave(void);
 
-extern void *PUFF1[];
-extern void *explode_fx_anims[];
-
-extern void *a_puff[];
-extern void *a_dave_explode[];
-extern void *a_ground_explode[];
-extern void *a_small_explode[];
+//extern void *a_ground_explode[];
+//extern void *a_small_explode[];
 
 /* sonya stuff */
 void sonya_zap_pal(void);

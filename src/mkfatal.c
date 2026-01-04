@@ -281,9 +281,6 @@ void eat_this_shit(void)
 //*******************************************************************************
 // SMOKE FATALITY #2
 //*******************************************************************************
-extern OIMGTBL smstar;
-extern void *misc_anims[];
-//extern void *a_earth[];
 void smoke_blowup_earth(void)
 {
 	uint16 ta0;
@@ -337,7 +334,7 @@ void smoke_blowup_earth(void)
 	/* starz */
 	do
 	{
-		gso_dmawnz(obj,(ADDRESS)&smstar,misc_anims,0);
+		gso_dmawnz(obj,(ADDRESS)&smstar,&misc_anims,0);
 		alloc_cache(&smstar,&misc_anims,obj);
 		obj->oxpos.u.intpos=randu(SCX(400));
 		obj->oypos.u.intpos=randu(SCY(256));

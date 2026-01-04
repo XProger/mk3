@@ -1,6 +1,8 @@
     include overlay.i
 
 BEGIN_CHAR
+
+ANI
     SD 3
 
     SD CONTROLP - base_anims
@@ -12,7 +14,9 @@ BEGIN_CHAR
     SD LOADING - base_anims
     SW 640+128+128, 170, 256, 70
 
-_IMG:
+PAL
+
+IMG
     include CONTROLP.IMG
     include FONT.IMG
     include LOADING.IMG

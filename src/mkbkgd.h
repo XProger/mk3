@@ -403,6 +403,48 @@ extern void *dlists_end2[];
 
 #define GET_ITEM(heap, list, index) (void*)(((ADDRESS)&(heap) + ((sint32*)&(list))[index]))
 
+// common
+// - mkfight
+#define FINFITE1                (*(OIMGTBL*)&common_heap[0x00000000])
+#define fight_fx_anims          common_heap[0x00000000]
+#define FINHIM1                 (*(OIMGTBL*)&common_heap[0x00000010])
+#define FINHER1                 (*(OIMGTBL*)&common_heap[0x00000020])
+#define MERCY_13                (*(OIMGTBL*)&common_heap[0x00000030])
+#define misc_anims              common_heap[0x00000040] // TODO move to Smoke fatal data
+#define smstar                  common_heap[0x00000040] // TODO 
+// - mkblood
+#define a_face_blood            common_heap[0x00000050]
+#define blood_anims             common_heap[0x00000050]
+#define a_decap_spray           common_heap[0x00000070]
+#define a_skinny_blood          common_heap[0x000000a4]
+#define a_bigger                common_heap[0x000000d4]
+#define a_drip                  common_heap[0x000000f8]
+#define a_drip_splat            common_heap[0x0000010c] // TODO unused?
+#define drip_ani_table          common_heap[0x00000150]
+#define blood_list              common_heap[0x00000300]
+
+#define STAB1                   GET_ITEM(blood_list, blood_list, 0)
+#define BIGBLD1                 GET_ITEM(blood_list, blood_list, 1)
+
+// - mkexp
+#define explode_anims           common_heap[0x00000428]
+#define a_puff                  common_heap[0x00000430]
+#define a_dave_explode          common_heap[0x00000448]
+
+#define PUFF1                   GET_ITEM(explode_anims, a_puff, 0)
+
+// - mkbgname
+#define combo_heap              common_heap[0x00000574]
+#define name_anim_imgs          common_heap[0x000005d4]
+#define combo_perm_list         common_heap[0x0000061c]
+#define misc_perm_list          common_heap[0x0000062c]
+
+#define damage_s                GET_ITEM(combo_perm_list, combo_perm_list, 0)
+#define hit_s                   GET_ITEM(combo_perm_list, combo_perm_list, 1)
+#define DANGER                  GET_ITEM(combo_perm_list, combo_perm_list, 2)
+#define TOASTY                  GET_ITEM(misc_perm_list, misc_perm_list, 0)
+
+
 // mktitle
 #define title_module            player_heap[0x00000040]
 #define raidfly_module          player_heap[0x000000C8]

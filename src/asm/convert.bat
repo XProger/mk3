@@ -49,7 +49,9 @@ mkdir %BIN_PATH%\SWAT 2>nul
 mkdir %BIN_PATH%\TUSK 2>nul
 mkdir %BIN_PATH%\VS 2>nul
 
-call :common
+call :ovl common . TITLE
+call :ovl common . GAME
+
 call :fxdata
 call :chars
 call :vs

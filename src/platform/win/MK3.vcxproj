@@ -141,10 +141,6 @@
   </ItemGroup>
   <ItemGroup>
     <MASM Include="..\..\asm\context.asm" />
-    <MASM Include="..\..\asm\mkbloodt.asm" />
-    <MASM Include="..\..\asm\mkexplod.asm" />
-    <MASM Include="..\..\asm\mkfight.asm" />
-    <MASM Include="..\..\asm\mknames.asm" />
     <MASM Include="..\..\asm\mkpalrgb.asm" />
     <MASM Include="..\..\asm\mktextdt.asm" />
   </ItemGroup>

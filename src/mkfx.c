@@ -30,10 +30,7 @@
 #include "valloc.h"
 #include "mkfile.h"
 
-extern OIMGTBL FINHIM1;
-extern OIMGTBL FINHER1;
-extern OIMGTBL FINFITE1;
-extern void *fight_fx_anims[];
+
 
 extern uint16 MKFIGHT_P[];
 extern uint16 FITEYEL_P[];
@@ -44,24 +41,12 @@ extern uint16 SMDRIP_P[];
 extern uint16 SHEDRIP6_PAL[];
 extern uint16 ROBOSMDRIP6_PAL[];
 
-extern void *damage_s[];
-extern void *hit_s[];
-extern void *combo_heap[];
-extern void *TOASTY[];
-
 /* mercy stuff */
 extern void *MERCY_01[];
-extern OIMGTBL MERCY_13;
 extern void *a_mercy[];
 extern void *mercy_anims[];
 extern uint16 MERCY_P[];
 extern uint16 MERCYA_P[];
-
-/* blood */
-extern void *blood_anims[];
-
-/* danger */
-extern void *DANGER[];
 
 /* blood palettes for blood explode */
 uint16 *ochar_bloodxpd_palettes[]=
@@ -1099,7 +1084,6 @@ void pit_mulch_burst(void)
 
  Description:	skinny blood
 ******************************************************************************/
-extern void *a_skinny_blood[];
 void skinny_blood(void)
 {
 	OBJECT *obj;
@@ -1111,10 +1095,10 @@ void skinny_blood(void)
 	process_sleep(randu_minimum(0x8,0x10));
 
 	current_proc->a10=(ADDRESS)current_proc->pa8;		// obj to follow
-	current_proc->pa9=(ADDRESS*)a_skinny_blood;
+	current_proc->pa9=(ADDRESS*)&a_skinny_blood;
 
 	animframe=(void*)COMPUTE_ADDR(&blood_anims,GET_LONG(current_proc->pa9));
-	gso_dmawnz(obj,(ADDRESS)animframe,blood_anims,0);
+	gso_dmawnz(obj,(ADDRESS)animframe,&blood_anims,0);
 	alloc_cache((OIMGTBL *)animframe,&blood_anims,obj);
 	lineup_1pwm(obj,(OBJECT*)current_proc->a10);
 
@@ -1405,7 +1389,7 @@ void smoke_a_1(void)
 
 void puff_ani2(void)
 {
-	current_proc->pa9=(ADDRESS*)a_puff;
+	current_proc->pa9=(ADDRESS*)&a_puff;
 	framew(4);
 	delobjp(current_proc->pa8);
 	process_suicide();
@@ -1515,7 +1499,7 @@ void setup_combo_message(short pa4x,short pa4y,void *pa5,uint16 pa6,uint16 pa11)
 	current_proc->pa9=(ADDRESS*)a3_combo_number_obj(ta3,pa4x,pa4y,pa5);		// a10 = 1st digit
 
 	/* now do the "message" part */
-	gso_dmawnz_ns_coor(obj,(ADDRESS)pa5,combo_heap,0,pa4x,pa4y);
+	gso_dmawnz_ns_coor(obj,(ADDRESS)pa5,&combo_heap,0,pa4x,pa4y);
 	alloc_cache(pa5,&combo_heap,obj);
 	/* arcade mod, need to remap palette for message from white_p to score_p */
 	delpal(obj);
@@ -1584,7 +1568,7 @@ OBJECT *a3_combo_number_obj(uint16 pa3,short pa4x,short pa4y,void *pa5)
 	FNTTPAGE *fptr;
 	OBJECT *obj;
 
-	gso_dmawnz_ns_coor(obj,(ADDRESS)pa5,combo_heap,0,pa4x,pa4y);		// setup object & paleet
+	gso_dmawnz_ns_coor(obj,(ADDRESS)pa5,&combo_heap,0,pa4x,pa4y);		// setup object & paleet
 
 	/* setup small number object */
 	fptr=font7_num+pa3;
@@ -1854,7 +1838,7 @@ void forden_peek(uint16 pa11)
 
 	current_proc->pa9=(ADDRESS*)pa11;
 	current_proc->procid=PID_FORDEN;
-	gso_dmawnz_ns(obj,(ADDRESS)TOASTY,combo_heap,0);
+	gso_dmawnz_ns(obj,(ADDRESS)TOASTY,&combo_heap,0);
 	alloc_cache(TOASTY,&combo_heap,obj);
 	set_xy_coordinates(obj,SCX(0x158)+8,(0xa0)+12);
 	obj->ozval=100;
@@ -2202,7 +2186,7 @@ void robo_bomb_explode(void)
 
 #if 0		// sony mod for memory consideration
 	current_proc->pa9=a_ground_explode;
-	ptemp=gmo_proc(explode_fx_anims);
+	ptemp=gmo_proc(&explode_anims);
 #endif
 
 	get_char_ani(ANIM_TABLE2,ANIM_GROUND_EXP);
@@ -2303,10 +2287,10 @@ void get_explode_obj(void)
 
 	current_proc->procid=PID_EXPLODE;
 
-	current_proc->pa9=(ADDRESS*)a_dave_explode;
-	ptemp=gmo_proc(&explode_fx_anims);
+	current_proc->pa9=(ADDRESS*)&a_dave_explode;
+	ptemp=gmo_proc(&explode_anims);
 	obj=current_proc->pa8;
-	obj->oheap=&explode_fx_anims;
+	obj->oheap=&explode_anims;
 	obj->oplink=ptemp;
 
 	a8_back_minus_1(obj);
@@ -2358,7 +2342,7 @@ void jax_zap_puff(void)
 	/* puff ani */
 	insert_object(obj,&objlst);
 
-	current_proc->pa9=(ADDRESS*)a_puff;
+	current_proc->pa9=(ADDRESS*)&a_puff;
 	framew(4);
 
 	delobjp(obj);
@@ -2392,7 +2376,7 @@ void rocket_puff(void)
 	/* puff ani */
 	insert_object(obj,&objlst);
 
-	current_proc->pa9=(ADDRESS*)a_puff;
+	current_proc->pa9=(ADDRESS*)&a_puff;
 	framew(4);
 
 	delobjp(obj);
@@ -2421,8 +2405,8 @@ OBJECT *puff_init(uint16 zval)
 
 	current_proc->a10=(ADDRESS)current_proc->pa8;			// a10 = rocket to follow
 
-	gso_dmawnz(obj,(ADDRESS)PUFF1,&explode_fx_anims,0);
-	alloc_cache((OIMGTBL*)PUFF1,&explode_fx_anims,obj);
+	gso_dmawnz(obj,(ADDRESS)PUFF1,&explode_anims,0);
+	alloc_cache((OIMGTBL*)PUFF1,&explode_anims,obj);
 	obj->ozval=zval;
 
 
@@ -2587,10 +2571,10 @@ void lineup_explode(void)
 
 	current_proc->procid=PID_EXPLODE;
 
-	current_proc->pa9=(ADDRESS*)a_dave_explode;
-	ptemp=gmo_proc(&explode_fx_anims);
+	current_proc->pa9=(ADDRESS*)&a_dave_explode;
+	ptemp=gmo_proc(&explode_anims);
 	obj=current_proc->pa8;
-	obj->oheap=&explode_fx_anims;
+	obj->oheap=&explode_anims;
 
 	obj->oplink=ptemp;
 
@@ -2629,10 +2613,10 @@ void dave_explode(void)
 
 	current_proc->procid=PID_EXPLODE;
 
-	current_proc->pa9=(ADDRESS*)a_dave_explode;
-	ptemp=gmo_proc(&explode_fx_anims);
+	current_proc->pa9=(ADDRESS*)&a_dave_explode;
+	ptemp=gmo_proc(&explode_anims);
 	obj=current_proc->pa8;
-	obj->oheap=&explode_fx_anims;
+	obj->oheap=&explode_anims;
 
 	obj->oplink=ptemp;
 
@@ -3871,7 +3855,7 @@ void danger_danger(void)
 	if (gstate==GS_AMODE)
 		process_suicide();
 
-	gso_dmawnz_ns(obj,(ADDRESS)DANGER,combo_heap,0);
+	gso_dmawnz_ns(obj,(ADDRESS)DANGER,&combo_heap,0);
 	alloc_cache(DANGER,&combo_heap,obj);
 
 	if (current_proc->a11==1)

@@ -795,7 +795,8 @@ void load_perm_art(void)
     TPAGE_INFO *info;
     sint32 i, num_pages;
 
-    CallOnBigStack((void*)app_fread, "BKGDS\\COMMON.OVL", SYNC_LOAD, p2_heap);
+    CallOnBigStack((void*)app_fread, "GAME.OVL", SYNC_LOAD, common_heap);
+    CallOnBigStack((void*)app_fread, "TITLE.OVL", SYNC_LOAD, p2_heap);
 
     num_pages = GET_LONG(ptr)++;
     info = (TPAGE_INFO*)ptr;

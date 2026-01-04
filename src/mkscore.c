@@ -749,53 +749,9 @@ void refresh_score(void)
 
  Description:	load control page texture page and the p1 & p2 char names
 ******************************************************************************/
-extern ADDRESS *name_anim_imgs[];
-extern void *combo_heap[];
-extern void *damage_s[];
-extern void *hit_s[];
-extern void *DANGER[];
-extern void *TOASTY[];
-
-// TODO move to asm
-ADDRESS *combo_perm_list[]=
-{
-	(ADDRESS *)damage_s,
-	(ADDRESS *)hit_s,
-	(ADDRESS *)DANGER,
-	NULL
-};
-
-ADDRESS *misc_perm_list[]=
-{
-	(ADDRESS *)TOASTY,
-	NULL
-};
-
 void load_control_page(void)
 {
 	uint16 pchar;
-    ADDRESS *addr;
-
-    // TODO move combo_perm_list and misc_perm_list to asm with relative decl
-    static sint32 perm_init = 1;
-    if (perm_init)
-    {
-        perm_init = 0;
-
-        addr = (ADDRESS*)combo_perm_list;
-        while (*addr)
-        {
-            *addr -= (ADDRESS)combo_perm_list;
-            addr++;
-        }
-
-        addr = (ADDRESS*)misc_perm_list;
-        while (*addr)
-        {
-            *addr -= (ADDRESS)misc_perm_list;
-            addr++;
-        }
-    }
 
 	load_p1_name();
 	load_p2_name();
@@ -803,13 +759,13 @@ void load_control_page(void)
 	/* make combo text permanent */
 	pchar=bkgd_base_tpage;					// save bkgd tpage
 	bkgd_base_tpage=control_floor_tpage;		// fool routine to where bkgds are
-	alloc_vram_perm_bg_list((ADDRESS *)combo_perm_list,&combo_heap);
+	alloc_vram_perm_bg_list((ADDRESS *)&combo_perm_list,&combo_heap);
 	bkgd_base_tpage=pchar;					// restore bkgd tpage
 
 	/* make misc (toasty) text permanent */
 	pchar=bkgd_base_tpage;					// save bkgd tpage
 	bkgd_base_tpage=load_tpage;		// fool routine to where bkgds are
-	alloc_vram_perm_bg_list((ADDRESS *)misc_perm_list,&combo_heap);
+	alloc_vram_perm_bg_list((ADDRESS *)&misc_perm_list,&combo_heap);
 	bkgd_base_tpage=pchar;					// restore bkgd tpage
 
 	return;
@@ -826,7 +782,7 @@ void load_p1_name(void)
 		pchar=0;
 	setRECT(&img,CP_TEXT_X+P1_NAME_TXT_X/2,(CP_TEXT_Y+P1_NAME_TXT_Y),((name_wh[pchar][0]+3)&(~3))/2,name_wh[pchar][1]);
 
-	src=(ADDRESS*)uncompress_image((uint8 *)(name_anim_imgs[pchar]));
+	src=(ADDRESS*)uncompress_image((uint8 *)GET_ITEM(name_anim_imgs, name_anim_imgs, pchar));
 	LoadImagePSX(&img,(uint32*)src);
 }
 
@@ -841,6 +797,6 @@ void load_p2_name(void)
 		pchar=0;
 	setRECT(&img,CP_TEXT_X+P2_NAME_TXT_X/2,(CP_TEXT_Y+P2_NAME_TXT_Y),((name_wh[pchar][0]+3)&(~3))/2,name_wh[pchar][1]);
 
-	src=(ADDRESS*)uncompress_image((uint8 *)(name_anim_imgs[pchar]));
+	src=(ADDRESS*)uncompress_image((uint8 *)GET_ITEM(name_anim_imgs, name_anim_imgs, pchar));
 	LoadImagePSX(&img,(uint32*)src);
 }

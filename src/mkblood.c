@@ -26,19 +26,6 @@
 
 #include "mkzap.h"
 
-extern void *blood_anims[];
-extern void *a_face_blood[];
-extern void *a_decap_spray[];
-extern void *a_bigger[];
-extern void *a_drip[];
-extern void *a_drip_splat[];
-extern void *a_rotate_12[];
-extern void *a_rotate_standard[];
-extern void *a_rotate_9[];
-extern void *a_rotate_7[];
-extern void *STAB1[];
-extern void *BIGBLD1[];
-
 extern uint16 BLOOD_P[];
 extern uint16 OIL_P[];
 extern uint16 SHEEBL_P[];
@@ -313,7 +300,7 @@ void hatb1(void)
 
 	insert_object(current_proc->pa8,&objlst);
 
-	current_proc->pa9=(ADDRESS*)a_bigger;
+	current_proc->pa9=(ADDRESS*)&a_bigger;
 	framew(6);
 	blood_death(current_proc->pa8);
 }
@@ -332,7 +319,7 @@ void hatb_drip(void)
 	insert_object(current_proc->pa8,&objlst);
 
 	current_proc->a0=8;
-	current_proc->pa9=(ADDRESS*)a_drip;
+	current_proc->pa9=(ADDRESS*)&a_drip;
 	current_proc->a10=SCY(0x6000);
 	blood_fall_splat_12_die();
 }
@@ -403,7 +390,7 @@ void upcut_right(void)
 void upcb3(void)
 {
 	insert_object(current_proc->pa8,&objlst);
-	current_proc->pa9=(ADDRESS*)a_decap_spray;
+	current_proc->pa9=(ADDRESS*)&a_decap_spray;
 	framew(3);
 	blood_death(current_proc->pa8);
 }
@@ -475,7 +462,7 @@ void rhouse_right(void)
 void rhb3(void)
 {
 	insert_object(current_proc->pa8,&objlst);
-	current_proc->pa9=(ADDRESS*)a_decap_spray;
+	current_proc->pa9=(ADDRESS*)&a_decap_spray;
 	framew(3);
 	blood_death(current_proc->pa8);
 }
@@ -578,7 +565,7 @@ void face_blood(void)
 
 	set_proj_vel((OBJECT*)current_proc->pa8,-(SCX(0x30000)+randu(SCX(0x20000))),0xFFFF);
 
-	current_proc->pa9=(ADDRESS*)a_bigger;
+	current_proc->pa9=(ADDRESS*)&a_bigger;
 	framew(6);
 	blood_death(current_proc->pa8);
 }
@@ -647,7 +634,7 @@ void face_punch_blood(void)
 	set_proj_vel(current_proc->pa8,SCX(0x10000),0xFFFF);
 	insert_object(current_proc->pa8,&objlst);
 
-	current_proc->pa9=(ADDRESS*)a_face_blood;
+	current_proc->pa9=(ADDRESS*)&a_face_blood;
 	framew(3);
 	blood_death(current_proc->pa8);
 }
@@ -708,14 +695,6 @@ void spawnd3(void)
 
  Description:	Drip some blood
 ******************************************************************************/
-void *drip_ani_table[]=
-{
-	a_rotate_12,
-	a_rotate_standard,
-	a_rotate_9,
-	a_rotate_7
-};
-
 void tobias_drip_neg(void)
 {
 	tdrip_getobj();
@@ -735,7 +714,7 @@ void tdrip2(void)
 	insert_object(current_proc->pa8,&objlst);
 
 	current_proc->a0=(current_proc->pdata.p_store6>>16) & 0xffff;
-	current_proc->pa9=drip_ani_table[current_proc->pdata.p_store6 & 0xffff];
+	current_proc->pa9=GET_ITEM(drip_ani_table, drip_ani_table, current_proc->pdata.p_store6 & 0xffff);
 	current_proc->a10=SCY(0x4000);
 	drip_fall_2();
 }
@@ -836,7 +815,7 @@ void gbld3(void *pa5)
 
 	ta3=current_proc->pa8;				// save player object we are following
 
-	gso_dmawnz(obj,(ADDRESS)pa5,blood_anims,0);
+	gso_dmawnz(obj,(ADDRESS)pa5,&blood_anims,0);
 	alloc_cache(pa5,&blood_anims,obj);
 
 	if (ta3->ochar<=FT_SK)
@@ -872,7 +851,7 @@ void gbld3(void *pa5)
 void drip_fall(void)
 {
 	current_proc->a0=6;
-	current_proc->pa9=(ADDRESS*)a_drip;
+	current_proc->pa9=(ADDRESS*)&a_drip;
 	current_proc->a10=SCY(0x6000);
 
 	stack_jump(drip_fall_2);
@@ -883,7 +862,7 @@ void drip_fall_2(void)
 	blood_fall();
 	(current_proc->pa8)->ozval=BACK_Z-1;
 
-	current_proc->pa9=(ADDRESS*)a_drip;
+	current_proc->pa9=(ADDRESS*)&a_drip;
 	find_part2();
 	framew(6);
 
@@ -935,7 +914,7 @@ void a11_blood_lineup(short ta0,short ta1)
 void blood_fall_splat_12_die(void)
 {
 	blood_fall();
-	current_proc->pa9=(ADDRESS*)a_drip;
+	current_proc->pa9=(ADDRESS*)&a_drip;
 	find_part2();
 
 	rsnd_splish();
