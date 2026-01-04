@@ -308,9 +308,6 @@ void ochar_bank_bit(OBJECT *pa8);
 
 // TODO cleanup
 
-/* shadow pal */
-extern uint16 SHADOW_P[];
-
 /* lia pal */
 extern uint16 LPRP_P[];
 extern uint16 LBLU_P[];
@@ -356,7 +353,6 @@ extern uint16 SHFROZN_P[];
 extern uint16 TRFROZN_P[];
 extern uint16 TSFROZN_P[];
 extern uint16 LUFROZN_P[];
-extern uint16 white_froze_p[];
 extern uint16 sk_shadow_p[];
 
 /* swat pal */
@@ -394,9 +390,6 @@ extern uint16 MOTARO_P[];
 
 /* shao kahn palette */
 extern uint16 BGPAL1_P[];
-
-/* noob saibot palette */
-extern uint16 noob_p[];
 
 /* smoke palette */
 extern uint16 R3PAL1_P[];

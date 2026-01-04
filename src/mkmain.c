@@ -47,13 +47,6 @@
 #include "mkbuyin.h"
 
 /* local extern info */
-extern FNTSETUP pf_15point_soff[];
-extern FNTSETUP pf_entered[];
-extern FNTSETUP pf_round_num[];
-extern void *fl_entered[];
-extern void *fl_finish[];
-extern uint16 LOADING_P[];
-
 void force_char(void)
 {
 // Not used or working bogus
@@ -2782,8 +2775,6 @@ void stuff_round_123(uint16 pa0)
 
 /******************************************************************************
 ******************************************************************************/
-extern char txt_space_game_intro[];
-
 void hidden_game(void);
 
 

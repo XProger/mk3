@@ -45,9 +45,6 @@ extern HSCORE factory_initials[];
 
  Description:	high score to data inital entry
 ******************************************************************************/
-extern char txt_p1_enter[];
-extern char txt_p2_enter[];
-extern char txt_enter_your[];
 void enter_initials(void)
 {
 	short ta2x,ta2y;
@@ -488,8 +485,6 @@ void high_score_background(void)
 }
 
 char txt_rank_title[]="LONGEST WINNING STREAKS";
-extern FNTSETUP pf_dave_smalll_soff[];
-extern FNTSETUP pf_dave_smallr_soff[];
 void high_score_text(void)
 {
 	short i;
@@ -505,7 +500,7 @@ void high_score_text(void)
 
 char txt_rank_num[]="%d.";
 char txt_rank1[]="%s";
-extern char txt_rank_wiar[];
+
 void print_line(uint16 i)
 {
 	/* print rank num */

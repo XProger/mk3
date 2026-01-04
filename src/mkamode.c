@@ -35,7 +35,6 @@ void sony_graphics_setup(void);
 void enter_initials(void);
 void legal_page(void);
 
-extern FNTSETUP pf_15point[];
 extern uint16 f_load;
 /******************************************************************************
  Function: void amode(void)
@@ -223,20 +222,11 @@ void amode_story(uint16 pa0)
 
  Description:	words of wisdom
 ******************************************************************************/
-extern char txt_quote1[];
-extern char txt_quote3[];
-extern char txt_quote4[];
-char *quote_table[]=
-{
-	txt_quote1,
-	txt_quote3,
-	txt_quote4
-};
 void quote(void)
 {
 	sony_graphics_setup();
 	amode_init_no_score();
-	pds_centered(quote_table[randu(3) - 1],SCX(0xc8),SCY(0x70));
+	pds_centered(GET_ITEM(quote_table, quote_table, randu(3) - 1),SCX(0xc8),SCY(0x70));
 	fadein_jsrp(0x40*4);
 }
 

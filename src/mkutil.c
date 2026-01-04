@@ -262,7 +262,7 @@ void boonpal_stuff(void)
 	fl_ptr=(void*)current_proc->a11;
 
 	/* nrgbs0 */
-	pal=(uint16*)(GET_LONG(fl_ptr)++);           // get palette addr
+	pal=(uint16*)(((ADDRESS)GET_LONG(fl_ptr)++) + current_proc->a11);           // get palette addr
 	sleep=GET_WORD(fl_ptr)++;                       // get sleep time
 
 	if ((palid=findpal(pal))==UNKNOWN_PAL)
@@ -1053,7 +1053,6 @@ void delete_slave(void)
 
  Description:   Calls murder_myoinit and then set the second palette to the vogel score palette
 ******************************************************************************/
-extern uint16 LOADING_P[];
 extern uint16 loading_pal;
 void murder_myoinit_score(void)
 {

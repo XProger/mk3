@@ -4,13 +4,14 @@ BEGIN_CHAR
 
 ANI
     include mkfight.ani
-    include mkbloodt.ani
+    include mkblood.ani
     include mkexp.ani
     include mkbgname.ani
+    include mktext.ani
 
 PAL
     include mkfight.pal
-    include mkbloodt.pal
+    include mkblood.pal
     include mkexp.pal
     include mkbgname.pal
 

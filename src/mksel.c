@@ -31,15 +31,6 @@
 #include "valloc.h"
 #include "mksel.h"
 
-/* local stuff */
-extern FNTSETUP pf_auto_msg_1[];
-extern FNTSETUP pf_auto_msg_2[];
-extern FNTSETUP pf_iar_num[];
-extern FNTSETUP pf_new_champ[];
-extern void *fl_cursor1[];
-extern void *fl_cursor2[];
-extern void *fl_auto[];
-
 /******************************************************************************
  Function: void join_in_during_psel(uint16 *pstate)
 
@@ -1644,9 +1635,6 @@ void badge_spinner(void)
 	wait_forever();
 }
 
-/******************************************************************************
-******************************************************************************/
-extern FNTSETUP pf_bk_setup[];
 /******************************************************************************
  Function: void select_background(void)
 

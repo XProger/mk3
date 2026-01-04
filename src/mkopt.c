@@ -29,13 +29,6 @@
 #include "mksound.h"
 #include "mkfile.h"
 
-extern FNTSETUP pf_dave_smallc[];
-extern FNTSETUP pf_15point[];
-
-extern uint16 YELLOW_p[];
-extern uint16 WHITE_p[];
-extern uint16 BLUE_p[];
-
 OPTPAGE option_text_list[]=
 {
 	{0,0,90,13},					// 0 - violence level

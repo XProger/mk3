@@ -74,7 +74,6 @@ extern void *godsend_txt[];
 
  Description:	the end!
 ******************************************************************************/
-extern char txt_gods[];
 void show_page_o_the_godz(void)
 {
 	murder_myoinit_score();
@@ -257,7 +256,7 @@ void KLUGE_fadein_jsrp(uint16 pa10)
 char txt_wrong[]="- INCORRECT CODE -";
 char txt_from_this[]="FROM THIS POINT ON....";
 char txt_smoke_is_act[]="SMOKE IS AT YOUR CONTROL";
-extern char txt_smoke1[];
+
 #if FINAL_BRIEF==0
 uint16 the_code[]={1,1,1,1,1,1,0xffff};
 #else
@@ -1032,7 +1031,6 @@ void sk_ray_setup(void)
 	wait_forever();
 }
 //***********************************************************************
-extern char *end_winner_text[];
 void victory_message(void)
 {
 	current_proc->a0=(ADDRESS)get_winner_text();
@@ -1056,12 +1054,11 @@ void victory_message(void)
 void msg_rise(void)
 {
 	current_proc->pdata.p_store1=current_proc->a1;
-	current_proc->a0=(ADDRESS)end_winner_text[current_proc->a0];
+	current_proc->a0=(ADDRESS)GET_ITEM(end_winner_text, end_winner_text, current_proc->a0);
 	winner_msg_rise();
 	return;
 }
 
-extern FNTSETUP pf_rise[];
 void winner_msg_rise(void)
 {
 	OBJECT *ta0,*ta5,*ta1,*ta2;
@@ -1130,7 +1127,7 @@ void set_objlst2_vel(sint32 pa1)
  Description:	introduce the cast!
 ******************************************************************************/
 char txt_mk3_cast[]="MK3 CAST OF CHARACTERS";
-extern void *cast_table[];
+
 void mk3_cast_o_characters(void)
 {
 	void *ta11;
@@ -1158,7 +1155,7 @@ void mk3_cast_o_characters(void)
 		/* coc3, print text of character names */
 		while (GET_LONG(ta11)!=0)
 		{
-			current_proc->pa8=(OBJECT*)(GET_LONG(ta11)++);		// get txt
+			current_proc->pa8=(OBJECT*)(((ADDRESS)GET_LONG(ta11)++) + (ADDRESS)cast_table);		// get txt
 			current_proc->a0=GET_WORD(ta11)++;			// get x pos
 			current_proc->a1=GET_WORD(ta11)++;			// get y pos
 			pds_centered((char*)current_proc->pa8,(sint16)current_proc->a0,(sint16)current_proc->a1);
@@ -1341,15 +1338,6 @@ void run_away(void)
 
  Description:	thank all!
 ******************************************************************************/
-extern char txt_execs[];
-//extern char txt_dcs[];
-extern char txt_ssr[];
-extern char txt_voices[];
-extern char txt_testers[];
-extern char txt_thanx_alot[];
-extern char txt_mk3_design[];
-extern char txt_scea[];
-
 THANKX mk3_thanx[]=
 {
 #if PAL_VERSION
@@ -1490,20 +1478,6 @@ void text_deleter(void)
 
  Description:	show the guys
 ******************************************************************************/
-extern char txt_david[];
-extern char txt_greg[];
-extern char txt_markm[];
-extern char txt_markg[];
-extern char txt_rob[];
-extern char txt_scott[];
-extern char txt_ed[];
-extern char txt_johnt[];
-extern char txt_steve[];
-extern char txt_dan[];
-extern char txt_tonyg[];
-extern char txt_dave[];
-extern char txt_johnv[];
-
 char txt_mk3_dteam[]="MK3 SONY DEVELOPMENT TEAM";
 char txt_mk_design[]="MORTAL KOMBAT 3 DESIGN TEAM";
 uint16 team_fade_in[]={0,0,8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128,0xffff};

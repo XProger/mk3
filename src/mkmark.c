@@ -98,7 +98,6 @@ uint16 missile_count;
 
  Description:	smoke page
 ******************************************************************************/
-extern char txt_space_game_intro[];
 void hidden_game(void)
 {
 	uint16 ta10,ta11;

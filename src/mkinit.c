@@ -40,8 +40,7 @@ sint32 is_quit;
 
 extern uint16 f_white;
 uint16 loading_pal;
-extern uint16 LOADING_P[];
-extern FNTSETUP pf_15point_soff[];
+
 typedef struct
 {
 	uint16 pid;									/* process id */

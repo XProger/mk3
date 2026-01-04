@@ -142,7 +142,6 @@
   <ItemGroup>
     <MASM Include="..\..\asm\context.asm" />
     <MASM Include="..\..\asm\mkpalrgb.asm" />
-    <MASM Include="..\..\asm\mktextdt.asm" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>

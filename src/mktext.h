@@ -141,7 +141,7 @@ extern void *mk15_font_TXT[];
  */
 
 /* setup the fnt draw state */
-#define lm_setup(_info) memcpy(&fnt_state,(_info),sizeof(FNTSETUP))
+#define lm_setup(_info) memcpy(&fnt_state,(_info),sizeof(FNTSETUP)); fnt_state.fnt_pal = (uint16*)((ADDRESS)fnt_state.fnt_pal + (ADDRESS)_info)
 
 #define lm_setup_pal(_inf,_pal) \
 	memcpy(&fnt_state,(_inf),sizeof(FNTSETUP)); \

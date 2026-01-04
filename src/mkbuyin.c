@@ -28,24 +28,6 @@
 
 #include "mkfx.h"
 
-/* local extern info */
-extern FNTSETUP pf_player1[];
-extern FNTSETUP pf_player2[];
-extern FNTSETUP pf_pmessage[];
-extern FNTSETUP pf_credit_info1[];
-extern FNTSETUP pf_credit_info2[];
-extern void *fl_num[];
-extern char txt_start_to_continue[];
-extern char txt_press_join[];
-extern char txt_insert_start[];
-extern char txt_1_coin[];
-extern char txt_2_coins[];
-extern char txt_x_coins[];
-extern char txt_press_start[];
-extern char txt_insert_coin[];
-extern char txt_prepare[];
-
-extern uint16 WHITE_p[];
 /******************************************************************************
  Function: void do_buyin(void)
 

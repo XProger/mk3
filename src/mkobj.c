@@ -89,7 +89,6 @@ int loop;
 	object_ram[NUM_OBJECTS-1].olink=NULL;
 }
 
-extern uint16 WHITE_p[];
 /******************************************************************************
  Function: void object_initialize(void)
 

@@ -79,25 +79,9 @@ void unget_pal(uint16);
 void blow_pal(uint16*);
 void transfer_palettes(void);
 
-/* perm pals located in imgpal.s, if add update mkchar.inc */
-extern uint16 bpal_black_P[];
-//extern uint16 bpal_red_P[];
-//extern void *bpal_blue_P[];
-extern uint16 bpal_white_P[];
-//extern uint16 *bpal_grey_P[];
-//extern uint16 *bpal_yellow_P[];
-//extern uint16 *bpal_green_P[];
-//extern uint16 *bpal_dark_blue_P[];
-extern uint16 bpal_flash1_P[];
-extern uint16 bpal_flash2_P[];
-extern uint16 bpal_flash3_P[];
-//extern uint16 *boonpal[];
-extern uint16 SCORE_P[];
 extern uint16 BLOOD_P[];
 extern uint16 OIL_P[];
 extern uint16 SHEEBL_P[];
-extern uint16 WHITE_p[];
-extern uint16 YELLOW_p[];
 
 /*
  *	MACROS

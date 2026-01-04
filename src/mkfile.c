@@ -578,7 +578,6 @@ int level_overlay_load(uint16 level)
     return(0);
 }
 
-extern uint16 LOADING_P[];
 void file_load_message(uint16 load_num)
 {
 	if (system_marker==SYSTEM_INIT_MARKER)

@@ -27,9 +27,6 @@
 #include "mkbonus.h"
 #include "mkbuyin.h"
 
-/* Local Externs */
-extern void *fl_r1[];
-
 #define REGEN_POWER	2			// # of power ticks to give back during regeneration
 #define REGEN_SLEEP 30
 

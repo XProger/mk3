@@ -187,9 +187,13 @@ exit /b 0
 
     rm %~1\%~3.obj 2>nul
     rm temp_split.txt 2>nul
+	
+	setlocal enabledelayedexpansion
 
-    for /f "tokens=9,10" %%g in (temp.txt) do (
-        echo %%g %%h >> temp_split.txt
+    for /f "tokens=* eol=" %%a in (temp.txt) do (
+        set "line=%%a"
+        set "str=!line:*(nx 0)=!"
+        echo !str! >> temp_split.txt
     )
 
     sort temp_split.txt > temp.txt

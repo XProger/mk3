@@ -22,16 +22,6 @@
 #include "mkfile.h"
 #include "mktext.h"
 
-/* local extern info */
-extern FNTSETUP pf_15point[];
-extern FNTSETUP pf_15point_soff[];
-extern FNTSETUP pf_7point[];
-extern FNTSETUP pf_7point_soff[];
-extern FNTSETUP pf_dave_smallc_soff[];
-extern FNTSETUP pf_dave_smallc[];
-extern FNTSETUP pf_dave_smallr[];
-extern FNTSETUP pf_dave_smalll[];
-extern uint16 YELLOW_p[];
 /* 7 Point Italics */
 FNTTPAGE font7_panel_info[]=
 {
