@@ -118,6 +118,7 @@ uint16 *all_palettes[]={NULL};
 
 uint16 *death_fade_excludes[] =
 {
+/* TODO remove palette fade
 	bpal_flash1_P,
 	bpal_flash2_P,
 	KANORED_P,    	// 0 - kano
@@ -157,6 +158,7 @@ uint16 *death_fade_excludes[] =
 	OIL_P,
 	SHEEBL_P,
 	WHITE_p,
+*/
 	NULL
 };
 

@@ -618,7 +618,7 @@ void prop_do_tele_explode(void)
 
 		gso_dmawnz_np(obj,GET_LONG(current_proc->pa9),obj->oheap,0);
 		obj->ochar=((OBJECT*)current_proc->a10)->ochar;
-		get_player_palette(character_palettes_1);
+		get_player_palette(PAL_NORM, 0);
 		obj->oid=OID_ROBO_LIMB;
 		a8_front_plus_1(obj);
 
@@ -662,7 +662,7 @@ void cyrax_implode(void)
 
 		gso_dmawnz_np(obj,GET_LONG(current_proc->pa9),obj->oheap,0);
 		obj->ochar=((OBJECT*)current_proc->a10)->ochar;
-		get_player_palette(character_palettes_1);
+		get_player_palette(PAL_NORM, 0);
 		obj->oid=OID_ROBO_LIMB;
 		a8_front_plus_1(obj);
 

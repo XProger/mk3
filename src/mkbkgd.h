@@ -652,6 +652,7 @@ extern void *dlists_end2[];
 
 // mkselvic
 #define character_sel_anitabs   ((sint32*)ovl_start)
+#define character_sel_pals      (character_sel_anitabs + FT_MOTARO)
 
 // mkbuydt
 #define buyin_module            player_heap[0x00000000]

@@ -16,8 +16,25 @@ _character_sel_anitabs:
     SD _st_panitab1     - _character_sel_anitabs
     SD _lk_panitab1     - _character_sel_anitabs
     SD _robo1_panitab1  - _character_sel_anitabs
-    SD _robo1_panitab1  - _character_sel_anitabs
-	
+
+    PUBLIC _character_sel_pals
+_character_sel_pals:
+    SD _KANORED_P       - _character_sel_pals
+    SD _SBGREEN_P       - _character_sel_pals
+    SD _JAXPRP_P        - _character_sel_pals
+    SD _INBLU_P         - _character_sel_pals
+    SD _SZBLU_P         - _character_sel_pals
+    SD _OLTBLU_P        - _character_sel_pals
+    SD _LPRP_P          - _character_sel_pals
+    SD _R1PAL1_P        - _character_sel_pals
+    SD _R2PAL1_P        - _character_sel_pals
+    SD _KUNG_P          - _character_sel_pals
+    SD _TSKTAN_P        - _character_sel_pals
+    SD _FGRED_P         - _character_sel_pals
+    SD _TSYEL_P         - _character_sel_pals
+    SD _LKRED_P         - _character_sel_pals
+    SD _R3PAL1_P        - _character_sel_pals
+
     include MKSONYAP.ANI
     include MKKANOP.ANI
     include MKJAXP.ANI

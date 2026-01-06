@@ -2851,9 +2851,9 @@ void trail_proc(void)
 
 		/* trail6 */
 		if (oa11->ochar==FT_SK)
-			swpal(sk_shadow_p,current_proc->pa8);
+			get_player_palette(PAL_FROZ, 1); // sk_shadow_p
 		else 
-			swpal(ind_shadow_p,current_proc->pa8);
+			get_player_palette(PAL_BUZZ + 1, 1); // ind_shadow_p
 
 		current_proc->pdata.p_store1++;
 		(current_proc->pa8)->ozval=current_proc->pdata.p_store1;

@@ -1024,42 +1024,6 @@ void next_head_ani(void)
 	return;
 }
 
-
-extern uint16	KNSCAR_P[];
-extern uint16	SBSCAR_P[];
-extern uint16	JXSCAR_P[];
-extern uint16	INSCAR_P[];
-extern uint16	SZSCAR_P[];
-extern uint16	OBSCAR_P[];
-extern uint16	LIASCAR_P[];
-extern uint16	SMSCAR_P[];
-extern uint16	CYSCAR_P[];
-extern uint16	KLSCAR_P[];
-extern uint16	TRSCAR1_P[];
-extern uint16	SHSCAR_P[];
-extern uint16	TSSCAR_P[];
-extern uint16	TSSCAR_P[];
-extern uint16	SMSCAR_P[];
-
-uint16 *ochar_scared_pals[]=
-{
-	KNSCAR_P,
-	SBSCAR_P,
-	JXSCAR_P,
-	INSCAR_P,
-	SZSCAR_P,
-	OBSCAR_P,
-	LIASCAR_P,
-	SMSCAR_P,
-	CYSCAR_P,
-	KLSCAR_P,
-	TRSCAR1_P,
-	SHSCAR_P,
-	TSSCAR_P,
-	TSSCAR_P,
-	SMSCAR_P
-};
-
 void my_ghost(void)
 {
 	current_proc->a10=(ADDRESS)current_proc->pa8;
@@ -1070,7 +1034,7 @@ void my_ghost(void)
 	match_ani_points((OBJECT *)current_proc->a10,current_proc->pa8);
 	(current_proc->pa8)->ochar=((OBJECT*)current_proc->a10)->ochar;
 
-	swpal(ochar_scared_pals[(current_proc->pa8)->ochar],current_proc->pa8);
+	get_player_palette(PAL_SCAR, 1);
 	insert_object(current_proc->pa8,&objlst);
 
 	pose_a9(0,ANIM_SCARED);
@@ -2029,20 +1993,20 @@ void cutup_correct_pal(void)
 				return;
 			if (obj->oid==PID_P1)
 				return;
-				swpal(JX2CUT_P,current_proc->pa8);
+			get_player_palette(PAL_CUTS, 1);
 			break;
 		case FT_SMOKE:
-				swpal(SMCUT_P,current_proc->pa8);
+			get_player_palette(PAL_CUTS, 1);
 			break;
 		case FT_LAO:
 			if ((current_proc->pdata.p_otherguy)->ochar!=FT_LAO)
 				return;
 			if (obj->oid==PID_P1)
 				return;
-				swpal(KL2CUT_P,current_proc->pa8);
+			get_player_palette(PAL_CUTS, 1);
 			break;
 		case FT_ROBO2:
-				swpal(CYCUT_P,current_proc->pa8);
+			get_player_palette(PAL_CUTS, 1);
 			break;
 	}
 
@@ -3549,7 +3513,6 @@ void a10_frame_a9(void)
 }
 
 //extern void *a_kano_shocked[];
-extern uint16 BUZZER[];
 void shocker_shaker(uint16 pa11)
 {
 	void *ta10;
@@ -3561,7 +3524,7 @@ void shocker_shaker(uint16 pa11)
 	(current_proc->pa8)->oheap=(current_proc->pdata.p_otherguy)->oheap;			// heap fixup
 	get_char_ani(ANIM_TABLE2,ANIM_SHOCKER);
 	current_proc->pa9 += ((current_proc->pa8)->ochar)*5;
-	player_swpal(current_proc,BUZZER,current_proc->pa8);
+	get_player_palette(PAL_BUZZ, 1);
 	ta10=current_proc->pa9;
 
 	/* shsh3 */

@@ -1170,7 +1170,7 @@ void mk3_cast_o_characters(void)
 			process_sleep(1);
 		obj1=current_proc->pa8=make_player_obj(p1_char,SHADOW_MODE,PLAYER1_TYPE,p1_heap,0);
 		(current_proc->pa8)->ochar=p1_char;
-		get_player_palette(character_palettes_1);
+		get_player_palette(PAL_NORM, 0);
 		ta11_p1=GET_WORD(ta11)++;
 
 		if (GET_WORD(ta11)==0xffff)
@@ -1184,7 +1184,7 @@ void mk3_cast_o_characters(void)
 			while ( psxcd_async_on() )
 				process_sleep(1);
 			obj2=current_proc->pa8=make_player_obj(p2_char,SHADOW_MODE,PLAYER2_TYPE,p2_heap,0);
-			get_player_palette(character_palettes_1);
+			get_player_palette(PAL_NORM, 0);
 			(current_proc->pa8)->ochar=p2_char;
 			ta11_p2=GET_WORD(ta11)++;
 		}

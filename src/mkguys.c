@@ -31,87 +31,45 @@
 /* player select animation tables */
 sint16 shadow_adjustments[] =
 {
-	(sint16)0xfff6,				// 0 - kano
-	(sint16)-9,					// 1 - sonya
-	(sint16)0xfff7,				// 2 - jax
-	(sint16)0xfff9,	 			// 3 - indian
-	(sint16)0xfff9,				// 4 - turk (subzero)
-	(sint16)-9,					// 5 - swat dude
-	(sint16)0xfff9,				// 6 - lia
-	(sint16)0xfff8,				// 7 - robot ninja
-	(sint16)0xfff8,				// 8 - robot ninja
-	(sint16)0xfff9,				// 9 - kung lao
-	(sint16)0xfffa,					// 10 - tusk
-	(sint16)0xfff6,					// 11 - she goro
-	(sint16)0xfff9,					// 12 - shang tsung
-	(sint16)0xfff9,				// 13 - liu kang
-	(sint16)0xfff8,					// 14 - smoke
-	(sint16)-6,					// 15 - motaro
-	(sint16)-6,					// 16 - shao kahn
-	(sint16)-6					// 17 - noob saibot
+    (sint16)0xfff6,     //  0 - kano
+    (sint16)-9,         //  1 - sonya
+    (sint16)0xfff7,     //  2 - jax
+    (sint16)0xfff9,     //  3 - indian
+    (sint16)0xfff9,     //  4 - turk (subzero)
+    (sint16)-9,         //  5 - swat dude
+    (sint16)0xfff9,     //  6 - lia
+    (sint16)0xfff8,     //  7 - robot ninja
+    (sint16)0xfff8,     //  8 - robot ninja
+    (sint16)0xfff9,     //  9 - kung lao
+    (sint16)0xfffa,     // 10 - tusk
+    (sint16)0xfff6,     // 11 - she goro
+    (sint16)0xfff9,     // 12 - shang tsung
+    (sint16)0xfff9,     // 13 - liu kang
+    (sint16)0xfff8,     // 14 - smoke
+    (sint16)-6,         // 15 - motaro
+    (sint16)-6,         // 16 - shao kahn
+    (sint16)-6          // 17 - noob saibot
 };
 
 sint16 ochar_ground_offsets[] = {
-	SCY(0x90)-2,			// kano
-	SCY(0x8f),				// sonya
-	SCY(0x9e)-2,			// jax
-	SCY(0x90)-3,			// indian
-	SCY(0x8e)-2,			// turk (subzero)
-	SCY(0x93)-2,			// swat
-	SCY(0x90)-3,			// lia
-	SCY(0x93),				// robo
-	SCY(0x93),				// robo
-	SCY(0x8c)-4,			// kung lao
- 	SCY(0x94)-1,			// tusk
-	SCY(0x9e)-2,			// she goro
-	SCY(0x88)-3,			// shang tsung
-	SCY(0x8b)-2,			// kang
-	SCY(0x93),				// smoke
-	SCY(0xaa),				// motaro
-	SCY(0xad),				// kahn
-	SCY(0x90)-2			// noob
-};
-
-void *character_palettes_1[] = {
-	KANORED_P,    	// 0 - kano
-	SBGREEN_P,    	// 1 - sonya
-	JAXPRP_P,     	// 2 - jax
-	INBLU_P,     	// 3 - indian
-	SZBLU_P,	     	// 4 - turk (subzero)
-	OLTBLU_P,	     	// 5 - swat
-	LPRP_P,	     	// 6 - lia
-	R1PAL1_P,	    	// 7 - robo1
-	R2PAL1_P,		// 8 - robo2
-	KUNG_P,			// 9 - kung lao
-	TSKTAN_P,		//10 - tusk
-	FGRED_P,			//11 - she goro
-	TSYEL_P,			//12 - shang tsun
-	LKRED_P,			//13 - kang
-	R3PAL1_P,			//14 - smoke
-	MOTARO_P,			//15 - motaro
-	BGPAL1_P,			// 16 - shao kahn
-	noob_p				// 17 - noob palette
-};
-
-void *character_palettes_2[] = {
-	KANOBLU_P,		// 0 - kano
-	SBLTBLU_P,		// 1 - sonya
-	JZXGRN_P,		// 2 - jax
-	INYEL_P,		// 3 - indian
-	SZBLUGR_P,		// 4 - turk
-	OBRED_P,		// 5 - swat
-	LBLU_P,			// 6 - lia
-	R1PAL2_P,	    // 7 - robo1
-	R2PAL2_P,		// 8 - robo2
-	KUNGBLU_P,		//  9 - kung lao
-	TSBLU_P,		// 10 - tusk
-	FGBLUE_P,		// 11 - she goro
-	TSRED_P,		// 12 - shang tsung
-	LKYELO_P,		// 13 - kang
-	R3PAL2_P,		// 14 - smoke
-	MOTARO_P,		// 15 - motaro
-	BGPAL1_P,		// 16 - shao kahn
-	noob_p	 		// 17 - noob palette
+    SCY(0x90)-2,        // kano
+    SCY(0x8f),          // sonya
+    SCY(0x9e)-2,        // jax
+    SCY(0x90)-3,        // indian
+    SCY(0x8e)-2,        // turk (subzero)
+    SCY(0x93)-2,        // swat
+    SCY(0x90)-3,        // lia
+    SCY(0x93),          // robo
+    SCY(0x93),          // robo
+    SCY(0x8c)-4,        // kung lao
+    SCY(0x94)-1,        // tusk
+    SCY(0x9e)-2,        // she goro
+    SCY(0x88)-3,        // shang tsung
+    SCY(0x8b)-2,        // kang
+    SCY(0x93),          // smoke
+    SCY(0xaa),          // motaro
+    SCY(0xad),          // kahn
+    SCY(0x90)-2         // noob
 };
 
 /******************************************************************************
@@ -186,7 +144,7 @@ void setup_player_1(void)
 
 	p1_proc->pdata.p_joyport=&swcurr.u.p1pad;						/* setup switch stuff */
 
-	get_player_palette(character_palettes_1);
+	get_player_palette(PAL_NORM, 0);
 
 	insert_object(p1_obj,&objlst);
 
@@ -217,12 +175,15 @@ void setup_player_2(void)
 	p2_proc->pdata.p_joyport=&swcurr.u.p2pad;						/* setup switch stuff */
 
 	/* player --> check player 1 ochar (dont use same palette) */
-	if (gstate!=GS_PSEL && q_nice_pal()==SYSTEM_CARRY_CLR)
-	{
-		p2_obj->oflags2|=M_UGLY_PAL;
-		get_player_palette(character_palettes_2);
-	}
-	else get_player_palette(character_palettes_1);
+    if (gstate != GS_PSEL && q_nice_pal() == SYSTEM_CARRY_CLR)
+    {
+        p2_obj->oflags2 |= M_UGLY_PAL;
+        get_player_palette(PAL_UGLY, 0);
+    }
+    else
+    {
+        get_player_palette(PAL_NORM, 0);
+    }
 
 	insert_object(p2_obj,&objlst);
 
@@ -230,7 +191,7 @@ void setup_player_2(void)
 }
 
 /******************************************************************************
- Function: void get_player_palette(void *paltbl)
+ Function: void get_player_palette(sint32 ugly, sint32 swap)
 
  By: David Schwartz
 
@@ -242,14 +203,53 @@ void setup_player_2(void)
 
  Description:	retrieve correct player palette
 ******************************************************************************/
-void get_player_palette(void *paltbl)
+void get_player_palette(sint32 ugly, sint32 swap)
 {
-	OBJECT *obj=current_proc->pa8;
+    OBJECT *obj = current_proc->pa8;
+    void *pal = NULL;
+    sint32 colors;
 
-    // TODO fix relative addr
-	obj->opal=get_fore_pal( (uint16 *) (*((ADDRESS *)paltbl+obj->ochar)));
+    if (gstate == PS_POST_PSEL) 
+    {
+        // player selection screen has own palette table (2 per character - default & ugly)
+        pal = COMPUTE_ADDR(character_sel_pals, character_sel_pals[obj->ochar]);
+    }
+    else
+    {
+        // in-game characters have own palettes
+        ADDRESS *animtab;
+        uint32 animframe;
 
-	return;
+        animtab = (ADDRESS*)obj->oheap;
+        animtab = (ADDRESS*)COMPUTE_ADDR(obj->oheap, *(animtab + ANIM_STANCE));
+
+        animframe=GET_LONG(animtab);
+        animframe=(uint32)((ADDRESS*)COMPUTE_ADDR(obj->oheap,animframe));
+        animframe=GET_LONG(animframe);
+        animframe=(uint32)((OIMGTBL*)COMPUTE_ADDR(obj->oheap,animframe)+1);
+        pal = COMPUTE_ADDR(obj->oheap, GET_LONG(animframe));
+    }
+
+    // 0 default
+    // 1 ugly
+    // 2 frozen
+    // 3 scared (fatality)
+    // 4 shadow (sk or ind)
+    while (ugly--)
+    {
+        colors = *(sint32*)pal; // num colors
+        colors = (colors + 1) & ~1; // dword alignment
+        pal = COMPUTE_ADDR(pal, sizeof(sint32) + colors * sizeof(uint16));
+    }
+
+    if (swap)
+    {
+        player_swpal(current_proc, pal, obj);
+    }
+    else
+    {
+        obj->opal=get_fore_pal((uint16*)pal);
+    }
 }
 
 /******************************************************************************
@@ -563,7 +563,7 @@ void player_normpal(void)
 		{
 			/* ugly pal */
 			currobj->oflags2 |=M_UGLY_PAL;			// flag: set ugly palette
-			swpal(character_palettes_2[currobj->ochar],currobj);
+			get_player_palette(PAL_UGLY, 1);
 			current_proc->pdata.p_flags &=(~PM_ALT_PAL);		// flag: i am not using alt palette
 			return;
 		}
@@ -571,7 +571,7 @@ void player_normpal(void)
 		{
 			/* nice pal */
 			currobj->oflags2 &=(~M_UGLY_PAL);		// flag: clear ugly palette
-			swpal(character_palettes_1[currobj->ochar],currobj);
+			get_player_palette(PAL_NORM, 1);
 			current_proc->pdata.p_flags &=(~PM_ALT_PAL);		// flag: i am not using alt palette
 			return;
 		}
@@ -751,33 +751,6 @@ uint32 get_walk_info_b(void)
 	return(current_proc->a2=ANIM_WALKB);
 }
 
-void *ochar_froze_pals[] =
-{
-	KNFROZN_P,	// 0
-	SBFROZN_P,	// 1
-	JXFROZN_P,	// 2
-	INFROZN_P,	// 3
-	SZFROZN_P,	// 4
-	OBFROZN_P,	// 5
-	LIFROZN_P,	// 6
-	RBFROZN_P,	// 7
-	RBFROZN_P,	// 8
-	KLFROZN_P,	// 9 - kung lao
-	TRFROZN_P,	// 10
-	SHFROZN_P,	// 11
-	TSFROZN_P,	// 12
-	LUFROZN_P,	// 13
-	RBFROZN_P,	// 14
-
-	white_froze_p,	// 15
-	sk_shadow_p,	// 16
-	white_froze_p,	// 15
-	white_froze_p,	// 15
-	white_froze_p,	// 15
-	white_froze_p,	// 15
-	white_froze_p	// 15
-};
-
 /******************************************************************************
  Function: void player_froze_pal(void)
 
@@ -793,8 +766,7 @@ void *ochar_froze_pals[] =
 ******************************************************************************/
 void player_froze_pal(void)
 {
-	player_swpal(current_proc,ochar_froze_pals[(current_proc->pa8)->ochar],current_proc->pa8);
-	return;
+    get_player_palette(PAL_FROZ, 1);
 }
 
 /******************************************************************************
@@ -866,30 +838,6 @@ uint16 q_nice_pal(void)
 }
 
 /******************************************************************************
- Function: void player_swpal_a0_image(void *pal)
-
- By: David Schwartz
-
- Date: Jan 1995
-
- Parameters: pal - palette to switch to
-
- Returns: None
-
- Description:	switch pal
-******************************************************************************/
-void player_swpal_a0_image(void *pal)
-{
-	/* any changes to this routine and you will need to see
-	   how this affects any code that uses it.  -NOTE-
-	*/
-
-	player_swpal(current_proc,pal,current_proc->pa8);
-
-	return;
-}
-
-/******************************************************************************
  Function: void shock_init(void)
 
  By: David Schwartz
@@ -933,7 +881,7 @@ void shock_check(void)
 		   load the palette from the multipart image "ROBOSHOCK1A".  We are simulate the
 		   correct results.
 		*/
-		player_swpal_a0_image(ROBSHKB_P);
+		get_player_palette(PAL_SCAR + 1, 1); // ROBSHKB_P
 		current_proc->pa9 -= 3;		// counter 2 lines ahead
 
 		temp=(uint16)randu(4);
@@ -1057,9 +1005,13 @@ void lineup_number_2(void)
 ******************************************************************************/
 void sonya_zap_pal(void)
 {
-	if ((current_proc->pa8)->oflags2 & M_UGLY_PAL)
-		player_swpal(current_proc,SBENG2_P,current_proc->pa8);		// we are using ugly pal, correct color
-	else player_swpal(current_proc,SBENG_P,current_proc->pa8);
-	return;
+    if ((current_proc->pa8)->oflags2 & M_UGLY_PAL)
+    {
+        get_player_palette(PAL_SCAR + 2, 1); // SBENG2_P
+    }
+    else
+    {
+        get_player_palette(PAL_SCAR + 1, 1); // SBENG_P
+    }
 }
 

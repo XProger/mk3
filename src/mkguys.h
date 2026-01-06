@@ -257,23 +257,22 @@
 
 #define ANIM_LAST_ENTRY		0x100
 
-
-
-/*
- *	RAM
- */
+#define PAL_NORM    0
+#define PAL_UGLY    1
+#define PAL_FROZ    2
+#define PAL_SCAR    3
+#define PAL_CUTS    4
+#define PAL_BUZZ    PAL_CUTS
 
 /*
  *	PROTOTYPES
  */
-extern void *character_palettes_1[];
-extern void *character_palettes_2[];
 
 void setup_players(void);
 void init_p_others(void);
 void setup_player_1(void);
 void setup_player_2(void);
-void get_player_palette(void *);
+void get_player_palette(sint32 ugly, sint32 swap);
 void make_player_1_obj(void);
 void make_player_2_obj(void);
 void set_x_woff(OBJECT *pa8);
@@ -284,7 +283,6 @@ void player_normpal(void);
 void stance_setup(void);
 uint32 get_walk_info_b(void);
 uint32 get_walk_info_f(void);
-void player_swpal_a0_image(void *);
 void player_froze_pal(void);
 uint16 q_nice_pal(void);
 
@@ -303,97 +301,6 @@ void set_a10_to_slave(void);
 void sonya_zap_pal(void);
 void lineup_number_2(void);
 void ochar_bank_bit(OBJECT *pa8);
-
-/* externals */
-
-// TODO cleanup
-
-/* lia pal */
-extern uint16 LPRP_P[];
-extern uint16 LBLU_P[];
-
-/* jax pal */
-extern uint16 JAXPRP_P[];
-extern uint16 JZXGRN_P[];
-
-/* sonya pal */
-extern uint16 SBGREEN_P[];
-extern uint16 SBLTBLU_P[];
-extern uint16 SBENG_P[];
-extern uint16 SBENG2_P[];
-
-/* lao pal */
-extern uint16 KUNG_P[];
-extern uint16 KUNGBLU_P[];
-
-/* kano pal */
-extern uint16 KANOBLU_P[];
-extern uint16 KANORED_P[];
-
-/* indian pal */
-extern uint16 INBLU_P[];
-extern uint16 INYEL_P[];
-extern uint16 ind_shadow_p[];
-
-/* subzero pal */
-extern uint16 SZBLU_P[];
-extern uint16 SZBLUGR_P[];
-
-/* freeze palettes */
-extern uint16 SBFROZN_P[];
-extern uint16 INFROZN_P[];
-extern uint16 LIFROZN_P[];
-extern uint16 OBFROZN_P[];
-extern uint16 KLFROZN_P[];
-extern uint16 JXFROZN_P[];
-extern uint16 RBFROZN_P[];
-extern uint16 SZFROZN_P[];
-extern uint16 KNFROZN_P[];
-extern uint16 SHFROZN_P[];
-extern uint16 TRFROZN_P[];
-extern uint16 TSFROZN_P[];
-extern uint16 LUFROZN_P[];
-extern uint16 sk_shadow_p[];
-
-/* swat pal */
-extern uint16 OBRED_P[];
-extern uint16 OLTBLU_P[];
-
-/* robo1 pal */
-extern uint16 ROBSHKB_P[];
-
-extern uint16 R1PAL1_P[];
-extern uint16 R1PAL2_P[];
-
-/* robo2 pal */
-extern uint16 R2PAL1_P[];
-extern uint16 R2PAL2_P[];
-
-/* tusk palette */
-extern uint16 TSKTAN_P[];
-extern uint16 TSBLU_P[];
-
-/* she goro palette */
-extern uint16 FGRED_P[];
-extern uint16 FGBLUE_P[];
-
-/* shang tsu palette */
-extern uint16 TSRED_P[];
-extern uint16 TSYEL_P[];
-
-/* liu kang palette */
-extern uint16 LKRED_P[];
-extern uint16 LKYELO_P[];
-
-/* motaro palettes */
-extern uint16 MOTARO_P[];
-
-/* shao kahn palette */
-extern uint16 BGPAL1_P[];
-
-/* smoke palette */
-extern uint16 R3PAL1_P[];
-extern uint16 R3PAL2_P[];
 
 /*
  *	MACROS
