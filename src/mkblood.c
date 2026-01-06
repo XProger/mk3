@@ -26,10 +26,6 @@
 
 #include "mkzap.h"
 
-extern uint16 BLOOD_P[];
-extern uint16 OIL_P[];
-extern uint16 SHEEBL_P[];
-
 JUMPTBL blood_procs[]=
 {
 	roundhouse_blood,
@@ -784,30 +780,6 @@ void blood_fall(void)
 
  Description:	setup a piece of blood
 ******************************************************************************/
-uint16 *ochar_blood_palettes[]=
-{
-	BLOOD_P,
-	BLOOD_P,
-	BLOOD_P,
-	BLOOD_P,
-	BLOOD_P,
-	BLOOD_P,
-	BLOOD_P,
-	OIL_P,
-	OIL_P,
-	BLOOD_P,
-	BLOOD_P,
-	SHEEBL_P,
-	BLOOD_P,
-	BLOOD_P,
-	OIL_P,
-	SHEEBL_P,
-	BLOOD_P,
-	BLOOD_P,
-	BLOOD_P,
-	BLOOD_P
-};
-
 void gbld3(void *pa5)
 {
 	OBJECT *obj;
@@ -818,13 +790,13 @@ void gbld3(void *pa5)
 	gso_dmawnz(obj,(ADDRESS)pa5,&blood_anims,0);
 	alloc_cache(pa5,&blood_anims,obj);
 
-	if (ta3->ochar<=FT_SK)
-		current_proc->a0=(ADDRESS)ochar_blood_palettes[ta3->ochar];
-	else
-		current_proc->a0=(ADDRESS)ochar_blood_palettes[0];
+    if (ta3->ochar <= FT_SK)
+        current_proc->a0 = (ADDRESS)GET_ITEM(ochar_blood_palettes, ochar_blood_palettes, ta3->ochar);
+    else
+        current_proc->a0 = BLOOD_P;
 
-	if ((uint16 *)current_proc->a0!=BLOOD_P)
-		swpal((void *)current_proc->a0,obj);			// not normal blood switch
+    if (current_proc->a0 != BLOOD_P)
+        swpal((void*)current_proc->a0, obj);    // not normal blood switch
 
 	/* gbld5 */
 	obj->ozval=FRONT_Z+1;

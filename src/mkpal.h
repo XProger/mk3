@@ -79,10 +79,6 @@ void unget_pal(uint16);
 void blow_pal(uint16*);
 void transfer_palettes(void);
 
-extern uint16 BLOOD_P[];
-extern uint16 OIL_P[];
-extern uint16 SHEEBL_P[];
-
 /*
  *	MACROS
  */

@@ -1977,10 +1977,6 @@ void slice_fall(void)
 	wait_forever();
 }
 
-extern uint16 JX2CUT_P[];
-extern uint16 SMCUT_P[];
-extern uint16 KL2CUT_P[];
-extern uint16 CYCUT_P[];
 /* current_proc->a10 = orig guy */
 void cutup_correct_pal(void)
 {

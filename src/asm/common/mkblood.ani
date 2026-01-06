@@ -280,3 +280,72 @@ SMDRIP9:
     SD SMDRIP9_IMG - _blood_anims
     SW 14, 4, 6,  - 9
     SD _SMDRIP_P - _blood_anims
+
+    PUBLIC _ochar_blood_palettes
+_ochar_blood_palettes:
+	SD _BLOOD_P     - _ochar_blood_palettes
+	SD _BLOOD_P     - _ochar_blood_palettes
+	SD _BLOOD_P     - _ochar_blood_palettes
+	SD _BLOOD_P     - _ochar_blood_palettes
+	SD _BLOOD_P     - _ochar_blood_palettes
+	SD _BLOOD_P     - _ochar_blood_palettes
+	SD _BLOOD_P     - _ochar_blood_palettes
+	SD _OIL_P       - _ochar_blood_palettes
+	SD _OIL_P       - _ochar_blood_palettes
+	SD _BLOOD_P     - _ochar_blood_palettes
+	SD _BLOOD_P     - _ochar_blood_palettes
+	SD _SHEEBL_P    - _ochar_blood_palettes
+	SD _BLOOD_P     - _ochar_blood_palettes
+	SD _BLOOD_P     - _ochar_blood_palettes
+	SD _OIL_P       - _ochar_blood_palettes
+	SD _SHEEBL_P    - _ochar_blood_palettes
+	SD _BLOOD_P     - _ochar_blood_palettes
+	SD _BLOOD_P     - _ochar_blood_palettes
+	SD _BLOOD_P     - _ochar_blood_palettes
+	SD _BLOOD_P     - _ochar_blood_palettes
+
+    PUBLIC _ochar_bloodxpd_palettes
+_ochar_bloodxpd_palettes:
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+    SD _RBLDXPD_P   - _ochar_bloodxpd_palettes
+    SD _RBLDXPD_P   - _ochar_bloodxpd_palettes
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+    SD _SBLDXPD_P   - _ochar_bloodxpd_palettes
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+    SD _RBLDXPD_P   - _ochar_bloodxpd_palettes
+    SD _SBLDXPD_P   - _ochar_bloodxpd_palettes
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
+
+    PUBLIC _ochar_blooddrip_palettes
+_ochar_blooddrip_palettes:
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD _ROBOSMDRIP6_PAL - _ochar_blooddrip_palettes
+    SD _ROBOSMDRIP6_PAL - _ochar_blooddrip_palettes
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD _SHEDRIP6_PAL    - _ochar_blooddrip_palettes
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD _ROBOSMDRIP6_PAL - _ochar_blooddrip_palettes
+    SD _SHEDRIP6_PAL    - _ochar_blooddrip_palettes
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD _SMDRIP_P        - _ochar_blooddrip_palettes

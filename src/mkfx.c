@@ -34,12 +34,6 @@
 
 extern uint16 MKFIGHT_P[];
 extern uint16 FITEYEL_P[];
-extern uint16 RBLDXPD_P[];
-extern uint16 SBLDXPD_P[];
-extern uint16 BLDXPD_P[];
-extern uint16 SMDRIP_P[];
-extern uint16 SHEDRIP6_PAL[];
-extern uint16 ROBOSMDRIP6_PAL[];
 
 /* mercy stuff */
 extern void *MERCY_01[];
@@ -47,56 +41,6 @@ extern void *a_mercy[];
 extern void *mercy_anims[];
 extern uint16 MERCY_P[];
 extern uint16 MERCYA_P[];
-
-/* blood palettes for blood explode */
-uint16 *ochar_bloodxpd_palettes[]=
-{
-	BLDXPD_P,
-	BLDXPD_P,
-	BLDXPD_P,
-	BLDXPD_P,
-	BLDXPD_P,
-	BLDXPD_P,
-	BLDXPD_P,
-	RBLDXPD_P,
-	RBLDXPD_P,
-	BLDXPD_P,
-	BLDXPD_P,
-	SBLDXPD_P,
-	BLDXPD_P,
-	BLDXPD_P,
-	RBLDXPD_P,
-	SBLDXPD_P,
-	BLDXPD_P,
-	BLDXPD_P,
-	BLDXPD_P,
-	BLDXPD_P
-};
-
-uint16 *ochar_blooddrip_palettes[]=
-{
-	SMDRIP_P,
-	SMDRIP_P,
-	SMDRIP_P,
-	SMDRIP_P,
-	SMDRIP_P,
-	SMDRIP_P,
-	SMDRIP_P,
-	ROBOSMDRIP6_PAL,
-	ROBOSMDRIP6_PAL,
-	SMDRIP_P,
-	SMDRIP_P,
-	SHEDRIP6_PAL,
-	SMDRIP_P,
-	SMDRIP_P,
-	ROBOSMDRIP6_PAL,
-	SHEDRIP6_PAL,
-	SMDRIP_P,
-	SMDRIP_P,
-	SMDRIP_P,
-	SMDRIP_P
-};
-
 
 /******************************************************************************
  Function: void shake_a11(uint16 pixels,uint16 shake)
@@ -1050,12 +994,13 @@ void pit_blood_explode_proc(void)
 	insert_object(obj,&objlst);
 
 //***********************************
-	if (oa11->ochar<=FT_SK)
-		current_proc->a0=(ADDRESS)ochar_bloodxpd_palettes[oa11->ochar];
-	else current_proc->a0=(ADDRESS)ochar_bloodxpd_palettes[0];
+    if (oa11->ochar <= FT_SK)
+        current_proc->a0 = (ADDRESS)GET_ITEM(ochar_bloodxpd_palettes, ochar_bloodxpd_palettes, oa11->ochar);
+    else 
+        current_proc->a0 = BLDXPD_P;
 
-	if ((uint16 *)current_proc->a0!=BLDXPD_P)
-		swpal((void *)current_proc->a0,obj);			// not normal blood switch
+	if (current_proc->a0 != BLDXPD_P)
+        swpal((void*)current_proc->a0, obj);    // not normal blood switch
 //***********************************
 
 	mframew(5);
@@ -1109,12 +1054,13 @@ void skinny_blood(void)
 
 
 //***********************************
-	if (oa11->ochar<=FT_SK)
-		current_proc->a0=(ADDRESS)ochar_blooddrip_palettes[oa11->ochar];
-	else current_proc->a0=(ADDRESS)ochar_blooddrip_palettes[0];
+    if (oa11->ochar <= FT_SK)
+        current_proc->a0 = (ADDRESS)GET_ITEM(ochar_blooddrip_palettes, ochar_blooddrip_palettes, oa11->ochar);
+    else
+        current_proc->a0 = SMDRIP_P;
 
-	if ((uint16 *)current_proc->a0!=SMDRIP_P)
-		swpal((void *)current_proc->a0,obj);			// not normal blood switch
+    if (current_proc->a0 != SMDRIP_P)
+        swpal((void*)current_proc->a0, obj);    // not normal blood switch
 //***********************************
 
 	framew(5);				// drip stretch
@@ -3822,12 +3768,13 @@ void blood_explode(void)
 	insert_object(obj,&objlst);
 
 //***********************************
-	if (oa11->ochar<=FT_SK)
-		current_proc->a0=(ADDRESS)ochar_bloodxpd_palettes[oa11->ochar];
-	else current_proc->a0=(ADDRESS)ochar_bloodxpd_palettes[0];
+    if (oa11->ochar <= FT_SK)
+        current_proc->a0 = (ADDRESS)GET_ITEM(ochar_bloodxpd_palettes, ochar_bloodxpd_palettes, oa11->ochar);
+    else
+        current_proc->a0 = BLDXPD_P;
 
-	if ((uint16 *)current_proc->a0!=BLDXPD_P)
-		swpal((void *)current_proc->a0,obj);			// not normal blood switch
+    if (current_proc->a0 != BLDXPD_P)
+        swpal((void*)current_proc->a0, obj);    // not normal blood switch
 //***********************************
 
 	mframew(5);

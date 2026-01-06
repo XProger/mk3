@@ -130,12 +130,6 @@ void copy_obj(OBJECT *,OBJECT *);
 
 void delete_string(hString stringid,OBJECT **olist);
 
-/* palettes (imgpal.s) */
-extern void *text_P[];
-
-/* text texture (mkcontro.s) */
-extern void *mk15_font_TXT[];
-
 /*
  *	MACROS
  */
