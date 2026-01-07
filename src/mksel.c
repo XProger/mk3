@@ -1265,7 +1265,7 @@ void psd4(uint16 pchar)
 
 	current_proc->pdata.p_store4=pchar;
 
-	get_player_palette(PAL_NORM, 0);
+	get_player_palette(PAL_NICE, 0);
 	insert_object(obj,&objlst);
 	stance_setup();
 	current_proc->pdata.p_ganiy=obj->oypos.u.intpos;
@@ -1295,7 +1295,7 @@ void psd4(uint16 pchar)
 				if (p1_char!=obj->ochar)		// player 1 same char as me ?, no
 				{
 					obj->oflags2&=(~M_UGLY_PAL);
-					get_player_palette(PAL_NORM, 1);
+					get_player_palette(PAL_NICE, 1);
 				}
 			}
 		}

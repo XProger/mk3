@@ -412,6 +412,7 @@ extern void *dlists_end2[];
 #define MERCY_13                (*(OIMGTBL*)&common_heap[0x00000030])
 #define misc_anims              common_heap[0x00000040] // TODO move to Smoke fatal data
 #define smstar                  common_heap[0x00000040] // TODO 
+
 // - mkblood
 #define a_face_blood            common_heap[0x00000050]
 #define blood_anims             common_heap[0x00000050]
@@ -512,19 +513,23 @@ extern void *dlists_end2[];
 #define txt_dave                (char*)&common_heap[0x00000fc0]
 #define txt_johnv               (char*)&common_heap[0x00000fd8]
 #define cast_table              &common_heap[0x00000fec]
-#define SCORE_P                 (uint16*)&common_heap[0x00001428]
-#define BLACK_p                 (uint16*)&common_heap[0x0000151c]
-#define WHITE_p                 (uint16*)&common_heap[0x00001540]
-#define LOADING_P               (uint16*)&common_heap[0x00001564]
-#define YELLOW_p                (uint16*)&common_heap[0x00001660]
-#define bpal_flash1_P           (uint16*)&common_heap[0x00001684]
-#define bpal_flash2_P           (uint16*)&common_heap[0x00001788]
-#define bpal_flash3_P           (uint16*)&common_heap[0x0000188c]
-#define bpal_black_P            (uint16*)&common_heap[0x00001990]
-#define bpal_white_P            (uint16*)&common_heap[0x00001a94]
-#define BUZZER                  (uint16*)&common_heap[0x00001b98]
 
-/* shadow pal */
+// - common palettes
+#define MKFIGHT_P               (uint16*)&common_heap[0x00001200]
+#define MERCY_P                 (uint16*)&common_heap[0x00001244]
+#define FITEYEL_P               (uint16*)&common_heap[0x000012c8]
+#define MERCYA_P                (uint16*)&common_heap[0x0000130c]
+#define SCORE_P                 (uint16*)&common_heap[0x000014f0]
+#define BLACK_p                 (uint16*)&common_heap[0x000015e4]
+#define WHITE_p                 (uint16*)&common_heap[0x00001608]
+#define LOADING_P               (uint16*)&common_heap[0x0000162c]
+#define YELLOW_p                (uint16*)&common_heap[0x00001728]
+#define bpal_flash1_P           (uint16*)&common_heap[0x0000174c]
+#define bpal_flash2_P           (uint16*)&common_heap[0x00001850]
+#define bpal_flash3_P           (uint16*)&common_heap[0x00001954]
+#define bpal_black_P            (uint16*)&common_heap[0x00001a58]
+#define bpal_white_P            (uint16*)&common_heap[0x00001b5c]
+#define BUZZER                  (uint16*)&common_heap[0x00001c60]
 #define SHADOW_P                bpal_black_P
 
 // mktitle

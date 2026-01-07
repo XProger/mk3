@@ -133,9 +133,6 @@
     <MASM Include="..\..\asm\context.asm">
       <Filter>asm</Filter>
     </MASM>
-    <MASM Include="..\..\asm\mkpalrgb.asm">
-      <Filter>asm</Filter>
-    </MASM>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="asm">

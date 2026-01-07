@@ -144,7 +144,7 @@ void setup_player_1(void)
 
 	p1_proc->pdata.p_joyport=&swcurr.u.p1pad;						/* setup switch stuff */
 
-	get_player_palette(PAL_NORM, 0);
+	get_player_palette(PAL_NICE, 0);
 
 	insert_object(p1_obj,&objlst);
 
@@ -182,7 +182,7 @@ void setup_player_2(void)
     }
     else
     {
-        get_player_palette(PAL_NORM, 0);
+        get_player_palette(PAL_NICE, 0);
     }
 
 	insert_object(p2_obj,&objlst);
@@ -571,7 +571,7 @@ void player_normpal(void)
 		{
 			/* nice pal */
 			currobj->oflags2 &=(~M_UGLY_PAL);		// flag: clear ugly palette
-			get_player_palette(PAL_NORM, 1);
+			get_player_palette(PAL_NICE, 1);
 			current_proc->pdata.p_flags &=(~PM_ALT_PAL);		// flag: i am not using alt palette
 			return;
 		}

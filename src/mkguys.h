@@ -257,7 +257,7 @@
 
 #define ANIM_LAST_ENTRY		0x100
 
-#define PAL_NORM    0
+#define PAL_NICE    0
 #define PAL_UGLY    1
 #define PAL_FROZ    2
 #define PAL_SCAR    3

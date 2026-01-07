@@ -30,15 +30,6 @@
 #include "valloc.h"
 #include "mkfile.h"
 
-
-
-extern uint16 MKFIGHT_P[];
-extern uint16 FITEYEL_P[];
-
-/* mercy stuff */
-extern uint16 MERCY_P[];
-extern uint16 MERCYA_P[];
-
 /******************************************************************************
  Function: void shake_a11(uint16 pixels,uint16 shake)
 
