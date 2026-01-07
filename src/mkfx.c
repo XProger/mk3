@@ -36,9 +36,6 @@ extern uint16 MKFIGHT_P[];
 extern uint16 FITEYEL_P[];
 
 /* mercy stuff */
-extern void *MERCY_01[];
-extern void *a_mercy[];
-extern void *mercy_anims[];
 extern uint16 MERCY_P[];
 extern uint16 MERCYA_P[];
 
@@ -2799,7 +2796,7 @@ void trail_proc(void)
 		if (oa11->ochar==FT_SK)
 			get_player_palette(PAL_FROZ, 1); // sk_shadow_p
 		else 
-			get_player_palette(PAL_BUZZ + 1, 1); // ind_shadow_p
+			get_player_palette(PAL_CUTS, 1); // ind_shadow_p
 
 		current_proc->pdata.p_store1++;
 		(current_proc->pa8)->ozval=current_proc->pdata.p_store1;

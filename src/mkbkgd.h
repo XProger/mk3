@@ -522,6 +522,7 @@ extern void *dlists_end2[];
 #define bpal_flash3_P           (uint16*)&common_heap[0x0000188c]
 #define bpal_black_P            (uint16*)&common_heap[0x00001990]
 #define bpal_white_P            (uint16*)&common_heap[0x00001a94]
+#define BUZZER                  (uint16*)&common_heap[0x00001b98]
 
 /* shadow pal */
 #define SHADOW_P                bpal_black_P

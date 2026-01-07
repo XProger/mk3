@@ -3520,7 +3520,7 @@ void shocker_shaker(uint16 pa11)
 	(current_proc->pa8)->oheap=(current_proc->pdata.p_otherguy)->oheap;			// heap fixup
 	get_char_ani(ANIM_TABLE2,ANIM_SHOCKER);
 	current_proc->pa9 += ((current_proc->pa8)->ochar)*5;
-	get_player_palette(PAL_BUZZ, 1);
+	player_swpal(current_proc, BUZZER, current_proc->pa8);
 	ta10=current_proc->pa9;
 
 	/* shsh3 */

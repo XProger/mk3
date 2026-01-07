@@ -262,7 +262,6 @@
 #define PAL_FROZ    2
 #define PAL_SCAR    3
 #define PAL_CUTS    4
-#define PAL_BUZZ    PAL_CUTS
 
 /*
  *	PROTOTYPES
