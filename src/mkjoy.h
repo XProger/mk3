@@ -146,7 +146,7 @@ int look_for_angle(void);
 void do_backup(void);
 void do_duck(void);
 void do_duck_block(void);
-void do_flip(uint16 ani_1, uint16 ani_2, sint32 wxvel, sint32 rxvel);
+void do_flip(sint32 ani_1, sint32 ani_2, sint32 wxvel, sint32 rxvel);
 void angle_jump_call(void);
 void next_flip_whoosh(void);
 void me_in_front(void);

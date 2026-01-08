@@ -44,7 +44,7 @@ typedef union vmeminfo {
 /* structure for each tpage entry */
 typedef struct vpageinfo {
 	VMEMINFO *vptr;				// ptr to an arry for the tpage
-	uint16 vtpage;				// base tpage info
+	uint32 vtpage;				// base tpage info
 	uint16 vbasex;				// base x pos in vram
 	uint16 vbasey;				// base y pos in vram
 } VPAGEINFO;

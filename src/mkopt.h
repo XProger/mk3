@@ -195,7 +195,7 @@ typedef struct optlst
 	uint16 lab_index;				// label index into graphics info list
 	uint8 *choicetbl;			// ptr to a list of choices
 	FUNC toggle_func;		// toggle function
-	uint16 index;					// index into choice table
+	uint32 index;					// index into choice table
 } OPTLIST;
 
 typedef struct optpage
@@ -206,7 +206,7 @@ typedef struct optpage
 
 typedef struct optmap
 {
-	uint16 b_index;				// button index value  (hardware bit value)
+	uint32 b_index;				// button index value  (hardware bit value)
 	uint16 *storage;			// variable to store remap
 } OPTMAP;
 

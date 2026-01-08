@@ -842,17 +842,17 @@ void init_background_module(void *module_ptr)
 
 	/* word 7 & 8 = call routine */
 	id_calla = GET_LONG(module_ptr)++;              /* setup call routines */
-    ASSERT(id_calla >= 0 && id_calla < ArrayCount(calla_table));
+    ASSERT(id_calla < ArrayCount(calla_table));
     calla_table[id_calla]();
 
 	/* word 9 & 10 = scroll table */
     id_scroll = GET_LONG(module_ptr)++;
-    ASSERT(id_scroll >= 0 && id_scroll < ArrayCount(scroll_table));
+    ASSERT(id_scroll < ArrayCount(scroll_table));
 	scrtab = scroll_table[id_scroll];               /* set scroll table */
 
 	/* word 11 & 12 = display lists */
     id_dlists = GET_LONG(module_ptr)++;
-    ASSERT(id_dlists >= 0 && id_dlists < ArrayCount(dlists_table));
+    ASSERT(id_dlists < ArrayCount(dlists_table));
 	dlists = dlists_table[id_dlists];               /* set display lists */
 
     dummy_bakmods = GET_LONG(module_ptr)++;
@@ -1053,7 +1053,7 @@ void setup_floor_info(void *modptr)
 	skew_oc=0;                                                                                              // off center = 0
 
 	/* #3 - height of floor */
-	skew_height=GET_LONG(modptr)++;                                                 // floor height
+	skew_height=(sint16)GET_LONG(modptr)++;                                                 // floor height
 
 	skew_y=worldtly.u.intpos+(BUFFER_HEIGHT-10)-skew_height;        // align floor with bottom of screen
 
@@ -1425,7 +1425,7 @@ void display_add(OBJECT **baklst,OMODULE *bakmod,uint32 *bakbit,XYTYPE *tl,XYTYP
 	hdr_ptr=(OHEADER*)((uint8*)bakmod + bakmod->header_off);
 
 	xpos =tl->u.xpos-BACKGROUND_WIDEST_BLOCK;
-	blk_cnt=bakmod->blockcnt;
+	blk_cnt=(uint16)bakmod->blockcnt;
 
 	/* find first block that could be on screen */
 	while (!done && block_num<blk_cnt)
@@ -1759,7 +1759,7 @@ void background_blast(void)
 	p1_obj->olink=p2_obj;
 	objlst=p1_obj;                                  // create object list P1 & P2 only
 
-	load_bkgd=current_proc->pdata.p_store6;
+	load_bkgd=(uint16)current_proc->pdata.p_store6;
 	init_background_module(table_o_mods[load_bkgd]);
 	no_edge_limits();                                               // no limits just yet
 
@@ -3068,7 +3068,7 @@ void create_dumb_animators_w(DTBL_INIT *tbl,void *heap)
 }
 
 /******************************************************************************
- Function: void create_dumb_animators(DTBL_INITA *tbl,void *heap)
+ Function: void create_dumb_animators(DTBL_INIT *tbl,void *heap)
 
  By: David Schwartz
 
@@ -3081,7 +3081,7 @@ void create_dumb_animators_w(DTBL_INIT *tbl,void *heap)
 
  Description:   start a table of dumb animations
 ******************************************************************************/
-void create_dumb_animators(DTBL_INITA *tbl,void *heap)
+void create_dumb_animators(DTBL_INIT *tbl,void *heap)
 {
 	OBJECT *obj;
 	PROCESS *ptemp;

@@ -70,6 +70,7 @@ typedef struct ps_data {
 	uint16 p_power;					// (8)  - power (for invincibilities)
 	uint16 p_block;					// (8)  - block count
 	uint16 p_hit;						// (8)  - hit count
+    uint16 _padding;
 } PDATA;
 
 /* Process Structure */

@@ -92,7 +92,7 @@ void calla_tower(void);
  ************************************************************/
 
 
-DTBL_INITA tower_table [] =
+DTBL_INIT tower_table [] =
 {
 	{5,0xc9,0x51,&a_torch,&baklst8},
 	{5,0x299,0x53,&a_torch,&baklst8},

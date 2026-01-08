@@ -69,8 +69,9 @@ typedef struct fnttpage
 
 typedef struct fntlookup
 {
-	uint16 f_tpage;					// base tpage for font
 	FNTTPAGE *f_ptr;				// ptr to font info
+	uint16 f_tpage;					// base tpage for font
+    uint16 _padding;
 } FNTLOOKUP;
 
 typedef struct fnt_setup

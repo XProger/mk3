@@ -53,7 +53,7 @@ void high_score_text(void);
 OBJECT *get_one_initial(uint16 *pa2x,uint16 *pa2y,uint16 letnum);
 void button_wait(void);
 void box_entry(void);
-void boxme(RECT_PSX *box);
+void boxme(void);
 void valid_move(void);
 void erasebox(void);
 void insert_entry(void);

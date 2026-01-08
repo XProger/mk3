@@ -29,7 +29,7 @@
 typedef struct mhe_ord 
 {
 	OBJECT *olist;			// object list
-	short 	bskip;			// # of blocks to skip
+	sint32 	bskip;			// # of blocks to skip
 	FUNC routine;			// routine to run
 } MHE_ORD;
 

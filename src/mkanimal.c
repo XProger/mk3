@@ -534,7 +534,7 @@ void r_bat_bite(void)
 
 		lineup_1pwm(obj,(OBJECT*)current_proc->a10);
 		insert_object(obj,&objlst);
-		obj->ozval=current_proc->a11;
+		obj->ozval=(sint16)current_proc->a11;
 		current_proc->a11--;
 
 	} while (1);

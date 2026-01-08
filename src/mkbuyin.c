@@ -48,7 +48,7 @@ void do_buyin(void)
 	PROCESS *ptemp;
 	OBJECT *prev_obj,*obj;
 	char *cptr;
-	int loop,blaze,count;
+	sint32 loop,blaze,count;
 
 	if (p1_state!=PS_BUYIN && p2_state!=PS_BUYIN)			// anybody need buyin?
 		return;
@@ -522,7 +522,7 @@ void buyin_pick(short *x,short *y)
 }
 
 /******************************************************************************
- Function: void shape_buyin_num(uint16 num,OBJECT *obj_num)
+ Function: void shape_buyin_num(sint32 num,OBJECT *obj_num)
 
  By: David Schwartz
 
@@ -535,7 +535,7 @@ void buyin_pick(short *x,short *y)
 
  Description:	display current countdown value and shadow
 ******************************************************************************/
-void shape_buyin_num(uint16 num,OBJECT *obj_num)
+void shape_buyin_num(sint32 num,OBJECT *obj_num)
 {
 	FNTTPAGE *fptr;
 

@@ -30,7 +30,7 @@ void city_storm_proc(void);
  * 			C I T Y/R O O F  S T U F F 						*
  ************************************************************/
 
-DTBL_INITA burn_table [] =
+DTBL_INIT burn_table [] =
 {
 	{5,SCX(0x0043)+32-4,SCY(0x0096)+49-16,&a_burn,&baklst4},
 	{0}

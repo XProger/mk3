@@ -183,7 +183,7 @@ void fade_this_pal(uint16 pa0,uint16 pa5,uint16 pa10,uint16 *pa11)
 	PROCESS *ptemp;
 
 	ptemp=CREATE(PID_FADEPAL,single_pal_fader);
-	ptemp->pa9=(void*)pa0;
+	ptemp->pa9=(ADDRESS*)pa0;
 	ptemp->pa8=(OBJECT*)pa5;
 	ptemp->a10=(ADDRESS)pa10;
 	ptemp->a11=(ADDRESS)pa11;

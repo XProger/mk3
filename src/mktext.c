@@ -222,9 +222,9 @@ FNTTPAGE font15_panel_info[]=
 
 FNTLOOKUP font_lists[] =
 {
-	{0,font15_panel_info},				// 15 pt
-	{0,font7_panel_info},				// 7 pt
-	{0,font7N_panel_info}				// 7 pt
+	{font15_panel_info, 0, 0},				// 15 pt
+	{font7_panel_info, 0, 0},				// 7 pt
+	{font7N_panel_info, 0, 0}				// 7 pt
 };
 
 /******************************************************************************
@@ -909,6 +909,6 @@ short strnglen(void)
 ******************************************************************************/
 void copy_obj(OBJECT *src,OBJECT *dest)
 {
-	memcpy(&(dest->ograv),&(src->ograv),sizeof(OBJECT)-sizeof(OBJECT *)-sizeof(void*)-sizeof(PROCESS *));
+	memcpy(&(dest->ograv),&(src->ograv),sizeof(OBJECT)-sizeof(OBJECT *)-sizeof(PROCESS *));
 	dest->oplink=0;
 }

@@ -184,6 +184,7 @@ typedef struct p_ram {
 	ADDRESS prsagptr;							// address to image data
 	XYTYPE prsize;							// image size info Y:X
 	uint16 prflags;								// flip flags and other stuff (bits 0=hflip, bits1=vflip), padded
+    uint16 _padding;
 	XYTYPE prpos;							// y:x delta offsets from object position for image
 } P_RAM;
 
@@ -214,29 +215,18 @@ typedef struct oinit_tbl {
 	short ozdepth;				/* z depth */
 } OINIT_TBL;
 
-/* dumb animator w init table struct */
+/* dumb animator init table struct */
 typedef struct dtbl_init {
-	uint16 ani_speed;
+	uint32 ani_speed;
 	short x;
 	short y;
 	void *a_list;
 	struct object **baklst;
 } DTBL_INIT;
 
-/* dumb animator init table struct */
-typedef struct dtbl_inita {
-	uint16 ani_speed;
-	short x;
-	short y;
-	void *a_list;
-	struct object **baklst;
-} DTBL_INITA;
-
-
 /* Object Structure */
 typedef struct object {
 	struct object *olink;			/* link to next object, THIS MUST BE FIRST FILED IN STRUCTURE */
-	//void *oplink;					/* ptr to misc data */
 	struct process *oslink;			/* process slave link */
 #define oplink oslink
 /* ograv must be the first field after the above links, else mod copy_obj routine */
@@ -245,22 +235,22 @@ typedef struct object {
 	POS oyvel;						/* y velocity 16.16 */
 	POS oxpos;						/* x position of object (16.16) */
 	POS oypos;						/* y position of object (16.16) */
-	short ozval;					/* z position of object (16.0) (priority with list) */
+	sint16 ozval;					/* z position of object (16.0) (priority with list) */
+	uint16 ochar;					/* character id */
 	uint32 oblockmask;				/* mask to access correct bit with block bit array */
 	uint32 oflags2;					/* game flags, A7 */
 	OHEADER header;					/* object display information */
 	uint16 oid;						/* object id */
 	ADDRESS *oshape;				/* multipart shape */
-	uint16 ochar;						/* character id */
 	void *oimg;						/* pointer to image data table	*/
-	uint16 opal;						/* palette id #, A8 */
-	uint16 stringid;					/* id for string object */
+	void *osag;						/* ptr to source address, A12 */
+	void *oheap;					/* ptr to start of heap for object */
+	uint16 opal;					/* palette id #, A8 */
+	uint16 stringid;				/* id for string object */
 	XYTYPE osize;					/* size of object y:x, A9 */
 	XYTYPE oscale;					/* scale factor y:x */
 	uint16 oflags;					/* DMA control, flip stuff, A11 */
 	uint16 ovcache;					/* entry in vcache */
-	void *osag;						/* ptr to source address, A12 */
-	void *oheap;					/* ptr to start of heap for object */
 #if MULTI_OFF
 	P_RAM opinfo;					/* mod from arcade, multi part objs are really one part */
 #endif
@@ -359,7 +349,7 @@ void ss_70000(uint16 neg_flag);
 void ss_a0000(uint16 neg_flag);
 void ss_80000(uint16 neg_flag);
 void create_dumb_animators_w(DTBL_INIT *tbl,void *heap);
-void create_dumb_animators(DTBL_INITA *tbl,void *heap);
+void create_dumb_animators(DTBL_INIT *tbl,void *heap);
 
 void pit_scroll_proc(void);
 void bridge_list_scroll(OBJECT **pa0,sint32 pa1);

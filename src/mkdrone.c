@@ -1409,13 +1409,12 @@ void flipk_scan(void)
 
  Description:   scan routine for flip kick
 ******************************************************************************/
-DCHANCE c_hc = {200,d_hang_out};
 void hangout_check(void)
 {
 	if (diff>4 || dv_hangout==0)			// hard no hangouts
 		d_rets;
 
-	chance_do(&c_hc);
+	chance_do(200, d_hang_out);
 
 	return;
 }
@@ -1957,7 +1956,7 @@ void random_do(FUNC *pa0)
 }
 
 /******************************************************************************
- Function: void chance_do(DCHANCE *pa0)
+ Function: void chance_do(uint32 d_prop, FUNC d_routine)
 
  By: David Schwartz
 
@@ -1969,12 +1968,12 @@ void random_do(FUNC *pa0)
 
  Description: perform action if dice roll percent
 ******************************************************************************/
-void chance_do(DCHANCE *pa0)
+void chance_do(uint32 d_prop, FUNC d_routine)
 {
-	if (randper(pa0->d_prop)==SYSTEM_CARRY_CLR)
+	if (randper((uint16)d_prop)==SYSTEM_CARRY_CLR)
 		return;
 
-	stack_jump(pa0->d_routine);
+	stack_jump(d_routine);
 }
 
 /******************************************************************************
@@ -2173,7 +2172,7 @@ void d_getup(void)
 ******************************************************************************/
 void d_get_open(void)
 {
-	short ta5,ta6;
+	sint32 ta5,ta6;
 
 	/* get_my_dfe */
 	ta5=abs((current_proc->pa8)->oxpos.u.intpos-left_edge);

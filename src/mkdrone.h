@@ -17,12 +17,6 @@
  * 	DEFINITIONS
  */
 
-typedef struct dchance {
-	uint16 d_prop;		// prob of event to happen
-	FUNC d_routine;		// if event routine to jump to
-} DCHANCE;
-
-
 #define p_beware_a10 p_store7
 #define p_beware_a11 p_store6
 
@@ -116,7 +110,7 @@ void d_rapid_hi(void);
 void drone_rfp(uint16 pa0,uint16 pa1,uint16 pa2,uint16 pa9);
 uint16 ask_mr_diff(uint16 *pa0);
 void random_do(FUNC *pa0);
-void chance_do(DCHANCE *pa0);
+void chance_do(uint32 d_prop, FUNC d_routine);
 void drone_post_duck_hit(void);
 void d_wait_nonattack(uint16 pa10);
 void d_post_block(void);

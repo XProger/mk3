@@ -26,7 +26,7 @@
 void temple_calla(void);
 void candle_flame(void);
 
-DTBL_INITA tony_candle_table[] =
+DTBL_INIT tony_candle_table[] =
 {
 	{4,0xd5+2,0x2c-3,&a_tflame,&baklst7},
 	{4,0x14d+2,0x2c-3,&a_tflame,&baklst7},

@@ -198,7 +198,7 @@ COMB0:	/* comb0 */
 	else
 	{
 		/* combj */
-		current_proc->pdata.p_anicount=current_proc->a0;
+		current_proc->pdata.p_anicount=(uint16)current_proc->a0;
 		process_sleep(3);
 
 		current_proc->pdata.p_anicount-=3;

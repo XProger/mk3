@@ -28,7 +28,7 @@ typedef struct sk_ray
 typedef struct thankx
 {
 	char *txt;
-	uint16 sleep;
+	uint32 sleep;
 } THANKX;
 
 typedef struct dteam

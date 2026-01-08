@@ -4043,7 +4043,7 @@ void jax_proj_calla(void)
 }
 
 /******************************************************************************
- Function: void set_proj_vel(OBJECT *obj,sint32 vel,uint16 anirate)
+ Function: void set_proj_vel(OBJECT *obj,sint32 vel,uint32 anirate)
 
  By: David Schwartz
 
@@ -4057,7 +4057,7 @@ void jax_proj_calla(void)
 
  Description:	set a projectiles velocity
 ******************************************************************************/
-void set_proj_vel(OBJECT *obj,sint32 vel,uint16 anirate)
+void set_proj_vel(OBJECT *obj,sint32 vel,uint32 anirate)
 {
 	if (obj->oflags & M_FLIPH)
 		obj->oxvel.pos=-vel;

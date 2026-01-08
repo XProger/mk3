@@ -324,8 +324,8 @@ extern const STRKTBL *combo_strike_table[];
 /* set xy coordinates */
 #define set_xy_coordinates(_obj,_x,_y) \
 		{ \
-		(_obj)->oxpos.u.intpos=(_x); \
-		(_obj)->oypos.u.intpos=(_y); \
+		(_obj)->oxpos.u.intpos=(sint16)(_x); \
+		(_obj)->oypos.u.intpos=(sint16)(_y); \
 		}
 
 /* shake_him_up */

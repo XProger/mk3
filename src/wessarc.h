@@ -152,7 +152,7 @@ typedef struct
 	sequence_data	*pseq_info;			//*16
 }module_data;
 
-typedef void (*callfunc_t)();
+typedef void (*callfunc_t)(void);
 typedef struct
 {
 	uint8	active;				//*

@@ -453,15 +453,15 @@ uint16 do_next_a9_frame(OBJECT *obj)
 
 			case ANI_ADJUSTX:		// animation script "adjust x" command
 				offset=(sint16)(GET_LONG(current_proc->pa9)++);
-				offset=SCX(offset);
+				offset=(sint16)SCX(offset);
 				multi_adjust_xy(obj,(sint16)offset,0);
 				break;
 
 			case ANI_ADJUSTXY:	// animation script "adjust xy" command
 				offset=(sint16)GET_WORD(current_proc->pa9)++;
-				offset=SCX(offset);
+				offset=(sint16)SCX(offset);
 				offset1=(sint16)GET_WORD(current_proc->pa9)++;
-				offset1=SCY(offset1);
+				offset1=(sint16)SCY(offset1);
 				multi_adjust_xy(obj,offset,offset1);
 				break;
 
@@ -497,13 +497,13 @@ uint16 do_next_a9_frame(OBJECT *obj)
 			case ANI_OFFSET_XY:		// animation script offset xy
 				/* xoffset */
 				offset=(sint16)(GET_WORD(current_proc->pa9)++);
-				offset=SCX(offset);
+				offset=(sint16)SCX(offset);
 				if (obj->oflags & M_FLIPH)
 					offset=-offset;
 				obj->oxpos.u.intpos=offset+(current_proc->pdata.p_otherguy)->oxpos.u.intpos;
 
 				offset=(sint16)(GET_WORD(current_proc->pa9)++);
-				offset=SCY(offset);
+				offset=(sint16)SCY(offset);
 				obj->oypos.u.intpos=offset+(current_proc->pdata.p_otherguy)->oypos.u.intpos;
 				break;
 
@@ -1136,7 +1136,7 @@ void animate_a0_frames(uint16 sleep,uint16 frames)
 }
 
 /******************************************************************************
- Function: void init_anirate(uint16 anispeed)
+ Function: void init_anirate(uint32 anispeed)
 
  By: David Schwartz
 
@@ -1149,11 +1149,11 @@ void animate_a0_frames(uint16 sleep,uint16 frames)
  Description: 	init p_anirate and zero p_anicount so we will animate
 				on first call of next_anirate
 ******************************************************************************/
-void init_anirate(uint16 anispeed)
+void init_anirate(uint32 anispeed)
 {
-	current_proc->pdata.p_anirate=anispeed;			// set speed
+	current_proc->pdata.p_anirate=(uint16)anispeed;			// set speed
 
-	current_proc->pdata.p_anicount=(anispeed != NEVER_ANI) ? 1: anispeed;				// first call=animate, or never
+	current_proc->pdata.p_anicount=(uint16)((anispeed != NEVER_ANI) ? 1: anispeed);				// first call=animate, or never
 
 	return;
 }

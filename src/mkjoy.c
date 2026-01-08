@@ -1431,7 +1431,7 @@ void do_duck_block(void)
 }
 
 /******************************************************************************
- Function: void do_flip(uint16 ani_1,uint16 ani_2,sint32 wxvel,sint32 rxvel)
+ Function: void do_flip(sint32 ani_1,sint32 ani_2,sint32 wxvel,sint32 rxvel)
 
  By: David Schwartz
 
@@ -1446,9 +1446,9 @@ void do_duck_block(void)
 
  Description:	joy/drone angle jump routine
 ******************************************************************************/
-void do_flip(uint16 ani_1,uint16 ani_2,sint32 wxvel,sint32 rxvel)
+void do_flip(sint32 ani_1,sint32 ani_2,sint32 wxvel,sint32 rxvel)
 {
-	uint16 ani_flip;
+	sint32 ani_flip;
 	OBJECT *obj=current_proc->pa8;
 
 	/* determine run or walk jump velocity */

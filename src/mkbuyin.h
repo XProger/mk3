@@ -39,7 +39,7 @@ void elim2(uint16 *,uint16 *);
 char *get_buyin_msg(FNTSETUP *,uint16,uint16);
 char *get_ctc_msg(void);
 void countdown_objects(void);
-void shape_buyin_num(uint16 num,OBJECT *obj_num);
+void shape_buyin_num(sint32 num,OBJECT *obj_num);
 void buyin_pick(short *,short *);
 
 /*

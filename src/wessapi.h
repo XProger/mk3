@@ -207,17 +207,17 @@ extern char *wess_get_wmd_end (void);
 #define TRIGGER_LOOPED   (0x1L<< 7)
 #define TRIGGER_REVERB   (0x1L<< 8)
 
-typedef struct  {
-                    uint32   mask;
-                    uint8   volume;   /* 0-127 */
-                    uint8   pan;      /* 0-127, 64 center */
-                    short           patch;    /* 0-32767 */
-                    short           pitch;    /* -8192 to 8191 */
-                    uint8   mutemode; /* 0-7 */
-                    uint8   reverb;
-                    uint16  tempo;
-                    uint32   timeppq;
-                } TriggerPlayAttr;
+typedef struct {
+    uint32  mask;
+    uint8   volume;   /* 0-127 */
+    uint8   pan;      /* 0-127, 64 center */
+    sint16  patch;    /* 0-32767 */
+    sint16  pitch;    /* -8192 to 8191 */
+    uint8   mutemode; /* 0-7 */
+    uint8   reverb;
+    uint32  tempo;    // TODO og was 16-bit
+    uint32  timeppq;
+} TriggerPlayAttr;
 
     /* the basic sequence trigger call */
 

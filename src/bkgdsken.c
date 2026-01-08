@@ -42,7 +42,7 @@ void shao_storm_proc(void);
 
  Description:	setup the ending tornado
 ******************************************************************************/
-DTBL_INITA skdie_ani_table[]=
+DTBL_INIT skdie_ani_table[]=
 {
 	{5,SCX(0xd3)+0x11-6,SCY(0x2f)+0x12,&a_sknado,&baklst5},
 	{0}

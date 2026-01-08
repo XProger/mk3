@@ -43,7 +43,7 @@ uint16 loading_pal;
 
 typedef struct
 {
-	uint16 pid;									/* process id */
+	uint32 pid;									/* process id */
 	JUMPTBL proc_func;							/* function to excute */
 } SWTAB;
 

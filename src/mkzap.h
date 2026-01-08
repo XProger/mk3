@@ -222,7 +222,7 @@ OBJECT *get_proj_obj_m(OBJECT *);
 void tell_world_stk(uint16 pa0);
 void setup_proj_obj(OBJECT *);
 void i_am_a_sitting_duck(void);
-void set_proj_vel(OBJECT *,sint32,uint16);
+void set_proj_vel(OBJECT *,sint32,uint32);
 void delete_proj_and_die(OBJECT *);
 void zap_init(uint16,uint16,uint16,OBJECT *);
 void do_proj_sitting_duck(uint16);

@@ -116,7 +116,7 @@ typedef unsigned int uint32;
 typedef void (*FUNC)(void);                     /* void function(void) */
 typedef FUNC JUMPTBL;                           /* jump table definition */
 
-typedef uint16 (*FUNCW)();                      /* void function with a word return */
+typedef uint16 (*FUNCW)(void);                  /* void function with a word return */
 
 #define LOCKUP ASSERT(0)
 
@@ -154,13 +154,13 @@ typedef uint16 (*FUNCW)();                      /* void function with a word ret
 
 typedef intptr_t ADDRESS;
 
-#ifdef _DEBUG
+#if 1//def _DEBUG
     #define DBG_BREAK __debugbreak()
 
     #define Log(...) { printf(__VA_ARGS__); printf("\n"); }
-    #define ASSERT(expr) if (!(expr)) { Log("ASSERT:\n  %s:%d\n  %s => %s", __FILE__, __LINE__, __FUNCTION__, #expr); DBG_BREAK; }
+    #define ASSERT(expr) if (!(expr)) { Log("ASSERT:\n  %s:%d\n  %s => %s", __FILE__, (int)__LINE__, __FUNCTION__, #expr); DBG_BREAK; }
 #else
-    #define Log printf
+    #define Log(...)
     #define ASSERT(x)
 #endif
 
@@ -210,14 +210,6 @@ typedef union u_xytype {
 		sint16	ypos;			/* y position */
 	} u;
 } XYTYPE;
-
-/* rgb color info */
-typedef struct o_color {
-	uint8 red;
-	uint8 green;
-	uint8 blue;
-	uint16 rgb;
-} COLOR;
 
 /*
  *	DEFINITIONS

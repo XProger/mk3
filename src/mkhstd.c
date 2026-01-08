@@ -32,6 +32,8 @@
 
 extern HSCORE factory_initials[];
 
+RECT_PSX box;
+
 /******************************************************************************
  Function: void enter_initials(void)
 
@@ -158,8 +160,6 @@ void print_1_character(char ta0,short ta2x,short ta2y)
 	return;
 }
 
-
-RECT_PSX box;
 void get_initial_proc(void)
 {
 	uint16 ta2x,ta2y;
@@ -286,7 +286,7 @@ void box_entry(void)
 	ta8=ta10=0;					// debounce counters
 
 	/* boxm2 */
-	boxme(&box);							// draw a box and set current_proc->pa8 to start of box pieces
+	boxme();							// draw a box and set current_proc->pa8 to start of box pieces
 
 	/* boxm3 */
 	do
@@ -316,7 +316,7 @@ void box_entry(void)
 						valid_move();
 						box.y-=boxsize.u.ypos;
 						current_proc->a11-=ABC_PER_LINE;		// move offset pos
-						boxme(&box);
+						boxme();
 					}
 				}
 
@@ -329,7 +329,7 @@ void box_entry(void)
 						valid_move();
 						box.y+=boxsize.u.ypos;
 						current_proc->a11+=ABC_PER_LINE;
-						boxme(&box);
+						boxme();
 					}
 				}
 
@@ -342,7 +342,7 @@ void box_entry(void)
 						valid_move();
 						box.x-=boxsize.u.xpos;
 						current_proc->a11--;
-						boxme(&box);
+						boxme();
 					}
 				}
 
@@ -355,7 +355,7 @@ void box_entry(void)
 						valid_move();
 						box.x+=boxsize.u.xpos;
 						current_proc->a11++;
-						boxme(&box);
+						boxme();
 					}
 				}
 			}
@@ -367,14 +367,14 @@ void box_entry(void)
 			{
 				ta10=120;
 				valid_move();
-				boxme(&box);
+				boxme();
 				return;
 			}
 		}
 	} while (1);
 }
 
-void boxme(RECT_PSX *box)
+void boxme(void)
 {
 	OBJECT *obj;
 	OBJECT *objbase;
@@ -382,10 +382,10 @@ void boxme(RECT_PSX *box)
 	/* draw top portion of box */
 	current_proc->pa8=objbase=get_object();
 	objbase->oid=OID_CURSOR1;
-	objbase->oypos.u.intpos=box->y;
-	objbase->oxpos.u.intpos=box->x;
+	objbase->oypos.u.intpos=box.y;
+	objbase->oxpos.u.intpos=box.x;
 	objbase->osize.u.ypos=3;
-	objbase->osize.u.xpos=box->w;
+	objbase->osize.u.xpos=box.w;
 	objbase->oflags|=M_BOX_POLY;
 	objbase->header.t_xoffset=0xff;			// set rgb color
 	objbase->header.t_yoffset=0x80;
@@ -396,10 +396,10 @@ void boxme(RECT_PSX *box)
     obj = get_object();
     objbase->oslink = (PROCESS*)obj;
 	obj->oid=OID_CURSOR1;
-	obj->oypos.u.intpos=box->y+box->h;
-	obj->oxpos.u.intpos=box->x;
+	obj->oypos.u.intpos=box.y+box.h;
+	obj->oxpos.u.intpos=box.x;
 	obj->osize.u.ypos=3;
-	obj->osize.u.xpos=box->w;
+	obj->osize.u.xpos=box.w;
 	obj->oflags|=M_BOX_POLY;
 	obj->header.t_xoffset=0xff;			// set rgb color
 	obj->header.t_yoffset=0x80;
@@ -411,9 +411,9 @@ void boxme(RECT_PSX *box)
     obj = get_object();
     objbase->oslink = (PROCESS*)obj;
 	obj->oid=OID_CURSOR1;
-	obj->oypos.u.intpos=box->y;
-	obj->oxpos.u.intpos=box->x+box->w;
-	obj->osize.u.ypos=box->h+3;
+	obj->oypos.u.intpos=box.y;
+	obj->oxpos.u.intpos=box.x+box.w;
+	obj->osize.u.ypos=box.h+3;
 	obj->osize.u.xpos=3;
 	obj->oflags|=M_BOX_POLY;
 	obj->header.t_xoffset=0xff;			// set rgb color
@@ -426,9 +426,9 @@ void boxme(RECT_PSX *box)
     obj = get_object();
     objbase->oslink = (PROCESS*)obj;
 	obj->oid=OID_CURSOR1;
-	obj->oypos.u.intpos=box->y;
-	obj->oxpos.u.intpos=box->x;
-	obj->osize.u.ypos=box->h;
+	obj->oypos.u.intpos=box.y;
+	obj->oxpos.u.intpos=box.x;
+	obj->osize.u.ypos=box.h;
 	obj->osize.u.xpos=3;
 	obj->oflags|=M_BOX_POLY;
 	obj->header.t_xoffset=0xff;			// set rgb color

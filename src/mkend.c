@@ -525,7 +525,8 @@ void trick_buttons(int curr,int prev)
 void smoke_check_button(OBJECT *obj)
 {
 	uint16 *ta0,*ta2;
-	sint32 offset;
+	sint32 offset32;
+    uint16 offset;
 
 	current_proc->pa8=obj;
 
@@ -535,13 +536,14 @@ void smoke_check_button(OBJECT *obj)
 	{
 		ta2=&combo_1+current_proc->a0;		// a2 ---> combo ram to change
 
-		offset=(sint32)obj->oslink+(sint32)current_proc->a3;
-		if (offset<0)
-			offset=9;
-		if (offset>9)
-			offset=0;
+		offset32=(sint32)obj->oslink+(sint32)current_proc->a3;
+		if (offset32<0)
+			offset32=9;
+		if (offset32>9)
+			offset32=0;
+        offset = (uint16)offset32;
 
-		obj->oslink=(PROCESS*)offset;
+		obj->oslink=(PROCESS*)offset32;
 		*ta2=offset;					// stuff intro combo ram as well
 
 		switch (offset)		// stuff new offset into ram
@@ -797,7 +799,7 @@ void shao_kahn_death_fx(void)
 		current_proc->a0=f_no_sfx;
 		f_no_sfx=0;
 		tsound(0x91);				// play game over music
-		f_no_sfx=current_proc->a0;
+		f_no_sfx=(sint16)current_proc->a0;
 	}
 
 	show_ending_story(get_winner_ochar);		// music loaded on ending screen SCA3(0x21)
@@ -899,7 +901,7 @@ void rayman(void)
 {
 	OBJECT *obj;
 	OBJECT *oa11=current_proc->pa8;
-	uint16 aninum=current_proc->a11;
+	sint16 aninum=(sint16)current_proc->a11;
 	void *animframe;
 	sint16 *tbl;
 
@@ -1007,7 +1009,7 @@ void sk_ray_setup(void)
 	OBJECT *obj;
 	OBJECT *oa11=current_proc->pa8;
 	void *animframe;
-	uint16 aninum=current_proc->a11;
+	sint16 aninum=(sint16)current_proc->a11;
 
 	/* setup first death ray animation */
 	get_char_ani(ANIM_TABLE1,aninum);
@@ -1601,7 +1603,7 @@ void mk3_design_team(DTEAM *dptr)
 			gso_dmawnz_ns(oa0,(ADDRESS)dptr->t1,&team_anims,0);
 			alloc_cache((OIMGTBL *)dptr->t1,&team_anims,oa0);
 			animate(SINGLE_ANI,(OIMGTBL*)dptr->t1,oa0->oflags);
-			oa0->ozval=current_proc->a10;
+			oa0->ozval=(sint16)current_proc->a10;
 			current_proc->a10--;
 			insert_object(oa0,&objlst);
 			set_xy_coordinates(oa0,64+dptr->x1,104+dptr->y1-8);
@@ -1612,7 +1614,7 @@ void mk3_design_team(DTEAM *dptr)
             pal = (uint16*)COMPUTE_ADDR(pal, sizeof(OIMGTBL));
 			pal=(uint16 *)COMPUTE_ADDR(&team_anims, GET_LONG(pal));
 			ptemp->a11=(ADDRESS)team_fade_in;
-			ptemp->pa9=(void*)findpal(pal);
+			ptemp->pa9=(ADDRESS*)findpal(pal);
 			ptemp->pa8=(OBJECT*)pal;              // palette local
 
 			dptr++;

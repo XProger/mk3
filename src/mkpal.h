@@ -39,8 +39,8 @@
 typedef struct p_palqent {
 	uint16 csx;										/* dest x addr */
 	uint16 csy;										/* dest y addr */
-	sint16 count;										/* # of entries */
-	ADDRESS *csrc;									/* src address of clut */ // TODO padding?
+	sint32 count;									/* # of entries */
+	ADDRESS *csrc;									/* src address of clut */
 } PALQENT;
 
 typedef struct p_palinfo {

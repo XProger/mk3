@@ -35,7 +35,7 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
             break;
         }
 
-        case WM_DESTROY :
+        case WM_DESTROY:
         {
             PostQuitMessage(0);
             is_quit = 1;
@@ -49,10 +49,10 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
             break;
         }
 
-        case WM_KEYDOWN    :
-        case WM_KEYUP      :
-        case WM_SYSKEYUP   :
-        case WM_SYSKEYDOWN :
+        case WM_KEYDOWN:
+        case WM_KEYUP:
+        case WM_SYSKEYUP:
+        case WM_SYSKEYDOWN:
         {
             uint32 btn = 0;
             switch (wParam)
@@ -125,9 +125,9 @@ void app_fread(char *name, sint32 sync, void *buf)
 
     if (sync & FATAL_LOAD)
     {
-        buf = COMPUTE_ADDR(buf, -size);                                      // set dest ptr back length
-        buf = (void*)((intptr_t)buf - ((intptr_t)buf & 0x3));                                               // make sure we are uint32 aligned
-        finish_heap_ptr = buf;                                                   // set finish to correct position
+        buf = COMPUTE_ADDR(buf, -size);                         // set dest ptr back length
+        buf = (void*)((intptr_t)buf - ((intptr_t)buf & 0x3));   // make sure we are uint32 aligned
+        finish_heap_ptr = buf;                                  // set finish to correct position
     }
 
     fread(buf, 1, size, f);

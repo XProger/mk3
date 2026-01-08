@@ -316,15 +316,7 @@ uint16 get_back_pal(uint16 *pal_id)
 
 	}
 
-		return(get_fore_pal(pal_id));
-#if 0
-	while (1)
-	{
-		POLLING;
-	}
-#endif
-
-	return(0);									/* no available palettes */
+	return(get_fore_pal(pal_id));
 }
 
 /******************************************************************************

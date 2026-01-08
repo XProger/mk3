@@ -77,7 +77,7 @@ void backwards_ani(uint16,sint16);
 void backwards_ani2(uint16,sint16);
 void bani2(OBJECT *,uint16);
 void animate_a0_frames(uint16,uint16);
-void init_anirate(uint16);
+void init_anirate(uint32);
 void next_anirate(void);
 uint16 frame_a9(OBJECT *);
 void flip_multi(OBJECT *);

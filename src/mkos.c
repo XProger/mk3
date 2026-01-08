@@ -39,7 +39,7 @@ int InMainProc = 1;	// kludgy but will make a NULL
  Description:	This function sets up the active and free process link lists.
  				It also sets the active and process head ptrs.
 ******************************************************************************/
-void process_initialize()
+void process_initialize(void)
 {
 int loop;
 
@@ -289,7 +289,7 @@ PROCESS *process_exist(uint16 existid,uint16 mask)
  Description:	 This routine will kill the current process and set the current
 				 process to the previous process in the active list
 ******************************************************************************/
-void process_suicide()
+void process_suicide(void)
 {
 	PROCESS *proc_ptr,*proc_prev;
 	PROCESS *proc_kill;
@@ -360,7 +360,7 @@ void validate_process(void)
 }
 #endif
 
-void process_dispatch()
+void process_dispatch(void)
 {
 	InMainProc = 0;
 		
