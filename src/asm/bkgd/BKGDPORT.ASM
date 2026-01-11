@@ -189,11 +189,10 @@ _PORTAL17:
 _PORTAL17_TPG:
     SW 0,   165,   191,    0
 
-
-_PAL:
+PAL
     include BKGDPORT.PAL
 
-_IMG:
+IMG
     include BKGDPORT.IMG
 
 END_BKGD

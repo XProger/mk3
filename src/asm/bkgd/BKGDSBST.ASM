@@ -1470,14 +1470,11 @@ _a_crumple:
     SD _XPLODE12 - _street_anims
     SD 0
 
-    include BKGDSBST.FLR
-
-    ALIGN 4
-_PAL:
+PAL
     include BKGDSBST.PAL
 
-    ALIGN 4
-_IMG:
+IMG
     include BKGDSBST.IMG
+    include BKGDSBST.FLR
 
 END_BKGD

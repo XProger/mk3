@@ -171,10 +171,10 @@ _KANDLE1:
 _KANDLE1_TPG:
     SW 0,    49,    37,    0
 
-_PAL:
+PAL
     include BKGDTEMP.PAL
 
-_IMG:
+IMG
     include BKGDTEMP.IMG
     include BKGDTEMP.FLR
 

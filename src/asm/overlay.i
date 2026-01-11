@@ -56,9 +56,9 @@ END_BKGD macro
 _END:
     ALIGN 4
 ; OVL_HEADER
-    DD _IMG - _START
-    DD _PAL - _START
-    DD _END - _START
+    SD _PAL - _START
+    SD _IMG - _START
+    SD _END - _START
 	
     _DATA ENDS
     end

@@ -798,14 +798,12 @@ _a_tower_crumple:
     SD _TOWER_XPLODE12 - _tower_anims
     SD 0
 
-_PAL:
+PAL
     include BKGDSOUL.PAL
 
     ALIGN 4
-_IMG:
+IMG
     include BKGDSOUL.IMG
-
-    ALIGN 4
     include BKGDSOUL.FLR
 
 END_BKGD

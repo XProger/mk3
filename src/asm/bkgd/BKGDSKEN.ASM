@@ -252,10 +252,10 @@ _SSTORM11_TPG:
     SW 0,     1,    72,   0
 
 
-_PAL:
+PAL
     include BKGDSKEN.PAL
 
-_IMG:
+IMG
     include BKGDSKEN.IMG
 
 END_BKGD

@@ -722,15 +722,11 @@ _a_city_crumple:
     SD _CITY_XPLODE12-_city_anims
     SD 0
 
-_PAL:
+PAL
     include BKGDCITY.PAL
 
-_IMG:
+IMG
     include BKGDCITY.IMG
-
-    ALIGN 4
-FL_CITY:
-FL_BANK:
     include BKGDCITY.FLR
 
 END_BKGD

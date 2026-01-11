@@ -369,15 +369,11 @@ _LEAF8:
 LEAF8_TPG:
     SW 0,   233,   234,     0
 
-
-_PAL:
+PAL
     include BKGDBRIG.PAL
 
-_IMG:
+IMG
     include BKGDBRIG.IMG
-
-    ALIGN 4
-FL_BRIDG:
     include BKGDBRIG.FLR
 
 END_BKGD

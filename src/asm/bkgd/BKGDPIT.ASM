@@ -426,10 +426,10 @@ BLDXPD13_SUB:
     SD BLDXPD13_IMG - base_anims
     SW 157, 150, 78, 77
     
-_PAL:
+PAL
     include BKGDPIT.PAL
 
-_IMG:
+IMG
     include BKGDPIT.IMG
 
 END_BKGD

@@ -96,10 +96,10 @@ _raidfly_module:
     SD FORCE_EXIT
     SD 0
 
-_IMG:
+IMG
     include MKTITLE.IMG
 
-_PAL:
+PAL
     include MKTITLE.PAL
 
 END_BKGD

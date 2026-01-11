@@ -323,10 +323,10 @@ _MOONA28:
 _MOONA28_TPG:
     SW 1,   181,   139,    0
 
-_PAL:
+PAL
     include BKGDGRAV.PAL
 
-_IMG:
+IMG
     include BKGDGRAV.IMG
     include BKGDGRAV.FLR
 

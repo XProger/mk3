@@ -413,16 +413,11 @@ _EJBSPIKE:
 _EJBSPIKE_TPG:
     SW 4,    69,     1,    0
 
-;*********************************
-;**  FLOOR DATA                 **
-;*********************************
-FL_BELL:
-    include BKGDBELL.FLR
-
-_PAL:
+PAL
     include BKGDBELL.PAL
 
-_IMG:
+IMG
     include BKGDBELL.IMG
+    include BKGDBELL.FLR
 
 END_BKGD

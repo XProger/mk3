@@ -50,10 +50,10 @@ _mockpit_module:
     SD MKPIT4BMOD - _mockpit_module,worldtlx4
     SD 0,0
 
-_PAL:
+PAL
     include BKGDMOCK.PAL
 
-_IMG:
+IMG
     include BKGDMOCK.IMG
 
 END_BKGD
