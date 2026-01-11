@@ -179,9 +179,9 @@ typedef struct {
     sint32 w, h;
     uint32 u, v;
     uint32 du, dv;
-    uint32 clut;
     uint32 tpage;
     uint32 trans;
+    uint16 *clut;
 } PRIM;
 
 /* fixed point 16.16 union */
@@ -297,13 +297,13 @@ typedef struct c_reg {
 	ADDRESS _ecx;
 	ADDRESS _esi;
 	ADDRESS _edi;
-	ADDRESS unused[5];				// pad left over from psx version 
 } CONTEXT_PSX;
 
 
 /* Player Heap Area */
-#define PLAYER_HEAP_SIZE	(496745*2)
 #define COMMON_HEAP_SIZE    (48 * 1024)
+#define BKGD_HEAP_SIZE      (24 * 1024) // TODO reduce mkoption (pal per frame)
+#define PLAYER_HEAP_SIZE    (496745*2)
 
 /*
  *	RAM
@@ -334,15 +334,16 @@ __EXTERN__ uint32 image_dcomp_buffer[DECOMP_BUFFER_SIZE/4];  // holds both image
 __EXTERN__ uint32 *idcomp_ptr;							   // decomp buffer ptr to next free area
 __EXTERN__ uint32 *idcomp_base;
 
-__EXTERN__ uint8 player_heap[PLAYER_HEAP_SIZE]; // __attribute__ ((aligned(4)));
-__EXTERN__ uint8 common_heap[COMMON_HEAP_SIZE];
+__EXTERN__ uint8 common_heap[COMMON_HEAP_SIZE + BKGD_HEAP_SIZE + PLAYER_HEAP_SIZE];
+#define bkgd_heap   (common_heap + COMMON_HEAP_SIZE)
+#define player_heap (common_heap + COMMON_HEAP_SIZE + BKGD_HEAP_SIZE)
 
 __EXTERN__ uint8 *p1_heap;
 __EXTERN__ uint8 *p2_heap;
 
 typedef struct {
-    sint32 img_off;
     sint32 pal_off;
+    sint32 img_off;
     sint32 size;
 } OVL_HEADER;
 

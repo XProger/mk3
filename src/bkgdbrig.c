@@ -17,7 +17,6 @@
 #include "mkfx.h"
 #include "mkani.h"
 #include "mkinit.h"
-#include "mkpal.h"
 #include "mksound.h"
 #include "valloc.h"
 

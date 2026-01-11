@@ -135,13 +135,14 @@ __EXTERN__ uint32 bakbit2[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit 
 __EXTERN__ uint32 bakbit1[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #1 */
 
 // TODO use hw skew_7
+#if 0
 /* floor ram */
 //__EXTERN__ uint8 floor_src_buffer[FLOOR_X*FLOOR_Y] __attribute__ ((aligned (4)));				// src buffer area for floor
 #if ONE_FLOOR_BUFFER==0
 __EXTERN__ uint8 floor_draw_bufr[FLR_BUFFER_X*FLR_BUFFER_Y];// __attribute__ ((aligned (4)));		// draw buffer left half
 #endif
 __EXTERN__ uint8 floor_draw_buf[FLR_BUFFER_X*FLR_BUFFER_Y]; // __attribute__ ((aligned (4)));		// draw buffer right half
-
+#endif
 /* display stuff */
 __EXTERN__ uint16 noflip;						/* if set no page flipping needed */
 __EXTERN__ FUNC call_every_tick;			/* call routine every tick */

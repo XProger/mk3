@@ -27,7 +27,6 @@ int gCyrax;
 #include "mkblood.h"
 #include "mkjoy.h"
 #include "moves.h"
-#include "mkpal.h"
 #include "mksound.h"
 #include "valloc.h"
 #include "mkfile.h"

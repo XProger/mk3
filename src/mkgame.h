@@ -677,9 +677,6 @@ __EXTERN__ sint16 clk_ones;				/* clock ones digit */
 __EXTERN__ sint16 p1_shadadj;				/* player 1 shadow y adjustment ! */
 __EXTERN__ sint16 p2_shadadj;				/* player 2 shadow y adjustment ! */
 
-__EXTERN__ uint16 shadow_clt;				/* clt id for shadows */
-
-
 __EXTERN__ uint16 f_sans_throws;			// throwing disabled
 __EXTERN__ uint16 round_1_jsrp;
 __EXTERN__ uint16 round_23_jsrp;

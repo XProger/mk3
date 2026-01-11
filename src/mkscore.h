@@ -165,7 +165,6 @@ typedef struct cpentry
  *	RAM
  */
 __EXTERN__ CPENTRY score_ram[SCORE_RAM_CNT];
-__EXTERN__ uint16 score_pal;						/* address of score pal */
 __EXTERN__ uint16 boon_pal;						/* address of boon pal */
 
 

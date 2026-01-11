@@ -34,7 +34,7 @@
 /*
  *	PROTOTYPES 
  */
-void fade_this_pal(uint16 pa0,uint16 pa5,uint16 pa10,uint16 *pa11);
+void fade_this_pal(uint16 *pal,uint16 pa5,uint16 pa10,uint16 *pa11);
 void single_pal_fader(void);
 void newfade(uint16 *pa0,uint16 *pa1);
 void fast_fadeout_jsrp(uint16 pa10);

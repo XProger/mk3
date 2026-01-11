@@ -20,7 +20,6 @@
 #include "mkguys.h"
 #include "mkmark.h"
 #include "mkmain.h"
-#include "mkpal.h"
 #include "mkamode.h"
 #include "mkjoy.h"
 #include "mkinit.h"

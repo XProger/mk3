@@ -29,17 +29,14 @@
 #include "mkbug.h"
 #include "valloc.h"
 #include "mktext.h"
-#include "mkdiag.h"
 #include "psxsnd.h"
 #include "wessapi.h"
 #include "mksound.h"
-#include "mkpal.h"
 #include "mkopt.h"
 
 sint32 is_quit;
 
 extern uint16 f_white;
-uint16 loading_pal;
 
 typedef struct
 {
@@ -253,9 +250,6 @@ void mkinit(void)
 /****************************************************************************
 		 END MAIN LOOP CODE STUFF (mkinit.asm)
  ****************************************************************************/
-		/* palette transfers */
- 		transfer_palettes();
-
 		/* routine to run every vblank */
 		if (call_every_tick!=NULL)
 			call_every_tick();
@@ -369,7 +363,7 @@ void mkinit(void)
 				break;
 		}
 
-		prim.clut=get_fore_pal(LOADING_P);	//loading_pal;
+        prim.clut = LOADING_P;
 		prim.tpage=load_tpage;
 		prim.trans=0;
 		DrawPrim(&prim);

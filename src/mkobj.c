@@ -17,7 +17,6 @@
 #include "mkutil.h"
 #include "mkmain.h"
 #include "mkinit.h"
-#include "mkpal.h"
 #include "valloc.h"
 
 
@@ -113,8 +112,6 @@ void object_initialize(void)
 
 	swtemp1.padvalue=swtemp2.padvalue=0;				/* all previous switches are opened */
 
-	clear_pal();					/* initialize palette mananger */
-
 	f_auto_erase=1;
 
 	background_clear();				/* clear background vars and stuff */
@@ -125,17 +122,7 @@ void object_initialize(void)
 	scrnlrx=scrnlr2x=SCRNENDX;			/* init screen bottom right */
 	scrnlry=scrnlr2y=SCRNENDY;			/* init screen bottom right */
 
-	/* allocate perm palettes */
-	get_fore_pal(SCORE_P);				// palette #2 score
-	get_fore_pal(bpal_black_P);			// palette #3 black
-	get_fore_pal(bpal_white_P);			// palette #6 white
-	get_fore_pal(WHITE_p);			// palette #6 white
-	get_fore_pal(bpal_flash1_P);		// pallete #11 flash palette #1
-	get_fore_pal(bpal_flash2_P);		// pallete #12 flash palette #2
-	get_fore_pal(bpal_flash3_P);		// pallete #13 flash palette #3
-
 	// free any allocated objects that have not yet been freed
-
     free_all_objects();	
 	return;
 
@@ -803,7 +790,7 @@ void shadow_code(OBJECT *obj,short sadj)
 			prim.trans=1;
 			prim.tpage=(obj->header.tpage & (~(3<<5))) | (3<<5);
 
-			prim.clut=shadow_clt;
+            prim.clut = SHADOW_P;
 			prim.tpage=obj->header.tpage;
 
 			DrawPrim(&prim);
@@ -835,6 +822,7 @@ void shadow_code(OBJECT *obj,short sadj)
 ******************************************************************************/
 void floor_code_setup(void)
 {
+#if 0 // TODO hw floor skew
 	RECT_PSX rect;
 	uint8 *buffer;
 	uint8 *src,*start;
@@ -948,6 +936,7 @@ void floor_code_setup(void)
 	LoadImagePSX(&rect, (uint32*)floor_draw_buf);
 	//LOADIMAGE(&rect, (ADDRESS *)dbr);
 #endif
+#endif
 }
 
 /******************************************************************************
@@ -965,6 +954,7 @@ void floor_code_setup(void)
 ******************************************************************************/
 void floor_code(void)
 {
+#if 0 // TODO hw floor skew
 	PRIM prim;
 
 	if (f_skew==0)						// skew ground check
@@ -989,7 +979,7 @@ void floor_code(void)
 	prim.v=(uint8)(FLR_R_BASE_Y%256);
 	prim.x=160;
 	DrawPrim(&prim);							// add to order table
-
+#endif
 	return;
 }
 

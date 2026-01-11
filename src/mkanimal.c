@@ -26,7 +26,6 @@
 #include "mkanimal.h"
 #include "mkfatal.h"
 #include "mkblood.h"
-#include "mkpal.h"
 #include "mkfile.h"
 #include "mksound.h"
 #include "valloc.h"

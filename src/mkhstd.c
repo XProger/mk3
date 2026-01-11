@@ -17,7 +17,6 @@
 #include "mkutil.h"
 #include "mkani.h"
 #include "mkjoy.h"
-#include "mkpal.h"
 #include "mkguys.h"
 #include "mktext.h"
 #include "mkprop.h"

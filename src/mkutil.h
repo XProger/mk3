@@ -291,8 +291,8 @@ extern const STRKTBL *combo_strike_table[];
 #define delobj_lista4(_obj,_olist) del_loop((_obj),(_olist))
 
 /* delobjp(_proc) */
-#define delobjp(_obj) delpal((_obj)),delobj((_obj))
-#define delobjp2(_obj) delpal((_obj)),delobj2((_obj))
+#define delobjp(_obj) delobj((_obj))
+#define delobjp2(_obj) delobj2((_obj))
 
 /* gso_dmawnz, no dma flags to worry about, bypass setting */
 #define gso_dmawnz(_obj,_frm,_heap,_pal) (_obj)=get_single_obj((_frm),(_heap),(_pal),PFLAG_PALLOAD)

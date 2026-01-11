@@ -23,7 +23,6 @@
 #include "mkfile.h"
 #include "mkmain.h"
 #include "mkguys.h"
-#include "mkpal.h"
 #include "mkjoy.h"
 #include "mksound.h"
 #include "mkcanned.h"
@@ -663,9 +662,9 @@ void curs3(uint16 mug_index)
 		ermac(5);
 	obj->osize.yx=0x000a000a;
 
-	if (current_proc->pdata.p_store4==OID_CURSOR1)		// sony fix to deal with differnt method of flashing
-		obj->opal=get_fore_pal(bpal_flash1_P);
-	else obj->opal=get_fore_pal(bpal_flash2_P);
+    if (current_proc->pdata.p_store4 == OID_CURSOR1)		// sony fix to deal with differnt method of flashing
+        obj->opal = bpal_flash1_P;
+    else obj->opal = bpal_flash2_P;
 
 	obj->oid=current_proc->pdata.p_store4;
 	obj->ozval=2;

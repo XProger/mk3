@@ -7,16 +7,6 @@
 
  Mortal Kombat III File IO
 ******************************************************************************/
-#if 0
-extern sint32 sonyab_data[];
-extern sint32 sonya_data[];
-extern sint32 sonyaa_data[];
-extern sint32 sonyas_data[];
-extern sint32 sonyaf_data[];
-extern sint32 sonyf1_data[];
-#endif
-
-
 #define  FLUSH 1
 #define FLUSH_RAM 0			// 1=ram 0=rom
 #define SONY_CD_HACK 0                  // needed to deal with SONY sometimes loaded a bad sector at random times, not fix at this time and product needs to ship!!!
@@ -25,8 +15,6 @@ extern sint32 sonyf1_data[];
 #include "mkfile.h"
 #include "mkbkgd.h"
 #include "mkos.h"
-
-#include "mkpal.h"
 
 extern uint32 system_marker;
 extern uint16 f_load;
@@ -566,13 +554,14 @@ int level_overlay_load(uint16 level)
         p1_heap = p2_heap;
     }
 
-    CallOnBigStack((void*)app_fread, level_overlay_table[level], 0, player_heap);
+    CallOnBigStack((void*)app_fread, level_overlay_table[level], 0, bkgd_heap);
     memcpy(&ovl, ovl_last, sizeof(OVL_HEADER));
     ovl_start = ovl_last_start;
 
+    // TODO check mksken
     if (level != 60)
     {
-        p1_heap = &player_heap[ovl.size];
+        p1_heap = player_heap;
     }
 
     return(0);
@@ -586,7 +575,6 @@ void file_load_message(uint16 load_num)
 #if VS_OFF
 		clr_scrn();
 #endif
-		get_fore_pal(LOADING_P);
 		process_sleep(2);
 	}
 

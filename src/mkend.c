@@ -24,11 +24,9 @@
 #include "mkend.h"
 #include "mkmain.h"
 #include "mkbio.h"
-#include "mkpal.h"
 #include "mktext.h"
 #include "mkbuyin.h"
 #include "mksound.h"
-#include "mkbkgd.h"
 #include "valloc.h"
 #include "mkbonus.h"
 #include "mkladder.h"
@@ -438,7 +436,7 @@ void count_down_timer(void)
 	if ((objnum=get_object())==NULL)
 		ermac(5);
 	objnum->osize.yx=0x000a000a;
-	objnum->opal=get_fore_pal(WHITE_p);
+    objnum->opal = WHITE_p;
 	objnum->ozval=2;
 	shape_buyin_num(9,objnum);
 	objnum->oypos.u.intpos=SCY(0xa0);
@@ -1614,7 +1612,7 @@ void mk3_design_team(DTEAM *dptr)
             pal = (uint16*)COMPUTE_ADDR(pal, sizeof(OIMGTBL));
 			pal=(uint16 *)COMPUTE_ADDR(&team_anims, GET_LONG(pal));
 			ptemp->a11=(ADDRESS)team_fade_in;
-			ptemp->pa9=(ADDRESS*)findpal(pal);
+			ptemp->pa9=(ADDRESS*)pal; // TODO fade check pa9 usage (it was pal_id before)
 			ptemp->pa8=(OBJECT*)pal;              // palette local
 
 			dptr++;

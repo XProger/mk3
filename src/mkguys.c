@@ -19,7 +19,6 @@
 #include "mkani.h"
 #include "mkgame.h"
 #include "mkinit.h"
-#include "mkpal.h"
 
 #include "mkjoy.h"
 #include "mkdrone.h"
@@ -248,7 +247,7 @@ void get_player_palette(sint32 ugly, sint32 swap)
     }
     else
     {
-        obj->opal=get_fore_pal((uint16*)pal);
+        obj->opal = (uint16*)pal;
     }
 }
 

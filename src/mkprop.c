@@ -24,7 +24,6 @@
 #include "mkslam.h"
 #include "mkbug.h"
 #include "mkprop.h"
-#include "mkpal.h"
 #include "mksound.h"
 #include "mkdrone.h"
 

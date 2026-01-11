@@ -25,7 +25,6 @@
 #include "mkdiag.h"
 #include "mkfade.h"
 #include "mkguys.h"
-#include "mkpal.h"
 #include "mksound.h"
 #include "mkfile.h"
 
@@ -1251,8 +1250,7 @@ void opt_proc(void)
 
 	/* hilight palette of first choice */
 	obj=opt->cobj;
-	delpal(obj);
-	obj->opal=get_fore_pal(OPT_HILITE_COLOR);
+    obj->opal = OPT_HILITE_COLOR;
 
 	opt_done=1;
 	current_proc->pdata.p_store6=1;
@@ -1274,8 +1272,7 @@ void opt_proc(void)
 			/* move up */
 			if ( obj!=NULL )
 			{
-				delpal(obj);							// change back to original color
-				obj->opal=get_fore_pal(OPT_NORMAL_COLOR);
+                obj->opal = OPT_NORMAL_COLOR;			// change back to original color
 			}
 
 			if (current_proc->pdata.p_store1==0)
@@ -1287,8 +1284,7 @@ void opt_proc(void)
 
 			if ( obj!=NULL )
 			{
-				delpal(obj);							// set hilite color
-				obj->opal=get_fore_pal(OPT_HILITE_COLOR);
+                obj->opal = OPT_HILITE_COLOR;			// set hilite color
 			}
 
 			tsound(0x0c);
@@ -1303,8 +1299,7 @@ void opt_proc(void)
 				/* move down */
 				if ( obj!=NULL )
 				{
-					delpal(obj);							// set to orig color
-					obj->opal=get_fore_pal(OPT_NORMAL_COLOR);
+                    obj->opal = OPT_NORMAL_COLOR;			// set to orig color
 				}
 
 				current_proc->pdata.p_store1++;
@@ -1317,8 +1312,7 @@ void opt_proc(void)
 
 				if ( obj!=NULL )
 				{
-					delpal(obj);							// set hilite color
-					obj->opal=get_fore_pal(OPT_HILITE_COLOR);
+                    obj->opal = OPT_HILITE_COLOR;			// set hilite color
 				}
 
 				tsound(0x0c);
@@ -1338,8 +1332,7 @@ void opt_proc(void)
 
 	/* unhilite object */
 	obj=opt->cobj;
-	delpal(obj);
-	obj->opal=get_fore_pal(OPT_NORMAL_COLOR);
+    obj->opal = OPT_NORMAL_COLOR;
 
 	return;
 }
@@ -1490,7 +1483,7 @@ uint16 init_option_table(OPTLIST *otbl)
 		if ( otbl->lab_index != 255 )
 		{
 			obj=get_option_object(otbl->xlabel,otbl->y,otbl->lab_index);
-			obj->opal=get_fore_pal(OPT_NORMAL_COLOR);
+            obj->opal = OPT_NORMAL_COLOR;
 			insert_object(obj,&objlst2);
 			otbl->lobj=obj;							// link object into struct
 		}
@@ -1500,7 +1493,7 @@ uint16 init_option_table(OPTLIST *otbl)
 		{
 			obj=get_option_object(otbl->xchoice,otbl->y,*(otbl->choicetbl+otbl->index));
 			center_opt_obj(obj);
-			obj->opal=get_fore_pal(OPT_NORMAL_COLOR);
+            obj->opal = OPT_NORMAL_COLOR;
 			insert_object(obj,&objlst2);
 			otbl->cobj=obj;							// link object into struct
 		}
@@ -1511,7 +1504,7 @@ uint16 init_option_table(OPTLIST *otbl)
 
 	/* setup exit object */
 	obj=get_option_object(otbl->xlabel,otbl->y,otbl->lab_index);
-	obj->opal=get_fore_pal(OPT_NORMAL_COLOR);
+    obj->opal = OPT_NORMAL_COLOR;
 	insert_object(obj,&objlst2);
 	otbl->cobj=obj;							// link object into struct
 

@@ -18,7 +18,6 @@
 #include "mkguys.h"
 #include "mkmain.h"
 #include "mkgame.h"
-#include "mkpal.h"
 #include "mkfile.h"
 #include "mktext.h"
 
@@ -687,7 +686,7 @@ static uint16 stringid = 0;
 				}
 #else
 				obj->oid=OID_TEXT;				// stuff findable ID
-				obj->opal=get_fore_pal(fnt_state.fnt_pal);
+                obj->opal = fnt_state.fnt_pal;
 				obj->ozval=1;
 #endif
 
@@ -727,7 +726,7 @@ static uint16 stringid = 0;
 
 						obj->ozval=0;				// normal letters in front of shadows
 
-						obj->opal=get_fore_pal(bpal_black_P);		// shadow is done in black
+                        obj->opal = bpal_black_P;	// shadow is done in black
 
 						insert_object(obj,&objlst2);
 					}

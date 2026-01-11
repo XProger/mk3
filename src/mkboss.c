@@ -16,7 +16,6 @@
 #include "mkutil.h"
 #include "mkani.h"
 #include "mkjoy.h"
-#include "mkpal.h"
 #include "mkguys.h"
 #include "mkboss.h"
 #include "mkslam.h"

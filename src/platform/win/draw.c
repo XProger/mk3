@@ -73,13 +73,12 @@ void DrawPrim(PRIM *p)
     sint32 du = p->du;
     sint32 dv = p->dv;
     uint32 tpage = p->tpage;
-    uint32 clut = p->clut;
+    uint16 *clut_ptr = p->clut + 2; // skip num_colors
     uint32 trans = p->trans;
 
     uint8 index;
     uint16 clut_color;
     uint32 r, g, b;
-    uint16 *clut_ptr = EMU_VRAM + (((clut & 0x3F) << 4) + (clut >> 6) * 1024);
     sint32 ix, iy;
     sint32 iu, iv;
 

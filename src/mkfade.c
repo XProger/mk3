@@ -15,7 +15,6 @@
 #include "mkutil.h"
 #include "mkani.h"
 #include "mkguys.h"
-#include "mkpal.h"
 #include "mkfade.h"
 
 /******************************************************************************
@@ -163,7 +162,7 @@ uint16 *death_fade_excludes[] =
 };
 
 /******************************************************************************
- Function: void fade_this_pal(uint16 pa0,uint16 pa5,uint16 pa10,uint16 *pa11)
+ Function: void fade_this_pal(uint16 *pal,uint16 pa5,uint16 pa10,uint16 *pa11)
 
  By: David Schwartz
 
@@ -178,12 +177,12 @@ uint16 *death_fade_excludes[] =
 
  Description: 	setup a single palette fade
 ******************************************************************************/
-void fade_this_pal(uint16 pa0,uint16 pa5,uint16 pa10,uint16 *pa11)
+void fade_this_pal(uint16 *pal,uint16 pa5,uint16 pa10,uint16 *pa11)
 {
 	PROCESS *ptemp;
 
-	ptemp=CREATE(PID_FADEPAL,single_pal_fader);
-	ptemp->pa9=(ADDRESS*)pa0;
+	ptemp=CREATE(PID_FADEPAL,single_pal_fader); // TODO fade check pa9 (was pal_id)
+	ptemp->pa9=(ADDRESS*)pal;
 	ptemp->pa8=(OBJECT*)pa5;
 	ptemp->a10=(ADDRESS)pa10;
 	ptemp->a11=(ADDRESS)pa11;
@@ -208,6 +207,7 @@ void fade_this_pal(uint16 pa0,uint16 pa5,uint16 pa10,uint16 *pa11)
 ******************************************************************************/
 void single_pal_fader(void)
 {
+#if 0 // TODO fade
 	uint16 l;
 	PALINFO *palptr;
 
@@ -223,7 +223,7 @@ FORE_CLUT_START_Y+(l/CLUT_FACTOR),(uint16 *)(&(current_proc->Stack)));
 		process_sleep((sint32)current_proc->pa8);
 	}
 	while(GET_WORD(current_proc->a11)!=0xffff);
-
+#endif
 	process_suicide();
 }
 
@@ -812,6 +812,7 @@ void fadeout(uint16 **pa0)
 ******************************************************************************/
 void fader(uint16 **pa0,uint16 *pa11)
 {
+#if 0 // TODO fade
 	short i;
 	uint16 **ta7;
 	PROCESS *ptemp;
@@ -844,7 +845,7 @@ SKIPFADE:
 ;
 		}
 	}
-
+#endif
 	/* pallpx */
 	return;
 }
@@ -866,6 +867,7 @@ SKIPFADE:
 ******************************************************************************/
 void fadeproc(void)
 {
+#if 0 // TODO fade
 	uint16 ta2;
 	uint16 l;
 
@@ -879,7 +881,7 @@ void fadeproc(void)
 		palset_xfer(FORE_CLUT_START_X+((l%CLUT_FACTOR)<<CLUT_SHIFT_SIZE),FORE_CLUT_START_Y+(l/CLUT_FACTOR),(uint16 *)(&(current_proc->Stack)));
 		process_sleep(1);
 	}
-
+#endif
 	/* fadeprcx */
 	process_sleep(1);			// give last xfer a chance to go
 	process_suicide();

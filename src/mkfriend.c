@@ -21,7 +21,6 @@
 #include "mkanimal.h"
 #include "mkfriend.h"
 #include "mkfatal.h"
-#include "mkpal.h"
 #include "mksound.h"
 #include "mkcanned.h"
 #include "mkfile.h"

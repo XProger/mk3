@@ -23,12 +23,10 @@
 #include "mkrepell.h"
 #include "mkscore.h"
 #include "mkmain.h"
-#include "mkpal.h"
 #include "mkfile.h"
 #include "mksound.h"
 #include "psxsnd.h"
 #include "valloc.h"
-#include "mkobj.h"
 
 void *table_o_mods[] = {
     &subway_module,     //subway_module       ; 0
@@ -1123,7 +1121,7 @@ void setup_floor_info(void *modptr)
 
 	/* #2 - set const:pal */
 	temp=(uint16*)((uint8*)modtbl_ptr + (GET_LONG(modptr)++));
-	skew_constpal=get_fore_pal(temp);
+    skew_constpal = temp;
 
 	skew_oc=0;                                                                                              // off center = 0
 
@@ -1367,9 +1365,6 @@ void display_delete(OBJECT **baklst,XYTYPE *tl,XYTYPE *lr)
 		   (current_obj->oypos.u.intpos+current_obj->header.t_height<tl->u.ypos))
 		{
 			*((uint32 *)current_obj->oplink) &=~current_obj->oblockmask;      /* clear block bit, not in display list */
-
-			if (current_obj->opal !=0)                                      /* free up palette that object uses */
-				free_pal(current_obj->opal);
 
 			prev_obj->olink=current_obj->olink;             /* remove object and reconnect node */
 
@@ -1626,7 +1621,7 @@ int add_block(OBJECT **baklst,uint32 *bakbit,OBLOCK *bakblk,OHEADER *hdr_info,XY
 	obj->oflags=(bakblk->flags & (M_FLIPH+M_FLIPV));
 
 	/* set CLUT info */
-	obj->opal=get_back_pal((uint16*)((uint8*)blkclt + (sint32)(*(blkclt+((bakblk->flags & M_PAL)>>8)))));
+	obj->opal = (uint16*)((uint8*)blkclt + (sint32)(*(blkclt+((bakblk->flags & M_PAL)>>8))));
 
 	/* insert object onto display list ZY sort*/
 	insert_object(obj,baklst);
@@ -1800,7 +1795,6 @@ void background_blast(void)
 	}
 	while((skew_height-(ceiling_y-worldtly.u.intpos))>0);   // do until higher then floor height
 
-	free_pal(skew_constpal);                        // delete old floor palette!!
 	dallprc(PID_COMBO_MSG);
 	dallobj(OID_COMBO_MSG);
 

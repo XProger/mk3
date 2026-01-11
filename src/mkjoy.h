@@ -140,7 +140,6 @@ uint16 check_his_block_bit(void);
 void check_winner_status(void);
 void stop_me(OBJECT *);
 void set_x_vel(OBJECT *obj, sint32 vel);
-void walk_flip_check(void);
 int angle_scan(void);
 int look_for_angle(void);
 void do_backup(void);

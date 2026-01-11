@@ -245,7 +245,7 @@ typedef struct object {
 	void *oimg;						/* pointer to image data table	*/
 	void *osag;						/* ptr to source address, A12 */
 	void *oheap;					/* ptr to start of heap for object */
-	uint16 opal;					/* palette id #, A8 */
+	uint16 *opal;					/* palette id #, A8 */
 	uint16 stringid;				/* id for string object */
 	XYTYPE osize;					/* size of object y:x, A9 */
 	XYTYPE oscale;					/* scale factor y:x */
@@ -292,7 +292,7 @@ __EXTERN__ sint32 skew_oc;			// how far off (and direction) center
 __EXTERN__ short skew_y; 			// starting y position of floor
 __EXTERN__ short skew_height;		// floor height
 __EXTERN__ uint16 skew_stack;			// # of times to stack floor
-__EXTERN__ uint16 skew_constpal;		// skew: const:pal
+__EXTERN__ uint16 *skew_constpal;		// skew: const:pal
 __EXTERN__ uint8 *skew_sag;		// skew ground image pointer
 __EXTERN__ ADDRESS *skew_scroll;	// pointer to which scroller skew uses
 
@@ -523,128 +523,128 @@ extern void *dlists_end2[];
 #define SHADOW_P                bpal_black_P
 
 // mktitle
-#define title_module            player_heap[0x00000040]
-#define raidfly_module          player_heap[0x000000C8]
+#define title_module            bkgd_heap[0x00000040]
+#define raidfly_module          bkgd_heap[0x000000C8]
 
 // mkhscore
-#define hscore_module           player_heap[0x00000050]
+#define hscore_module           bkgd_heap[0x00000050]
 
 // mkcoin
-#define coin_module             player_heap[0x00000160]
+#define coin_module             bkgd_heap[0x00000160]
 
 // mkknstry
-#define storykn_module          player_heap[0x000001E4]
+#define storykn_module          bkgd_heap[0x000001E4]
 
 // mklkstry
-#define storylk_module          player_heap[0x000001E4]
+#define storylk_module          bkgd_heap[0x000001E4]
 
 // mkstry2
-#define story2a_module          player_heap[0x000005AC]
-#define story2b_module          player_heap[0x000005D8]
-#define story2c_module          player_heap[0x00000604]
+#define story2a_module          bkgd_heap[0x000005AC]
+#define story2b_module          bkgd_heap[0x000005D8]
+#define story2c_module          bkgd_heap[0x00000604]
 
 // mkstry3
-#define story3a_module          player_heap[0x00000790]
-#define story3b_module          player_heap[0x000007BC]
-#define story3c_module          player_heap[0x000007E8]
-#define story3d_module          player_heap[0x00000814]
+#define story3a_module          bkgd_heap[0x00000790]
+#define story3b_module          bkgd_heap[0x000007BC]
+#define story3c_module          bkgd_heap[0x000007E8]
+#define story3d_module          bkgd_heap[0x00000814]
 
 // mkszstry
-#define storysz_module          player_heap[0x000001E4]
+#define storysz_module          bkgd_heap[0x000001E4]
 
 // mkbio
-#define indbio_module           player_heap[0x00000000]
-#define jaxbio_module           player_heap[0x00000000]
-#define kanobio_module          player_heap[0x00000000]
-#define laobio_module           player_heap[0x00000000]
-#define liabio_module           player_heap[0x00000000]
-#define lkbio_module            player_heap[0x00000000]
-#define robo1bio_module         player_heap[0x00000000]
-#define robo2bio_module         player_heap[0x00000000]
-#define sgbio_module            player_heap[0x00000000]
-#define sonyabio_module         player_heap[0x00000000]
-#define stbio_module            player_heap[0x00000000]
-#define swatbio_module          player_heap[0x00000000]
-#define subbio_module           player_heap[0x00000000]
-#define tuskbio_module          player_heap[0x00000000]
+#define indbio_module           bkgd_heap[0x00000000]
+#define jaxbio_module           bkgd_heap[0x00000000]
+#define kanobio_module          bkgd_heap[0x00000000]
+#define laobio_module           bkgd_heap[0x00000000]
+#define liabio_module           bkgd_heap[0x00000000]
+#define lkbio_module            bkgd_heap[0x00000000]
+#define robo1bio_module         bkgd_heap[0x00000000]
+#define robo2bio_module         bkgd_heap[0x00000000]
+#define sgbio_module            bkgd_heap[0x00000000]
+#define sonyabio_module         bkgd_heap[0x00000000]
+#define stbio_module            bkgd_heap[0x00000000]
+#define swatbio_module          bkgd_heap[0x00000000]
+#define subbio_module           bkgd_heap[0x00000000]
+#define tuskbio_module          bkgd_heap[0x00000000]
 
 // mkgrad
-#define redgrad_module          player_heap[0x00000084]
-#define greengrad_module        player_heap[0x000000B0]
-#define bluegrad_module         player_heap[0x000000DC]
-#define ultimate_anims          player_heap[0x00000108]
+#define redgrad_module          bkgd_heap[0x00000084]
+#define greengrad_module        bkgd_heap[0x000000B0]
+#define bluegrad_module         bkgd_heap[0x000000DC]
+#define ultimate_anims          bkgd_heap[0x00000108]
 
 // mkmarkdt
-#define hidden_anims            player_heap[0x00000000]
-#define expld1                  (*(OIMGTBL*)&player_heap[0x00000000])
-#define expld2                  (*(OIMGTBL*)&player_heap[0x00000010])
-#define expld3                  (*(OIMGTBL*)&player_heap[0x00000020])
-#define expld4                  (*(OIMGTBL*)&player_heap[0x00000030])
-#define expld5                  (*(OIMGTBL*)&player_heap[0x00000040])
-#define expld6                  (*(OIMGTBL*)&player_heap[0x00000050])
-#define expld7                  (*(OIMGTBL*)&player_heap[0x00000060])
-#define expld8                  (*(OIMGTBL*)&player_heap[0x00000070])
-#define ship1                   (*(OIMGTBL*)&player_heap[0x0000007C])
-#define ship2                   (*(OIMGTBL*)&player_heap[0x0000008C])
-#define ship3                   (*(OIMGTBL*)&player_heap[0x0000009C])
-#define ship4                   (*(OIMGTBL*)&player_heap[0x000000AC])
-#define enemy1                  (*(OIMGTBL*)&player_heap[0x000000BC])
-#define enemy2                  (*(OIMGTBL*)&player_heap[0x000000CC])
-#define enemy3                  (*(OIMGTBL*)&player_heap[0x000000DC])
-#define enemy4                  (*(OIMGTBL*)&player_heap[0x000000EC])
-#define enemy5                  (*(OIMGTBL*)&player_heap[0x000000FC])
-#define enemy6                  (*(OIMGTBL*)&player_heap[0x0000010C])
-#define enemy7                  (*(OIMGTBL*)&player_heap[0x0000011C])
-#define enemy8                  (*(OIMGTBL*)&player_heap[0x0000012C])
-#define enemy9                  (*(OIMGTBL*)&player_heap[0x0000013C])
-#define enemy10                 (*(OIMGTBL*)&player_heap[0x0000014C])
-#define star                    (*(OIMGTBL*)&player_heap[0x0000015C])
+#define hidden_anims            bkgd_heap[0x00000000]
+#define expld1                  (*(OIMGTBL*)&bkgd_heap[0x00000000])
+#define expld2                  (*(OIMGTBL*)&bkgd_heap[0x00000010])
+#define expld3                  (*(OIMGTBL*)&bkgd_heap[0x00000020])
+#define expld4                  (*(OIMGTBL*)&bkgd_heap[0x00000030])
+#define expld5                  (*(OIMGTBL*)&bkgd_heap[0x00000040])
+#define expld6                  (*(OIMGTBL*)&bkgd_heap[0x00000050])
+#define expld7                  (*(OIMGTBL*)&bkgd_heap[0x00000060])
+#define expld8                  (*(OIMGTBL*)&bkgd_heap[0x00000070])
+#define ship1                   (*(OIMGTBL*)&bkgd_heap[0x0000007C])
+#define ship2                   (*(OIMGTBL*)&bkgd_heap[0x0000008C])
+#define ship3                   (*(OIMGTBL*)&bkgd_heap[0x0000009C])
+#define ship4                   (*(OIMGTBL*)&bkgd_heap[0x000000AC])
+#define enemy1                  (*(OIMGTBL*)&bkgd_heap[0x000000BC])
+#define enemy2                  (*(OIMGTBL*)&bkgd_heap[0x000000CC])
+#define enemy3                  (*(OIMGTBL*)&bkgd_heap[0x000000DC])
+#define enemy4                  (*(OIMGTBL*)&bkgd_heap[0x000000EC])
+#define enemy5                  (*(OIMGTBL*)&bkgd_heap[0x000000FC])
+#define enemy6                  (*(OIMGTBL*)&bkgd_heap[0x0000010C])
+#define enemy7                  (*(OIMGTBL*)&bkgd_heap[0x0000011C])
+#define enemy8                  (*(OIMGTBL*)&bkgd_heap[0x0000012C])
+#define enemy9                  (*(OIMGTBL*)&bkgd_heap[0x0000013C])
+#define enemy10                 (*(OIMGTBL*)&bkgd_heap[0x0000014C])
+#define star                    (*(OIMGTBL*)&bkgd_heap[0x0000015C])
 
 // mkdteam
-#define team_anims              player_heap[0x00000000]
-#define a_DAVE                  (*(OIMGTBL*)&player_heap[0x00000000])
-#define a_GREG                  (*(OIMGTBL*)&player_heap[0x00000010])
-#define a_GUIDO                 (*(OIMGTBL*)&player_heap[0x00000020])
-#define a_MARK                  (*(OIMGTBL*)&player_heap[0x00000030])
-#define a_ROB                   (*(OIMGTBL*)&player_heap[0x00000040])
-#define a_SCOTT                 (*(OIMGTBL*)&player_heap[0x00000050])
-#define T_DFORDEN               (*(OIMGTBL*)&player_heap[0x00000060])
-#define T_MICHIC                (*(OIMGTBL*)&player_heap[0x00000070])
-#define T_JOHNV                 (*(OIMGTBL*)&player_heap[0x00000080])
-#define T_BERAN                 (*(OIMGTBL*)&player_heap[0x00000090])
-#define T_ED                    (*(OIMGTBL*)&player_heap[0x000000A0])
-#define T_GOSKIE                (*(OIMGTBL*)&player_heap[0x000000B0])
-#define T_TOBIAS                (*(OIMGTBL*)&player_heap[0x000000C0])
+#define team_anims              bkgd_heap[0x00000000]
+#define a_DAVE                  (*(OIMGTBL*)&bkgd_heap[0x00000000])
+#define a_GREG                  (*(OIMGTBL*)&bkgd_heap[0x00000010])
+#define a_GUIDO                 (*(OIMGTBL*)&bkgd_heap[0x00000020])
+#define a_MARK                  (*(OIMGTBL*)&bkgd_heap[0x00000030])
+#define a_ROB                   (*(OIMGTBL*)&bkgd_heap[0x00000040])
+#define a_SCOTT                 (*(OIMGTBL*)&bkgd_heap[0x00000050])
+#define T_DFORDEN               (*(OIMGTBL*)&bkgd_heap[0x00000060])
+#define T_MICHIC                (*(OIMGTBL*)&bkgd_heap[0x00000070])
+#define T_JOHNV                 (*(OIMGTBL*)&bkgd_heap[0x00000080])
+#define T_BERAN                 (*(OIMGTBL*)&bkgd_heap[0x00000090])
+#define T_ED                    (*(OIMGTBL*)&bkgd_heap[0x000000A0])
+#define T_GOSKIE                (*(OIMGTBL*)&bkgd_heap[0x000000B0])
+#define T_TOBIAS                (*(OIMGTBL*)&bkgd_heap[0x000000C0])
 
 // mkoption
-#define options_module          player_heap[0x00000000]
-#define optcoin_module          player_heap[0x0000002C]
-#define a_opt_dragon            player_heap[0x00000250]
-#define options_anims           player_heap[0x00000250]
-#define a_logo                  player_heap[0x00000314]
-#define a_credit                player_heap[0x00000474]
-#define FRAME01                 player_heap[0x000004EC]
-#define POLE01                  player_heap[0x000005EC]
-#define optextbg_PAL            player_heap[0x00000970]
+#define options_module          bkgd_heap[0x00000000]
+#define optcoin_module          bkgd_heap[0x0000002C]
+#define a_opt_dragon            bkgd_heap[0x00000250]
+#define options_anims           bkgd_heap[0x00000250]
+#define a_logo                  bkgd_heap[0x00000314]
+#define a_credit                bkgd_heap[0x00000474]
+#define FRAME01                 bkgd_heap[0x000004EC]
+#define POLE01                  bkgd_heap[0x000005EC]
+#define optextbg_PAL            bkgd_heap[0x00000970]
 
 // mkpsel
-#define psel_module             player_heap[0x000001E0]
-#define psel_perm_list          player_heap[0x0000020C]
-#define ladder_module           player_heap[0x000003B8]
-#define ladder_perm_list        player_heap[0x000003FC]
-#define a_box_flip              player_heap[0x00000484]
-#define psel_anims              player_heap[0x00000484]
-#define a_badge_spin            player_heap[0x000004D0]
-#define MKCOIN_01               player_heap[0x000004FC]
-#define BOX_01                  player_heap[0x00000764]
-#define SCURSOR                 player_heap[0x0000081C]
-#define MKBRICK                 player_heap[0x00000830]
-#define MKBRICK2                player_heap[0x00000848]
-#define UPEVILA                 player_heap[0x00000860]
-#define UPEVILB                 player_heap[0x00000878]
-#define ochar_order_mugs        player_heap[0x000008D8]
-#define ochar_picked_palettes   player_heap[0x0000091C]
-#define emh_images              player_heap[0x00000960]
+#define psel_module             bkgd_heap[0x000001E0]
+#define psel_perm_list          bkgd_heap[0x0000020C]
+#define ladder_module           bkgd_heap[0x000003B8]
+#define ladder_perm_list        bkgd_heap[0x000003FC]
+#define a_box_flip              bkgd_heap[0x00000484]
+#define psel_anims              bkgd_heap[0x00000484]
+#define a_badge_spin            bkgd_heap[0x000004D0]
+#define MKCOIN_01               bkgd_heap[0x000004FC]
+#define BOX_01                  bkgd_heap[0x00000764]
+#define SCURSOR                 bkgd_heap[0x0000081C]
+#define MKBRICK                 bkgd_heap[0x00000830]
+#define MKBRICK2                bkgd_heap[0x00000848]
+#define UPEVILA                 bkgd_heap[0x00000860]
+#define UPEVILB                 bkgd_heap[0x00000878]
+#define ochar_order_mugs        bkgd_heap[0x000008D8]
+#define ochar_picked_palettes   bkgd_heap[0x0000091C]
+#define emh_images              bkgd_heap[0x00000960]
 
 #define OCHAR_ORDER_MUG(index)      (ADDRESS)GET_ITEM(ochar_order_mugs, ochar_order_mugs, index)
 #define OCHAR_PICKED_PALETTE(index) (void*)GET_ITEM(ochar_picked_palettes, ochar_picked_palettes, index)
@@ -654,16 +654,16 @@ extern void *dlists_end2[];
 #define character_sel_pals      (character_sel_anitabs + FT_MOTARO)
 
 // mkbuydt
-#define buyin_module            player_heap[0x00000000]
+#define buyin_module            bkgd_heap[0x00000000]
 
 // mkverse
-#define vs_module               player_heap[0x00000050]
-#define a_mklight               player_heap[0x0000007C]
-#define vs_anims                player_heap[0x0000007C]
-#define symbol_table            player_heap[0x000001C8]
-#define a_vs_v                  player_heap[0x000002A4]
-#define a_vs_s                  player_heap[0x0000037C]
-#define battle_digits           player_heap[0x00000474]
+#define vs_module               bkgd_heap[0x00000050]
+#define a_mklight               bkgd_heap[0x0000007C]
+#define vs_anims                bkgd_heap[0x0000007C]
+#define symbol_table            bkgd_heap[0x000001C8]
+#define a_vs_v                  bkgd_heap[0x000002A4]
+#define a_vs_s                  bkgd_heap[0x0000037C]
+#define battle_digits           bkgd_heap[0x00000474]
 
 #define BURNV1                  GET_ITEM(vs_anims, a_vs_v, 0)
 #define BURNS1                  GET_ITEM(vs_anims, a_vs_s, 0)
@@ -675,10 +675,10 @@ extern void *dlists_end2[];
 #define BATTLE                  ((void*)((ADDRESS)BATTLE0 - 16))
 
 // mkbell
-#define bell_module             player_heap[0x00000658]
-#define bell_perm_list          player_heap[0x00000700]
-#define bell2_module            player_heap[0x00000900]
-#define bell_anims              player_heap[0x00000954]
+#define bell_module             bkgd_heap[0x00000658]
+#define bell_perm_list          bkgd_heap[0x00000700]
+#define bell2_module            bkgd_heap[0x00000900]
+#define bell_anims              bkgd_heap[0x00000954]
 
 #define BELLHOLE2               GET_ITEM(bell_perm_list, bell_perm_list, 0)
 #define BELLHOLE1A              GET_ITEM(bell_perm_list, bell_perm_list, 1)
@@ -686,11 +686,11 @@ extern void *dlists_end2[];
 #define EJBSPIKE                GET_ITEM(bell_perm_list, bell_perm_list, 3)
 
 // mktemp
-#define temple_module           player_heap[0x0000079C]
-#define temple_perm_list        player_heap[0x00000824]
-#define temple_anims            player_heap[0x00000854]
-#define a_tflame                player_heap[0x00000854]
-#define a_candle_flame          player_heap[0x00000874]
+#define temple_module           bkgd_heap[0x0000079C]
+#define temple_perm_list        bkgd_heap[0x00000824]
+#define temple_anims            bkgd_heap[0x00000854]
+#define a_tflame                bkgd_heap[0x00000854]
+#define a_candle_flame          bkgd_heap[0x00000874]
 
 #define SKTORCH1                GET_ITEM(temple_perm_list, temple_perm_list, 0)
 #define SKTORCH2                GET_ITEM(temple_perm_list, temple_perm_list, 1)
@@ -705,24 +705,24 @@ extern void *dlists_end2[];
 #define KANDLE1                 GET_ITEM(temple_perm_list, temple_perm_list, 10)
 
 // mkgrav
-#define grave_module            player_heap[0x0000085C]
-#define grave_perm_list         player_heap[0x000008FC]
-#define tomb_table              player_heap[0x00000968]
-#define a_moon                  player_heap[0x000009C8]
-#define grave_anims             player_heap[0x000009C8]
+#define grave_module            bkgd_heap[0x0000085C]
+#define grave_perm_list         bkgd_heap[0x000008FC]
+#define tomb_table              bkgd_heap[0x00000968]
+#define a_moon                  bkgd_heap[0x000009C8]
+#define grave_anims             bkgd_heap[0x000009C8]
 
 #define MOONA28                 GET_ITEM(grave_perm_list, grave_perm_list, 13)
 
 // mkpit
-#define pit_module              player_heap[0x000009F8]
-#define pit_perm_list           player_heap[0x00000A60]
-#define pit_anims               player_heap[0x00000A74]
-#define a_saw                   player_heap[0x00000A78]
-#define a_arm2                  player_heap[0x00000AE0]
-#define a_leg                   player_heap[0x00000B1C]
-#define a_bone                  player_heap[0x00000B70]
-#define a_blood_explode         player_heap[0x00000BB4]
-#define a_pork                  player_heap[0x00000BDC]
+#define pit_module              bkgd_heap[0x000009F8]
+#define pit_perm_list           bkgd_heap[0x00000A60]
+#define pit_anims               bkgd_heap[0x00000A74]
+#define a_saw                   bkgd_heap[0x00000A78]
+#define a_arm2                  bkgd_heap[0x00000AE0]
+#define a_leg                   bkgd_heap[0x00000B1C]
+#define a_bone                  bkgd_heap[0x00000B70]
+#define a_blood_explode         bkgd_heap[0x00000BB4]
+#define a_pork                  bkgd_heap[0x00000BDC]
 
 #define SAW2                    GET_ITEM(pit_perm_list, pit_perm_list, 0)
 #define SAW4                    GET_ITEM(pit_perm_list, pit_perm_list, 1)
@@ -730,24 +730,24 @@ extern void *dlists_end2[];
 #define THRONEWALL              GET_ITEM(pit_perm_list, pit_perm_list, 3)
 
 // mksbst
-#define subway_module           player_heap[0x00000934]
-#define street_module           player_heap[0x000009B8]
-#define subway_perm_list        player_heap[0x00000A34]
-#define street_perm_list        player_heap[0x00000B6C]
-#define train_pieces            player_heap[0x00000CD4]
-#define unlit_object_table      player_heap[0x00000CE0]
-#define lit_object_table        player_heap[0x00000E40]
-#define street_anims            player_heap[0x00000FA0]
-#define a_storm                 player_heap[0x00001208]
-#define a_paper1_strt           player_heap[0x000012A4]
-#define a_big_paper_strt        player_heap[0x000012CC]
-#define a_lil_paper_strt        player_heap[0x000012F8]
-#define a_leaf_strt             player_heap[0x00001324]
-#define a_small_rock            player_heap[0x00001A98]
-#define a_med_rock              player_heap[0x00001AD0]
-#define a_large_rock            player_heap[0x00001B08]
-#define a_crumple               player_heap[0x00001B40]
-#define subflor_addr            player_heap[0x00001B74]
+#define subway_module           bkgd_heap[0x00000934]
+#define street_module           bkgd_heap[0x000009B8]
+#define subway_perm_list        bkgd_heap[0x00000A34]
+#define street_perm_list        bkgd_heap[0x00000B6C]
+#define train_pieces            bkgd_heap[0x00000CD4]
+#define unlit_object_table      bkgd_heap[0x00000CE0]
+#define lit_object_table        bkgd_heap[0x00000E40]
+#define street_anims            bkgd_heap[0x00000FA0]
+#define a_storm                 bkgd_heap[0x00001208]
+#define a_paper1_strt           bkgd_heap[0x000012A4]
+#define a_big_paper_strt        bkgd_heap[0x000012CC]
+#define a_lil_paper_strt        bkgd_heap[0x000012F8]
+#define a_leaf_strt             bkgd_heap[0x00001324]
+#define a_small_rock            bkgd_heap[0x00001A98]
+#define a_med_rock              bkgd_heap[0x00001AD0]
+#define a_large_rock            bkgd_heap[0x00001B08]
+#define a_crumple               bkgd_heap[0x00001B40]
+#define subflor_addr            bkgd_heap[0x0002FA24]
 
 #define bkgd_subway_anims       street_anims
 #define BKRAIL                  GET_ITEM(subway_perm_list, subway_perm_list, 0)
@@ -761,18 +761,18 @@ extern void *dlists_end2[];
 #define MEDIUM01                GET_ITEM(street_perm_list, street_perm_list, 53)
 
 // mkcity
-#define bank_module             player_heap[0x0000097C]
-#define roof_module             player_heap[0x000009D4]
-#define bank_perm_list          player_heap[0x00000A70]
-#define city_perm_list          player_heap[0x00000A80]
-#define bank_anims              player_heap[0x00000B7C]
-#define a_burn                  player_heap[0x00000BC4]
-#define city_anims              player_heap[0x00000BC4]
-#define a_storm_city            player_heap[0x00000BEC]
-#define a_city_small_rock       player_heap[0x000011AC]
-#define a_city_med_rock         player_heap[0x000011E4]
-#define a_city_large_rock       player_heap[0x0000121C]
-#define a_city_crumple          player_heap[0x00001254]
+#define bank_module             bkgd_heap[0x0000097C]
+#define roof_module             bkgd_heap[0x000009D4]
+#define bank_perm_list          bkgd_heap[0x00000A70]
+#define city_perm_list          bkgd_heap[0x00000A80]
+#define bank_anims              bkgd_heap[0x00000B7C]
+#define a_burn                  bkgd_heap[0x00000BC4]
+#define city_anims              bkgd_heap[0x00000BC4]
+#define a_storm_city            bkgd_heap[0x00000BEC]
+#define a_city_small_rock       bkgd_heap[0x000011AC]
+#define a_city_med_rock         bkgd_heap[0x000011E4]
+#define a_city_large_rock       bkgd_heap[0x0000121C]
+#define a_city_crumple          bkgd_heap[0x00001254]
 
 #define BANK_STBREAK1           GET_ITEM(bank_perm_list, bank_perm_list, 0)
 #define BANK_STBREAK2           GET_ITEM(bank_perm_list, bank_perm_list, 1)
@@ -782,20 +782,20 @@ extern void *dlists_end2[];
 #define CITY_MEDIUM01           GET_ITEM(city_perm_list, city_perm_list, 26)
 
 // mksoul
-#define soul_module             player_heap[0x00000C0C]
-#define tower_module            player_heap[0x00000CA0]
-#define nowall_module           player_heap[0x00000D28]
-#define soul_perm_list          player_heap[0x00000DAC]
-#define tower_perm_list         player_heap[0x00000DEC]
-#define soul_anims              player_heap[0x00000EC8]
-#define a_soul_na_do            player_heap[0x00000F10]
-#define a_torch                 player_heap[0x0000103C]
-#define tower_anims             player_heap[0x0000103C]
-#define a_tower_small_rock      player_heap[0x00001558]
-#define a_tower_med_rock        player_heap[0x00001590]
-#define a_tower_large_rock      player_heap[0x000015C8]
-#define a_tower_crumple         player_heap[0x00001600]
-#define soflor_addr             player_heap[0x0002AD7C]
+#define soul_module             bkgd_heap[0x00000C0C]
+#define tower_module            bkgd_heap[0x00000CA0]
+#define nowall_module           bkgd_heap[0x00000D28]
+#define soul_perm_list          bkgd_heap[0x00000DAC]
+#define tower_perm_list         bkgd_heap[0x00000DEC]
+#define soul_anims              bkgd_heap[0x00000EC8]
+#define a_soul_na_do            bkgd_heap[0x00000F10]
+#define a_torch                 bkgd_heap[0x0000103C]
+#define tower_anims             bkgd_heap[0x0000103C]
+#define a_tower_small_rock      bkgd_heap[0x00001558]
+#define a_tower_med_rock        bkgd_heap[0x00001590]
+#define a_tower_large_rock      bkgd_heap[0x000015C8]
+#define a_tower_crumple         bkgd_heap[0x00001600]
+#define soflor_addr             bkgd_heap[0x0002AD7C]
 
 #define SONADO1                 GET_ITEM(soul_perm_list, soul_perm_list, 0)
 #define SOUL_STBREAK1           GET_ITEM(soul_perm_list, soul_perm_list, 12)
@@ -805,52 +805,52 @@ extern void *dlists_end2[];
 #define TOWER_MEDIUM01          GET_ITEM(tower_perm_list, tower_perm_list, 18)
 
 // mkbrig
-#define bridge_module           player_heap[0x00000338]
-#define bridge_perm_list        player_heap[0x00000398]
-#define bridge_anims            player_heap[0x00000428]
-#define a_paper1                player_heap[0x00000428]
-#define a_big_paper             player_heap[0x00000450]
-#define a_lil_paper             player_heap[0x0000047C]
-#define a_leaf                  player_heap[0x000004A8]
+#define bridge_module           bkgd_heap[0x00000338]
+#define bridge_perm_list        bkgd_heap[0x00000398]
+#define bridge_anims            bkgd_heap[0x00000428]
+#define a_paper1                bkgd_heap[0x00000428]
+#define a_big_paper             bkgd_heap[0x00000450]
+#define a_lil_paper             bkgd_heap[0x0000047C]
+#define a_leaf                  bkgd_heap[0x000004A8]
 
 // mkportal
-#define portal_module           player_heap[0x000001E4]
-#define portal_perm_list        player_heap[0x00000238]
-#define portal_anims            player_heap[0x00000274]
-#define a_portal_zap            player_heap[0x00000274]
+#define portal_module           bkgd_heap[0x000001E4]
+#define portal_perm_list        bkgd_heap[0x00000238]
+#define portal_anims            bkgd_heap[0x00000274]
+#define a_portal_zap            bkgd_heap[0x00000274]
 
 #define PORTAL01                GET_ITEM(portal_perm_list, portal_perm_list, 0)
 
 // mkmock
-#define mockpit_module          player_heap[0x000004C0]
+#define mockpit_module          bkgd_heap[0x000004C0]
 
 // mksken
-#define skdie1_module           player_heap[0x000003E4]
-#define skdie2_module           player_heap[0x0000045C]
-#define skdiepit_module         player_heap[0x000004C4]
-#define skend_perm_list         player_heap[0x0000052C]
-#define a_sknado                player_heap[0x00000568]
-#define sk_anims                player_heap[0x00000568]
-#define a_storm_shao            player_heap[0x00000630]
+#define skdie1_module           bkgd_heap[0x000003E4]
+#define skdie2_module           bkgd_heap[0x0000045C]
+#define skdiepit_module         bkgd_heap[0x000004C4]
+#define skend_perm_list         bkgd_heap[0x0000052C]
+#define a_sknado                bkgd_heap[0x00000568]
+#define sk_anims                bkgd_heap[0x00000568]
+#define a_storm_shao            bkgd_heap[0x00000630]
 
 #define SSTORM01                GET_ITEM(skend_perm_list, skend_perm_list, 8)
 
 // mkenddt
-#define kanoend_module          player_heap[0x00000000]
-#define sonyaend_module         player_heap[0x00000000]
-#define jaxend_module           player_heap[0x00000000]
-#define indianend_module        player_heap[0x00000000]
-#define subzeroend_module       player_heap[0x00000000]
-#define swatend_module          player_heap[0x00000000]
-#define liaend_module           player_heap[0x00000000]
-#define robo1end_module         player_heap[0x00000000]
-#define robo2end_module         player_heap[0x00000000]
-#define laoend_module           player_heap[0x00000000]
-#define tuskend_module          player_heap[0x00000000]
-#define sheevaend_module        player_heap[0x00000000]
-#define shangend_module         player_heap[0x00000000]
-#define lkangend_module         player_heap[0x00000000]
-#define smokeend_module         player_heap[0x00000000]
-#define godsend_module          player_heap[0x00000000]
+#define kanoend_module          bkgd_heap[0x00000000]
+#define sonyaend_module         bkgd_heap[0x00000000]
+#define jaxend_module           bkgd_heap[0x00000000]
+#define indianend_module        bkgd_heap[0x00000000]
+#define subzeroend_module       bkgd_heap[0x00000000]
+#define swatend_module          bkgd_heap[0x00000000]
+#define liaend_module           bkgd_heap[0x00000000]
+#define robo1end_module         bkgd_heap[0x00000000]
+#define robo2end_module         bkgd_heap[0x00000000]
+#define laoend_module           bkgd_heap[0x00000000]
+#define tuskend_module          bkgd_heap[0x00000000]
+#define sheevaend_module        bkgd_heap[0x00000000]
+#define shangend_module         bkgd_heap[0x00000000]
+#define lkangend_module         bkgd_heap[0x00000000]
+#define smokeend_module         bkgd_heap[0x00000000]
+#define godsend_module          bkgd_heap[0x00000000]
 
 #endif /* __mk_bkgd_h__ */

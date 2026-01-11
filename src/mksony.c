@@ -14,7 +14,6 @@
 #include "mkobj.h"
 #include "mkos.h"
 #include "mkgame.h"
-#include "mkpal.h"
 #include "mkmain.h"
 #include "mkinit.h"
 #include "mkguys.h"

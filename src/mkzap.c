@@ -16,7 +16,6 @@
 #include "mkgame.h"
 #include "mkutil.h"
 #include "mkani.h"
-#include "mkpal.h"
 #include "mkguys.h"
 #include "mkboss.h"
 #include "moves.h"

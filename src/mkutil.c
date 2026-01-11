@@ -16,7 +16,6 @@
 #include "mkutil.h"
 #include "mkani.h"
 #include "mkjoy.h"
-#include "mkpal.h"
 #include "mkscore.h"
 #include "mkguys.h"
 #include "mkfile.h"
@@ -26,8 +25,6 @@
 #include "moves.h"
 #include "valloc.h"
 #include "psxsnd.h"
-
-#include "mkobj.h"
 
 /******************************************************************************
  Function: void back_to_normal(void)
@@ -265,9 +262,6 @@ void boonpal_stuff(void)
 	pal=(uint16*)(((ADDRESS)GET_LONG(fl_ptr)++) + current_proc->a11);           // get palette addr
 	sleep=GET_WORD(fl_ptr)++;                       // get sleep time
 
-	if ((palid=findpal(pal))==UNKNOWN_PAL)
-		ermac(9);
-
 	/* nrgbs1 */
 	fl_top=fl_ptr;
 
@@ -282,14 +276,14 @@ void boonpal_stuff(void)
 			*(pal+4)=*(pal+5)=*(pal+6)=*(pal+7)=*(pal+8)=*(pal+9)=*(pal+10)=*(pal+11)=*(pal+3);
 			*(pal+12)=*(pal+13)=*(pal+14)=*(pal+15)=*(pal+16)=*(pal+17)=*(pal+18)=*(pal+19)=*(pal+3);
 			*(pal+20)=*(pal+21)=*(pal+22)=*(pal+23)=*(pal+24)=*(pal+25)=*(pal+26)=*(pal+27)=*(pal+3);
-
+#if 0 // TODO check boonpal
 			/* setup xfer */
 			palset_xfer((FORE_CLUT_START_X+((palid%CLUT_FACTOR)<<CLUT_SHIFT_SIZE)),(FORE_CLUT_START_Y+(palid/CLUT_FACTOR)),pal);
-
+#endif
 			process_sleep(sleep);
 
 		}
-		while(*((uint16 *)fl_ptr)!=END_STUFF);
+		while(*((uint16 *)fl_ptr));
 
 		fl_ptr=fl_top;                  // start over again
 	}
@@ -1053,14 +1047,10 @@ void delete_slave(void)
 
  Description:   Calls murder_myoinit and then set the second palette to the vogel score palette
 ******************************************************************************/
-extern uint16 loading_pal;
 void murder_myoinit_score(void)
 {
 	murder_myoinit();
 	setup_score_ram();
-
-	score_pal=get_fore_pal(SCORE_P);
-	loading_pal=get_fore_pal(LOADING_P);
 
 	return;
 }
@@ -1219,8 +1209,6 @@ void koc2(OBJECT **olist,uint16 id,uint16 mask)
 
 		if ((obj_ptr->oid & mask)==id)
 		{
-			free_pal(obj_ptr->opal);                        // dec palette count
-
 			obj_prev->olink=obj_ptr->olink;                 // unlink kill node from active */
 
 			obj_ptr->olink=obj_free;                                // insert killed node into free area */
@@ -1285,16 +1273,13 @@ void change_oid_list(OBJECT **olist,uint16 oldid,uint16 newid)
 ******************************************************************************/
 void swpal(void *charpal,OBJECT *obj)
 {
-	delpal(obj);
-
     // TODO move into get_fore_pal or something
     if ((ADDRESS)charpal < 0x400000)
     {
         charpal = (uint8*)obj->oheap + (ADDRESS)charpal;
     }
 
-	if ((obj->opal = get_fore_pal((uint16*)charpal)) == 0)
-		ermac(8);
+    obj->opal = (uint16*)charpal;
 }
 
 /******************************************************************************
@@ -1765,7 +1750,7 @@ OBJECT *object_setup(OIMGTBL *frame, void *heapptr, void *palram, uint16 getpal)
             palram = (uint8*)heapptr + (ADDRESS)palram;
         }
 
-        obj->opal = get_fore_pal((uint16 *)palram);
+        obj->opal = (uint16 *)palram;
 	}
 
 	/* gobj8 */
@@ -1812,7 +1797,7 @@ OBJECT *gbo_dmawnz(OIMGTBL *frame,void *heapptr,void *palram)
         palram = (uint8*)heapptr + (ADDRESS)palram;
     }
 
-	obj->opal=get_back_pal((uint16 *)palram);
+    obj->opal = (uint16 *)palram;
 
 	obj->ozval=0;                                                   // initial z
 	obj->oimg=(void *)frame;
@@ -1939,8 +1924,6 @@ void delolist(OBJECT **obj_list)
 	{
 		kilobj=obj;
 		obj=obj->olink;                         // save next link
-
-		delpal(kilobj);                         // delete the palette 1st
 
 		kilobj->olink=obj_free;         // object --> top o free list
 		obj_free=kilobj;                        // object is top o free list
@@ -2080,8 +2063,6 @@ void start_shadows(void)
 	p1_obj->oflags2|=M_SHADOW;                      // set shadow bit
 
 	p2_obj->oflags2|=M_SHADOW;                      // set shadow bit
-
-	shadow_clt=get_fore_pal(SHADOW_P);                      /* load shadow palette */
 
 	return;
 }

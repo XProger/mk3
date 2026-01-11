@@ -26,7 +26,6 @@
 #include "mkjoy.h"
 #include "mkdrone.h"
 #include "mkguys.h"
-#include "mkpal.h"
 #include "mkvs.h"
 #include "mkrepell.h"
 #include "mkslam.h"

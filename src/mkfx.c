@@ -18,7 +18,6 @@
 #include "mkutil.h"
 #include "moves.h"
 #include "mkani.h"
-#include "mkpal.h"
 #include "mkmain.h"
 #include "mktext.h"
 #include "mkfx.h"
@@ -1436,8 +1435,7 @@ void setup_combo_message(short pa4x,short pa4y,void *pa5,uint16 pa6,uint16 pa11)
 	gso_dmawnz_ns_coor(obj,(ADDRESS)pa5,&combo_heap,0,pa4x,pa4y);
 	alloc_cache(pa5,&combo_heap,obj);
 	/* arcade mod, need to remap palette for message from white_p to score_p */
-	delpal(obj);
-	obj->opal=get_fore_pal(SCORE_P);
+    obj->opal = SCORE_P;
 
 	obj->oid=OID_COMBO_MSG;
 	((OBJECT *)(current_proc->pa9))->oid=OID_COMBO_MSG;

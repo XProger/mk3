@@ -52,7 +52,6 @@
     <ClCompile Include="..\..\mkobj.c" />
     <ClCompile Include="..\..\mkopt.c" />
     <ClCompile Include="..\..\mkos.c" />
-    <ClCompile Include="..\..\mkpal.c" />
     <ClCompile Include="..\..\mkprop.c" />
     <ClCompile Include="..\..\mkr1.c" />
     <ClCompile Include="..\..\mkreact.c" />
@@ -114,7 +113,6 @@
     <ClInclude Include="..\..\mkobj.h" />
     <ClInclude Include="..\..\mkopt.h" />
     <ClInclude Include="..\..\mkos.h" />
-    <ClInclude Include="..\..\mkpal.h" />
     <ClInclude Include="..\..\mkprop.h" />
     <ClInclude Include="..\..\mkr1.h" />
     <ClInclude Include="..\..\mkreact.h" />

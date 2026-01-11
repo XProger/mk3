@@ -23,7 +23,6 @@
 #include "mkutil.h"
 #include "mkani.h"
 #include "moves.h"
-#include "mkmain.h"
 #include "mksel.h"
 #include "mkjoy.h"
 #include "mkopt.h"
@@ -34,7 +33,6 @@
 #include "mktext.h"
 #include "mkvs.h"
 #include "mkfx.h"
-#include "mkpal.h"
 #include "mkfade.h"
 #include "mkbonus.h"
 #include "mkreact.h"
@@ -1976,8 +1974,6 @@ void amode_demo_game(void)
 	object_initialize();
 	//clear_sound_ram();
 	setup_score_ram();
-	get_fore_pal(SCORE_P);
-	get_fore_pal(LOADING_P);
 
 	diff=5;
 

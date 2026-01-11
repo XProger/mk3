@@ -19,7 +19,6 @@
 #include "mkani.h"
 #include "mkjoy.h"
 #include "mkmain.h"
-#include "mkpal.h"
 #include "mktext.h"
 #include "mkbuyin.h"
 #include "mksound.h"
@@ -465,7 +464,7 @@ void countdown_objects(void)
 		ermac(5);
 
 	obj->osize.yx=0x000a000a;
-	obj->opal=get_fore_pal(WHITE_p);
+    obj->opal = WHITE_p;
 
 	obj->ozval=2;
 	buyin_pick(&x,&y);

@@ -19,7 +19,6 @@
 #include "mkjoy.h"
 #include "mkguys.h"
 #include "mkinit.h"
-#include "mkpal.h"
 #include "mkmain.h"
 #include "mksound.h"
 #include "mkladder.h"

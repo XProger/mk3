@@ -609,7 +609,7 @@ void update_control_panel(void)
 //WIN95 COMPENSATE FOR PLAYSTATION ALIGN BUG
 //WIN95					setXYWH(prim,sr_ptr->x0+2,sr_ptr->y0+1,(p1_bar_view*80/100)-1,POWERBAR_Y_SIZE);
 					setXYWH(prim,sr_ptr->x0+1,sr_ptr->y0+1,SCX(p1_bar_view),POWERBAR_Y_SIZE);
-					prim.clut=score_pal;
+                    prim.clut = SCORE_P;
 					prim.tpage=control_floor_tpage;
 					setUVWH(prim,cp->u0,cp->v0,cp->w,cp->h);
 					prim.trans=0;
@@ -621,7 +621,7 @@ void update_control_panel(void)
 //WIN95 COMPENSATE FOR PLAYSTATION ALIGN BUG
 //WIN95					setXYWH(prim,sr_ptr->x0+1-(p2_bar_view*80/100),sr_ptr->y0+1,(p2_bar_view*80/100)-1,POWERBAR_Y_SIZE);
 					setXYWH(prim,sr_ptr->x0-SCX(p2_bar_view),sr_ptr->y0+1,SCX(p2_bar_view),POWERBAR_Y_SIZE);
-					prim.clut=score_pal;
+					prim.clut = SCORE_P;
 					prim.tpage=control_floor_tpage;
 					setUVWH(prim,cp->u0,cp->v0,cp->w,cp->h);
 					prim.trans=0;
@@ -631,7 +631,7 @@ void update_control_panel(void)
 				case P1_TURBO_SPEC:
 					cp=control_panel_info+TURBO_FILL_BAR;
 					setXYWH(prim,sr_ptr->x0,sr_ptr->y0,SCX(p1_turbo_view),TURBOBAR_Y_SIZE);
-					prim.clut=score_pal;
+					prim.clut = SCORE_P;
 					prim.tpage=control_floor_tpage;
 					setUVWH(prim,cp->u0,cp->v0,cp->w,cp->h);
 					prim.trans=0;
@@ -641,7 +641,7 @@ void update_control_panel(void)
 				case P2_TURBO_SPEC:
 					cp=control_panel_info+TURBO_FILL_BAR;
 					setXYWH(prim,sr_ptr->x0-SCX(p2_turbo_view),sr_ptr->y0,SCX(p2_turbo_view),TURBOBAR_Y_SIZE);
-					prim.clut=score_pal;
+					prim.clut = SCORE_P;
 					prim.tpage=control_floor_tpage;
 					setUVWH(prim,cp->u0,cp->v0,cp->w,cp->h);
 					prim.trans=0;
@@ -649,7 +649,7 @@ void update_control_panel(void)
 					break;
 
 				case P1_NAME_SPEC:
-					prim.clut=score_pal;
+					prim.clut = SCORE_P;
 					prim.u=P1_NAME_TXT_X;
 					prim.v=P1_NAME_TXT_Y;
 					prim.w=prim.du=name_wh[p1_name_char][0];
@@ -661,7 +661,7 @@ void update_control_panel(void)
 					DrawPrim(&prim);							// add to order table
 					break;
 				case P2_NAME_SPEC:
-					prim.clut=score_pal;
+					prim.clut = SCORE_P;
 					prim.u=P2_NAME_TXT_X;
 					prim.v=P2_NAME_TXT_Y;
 					prim.w=prim.du=name_wh[p2_name_char][0];
@@ -677,7 +677,7 @@ void update_control_panel(void)
 				case PWRBAR_RA:			// special to flip texture
 					cp=control_panel_info+sr_ptr->cpentry-1;
                     setXYWH(prim, sr_ptr->x0 + cp->w, sr_ptr->y0, -(sint32)cp->w, cp->h);
-					prim.clut=score_pal;
+					prim.clut = SCORE_P;
 					prim.tpage=control_floor_tpage;
 					setUVWH(prim,cp->u0,cp->v0,cp->w,cp->h);
 					prim.trans=1;
@@ -687,7 +687,7 @@ void update_control_panel(void)
 				default:
 					cp=control_panel_info+sr_ptr->cpentry;
 
-					prim.clut=score_pal;
+					prim.clut = SCORE_P;
 					prim.u=cp->u0;
 					prim.v=cp->v0;
 					prim.w=prim.du=cp->w;
