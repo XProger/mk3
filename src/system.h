@@ -154,13 +154,13 @@ typedef uint16 (*FUNCW)(void);                  /* void function with a word ret
 
 typedef intptr_t ADDRESS;
 
-#if 1//def _DEBUG
+#ifdef _DEBUG
     #define DBG_BREAK __debugbreak()
 
     #define Log(...) { printf(__VA_ARGS__); printf("\n"); }
     #define ASSERT(expr) if (!(expr)) { Log("ASSERT:\n  %s:%d\n  %s => %s", __FILE__, (int)__LINE__, __FUNCTION__, #expr); DBG_BREAK; }
 #else
-    #define Log(...)
+    #define Log(x)
     #define ASSERT(x)
 #endif
 
@@ -302,11 +302,8 @@ typedef struct c_reg {
 
 
 /* Player Heap Area */
-#ifdef __3DO__
-#define PLAYER_HEAP_SIZE	(2) // TODO remove
-#else
-#define PLAYER_HEAP_SIZE	((494500*2)*2) // TODO restore
-#endif
+#define PLAYER_HEAP_SIZE	(496745*2)
+#define COMMON_HEAP_SIZE    (48 * 1024)
 
 /*
  *	RAM
@@ -338,7 +335,7 @@ __EXTERN__ uint32 *idcomp_ptr;							   // decomp buffer ptr to next free area
 __EXTERN__ uint32 *idcomp_base;
 
 __EXTERN__ uint8 player_heap[PLAYER_HEAP_SIZE]; // __attribute__ ((aligned(4)));
-__EXTERN__ uint8 common_heap[3 * 16 * 1024];
+__EXTERN__ uint8 common_heap[COMMON_HEAP_SIZE];
 
 __EXTERN__ uint8 *p1_heap;
 __EXTERN__ uint8 *p2_heap;

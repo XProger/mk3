@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -11,12 +11,10 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\bkgdbank.c" />
     <ClCompile Include="..\..\bkgdbell.c" />
     <ClCompile Include="..\..\bkgdbrig.c" />
     <ClCompile Include="..\..\bkgdcity.c" />
     <ClCompile Include="..\..\bkgdgrav.c" />
-    <ClCompile Include="..\..\bkgdmock.c" />
     <ClCompile Include="..\..\bkgdpit.c" />
     <ClCompile Include="..\..\bkgdport.c" />
     <ClCompile Include="..\..\bkgdsbst.c" />
@@ -32,7 +30,6 @@
     <ClCompile Include="..\..\mkblood.c" />
     <ClCompile Include="..\..\mkbonus.c" />
     <ClCompile Include="..\..\mkboss.c" />
-    <ClCompile Include="..\..\mkbt.c" />
     <ClCompile Include="..\..\mkbug.c" />
     <ClCompile Include="..\..\mkbuyin.c" />
     <ClCompile Include="..\..\mkcanned.c" />
@@ -184,12 +181,12 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
-      <WarningLevel>EnableAllWarnings</WarningLevel>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>BLOCK_VBLANK_INTERUPT;BLOCK_IRQ_TIMER;BLOCK_SOUND_WESS;BLOCK_MKBT_ADDITIONAL_ASSEMBLY;_CRT_SECURE_NO_WARNINGS;WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>..\..\asm;..\..\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <DisableSpecificWarnings>4242;5045;4100;4244;4310;4306;4668</DisableSpecificWarnings>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
