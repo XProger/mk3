@@ -30,10 +30,6 @@
 #include "mkfile.h"
 #include "mktext.h"
 
-/* local externs */
-#define emh_images_abs(x) ((OIMGTBL*)((ADDRESS)&emh_images + ((sint32*)&emh_images)[(x)]))
-#define TXT_NOVICE emh_images_abs(2)
-
 /*******************************************************************************
  MAP ROM TABLES
 *******************************************************************************/
@@ -358,7 +354,6 @@ void mk_ladder(void)
 	f_doscore=0;
 
 	do_background(BKGD_LADDER_MOD);
-	alloc_vram_perm_bg_list((ADDRESS *)&ladder_perm_list,&psel_anims);		// load in perms frames
 
 	/* load sound stuff */
 	sound_module_load(SMOD_LADDER);
@@ -411,10 +406,6 @@ void mk_ladder(void)
 	cd_preload_fade();
 	//cd_preload_bkgd();
 	//cd_preload_p1();
-
-	/* set decomp base to decomp area */
-//WIN95: FIX_REMOVED_EXECESS_HEAPS 
-//	idcomp_base=image_dcomp_buffer;
 
 #if VS_OFF
 	/* arcade display flow */
@@ -1079,7 +1070,7 @@ void move_dragon_logo(short pa1)
 
 	/* update diff text */
 	current_proc->pa8=(OBJECT *)current_proc->pa9;
-	animate(SINGLE_ANI,emh_images_abs(current_proc->a11),(current_proc->pa8)->oflags);
+	animate(SINGLE_ANI,EMH_IMAGES(current_proc->a11),(current_proc->pa8)->oflags);
 	current_proc->pa8=ta8;
 
 	(current_proc->pa8)->oxpos.u.intpos+=pa1;
@@ -1305,8 +1296,8 @@ void get_a_brick(uint16 pa7,OBJECT **olist)
 	OBJECT *obj;
 	OBJECT *obj1;
 
-	gso_dmawnz_ns(obj,(ADDRESS)&MKBRICK,&psel_anims,0);
-	alloc_cache(&MKBRICK,&psel_anims,obj);
+	gso_dmawnz_ns(obj,(ADDRESS)&MKBRICK1,&psel_anims,0);
+	alloc_cache(&MKBRICK1,&psel_anims,obj);
 	obj->oyvel.pos=-PANDOWN;
 
 	gso_dmawnz_ns(obj1,OCHAR_ORDER_MUG(pa7),&psel_anims,0);

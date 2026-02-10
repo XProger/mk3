@@ -229,25 +229,16 @@ void get_player_palette(sint32 ugly, sint32 swap)
         pal = COMPUTE_ADDR(obj->oheap, GET_LONG(animframe));
     }
 
-    // 0 default
+    // 0 nice
     // 1 ugly
     // 2 frozen
     // 3 scared (fatality)
     // 4 shadow (sk or ind)
-    while (ugly--)
-    {
-        colors = *(sint32*)pal; // num colors
-        colors = (colors + 1) & ~1; // dword alignment
-        pal = COMPUTE_ADDR(pal, sizeof(sint32) + colors * sizeof(uint16));
-    }
+    obj->opal = (uint16*)COMPUTE_ADDR(pal, ugly * 32 * sizeof(uint16)); // all player palettes are 32 colors long
 
     if (swap)
     {
-        player_swpal(current_proc, pal, obj);
-    }
-    else
-    {
-        obj->opal = (uint16*)pal;
+        current_proc->pdata.p_flags |= PM_ALT_PAL;
     }
 }
 
@@ -326,8 +317,6 @@ void make_player_1_obj(void)
 ******************************************************************************/
 void make_player_2_obj(void)
 {
-	uint32 *compptr;
-
 	uint16 ltype;
 
 	ltype=(gstate==GS_GAMEOVER && p1_char==FT_SK)?CHAR_FATAL1:CHAR_NORMAL;
@@ -367,9 +356,7 @@ void make_player_2_obj(void)
 
 	current_proc->pa8=p2_obj;
 
-	compptr=idcomp_ptr;						// save start of decomp buffer
 	do_first_a9_frame(ANIM_STANCE);
-	idcomp_ptr=compptr;						// restore since we will overwrite image
 	flip_multi(p2_obj);
 
 	return;

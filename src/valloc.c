@@ -295,6 +295,7 @@ void vmark_rect(VMEMINFO *vmptr,uint16 width,uint16 height)
 				and x & y offsets, the routine will retrieve clear the marker area in
 				vram_memory.
 ******************************************************************************/
+#if 0
 sint32 vfree_rect(uint16 tpage,uint16 x_off,uint16 y_off)
 {
 	short xs,ys;
@@ -347,6 +348,7 @@ sint32 vfree_rect(uint16 tpage,uint16 x_off,uint16 y_off)
 
 	return(VRAM_VALLOC_OK);
 }
+#endif
 
 #if VRAM_DEBUG
 /******************************************************************************
@@ -452,13 +454,16 @@ NOTE: if there is not enough cache entries, function will TRAP!
 ******************************************************************************/
 uint16 alloc_vram_mem(void *img,OHEADER *tinfo,uint16 ventry)
 {
-	uint16 i=0;
+//    ASSERT(0);
+    return 0;
+#if 0
+    uint16 i=0;
 	uint16 vx,vy;
 	ADDRESS *vptr;
 	VRAMMEM *vmem;
 	uint16 vfind=VCACHE_FAILED;			// find first available vmem, in case img not already loaded
 
-	while (i<MAX_VRAMMEM)
+    while (i<MAX_VRAMMEM)
 	{
 		vmem=vram_cache+i;
 
@@ -529,6 +534,7 @@ uint16 alloc_vram_mem(void *img,OHEADER *tinfo,uint16 ventry)
 
 		return(vfind);
 	}
+#endif
 }
 
 /******************************************************************************
@@ -546,6 +552,7 @@ uint16 alloc_vram_mem(void *img,OHEADER *tinfo,uint16 ventry)
 				if cnt goes to zero, unallocates block if not
 				perm
 ******************************************************************************/
+#if 0
 void dealloc_vram_mem(uint16 vcache_entry)
 {
 	VRAMMEM *vmem;
@@ -575,6 +582,7 @@ void dealloc_vram_mem(uint16 vcache_entry)
 
 	return;
 }
+#endif
 
 /******************************************************************************
  Function: void flush_vram_mem(void)
@@ -641,6 +649,9 @@ NOTE: if there is not enough cache entries, function will TRAP!
 ******************************************************************************/
 uint16 alloc_vram_perm(OIMGTBL *permimg,void *heapptr,uint16 vx,uint16 vy)
 {
+    ASSERT(0);
+    return 0;
+#if 0
 	short i=0;
 	VRAMMEM *vmem;
 	OHEADER *vtinfo;
@@ -677,6 +688,7 @@ uint16 alloc_vram_perm(OIMGTBL *permimg,void *heapptr,uint16 vx,uint16 vy)
 
 	ermac(15);
 	return(VCACHE_FAILED);
+#endif
 }
 
 /******************************************************************************
@@ -747,6 +759,9 @@ NOTE: if there is not enough cache entries, function will TRAP!
 ******************************************************************************/
 uint16 alloc_vram_perm_bg(OIMGTBL *permimg,void *heapptr)
 {
+    //ASSERT(0); // TODO vram
+    return 0;
+#if 0
 	short i=0;
 	VRAMMEM *vmem;
 	OHEADER *vtinfo;
@@ -780,6 +795,7 @@ uint16 alloc_vram_perm_bg(OIMGTBL *permimg,void *heapptr)
 
 	ermac(15);
 	return(VCACHE_FAILED);
+#endif
 }
 
 

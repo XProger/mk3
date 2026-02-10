@@ -89,8 +89,7 @@ typedef struct fnt_setup
  *	RAM
  */
 __EXTERN__ FNTSETUP fnt_state;		// current fnt state
-//__EXTERN__ char fnt_buffer[256];	// buffer to draw from for fnt
-#define fnt_buffer ((char*)idcomp_ptr)	// use decompress buffer as temp work area
+__EXTERN__ char fnt_buffer[256];	// buffer to draw from for fnt
 __EXTERN__ uint16 string_underline;	// clear out underling
 __EXTERN__ uint16 string_shadow;		// shadow string
 __EXTERN__ XYTYPE fnt_spacing;		// fnt spacing sizing info (a6)

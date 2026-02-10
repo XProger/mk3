@@ -280,6 +280,7 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
 	P_RAM *pram_ptr;
 	RECT_PSX frame_info;
     uint8 *addr, *temp_ptr;
+    void *image;
 
 	pram_ptr=(P_RAM *)obj->oimg;
 
@@ -292,12 +293,11 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
 	frame=(OIMGTBL*)GET_LONG(framelist);
 #endif
 
-		frame=(OIMGTBL *)COMPUTE_ADDR(obj->oheap,frame);
+		frame = (OIMGTBL *)COMPUTE_ADDR(obj->oheap,frame);
+		image = COMPUTE_ADDR(obj->oheap,frame->isagptr); // TODO $ relative
 
-		pram_ptr->prsagptr=(ADDRESS)COMPUTE_ADDR(obj->oheap,frame->isagptr);
-
-		obj->osize.yx=pram_ptr->prsize.yx=frame->size.yx;				// set size
-
+        obj->osize.u.xpos = pram_ptr->prsize.u.xpos = frame->xsize;
+        obj->osize.u.ypos = pram_ptr->prsize.u.ypos = frame->ysize;
 		pram_ptr->prflags=obj->oflags & (M_FLIPH+M_FLIPV);			// set flip flags
 
 		switch ((pram_ptr->prflags & 0x30)>>4)
@@ -329,34 +329,10 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
 			/* vram manager call */
 			obj->header.t_width=frame_info.w;
 			obj->header.t_height=frame_info.h;
-			obj->ovcache=alloc_vram_mem((void *)pram_ptr->prsagptr,&(obj->header),obj->ovcache);
+			obj->image = image;
 		}
 		else
 		{
-
-#if 1
-/*************************************************
-	COMPRESSION CODE
-*************************************************/
-			/* special case code for motaro, since he is so big we need to have him decomp
-			 	 to a constant memory area.  It so happens the soul floor data area is available, so
-			 	 we will use it.
-		  */
-			if ( obj->ochar==FT_MOTARO && gstate!=GS_BUYIN)
-			{
-				addr = temp_ptr = &soflor_addr + (*(sint32*)&soflor_addr);
-				unbetterSimpleRLE((uint8*)pram_ptr->prsagptr,&addr);
-				pram_ptr->prsagptr=(ADDRESS)temp_ptr;
-			}
-			else
-			{
-				pram_ptr->prsagptr=(ADDRESS)uncompress_image((uint8 *)(pram_ptr->prsagptr));
-			}
-/*************************************************
-	COMPRESSION CODE
-*************************************************/
-#endif
-
 			if (obj==p1_obj)
 			{
 				frame_info.x=PLYR_1_BASE_X;
@@ -369,7 +345,7 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
 			}
 
 			/* load image and setup header for fighters */
-			obj->header.tpage=LoadTPage((uint32*)pram_ptr->prsagptr,TEXTURE_MODE,TRANS_RATE,frame_info.x,frame_info.y,(pram_ptr->prsize.u.xpos+3)&(~3),frame_info.h);
+			obj->image = image;
 			obj->header.t_xoffset=(frame_info.x%128)*2;
 			obj->header.t_yoffset=frame_info.y%256;
 			obj->header.t_width=frame_info.w;
@@ -870,7 +846,7 @@ void match_ani_points(OBJECT *pa8,OBJECT *pa0)
 		iptr=(OIMGTBL *)pa0->oimg;
 
 		if (pa0->oflags & M_FLIPH)
-			pa0->oxpos.u.intpos-=(iptr->size.u.xpos-(-iptr->anixoff));
+			pa0->oxpos.u.intpos-=(iptr->xsize-(-iptr->anixoff));
 		else pa0->oxpos.u.intpos-=iptr->anixoff;
 
 		if (pa0->oflags & M_FLIPV)
@@ -1207,47 +1183,45 @@ void next_anirate(void)
 //		ROUTINE WILL ERROR IF FRAME 1 CODE IS SUPPOSE TO EXECUTE
 uint16 frame_a9(OBJECT *obj)
 {
-	uint32 animframe;
-	uint16 newflags;
-	//uint16 wait;
+    uint32 animframe;
+    uint16 newflags;
+    OIMGTBL *frame;
 
-	newflags=obj->oflags;									// get flags
+    newflags = obj->oflags;     // get flags
 
-	animframe=GET_LONG(current_proc->pa9)++;				// get a table entry
+    animframe = GET_LONG(current_proc->pa9)++;  // get a table entry
 
-	/* -NOTE-, MODIFICATION TO ALLOW SWITCHING OF PALETTES */
-	if (animframe==ANI_SWPAL)
-	{
-		animframe=GET_LONG(current_proc->pa9);		// grab img which has pal
-		animframe=(uint32)((ADDRESS*)COMPUTE_ADDR(obj->oheap,animframe));
-		animframe += sizeof(OIMGTBL);
-		swpal((void *)(GET_LONG(animframe)),obj);
+    /* -NOTE-, MODIFICATION TO ALLOW SWITCHING OF PALETTES */
+    if (animframe == ANI_SWPAL)
+    {
+        animframe = GET_LONG(current_proc->pa9);    // grab img which has pal
+        frame = (OIMGTBL*)COMPUTE_ADDR(current_proc->pa9, animframe);
+        swpal(frame + 1, obj);
+        animframe = GET_LONG(current_proc->pa9)++;  // grab img to display
+    }
 
-		animframe=GET_LONG(current_proc->pa9)++;		// grab img to display
+    if (animframe > ANI_LASTCOM)
+    {
+        // TODO frame_a9
+        animate(SINGLE_ANI, (OIMGTBL*)COMPUTE_ADDR(current_proc->pa9 - 1, animframe), newflags);
 
-	}
+        /* quick exit check */
+        if ((animframe = GET_LONG(current_proc->pa9)) > ANI_LASTCOM)
+            return(SYSTEM_CARRY_CLR);
+    }
 
-	if (animframe>ANI_LASTCOM)
-	{
-		animate(SINGLE_ANI,(OIMGTBL *)COMPUTE_ADDR(obj->oheap,animframe),newflags);
+    /* frame1 error check */
+    if (animframe == ANI_FLIP)
+        ermac(13);
 
-		/* quick exit check */
-		if ((animframe=GET_LONG(current_proc->pa9))>ANI_LASTCOM)
-			return(SYSTEM_CARRY_CLR);
-	}
+    /* frame4 */
+    if (animframe == ANI_END)       // end of list reached?
+        return(SYSTEM_CARRY_SET);
 
-	/* frame1 error check */
-	if (animframe==ANI_FLIP)
-		ermac(13);
+    if (animframe == ANI_JUMP)      // jump command so redirect
+        current_proc->pa9 = (ADDRESS*)COMPUTE_ADDR(current_proc->pa9 + 1, (sint32)current_proc->pa9[1]);	// get new animation ptr
 
-	/* frame4 */
-	if (animframe==ANI_END)								// end of list reached?
-		return(SYSTEM_CARRY_SET);
-
-	if (animframe==ANI_JUMP)							// jump command so redirect
-		current_proc->pa9=(void*)COMPUTE_ADDR(obj->oheap, ((uint32*)current_proc->pa9)[1]);	// get new animation ptr
-
-	return(SYSTEM_CARRY_CLR);
+    return(SYSTEM_CARRY_CLR);
 }
 
 /******************************************************************************
@@ -1362,16 +1336,16 @@ void ganiof(OIMGTBL *img,uint16 flags)
 			current_proc->a7=(img->aniyoff)<<16;
 			break;
 		case 1:		// h flip
-			current_proc->a6=(img->size.u.xpos-img->anixoff-1)<<16;
+			current_proc->a6=(img->xsize-img->anixoff-1)<<16;
 			current_proc->a7=(img->aniyoff)<<16;
 			break;
 		case 2:		// v flip
 			current_proc->a6=(img->anixoff)<<16;
-			current_proc->a7=(img->size.u.ypos-img->aniyoff-1)<<16;
+			current_proc->a7=(img->ysize-img->aniyoff-1)<<16;
 			break;
 		case 3:		// h & v flip
-			current_proc->a6=(img->size.u.xpos-img->anixoff-1)<<16;
-			current_proc->a7=(img->size.u.ypos-img->aniyoff-1)<<16;
+			current_proc->a6=(img->xsize-img->anixoff-1)<<16;
+			current_proc->a7=(img->ysize-img->aniyoff-1)<<16;
 			break;
 	}
 }
@@ -1465,7 +1439,10 @@ void animate(uint16 aniindex,OIMGTBL *frame,uint16 newflags)
 	oldx=(sint32)current_proc->a6;
 	oldy=(sint32)current_proc->a7;
 
-	gsagof(frame,obj->osize.yx,obj->osag);				// set size, sag ptr
+    obj->osize.u.xpos = frame->xsize;
+    obj->osize.u.ypos = frame->ysize;
+    obj->osag = frame->isagptr;
+
 	ganiof(frame,newflags);
 
 	/* gsagof sets osize, osag */

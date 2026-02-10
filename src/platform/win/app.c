@@ -18,7 +18,7 @@ extern sint32 is_quit;
 extern uint32 SCREEN[BUFFER_WIDTH * BUFFER_HEIGHT];
 
 // app
-#define WND_SCALE 2
+#define WND_SCALE 3
 #define WND_WIDTH (BUFFER_WIDTH * WND_SCALE)
 #define WND_HEIGHT (BUFFER_HEIGHT * WND_SCALE)
 
@@ -108,12 +108,12 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
     return 0;
 }
 
-void app_fread(char *name, sint32 sync, void *buf)
+void app_fread(const char *name, sint32 sync, void *buf)
 {
     sint32 size;
     FILE *f;
 
-    Log("Load: %s", name);
+    Log("Load: %s\n", name);
 
     f = fopen(name, "rb");
     ASSERT(f);

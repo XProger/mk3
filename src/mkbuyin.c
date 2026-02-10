@@ -539,13 +539,14 @@ void shape_buyin_num(sint32 num,OBJECT *obj_num)
 	FNTTPAGE *fptr;
 
 	fptr=font15_num+num;
-
+    ASSERT(0);
+#if 0
 	/* load correct number */
 	obj_num->header.tpage=font_lists[FONT_15].f_tpage;
 	obj_num->header.t_xoffset=fptr->u0;
 	obj_num->header.t_yoffset=fptr->v0;
 	obj_num->header.t_width=fptr->w;
 	obj_num->header.t_height=fptr->h;
-
+#endif
 	return;
 }

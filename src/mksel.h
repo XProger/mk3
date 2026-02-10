@@ -72,8 +72,8 @@ void p2_select(void);
 void cmove9(void);
 void curs3(uint16);
 uint16 is_move_legal(uint16 *);
-void new_cursor_calla(uint16 *,short,short);
-#define new_cursor_position(_tbl,_xoff,_yoff) new_cursor_calla(_tbl,_xoff,_yoff)
+void new_cursor_calla(uint16 *);
+#define new_cursor_position(_tbl) new_cursor_calla(_tbl)
 uint16 a0_ochar_to_position(uint16 ochar);
 void show_credits(void);
 
@@ -83,10 +83,10 @@ void psel_drone_2(void);
 void psd4(uint16);
 void select_speech(void);
 void cursor_sound(uint16 p1_snd,uint16 p2_snd);
-void flash_sleep(void *);
+void flash_sleep(OIMGTBL *img);
 
 void auto_player_select(void);
-void new_auto_position(uint16 *pa2,short pa3,short pa4);
+void new_auto_position(uint16 *pa2);
 
 void position_badge(void);
 void badge_spinner(void);

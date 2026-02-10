@@ -1,350 +1,353 @@
-     PUBLIC _options_anims
+    ALIGN 4
+
+    PUBLIC _options_anims
 _options_anims:
 
-    ALIGN 4
     PUBLIC _a_opt_dragon
 _a_opt_dragon:
     SD ani_swpal
-    SD _POLE01-_options_anims
+    SD _POLE01 - $
     SD ani_swpal
-    SD POLE02-_options_anims
+    SD POLE02 - $
     SD ani_swpal
-    SD POLE03-_options_anims
+    SD POLE03 - $
     SD ani_swpal
-    SD POLE04-_options_anims
+    SD POLE04 - $
     SD ani_swpal
-    SD POLE05-_options_anims
+    SD POLE05 - $
     SD ani_swpal
-    SD POLE06-_options_anims
+    SD POLE06 - $
     SD ani_swpal
-    SD POLE07-_options_anims
+    SD POLE07 - $
     SD ani_swpal
-    SD POLE08-_options_anims
+    SD POLE08 - $
     SD ani_swpal
-    SD POLE09-_options_anims
+    SD POLE09 - $
     SD ani_swpal
-    SD POLE10-_options_anims
+    SD POLE10 - $
     SD ani_swpal
-    SD POLE11-_options_anims
+    SD POLE11 - $
     SD ani_swpal
-    SD POLE12-_options_anims
+    SD POLE12 - $
     SD ani_swpal
-    SD POLE13-_options_anims
+    SD POLE13 - $
     SD ani_swpal
-    SD POLE14-_options_anims
+    SD POLE14 - $
     SD ani_swpal
-    SD POLE15-_options_anims
+    SD POLE15 - $
     SD ani_swpal
-    SD POLE16-_options_anims
+    SD POLE16 - $
     SD ani_swpal
-    SD POLE17-_options_anims
+    SD POLE17 - $
     SD ani_swpal
-    SD POLE18-_options_anims
+    SD POLE18 - $
     SD ani_swpal
-    SD POLE19-_options_anims
+    SD POLE19 - $
     SD ani_swpal
-    SD POLE20-_options_anims
+    SD POLE20 - $
     SD ani_swpal
-    SD POLE21-_options_anims
+    SD POLE21 - $
     SD ani_swpal
-    SD POLE22-_options_anims
+    SD POLE22 - $
     SD ani_swpal
-    SD POLE23-_options_anims
+    SD POLE23 - $
     SD ani_swpal
-    SD POLE24-_options_anims
+    SD POLE24 - $
     SD 0
 
     PUBLIC _a_logo
 _a_logo:
     SD ani_swpal                    ; start
-    SD _FRAME01-_options_anims
+    SD _FRAME01 - $
     SD ani_swpal
-    SD FRAME02-_options_anims
+    SD FRAME02 - $
     SD ani_swpal
-    SD FRAME03-_options_anims
+    SD FRAME03 - $
     SD ani_swpal
-    SD FRAME04-_options_anims
+    SD FRAME04 - $
     SD ani_swpal
-    SD FRAME05-_options_anims
+    SD FRAME05 - $
     SD 0
 
     SD ani_swpal                    ; game configure
-    SD FRAME05-_options_anims
+    SD FRAME05 - $
     SD ani_swpal
-    SD FRAME06-_options_anims
+    SD FRAME06 - $
     SD ani_swpal
-    SD FRAME07-_options_anims
+    SD FRAME07 - $
     SD ani_swpal
-    SD FRAME08-_options_anims
+    SD FRAME08 - $
     SD ani_swpal
-    SD FRAME09-_options_anims
+    SD FRAME09 - $
     SD 0
 
     SD ani_swpal                    ; control config
-    SD FRAME09-_options_anims
+    SD FRAME09 - $
     SD ani_swpal
-    SD FRAME10-_options_anims
+    SD FRAME10 - $
     SD ani_swpal
-    SD FRAME11-_options_anims
+    SD FRAME11 - $
     SD ani_swpal
-    SD FRAME12-_options_anims
+    SD FRAME12 - $
     SD ani_swpal
-    SD FRAME13-_options_anims
+    SD FRAME13 - $
     SD 0
 
     SD ani_swpal                    ; sound & music
-    SD FRAME13-_options_anims
+    SD FRAME13 - $
     SD ani_swpal
-    SD FRAME14-_options_anims
+    SD FRAME14 - $
     SD ani_swpal
-    SD FRAME15-_options_anims
+    SD FRAME15 - $
     SD ani_swpal
-    SD FRAME16-_options_anims
+    SD FRAME16 - $
     SD ani_swpal
-    SD _FRAME01-_options_anims
+    SD _FRAME01 - $
     SD 0
 
     SD ani_swpal                    ; start
-    SD FRAME05-_options_anims
+    SD FRAME05 - $
     SD ani_swpal
-    SD FRAME04-_options_anims
+    SD FRAME04 - $
     SD ani_swpal
-    SD FRAME03-_options_anims
+    SD FRAME03 - $
     SD ani_swpal
-    SD FRAME02-_options_anims
+    SD FRAME02 - $
     SD ani_swpal
-    SD _FRAME01-_options_anims
+    SD _FRAME01 - $
     SD 0
 
     SD ani_swpal                    ; game configure
-    SD FRAME09-_options_anims
+    SD FRAME09 - $
     SD ani_swpal
-    SD FRAME08-_options_anims
+    SD FRAME08 - $
     SD ani_swpal
-    SD FRAME07-_options_anims
+    SD FRAME07 - $
     SD ani_swpal
-    SD FRAME06-_options_anims
+    SD FRAME06 - $
     SD ani_swpal
-    SD FRAME05-_options_anims
+    SD FRAME05 - $
     SD 0
 
     SD ani_swpal                    ; control config
-    SD FRAME13-_options_anims
+    SD FRAME13 - $
     SD ani_swpal
-    SD FRAME12-_options_anims
+    SD FRAME12 - $
     SD ani_swpal
-    SD FRAME11-_options_anims
+    SD FRAME11 - $
     SD ani_swpal
-    SD FRAME10-_options_anims
+    SD FRAME10 - $
     SD ani_swpal
-    SD FRAME09-_options_anims
+    SD FRAME09 - $
     SD 0
 
     SD ani_swpal                    ; sound & music
-    SD _FRAME01-_options_anims
+    SD _FRAME01 - $
     SD ani_swpal
-    SD FRAME16-_options_anims
+    SD FRAME16 - $
     SD ani_swpal
-    SD FRAME15-_options_anims
+    SD FRAME15 - $
     SD ani_swpal
-    SD FRAME14-_options_anims
+    SD FRAME14 - $
     SD ani_swpal
-    SD FRAME13-_options_anims
+    SD FRAME13 - $
     SD 0
 
     PUBLIC _a_credit
 _a_credit:
     SD ani_swpal                    ; start -> credits
-    SD _FRAME01-_options_anims
+    SD _FRAME01 - $
     SD ani_swpal
-    SD QUEST1-_options_anims
+    SD QUEST1 - $
     SD ani_swpal
-    SD QUEST2-_options_anims
+    SD QUEST2 - $
     SD ani_swpal
-    SD QUEST4-_options_anims
+    SD QUEST4 - $
     SD 0
 
     SD ani_swpal                    ; credits -> start
-    SD QUEST4-_options_anims
+    SD QUEST4 - $
     SD ani_swpal
-    SD QUEST2-_options_anims
+    SD QUEST2 - $
     SD ani_swpal
-    SD QUEST1-_options_anims
+    SD QUEST1 - $
     SD ani_swpal
-    SD _FRAME01-_options_anims
+    SD _FRAME01 - $
     SD 0
 
 QUEST1:
-    SD QUEST1_IMG-_options_anims
+    SD img_quest1 - $
     SW 86, 71, 43, 70
-    SD QUEST1P-_options_anims
+    SD pal_quest1 - $
 QUEST2:
-    SD QUEST2_IMG-_options_anims
+    SD img_quest2 - $
     SW 88, 78, 44, 70
-    SD QUEST2P-_options_anims
+    SD pal_quest2 - $
 QUEST4:
-    SD QUEST4_IMG-_options_anims
+    SD img_quest4 - $
     SW 87, 71, 44, 69
-    SD QUEST4P-_options_anims
+    SD pal_quest4 - $
+
 	PUBLIC _FRAME01
 _FRAME01:
-    SD _FRAME01_IMG-_options_anims
+    SD img_frame01 - $
     SW 87, 71, 44, 69
-    SD FRAME01P-_options_anims
+    SD pal_frame01 - $
 FRAME02:
-    SD FRAME02_IMG-_options_anims
+    SD img_frame02 - $
     SW 102, 77, 51, 70
-    SD FRAME02P-_options_anims
+    SD pal_frame02 - $
 FRAME03:
-    SD FRAME03_IMG-_options_anims
+    SD img_frame03 - $
     SW 109, 79, 54, 71
-    SD FRAME03P-_options_anims
+    SD pal_frame03 - $
 FRAME04:
-    SD FRAME04_IMG-_options_anims
+    SD img_frame04 - $
     SW 102, 77, 51, 70
-    SD FRAME04P-_options_anims
+    SD pal_frame04 - $
 FRAME05:
-    SD FRAME05_IMG-_options_anims
+    SD img_frame05 - $
     SW 87, 71, 44, 69
-    SD FRAME05P-_options_anims
+    SD pal_frame05 - $
 FRAME06:
-    SD FRAME06_IMG-_options_anims
+    SD img_frame06 - $
     SW 102, 77, 51, 70
-    SD FRAME06P-_options_anims
+    SD pal_frame06 - $
 FRAME07:
-    SD FRAME07_IMG-_options_anims
+    SD img_frame07 - $
     SW 109, 80, 54, 71
-    SD FRAME07P-_options_anims
+    SD pal_frame07 - $
 FRAME08:
-    SD FRAME08_IMG-_options_anims
+    SD img_frame08 - $
     SW 100, 77, 51, 70
-    SD FRAME08P-_options_anims
+    SD pal_frame08 - $
 FRAME09:
-    SD FRAME09_IMG-_options_anims
+    SD img_frame09 - $
     SW 88, 71, 44, 69
-    SD FRAME09P-_options_anims
+    SD pal_frame09 - $
 FRAME10:
-    SD FRAME10_IMG-_options_anims
+    SD img_frame10 - $
     SW 102, 77, 51, 70
-    SD FRAME10P-_options_anims
+    SD pal_frame10 - $
 FRAME11:
-    SD FRAME11_IMG-_options_anims
+    SD img_frame11 - $
     SW 109, 80, 54, 71
-    SD FRAME11P-_options_anims
+    SD pal_frame11 - $
 FRAME12:
-    SD FRAME12_IMG-_options_anims
+    SD img_frame12 - $
     SW 100, 77, 51, 70
-    SD FRAME12P-_options_anims
+    SD pal_frame12 - $
 FRAME13:
-    SD FRAME13_IMG-_options_anims
+    SD img_frame13 - $
     SW 87, 71, 44, 69
-    SD FRAME13P-_options_anims
+    SD pal_frame13 - $
 FRAME14:
-    SD FRAME14_IMG-_options_anims
+    SD img_frame14 - $
     SW 103, 77, 51, 70
-    SD FRAME14P-_options_anims
+    SD pal_frame14 - $
 FRAME15:
-    SD FRAME15_IMG-_options_anims
+    SD img_frame15 - $
     SW 109, 80, 54, 71
-    SD FRAME15P-_options_anims
+    SD pal_frame15 - $
 FRAME16:
-    SD FRAME16_IMG-_options_anims
+    SD img_frame16 - $
     SW 100, 77, 50, 70
-    SD FRAME16P-_options_anims
+    SD pal_frame16 - $
+
 	PUBLIC _POLE01
 _POLE01:
-    SD _POLE01_IMG-_options_anims
+    SD img_pole01 - $
     SW 114, 100, 58, 100
-    SD POLE01P-_options_anims
+    SD pal_pole01 - $
 POLE02:
-    SD POLE02_IMG-_options_anims
+    SD img_pole02 - $
     SW 112, 100, 57, 100
-    SD POLE02P-_options_anims
+    SD pal_pole02 - $
 POLE03:
-    SD POLE03_IMG-_options_anims
+    SD img_pole03 - $
     SW 102, 100, 52, 100
-    SD POLE03P-_options_anims
+    SD pal_pole03 - $
 POLE04:
-    SD POLE04_IMG-_options_anims
+    SD img_pole04 - $
     SW 84, 100, 43, 100
-    SD POLE04P-_options_anims
+    SD pal_pole04 - $
 POLE05:
-    SD POLE05_IMG-_options_anims
+    SD img_pole05 - $
     SW 62, 100, 32, 100
-    SD POLE05P-_options_anims
+    SD pal_pole05 - $
 POLE06:
-    SD POLE06_IMG-_options_anims
+    SD img_pole06 - $
     SW 35, 100, 18, 100
-    SD POLE06P-_options_anims
+    SD pal_pole06 - $
 POLE07:
-    SD POLE07_IMG-_options_anims
+    SD img_pole07 - $
     SW 16, 100, 8, 100
-    SD POLE07P-_options_anims
+    SD pal_pole07 - $
 POLE08:
-    SD POLE08_IMG-_options_anims
+    SD img_pole08 - $
     SW 36, 100, 18, 100
-    SD POLE08P-_options_anims
+    SD pal_pole08 - $
 POLE09:
-    SD POLE09_IMG-_options_anims
+    SD img_pole09 - $
     SW 63, 100, 31, 100
-    SD POLE09P-_options_anims
+    SD pal_pole09 - $
 POLE10:
-    SD POLE10_IMG-_options_anims
+    SD img_pole10 - $
     SW 85, 101, 42, 100
-    SD POLE10P-_options_anims
+    SD pal_pole10 - $
 POLE11:
-    SD POLE11_IMG-_options_anims
+    SD img_pole11 - $
     SW 101, 100, 50, 100
-    SD POLE11P-_options_anims
+    SD pal_pole11 - $
 POLE12:
-    SD POLE12_IMG-_options_anims
+    SD img_pole12 - $
     SW 111, 100, 55, 100
-    SD POLE12P-_options_anims
+    SD pal_pole12 - $
 POLE13:
-    SD POLE13_IMG-_options_anims
+    SD img_pole13 - $
     SW 114, 100, 56, 100
-    SD POLE13P-_options_anims
+    SD pal_pole13 - $
 POLE14:
-    SD POLE14_IMG-_options_anims
+    SD img_pole14 - $
     SW 111, 100, 55, 100
-    SD POLE14P-_options_anims
+    SD pal_pole14 - $
 POLE15:
-    SD POLE15_IMG-_options_anims
+    SD img_pole15 - $
     SW 101, 100, 50, 100
-    SD POLE15P-_options_anims
+    SD pal_pole15 - $
 POLE16:
-    SD POLE16_IMG-_options_anims
+    SD img_pole16 - $
     SW 85, 100, 42, 100
-    SD POLE16P-_options_anims
+    SD pal_pole16 - $
 POLE17:
-    SD POLE17_IMG-_options_anims
+    SD img_pole17 - $
     SW 62, 100, 31, 100
-    SD POLE17P-_options_anims
+    SD pal_pole17 - $
 POLE18:
-    SD POLE18_IMG-_options_anims
+    SD img_pole18 - $
     SW 36, 100, 18, 100
-    SD POLE18P-_options_anims
+    SD pal_pole18 - $
 POLE19:
-    SD POLE19_IMG-_options_anims
+    SD img_pole19 - $
     SW 16, 100, 8, 100
-    SD POLE19P-_options_anims
+    SD pal_pole19 - $
 POLE20:
-    SD POLE20_IMG-_options_anims
+    SD img_pole20 - $
     SW 36, 100, 18, 100
-    SD POLE20P-_options_anims
+    SD pal_pole20 - $
 POLE21:
-    SD POLE21_IMG-_options_anims
+    SD img_pole21 - $
     SW 62, 101, 31, 100
-    SD POLE21P-_options_anims
+    SD pal_pole21 - $
 POLE22:
-    SD POLE22_IMG-_options_anims
+    SD img_pole22 - $
     SW 85, 100, 43, 100
-    SD POLE22P-_options_anims
+    SD pal_pole22 - $
 POLE23:
-    SD POLE23_IMG-_options_anims
+    SD img_pole23 - $
     SW 101, 100, 51, 100
-    SD POLE23P-_options_anims
+    SD pal_pole23 - $
 POLE24:
-    SD POLE24_IMG-_options_anims
+    SD img_pole24 - $
     SW 112, 100, 57, 100
-    SD POLE24P-_options_anims
+    SD pal_pole24 - $

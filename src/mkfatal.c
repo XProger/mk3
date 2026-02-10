@@ -1821,7 +1821,7 @@ void ground_scaled_jax(OIMGTBL *pa5)
 {
 	sint32 ta1,ta3;
 
-	ta1=pa5->size.u.ypos<<8;
+	ta1=pa5->ysize<<8;
 	ta3=(((uint32)current_proc->pa9) & 0xffff0000)>>16;
 	ta1/=ta3;
 	(current_proc->pa8)->oypos.u.intpos=ground_y-ta1+24;
@@ -1832,7 +1832,7 @@ short get_scaled_x_size(OIMGTBL *pa5)
 {
 	sint32 ta11,ta3;
 
-	ta11=pa5->size.u.xpos<<8;
+	ta11=pa5->xsize<<8;
 	ta3=((uint32)current_proc->pa9) &0xffff;
 
 	if ( (current_proc->pa8)->oflags & M_FLIPH )

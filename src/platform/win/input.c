@@ -125,7 +125,7 @@ void input_update(void)
             }
         }
 
-        pad_hit_state |= (joy_dev[i].mask ^ mask & mask);
+        pad_hit_state |= (mask & ~joy_dev[i].mask) << (i * 16);
 
         joy_dev[i].mask = mask;
     }

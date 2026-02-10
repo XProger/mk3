@@ -1,41 +1,59 @@
-;******************************************************************************
-;
-; By: David Schwartz
-;
-; Date: Feb 1995
-;
-; (C) Williams Entertainment
-;
-; Mortal Kombat III title Module
-;******************************************************************************/
-
     include overlay.i
 
 BEGIN_BKGD
 
 ;*********************************
+;**  MODULE DATA  LEGAL SCREEN  **
+;*********************************
+    ALIGN 4
+legal_MOD:
+	SW 0, 0
+	SW 1, legal_BLK - legal_MOD, legal_HDR - legal_MOD, legal_CLT - legal_MOD
+
+legal_BLK:
+	SW 34,    11,    64, 00000H,     0
+
+    ALIGN 4
+legal_HDR:
+    SD img_legal - $
+    SW 0, 0, 252, 218
+
+legal_CLT:
+    SD pal_legal - $
+
+    PUBLIC _legal_module
+_legal_module:
+    SW NULL_IRQSKYE        ; autoerase color
+    SW 0                   ; initial world y
+    SW 0                   ; ground y
+    SW 0                   ; initial worldx
+    SW 0                   ; scroll left limit
+    SW 0                   ; scroll right limit
+    SD calla_return + scroll_no + dlists_buyin
+    SD legal_MOD - $
+    SW 0,0
+    SD FORCE_EXIT
+    SD END_LIST
+
+;*********************************
 ;**  MODULE DATA  MK3 LOGO      **
 ;*********************************
     ALIGN 4
-titlemodBMOD:
-    SW 271,   219
-    SD 2, titlemod_BLK - titlemodBMOD, titlepg_HDR - titlemodBMOD, titlepg_CLT - titlemodBMOD
+title_MOD:
+    SW 0, 0
+    SW 1, title_BLK - title_MOD, title_HDR - title_MOD, title_CLT - title_MOD
+
+title_BLK:
+    SW 30,   24,    64, 00000H,     0
 
     ALIGN 4
-titlemod_BLK:
-    SW 7,     6,    64, 00000H,     0
-    SW 11,   109,    64, 00000H,     1
+title_HDR:
+    SD img_title - $
+    SW 0, 0, 254, 201
 
-    ALIGN 4
-titlepg_HDR:
-    SW 0,     1,     1,   252,   103
-    SW 0,     1,   104,   252,   103
+title_CLT:
+    SD pal_title - $
 
-    ALIGN 4
-titlepg_CLT:
-    SD MK3title - titlepg_CLT
-
-    ALIGN 4
     PUBLIC _title_module
 _title_module:
     SW NULL_IRQSKYE        ; autoerase color
@@ -44,41 +62,35 @@ _title_module:
     SW 0                   ; initial worldx
     SW 0                   ; scroll left limit
     SW 0                   ; scroll right limit
-    SD calla_return
-    SD scroll_no           ; scroll table
-    SD dlists_buyin
-    SD bakmods
-    SD titlemodBMOD - _title_module
-    SW 16,16
+    SD calla_return + scroll_no + dlists_buyin
+    SD title_MOD - $
+    SW 0,0
     SD FORCE_EXIT
-    SD 0
+    SD END_LIST
 
 ;*********************************
 ;**  MODULE DATA  RAID MESSAGE  **
 ;*********************************
     ALIGN 4
-raid2modBMOD:
-    SW 317,   237
-    SD 3, raid2mod_BLK - raid2modBMOD, raidfly_HDR - raid2modBMOD, raidfly_CLT - raid2modBMOD
+raidfly_MOD:
+    SW 0, 0
+    SW 2, raidfly_BLK - raidfly_MOD, raidfly_HDR - raidfly_MOD, raidfly_CLT - raidfly_MOD
 
-    ALIGN 4
-raid2mod_BLK:
-    SW 14,     8,    64, 00000H,     1
-    SW 14,   115,    64, 00000H,     0
-    SW 140,    16,    64, 00100H,     2
+raidfly_BLK:
+    SW   0,  16,    64, 00000H,     0
+    SW 126,  24,    64, 00100H,     1
 
     ALIGN 4
 raidfly_HDR:
-    SW 4,     1,     1,   124,   111
-    SW 4,   125,     1,   124,   107
-    SW 2,     1,     1,   160,   205
+    SD img_raidfly - $
+    SW 0, 0, 122, 218
+    SD img_raidfly_txt - $
+    SW 0, 0, 157, 205
 
-    ALIGN 4
 raidfly_CLT:
-    SD raidpal - raidfly_CLT
-    SD RAIDTEXT - raidfly_CLT
+    SD pal_raidfly - $
+    SD pal_raidfly_txt - $
 
-    ALIGN 4
     PUBLIC _raidfly_module
 _raidfly_module:
     SW NULL_IRQSKYE        ; autoerase color
@@ -87,19 +99,22 @@ _raidfly_module:
     SW 0                   ; initial worldx
     SW 0                   ; scroll left limit
     SW 0                   ; scroll right limit
-    SD calla_return
-    SD scroll_no           ; scroll table
-    SD dlists_buyin
-    SD bakmods
-    SD raid2modBMOD - _raidfly_module
-    SW - 16,8
+    SD calla_return + scroll_no + dlists_buyin
+    SD raidfly_MOD - $
+    SW 0,0
     SD FORCE_EXIT
-    SD 0
-
-IMG
-    include MKTITLE.IMG
+    SD END_LIST
 
 PAL
-    include MKTITLE.PAL
+    include legal.pal
+    include title.pal
+    include raidfly.pal
+    include raidfly_txt.pal
+    
+IMG
+    include legal.img
+    include title.img
+    include raidfly.img
+    include raidfly_txt.img
 
 END_BKGD

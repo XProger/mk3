@@ -1,62 +1,302 @@
 #include "system.h"
+#include "mkbkgd.h"
+#include "mkopt.h"
+#include "mkfile.h"
+#include "mkos.h"
+#include "mkgame.h"
+#include "mkinit.h"
 
-// dummy functions for now
+sint32 frame, last_frame;
 
-uint32 SCREEN[BUFFER_WIDTH * BUFFER_HEIGHT];
+typedef struct {
+    uint32 ccb_Flags;
+    void *ccb_NextPtr;
+    void *ccb_SourcePtr;
+    void *ccb_PLUTPtr;
+    sint32 ccb_XPos;
+    sint32 ccb_YPos;
+    sint32 ccb_HDX;
+    sint32 ccb_HDY;
+    sint32 ccb_VDX;
+    sint32 ccb_VDY;
+    sint32 ccb_HDDX;
+    sint32 ccb_HDDY;
+    uint32 ccb_PIXC;
+    uint32 ccb_PRE0;
+    uint32 ccb_PRE1;
+} Sprite;
 
-int context_jump(CONTEXT_PSX *to)
+void sound_init(void) {}
+void input_init(void) {}
+
+ScreenContext context;
+
+Item irqVBL;
+Item irqVRAM;
+Item irqTimer;
+
+sint32 fps_frame;
+sint32 fps_time;
+sint32 fps;
+
+IOInfo clearInfo = {
+    FLASHWRITE_CMD, IO_QUICK, 0, 0, -1, 0, 0,
+    { NULL, 0 },
+    { NULL, 320 * 240 * 2 }
+};
+
+#define MAX_SPRITES 32
+Sprite sprites[MAX_SPRITES];
+Sprite *sprite_last;
+
+sint32 frame_index;
+
+uint8 *DRAM, *VRAM;
+
+void mem_init(void)
 {
-	return 0;
-}
+    MemInfo memInfoVRAM;
+    AvailMem(&memInfoVRAM, MEMTYPE_DRAM);
+    printf("DRAM: %d\n", (int)memInfoVRAM.minfo_SysFree);
+    AvailMem(&memInfoVRAM, MEMTYPE_VRAM);
+    printf("VRAM: %d\n", (int)memInfoVRAM.minfo_SysFree);
 
-uint32 input_get_state(void)
-{
-	return 0;
+    //DRAM = (uint8*)AllocMem(16 * 1024, MEMTYPE_DRAM);
+    VRAM = (uint8*)AllocMem(memInfoVRAM.minfo_SysFree, MEMTYPE_VRAM); // reserve all VRAM just in case
+
+    printf("VRAM addr: %p\n", (uint32)VRAM);
 }
 
 void app_init(void)
 {
-	//
+    OpenGraphicsFolio();
+    InitEventUtility(2, 0, LC_Observer);
+    CreateBasicDisplay(&context, DI_TYPE_DEFAULT, 2);
+
+    irqVBL = GetVBLIOReq();
+    irqVRAM = GetVRAMIOReq();
+    irqTimer = GetTimerIOReq();
+
+    mem_init();
+
+    sprite_last = sprites;
 }
 
-void app_fread(char *name, sint32 sync, void *buf)
+void app_fread(const char *name, sint32 sync, void *buf)
 {
-	//
+    Stream* fs;
+    sint32 size;
+
+    printf("Load: %s\n", name);
+
+    fs = OpenDiskStream((char*)name, 2048);
+    if (!fs)
+    {
+        printf("failed to open file %s\n", name);
+        return;
+    }
+    size = fs->st_FileLength;
+
+    // TODO (sync & ASYNC_LOAD) process_sleep(1)
+    // TODO FATAL_LOAD
+
+    if (ReadDiskStream(fs, buf, size) < 0)
+    {
+        printf("failed to read file %s\n", name);
+        return;
+    }
+
+    CloseDiskStream(fs);
+
+    ovl_last = (OVL_HEADER*)((uint8*)buf + size - sizeof(OVL_HEADER));
+    ovl_last_start = buf;
+    //printf("done fread %d\n", size);
+}
+
+void app_messages(void)
+{
+    // nothing to do
 }
 
 void app_blit(void)
 {
-	//
+    if (sprite_last != sprites)
+    {
+        sprite_last[-1].ccb_Flags |= CCB_LAST;
+        DrawScreenCels(context.sc_ScreenItems[context.sc_CurrentScreen], (CCB*)sprites);
+        sprite_last = sprites;
+    }
+
+    {
+        static sint32 counter;
+        char buf[32];
+        GrafCon con;
+        con.gc_PenX = 0;
+        con.gc_PenY = 0;
+        counter++;
+        sprintf(buf, "%d", (int)counter);// fps);
+        DrawText8(&con, context.sc_BitmapItems[context.sc_CurrentScreen], (uint8*)buf);
+    }
+
+    DisplayScreen(context.sc_ScreenItems[context.sc_CurrentScreen], NULL);
+    context.sc_CurrentScreen ^= 1;
+
+    WaitVBL(irqVBL, 1);
+
+    // clear
+    clearInfo.ioi_Recv.iob_Buffer = context.sc_Bitmaps[context.sc_CurrentScreen]->bm_Buffer;
+    SendIO(irqVRAM, &clearInfo);
+/*
+    {
+        sint32 time = GetMSecTime(irqTimer);
+        fps_frame++;
+        if (time >= fps_time)
+        {
+            fps = fps_frame;
+            fps_frame = 0;
+            fps_time = time + 1000;
+        }
+    }
+*/
 }
 
 void app_sync(void)
 {
-	//
+    // no need?
+    //while ((frame = timer_get_frame()) == last_frame) // wait for the next frame
+    //{
+    //    WaitVBL(irqVBL, 1);
+    //}
+    //last_frame = frame;
 }
 
-sint32 timer_get_time(void)
+int main(int argc, char **argv)
 {
-	//
+    app_init();
+
+    while (VRAM != common_heap)
+    {
+        char buf[128];
+        GrafCon con;
+        con.gc_PenX = 32;
+        con.gc_PenY = 32;
+        sprintf(buf, "Bad VRAM address (0x%p)\n", VRAM);
+        DrawText8(&con, context.sc_BitmapItems[context.sc_CurrentScreen], (uint8*)buf);
+        DisplayScreen(context.sc_ScreenItems[context.sc_CurrentScreen], NULL);
+        context.sc_CurrentScreen ^= 1;
+        WaitVBL(irqVBL, 1);
+        clearInfo.ioi_Recv.iob_Buffer = context.sc_Bitmaps[context.sc_CurrentScreen]->bm_Buffer;
+        SendIO(irqVRAM, &clearInfo);
+    }
+
+    sound_init();
+    input_init();
+
+    //frame = timer_get_frame();
+    //last_frame = frame - 1;
+
+    mkinit();
+
+    return 0;
 }
 
-int context_switch(CONTEXT_PSX *to, CONTEXT_PSX *from)
-{
-	return 0;
-}
+#define MAX_PLAYERS 2
 
-int context_kill_switch(CONTEXT_PSX *restore_context)
-{
-	return 0;
-}
+uint32 joy_state[MAX_PLAYERS];
 
-int context_init_main(CONTEXT_PSX *main_context)
+uint32 input_get_state(void)
 {
-	return 0;
-}
+    uint32 i, mask, state;
+    ControlPadEventData event;
 
-int CallOnBigStack(void *func, ...)
-{
-	return 0;
+    pad_hit_state = 0;
+
+    for (i = 0; i < 2; i++)
+    {
+        if (!GetControlPad(i + 1, 0, &event))
+            continue;
+
+        state = 0;
+        mask = event.cped_ButtonBits;
+
+        if (mask & ControlDown)
+        {
+            state |= PAD1_DOWN;
+        }
+
+        if (mask & ControlUp)
+        {
+            state |= PAD1_UP;
+        }
+
+        if (mask & ControlRight)
+        {
+            state |= PAD1_RIGHT;
+        }
+
+        if (mask & ControlLeft)
+        {
+            state |= PAD1_LEFT;
+        }
+
+        if (mask & ControlA)
+        {
+            state |= PAD1_CROSS;    // LP
+        }
+
+        if (mask & ControlB)
+        {
+            if (mask & ControlA)
+            {
+                state |= PAD1_SQUARE;   // HP
+            }
+            else if (mask & ControlC)
+            {
+                state |= PAD1_TRIANGLE; // HK
+            }
+            else
+            {
+                state |= PAD1_R1;       // BLOCK
+            }
+        }
+
+        if (mask & ControlC)
+        {
+            state |= PAD1_CIRCLE; // LK
+        }
+
+        if (mask & ControlStart)
+        {
+            state |= PAD1_START;  // START
+        }
+
+        if (mask & ControlX)
+        {
+            if (mask & (ControlLeft | ControlRight))
+            {
+                state |= PAD1_R2; // RUN
+            }
+            else
+            {
+                state |= PAD1_SELECT;
+            }
+        }
+
+        if (mask & ControlRightShift)
+        {
+            state |= PAD1_TRIANGLE; // HK
+        }
+
+        if (mask & ControlLeftShift)
+        {
+            state |= PAD1_SQUARE;   // HP
+        }
+
+        pad_hit_state |= (state & ~joy_state[i]) << (i * 16);
+        joy_state[i] = state;
+    }
+
+	return joy_state[0] | (joy_state[1] << 16);
 }
 
 void sample_play(void *data, sint32 pitch, sint32 volume, sint32 pan)
@@ -81,10 +321,145 @@ void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
 
 void DrawPrim(PRIM *p)
 {
-	//
-}
+    Sprite *sprite;
+    uint32 w, h, rot;
+    uint8 *src = p->image;
 
-int LoadImagePSX(RECT_PSX *rect, uint32 *p)
-{
-	return 0;
+    if (!src)
+        return;
+
+    w = ((uint16*)src)[0];
+    h = ((uint16*)src)[1];
+    rot = h >> 14;
+    h &= 0x3FFF;
+    src += 4;
+
+    sprite = sprite_last++;
+    sprite->ccb_Flags =
+        CCB_NPABS |
+        CCB_SPABS |
+        CCB_PPABS |
+        CCB_LDSIZE |
+        CCB_LDPRS |
+        CCB_LDPPMP |
+        CCB_LDPLUT |
+        CCB_CCBPRE |
+        CCB_PACKED |
+        CCB_YOXY |
+        CCB_ACSC |
+        CCB_ALSC |
+        CCB_ACW |
+        CCB_ACCW |
+        CCB_ACE |
+        CCB_NOBLK;
+    sprite->ccb_SourcePtr = src;
+    sprite->ccb_NextPtr = sprite + 1;
+    sprite->ccb_PLUTPtr = p->clut;
+
+    if (p->sx != 0x100 || p->sy != 0x100)
+    {
+        if (rot & 1)
+        {
+            w = (w << 8) / p->sy;
+            h = (h << 8) / p->sx;
+        }
+        else
+        {
+            w = (w << 8) / p->sx;
+            h = (h << 8) / p->sy;
+        }
+    }
+
+    switch (rot)
+    {
+        case 0:
+            sprite->ccb_XPos = p->x << 16;
+            sprite->ccb_YPos = p->y << 16;
+            sprite->ccb_HDX = 1 << 20;
+            sprite->ccb_HDY = 0;
+            sprite->ccb_VDX = 0;
+            sprite->ccb_VDY = 1 << 16;
+            break;
+        case 1:
+            sprite->ccb_XPos = p->x << 16;
+            sprite->ccb_YPos = (p->y + w) << 16;
+            sprite->ccb_HDX = 0;
+            sprite->ccb_HDY = -(1 << 20);
+            sprite->ccb_VDX = 1 << 16;
+            sprite->ccb_VDY = 0;
+            break;
+        case 2:
+            sprite->ccb_XPos = (p->x + w) << 16;
+            sprite->ccb_YPos = (p->y + h) << 16;
+            sprite->ccb_HDX = -(1 << 20);
+            sprite->ccb_HDY = 0;
+            sprite->ccb_VDX = 0;
+            sprite->ccb_VDY = -(1 << 16);
+            break;
+        case 3:
+            sprite->ccb_XPos = (p->x + h) << 16;
+            sprite->ccb_YPos = p->y << 16;
+            sprite->ccb_HDX = 0;
+            sprite->ccb_HDY = 1 << 20;
+            sprite->ccb_VDX = -(1 << 16);
+            sprite->ccb_VDY = 0;
+            break;
+    }
+
+    if (rot & 1)
+    {
+        if (p->sx != 0x100 || p->sy != 100)
+        {
+            sprite->ccb_HDY = (sprite->ccb_HDY << 8) / p->sx;
+            sprite->ccb_VDX = (sprite->ccb_VDX << 8) / p->sy;
+        }
+
+        if (p->flags & PRIM_FLAG_FLIPH)
+        {
+            if (rot == 1)
+                sprite->ccb_XPos += h << 16;
+            else // rot == 3
+                sprite->ccb_XPos -= h << 16;
+            sprite->ccb_VDX = -sprite->ccb_VDX;
+        }
+        else if (p->flags & PRIM_FLAG_FLIPV)
+        {
+            if (rot == 1)
+                sprite->ccb_YPos += w << 16;
+            else // rot == 3
+                sprite->ccb_YPos -= w << 16;
+            sprite->ccb_HDY = -sprite->ccb_HDY;
+        }
+    }
+    else
+    {
+        if (p->sx != 0x100 || p->sy != 100)
+        {
+            sprite->ccb_HDX = (sprite->ccb_HDX << 8) / p->sx;
+            sprite->ccb_VDY = (sprite->ccb_VDY << 8) / p->sy;
+        }
+
+        if (p->flags & PRIM_FLAG_FLIPH)
+        {
+            if (rot == 0)
+                sprite->ccb_XPos += w << 16;
+            else // rot == 2
+                sprite->ccb_XPos -= w << 16;
+            sprite->ccb_HDX = -sprite->ccb_HDX;
+        }
+        else if (p->flags & PRIM_FLAG_FLIPV)
+        {
+            if (rot == 0)
+                sprite->ccb_YPos += h << 16;
+            else // rot == 2
+                sprite->ccb_YPos -= h << 16;
+            sprite->ccb_VDY = -sprite->ccb_VDY;
+        }
+    }
+
+    sprite->ccb_HDDX = 0;
+    sprite->ccb_HDDY = 0;
+    sprite->ccb_PIXC = PPMPC_MF_8 | PPMPC_SF_8 | PPMPC_MS_PIN;
+    sprite->ccb_PRE0 = ((h - PRE0_VCNT_PREFETCH) << PRE0_VCNT_SHIFT) | PRE0_BPP_8;
+    sprite->ccb_PRE1 = 0;
 }

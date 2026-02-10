@@ -2,430 +2,223 @@
     PUBLIC _psel_anims
 _psel_anims:
 
-    ALIGN 4
     PUBLIC _a_box_flip
 _a_box_flip:
-    SD _BOX_01-_psel_anims
-    SD _BOX_02-_psel_anims
-    SD _BOX_03-_psel_anims
-    SD _BOX_04-_psel_anims
-    SD _BOX_05-_psel_anims
-    SD _BOX_06-_psel_anims
-    SD _BOX_07-_psel_anims
-    SD _BOX_08-_psel_anims
-    SD _BOX_09-_psel_anims
+    SD box1 - $
+    SD box2 - $
+    SD box3 - $
+    SD box4 - $
+    SD box5 - $
+    SD box6 - $
+    SD box7 - $
+    SD box8 - $
+    SD box9 - $
     SD 0
-    SD _BOX_08-_psel_anims
-    SD _BOX_07-_psel_anims
-    SD _BOX_06-_psel_anims
-    SD _BOX_05-_psel_anims
-    SD _BOX_04-_psel_anims
-    SD _BOX_03-_psel_anims
-    SD _BOX_02-_psel_anims
-    SD _BOX_01-_psel_anims
+    SD box8 - $
+    SD box7 - $
+    SD box6 - $
+    SD box5 - $
+    SD box4 - $
+    SD box3 - $
+    SD box2 - $
+    SD box1 - $
     SD 0
+
 
     PUBLIC _a_badge_spin
 _a_badge_spin:
-    SD _MKCOIN_01-_psel_anims
-    SD _MKCOIN_02-_psel_anims
-    SD _MKCOIN_03-_psel_anims
-    SD _MKCOIN_04-_psel_anims
-    SD _MKCOIN_05-_psel_anims
-    SD _MKCOIN_06-_psel_anims
-    SD _MKCOIN_07-_psel_anims
-    SD _MKCOIN_08-_psel_anims
-    SD _MKCOIN_09-_psel_anims
+    SD coin1 - $
+    SD coin2 - $
+    SD coin3 - $
+    SD coin4 - $
+    SD coin5 - $
+    SD coin6 - $
+    SD coin7 - $
+    SD coin8 - $
+    SD coin9 - $
     SD ani_jump
-    SD _a_badge_spin-_psel_anims
+    SD _a_badge_spin - $
 
-    ALIGN 4
-    PUBLIC _MKCOIN_01
-_MKCOIN_01:
-    SD _MKCOIN_01_TPG-_psel_anims
-    SW 35, 33, 0, 0
-    SD _MKCOIN_P-_psel_anims
-_MKCOIN_01_TPG:
-    SW 0,   217,     1,    0
 
-    ALIGN 4
-_MKCOIN_02:
-    SD _MKCOIN_02_TPG-_psel_anims
-    SW 34, 33, 0, 0
-_MKCOIN_02_TPG:
-    SW 0,   217,    34,    0
-
-    ALIGN 4
-_MKCOIN_03:
-    SD _MKCOIN_03_TPG-_psel_anims
-    SW 30, 33, 0, 0
-_MKCOIN_03_TPG:
-    SW 0,   185,    18,    0
-
-    ALIGN 4
-_MKCOIN_04:
-    SD _MKCOIN_04_TPG-_psel_anims
-    SW 23, 33, -3, 0
-_MKCOIN_04_TPG:
-    SW 0,   185,   118,    0
-
-    ALIGN 4
-_MKCOIN_05:
-    SD _MKCOIN_05_TPG-_psel_anims
-    SW 14, 33, -9, 0
-_MKCOIN_05_TPG:
-    SW 0,   165,   129,    0
-
-    ALIGN 4
-_MKCOIN_06:
-    SD _MKCOIN_06_TPG-_psel_anims
-    SW 10, 33, -12, 0
-_MKCOIN_06_TPG:
-    SW 0,   165,   162,    0
-
-    ALIGN 4
-_MKCOIN_07:
-    SD _MKCOIN_07_TPG-_psel_anims
-    SW 21, 33, -8, 0
-_MKCOIN_07_TPG:
-    SW 0,   181,   151,    0
-
-    ALIGN 4
-_MKCOIN_08:
-    SD _MKCOIN_08_TPG-_psel_anims
-    SW 30, 33, -3, 0
-_MKCOIN_08_TPG:
-    SW 0,   217,   179,    0
-
-    ALIGN 4
-_MKCOIN_09:
-    SD _MKCOIN_09_TPG-_psel_anims
-    SW 34, 33, -1, 0
-_MKCOIN_09_TPG:
-    SW 0,   217,    67,    0
-
-    ALIGN 4
-_HDMOTARO:
-    SD _HDMOTARO_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDMOTA_P-_psel_anims
-_HDMOTARO_TPG:
-    SW 2,    45,   173,    0
-
-    ALIGN 4
-_HDSHANG:
-    SD _HDSHANG_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDSHAG_P-_psel_anims
-_HDSHANG_TPG:
-    SW 4,   109,     1,    0
-
-    ALIGN 4
-_HDSUBZERO:
-    SD _HDSUBZERO_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDSUBZ_P-_psel_anims
-_HDSUBZERO_TPG:
-    SW 4,   149,    51,    0
-
-    ALIGN 4
-_HDSWAT:
-    SD _HDSWAT_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDSWAT_P-_psel_anims
-_HDSWAT_TPG:
-    SW 4,    81,   104,    0
-
-    ALIGN 4
-_HDBRIDE:
-    SD _HDBRIDE_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDBRDE_P-_psel_anims
-_HDBRIDE_TPG:
-    SW 4,   161,   151,    0
-
-    ALIGN 4
-_HDJAX:
-    SD _HDJAX_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDJAX_P-_psel_anims
-_HDJAX_TPG:
-    SW 2,    85,   173,    0
-
-    ALIGN 4
-_HDLAO:
-    SD _HDLAO_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDLAO_P-_psel_anims
-_HDLAO_TPG:
-    SW 4,   149,     1,    0
-
-    ALIGN 4
-_HDSONYA:
-    SD _HDSONYA_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDSOYN_P-_psel_anims
-_HDSONYA_TPG:
-    SW 4,   189,    51,    0
-
-    ALIGN 4
-_HDKANO:
-    SD _HDKANO_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDKANO_P-_psel_anims
-_HDKANO_TPG:
-    SW 4,   121,   101,    0
-
-    ALIGN 4
-_HDMUSTARD:
-    SD _HDMUSTARD_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDMUST_P-_psel_anims
-_HDMUSTARD_TPG:
-    SW 4,    81,   154,    0
-
-    ALIGN 4
-_HDLIUKANG:
-    SD _HDLIUKANG_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDKANG_P-_psel_anims
-_HDLIUKANG_TPG:
-    SW 3,   141,   166,    0
-
-    ALIGN 4
-_HDSHEGORO:
-    SD _HDSHEGORO_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDGORO_P-_psel_anims
-_HDSHEGORO_TPG:
-    SW 4,   189,     1,    0
-
-    ALIGN 4
-_HDINDIAN:
-    SD _HDINDIAN_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDINDY_P-_psel_anims
-_HDINDIAN_TPG:
-    SW 4,     1,   151,    0
-
-    ALIGN 4
-_HDKETCHUP:
-    SD _HDKETCHUP_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDKETC_P-_psel_anims
-_HDKETCHUP_TPG:
-    SW 4,     1,   201,    0
-
-    ALIGN 4
-_HDTUSKAN:
-    SD _HDTUSKAN_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDSAND_P-_psel_anims
-_HDTUSKAN_TPG:
-    SW 4,   201,   168,    0
-
-    ALIGN 4
-_HDSMOKE:
-    SD _HDSMOKE_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDSMOK_P-_psel_anims
-_HDSMOKE_TPG:
-    SW 3,   181,   166,    0
-
-    ALIGN 4
-_HDSHAO:
-    SD _HDSHAO_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _HDSHAO_P-_psel_anims
-_HDSHAO_TPG:
-    SW 4,    41,   104,    0
-
-    ALIGN 4
-_HDQUESTION:
-    SD _HDQUESTION_TPG-_psel_anims
-    SW 38, 50, 0, 0
-    SD _REDQ_P-_psel_anims
-_HDQUESTION_TPG:
-    SW 4,   161,   101,    0
-
-    ALIGN 4
     PUBLIC _BOX_01
 _BOX_01:
-    SD _BOX_01_TPG-_psel_anims
+box1:
+    SD img_box1 - $
     SW 38, 50, 0, 0
-    SD bOX_p-_psel_anims
-_BOX_01_TPG:
-    SW 4,   121,   151,    0
-
-    ALIGN 4
-_BOX_02:
-    SD _BOX_02_TPG-_psel_anims
+    SD pal_box - $
+box2:
+    SD img_box2 - $
     SW 38, 50, 0, 0
-_BOX_02_TPG:
-    SW 0,   177,   184,    0
-
-    ALIGN 4
-_BOX_03:
-    SD _BOX_03_TPG-_psel_anims
+box3:
+    SD img_box3 - $
     SW 38, 50, 0, 0
-_BOX_03_TPG:
-    SW 4,     1,   101,    0
-
-    ALIGN 4
-_BOX_04:
-    SD _BOX_04_TPG-_psel_anims
+box4:
+    SD img_box4 - $
     SW 38, 50, 0, 0
-_BOX_04_TPG:
-    SW 4,    41,   154,    0
-
-    ALIGN 4
-_BOX_05:
-    SD _BOX_05_TPG-_psel_anims
+box5:
+    SD img_box5 - $
     SW 38, 50, 0, 0
-_BOX_05_TPG:
-    SW 4,    41,   204,    0
-
-    ALIGN 4
-_BOX_06:
-    SD _BOX_06_TPG-_psel_anims
+box6:
+    SD img_box6 - $
     SW 38, 50, 0, 0
-_BOX_06_TPG:
-    SW 4,    81,   204,    0
-
-    ALIGN 4
-_BOX_07:
-    SD _BOX_07_TPG-_psel_anims
+box7:
+    SD img_box7 - $
     SW 38, 50, 0, 0
-_BOX_07_TPG:
-    SW 2,   213,   166,    0
-
-    ALIGN 4
-_BOX_08:
-    SD _BOX_08_TPG-_psel_anims
+box8:
+    SD img_box8 - $
     SW 38, 50, 0, 0
-_BOX_08_TPG:
-    SW 3,    61,   187,    0
-
-    ALIGN 4
-_BOX_09:
-    SD _BOX_09_TPG-_psel_anims
+box9:
+    SD img_box9 - $
     SW 38, 50, 0, 0
-_BOX_09_TPG:
-    SW 4,   109,    51,    0
 
-    ALIGN 4
+
+    PUBLIC _MKCOIN_01
+_MKCOIN_01:
+coin1:
+    SD img_coin1 - $
+    SW 35, 33, 0, 0
+    SD pal_coin - $
+coin2:
+    SD img_coin2 - $
+    SW 34, 33, 0, 0
+coin3:
+    SD img_coin3 - $
+    SW 30, 33, 0, 0
+coin4:
+    SD img_coin4 - $
+    SW 23, 33, -3, 0
+coin5:
+    SD img_coin5 - $
+    SW 14, 33, -9, 0
+coin6:
+    SD img_coin6 - $
+    SW 10, 33, -12, 0
+coin7:
+    SD img_coin7 - $
+    SW 21, 33, -8, 0
+coin8:
+    SD img_coin8 - $
+    SW 30, 33, -3, 0
+coin9:
+    SD img_coin9 - $
+    SW 34, 33, -1, 0
+
+    PUBLIC _HD_CHARS
+_HD_CHARS:
+hd_kano:
+    SD img_hd_kano - $
+    SW 38, 50, 0, 0
+    SD pal_hd_kano - $
+hd_sonya:
+    SD img_hd_sonya - $
+    SW 38, 50, 0, 0
+    SD pal_hd_sonya - $
+hd_jax:
+    SD img_hd_jax - $
+    SW 38, 50, 0, 0
+    SD pal_hd_jax - $
+hd_indian:
+    SD img_hd_indian - $
+    SW 38, 50, 0, 0
+    SD pal_hd_indian - $
+hd_subzero:
+    SD img_hd_subzero - $
+    SW 38, 50, 0, 0
+    SD pal_hd_subzero - $
+hd_swat:
+    SD img_hd_swat - $
+    SW 38, 50, 0, 0
+    SD pal_hd_swat - $
+hd_lia:
+    SD img_hd_lia - $
+    SW 38, 50, 0, 0
+    SD pal_hd_lia - $
+hd_sektor:
+    SD img_hd_sektor - $
+    SW 38, 50, 0, 0
+    SD pal_hd_sektor - $
+hd_cyrax:
+    SD img_hd_cyrax - $
+    SW 38, 50, 0, 0
+    SD pal_hd_cyrax - $
+hd_lao:
+    SD img_hd_lao - $
+    SW 38, 50, 0, 0
+    SD pal_hd_lao - $
+hd_tusk:
+    SD img_hd_tusk - $
+    SW 38, 50, 0, 0
+    SD pal_hd_tusk - $
+hd_sheeva:
+    SD img_hd_sheeva - $
+    SW 38, 50, 0, 0
+    SD pal_hd_sheeva - $
+hd_shang:
+    SD img_hd_shang - $
+    SW 38, 50, 0, 0
+    SD pal_hd_shang - $
+hd_kang:
+    SD img_hd_kang - $
+    SW 38, 50, 0, 0
+    SD pal_hd_kang - $
+hd_smoke:
+    SD img_hd_smoke - $
+    SW 38, 50, 0, 0
+    SD pal_hd_smoke - $
+hd_motaro:
+    SD img_hd_motaro - $
+    SW 38, 50, 0, 0
+    SD pal_hd_motaro - $
+hd_shao:
+    SD img_hd_shao - $
+    SW 38, 50, 0, 0
+    SD pal_hd_shao - $
+hd_quest:
+    SD img_hd_quest - $
+    SW 38, 50, 0, 0
+    SD pal_hd_quest - $
+hd_flash:
+    SD img_hd_flash - $
+    SW 38, 50, 0, 0
+    SD pal_hd_flash - $
+
     PUBLIC _SCURSOR
 _SCURSOR:
-    SD _SCURSOR_TPG-_psel_anims
+    SD img_scursor - $
     SW 42, 54, 0, 0
-_SCURSOR_TPG:
-    SW 2,     1,   173,    0
 
-    ALIGN 4
-    PUBLIC _MKBRICK
-_MKBRICK:
-    SD _MKBRICK_TPG-_psel_anims
+    PUBLIC _MKBRICK1
+_MKBRICK1:
+    SD img_brick1 - $
     SW 154, 82, -41, -17
-    SD _LADBRK_P-_psel_anims
-_MKBRICK_TPG:
-    SW 2,     1,    91,   0
-
-    ALIGN 4
+    SD pal_brick1 - $
     PUBLIC _MKBRICK2
 _MKBRICK2:
-    SD _MKBRICK2_TPG-_psel_anims
+    SD img_brick2 - $
     SW 154, 90, 0, 0
-    SD _LADBRK_P-_psel_anims
-_MKBRICK2_TPG:
-    SW 2,     1,     1,   0
+    SD pal_brick2 - $
 
-    ALIGN 4
     PUBLIC _UPEVILA
 _UPEVILA:
-    SD _UPEVILA_TPG-_psel_anims
+    SD img_upevil_a - $
     SW 181, 88, 0, 0
-    SD _LADGND_P-_psel_anims
-_UPEVILA_TPG:
-    SW 0,     1,    18,   0
-
-    ALIGN 4
+    SD pal_upevil_a - $
     PUBLIC _UPEVILB
 _UPEVILB:
-    SD _UPEVILB_TPG-_psel_anims
+    SD img_upevil_b - $
     SW 140, 82, 0, 0
-    SD _LADGND_P-_psel_anims
-_UPEVILB_TPG:
-    SW 3,     1,     1,   0
+    SD pal_upevil_b - $
 
-    ALIGN 4
+    PUBLIC _TXT_WARRIOR
 _TXT_WARRIOR:
-    SD _TXT_WARRIOR_TPG-_psel_anims
+    SD img_txt_warrior - $
     SW 46, 8, 0, 0
-    SD _boonpal-_psel_anims
-_TXT_WARRIOR_TPG:
-    SW 0,     1,   230,    0
-
-    ALIGN 4
+    SD pal_txt_warrior - $
 _TXT_NOVICE:
-    SD _TXT_NOVICE_TPG-_psel_anims
+    SD img_txt_novice - $
     SW 37, 8, 0, 0
-    SD _boonpal-_psel_anims
-_TXT_NOVICE_TPG:
-    SW 0,    93,   230,    0
-
-    ALIGN 4
+    SD pal_txt_novice - $
 _TXT_MASTER:
-    SD _TXT_MASTER_TPG-_psel_anims
+    SD img_txt_master - $
     SW 41, 8, 0, 0
-    SD _boonpal-_psel_anims
-_TXT_MASTER_TPG:
-    SW 0,    49,   230,    0
-
-    ALIGN 4
-    PUBLIC _ochar_order_mugs
-_ochar_order_mugs:
-    SD _HDKANO    - _ochar_order_mugs
-    SD _HDSONYA   - _ochar_order_mugs
-    SD _HDJAX     - _ochar_order_mugs
-    SD _HDINDIAN  - _ochar_order_mugs
-    SD _HDSUBZERO - _ochar_order_mugs
-    SD _HDSWAT    - _ochar_order_mugs
-    SD _HDBRIDE   - _ochar_order_mugs
-    SD _HDKETCHUP - _ochar_order_mugs
-    SD _HDMUSTARD - _ochar_order_mugs
-    SD _HDLAO     - _ochar_order_mugs
-    SD _HDTUSKAN  - _ochar_order_mugs
-    SD _HDSHEGORO - _ochar_order_mugs
-    SD _HDSHANG   - _ochar_order_mugs
-    SD _HDLIUKANG - _ochar_order_mugs
-    SD _HDSMOKE   - _ochar_order_mugs
-    SD _HDMOTARO  - _ochar_order_mugs
-    SD _HDSHAO    - _ochar_order_mugs
-
-    ALIGN 4
-    PUBLIC _ochar_picked_palettes
-_ochar_picked_palettes:
-    SD _HDKANOD_P - _ochar_picked_palettes
-    SD _HDSOYND_P - _ochar_picked_palettes
-    SD _HDJAXD_P  - _ochar_picked_palettes
-    SD _HDINDYD_P - _ochar_picked_palettes
-    SD _HDSUBZD_P - _ochar_picked_palettes
-    SD _HDSWATD_P - _ochar_picked_palettes
-    SD _HDBRDED_P - _ochar_picked_palettes
-    SD _HDKETCD_P - _ochar_picked_palettes
-    SD _HDMUSTD_P - _ochar_picked_palettes
-    SD _HDLAOD_P  - _ochar_picked_palettes
-    SD _HDSANDD_P - _ochar_picked_palettes
-    SD _HDGOROD_P - _ochar_picked_palettes
-    SD _HDSHAGD_P - _ochar_picked_palettes
-    SD _HDKANGD_P - _ochar_picked_palettes
-    SD _HDSMOKD_P - _ochar_picked_palettes
-    SD _HDMOTAD_P - _ochar_picked_palettes
-    SD _HDSHAOD_P - _ochar_picked_palettes
-
-    ALIGN 4
-    PUBLIC _emh_images
-_emh_images:
-    SD _TXT_WARRIOR - _emh_images
-    SD _TXT_MASTER  - _emh_images
-    SD _TXT_NOVICE  - _emh_images
+    SD pal_txt_master - $

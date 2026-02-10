@@ -4,10 +4,18 @@ cls
 echo Select platform:
 echo  1. WIN
 echo  2. 3DO
+echo  3. MKTITLE.OVL
+echo  4. MKOPTION.OVL
+echo  5. MKPSEL.OVL
+echo  6. MKSELVIC.OVL
 echo.
 
+set ML_EXE="C:\msys64\mingw64\bin\uasm.exe"
+set OBJCOPY_EXE="C:\msys64\mingw64\bin\objcopy.exe"
+set OBJDUMP_EXE="C:\msys64\mingw64\bin\objdump.exe"
+
 :select
-set /p INPUT=Enter number:
+set /p INPUT="Enter number: "
 
 set DEFINE=
 set BIN_PATH=..\..\bin
@@ -17,12 +25,42 @@ set DEFINE=-DBIG_ENDIAN
 set BIN_PATH=..\..\src\platform\3do\CD
 if /I '%INPUT%'=='2' goto :convert
 
+set DEFINE=
+set BIN_PATH=..\..\bin
+if /I '%INPUT%'=='3' goto :test1
+
+set DEFINE=
+set BIN_PATH=..\..\bin
+if /I '%INPUT%'=='4' goto :test2
+
+set DEFINE=
+set BIN_PATH=..\..\bin
+if /I '%INPUT%'=='5' goto :test3
+
+set DEFINE=
+set BIN_PATH=..\..\bin
+if /I '%INPUT%'=='6' goto :test4
+
 goto :select
 
+:test1
+    call :ovl attract\title ATTRACT MKTITLE
+    exit /b
+
+:test2
+    call :ovl attract\option ATTRACT MKOPTION
+    exit /b
+    
+:test3
+    call :ovl attract\psel ATTRACT MKPSEL
+    exit /b
+    
+:test4
+    call :ovl attract\selvic ATTRACT MKSELVIC
+    exit /b
+
 :convert
-set ML_EXE="C:\msys64\mingw64\bin\uasm.exe"
-set OBJCOPY_EXE="C:\msys64\mingw64\bin\objcopy.exe"
-set OBJDUMP_EXE="C:\msys64\mingw64\bin\objdump.exe"
+
 
 mkdir %BIN_PATH% 2>nul
 mkdir %BIN_PATH%\ATTRACT 2>nul
@@ -68,7 +106,7 @@ pushd .
 cd common
 
 for %%i in (*.asm) do (
-    call :bin ..\%BIN_PATH%\BKGDS\%%~ni.OVL %%~ni "-I../"
+    call :bin ..\%BIN_PATH%\BKGDS\%%~ni.OVL %%~ni "-Icel\ -I../"
 )
 
 popd
@@ -79,7 +117,7 @@ pushd .
 cd common\finish
 
 for %%i in (*.asm) do (
-    call :bin ..\..\%BIN_PATH%\FXDATA\%%~ni.BIN %%~ni "-I..\..\"
+    call :bin ..\..\%BIN_PATH%\FXDATA\%%~ni.BIN %%~ni "-Icel\ -I..\..\"
 )
 
 popd
@@ -93,7 +131,7 @@ for /d /r %%a in (*) do (
     for %%i in (%%a\*.asm) do (
         pushd .
         cd %%~nxa
-        call :bin ..\..\%BIN_PATH%\%%~nxa\%%~ni.BIN %%~ni "-I..\..\ -I..\..\common\"
+        call :bin ..\..\%BIN_PATH%\%%~nxa\%%~ni.BIN %%~ni "-Icel\ -I..\..\ -I..\..\common\"
         popd
     )
 )
@@ -106,7 +144,7 @@ pushd .
 cd attract/vs
 
 for %%i in (vs*.asm) do (
-    call :bin ..\..\%BIN_PATH%\VS\%%~ni.BIN %%~ni "-I..\..\ -I..\..\common\"
+    call :bin ..\..\%BIN_PATH%\VS\%%~ni.BIN %%~ni "-Icel\ -I..\..\ -I..\..\common\"
 )
 
 popd
@@ -117,7 +155,7 @@ pushd .
 cd attract/bio
 
 for %%i in (*.asm) do (
-    call :bin ..\..\%BIN_PATH%\BIOS\%%~ni.BIN %%~ni "-I..\..\ -I..\..\common\"
+    call :bin ..\..\%BIN_PATH%\BIOS\%%~ni.BIN %%~ni "-Icel\ -I..\..\ -I..\..\common\"
 )
 
 popd
@@ -128,7 +166,7 @@ pushd .
 cd attract/end
 
 for %%i in (*.asm) do (
-    call :bin ..\..\%BIN_PATH%\ENDINGS\%%~ni.BIN %%~ni "-I..\..\ -I..\..\common\"
+    call :bin ..\..\%BIN_PATH%\ENDINGS\%%~ni.BIN %%~ni "-Icel\ -I..\..\ -I..\..\common\"
 )
 
 popd
@@ -180,7 +218,7 @@ exit /b 0
     setlocal
     pushd .
     cd %~1
-    %ML_EXE% %DEFINE% -I..\..\ -I..\ -coff -nologo %~3.asm
+    %ML_EXE% %DEFINE% -Icel\ -I..\..\ -I..\ -coff -nologo %~3.asm
     popd
     %OBJCOPY_EXE% -O binary %~1\%~3.obj %BIN_PATH%\%~2\%~3.OVL
     %OBJDUMP_EXE% -t "%~1\%~3.obj" | findstr /c:"(nx 0)" > temp.txt

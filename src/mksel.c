@@ -66,24 +66,24 @@ void join_in_during_psel(uint16 *pstate)
 
 MUGS mug_shot_table[] =
 {
-    {MUG1_X+(X_SPACE*0),MUG1_Y+(Y_SPACE*0),FT_ST},
+    {MUG1_X+(X_SPACE*0)-1,MUG1_Y+(Y_SPACE*0),FT_ST},
     {MUG1_X+(X_SPACE*1),MUG1_Y+(Y_SPACE*0),FT_LIA},
     {MUG1_X+(X_SPACE*2),MUG1_Y+(Y_SPACE*0),FT_JAX},
     {MUG1_X+(X_SPACE*3),MUG1_Y+(Y_SPACE*0),FT_KANO},
-    {MUG1_X+(X_SPACE*4),MUG1_Y+(Y_SPACE*0),FT_LK},
-    {MUG1_X+(X_SPACE*0),MUG1_Y+(Y_SPACE*1),FT_SONYA},
+    {MUG1_X+(X_SPACE*4)+1,MUG1_Y+(Y_SPACE*0),FT_LK},
+    {MUG1_X+(X_SPACE*0)-1,MUG1_Y+(Y_SPACE*1),FT_SONYA},
     {MUG1_X+(X_SPACE*1),MUG1_Y+(Y_SPACE*1),FT_SWAT},
-    {MUG1_X+(X_SPACE*2)-2,MUG1_Y+(Y_SPACE*1)-2,FT_SMOKE},
+    {MUG1_X+(X_SPACE*2),MUG1_Y+(Y_SPACE*1),FT_SMOKE},
     {MUG1_X+(X_SPACE*3),MUG1_Y+(Y_SPACE*1),FT_SUBZERO},
-    {MUG1_X+(X_SPACE*4),MUG1_Y+(Y_SPACE*1),FT_ROBO2},
-    {MUG1_X+(X_SPACE*0),MUG1_Y+(Y_SPACE*2),FT_ROBO1},
+    {MUG1_X+(X_SPACE*4)+1,MUG1_Y+(Y_SPACE*1),FT_ROBO2},
+    {MUG1_X+(X_SPACE*0)-1,MUG1_Y+(Y_SPACE*2),FT_ROBO1},
     {MUG1_X+(X_SPACE*1),MUG1_Y+(Y_SPACE*2),FT_INDIAN},
     {MUG1_X+(X_SPACE*2),MUG1_Y+(Y_SPACE*2),FT_SG},
     {MUG1_X+(X_SPACE*3),MUG1_Y+(Y_SPACE*2),FT_LAO},
-    {MUG1_X+(X_SPACE*4),MUG1_Y+(Y_SPACE*2),FT_TUSK}
+    {MUG1_X+(X_SPACE*4)+1,MUG1_Y+(Y_SPACE*2),FT_TUSK}
 };
 
-MUGS mug_box = {MUG1_X+(X_SPACE*2),MUG1_Y+(Y_SPACE*1),FT_SMOKE}; // hidden somke
+#define mug_box mug_shot_table[7] // hidden smoke
 
 char txt_subway[]="KOMBAT ZONE: THE SUBWAY";
 char txt_steet[]="KOMBAT ZONE: THE STREET";
@@ -162,7 +162,6 @@ void player_select(void)
 	init_background_module(&psel_module);
 
 	multi_plane();
-	alloc_vram_perm_bg_list((ADDRESS*)&psel_perm_list,&psel_anims);		// load in perms frames
 
 	/* load sound stuff */
 	sound_module_load(SMOD_SELECT);
@@ -332,7 +331,7 @@ void psel6(void)
 		}
 
 		/* waiting_for_psel */
-		if (--current_proc->a11==0)
+		if (0)//(--current_proc->a11==0) // TODO psel restore timeout
 		{
 			/* psel9 */
 			force_psel_choice(PID_P1SEL);		// timeout, force choice now
@@ -633,6 +632,7 @@ void curs3(uint16 mug_index)
 	OBJECT *obj;
 	FNTTPAGE *fptr;
 	uint16 jpad;
+    uint16 *pal;
 
 	/* curs2 */
 	*((uint16 *)current_proc->pdata.p_mychar)=mug_shot_table[mug_index].m_char;
@@ -640,10 +640,10 @@ void curs3(uint16 mug_index)
 	current_proc->pa9=(ADDRESS*)obj_free;
 	current_proc->a10=(ADDRESS)obj_free;
 
+    pal = (current_proc->pdata.p_store4 == OID_CURSOR1) ? pal_flash1 : pal_flash2;
+
 	/* curs4 */
-	if (current_proc->pdata.p_store4==OID_CURSOR1)		// sony fix to deal with differnt method of flashing
-		obj=get_single_obj((uint32)&SCURSOR,&psel_anims,bpal_flash1_P,1);
-	else obj=get_single_obj((uint32)&SCURSOR,&psel_anims,bpal_flash2_P,1);
+    obj = get_single_obj((uint32)&SCURSOR, &psel_anims, pal, 1);
 
 	alloc_cache(&SCURSOR,&psel_anims,obj);
 
@@ -651,7 +651,7 @@ void curs3(uint16 mug_index)
 	((OBJECT *)current_proc->pa9)->oslink=(PROCESS*)obj;		// link cursor
 
 	obj->oxpos.u.intpos=mug_shot_table[mug_index].m_xpos-2;
-	obj->oypos.u.intpos=mug_shot_table[mug_index].m_ypos-3;
+	obj->oypos.u.intpos=mug_shot_table[mug_index].m_ypos-2;
 	obj->ozval=2;
 
 	insert_object(obj,&objlst);
@@ -662,10 +662,7 @@ void curs3(uint16 mug_index)
 		ermac(5);
 	obj->osize.yx=0x000a000a;
 
-    if (current_proc->pdata.p_store4 == OID_CURSOR1)		// sony fix to deal with differnt method of flashing
-        obj->opal = bpal_flash1_P;
-    else obj->opal = bpal_flash2_P;
-
+    obj->opal = pal;
 	obj->oid=current_proc->pdata.p_store4;
 	obj->ozval=2;
 
@@ -682,7 +679,8 @@ void curs3(uint16 mug_index)
 	}
 
 	/* curs5, setup object for display */
-	obj->header.tpage=font_lists[FONT_15].f_tpage;
+	//obj->header.tpage=font_lists[FONT_15].f_tpage;
+    obj->image = NULL; // TODO image cursor font
 	obj->header.t_xoffset=fptr->u0;
 	obj->header.t_yoffset=fptr->v0;
 	obj->header.t_width=fptr->w;
@@ -742,38 +740,44 @@ void curs3(uint16 mug_index)
         }
         else
         {
-            jpad = pad_hit_state >> 12;
+            jpad = pad_hit_state >> 16;
         }
 
-		if (jpad) 	// any joy movement and debounce speed
+        if (current_proc->a10 == 0)
+        {
+            jpad = *current_proc->pdata.p_joyport;
+        }
+
+		if (jpad) // any joy movement and debounce speed
 		{
+            current_proc->a10 = 12;   // debounce speed
             current_proc->a1 = *((uint16*)(current_proc->pdata.p_mychar));	// get current ochar
 
             /* joystick up */
             if ((jpad & MASK_JUP) && is_move_legal(upsans) == SYSTEM_CARRY_SET)
             {
-                new_cursor_position(up_change, 0, -Y_SPACE);
+                new_cursor_position(up_change);
             }
             else
             {
                 /* joystick down */
                 if ((jpad & MASK_JDOWN) && is_move_legal(dnsans) == SYSTEM_CARRY_SET)
                 {
-                    new_cursor_position(down_change, 0, Y_SPACE);
+                    new_cursor_position(down_change);
                 }
                 else
                 {
                     /* joystick left */
                     if ((jpad & MASK_JLEFT) && is_move_legal(lfsans) == SYSTEM_CARRY_SET)
                     {
-                        new_cursor_position(left_change, -X_SPACE, 0);
+                        new_cursor_position(left_change);
                     }
                     else
                     {
                         /* joystick right */
                         if ((jpad & MASK_JRIGHT) && is_move_legal(rtsans) == SYSTEM_CARRY_SET)
                         {
-                            new_cursor_position(right_change, X_SPACE, 0);
+                            new_cursor_position(right_change);
                         }
                     }
                 }
@@ -798,6 +802,7 @@ void curs3(uint16 mug_index)
 void cmove9(void)
 {
 	PROCESS *ptemp=NULL;
+    OIMGTBL *img;
 
 	current_proc->a2=(ADDRESS)((uint16 *)current_proc->pdata.p_mychar);		// my choice
 	current_proc->a0=(ADDRESS)(*((uint16 *)current_proc->a2));		// my choice
@@ -886,12 +891,9 @@ void cmove9(void)
 	/* look4 */
 	do
 	{
-		flash_sleep(bpal_white_P);								// mod from arcade, flash white then flash normal color
-
-		current_proc->a0=(ADDRESS)(((OIMGTBL *)((current_proc->pa8)->oimg))+1);
-		current_proc->a0=GET_LONG(current_proc->a0);
-		flash_sleep((void *)current_proc->a0);		// mod from arcade, flash normal pal
-
+        img = (OIMGTBL*)(current_proc->pa8)->oimg;
+        flash_sleep((OIMGTBL*)MUG_FLASH);          // mod from arcade, flash white then flash normal color
+        flash_sleep(img);                          // mod from arcade, flash normal
 	}
 	while(--(current_proc->a11)>0 );
 
@@ -908,7 +910,7 @@ void cmove9(void)
 }
 
 /******************************************************************************
- Function: void flash_sleep(void *pal)
+ Function: void flash_sleep(OIMGTBL *img)
 
  By: David Schwartz
 
@@ -920,13 +922,14 @@ void cmove9(void)
 
  Description: flash a palette and sleep a bit
 ******************************************************************************/
-void flash_sleep(void *pal)
+void flash_sleep(OIMGTBL *img)
 {
-	swpal(pal,current_proc->pa8);
-	current_proc->p_comp_flag=PC_FLASH_WAKE;
-	process_sleep(2);
-	current_proc->p_comp_flag=PC_CLEAR;
-	return;
+    current_proc->pa8->image = ABS_ADDR(img); // set image
+    img += 1;
+    swpal(&img->isagptr, current_proc->pa8); // set palette
+    current_proc->p_comp_flag = PC_FLASH_WAKE;
+    process_sleep(2);
+    current_proc->p_comp_flag = PC_CLEAR;
 }
 
 /******************************************************************************
@@ -986,23 +989,23 @@ uint16 a0_ochar_to_position(uint16 ochar)
 }
 
 /******************************************************************************
- Function: void new_cursor_calla(uint16 *tbl,short xoff,short yoff)
+ Function: void new_cursor_calla(uint16 *tbl)
 
  By: David Schwartz
 
  Date: Jan 1995
 
  Parameters: tbl - pos change tbl for new spot
-			 xoff - coord delta x
-			 yoff - coord delta y
 
  Returns: None
 
  Description: handle moving cursor to a new position
 ******************************************************************************/
-void new_cursor_calla(uint16 *tbl,short xoff,short yoff)
+void new_cursor_calla(uint16 *tbl)
 {
 	OBJECT *obj;
+    const MUGS *mug;
+    sint32 xoff, yoff;
 
 	current_proc->a1=*(tbl+a0_ochar_to_position(current_proc->a1));			// new position
 
@@ -1011,28 +1014,24 @@ void new_cursor_calla(uint16 *tbl,short xoff,short yoff)
 	{
 		if (tbl==up_change)
 		{
-			yoff<<=1;				// double dy
 			current_proc->a1=S2_OCHAR; // force new spot
 		}
 		else
 		{
 			if (tbl==down_change)
 			{
-				yoff<<=1;				// double dy
 				current_proc->a1=S12_OCHAR; // force new spot
 			}
 			else
 			{
 				if (tbl==left_change)
 				{
-					xoff<<=1;				// double dy
 					current_proc->a1=S6_OCHAR;
 				}
 				else
 				{
 					if (tbl==right_change)
 					{
-						xoff<<=1;				// double dy
 						current_proc->a1=S8_OCHAR;
 					}
 				}
@@ -1042,15 +1041,18 @@ void new_cursor_calla(uint16 *tbl,short xoff,short yoff)
 	}
 
 	/* ncp3, position --> ochar */
-	*((uint16 *)current_proc->pdata.p_mychar)=mug_shot_table[current_proc->a1].m_char;
+    mug = mug_shot_table + current_proc->a1;
+	*((uint16 *)current_proc->pdata.p_mychar) = mug->m_char;
 
 	cursor_sound(0xc,0xd);
 
 	obj=current_proc->pa8;
+    xoff = mug->m_xpos - (obj->oxpos.u.intpos + 2);
+    yoff = mug->m_ypos - (obj->oypos.u.intpos + 2);
 	do
 	{
-		obj->oxpos.u.intpos+=xoff;
-		obj->oypos.u.intpos+=yoff;
+        obj->oxpos.u.intpos += xoff;
+		obj->oypos.u.intpos += yoff;
 		obj=(OBJECT *)(obj->oslink);
 	}
 	while(obj!=NULL);
@@ -1495,16 +1497,16 @@ void auto_player_select(void)
 				stack_jump(cmove9);
 				break;
 			case A_UP:		// auto_move_up
-				new_auto_position(up_change,0,-Y_SPACE);
+				new_auto_position(up_change);
 				break;
 			case A_DOWN:	// auto_move_down
-				new_auto_position(down_change,0,Y_SPACE);
+				new_auto_position(down_change);
 				break;
 			case A_RIGHT:	// auto_move_right
-				new_auto_position(right_change,X_SPACE,0);
+				new_auto_position(right_change);
 				break;
 			case A_LEFT:	// auto_move_left
-				new_auto_position(left_change,-X_SPACE,0);
+				new_auto_position(left_change);
 				break;
 		}
 	}
@@ -1512,24 +1514,22 @@ void auto_player_select(void)
 }
 
 /******************************************************************************
- Function: void new_auto_position(uint16 *pa2,short pa3,short pa4)
+ Function: void new_auto_position(uint16 *pa2)
 
  By: David Schwartz
 
  Date: Mar 1995
 
  Parameters: pa2 - pos change table
-			 pa3 - coord dx
-			 pa4 - coord dy
 
  Returns: None
 
  Description: select new position
 ******************************************************************************/
-void new_auto_position(uint16 *pa2,short pa3,short pa4)
+void new_auto_position(uint16 *pa2)
 {
 	current_proc->a1=*((uint16 *)current_proc->pdata.p_mychar);		// a1 = my current ochar
-	new_cursor_calla(pa2,pa3,pa4);
+	new_cursor_calla(pa2);
 	process_sleep(0x0a);
 
 	return;

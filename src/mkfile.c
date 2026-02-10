@@ -162,143 +162,143 @@ uint8 table_o_levels[]=
 char *char_texture_filename[][7]=
 {
     {
-        "KANO\\KANOB.BIN",
-        "KANO\\KANO.BIN",
-        "KANO\\KANOA.BIN",
-        "KANO\\KANOS.BIN",
-        "KANO\\KANOF.BIN",
+        "KANO/KANOB.BIN",
+        "KANO/KANO.BIN",
+        "KANO/KANOA.BIN",
+        "KANO/KANOS.BIN",
+        "KANO/KANOF.BIN",
         (char*)CHAR_SPECIAL_1,
-        "VS\\VSKANO.BIN"
+        "VS/VSKANO.BIN"
     },
     {
-        "SONYA\\SONYAB.BIN",
-        "SONYA\\SONYA.BIN",
-        "SONYA\\SONYAA.BIN",
-        "SONYA\\SONYAS.BIN",
-        "SONYA\\SONYAF.BIN",
-        "SONYA\\SONYAF1.BIN",
-        "VS\\VSSONYA.BIN"
+        "SONYA/SONYAB.BIN",
+        "SONYA/SONYA.BIN",
+        "SONYA/SONYAA.BIN",
+        "SONYA/SONYAS.BIN",
+        "SONYA/SONYAF.BIN",
+        "SONYA/SONYAF1.BIN",
+        "VS/VSSONYA.BIN"
     },
     {
-        "JAX\\JAXB.BIN",
-        "JAX\\JAX.BIN",
-        "JAX\\JAXA.BIN",
-        "JAX\\JAXS.BIN",
-        "JAX\\JAXF.BIN",
-        "JAX\\JAXF1.BIN",
-        "VS\\VSJAX.BIN"
+        "JAX/JAXB.BIN",
+        "JAX/JAX.BIN",
+        "JAX/JAXA.BIN",
+        "JAX/JAXS.BIN",
+        "JAX/JAXF.BIN",
+        "JAX/JAXF1.BIN",
+        "VS/VSJAX.BIN"
     },
     {
-        "INDIAN\\INDB.BIN",
-        "INDIAN\\IND.BIN",
-        "INDIAN\\INDA.BIN",
-        "INDIAN\\INDS.BIN",
-        "INDIAN\\INDF.BIN",
-        "INDIAN\\INDF1.BIN",
-        "VS\\VSINDIAN.BIN"
+        "INDIAN/INDB.BIN",
+        "INDIAN/IND.BIN",
+        "INDIAN/INDA.BIN",
+        "INDIAN/INDS.BIN",
+        "INDIAN/INDF.BIN",
+        "INDIAN/INDF1.BIN",
+        "VS/VSINDIAN.BIN"
     },
     {
-        "SUBZERO\\SUBZEROB.BIN",
-        "SUBZERO\\SUBZERO.BIN",
-        "SUBZERO\\SUBZEROA.BIN",
-        "SUBZERO\\SUBZEROS.BIN",
-        "SUBZERO\\SUBZEROF.BIN",
-        "SUBZERO\\SUBZERF1.BIN",
-        "VS\\VSSZ.BIN"
+        "SUBZERO/SUBZEROB.BIN",
+        "SUBZERO/SUBZERO.BIN",
+        "SUBZERO/SUBZEROA.BIN",
+        "SUBZERO/SUBZEROS.BIN",
+        "SUBZERO/SUBZEROF.BIN",
+        "SUBZERO/SUBZERF1.BIN",
+        "VS/VSSZ.BIN"
     },
     {
-        "SWAT\\SWATB.BIN",
-        "SWAT\\SWAT.BIN",
-        "SWAT\\SWATA.BIN",
-        "SWAT\\SWATS.BIN",
-        "SWAT\\SWATF.BIN",
-        "SWAT\\SWATF1.BIN",
-        "VS\\VSSWAT.BIN"
+        "SWAT/SWATB.BIN",
+        "SWAT/SWAT.BIN",
+        "SWAT/SWATA.BIN",
+        "SWAT/SWATS.BIN",
+        "SWAT/SWATF.BIN",
+        "SWAT/SWATF1.BIN",
+        "VS/VSSWAT.BIN"
     },
     {
-        "LIA\\LIAB.BIN",
-        "LIA\\LIA.BIN",
-        "LIA\\LIAA.BIN",
-        "LIA\\LIAS.BIN",
+        "LIA/LIAB.BIN",
+        "LIA/LIA.BIN",
+        "LIA/LIAA.BIN",
+        "LIA/LIAS.BIN",
         (char*)CHAR_SPECIAL_2,
-        "LIA\\LIAF1.BIN",
-        "VS\\VSLIA.BIN"
+        "LIA/LIAF1.BIN",
+        "VS/VSLIA.BIN"
     },
     {
-        "ROBO1\\ROBO1B.BIN",
-        "ROBO1\\ROBO1.BIN",
-        "ROBO1\\ROBO1A.BIN",
-        "ROBO1\\ROBO1S.BIN",
-        "ROBO1\\ROBO1F.BIN",
-        "ROBO1\\ROBO1F1.BIN",
-        "VS\\VSROBO1.BIN"
+        "ROBO1/ROBO1B.BIN",
+        "ROBO1/ROBO1.BIN",
+        "ROBO1/ROBO1A.BIN",
+        "ROBO1/ROBO1S.BIN",
+        "ROBO1/ROBO1F.BIN",
+        "ROBO1/ROBO1F1.BIN",
+        "VS/VSROBO1.BIN"
     },
     {
-        "ROBO2\\ROBO2B.BIN",
-        "ROBO2\\ROBO2.BIN",
-        "ROBO2\\ROBO2A.BIN",
-        "ROBO2\\ROBO2S.BIN",
-        "ROBO2\\ROBO2F.BIN",
-        "ROBO2\\ROBO2F1.BIN",
-        "VS\\VSROBO2.BIN"
+        "ROBO2/ROBO2B.BIN",
+        "ROBO2/ROBO2.BIN",
+        "ROBO2/ROBO2A.BIN",
+        "ROBO2/ROBO2S.BIN",
+        "ROBO2/ROBO2F.BIN",
+        "ROBO2/ROBO2F1.BIN",
+        "VS/VSROBO2.BIN"
     },
     {
-        "LAO\\LAOB.BIN",
-        "LAO\\LAO.BIN",
-        "LAO\\LAOA.BIN",
-        "LAO\\LAOS.BIN",
-        "LAO\\LAOF.BIN",
-        "LAO\\LAOF1.BIN",
-        "VS\\VSLAO.BIN"
+        "LAO/LAOB.BIN",
+        "LAO/LAO.BIN",
+        "LAO/LAOA.BIN",
+        "LAO/LAOS.BIN",
+        "LAO/LAOF.BIN",
+        "LAO/LAOF1.BIN",
+        "VS/VSLAO.BIN"
     },
     {
-        "TUSK\\TUSKB.BIN",
-        "TUSK\\TUSK.BIN",
-        "TUSK\\TUSKA.BIN",
-        "TUSK\\TUSKS.BIN",
-        "TUSK\\TUSKF.BIN",
-        "TUSK\\TUSKF1.BIN",
-        "VS\\VSTUSK.BIN"
+        "TUSK/TUSKB.BIN",
+        "TUSK/TUSK.BIN",
+        "TUSK/TUSKA.BIN",
+        "TUSK/TUSKS.BIN",
+        "TUSK/TUSKF.BIN",
+        "TUSK/TUSKF1.BIN",
+        "VS/VSTUSK.BIN"
     },
     {
-        "SHEEVA\\SHEEVAB.BIN",
-        "SHEEVA\\SHEEVA.BIN",
-        "SHEEVA\\SHEEVAA.BIN",
-        "SHEEVA\\SHEEVAS.BIN",
-        "SHEEVA\\SHEEVAF.BIN",
+        "SHEEVA/SHEEVAB.BIN",
+        "SHEEVA/SHEEVA.BIN",
+        "SHEEVA/SHEEVAA.BIN",
+        "SHEEVA/SHEEVAS.BIN",
+        "SHEEVA/SHEEVAF.BIN",
         (char*)CHAR_SPECIAL_4,
-        "VS\\VSSG.BIN"
+        "VS/VSSG.BIN"
     },
     {
-        "SHANG\\SHANGB.BIN",
-        "SHANG\\SHANG.BIN",
-        "SHANG\\SHANGA.BIN",
-        "SHANG\\SHANGS.BIN",
-        "SHANG\\SHANGF.BIN",
-        "SHANG\\SHANGF1.BIN",
-        "VS\\VSST.BIN"
+        "SHANG/SHANGB.BIN",
+        "SHANG/SHANG.BIN",
+        "SHANG/SHANGA.BIN",
+        "SHANG/SHANGS.BIN",
+        "SHANG/SHANGF.BIN",
+        "SHANG/SHANGF1.BIN",
+        "VS/VSST.BIN"
     },
     {
-        "LKANG\\LKANGB.BIN",
-        "LKANG\\LKANG.BIN",
-        "LKANG\\LKANGA.BIN",
-        "LKANG\\LKANGS.BIN",
-        "LKANG\\LKANGF.BIN",
-        "LKANG\\LKANGF1.BIN",
-        "VS\\VSLKANG.BIN"
+        "LKANG/LKANGB.BIN",
+        "LKANG/LKANG.BIN",
+        "LKANG/LKANGA.BIN",
+        "LKANG/LKANGS.BIN",
+        "LKANG/LKANGF.BIN",
+        "LKANG/LKANGF1.BIN",
+        "VS/VSLKANG.BIN"
     },
     {
-        "ROBO3\\ROBO3B.BIN",
-        "ROBO3\\ROBO3.BIN",
-        "ROBO3\\ROBO3A.BIN",
-        "ROBO3\\ROBO3S.BIN",
-        "ROBO3\\ROBO3F.BIN",
+        "ROBO3/ROBO3B.BIN",
+        "ROBO3/ROBO3.BIN",
+        "ROBO3/ROBO3A.BIN",
+        "ROBO3/ROBO3S.BIN",
+        "ROBO3/ROBO3F.BIN",
         (char*)CHAR_SPECIAL_6,
-        "VS\\VSROBO3.BIN"
+        "VS/VSROBO3.BIN"
     },
     {
         (char*)NO_FILE,
-        "MOTARO\\MOTARO.BIN",
+        "MOTARO/MOTARO.BIN",
         (char*)NO_FILE,
         (char*)NO_FILE,
         (char*)NO_FILE,
@@ -306,15 +306,15 @@ char *char_texture_filename[][7]=
     },
     {
         (char*)NO_FILE,
-        "SHAOKAHN\\SHAO.BIN",
+        "SHAOKAHN/SHAO.BIN",
         (char*)NO_FILE,
-        "SHAOKAHN\\SHAOF.BIN",
+        "SHAOKAHN/SHAOF.BIN",
         (char*)NO_FILE,
         (char*)NO_FILE
     },
     {
         (char*)NO_FILE,
-        "KANO\\KANO.BIN",
+        "KANO/KANO.BIN",
         (char*)NO_FILE,
         (char*)NO_FILE,
         (char*)NO_FILE,
@@ -324,30 +324,30 @@ char *char_texture_filename[][7]=
 
 char *char_sg_rip[]=
 {
-	"SHEEVA\\SGF1KN.BIN","SHEEVA\\SGF1SN.BIN","SHEEVA\\SGF1JX.BIN","SHEEVA\\SGF1IN.BIN","SHEEVA\\SGF1SZ.BIN",
-	"SHEEVA\\SGF1SW.BIN","SHEEVA\\SGF1LI.BIN","SHEEVA\\SGF1RB.BIN","SHEEVA\\SGF1RB.BIN","SHEEVA\\SGF1KL.BIN",
-	"SHEEVA\\SGF1TS.BIN","SHEEVA\\SGF1SG.BIN","SHEEVA\\SGF1ST.BIN","SHEEVA\\SGF1LK.BIN","SHEEVA\\SGF1RB.BIN"
+	"SHEEVA/SGF1KN.BIN","SHEEVA/SGF1SN.BIN","SHEEVA/SGF1JX.BIN","SHEEVA/SGF1IN.BIN","SHEEVA/SGF1SZ.BIN",
+	"SHEEVA/SGF1SW.BIN","SHEEVA/SGF1LI.BIN","SHEEVA/SGF1RB.BIN","SHEEVA/SGF1RB.BIN","SHEEVA/SGF1KL.BIN",
+	"SHEEVA/SGF1TS.BIN","SHEEVA/SGF1SG.BIN","SHEEVA/SGF1ST.BIN","SHEEVA/SGF1LK.BIN","SHEEVA/SGF1RB.BIN"
 };
 
 char *char_kano_skel[]=
 {
-	"KANO\\KANOF1KN.BIN","KANO\\KANOF1SN.BIN","KANO\\KANOF1JX.BIN","KANO\\KANOF1IN.BIN","KANO\\KANOF1SZ.BIN",
-	"KANO\\KANOF1SW.BIN","KANO\\KANOF1LI.BIN","KANO\\KANOF1RB.BIN","KANO\\KANOF1RB.BIN","KANO\\KANOF1KL.BIN",
-	"KANO\\KANOF1TS.BIN","KANO\\KANOF1SG.BIN","KANO\\KANOF1ST.BIN","KANO\\KANOF1LK.BIN","KANO\\KANOF1RB.BIN"
+	"KANO/KANOF1KN.BIN","KANO/KANOF1SN.BIN","KANO/KANOF1JX.BIN","KANO/KANOF1IN.BIN","KANO/KANOF1SZ.BIN",
+	"KANO/KANOF1SW.BIN","KANO/KANOF1LI.BIN","KANO/KANOF1RB.BIN","KANO/KANOF1RB.BIN","KANO/KANOF1KL.BIN",
+	"KANO/KANOF1TS.BIN","KANO/KANOF1SG.BIN","KANO/KANOF1ST.BIN","KANO/KANOF1LK.BIN","KANO/KANOF1RB.BIN"
 };
 
 char *char_smoke_bomb[]=
 {
-	"ROBO3\\RB3F1KN.BIN","ROBO3\\RB3F1SN.BIN","ROBO3\\RB3F1JX.BIN","ROBO3\\RB3F1IN.BIN","ROBO3\\RB3F1SZ.BIN",
-	"ROBO3\\RB3F1SW.BIN","ROBO3\\RB3F1LI.BIN","ROBO3\\RB3F1RB.BIN","ROBO3\\RB3F1RB.BIN","ROBO3\\RB3F1KL.BIN",
-	"ROBO3\\RB3F1TS.BIN","ROBO3\\RB3F1SG.BIN","ROBO3\\RB3F1ST.BIN","ROBO3\\RB3F1LK.BIN","ROBO3\\RB3F1RB.BIN"
+	"ROBO3/RB3F1KN.BIN","ROBO3/RB3F1SN.BIN","ROBO3/RB3F1JX.BIN","ROBO3/RB3F1IN.BIN","ROBO3/RB3F1SZ.BIN",
+	"ROBO3/RB3F1SW.BIN","ROBO3/RB3F1LI.BIN","ROBO3/RB3F1RB.BIN","ROBO3/RB3F1RB.BIN","ROBO3/RB3F1KL.BIN",
+	"ROBO3/RB3F1TS.BIN","ROBO3/RB3F1SG.BIN","ROBO3/RB3F1ST.BIN","ROBO3/RB3F1LK.BIN","ROBO3/RB3F1RB.BIN"
 };
 
 char *char_lia_rip[]=
 {
-	"LIA\\LIAFKN.BIN","LIA\\LIAFSN.BIN","LIA\\LIAFJX.BIN","LIA\\LIAFIN.BIN","LIA\\LIAFSZ.BIN",
-	"LIA\\LIAFSW.BIN","LIA\\LIAFLI.BIN","LIA\\LIAFRB.BIN","LIA\\LIAFRB.BIN","LIA\\LIAFKL.BIN",
-	"LIA\\LIAFTS.BIN","LIA\\LIAFSG.BIN","LIA\\LIAFST.BIN","LIA\\LIAFLK.BIN","LIA\\LIAFRB.BIN"
+	"LIA/LIAFKN.BIN","LIA/LIAFSN.BIN","LIA/LIAFJX.BIN","LIA/LIAFIN.BIN","LIA/LIAFSZ.BIN",
+	"LIA/LIAFSW.BIN","LIA/LIAFLI.BIN","LIA/LIAFRB.BIN","LIA/LIAFRB.BIN","LIA/LIAFKL.BIN",
+	"LIA/LIAFTS.BIN","LIA/LIAFSG.BIN","LIA/LIAFST.BIN","LIA/LIAFLK.BIN","LIA/LIAFRB.BIN"
 };
 
 int character_texture_load(uint16 pchar,uint16 type,void *dest,uint16 sync)
@@ -399,10 +399,10 @@ int character_texture_load(uint16 pchar,uint16 type,void *dest,uint16 sync)
 
 char *texture_fx[]=
 {
-	"FXDATA\\FATAL.BIN",
-	"FXDATA\\ANIMAL.BIN",
-	"FXDATA\\FRIEND.BIN",
-	"FXDATA\\BABY.BIN"
+	"FXDATA/FATAL.BIN",
+	"FXDATA/ANIMAL.BIN",
+	"FXDATA/FRIEND.BIN",
+	"FXDATA/BABY.BIN"
 };
 
 uint8 *special_fx_load(uint16 fxtype)
@@ -441,15 +441,13 @@ uint8 *special_fx_load(uint16 fxtype)
 ******************************************************************************/
 const char* goverlay_table[]=
 {
-	"ATTRACT\\MKSELVIC.OVL",                      // ovl 0 - select screen character stances & victories
-	"BKGDS\\BKGDMARK.OVL"                         // ovl 1 - 'space invaders'
+	"ATTRACT/MKSELVIC.OVL",                      // ovl 0 - select screen character stances & victories
+	"BKGDS/BKGDMARK.OVL"                         // ovl 1 - 'space invaders'
 };
 
 int generic_overlay_load(uint16 overnum)
 {
-    CallOnBigStack((void*)app_fread, goverlay_table[overnum], ASYNC_LOAD, player_heap + ovl.size); // TODO overwrite img and pal sections
-    memcpy(&ovl, ovl_last, sizeof(OVL_HEADER));
-    ovl_start = ovl_last_start;
+    CallOnBigStack((void*)app_fread, goverlay_table[overnum], ASYNC_LOAD, player_heap);
     return(0);
 }
 
@@ -468,70 +466,70 @@ int generic_overlay_load(uint16 overnum)
 ******************************************************************************/
 char *level_overlay_table[]=
 {
-	"BKGDS\\BKGDSBST.OVL",                  // ovl 00 - SUBWAY & STREET
+	"BKGDS/BKGDSBST.OVL",                  // ovl 00 - SUBWAY & STREET
 	(char *)NO_FILE,                        // ovl 01 - BANK
-	"BKGDS\\BKGDCITY.OVL",                  // ovl 02 - CITY & BANK
+	"BKGDS/BKGDCITY.OVL",                  // ovl 02 - CITY & BANK
 	(char *)NO_FILE,                        // ovl 03 - BALCONY (HIDDEN)
-	"BKGDS\\BKGDBRIG.OVL",                  // ovl 04 - BRIDGE
-	"BKGDS\\BKGDSOUL.OVL",                  // ovl 05 - SOUL & BALCONY & HIDDEN NOWALL
-	"BKGDS\\BKGDBELL.OVL",                  // ovl 06 - BELL
-	"BKGDS\\BKGDTEMP.OVL",                  // ovl 07 - TEMPLE
-	"BKGDS\\BKGDGRAV.OVL",                  // ovl 08 - GRAVE
-	"BKGDS\\BKGDPIT.OVL",                   // ovl 09 - PIT
-	"ATTRACT\\MKBUYDT.OVL",                 // ovl 10 - BUYIN SCREEN
+	"BKGDS/BKGDBRIG.OVL",                  // ovl 04 - BRIDGE
+	"BKGDS/BKGDSOUL.OVL",                  // ovl 05 - SOUL & BALCONY & HIDDEN NOWALL
+	"BKGDS/BKGDBELL.OVL",                  // ovl 06 - BELL
+	"BKGDS/BKGDTEMP.OVL",                  // ovl 07 - TEMPLE
+	"BKGDS/BKGDGRAV.OVL",                  // ovl 08 - GRAVE
+	"BKGDS/BKGDPIT.OVL",                   // ovl 09 - PIT
+	"ATTRACT/MKBUYDT.OVL",                 // ovl 10 - BUYIN SCREEN
 	(char *)NO_FILE,                        // ovl 11 - BIO SCREEN (DONE ELSEWHERE)
 	(char *)NO_FILE,                        // ovl 12 - LADDER, LOAD VIA SELECT
-	"VS\\MKVERSE.OVL",                      // ovl 13 - VERSE SCREEN (BACKGROUND)
-	"ATTRACT\\MKCOIN.OVL",                  // ovl 14 - COIN
-	"ATTRACT\\MKPSEL.OVL",                  // ovl 15 - SELECT
-	"ATTRACT\\MKTITLE.OVL",                 // ovl 16 - Title
-	"BIOS\\MKBIOKN.OVL",                    // ovl 17 - bio kano
-	"BIOS\\MKBIOSN.OVL",                    // ovl 18 - bio sonya
-	"BIOS\\MKBIOJAX.OVL",                   // ovl 19 - bio jax
-	"BIOS\\MKBIOIND.OVL",                   // ovl 20 - bio indian
-	"BIOS\\MKBIOSZ.OVL",                    // ovl 21 - bio subzero
-	"BIOS\\MKBIOSWT.OVL",                   // ovl 22 - bio swat
-	"BIOS\\MKBIOLIA.OVL",                   // ovl 23 - bio lia
-	"BIOS\\MKBIORB1.OVL",                   // ovl 24 - bio robo1
-	"BIOS\\MKBIORB2.OVL",                   // ovl 25 - bio robo2
-	"BIOS\\MKBIOLAO.OVL",                   // ovl 26 - bio lao
-	"BIOS\\MKBIOTK.OVL",                    // ovl 27 - bio tusk
-	"BIOS\\MKBIOSG.OVL",                    // ovl 28 - bio sheeva
-	"BIOS\\MKBIOST.OVL",                    // ovl 29 - bio shang
-	"BIOS\\MKBIOLK.OVL",                    // ovl 30 - bio liu kang
-	"ATTRACT\\MKOPTION.OVL",                // ovl 31 - options (DONE ELSEWHERE)
-	"ATTRACT\\MKSTRY2.OVL",                 // ovl 32 -     story 2 stuff
-	"ATTRACT\\MKSTRY3.OVL",                 // ovl 33 -     story 3 stuff
-	"ATTRACT\\MKKNSTRY.OVL",                // ovl 34 -     kano story stuff
-	"ATTRACT\\MKSZSTRY.OVL",                // ovl 35 -     subzero story stuff
-	"ATTRACT\\MKLKSTRY.OVL",                // ovl 36 -     lkang story stuff
+	"VS/MKVERSE.OVL",                      // ovl 13 - VERSE SCREEN (BACKGROUND)
+	"ATTRACT/MKCOIN.OVL",                  // ovl 14 - COIN
+	"ATTRACT/MKPSEL.OVL",                  // ovl 15 - SELECT
+	"ATTRACT/MKTITLE.OVL",                 // ovl 16 - Title
+	"BIOS/MKBIOKN.OVL",                    // ovl 17 - bio kano
+	"BIOS/MKBIOSN.OVL",                    // ovl 18 - bio sonya
+	"BIOS/MKBIOJAX.OVL",                   // ovl 19 - bio jax
+	"BIOS/MKBIOIND.OVL",                   // ovl 20 - bio indian
+	"BIOS/MKBIOSZ.OVL",                    // ovl 21 - bio subzero
+	"BIOS/MKBIOSWT.OVL",                   // ovl 22 - bio swat
+	"BIOS/MKBIOLIA.OVL",                   // ovl 23 - bio lia
+	"BIOS/MKBIORB1.OVL",                   // ovl 24 - bio robo1
+	"BIOS/MKBIORB2.OVL",                   // ovl 25 - bio robo2
+	"BIOS/MKBIOLAO.OVL",                   // ovl 26 - bio lao
+	"BIOS/MKBIOTK.OVL",                    // ovl 27 - bio tusk
+	"BIOS/MKBIOSG.OVL",                    // ovl 28 - bio sheeva
+	"BIOS/MKBIOST.OVL",                    // ovl 29 - bio shang
+	"BIOS/MKBIOLK.OVL",                    // ovl 30 - bio liu kang
+	"ATTRACT/MKOPTION.OVL",                // ovl 31 - options (DONE ELSEWHERE)
+	"ATTRACT/MKSTRY2.OVL",                 // ovl 32 -     story 2 stuff
+	"ATTRACT/MKSTRY3.OVL",                 // ovl 33 -     story 3 stuff
+	"ATTRACT/MKKNSTRY.OVL",                // ovl 34 -     kano story stuff
+	"ATTRACT/MKSZSTRY.OVL",                // ovl 35 -     subzero story stuff
+	"ATTRACT/MKLKSTRY.OVL",                // ovl 36 -     lkang story stuff
 	(char *)NO_FILE,                        // ovl 37 - used elsewhere
 	(char *)NO_FILE,                        // ovl 38 - used elsewhere
 	(char *)NO_FILE,                        // ovl 39 - used elsewhere
 	(char *)NO_FILE,                        // ovl 40 - used elsewhere
 	(char *)NO_FILE,                        // ovl 41 - used elsewhere
-	"BKGDS\\BKGDPORT.OVL",                  // ovl 42 - hidden portal level
-	"ATTRACT\\MKGRAD.OVL",                  // ovl 43 - gradients
-	"ENDINGS\\MKENDKN.OVL",                 // ovl 44 - END kano
-	"ENDINGS\\MKENDSN.OVL",                 // ovl 45 - END sonya
-	"ENDINGS\\MKENDJAX.OVL",                // ovl 46 - END jax
-	"ENDINGS\\MKENDIND.OVL",                // ovl 47 - END indian
-	"ENDINGS\\MKENDSZ.OVL",                 // ovl 48 - END subzero
-	"ENDINGS\\MKENDSWT.OVL",                // ovl 49 - END swat
-	"ENDINGS\\MKENDLIA.OVL",                // ovl 50 - END lia
-	"ENDINGS\\MKENDRB1.OVL",                // ovl 51 - END robo1
-	"ENDINGS\\MKENDRB2.OVL",                // ovl 52 - END robo2
-	"ENDINGS\\MKENDLAO.OVL",                // ovl 53 - END lao
-	"ENDINGS\\MKENDTK.OVL",                 // ovl 54 - END tusk
-	"ENDINGS\\MKENDSG.OVL",                 // ovl 55 - END sheeva
-	"ENDINGS\\MKENDST.OVL",                 // ovl 56 - END shang
-	"ENDINGS\\MKENDLK.OVL",                 // ovl 57 - END liu kang
-	"ENDINGS\\MKENDSM.OVL",                 // ovl 58 - END smoke
-	"ENDINGS\\MKENDGD.OVL",                 // ovl 59 - END smoke
-	"BKGDS\\BKGDSKEN.OVL",                  // ovl 60 - skdie endings
-	"ATTRACT\\MKHSCORE.OVL",                // ovl 61 - High SCore
-	"BKGDS\\BKGDMOCK.OVL",                  // ovl 62 - MOCK PIT
-	"ATTRACT\\MKDTEAM.OVL",                 // ovl 63 - DREAM TEAM
+	"BKGDS/BKGDPORT.OVL",                  // ovl 42 - hidden portal level
+	"ATTRACT/MKGRAD.OVL",                  // ovl 43 - gradients
+	"ENDINGS/MKENDKN.OVL",                 // ovl 44 - END kano
+	"ENDINGS/MKENDSN.OVL",                 // ovl 45 - END sonya
+	"ENDINGS/MKENDJAX.OVL",                // ovl 46 - END jax
+	"ENDINGS/MKENDIND.OVL",                // ovl 47 - END indian
+	"ENDINGS/MKENDSZ.OVL",                 // ovl 48 - END subzero
+	"ENDINGS/MKENDSWT.OVL",                // ovl 49 - END swat
+	"ENDINGS/MKENDLIA.OVL",                // ovl 50 - END lia
+	"ENDINGS/MKENDRB1.OVL",                // ovl 51 - END robo1
+	"ENDINGS/MKENDRB2.OVL",                // ovl 52 - END robo2
+	"ENDINGS/MKENDLAO.OVL",                // ovl 53 - END lao
+	"ENDINGS/MKENDTK.OVL",                 // ovl 54 - END tusk
+	"ENDINGS/MKENDSG.OVL",                 // ovl 55 - END sheeva
+	"ENDINGS/MKENDST.OVL",                 // ovl 56 - END shang
+	"ENDINGS/MKENDLK.OVL",                 // ovl 57 - END liu kang
+	"ENDINGS/MKENDSM.OVL",                 // ovl 58 - END smoke
+	"ENDINGS/MKENDGD.OVL",                 // ovl 59 - END smoke
+	"BKGDS/BKGDSKEN.OVL",                  // ovl 60 - skdie endings
+	"ATTRACT/MKHSCORE.OVL",                // ovl 61 - High SCore
+	"BKGDS/BKGDMOCK.OVL",                  // ovl 62 - MOCK PIT
+	"ATTRACT/MKDTEAM.OVL",                 // ovl 63 - DREAM TEAM
 };
 
 int level_overlay_load(uint16 level)

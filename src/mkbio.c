@@ -61,20 +61,20 @@ void *bio_texture_addr[]=
 	lkangbio_txt
 #endif
 
-	"bio\\kanobio.bin",
-	"bio\\sonyabio.bin",
-	"bio\\jaxbio.bin",
-	"bio\\indybio.bin",
-	"bio\\szbio.bin",
-	"bio\\swatbio.bin",
-	"bio\\liabio.bin",
-	"bio\\robo1bio.bin",
-	"bio\\robo2bio.bin",
-	"bio\\laobio.bin",
-	"bio\\tuskbio.bin",
-	"bio\\shevabio.bin",
-	"bio\\shangbio.bin",
-	"bio\\lkangbio.bin"
+	"BIO/KANOBIO.BIN",
+	"BIO/SONYABIO.BIN",
+	"BIO/JAXBIO.BIN",
+	"BIO/INDYBIO.BIN",
+	"BIO/SZBIO.BIN",
+	"BIO/SWATBIO.BIN",
+	"BIO/LIABIO.BIN",
+	"BIO/ROBO1BIO.BIN",
+	"BIO/ROBO2BIO.BIN",
+	"BIO/LAOBIO.BIN",
+	"BIO/TUSKBIO.BIN",
+	"BIO/SHEVABIO.BIN",
+	"BIO/SHANGBIO.BIN",
+	"BIO/LKANGBIO.BIN"
 };
 
 

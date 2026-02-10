@@ -155,59 +155,59 @@
 
 /* background block */
 typedef struct o_block {
-	uint16 xoffset;						/* x offset within module */
-	uint16 yoffset;						/* y offset within module */
-	uint16 zdepth;						/* z priority within module */
-	uint16 flags;							/* block flags, bit 0 = hflip, bit 1 = v flip, upper byte=CLUT offset*/
+	uint16 xoffset;							/* x offset within module */
+	uint16 yoffset;							/* y offset within module */
+	uint16 zdepth;							/* z priority within module */
+	uint16 flags;							/* block flags, bit 0 = hflip, bit 1 = v flip, upper byte=CLUT offset index in CLT list */
 	uint16 hdr_index;						/* index into header array, indexes correct header (tile) */
 } OBLOCK;
 
 /* background header/tile */
 typedef struct o_header {
-	uint16 tpage;							/* texture page */
-	uint16 t_xoffset;						/* x offset within texture page */
-	uint16 t_yoffset;						/* y offset within texture page */
-	uint16 t_width;						/* texture width */
+    uint32 img_offset;
+	uint16 t_xoffset;						/* x offset within texture page */ // TODO don't need on 3DO
+	uint16 t_yoffset;						/* y offset within texture page */ // TODO don't need on 3DO
+	uint16 t_width;							/* texture width */
 	uint16 t_height;						/* texture height */
 } OHEADER;
 
 /* background animation header */
 typedef struct obg_header {
-	uint16 tpage;							/* texture page */
-	uint16 t_xoffset;						/* x offset within texture page */
-	uint16 t_yoffset;						/* y offset within texture page */
+	uint16 tpage;							/* texture page */                 // TODO image index on 3DO
+	uint16 t_xoffset;						/* x offset within texture page */ // TODO don't need on 3DO
+	uint16 t_yoffset;						/* y offset within texture page */ // TODO don't need on 3DO
 	uint16 padding;
 } OBGHEADER;
 
 /* layout for player multipart ram */
 typedef struct p_ram {
 	ADDRESS prsagptr;							// address to image data
-	XYTYPE prsize;							// image size info Y:X
+	XYTYPE prsize;								// image size info Y:X
 	uint16 prflags;								// flip flags and other stuff (bits 0=hflip, bits1=vflip), padded
     uint16 _padding;
-	XYTYPE prpos;							// y:x delta offsets from object position for image
+	XYTYPE prpos;								// y:x delta offsets from object position for image
 } P_RAM;
 
 /* background module header definition */
 typedef struct o_module {
 	XYTYPE size;							/* width & height of module */
-	uint32 blockcnt;						/* # of blocks in module */
-	sint32 block_off;					/* ptr to array of blocks */
-	sint32 header_off;				/* ptr to array of headers */
-	sint32 clut_off;					/* ptr to table of cluts */
+	uint16 blockcnt;						/* # of blocks in module */
+	sint16 block_off;						/* ptr to array of blocks */
+	sint16 header_off;						/* ptr to array of headers */
+	sint16 clut_off;						/* ptr to table of cluts */
 } OMODULE;
 
 typedef struct oimgtbl {
-	void *isagptr;				/* offset to actual image data */
-	XYTYPE size;				/* x,y size of object */
-	short anixoff;				/* animation x offset */
-	short aniyoff;				/* animation y offset */
-//	uint16 iflags;				/* image flags */
+    void *isagptr;      /* offset to actual image data */
+    sint16 xsize;       /* x position */
+    sint16 ysize;       /* y position */
+    sint16 anixoff;     /* animation x offset */
+    sint16 aniyoff;     /* animation y offset */
 } OIMGTBL;
 
 /* object init table definition */
 typedef struct oinit_tbl {
-	OIMGTBL *oimgptr;				/* ptr to image data */
+	OIMGTBL *oimgptr;			/* ptr to image data */
 	void *opalptr;				/* ptr to palette data */
 	uint16 oid;					/* object id */
 	short oxoff;				/* x offset */
@@ -242,6 +242,7 @@ typedef struct object {
 	OHEADER header;					/* object display information */
 	uint16 oid;						/* object id */
 	ADDRESS *oshape;				/* multipart shape */
+    void *image;                    /* pointer to image data */
 	void *oimg;						/* pointer to image data table	*/
 	void *osag;						/* ptr to source address, A12 */
 	void *oheap;					/* ptr to start of heap for object */
@@ -250,7 +251,6 @@ typedef struct object {
 	XYTYPE osize;					/* size of object y:x, A9 */
 	XYTYPE oscale;					/* scale factor y:x */
 	uint16 oflags;					/* DMA control, flip stuff, A11 */
-	uint16 ovcache;					/* entry in vcache */
 #if MULTI_OFF
 	P_RAM opinfo;					/* mod from arcade, multi part objs are really one part */
 #endif
@@ -451,80 +451,81 @@ extern void *dlists_end2[];
 #define txt_start_to_continue   (char*)&common_heap[0x000007c5]
 #define txt_press_join          (char*)&common_heap[0x000007e0]
 #define txt_insert_start        (char*)&common_heap[0x000007f8]
-#define fl_num                  &common_heap[0x0000081c]
-#define pf_round_num            (FNTSETUP*)&common_heap[0x00000828]
-#define fl_entered              &common_heap[0x00000844]
-#define pf_entered              (FNTSETUP*)&common_heap[0x00000850]
-#define pf_15point              (FNTSETUP*)&common_heap[0x00000864]
-#define pf_15point_soff         (FNTSETUP*)&common_heap[0x00000878]
-#define pf_7point               (FNTSETUP*)&common_heap[0x0000088c]
-#define pf_7point_soff          (FNTSETUP*)&common_heap[0x000008a0]
-#define pf_dave_smallc_soff     (FNTSETUP*)&common_heap[0x000008b4]
-#define pf_dave_smallc          (FNTSETUP*)&common_heap[0x000008c8]
-#define pf_dave_smallr          (FNTSETUP*)&common_heap[0x000008dc]
-#define pf_dave_smalll          (FNTSETUP*)&common_heap[0x000008f0]
-#define fl_cursor1              &common_heap[0x00000904]
-#define fl_cursor2              &common_heap[0x00000910]
-#define fl_auto                 &common_heap[0x0000091c]
-#define pf_auto_msg_1           (FNTSETUP*)&common_heap[0x0000092c]
-#define pf_auto_msg_2           (FNTSETUP*)&common_heap[0x0000094c]
-#define pf_bk_setup             (FNTSETUP*)&common_heap[0x0000096c]
-#define pf_iar_num              (FNTSETUP*)&common_heap[0x00000980]
-#define pf_new_champ            (FNTSETUP*)&common_heap[0x00000994]
-#define quote_table             common_heap[0x00000a24]
-#define txt_space_game_intro    (char*)&common_heap[0x00000a30]
-#define txt_smoke1              (char*)&common_heap[0x00000ac8]
-#define end_winner_text         common_heap[0x00000ae8]
-#define pf_rise                 (FNTSETUP*)&common_heap[0x00000b24]
-#define txt_execs               (char*)&common_heap[0x00000b38]
-#define txt_ssr                 (char*)&common_heap[0x00000b98]
-#define txt_voices              (char*)&common_heap[0x00000bc4]
-#define txt_scea                (char*)&common_heap[0x00000c2c]
-#define txt_thanx_alot          (char*)&common_heap[0x00000c4c]
-#define txt_testers             (char*)&common_heap[0x00000cb0]
-#define txt_p1_enter            (char*)&common_heap[0x00000d54]
-#define txt_p2_enter            (char*)&common_heap[0x00000d78]
-#define txt_enter_your          (char*)&common_heap[0x00000d9c]
-#define txt_gods                (char*)&common_heap[0x00000dc8]
-#define pf_dave_smalll_soff     (FNTSETUP*)&common_heap[0x00000e6c]
-#define pf_dave_smallr_soff     (FNTSETUP*)&common_heap[0x00000e80]
-#define txt_rank_wiar           (char*)&common_heap[0x00000e94]
-#define txt_david               (char*)&common_heap[0x00000ea8]
-#define txt_greg                (char*)&common_heap[0x00000ec0]
-#define txt_markm               (char*)&common_heap[0x00000ed8]
-#define txt_markg               (char*)&common_heap[0x00000eec]
-#define txt_scott               (char*)&common_heap[0x00000f08]
-#define txt_rob                 (char*)&common_heap[0x00000f34]
-#define txt_ed                  (char*)&common_heap[0x00000f48]
-#define txt_johnt               (char*)&common_heap[0x00000f5c]
-#define txt_steve               (char*)&common_heap[0x00000f74]
-#define txt_dan                 (char*)&common_heap[0x00000f8c]
-#define txt_tonyg               (char*)&common_heap[0x00000fa8]
-#define txt_dave                (char*)&common_heap[0x00000fc0]
-#define txt_johnv               (char*)&common_heap[0x00000fd8]
-#define cast_table              &common_heap[0x00000fec]
+#define pf_round_num            (FNTSETUP*)&common_heap[0x0000081c]
+#define pf_entered              (FNTSETUP*)&common_heap[0x00000838]
+#define pf_15point              (FNTSETUP*)&common_heap[0x0000084c]
+#define pf_15point_soff         (FNTSETUP*)&common_heap[0x00000860]
+#define pf_7point               (FNTSETUP*)&common_heap[0x00000874]
+#define pf_7point_soff          (FNTSETUP*)&common_heap[0x00000888]
+#define pf_dave_smallc_soff     (FNTSETUP*)&common_heap[0x0000089c]
+#define pf_dave_smallc          (FNTSETUP*)&common_heap[0x000008b0]
+#define pf_dave_smallr          (FNTSETUP*)&common_heap[0x000008c4]
+#define pf_dave_smalll          (FNTSETUP*)&common_heap[0x000008d8]
+#define fl_cursor1              &common_heap[0x000008ec]
+#define fl_cursor2              &common_heap[0x000008f8]
+#define fl_auto                 &common_heap[0x00000904]
+#define fl_entered              &common_heap[0x00000910]
+#define fl_num                  &common_heap[0x0000091c]
+#define pf_auto_msg_1           (FNTSETUP*)&common_heap[0x00000928]
+#define pf_auto_msg_2           (FNTSETUP*)&common_heap[0x00000948]
+#define pf_bk_setup             (FNTSETUP*)&common_heap[0x00000968]
+#define pf_iar_num              (FNTSETUP*)&common_heap[0x0000097c]
+#define pf_new_champ            (FNTSETUP*)&common_heap[0x00000990]
+#define quote_table             common_heap[0x00000a20]
+#define txt_space_game_intro    (char*)&common_heap[0x00000a2c]
+#define txt_smoke1              (char*)&common_heap[0x00000ac4]
+#define end_winner_text         common_heap[0x00000ae4]
+#define pf_rise                 (FNTSETUP*)&common_heap[0x00000b20]
+#define txt_execs               (char*)&common_heap[0x00000b34]
+#define txt_ssr                 (char*)&common_heap[0x00000b94]
+#define txt_voices              (char*)&common_heap[0x00000bc0]
+#define txt_scea                (char*)&common_heap[0x00000c28]
+#define txt_thanx_alot          (char*)&common_heap[0x00000c48]
+#define txt_testers             (char*)&common_heap[0x00000cac]
+#define txt_p1_enter            (char*)&common_heap[0x00000d50]
+#define txt_p2_enter            (char*)&common_heap[0x00000d74]
+#define txt_enter_your          (char*)&common_heap[0x00000d98]
+#define txt_gods                (char*)&common_heap[0x00000dc4]
+#define pf_dave_smalll_soff     (FNTSETUP*)&common_heap[0x00000e68]
+#define pf_dave_smallr_soff     (FNTSETUP*)&common_heap[0x00000e7c]
+#define txt_rank_wiar           (char*)&common_heap[0x00000e90]
+#define txt_david               (char*)&common_heap[0x00000ea4]
+#define txt_greg                (char*)&common_heap[0x00000ebc]
+#define txt_markm               (char*)&common_heap[0x00000ed4]
+#define txt_markg               (char*)&common_heap[0x00000ee8]
+#define txt_scott               (char*)&common_heap[0x00000f04]
+#define txt_rob                 (char*)&common_heap[0x00000f30]
+#define txt_ed                  (char*)&common_heap[0x00000f44]
+#define txt_johnt               (char*)&common_heap[0x00000f58]
+#define txt_steve               (char*)&common_heap[0x00000f70]
+#define txt_dan                 (char*)&common_heap[0x00000f88]
+#define txt_tonyg               (char*)&common_heap[0x00000fa4]
+#define txt_dave                (char*)&common_heap[0x00000fbc]
+#define txt_johnv               (char*)&common_heap[0x00000fd4]
+#define cast_table              &common_heap[0x00000fe8]
 
 // - common palettes
-#define MKFIGHT_P               (uint16*)&common_heap[0x00001200]
-#define MERCY_P                 (uint16*)&common_heap[0x00001244]
-#define FITEYEL_P               (uint16*)&common_heap[0x000012c8]
-#define MERCYA_P                (uint16*)&common_heap[0x0000130c]
-#define SCORE_P                 (uint16*)&common_heap[0x000014f0]
-#define BLACK_p                 (uint16*)&common_heap[0x000015e4]
-#define WHITE_p                 (uint16*)&common_heap[0x00001608]
-#define LOADING_P               (uint16*)&common_heap[0x0000162c]
-#define YELLOW_p                (uint16*)&common_heap[0x00001728]
-#define bpal_flash1_P           (uint16*)&common_heap[0x0000174c]
-#define bpal_flash2_P           (uint16*)&common_heap[0x00001850]
-#define bpal_flash3_P           (uint16*)&common_heap[0x00001954]
-#define bpal_black_P            (uint16*)&common_heap[0x00001a58]
-#define bpal_white_P            (uint16*)&common_heap[0x00001b5c]
-#define BUZZER                  (uint16*)&common_heap[0x00001c60]
+#define MKFIGHT_P               (uint16*)&common_heap[0x000011fc]
+#define MERCY_P                 (uint16*)&common_heap[0x00001240]
+#define FITEYEL_P               (uint16*)&common_heap[0x000012c4]
+#define MERCYA_P                (uint16*)&common_heap[0x00001308]
+#define SCORE_P                 (uint16*)&common_heap[0x000014ec]
+#define BLACK_p                 (uint16*)&common_heap[0x000015e0]
+#define WHITE_p                 (uint16*)&common_heap[0x00001604]
+#define LOADING_P               (uint16*)&common_heap[0x00001628]
+#define YELLOW_p                (uint16*)&common_heap[0x00001724]
+#define pal_flash1              (uint16*)&common_heap[0x00001748]
+#define pal_flash2              (uint16*)&common_heap[0x0000174c]
+#define pal_flash3              (uint16*)&common_heap[0x00001750]
+#define bpal_black_P            (uint16*)&common_heap[0x00001754]
+#define bpal_white_P            (uint16*)&common_heap[0x00001794]
+#define BUZZER                  (uint16*)&common_heap[0x000017d4]
 #define SHADOW_P                bpal_black_P
 
 // mktitle
-#define title_module            bkgd_heap[0x00000040]
-#define raidfly_module          bkgd_heap[0x000000C8]
+#define legal_module            bkgd_heap[0x00000028]
+#define title_module            bkgd_heap[0x00000070]
+#define raidfly_module          bkgd_heap[0x000000d0]
 
 // mkhscore
 #define hscore_module           bkgd_heap[0x00000050]
@@ -617,41 +618,42 @@ extern void *dlists_end2[];
 #define T_TOBIAS                (*(OIMGTBL*)&bkgd_heap[0x000000C0])
 
 // mkoption
-#define options_module          bkgd_heap[0x00000000]
-#define optcoin_module          bkgd_heap[0x0000002C]
-#define a_opt_dragon            bkgd_heap[0x00000250]
-#define options_anims           bkgd_heap[0x00000250]
-#define a_logo                  bkgd_heap[0x00000314]
-#define a_credit                bkgd_heap[0x00000474]
-#define FRAME01                 bkgd_heap[0x000004EC]
-#define POLE01                  bkgd_heap[0x000005EC]
-#define optextbg_PAL            bkgd_heap[0x00000970]
+#define options_module          bkgd_heap[0x00000028]
+#define optcoin_module          bkgd_heap[0x00000138]
+#define a_opt_dragon            bkgd_heap[0x00000158]
+#define options_anims           bkgd_heap[0x00000158]
+#define a_logo                  bkgd_heap[0x0000021c]
+#define a_credit                bkgd_heap[0x0000037c]
+#define FRAME01                 bkgd_heap[0x000003f4]
+#define POLE01                  bkgd_heap[0x000004f4]
 
 // mkpsel
-#define psel_module             bkgd_heap[0x000001E0]
-#define psel_perm_list          bkgd_heap[0x0000020C]
-#define ladder_module           bkgd_heap[0x000003B8]
-#define ladder_perm_list        bkgd_heap[0x000003FC]
-#define a_box_flip              bkgd_heap[0x00000484]
-#define psel_anims              bkgd_heap[0x00000484]
-#define a_badge_spin            bkgd_heap[0x000004D0]
-#define MKCOIN_01               bkgd_heap[0x000004FC]
-#define BOX_01                  bkgd_heap[0x00000764]
-#define SCURSOR                 bkgd_heap[0x0000081C]
-#define MKBRICK                 bkgd_heap[0x00000830]
-#define MKBRICK2                bkgd_heap[0x00000848]
-#define UPEVILA                 bkgd_heap[0x00000860]
-#define UPEVILB                 bkgd_heap[0x00000878]
-#define ochar_order_mugs        bkgd_heap[0x000008D8]
-#define ochar_picked_palettes   bkgd_heap[0x0000091C]
-#define emh_images              bkgd_heap[0x00000960]
+#define psel_module             bkgd_heap[0x00000028]
+#define ladder_module           bkgd_heap[0x0000010c]
+#define ochar_picked_palettes   bkgd_heap[0x00000144]
+#define a_box_flip              bkgd_heap[0x00000188]
+#define psel_anims              bkgd_heap[0x00000188]
+#define a_badge_spin            bkgd_heap[0x000001d4]
+#define BOX_01                  bkgd_heap[0x00000200]
+#define MKCOIN_01               bkgd_heap[0x00000270]
+#define HD_CHARS                bkgd_heap[0x000002e0]
+#define SCURSOR                 bkgd_heap[0x00000410]
+#define MKBRICK1                bkgd_heap[0x0000041c]
+#define MKBRICK2                bkgd_heap[0x0000042c]
+#define UPEVILA                 bkgd_heap[0x0000043c]
+#define UPEVILB                 bkgd_heap[0x0000044c]
+#define TXT_WARRIOR             bkgd_heap[0x0000045c]
 
-#define OCHAR_ORDER_MUG(index)      (ADDRESS)GET_ITEM(ochar_order_mugs, ochar_order_mugs, index)
-#define OCHAR_PICKED_PALETTE(index) (void*)GET_ITEM(ochar_picked_palettes, ochar_picked_palettes, index)
+#define OCHAR_ORDER_MUG(index)      ((ADDRESS)&HD_CHARS + 16 * (index))
+#define OCHAR_PICKED_PALETTE(index) ((sint32*)&ochar_picked_palettes + index)
+#define EMH_IMAGES(index)           ((OIMGTBL*)((ADDRESS)&TXT_WARRIOR + 16 * (index)))
+#define TXT_NOVICE                  EMH_IMAGES(2)
+#define MUG_QUEST                   OCHAR_ORDER_MUG(FT_SK + 1)
+#define MUG_FLASH                   OCHAR_ORDER_MUG(FT_SK + 2)
 
 // mkselvic
-#define character_sel_anitabs   ((sint32*)ovl_start)
-#define character_sel_pals      (character_sel_anitabs + FT_MOTARO)
+#define character_sel_anitabs   ((sint32*)&player_heap[0x00000000])
+#define character_sel_pals      ((sint32*)&player_heap[0x0000003c])
 
 // mkbuydt
 #define buyin_module            bkgd_heap[0x00000000]

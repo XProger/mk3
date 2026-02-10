@@ -137,6 +137,7 @@ void show_ending_story(uint16 pa0)
 
  Description:	give an arcade code
 ******************************************************************************/
+#if 0
 char txt_arcade1[]="ULTIMATE MK3 ARCADE KODE";
 char txt_end_gameover[]="GAME OVER";
 
@@ -216,7 +217,7 @@ void arcade_page(void)
 	wess_seq_stopall();
 	return;
 }
-
+#endif
 //WIN95:
 extern uint16 *all_palettes[];
 void KLUGE_fadein_jsrp(uint16 pa10)
@@ -782,9 +783,6 @@ void shao_kahn_death_fx(void)
 	play_generic_tune(TRK_YOUWIN);			// SCA3(0x45)
 
 	process_sleep(0x60);
-
-	/* set decomp base to decomp area */
-	idcomp_base=image_dcomp_buffer;
 
 	p1_char=p2_char=winchar;					// set to correct winner
 	victory_message();

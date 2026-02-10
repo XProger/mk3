@@ -16,9 +16,6 @@
 /*
  * 	DEFINITIONS
  */
-#define BPAL_WHITE 0x7fff
-#define BPAL_BLACK 0x8000
-
 typedef struct sk_ray
 {
 	void *a_ray;
@@ -52,7 +49,7 @@ void show_page_o_the_godz(void);
 void show_ending_story(uint16 pa0);
 
 void smoke_page(void);
-void arcade_page(void);
+//void arcade_page(void);
 void ultimate_exit(void);
 void smoke_jackpot(void);
 void count_down_timer(void);

@@ -694,7 +694,8 @@ static uint16 stringid = 0;
 				obj->oypos.u.intpos=fnt_state.fnt_posy;
 
 				/* setup header stuff */
-				obj->header.tpage=font_lists[fnt_state.fnt_num].f_tpage;
+				//obj->header.tpage=font_lists[fnt_state.fnt_num].f_tpage;
+				obj->image = NULL; // TODO font image
 				obj->header.t_xoffset=(fptr->u0);
 				obj->header.t_yoffset=fptr->v0;
 				obj->header.t_width=fptr->w;

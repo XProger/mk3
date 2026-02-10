@@ -34,6 +34,7 @@
 #define BIT_JLOK		4
 
 /* joystick mask,if change update mkcombo.s */
+// TODO use PAD1_*
 #define MASK_JLEFT		0x8000U
 #define MASK_JRIGHT		0x2000U
 #define MASK_JDOWN		0x4000U

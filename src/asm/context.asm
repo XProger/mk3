@@ -33,16 +33,6 @@ main_stack:   ; push four args and call function
 	pop ebp
 	ret
 _CallOnBigStack endp
-	
-    public __swapstacks_
-__swapstacks_ proc near
-	pop edx
-	mov eax,[esp]             ; eax = context
-    xchg CONTEXT_esp[eax],esp  ; save esp
-	push edx
-	ret
-__swapstacks_ endp
-
 
     public _context_init_main
 _context_init_main proc near

@@ -71,7 +71,8 @@ __EXTERN__ VRAMMEM vram_cache[MAX_VRAMMEM];	/* cache of entries in vram memory m
  */
 sint32 valloc_init(uint16 *free_mem);
 sint32 valloc_rect(uint16 width,uint16 height,uint16 *x_off,uint16 *y_off);
-sint32 vfree_rect(uint16 tpage,uint16 x_off,uint16 y_off);
+//sint32 vfree_rect(uint16 tpage,uint16 x_off,uint16 y_off);
+#define vfree_rect(tpage,x_off,y_off) 0
 void vram_debug(uint16);
 short vscan_page(VPAGEINFO *vptr,uint16 width,uint16 height,uint16 *x_off,uint16 *y_off);
 short vsearch_rect(VMEMINFO *vmptr,uint16 width,uint16 height);
@@ -80,7 +81,8 @@ void vmark_rect(VMEMINFO *vmptr,uint16 width,uint16 height);
 /* vram cache prototypes */
 void init_vram_cache(uint16 *);
 uint16 alloc_vram_mem(void *,OHEADER *,uint16);
-void dealloc_vram_mem(uint16);
+//void dealloc_vram_mem(uint16);
+#define dealloc_vram_mem(x)
 uint16 alloc_vram_perm(OIMGTBL *,void *,uint16,uint16);
 uint16 alloc_vram_perm_bg(OIMGTBL *,void *);
 void alloc_vram_perm_bg_list(ADDRESS *,void *);
@@ -90,9 +92,9 @@ void flush_vram_mem(void);
  *	MACROS
  */
 #define alloc_cache(_img,_heap,_obj) \
-		(_obj)->header.t_width=((OIMGTBL *)(_img))->size.u.xpos, \
-		(_obj)->header.t_height=((OIMGTBL *)(_img))->size.u.ypos, \
-		(_obj)->ovcache=alloc_vram_mem((void *)COMPUTE_ADDR((_heap),(uint32)(((OIMGTBL *)(_img))->isagptr)),&((_obj)->header),(_obj)->ovcache)
+        (_obj)->image = ABS_ADDR(_img),\
+		(_obj)->header.t_width=((OIMGTBL *)(_img))->xsize, \
+		(_obj)->header.t_height=((OIMGTBL *)(_img))->ysize
 
 #endif /* __mk_valloc_h__ */
 

@@ -193,9 +193,6 @@ void mkinit(void)
 	if (cdb->primcnt>primmax)
 		primmax=cdb->primcnt;
 #endif
-		/* setup image compression base, based on gstate */
-		idcomp_ptr=idcomp_base;
-
 		/* prof start */
 #if PROFILE
 		prof_start=GetRCnt(RCntCNT1);
@@ -343,6 +340,7 @@ void mkinit(void)
 	/* display bogus NOW LOADING Message */
 	if ( f_load )
 	{
+#if 0 // TODO loading
 		switch ( f_load )
 		{
 			case 1: //VS
@@ -367,6 +365,7 @@ void mkinit(void)
 		prim.tpage=load_tpage;
 		prim.trans=0;
 		DrawPrim(&prim);
+#endif
 	}
 
 //******************************************************************
@@ -505,8 +504,6 @@ void main_init(void)
 {
 	init_sony_system();					/* init game platform */
 
-	idcomp_base=image_dcomp_buffer;		/* init decompression buffer base */
-
 	swstack=swstmn;						/* initialize switch stack */
 	curback=0;							/* set current background to 0 */
 
@@ -514,8 +511,8 @@ void main_init(void)
 	load_bkgd=0xffff;					// set to nada loaded
 	load_level=LVL_NONE;				// no data loaded at pheap_loadaddr
 {
-	sint32 time = timer_get_time();
-    randomize((sint16)time,(sint16)time>>16);
+	//sint32 time = timer_get_time();
+    //randomize((sint16)time,(sint16)time>>16); // TODO use input to randomize
 }
 
 #if CD_DEBUG
@@ -563,7 +560,7 @@ void dipinit(void)
 	f_freeplay=0;					// no free play
 	f_no_clock=0;
 	f_smoke=1;
-	f_cheat_menu=0;
+	f_cheat_menu=1; // TODO disable cheats by default
 	f_nopower=0;
 	f_unlim_fatal=0;
 	f_level_select=1;

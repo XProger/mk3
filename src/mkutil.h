@@ -167,11 +167,6 @@ extern const STRKTBL *combo_strike_table[];
 /*
  *	MACROS
  */
-#define gsagof(_i,_size,_sag) \
-		{ \
-		(_size)=(_i)->size.yx; \
-		(_sag)=(_i)->isagptr; \
-		}
 
 #define stop_a8(_i) (_i)->oxvel.pos=(_i)->oyvel.pos=0
 

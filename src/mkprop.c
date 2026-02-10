@@ -307,8 +307,6 @@ short ochar_zoom_lineups[][2]=
 ******************************************************************************/
 void zoom_hit(OBJECT *pa8)
 {
-	uint32 *idptr;
-
 	if (d_front_me_a5()<SCX(0xe0))
 		set_his_noedge;			// avoid corner bs
 
@@ -329,8 +327,6 @@ void zoom_hit(OBJECT *pa8)
 
 	/* line him up with me */
 ZOOMH5:
-	idptr=idcomp_ptr;       // bug fix for running out of decomp space
-
 	match_him_with_me_f();
 	pose_him_a9(1,ANIM_KDOWN);
 	//adjust_him_xy(ochar_zoom_lineups[(current_proc->pdata.p_otherguy)->ochar][0],ochar_zoom_lineups[(current_proc->pdata.p_otherguy)->ochar][1]);
@@ -339,7 +335,6 @@ ZOOMH5:
 	stop_me(pa8);
 	ground_player(pa8);
 
-	idcomp_ptr=idptr;				// bug fix for running out of decomp space
 	/* flip this zero */
 	stop_him(current_proc->pdata.p_otherguy);
 	current_proc->a11=get_his_char_ani(ANIM_TABLE1,ANIM_ZOOM);

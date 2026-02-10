@@ -658,8 +658,6 @@ void hit_by_bull(void)
 //extern void *a_wasp[];
 void sindel_wasp(void)
 {
-	uint32 *hackptr;
-
 	animality_tune();
 	sans_repell_for_good();
 
@@ -674,10 +672,6 @@ void sindel_wasp(void)
 	takeover_him(stung_a_bunch);
 	face_him_at_me();
 
-//*****************************************
-	/* hack time, to avoid memory overflow, reuse comp memory area */
-	hackptr=idcomp_ptr;
-//*****************************************
 	match_me_with_him();
 	flip_multi(current_proc->pa8);
 	multi_adjust_xy(current_proc->pa8,-SCX(0x28),-SCY(0x48));
@@ -689,10 +683,6 @@ void sindel_wasp(void)
 	towards_x_vel(current_proc,current_proc->pa8,SCX(0x30000));
 
 	//current_proc->pa9=a_wasp;
-//*****************************************
-	/* hack time, to avoid memory overflow */
-	idcomp_ptr=hackptr;
-//*****************************************
 	get_char_ani(ANIM_TABLE2,ANIM_FT1_ANIMAL);
 	find_part2();
 	find_part2();

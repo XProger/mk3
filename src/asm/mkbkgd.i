@@ -19,19 +19,19 @@ calla_tower     equ 11
 calla_soul      equ 12
 calla_temple    equ 13
 
-scroll_no       equ 0
-scroll_bell     equ 1
-scroll_bridge   equ 2
-scroll_city     equ 3
-scroll_bank     equ 4
-scroll_grave    equ 5
-scroll_pit      equ 6
-scroll_portal   equ 7
-scroll_subway   equ 8
-scroll_street   equ 9
-scroll_tower    equ 10
-scroll_soul     equ 11
-scroll_temple   equ 12
+scroll_no       equ (0  shl 8)
+scroll_bell     equ (1  shl 8)
+scroll_bridge   equ (2  shl 8)
+scroll_city     equ (3  shl 8)
+scroll_bank     equ (4  shl 8)
+scroll_grave    equ (5  shl 8)
+scroll_pit      equ (6  shl 8)
+scroll_portal   equ (7  shl 8)
+scroll_subway   equ (8  shl 8)
+scroll_street   equ (9  shl 8)
+scroll_tower    equ (10 shl 8)
+scroll_soul     equ (11 shl 8)
+scroll_temple   equ (12 shl 8)
 
 worldtlx        equ 0
 worldtlx1       equ 1
@@ -53,26 +53,26 @@ scrollx6        equ 6
 scrollx7        equ 7
 scrollx8        equ 8
 
-dlists_bogus                equ 0
-dlists_buyin                equ 1
-dlists_bell                 equ 2
-dlists_bridge               equ 3
-dlists_roof                 equ 4
-dlists_roof2                equ 5
-dlists_bank                 equ 6
-dlists_bank_to_roof         equ 7
-dlists_grave                equ 8
-dlists_pit                  equ 9
-dlists_portal               equ 10
-dlists_psel                 equ 11
-dlists_ladder               equ 12
-dlists_subway               equ 13
-dlists_street               equ 14
-dlists_subway_to_street     equ 15
-dlists_tower                equ 16
-dlists_soul                 equ 17
-dlists_soul_to_tower        equ 18
-dlists_temple               equ 19
+dlists_bogus                equ (0  shl 16)
+dlists_buyin                equ (1  shl 16)
+dlists_bell                 equ (2  shl 16)
+dlists_bridge               equ (3  shl 16)
+dlists_roof                 equ (4  shl 16)
+dlists_roof2                equ (5  shl 16)
+dlists_bank                 equ (6  shl 16)
+dlists_bank_to_roof         equ (7  shl 16)
+dlists_grave                equ (8  shl 16)
+dlists_pit                  equ (9  shl 16)
+dlists_portal               equ (10 shl 16)
+dlists_psel                 equ (11 shl 16)
+dlists_ladder               equ (12 shl 16)
+dlists_subway               equ (13 shl 16)
+dlists_street               equ (14 shl 16)
+dlists_subway_to_street     equ (15 shl 16)
+dlists_tower                equ (16 shl 16)
+dlists_soul                 equ (17 shl 16)
+dlists_soul_to_tower        equ (18 shl 16)
+dlists_temple               equ (19 shl 16)
 
 ; both are hardcoded on C side TODO remove from data
 bakmods                     equ 0

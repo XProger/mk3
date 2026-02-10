@@ -19,65 +19,11 @@
 #include "mkinit.h"
 #include "valloc.h"
 
-
 static OBJECT object_ram[NUM_OBJECTS];		/* object storage ram */
-
-#undef MEM_OBJECTS
-#ifdef MEM_OBJECTS // memory objects
-
-static void **obj_mem_list = NULL;
-extern void *malloc();
-
-static int free_all_mem_objects(void)
-{
-OBJECT *obj;
-
-	while((obj = (OBJECT *)obj_mem_list) != NULL)
-	{
-	 	obj_mem_list = *(void **)obj;
-	 	free(obj);
-	}
-};
-static void free_mem_object(OBJECT *obj)
-{
-void **pobj = (void **)&obj_mem_list;
-void **node;
-
-	obj = (OBJECT *)OPTR(obj,-sizeof(void **));	// compensate for list node
-
-	while((node = (void **)(*pobj)) != NULL)
-	{
-	 	if(obj == node)
-		{
-			*pobj = *node;
-			CallOnBigStack(free,node);
-			break;
-		}
-		pobj = node;
-	}
-}
-static OBJECT *alloc_mem_object()
-{
-void **obj;
-
-	if((obj = (void **)CallOnBigStack(malloc,
-	                                  sizeof(OBJECT)+sizeof(void **))) != NULL)
-	{
-  		obj[0] = obj_mem_list[0];
-		obj_mem_list[0] = (void *)obj;
-		obj = OPTR(obj,sizeof(void **));
-	}
-	return((OBJECT *)obj);
-}
-#endif // memory objects
 
 void free_all_objects(void)
 {
-int loop;
-
-#ifdef MEM_OBJECTS
-	CallOnBigStack(free_all_mem_objects);
-#endif
+    int loop;
 
 	/* setup object ram lists */
 	obj_free=object_ram;
@@ -148,16 +94,6 @@ static void release_object(OBJECT *obj)
 {
 	dealloc_vram_mem(obj->ovcache);
 
-#ifdef MEM_OBJECTS
-	// if not within object ram area free dynamicly allocated object
-	if(obj < &object_ram[0] || obj >= &object_ram[ArrayCount(object_ram)])
-	{
-	 	free_mem_object(obj);
-		return;
-	}
-#endif
-
-	obj->ovcache=VCACHE_FAILED;
 	obj->olink=obj_free;		/* insert killed node at the top of the free list */
 	obj_free=obj;
 }
@@ -168,15 +104,9 @@ OBJECT *new_obj;
 	if ((new_obj=obj_free)!=NULL)
 		obj_free=obj_free->olink;
 
-#ifdef MEM_OBJECTS
-	else if((new_obj = alloc_mem_object()) == NULL)
-		goto error;
-#endif
-
 	memset(new_obj,0,sizeof(OBJECT));			/* clear structure */
 
 		/* vcache object init */
-	new_obj->ovcache=VCACHE_FAILED;
 	new_obj->oscale.yx=0x01000100;
 
 //error:
@@ -356,19 +286,22 @@ void display_object_lists(XYTYPE *world,OBJECT *object_ptr)
 					{
 #endif
 						/* add object to OT */
-						prim.trans=0;
+						prim.flags = 0;
+                        prim.sx = object_ptr->oscale.u.xpos;
+                        prim.sy = object_ptr->oscale.u.ypos;
 
-						if (object_ptr->oscale.u.xpos==0x0100)
-							scx=object_ptr->header.t_width;
-						else
-                            scx=(object_ptr->header.t_width<<8)/object_ptr->oscale.u.xpos;
+                        if (object_ptr->oflags & M_FLIPH)
+                        {
+                            prim.flags |= PRIM_FLAG_FLIPH;
+                        }
 
-						if (object_ptr->oscale.u.ypos==0x0100)
-							scy=object_ptr->header.t_height;
-						else
-                            scy=(object_ptr->header.t_height<<8)/object_ptr->oscale.u.ypos;
+                        if (object_ptr->oflags & M_FLIPV)
+                        {
+                            prim.flags |= PRIM_FLAG_FLIPV;
+                        }
 
                         // TODO jax ground grow Y offset
+                        /*
 						switch ((object_ptr->oflags & (M_FLIPH+M_FLIPV))>>4)
 						{
 							case 0: // no flip
@@ -391,9 +324,14 @@ void display_object_lists(XYTYPE *world,OBJECT *object_ptr)
 								object_ptr->header.t_yoffset, \
 								object_ptr->header.t_width, \
 								object_ptr->header.t_height);
+                        */
+
+                        prim.x = objpos.u.xpos - pram_ptr->prpos.u.xpos;
+                        prim.y = objpos.u.ypos - pram_ptr->prpos.u.ypos;
 
 
 //WIN95: VERY CHEEZY HACK TO GET SMOKE SPEAR TO WORK!!!
+#if 0 // TODO smoke spear
 if ( kludge_smoke_spear )
 {
 	if ( kludge_obj == object_ptr )
@@ -416,8 +354,9 @@ if ( kludge_smoke_spear )
 		}
 	}
 }
-						prim.clut=object_ptr->opal;
-						prim.tpage=object_ptr->header.tpage;
+#endif
+                        prim.clut = object_ptr->opal;
+                        prim.image = object_ptr->image;
 
 				   		DrawPrim(&prim);
 #if !MULTI_OFF
@@ -453,41 +392,24 @@ if ( kludge_smoke_spear )
  * SINGLE PART OBJECT
  *****************************/
 					/* on screen check */
-					prim.trans=0;
+                    prim.sx = object_ptr->oscale.u.xpos;
+                    prim.sy = object_ptr->oscale.u.ypos;
 
-					if (object_ptr->oscale.u.xpos==0x0100)
-						scx=object_ptr->header.t_width;
-					else
-                        scx=(object_ptr->header.t_width<<8)/object_ptr->oscale.u.xpos;
+					prim.flags = 0;
+                    if (object_ptr->oflags & M_FLIPH)
+                    {
+                        prim.flags |= PRIM_FLAG_FLIPH;
+                    }
 
-					if (object_ptr->oscale.u.ypos==0x0100)
-						scy=object_ptr->header.t_height;
-					else
-                        scy=(object_ptr->header.t_height<<8)/object_ptr->oscale.u.ypos;
+                    if (object_ptr->oflags & M_FLIPV)
+                    {
+                        prim.flags |= PRIM_FLAG_FLIPV;
+                    }
 
-					switch ((object_ptr->oflags & (M_FLIPH+M_FLIPV))>>4)
-					{
-						case 0: // no flip
-							setXYWH(prim, objpos.u.xpos, objpos.u.ypos, scx, scy);
-							break;
-						case 1: // H flip
-							setXYWH(prim, objpos.u.xpos + scx, objpos.u.ypos, -scx, scy);
-							break;
-						case 2: // V flip
-							setXYWH(prim, objpos.u.xpos, objpos.u.ypos + scy, scx, -scy);
-							break;
-						case 3: // H & V flip
-                            setXYWH(prim, objpos.u.xpos + scx, objpos.u.ypos + scy, -scx, -scy);
-							break;
-					}
-
-					setUVWH(prim,object_ptr->header.t_xoffset,	\
-							object_ptr->header.t_yoffset, \
-							object_ptr->header.t_width, \
-							object_ptr->header.t_height);
-
-					prim.clut=object_ptr->opal;
-					prim.tpage=object_ptr->header.tpage;
+                    prim.x = objpos.u.xpos;
+                    prim.y = objpos.u.ypos;
+                    prim.clut = object_ptr->opal;
+                    prim.image = object_ptr->image;
 
 					DrawPrim(&prim);
 				}
@@ -744,7 +666,8 @@ void shadow_code(OBJECT *obj,short sadj)
 	P_RAM *pram_ptr;
 	short ypos,dist;
     PRIM prim;
-
+    // TODO shadows
+    return;
 	/* object shadow code  */
 	if (obj->oflags2 & M_SHADOW)
 	{
@@ -762,7 +685,7 @@ void shadow_code(OBJECT *obj,short sadj)
 			/* add object to OT */
 			ypos=ground_y-worldtly.u.intpos+sadj;
 			dist=(ypos-(objpos.u.ypos-pram_ptr->prpos.u.ypos))/4;
-
+            /* TODO use scale instead
 			switch ((obj->oflags & (M_FLIPH+M_FLIPV))>>4)
 			{
 				case 0: // no flip
@@ -785,13 +708,11 @@ void shadow_code(OBJECT *obj,short sadj)
 					obj->header.t_yoffset, \
 					obj->header.t_width, \
 					obj->header.t_height);
-
+            */
 			/* enable transluceny on shadows */
-			prim.trans=1;
-			prim.tpage=(obj->header.tpage & (~(3<<5))) | (3<<5);
-
+			prim.flags = PRIM_FLAG_TRANS;
             prim.clut = SHADOW_P;
-			prim.tpage=obj->header.tpage;
+            prim.image = obj->image;
 
 			DrawPrim(&prim);
 

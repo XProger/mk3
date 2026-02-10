@@ -70,7 +70,7 @@ void *table_o_mods[] = {
     &lkbio_module,      //lkbio_module        ; 26
     &options_module,    //options_module      ; 27
     &optcoin_module,    //optcoin_module      ; 28,
-    0,//&legal_module,  //legal_module        ; 29, legals
+    &legal_module,      //legal_module        ; 29, legals
     &story2a_module,    //story2a_module      ; 2a, grnkahn
     &story2b_module,    //story2b_module      ; 2b, lia
     &story2c_module,    //story2c_module      ; 2c, earth
@@ -102,9 +102,6 @@ void *table_o_mods[] = {
     &skdiepit_module,   //skdiepit_module     ; 46
     &mockpit_module     //mockpit_module      ; 47
 };
-
-//WIN95: Compressed temple hack
-extern uint8 *back_uncompress_image(uint8 *src);
 
 // scroll
 typedef struct stable
@@ -858,14 +855,12 @@ void init_background_module(void *module_ptr)
 	uint16 rgb;
 	uint16 section_flag;
 	sint32 temp;
-	//uint16 clt_mode,clt_size;
 	POS *world_ptr;
 	ADDRESS **bakmod_ptr;
-	//void *text_tbl;
 	uint32 id_calla;
 	uint32 id_scroll;
 	uint32 id_dlists;
-    uint32 dummy_bakmods;
+    uint32 routines;
 
     uint8 *base = (uint8*)module_ptr;
     modtbl_ptr = module_ptr;
@@ -913,23 +908,22 @@ void init_background_module(void *module_ptr)
 	left_edge=GET_WORD(module_ptr)++;
 	right_edge=GET_WORD(module_ptr)++;
 
+    routines = GET_LONG(module_ptr)++;
+
 	/* word 7 & 8 = call routine */
-	id_calla = GET_LONG(module_ptr)++;              /* setup call routines */
+	id_calla = routines & 0xFF;              /* setup call routines */
     ASSERT(id_calla < ArrayCount(calla_table));
     calla_table[id_calla]();
 
 	/* word 9 & 10 = scroll table */
-    id_scroll = GET_LONG(module_ptr)++;
+    id_scroll = (routines >> 8) & 0xFF;
     ASSERT(id_scroll < ArrayCount(scroll_table));
 	scrtab = scroll_table[id_scroll];               /* set scroll table */
 
 	/* word 11 & 12 = display lists */
-    id_dlists = GET_LONG(module_ptr)++;
+    id_dlists = (routines >> 16) & 0xFF;
     ASSERT(id_dlists < ArrayCount(dlists_table));
 	dlists = dlists_table[id_dlists];               /* set display lists */
-
-    dummy_bakmods = GET_LONG(module_ptr)++;
-    ASSERT(dummy_bakmods == 0);
 
     bakmod_ptr = (ADDRESS**)bakmods;                /* starting bak?mod to fill */
 	section_flag=0;                                                                 /* start with load mods(0), then center x(1) */
@@ -1039,16 +1033,16 @@ void bkgd_texture_load(uint16 tsx,uint16 tsy)
 ******************************************************************************/
 void vram_texture_load(uint16 tsx,uint16 tsy,ADDRESS *text_tbl)
 {
-	uint16 l;
-	RECT_PSX frame;
-	void *text_info;
-	uint32 text_tbl_size;
-	void *text_heap=text_tbl;
-	void *idcomp_temp=idcomp_ptr;                                   // save value
+//	uint16 l;
+//	RECT_PSX frame;
+//	void *text_info;
+//	uint32 text_tbl_size;
+//	void *text_heap=text_tbl;
+//	void *idcomp_temp=idcomp_ptr;                                   // save value
 
 	/* set new level & load data */
 	load_level=table_o_levels[load_bkgd];
-
+#if 0
 	/* setup start of data info */
 	text_tbl_size=GET_LONG(text_tbl)++;                                     // # of tpages to load
 
@@ -1078,6 +1072,7 @@ void vram_texture_load(uint16 tsx,uint16 tsy,ADDRESS *text_tbl)
 //#if BACKGROUND_COMPRESS
 	idcomp_ptr=idcomp_temp;
 //#endif
+#endif
 	return;
 }
 
@@ -1109,7 +1104,8 @@ void setup_floor_info(void *modptr)
 		if ( f_street==0 )
 		{
             addr = temp_ptr = &subflor_addr + (*(sint32*)&subflor_addr);
-			unbetterSimpleRLE(srcfloor, &addr);
+            ASSERT(0);
+			//unbetterSimpleRLE(srcfloor, &addr);
 			srcfloor = temp_ptr;
 			f_street=1;
 		}
@@ -1404,12 +1400,9 @@ void display_modify(OBJECT **baklst,void *bak_info,uint32 *bakbit,XYTYPE *tl,XYT
 	XYTYPE mod_xysize;
 	XYTYPE mod_start,mod_end;
 	XYTYPE topl,lowerr;
-    uint8 *ptr;
 
-    ptr = (uint8*)modtbl_ptr;
-    ptr += (sint32)(GET_LONG(bak_info)++);
-
-	mod_ptr = (OMODULE*)ptr;
+    mod_ptr = (OMODULE*)ABS_ADDR(bak_info);
+    GET_LONG(bak_info)++;
     mod_xysize.yx = mod_ptr->size.yx;
 
 	/* set module start position */
@@ -1596,6 +1589,7 @@ void display_add(OBJECT **baklst,OMODULE *bakmod,uint32 *bakbit,XYTYPE *tl,XYTYP
 int add_block(OBJECT **baklst,uint32 *bakbit,OBLOCK *bakblk,OHEADER *hdr_info,XYTYPE *start,uint32 blkmask,uint16 **blkclt)
 {
 	OBJECT *obj;
+    uint32 *pal_offset;
 
 	if ((obj=get_object())==NULL)
 		return(1);
@@ -1611,7 +1605,7 @@ int add_block(OBJECT **baklst,uint32 *bakbit,OBLOCK *bakblk,OHEADER *hdr_info,XY
 	obj->ozval=bakblk->zdepth;                                                      /* set z depth, for priority */
 
 	/* set texture info */
-	obj->header.tpage=(hdr_info->tpage<<1)+bkgd_base_tpage;
+    obj->image = ABS_ADDR(&hdr_info->img_offset);
 	obj->header.t_xoffset=hdr_info->t_xoffset;
 	obj->header.t_yoffset=hdr_info->t_yoffset;
 	obj->osize.u.xpos=obj->header.t_width=hdr_info->t_width;
@@ -1621,7 +1615,8 @@ int add_block(OBJECT **baklst,uint32 *bakbit,OBLOCK *bakblk,OHEADER *hdr_info,XY
 	obj->oflags=(bakblk->flags & (M_FLIPH+M_FLIPV));
 
 	/* set CLUT info */
-	obj->opal = (uint16*)((uint8*)blkclt + (sint32)(*(blkclt+((bakblk->flags & M_PAL)>>8))));
+    pal_offset = (uint32*)(blkclt + ((bakblk->flags & M_PAL) >> 8));
+    obj->opal = (uint16*)ABS_ADDR(pal_offset);
 
 	/* insert object onto display list ZY sort*/
 	insert_object(obj,baklst);

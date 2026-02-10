@@ -49,48 +49,6 @@ extern uint16 f_load;
 
  Description:	This is the main attract mode process
 ******************************************************************************/
-#if 0
-char txt_pass[]="PASS ";
-char txt_num[]="   %d";
-char txt_p1[]="P1 ";
-char txt_p2[]="P2 ";
-char txt_b1[]="BKGD ";
-char txt_s[]="SOUND";
-
-static void DumbBackground(char *path, sint32 time1000)
-{
- 	object_initialize();  // just to make sure everything is cleared out
-#ifdef TODO_EMU
-	Emu.kludgeflags |= KLUDGE_DRAWPIC;
-	Load8BitPicture(path,player_heap);
-	process_sleep(time1000 >> 4);
- 	Emu.kludgelags &= ~KLUDGE_DRAWPIC;
-#endif
-	smooth_black_retp();
-	return;
-}
-
-static void gti_presents()
-{
-	DumbBackground("bkgds\\gtiscrn.bin", 5000 );
-}
-static void legal_page()
-{
-	DumbBackground("bkgds\\legal.bin", 5000 );
-}
-static void artd_logo()
-{
-	DumbBackground("bkgds\\artdlogo.bin", 5000 );
-}
-static void ati_logo()
-{
-	DumbBackground("bkgds\\atilogo.bin", 5000 );
-}
-static void williams_flic(void)
-{
- 	play_flic_and_sound("bkgds\\wmslogo.bin", NULL);
-}
-#endif
 void amode(void)
 {
 	amode_init();
@@ -112,24 +70,17 @@ void amode(void)
 
         play_generic_tune(TRK_ATTRACT);
 
-		//aama_message();
-//BKF
-{
-static int do_once = 0;	
-	if ( !do_once )
-	{
-		do_once = 1;
-//		williams_flic();
-//		gti_presents();
-		title_page();
-//		artd_logo();
-//		ati_logo();
-//		legal_page();
-	}
-}
+        {
+            static int do_once = 0;	
+            if (!do_once)
+            {
+                do_once = 1;
+                legal_page();
+            }
+        }
 		raiden_intro();
+		title_page(); // TODO make quote first
 		quote();
-		title_page();
 		send_code_a3(0);
 		print_rankings();
 		amode_coin_page;
@@ -285,19 +236,17 @@ void midway_presents(void)
 
  Description:	legal page
 ******************************************************************************/
-#if 0
 void legal_page(void)
 {
 	/* legal_page */
 	object_initialize();
-	load_bkgd=BKGD_MK3_LEGAL;
-	init_background_module(legal_module);
+    load_bkgd = BKGD_MK3_LEGAL;
+    init_background_module(table_o_mods[load_bkgd]);
 	multi_plane();
 	process_sleep(0x40*5);
 	smooth_black_retp();
 	return;
 }
-#endif
 
 /******************************************************************************
  Function: void raiden_intro(void)
@@ -421,7 +370,6 @@ void amode_demo_fight(void)
 	scrolly.pos=0;
 	p1_heap_char=p2_heap_char=0xffff;
 	stop_scrolling();
-	idcomp_ptr=idcomp_base=image_dcomp_buffer;			// reset buffer
 	send_code_a3(0);
 	play_ending_chord();
 	process_sleep(0x30);

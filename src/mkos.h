@@ -137,11 +137,6 @@ void process_sleep(sint32);
 
 // in context.asm  note the "int" return types.  This hopefully wil flag the MSVC compiler that EAX is trashed
 // by these functions.
-
-// for debugging
-int _swapstacks_(CONTEXT_PSX *);
-#define swapstacks() { _swapstacks_(&main_context); }
-
 int context_switch(CONTEXT_PSX *,CONTEXT_PSX *);
 int context_kill_switch(CONTEXT_PSX *);
 int context_init_main(CONTEXT_PSX *);

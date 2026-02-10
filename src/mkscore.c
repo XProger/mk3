@@ -591,6 +591,7 @@ void position_p2_bar(void)
 ******************************************************************************/
 void update_control_panel(void)
 {
+#if 0 // TODO player bars
 	short loop;
 	CPENTRY *sr_ptr;
 	CPTPAGE *cp;
@@ -708,6 +709,7 @@ void update_control_panel(void)
 	}
 
 	return;
+#endif
 }
 
 /******************************************************************************
@@ -782,8 +784,9 @@ void load_p1_name(void)
 		pchar=0;
 	setRECT(&img,CP_TEXT_X+P1_NAME_TXT_X/2,(CP_TEXT_Y+P1_NAME_TXT_Y),((name_wh[pchar][0]+3)&(~3))/2,name_wh[pchar][1]);
 
-	src=(ADDRESS*)uncompress_image((uint8 *)GET_ITEM(name_anim_imgs, name_anim_imgs, pchar));
-	LoadImagePSX(&img,(uint32*)src);
+    // TODO p1 name
+	//src=(ADDRESS*)uncompress_image((uint8 *)GET_ITEM(name_anim_imgs, name_anim_imgs, pchar));
+	//LoadImagePSX(&img,(uint32*)src);
 }
 
 void load_p2_name(void)
@@ -797,6 +800,7 @@ void load_p2_name(void)
 		pchar=0;
 	setRECT(&img,CP_TEXT_X+P2_NAME_TXT_X/2,(CP_TEXT_Y+P2_NAME_TXT_Y),((name_wh[pchar][0]+3)&(~3))/2,name_wh[pchar][1]);
 
-	src=(ADDRESS*)uncompress_image((uint8 *)GET_ITEM(name_anim_imgs, name_anim_imgs, pchar));
-	LoadImagePSX(&img,(uint32*)src);
+    // TODO p2 name
+	//src=(ADDRESS*)uncompress_image((uint8 *)GET_ITEM(name_anim_imgs, name_anim_imgs, pchar));
+	//LoadImagePSX(&img,(uint32*)src);
 }

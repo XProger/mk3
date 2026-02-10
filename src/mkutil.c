@@ -220,73 +220,46 @@ void clr_scrn(void)
 /******************************************************************************
  Function: void boonpal_stuff(void *)
 
- By: David Schwartz
+ By: Tumur "XProger" Gagiev
 
- Date: Jan 1995
+ Date: Feb 2026
 
  Parameters: current_proc->a11 - ptr to flash info
 
  Returns: None
 
- Description:   flash a color. This routine is slightly mod from the arcade.
-				The arcade is able to assign in color within a palette to a text
-				while the sony only can assign a palette to text.  So we have modified
-				the routine to search for one of the flash paletes (bpal_flash1,2,3)
-				Once found it will perform the flash through color #1 of the palette.
-				Since these palettes are continuoulsy changing, we do not care what the
-				initial values are.
+ Description:   flash a color. This routine replaces the first color in the palette
+                by the one of two colors in sequence.
 
 Format: flptr:
-	dw      ptr to palette
-	dh      sleep time between updates
-	dh      color
-	dh      color
-	dh      ...
-	dh      END_STUFF
-
-Format of Palette:
-	dw      # of colors in pal
-	dh      color, color ... ,color
+    dw      offset to palette
+    dh      value of color_a
+    dh      value of color_b
+    dh      sleep time between updates
 ******************************************************************************/
 void boonpal_stuff(void)
 {
-	void *fl_ptr;
+	uint16 *fl_ptr;
 	uint16 *pal;
-	void *fl_top;
-	uint16 sleep;
-	uint16 palid;
+	uint16 color_a;
+	uint16 color_b;
+	sint32 sleep;
 
-	fl_ptr=(void*)current_proc->a11;
+    fl_ptr = (uint16*)current_proc->a11;
 
-	/* nrgbs0 */
-	pal=(uint16*)(((ADDRESS)GET_LONG(fl_ptr)++) + current_proc->a11);           // get palette addr
-	sleep=GET_WORD(fl_ptr)++;                       // get sleep time
+    pal = (uint16*)ABS_ADDR(fl_ptr);
+    fl_ptr += 2;
+    color_a = *fl_ptr++;
+    color_b = *fl_ptr++;
+    sleep = *fl_ptr;
 
-	/* nrgbs1 */
-	fl_top=fl_ptr;
-
-	/* nrgbs2 */
-	while (1)
-	{
-		/* nrgbs3 */
-		do
-		{
-			/* write color to palette */
-			*(pal+3)=GET_WORD(fl_ptr)++;                            // stick rgb in color #0 (3 half word) and inc to next rgb value
-			*(pal+4)=*(pal+5)=*(pal+6)=*(pal+7)=*(pal+8)=*(pal+9)=*(pal+10)=*(pal+11)=*(pal+3);
-			*(pal+12)=*(pal+13)=*(pal+14)=*(pal+15)=*(pal+16)=*(pal+17)=*(pal+18)=*(pal+19)=*(pal+3);
-			*(pal+20)=*(pal+21)=*(pal+22)=*(pal+23)=*(pal+24)=*(pal+25)=*(pal+26)=*(pal+27)=*(pal+3);
-#if 0 // TODO check boonpal
-			/* setup xfer */
-			palset_xfer((FORE_CLUT_START_X+((palid%CLUT_FACTOR)<<CLUT_SHIFT_SIZE)),(FORE_CLUT_START_Y+(palid/CLUT_FACTOR)),pal);
-#endif
-			process_sleep(sleep);
-
-		}
-		while(*((uint16 *)fl_ptr));
-
-		fl_ptr=fl_top;                  // start over again
-	}
+    while (1)
+    {
+        pal[0] = color_a;
+        process_sleep(sleep);
+        pal[0] = color_b;
+        process_sleep(sleep);
+    }
 }
 
 /******************************************************************************
@@ -1273,13 +1246,7 @@ void change_oid_list(OBJECT **olist,uint16 oldid,uint16 newid)
 ******************************************************************************/
 void swpal(void *charpal,OBJECT *obj)
 {
-    // TODO move into get_fore_pal or something
-    if ((ADDRESS)charpal < 0x400000)
-    {
-        charpal = (uint8*)obj->oheap + (ADDRESS)charpal;
-    }
-
-    obj->opal = (uint16*)charpal;
+    obj->opal = (uint16*)ABS_ADDR(charpal);
 }
 
 /******************************************************************************
@@ -1695,18 +1662,18 @@ OBJECT *get_multi_obj(ADDRESS *framelist,void *mram,void *heapptr,uint16 getpal)
 OBJECT *get_single_obj(uint32 frame,void *heapptr,void *pal,uint16 palflag)
 {
 	OBJECT *obj;
+    OIMGTBL *img;
 
-	if (frame<0x400000) // TODO use relative frame addr or func arg
-		frame=(uint32)COMPUTE_ADDR(heapptr,frame);
-
-	obj=object_setup((OIMGTBL *)frame,heapptr,pal,palflag & PFLAG_PALLOAD);         // flag: get a  pal
+    img = (OIMGTBL*)frame;
+	obj=object_setup(img,heapptr,pal,palflag & PFLAG_PALLOAD);         // flag: get a  pal
 
 	obj->oheap=heapptr;
 
 	obj->oimg=(void*)frame;
 
-	obj->osag=((OIMGTBL *)frame)->isagptr;                  // pass sag
-	obj->osize.yx=((OIMGTBL *)frame)->size.yx;              // pass size
+	obj->osag = img->isagptr;
+    obj->osize.u.xpos = img->xsize;
+    obj->osize.u.ypos = img->ysize;
 
 	return(obj);
 }
@@ -1736,21 +1703,24 @@ OBJECT *object_setup(OIMGTBL *frame, void *heapptr, void *palram, uint16 getpal)
 	if ((obj=current_proc->pa8=get_object())==NULL)
 		ermac(5);
 
+    if (frame)
+    {
+        obj->image = ABS_ADDR(&frame->isagptr);
+    }
+    else
+    {
+        obj->image = NULL;
+    }
+
 	/* gobj3 */
 	if (getpal!=0)                          // check to get a pal
 	{
         if (palram == 0)
         {
-            palram = (frame + 1)->isagptr;
+            palram = ABS_ADDR(&(frame + 1)->isagptr);
         }
 
-        // TODO move into get_fore_pal or something
-        if ((ADDRESS)palram < 0x400000)
-        {
-            palram = (uint8*)heapptr + (ADDRESS)palram;
-        }
-
-        obj->opal = (uint16 *)palram;
+        obj->opal = (uint16*)palram;
 	}
 
 	/* gobj8 */
@@ -1791,18 +1761,15 @@ OBJECT *gbo_dmawnz(OIMGTBL *frame,void *heapptr,void *palram)
 	if (palram == 0)
 		palram=(frame+1)->isagptr;
 
-    // TODO move into get_fore_pal or something
-    if ((ADDRESS)palram < 0x400000)
-    {
-        palram = (uint8*)heapptr + (ADDRESS)palram;
-    }
+    palram = ABS_ADDR(&palram);
 
     obj->opal = (uint16 *)palram;
 
 	obj->ozval=0;                                                   // initial z
 	obj->oimg=(void *)frame;
 	obj->osag=frame->isagptr;
-	obj->osize.yx=frame->size.yx;
+    obj->osize.u.xpos = frame->xsize;
+    obj->osize.u.ypos = frame->ysize;
 
 	obj->oflags&=0xfff0;
 
@@ -1963,7 +1930,7 @@ void lineup_1pwm(OBJECT *obj_single,OBJECT *obj_multi)
 	y=iptr->aniyoff;
 
 	if (obj_single->oflags & M_FLIPH)
-		x=-x+iptr->size.u.xpos;                 // flip x
+		x=-x+iptr->xsize;                 // flip x
 
 	if (obj_single->oflags & M_FLIPV)
 		y=-y;

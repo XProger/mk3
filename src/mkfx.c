@@ -1505,12 +1505,15 @@ OBJECT *a3_combo_number_obj(uint16 pa3,short pa4x,short pa4y,void *pa5)
 	/* setup small number object */
 	fptr=font7_num+pa3;
 
+    ASSERT(0);
+#if 0
 	/* load correct number */
 	obj->header.tpage=font_lists[FONT_7].f_tpage;
 	obj->header.t_xoffset=fptr->u0;
 	obj->header.t_yoffset=fptr->v0;
 	obj->osize.u.xpos=obj->header.t_width=fptr->w;
 	obj->osize.u.ypos=obj->header.t_height=fptr->h;
+#endif
 
 	return(obj);
 }
@@ -1957,8 +1960,8 @@ void grow_in_grow_out(uint16 pa0,OIMGTBL *pa5)
 
 	current_proc->procid=PID_GROW;
 
-	current_proc->a11=(pa5->size.u.xpos)<<8;			// shift for the formula
-	current_proc->a10=(pa5->size.u.ypos)<<8;			// shift for the formula
+	current_proc->a11=(pa5->xsize)<<8;			// shift for the formula
+	current_proc->a10=(pa5->ysize)<<8;			// shift for the formula
 
 	gso_dmawnz_ns(obj,(ADDRESS)pa5,&fight_fx_anims,0);
 	alloc_cache((void *)pa5,&fight_fx_anims,obj);

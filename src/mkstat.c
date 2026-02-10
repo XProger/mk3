@@ -1247,15 +1247,12 @@ void shake_hit(OBJECT *obj)
 {
 	int loop;
 	ADDRESS anif1,anif2;
-	uint32 *idptr;
 
 	lights_on_hit();
 
 	takeover_him(shake_suspended);
 
-	idptr=idcomp_ptr;					// prevent overflow, this frame wont be displayed so this is ok
 	match_him_with_me_f();
-	idcomp_ptr=idptr;
 
 	me_in_front();
 

@@ -68,7 +68,6 @@ void vs_or_ladder(void)
 		process_sleep(2);
 		freeze_2_pages();
 		murder_myoinit_score();
-		idcomp_ptr=idcomp_base=image_dcomp_buffer;
 		return;
 	};
 
@@ -93,9 +92,6 @@ void vs_or_ladder(void)
 	/* load character 1 and character 2 data */
 	character_texture_load(p1_char,CHAR_VS,p1_heap,SYNC_LOAD);
 	character_texture_load(p2_char,CHAR_VS,p2_heap,SYNC_LOAD);
-
-	/* set decomp base to p2 data area */
-	idcomp_base=(uint32 *)(&player_heap[PLAYER_HEAP_SIZE]-200000);
 
 	//play_generic_stream(TRK_VS);			// SCA3(0x35), mortal sans!!
 
@@ -141,9 +137,6 @@ void vs_or_ladder(void)
 
 //WIN95 MOVED HIGHER
 //WIN95	dallprc(PID_COMB);				// stop combinations proc
-
-	/* set decomp base to decomp area */
-	idcomp_base=image_dcomp_buffer;
 
 #if VS_OFF
 	/* arcade display flow */

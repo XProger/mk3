@@ -14,7 +14,7 @@
 #ifndef __3DO__
 #include <stddef.h>
 #include <stdio.h>
-#endif
+#include <stdlib.h>
 
 typedef signed char sint8;
 typedef signed short sint16;
@@ -23,6 +23,32 @@ typedef signed int sint32;
 typedef unsigned char uint8;
 typedef unsigned short uint16;
 typedef unsigned int uint32;
+#else
+#include "stdio.h"
+#include <displayutils.h>
+#include <operamath.h>
+#include <io.h>
+#include <mem.h>
+#include <event.h>
+#include <graphics.h>
+#include <filestream.h>
+#include <filestreamfunctions.h>
+
+typedef int intptr_t;
+#endif
+
+#include <string.h>
+#include <assert.h>
+
+#ifdef _DEBUG
+    #define DBG_BREAK __debugbreak()
+
+    #define Log(...) { printf(__VA_ARGS__); printf("\n"); }
+    #define ASSERT(expr) if (!(expr)) { Log("ASSERT:\n  %s:%d\n  %s => %s", __FILE__, (int)__LINE__, __FUNCTION__, #expr); DBG_BREAK; }
+#else
+    #define Log(x)
+    #define ASSERT(x)
+#endif
 
 #define ArrayCount(a) (sizeof(a)/sizeof(a[0]))
 #define OPTR(base,offset) ((void*)((uint8*)((void *)base)+(offset))) 
@@ -72,10 +98,10 @@ typedef unsigned int uint32;
 #define SYSTEM_ZERO_MASK        (SYSTEM_ZERO_SET+SYSTEM_ZERO_CLR)       /* create mask for zero bits */
 
 // TODO use 256 words stack size
-#ifdef _DEBUG
-#define STKSIZE (4096)                                                   /* process stack size */
+#ifdef __3DO__
+#define STKSIZE (1024)                                                   /* process stack size */
 #else
-#define STKSIZE (256)                                                   /* process stack size */
+#define STKSIZE (4096)                                                  /* process stack size */
 #endif
 
 /*
@@ -144,25 +170,7 @@ typedef uint16 (*FUNCW)(void);                  /* void function with a word ret
 #define SCX_V(_x,_v) ((sint32)((_v)*(sint32)(_x)))
 #define SCY_V(_y,_v) ((sint32)((_v)*(sint32)(_y)))
 
-#include <stdlib.h>
-#include <string.h>
-#include <assert.h>
-
-#ifdef __3DO__
-    typedef int intptr_t;
-#endif
-
 typedef intptr_t ADDRESS;
-
-#ifdef _DEBUG
-    #define DBG_BREAK __debugbreak()
-
-    #define Log(...) { printf(__VA_ARGS__); printf("\n"); }
-    #define ASSERT(expr) if (!(expr)) { Log("ASSERT:\n  %s:%d\n  %s => %s", __FILE__, (int)__LINE__, __FUNCTION__, #expr); DBG_BREAK; }
-#else
-    #define Log(x)
-    #define ASSERT(x)
-#endif
 
 #define PSX_RGB(r, g, b) (((b >> 3) << 10) | ((g >> 3) << 5) | (r >> 3))
 
@@ -174,41 +182,64 @@ typedef struct {
 	short w, h;		/* width and height */
 } RECT_PSX;
 
+#define PRIM_FLAG_TRANS (1 << 0)
+#define PRIM_FLAG_FLIPH (1 << 1)
+#define PRIM_FLAG_FLIPV (1 << 2)
+
 typedef struct {
     sint32 x, y;
-    sint32 w, h;
-    uint32 u, v;
-    uint32 du, dv;
-    uint32 tpage;
-    uint32 trans;
+    sint32 sx, sy;
+    uint32 flags;
     uint16 *clut;
+    void *image;
 } PRIM;
 
 /* fixed point 16.16 union */
 typedef union u_pos {
 	sint32	pos;			/* 16.16 position */
+#ifdef __3DO__
+	struct {
+		sint16	intpos;		/* integer part */
+		sint16	fracpos;	/* fractional position */
+	} u;
+#else
 	struct {
 		sint16	fracpos;	/* fractional position */
 		sint16	intpos;		/* integer part */
 	} u;
+#endif
 } POS;
 
 /* joy pad info */
 typedef union joypad {
-	uint32 padvalue;			/* pad p2:p1 */
-	struct {
-		uint16 p1pad;
-		uint16 p2pad;
-	} u;
+    uint32 padvalue;
+#ifdef __3DO__
+    struct {
+        uint16 p2pad;
+        uint16 p1pad;
+    } u;
+#else
+    struct {
+        uint16 p1pad;
+        uint16 p2pad;
+    } u;
+#endif
 } JOYPAD;
 
 /* y:x pos (integer info) */
 typedef union u_xytype {
 	sint32 yx;					/* y:x position */
+#ifdef __3DO__
+	struct {
+		sint16	ypos;			/* y position */
+		sint16	xpos;			/* x position */
+	} u;
+#else
 	struct {
 		sint16	xpos;			/* x position */
 		sint16	ypos;			/* y position */
 	} u;
+#endif
 } XYTYPE;
 
 /*
@@ -289,6 +320,14 @@ typedef union u_xytype {
 #define SCRNENDY SCRBOT
 
 // context switch register storage 
+#ifdef __3DO__
+typedef struct CONTEXT_PSX {
+    uint32 c_wakeup;    // resume point (pc / lr)
+    uint32 c_stackptr;  // sp
+    uint32 regs[8];     // r4–r11
+} CONTEXT_PSX;
+#define c_frameptr regs[7]
+#else
 typedef struct c_reg {
 	ADDRESS c_wakeup;
 	ADDRESS c_stackptr;
@@ -298,12 +337,12 @@ typedef struct c_reg {
 	ADDRESS _esi;
 	ADDRESS _edi;
 } CONTEXT_PSX;
-
+#endif
 
 /* Player Heap Area */
 #define COMMON_HEAP_SIZE    (48 * 1024)
-#define BKGD_HEAP_SIZE      (24 * 1024) // TODO reduce mkoption (pal per frame)
-#define PLAYER_HEAP_SIZE    (496745*2)
+#define BKGD_HEAP_SIZE      (512 * 1024) // TODO reduce align to the actual bkgd data size
+#define PLAYER_HEAP_SIZE    (656 * 1024)//(496745*2)
 
 /*
  *	RAM
@@ -320,23 +359,14 @@ __EXTERN__ uint16 pad1_map_tbl[MAP_TBL_ENTRIES];			// remap table for joystick 1
 __EXTERN__ uint16 pad2_map_tbl[MAP_TBL_ENTRIES];			// remap table for joystick 2
 __EXTERN__ uint16 game_map_tbl[MAP_TBL_ENTRIES];			// table for non fight modes
 
-/* image decomp buffer area */
-//WIN95: FIX_REMOVED_EXECESS_HEAPS 
-//#define DECOMP_BUFFER_SIZE	(1024*50)			/* # of bytes in image decomp buffer */
-// TODO use hw RLE compression
 #ifdef __3DO__
-    #define DECOMP_BUFFER_SIZE	4
+    #define common_heap ((uint8*)0x0024b000)    // hardcoded VRAM address
 #else
-    #define DECOMP_BUFFER_SIZE	(1024*80)			/* # of bytes in image decomp buffer */
+    __EXTERN__ uint8 common_heap[COMMON_HEAP_SIZE + BKGD_HEAP_SIZE];
 #endif
 
-__EXTERN__ uint32 image_dcomp_buffer[DECOMP_BUFFER_SIZE/4];  // holds both image decomp buffers // TODO remove decomp
-__EXTERN__ uint32 *idcomp_ptr;							   // decomp buffer ptr to next free area
-__EXTERN__ uint32 *idcomp_base;
-
-__EXTERN__ uint8 common_heap[COMMON_HEAP_SIZE + BKGD_HEAP_SIZE + PLAYER_HEAP_SIZE];
-#define bkgd_heap   (common_heap + COMMON_HEAP_SIZE)
-#define player_heap (common_heap + COMMON_HEAP_SIZE + BKGD_HEAP_SIZE)
+__EXTERN__ uint8 player_heap[PLAYER_HEAP_SIZE];
+#define bkgd_heap (common_heap + COMMON_HEAP_SIZE)
 
 __EXTERN__ uint8 *p1_heap;
 __EXTERN__ uint8 *p2_heap;
@@ -360,7 +390,6 @@ int CallOnBigStack(void *func,...);  // up to 4 arguments handled
 void init_sony_system(void);
 void mk_vblank_int(void);
 void ermac(uint16);
-uint8 *uncompress_image(uint8 *src);
 uint16 joy_remap(uint16,uint16 *);
 void load_perm_art(void);
 
@@ -383,21 +412,15 @@ void load_perm_art(void);
 #define GET_WORD(w) *(*(uint16**)&(w))
 #define GET_LONG(l) *(*(uint32**)&(l))
 
-#define COMPUTE_ADDR(_base,_offset) ((uint8 *)(_base)+(sint32)(_offset))
+#define COMPUTE_ADDR(_base,_offset) ((uint8*)(_base)+(sint32)(_offset))
+#define ABS_ADDR(_offset_ptr)       COMPUTE_ADDR((_offset_ptr), *(sint32*)(_offset_ptr))
 
 #define x_min(a,b) ((a)<(b)?(a):(b))
 #define x_max(a,b) ((a)>(b)?(a):(b))
 
-extern int LoadImagePSX(RECT_PSX *rect, uint32 *p);
 extern uint16 GetClut(int x, int y) ;
 extern uint16 GetTPage(int tp, int abr, int x, int y) ;
-extern uint16 LoadTPage(uint32 *pix, int tp, int abr, int x, int y, int w, int h);
 extern void DrawPrim(PRIM *p);
-
-void unsonyRLE(uint8 *src, uint8 **dst);
-void expand_simpleRLE(uint8 *src, uint8 **dst);
-void unbetterSimpleRLE(uint8 *src, uint8 **dst);
-void back_unbetterSimpleRLE(uint8 *src, uint8 **dst);
 
 typedef struct {
     // TODO
@@ -416,8 +439,9 @@ char* MapStartKeyToString(int player);
 
 void app_blit(void);
 void app_sync(void);
-void app_fread(char *name, sint32 sync, void *buf);
+void app_fread(const char *name, sint32 sync, void *buf);
 
+// hide this shit to app.c
 void timer_init(void);
 sint32 timer_get_time(void);
 sint32 timer_get_frame(void);
@@ -437,13 +461,5 @@ void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color);
     (r)->y = _y,\
     (r)->w = _w,\
     (r)->h = _h
-
-#define setXYWH(p,_x,_y,_w,_h)\
-    (p).x = (_x),      (p).y = (_y),\
-    (p).w = (_w),      (p).h = (_h)
-
-#define setUVWH(p,_u,_v,_du,_dv)\
-    (p).u  = (_u),      (p).v  = (_v),\
-    (p).du = (_du),     (p).dv = (_dv)
 
 #endif /* __system_h__ */

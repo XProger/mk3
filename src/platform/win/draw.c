@@ -62,121 +62,128 @@ void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
     }
 }
 
+#define PACK_EOL            0
+#define PACK_LITERAL        1
+#define PACK_TRANSPARENT    2
+#define PACK_REPEAT         3
+
+#define GET_PLUT_COLOR(value, plut, result) {\
+    uint8 index = (value) & 31;\
+    uint8 shade = ((value) >> 5) + 1;\
+    uint16 plut_color = plut[index];\
+    uint8 r = 0x1F & (plut_color);\
+    uint8 g = 0x1F & (plut_color >> 5);\
+    uint8 b = 0x1F & (plut_color >> 10);\
+    r = (r * shade / 8) << 3;\
+    g = (g * shade / 8) << 3;\
+    b = (b * shade / 8) << 3;\
+    result = r | (g << 8) | (b << 16) | 0xFF000000;\
+}
+
+#define PUT_PIXEL(x, y, ix, iy, w, h, sx, sy, flags, rot, color) {          \
+    sint32 px, py;                                                          \
+    switch (rot) {                                                          \
+        case 1:  px = iy;           py = (w - 1 - ix);  break; /* 90  */    \
+        case 2:  px = (w - 1 - ix); py = (h - 1 - iy);  break; /* 180 */    \
+        case 3:  px = (h - 1 - iy); py = ix;            break; /* 270 */    \
+        default: px = ix;           py = iy;            break; /* 0   */    \
+    }                                                                       \
+    if (flags & PRIM_FLAG_FLIPH) px = (rot & 1) ? h - 1 - px : w - 1 - px;  \
+    px = (px << 8) / sx;                                                    \
+    py = (py << 8) / sy;                                                    \
+    px += x;                                                                \
+    py += y;                                                                \
+    if (px >= 0 && px < BUFFER_WIDTH && py >= 0 && py < BUFFER_HEIGHT) {    \
+        SCREEN[px + py * BUFFER_WIDTH] = color;                             \
+    }                                                                       \
+}
+
+
 void DrawPrim(PRIM *p)
 {
     sint32 x = p->x;
     sint32 y = p->y;
-    sint32 w = p->w;
-    sint32 h = p->h;
-    sint32 u = p->u;
-    sint32 v = p->v;
-    sint32 du = p->du;
-    sint32 dv = p->dv;
-    uint32 tpage = p->tpage;
-    uint16 *clut_ptr = p->clut + 2; // skip num_colors
-    uint32 trans = p->trans;
-
-    uint8 index;
-    uint16 clut_color;
-    uint32 r, g, b;
+    sint32 sx = p->sx;
+    sint32 sy = p->sy;
+    uint8 *src = p->image;
+    uint16 *plut = p->clut;
+    uint32 flags = p->flags;
     sint32 ix, iy;
-    sint32 iu, iv;
 
-    sint32 x0, y0;
-    sint32 x1, y1;
+    sint32 w, h, rot;
+    sint32 code;
+    sint32 count;
+    uint32 color;
 
-    // TODO fix PSX specific
-    if (w < 0) {                /* if flipped to X, move u0 */
-        if (--u < 0)            /* if u0 < 0, move w instead of u0 */
-            u = 0, w--;
-    }
-    if (h < 0) {                /* if flipped to Y, move v0 */
-        if (--v < 0)            /* if v0 < 0, move h instead of v0 */
-            v = 0, h--;
-    }
-
-    if (u + w > 255) w--;	/* correct W, H */
-    if (v + h > 255) h--;
-
-    x0 = x_min(BUFFER_WIDTH  - 1, x_max(0, x_min(x, x + w)));
-    y0 = x_min(BUFFER_HEIGHT - 1, x_max(0, x_min(y, y + h)));
-    x1 = x_min(BUFFER_WIDTH  - 1, x_max(0, x_max(x, x + w)));
-    y1 = x_min(BUFFER_HEIGHT - 1, x_max(0, x_max(y, y + h)));
-
-    if (x0 == x1 || y0 == y1)
+    if (!src)
         return;
 
-    du <<= 16;
-    dv <<= 16;
+    ASSERT((flags & PRIM_FLAG_FLIPV) == 0); // Now you must implement it :)
 
-    du /= w;
-    dv /= h;
+    w = ((uint16*)src)[0];
+    h = ((uint16*)src)[1];
+    rot = h >> 14;
+    h &= 0x3FFF;
+    src += 4;
 
-    for (iy = y0; iy < y1; iy++)
+    if (w <= 0 || w > 512 || h <= 0 || h > 512)
     {
-        for (ix = x0; ix < x1; ix++)
+        printf("bad image\n");
+        return;
+    }
+
+    iy = 0;
+    while (iy < h)
+    {
+        uint8 *next = src + (((src[0] << 8) | src[1]) + 2) * 4;
+        src += 2;
+
+        ix = 0;
+        while (1)
         {
-            iu = u + (du * (ix - x) >> 16);
-            iv = v + (dv * (iy - y) >> 16);
+            code = (*src >> 6);
+            count = (*src & 63) + 1;
+            src++;
 
-            iu += (tpage & 15) << (6 + 1);
-            iv += (tpage & 16) << 4;
-
-            index = ((uint8*)EMU_VRAM)[iu + iv * (1024 * 2)];
-
-            if (index == 0)
-                continue;
-
-            clut_color = clut_ptr[index];
-
-            r = (0x1F & clut_color) << 3;
-            g = (0x1F & (clut_color >> 5)) << 3;
-            b = (0x1F & (clut_color >> 10)) << 3;
-
-            if (trans)
+            if (code == PACK_EOL)
             {
-                uint32 scr = SCREEN[ix + iy * BUFFER_WIDTH];
-                r += 0xFF & (scr >> 16);
-                g += 0xFF & (scr >> 8);
-                b += 0xFF & scr;
-                
-                r >>= 1;
-                g >>= 1;
-                b >>= 1;
+                src = next;
+                iy++;
+                break;
             }
+            else if (code == PACK_LITERAL)
+            {
+                while (count--)
+                {
+                    GET_PLUT_COLOR(*src, plut, color);
+                    PUT_PIXEL(x, y, ix, iy, w, h, sx, sy, flags, rot, color);
+                    src++;
+                    ix++;
+                }
+            }
+            else if (code == PACK_TRANSPARENT)
+            {
+                ix += count;
+            }
+            else if (code == PACK_REPEAT)
+            {
+                GET_PLUT_COLOR(*src, plut, color);
+                src++;
 
-            SCREEN[ix + iy * BUFFER_WIDTH] = b | (g << 8) | (r << 16) | 0xFF000000;// 0xFFFFFFFF;
+                while (count--)
+                {
+                    PUT_PIXEL(x, y, ix, iy, w, h, sx, sy, flags, rot, color);
+                    ix++;
+                }
+            }
         }
     }
 
-    //draw_box(x0, y0, x1, y1, 0xFF00FF00);
-}
-
-int LoadImagePSX(RECT_PSX *rect, uint32 *p)
-{
-    uint16 *src = (uint16*)p;
-    uint16 *dst = EMU_VRAM + 1024 * rect->y + rect->x;
-    sint32 w = rect->w;
-    sint32 h = rect->h;
-    sint32 y;
-
-    ASSERT(rect->x <= 1024 && rect->x + rect->w <= 1024);
-    ASSERT(rect->y <= 512 && rect->y + rect->h <= 512);
-
-    for (y = 0; y < h; y++)
     {
-        memcpy(dst, src, w * sizeof(uint16));
-        src += w;
-        dst += 1024;
+        //sint32 x0 = x_min(BUFFER_WIDTH  - 1, x_max(0, x_min(x, x + w)));
+        //sint32 y0 = x_min(BUFFER_HEIGHT - 1, x_max(0, x_min(y, y + h)));
+        //sint32 x1 = x_min(BUFFER_WIDTH  - 1, x_max(0, x_max(x, x + w)));
+        //sint32 y1 = x_min(BUFFER_HEIGHT - 1, x_max(0, x_max(y, y + h)));
+        //draw_box(x0, y0, x1, y1, 0xFF00FF00);
     }
-
-#if 0
-    {
-        FILE *f = fopen("test.raw", "wb");
-        fwrite(EMU_VRAM, 1, 1024 * 512 * 2, f);
-        fclose(f);
-    }
-#endif
-
-    return 1;
 }

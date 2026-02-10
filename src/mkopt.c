@@ -294,7 +294,7 @@ current_proc->pdata.p_store1 = OPT_CREDIT;
 		while (ptemp->a10!=DRAGON_STOP)
 			process_sleep(1);					// wait for dragon to stop spinning
 
-		process_sleep(30);
+		//process_sleep(30); // TODO removed extra sleep on option select
 		fast_fadeout_jsrp(20);
 
 		switch (current_proc->pdata.p_store1)
@@ -1137,17 +1137,12 @@ static void init_scrn_controls()
 //	pds_centered_soff("RIGHT LEFT",320/2, 40);  // gotta make text somehow :-)
 
 	init_ktext_strings(0);
-#ifdef TODO_EMU
-	Emu.kludgeflags |= KLUDGE_DRAWPIC;
-	Load8BitPicture("bkgds\\mkconfig.bin",player_heap);
-#endif
 
 	pic = (KludgePic *)player_heap;
 	Ko.hilite_color = pic->psxclut[25];
    	Bo[0].b_sel = 0;
 	Bo[1].b_sel = 0;
 	check_hilite_exit();
-
 }
 
 static void set_text_ids(int newid)
@@ -1537,7 +1532,8 @@ OBJECT *get_option_object(short x,short y,uint16 lindex)
 	obj->oid=OID_OPTION;
 
 	/* setup header stuff */
-	obj->header.tpage=option_tpage;
+	//obj->header.tpage=option_tpage;
+    obj->image = NULL; // TODO image use font instead of textures for options
 	obj->header.t_xoffset=option_text_list[lindex].u0;
 	obj->header.t_yoffset=option_text_list[lindex].v0;
 	obj->header.t_width=option_text_list[lindex].w;

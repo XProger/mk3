@@ -233,7 +233,6 @@ void start_entry(uint16 *pstate,uint16 poffset)
 			{
 				clr_scrn();
 				murder_myoinit();
-				idcomp_base=image_dcomp_buffer;			// reset buffer
 
 				advance_curback();
 
@@ -261,7 +260,6 @@ void start_a_game(uint16 *pstate,uint16 poffset)
 {
 	uint16 *pstate_tmp;
 
-	idcomp_base=image_dcomp_buffer;			// reset buffer
 	call_every_tick=NULL;					// dont call anything
 	current_proc->procid=PID_MASTER;				/* i am the master game flow proc */
 
