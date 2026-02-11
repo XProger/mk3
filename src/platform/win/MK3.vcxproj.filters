@@ -60,7 +60,6 @@
     <ClCompile Include="..\..\mkzap.c" />
     <ClCompile Include="..\..\moves.c" />
     <ClCompile Include="..\..\psxsnd.c" />
-    <ClCompile Include="..\..\valloc.c" />
     <ClCompile Include="..\..\wessapi.c" />
     <ClCompile Include="app.c" />
     <ClCompile Include="sound.c" />
@@ -120,7 +119,6 @@
     <ClInclude Include="..\..\psxcd.h" />
     <ClInclude Include="..\..\psxsnd.h" />
     <ClInclude Include="..\..\system.h" />
-    <ClInclude Include="..\..\valloc.h" />
     <ClInclude Include="..\..\wessapi.h" />
     <ClInclude Include="..\..\wessarc.h" />
   </ItemGroup>

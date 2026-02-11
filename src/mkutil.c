@@ -23,7 +23,6 @@
 #include "mksound.h"
 #include "mkfx.h"
 #include "moves.h"
-#include "valloc.h"
 #include "psxsnd.h"
 
 /******************************************************************************
@@ -1043,9 +1042,6 @@ void murder_myoinit_score(void)
 ******************************************************************************/
 void murder_myoinit(void)
 {
-	/* vram cache system flush */
-	flush_vram_mem();                                       // flush all non perm vram */
-
 	object_initialize();                            /* setup object ram */
 
 	MURDER;

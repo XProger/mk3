@@ -36,7 +36,6 @@
 #include "mksound.h"
 #include "mkcanned.h"
 #include "mkbonus.h"
-#include "valloc.h"
 #include "mkscore.h"
 #include "mktext.h"
 #include "mkfatal.h"

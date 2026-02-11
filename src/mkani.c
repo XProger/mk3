@@ -20,7 +20,6 @@
 #include "mkguys.h"
 #include "mkprop.h"
 #include "mksound.h"
-#include "valloc.h"
 
 void beep_sound(void)
 {

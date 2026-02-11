@@ -20,7 +20,6 @@
 #include "mkopt.h"
 #include "mkinit.h"
 #include "mkjoy.h"
-#include "valloc.h"
 #include "mktext.h"
 #include "mkdiag.h"
 #include "mkfade.h"

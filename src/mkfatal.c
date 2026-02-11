@@ -28,7 +28,6 @@ int gCyrax;
 #include "mkjoy.h"
 #include "moves.h"
 #include "mksound.h"
-#include "valloc.h"
 #include "mkfile.h"
 
 #include "mkprop.h"

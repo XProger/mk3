@@ -17,7 +17,6 @@
 #include "mkutil.h"
 #include "mkmain.h"
 #include "mkinit.h"
-#include "valloc.h"
 
 static OBJECT object_ram[NUM_OBJECTS];		/* object storage ram */
 
@@ -92,8 +91,6 @@ void object_initialize(void)
 static void release_object(OBJECT *obj)
 // object must not be attached to a list when this is called
 {
-	dealloc_vram_mem(obj->ovcache);
-
 	obj->olink=obj_free;		/* insert killed node at the top of the free list */
 	obj_free=obj;
 }
@@ -437,9 +434,6 @@ if ( kludge_smoke_spear )
 void del_loop(OBJECT *kill_obj,OBJECT **olist)
 {
 	OBJECT *obj_ptr;
-
-	/* vcache system */
-	dealloc_vram_mem(kill_obj->ovcache);
 
 	/* delete object */
 	obj_ptr=(OBJECT *)olist;

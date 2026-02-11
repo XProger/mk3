@@ -28,7 +28,6 @@
 #include "mkblood.h"
 #include "mkfile.h"
 #include "mksound.h"
-#include "valloc.h"
 
 #include "psxsnd.h"
 #include "mkfade.h"

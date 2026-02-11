@@ -23,7 +23,6 @@
 #include "mkcombo.h"
 #include "mkguys.h"
 #include "mkreact.h"
-#include "valloc.h"
 
 /******************************************************************************/
 /* External Local References */

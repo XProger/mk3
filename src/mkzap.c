@@ -25,7 +25,6 @@
 #include "mkzap.h"
 #include "mkprop.h"
 #include "mksound.h"
-#include "valloc.h"
 #include "mkdrone.h"
 
 #include "mkslam.h"

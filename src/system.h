@@ -174,6 +174,13 @@ typedef intptr_t ADDRESS;
 
 #define PSX_RGB(r, g, b) (((b >> 3) << 10) | ((g >> 3) << 5) | (r >> 3))
 
+// TODO remove vcache leftovers
+#define alloc_vram_perm_bg_list(a,b)
+#define alloc_cache(_img,_heap,_obj) \
+        (_obj)->image = ABS_ADDR(_img),\
+		(_obj)->header.t_width=((OIMGTBL *)(_img))->xsize, \
+		(_obj)->header.t_height=((OIMGTBL *)(_img))->ysize
+
 /*
  * Rectangle:
  */
@@ -347,6 +354,7 @@ typedef struct c_reg {
 /*
  *	RAM
  */
+// TODO remove tpage infos
 __EXTERN__ uint16 tpages[3];
 __EXTERN__ uint16 bkgd_base_tpage;			/* base texture page for backgrounds */
 #define control_floor_tpage tpages[0]		/* tpage info for control panel texture page & floors */

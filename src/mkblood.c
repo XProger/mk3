@@ -16,7 +16,6 @@
 #include "mkgame.h"
 #include "mkutil.h"
 #include "mkani.h"
-#include "valloc.h"
 #include "mkblood.h"
 #include "mkfatal.h"
 #include "mksound.h"

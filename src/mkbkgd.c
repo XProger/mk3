@@ -26,7 +26,6 @@
 #include "mkfile.h"
 #include "mksound.h"
 #include "psxsnd.h"
-#include "valloc.h"
 
 void *table_o_mods[] = {
     &subway_module,     //subway_module       ; 0
@@ -797,43 +796,16 @@ uint16 sel_vmem_list[] =
 ******************************************************************************/
 void sony_graphics_setup(void)
 {
-	/* load in if memory isn't already setup with correct data */
-	if (table_o_levels[load_bkgd]!=load_level)
-	{
-		/* load code and module data associated with level */
-		level_overlay_load(table_o_levels[load_bkgd]);
-		f_street=0;
-	}
+    /* load in if memory isn't already setup with correct data */
+    if (table_o_levels[load_bkgd] != load_level)
+    {
+        /* load code and module data associated with level */
+        level_overlay_load(table_o_levels[load_bkgd]);
+        f_street = 0;
+    }
 
-		/* SONY ROUTINE, START VRAM CACHE */
-		switch (load_bkgd)
-		{
-#if 0
-			case BKGD_MK3_PSEL:
-				bkgd_base_x=sel_vmem_list[0];
-				bkgd_base_tpage=GetTPage(TEXTURE_MODE,TRANS_RATE,bkgd_base_x,BACK_TEXTURE_BASE_Y);
-				init_vram_cache(&sel_vmem_list[1]);                                                     // reset vram cache
-				break;
-#endif
-			case BKGD_VS_MOD:
-				bkgd_base_x=vs_vmem_list[0];
-				bkgd_base_tpage=GetTPage(TEXTURE_MODE,TRANS_RATE,bkgd_base_x,BACK_TEXTURE_BASE_Y);
-				init_vram_cache(&vs_vmem_list[1]);                                                      // reset vram cache
-				break;
-			case BKGD_MOCKPIT_MOD:
-				bkgd_base_x=mock_vmem_list[0];
-				bkgd_base_tpage=GetTPage(TEXTURE_MODE,TRANS_RATE,bkgd_base_x,BACK_TEXTURE_BASE_Y);
-				init_vram_cache(&mock_vmem_list[1]);                                                    // reset vram cache
-				break;
-			default:
-				bkgd_base_x=bkgd_vmem_list[0];
-				bkgd_base_tpage=GetTPage(TEXTURE_MODE,TRANS_RATE,bkgd_base_x,BACK_TEXTURE_BASE_Y);
-				init_vram_cache(&bkgd_vmem_list[1]);                                                    // reset vram cache
-				break;
-		}
-
-		/* load control panel graphics names */
-		load_control_page();
+    /* load control panel graphics names */
+    load_control_page();
 }
 
 /******************************************************************************

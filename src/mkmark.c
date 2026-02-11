@@ -24,7 +24,6 @@
 #include "mkjoy.h"
 #include "mkinit.h"
 #include "mksound.h"
-#include "valloc.h"
 #include "mkbio.h"
 
 #include "psxcd.h"

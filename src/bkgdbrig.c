@@ -18,7 +18,6 @@
 #include "mkani.h"
 #include "mkinit.h"
 #include "mksound.h"
-#include "valloc.h"
 
 /* Prototypes */
 void bridge_calla(void);

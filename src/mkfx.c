@@ -26,7 +26,6 @@
 #include "mkzap.h"
 #include "mkblood.h"
 #include "mksound.h"
-#include "valloc.h"
 #include "mkfile.h"
 
 /******************************************************************************

@@ -27,7 +27,6 @@
 #include "mktext.h"
 #include "mkbuyin.h"
 #include "mksound.h"
-#include "valloc.h"
 #include "mkbonus.h"
 #include "mkladder.h"
 #include "mkboss.h"

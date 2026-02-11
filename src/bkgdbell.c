@@ -19,7 +19,6 @@
 #include "mkani.h"
 #include "mkinit.h"
 #include "mksound.h"
-#include "valloc.h"
 #include "mkreact.h"
 #include "mkguys.h"
 #include "mkblood.h"

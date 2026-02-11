@@ -19,7 +19,6 @@
 #include "mkani.h"
 #include "mkinit.h"
 #include "mksound.h"
-#include "valloc.h"
 
 /* Prototypes */
 void shao_storm_proc(void);

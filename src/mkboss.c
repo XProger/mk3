@@ -27,7 +27,6 @@
 #include "mkfx.h"
 #include "mkladder.h"
 #include "mksound.h"
-#include "valloc.h"
 
 #include "mkzap.h"
 #include "mkreact.h"

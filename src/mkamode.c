@@ -17,7 +17,6 @@
 #include "mkutil.h"
 #include "mkani.h"
 #include "mkmain.h"
-#include "valloc.h"
 #include "mktext.h"
 #include "mkvs.h"
 #include "mkdiag.h"

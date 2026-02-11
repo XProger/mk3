@@ -21,7 +21,6 @@
 #include "mktext.h"
 #include "mkprop.h"
 #include "mksound.h"
-#include "valloc.h"
 #include "mkbio.h"
 #include "mkhstd.h"
 #include "mkinit.h"

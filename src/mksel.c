@@ -27,7 +27,6 @@
 #include "mksound.h"
 #include "mkcanned.h"
 #include "wessapi.h"
-#include "valloc.h"
 #include "mksel.h"
 
 /******************************************************************************

@@ -19,7 +19,6 @@
 #include "mkani.h"
 #include "mkinit.h"
 #include "mksound.h"
-#include "valloc.h"
 
 /* local prototypes */
 void temple_calla(void);

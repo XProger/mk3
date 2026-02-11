@@ -22,7 +22,6 @@
 #include "mkmain.h"
 #include "mksound.h"
 #include "mkvs.h"
-#include "valloc.h"
 #include "mkfade.h"
 #include "mkfile.h"
 #include "psxsnd.h"

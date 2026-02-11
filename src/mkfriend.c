@@ -24,7 +24,6 @@
 #include "mksound.h"
 #include "mkcanned.h"
 #include "mkfile.h"
-#include "valloc.h"
 
 #include "moves.h"
 #include "mkreact.h"

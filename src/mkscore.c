@@ -21,7 +21,6 @@
 #include "mkscore.h"
 #include "mkdiag.h"
 
-#include "valloc.h"
 #include "mkobj.h"
 
 CPTPAGE control_panel_info[]=

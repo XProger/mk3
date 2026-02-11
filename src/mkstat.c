@@ -28,7 +28,6 @@
 #include "mksound.h"
 #include "mkfile.h"
 #include "mkfatal.h"
-#include "valloc.h"
 #include "mkdrone.h"
 
 #include "mkzap.h"

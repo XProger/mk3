@@ -27,7 +27,6 @@
 #include "mkreact.h"
 #include "mkscore.h"
 #include "mkbug.h"
-#include "valloc.h"
 #include "mktext.h"
 #include "psxsnd.h"
 #include "wessapi.h"

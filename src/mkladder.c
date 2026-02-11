@@ -24,7 +24,6 @@
 #include "mkladder.h"
 #include "mkvs.h"
 #include "mksel.h"
-#include "valloc.h"
 #include "mkfade.h"
 
 #include "mkfile.h"

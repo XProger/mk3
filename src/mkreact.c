@@ -26,7 +26,6 @@
 #include "mkblood.h"
 #include "mksound.h"
 #include "mkfatal.h"
-#include "valloc.h"
 #include "psxsnd.h"
 
 #include "mkr1.h"
