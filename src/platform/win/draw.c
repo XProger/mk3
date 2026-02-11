@@ -89,8 +89,8 @@ void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
         default: px = ix;           py = iy;            break; /* 0   */    \
     }                                                                       \
     if (flags & PRIM_FLAG_FLIPH) px = (rot & 1) ? h - 1 - px : w - 1 - px;  \
-    px = (px << 8) / sx;                                                    \
-    py = (py << 8) / sy;                                                    \
+    px = px * sx >> 8;                                                      \
+    py = py * sy >> 8;                                                      \
     px += x;                                                                \
     py += y;                                                                \
     if (px >= 0 && px < BUFFER_WIDTH && py >= 0 && py < BUFFER_HEIGHT) {    \

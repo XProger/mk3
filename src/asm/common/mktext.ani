@@ -33,19 +33,13 @@ STRLNRMO_SCR        equ 5
 STRRNRMO_SCR        equ 6
 
 ; FLASH STUFF
-END_STUFF           equ 00000h
-RGB_BLACK           equ 08000h
-RGB_RED             equ 0001fh
-RGB_BLUE            equ 07c00h
-RGB_WHITE           equ 07fffh
-RGB_GREY            equ 00636h
-RGB_YELLOW          equ 003ffh
-RGB_GREEN           equ 00380h
-RGB_DARK_BLUE       equ 05000h
-RGB_FL_GREEN_A      equ (00Fh shl 5)
-RGB_FL_GREEN_B      equ (01Fh shl 5)
-RGB_FL_BLUE_A       equ (00Fh shl 10)
-RGB_FL_BLUE_B       equ (01Fh shl 10)
+RGB_RED             equ 07C00H
+RGB_BLUE            equ 0001FH
+RGB_WHITE           equ 07FFFH
+RGB_DARK_GREEN      equ 001E0H
+RGB_GREEN           equ 003E0H
+RGB_DARK_RED        equ 03C00H
+RGB_RED             equ 07C00H
 
 ;*************************************************
 ;buyin text, mkbuyin.c
@@ -213,16 +207,16 @@ _pf_dave_smalll:
     PUBLIC _fl_cursor1
 _fl_cursor1:
     SD pal_flash1 - $
-    SW RGB_FL_GREEN_A
-    SW RGB_FL_GREEN_B
+    SW RGB_DARK_GREEN
+    SW RGB_GREEN
     SW 4
 
     ALIGN 4
     PUBLIC _fl_cursor2
 _fl_cursor2:
     SD pal_flash2 - $
-    SW RGB_FL_BLUE_A
-    SW RGB_FL_BLUE_B
+    SW RGB_DARK_RED
+    SW RGB_RED
     SW 4
 
     ALIGN 4

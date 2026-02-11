@@ -533,7 +533,7 @@ void setup_distant_ladder(void)
 	pds_centered(txt_ladder,SCX(0xc8),SCY(0x8)+16);
 	ladder_order=1;
 
-	ladder_scale.yx=0x04000400;
+	ladder_scale.yx=0x00400040;
 	ladder_y.pos=SCY(0x140000)+(0x180000);
 
 	ladder_x.pos=(SCRRGT/2)<<16;
@@ -878,15 +878,15 @@ void zoom_in(void)
 	tsound(0x19);
 
 	/* ZOOM IN ! */
-	ta9.u.xpos=0x0400;
-	ta9.u.ypos=0x0400;
+	ta9.u.xpos=0x0040;
+	ta9.u.ypos=0x0040;
 	/* zoom3 */
 	do
 	{
 		process_sleep(1);
 		ladder_scale.yx=ta9.yx;
-		ta9.u.xpos-=0x0010;
-		ta9.u.ypos-=0x0010;
+		ta9.u.xpos+=0x0004;
+		ta9.u.ypos+=0x0004;
 	}
 	while(ta9.yx!=0x01000100);
 
@@ -965,26 +965,20 @@ void pan_down(void)
 ******************************************************************************/
 OBJECT *solid_backdrop_box(void)
 {
-	OBJECT *obj;
+    OBJECT *obj;
+    OIMGTBL *img;
 
-	obj=get_object();
+    img = SCURSOR;
 
-	obj->oflags|=M_BOX_POLY;
+    obj = get_single_obj((uint32)img, pal_red, 1);
 
-	/* set color */
-	obj->header.t_xoffset=0x7f;			// set red
-	obj->header.t_yoffset=0;
-	obj->header.t_width=0;
+    obj->image = ABS_ADDR(img);
+    obj->header.t_width = img->xsize;
+    obj->header.t_height = img->ysize;
+    obj->oxpos.u.intpos = ((OBJECT*)current_proc->pa9)->oxpos.u.intpos - 2;
+    obj->oypos.u.intpos = ((OBJECT*)current_proc->pa9)->oypos.u.intpos - 2;
 
-	obj->osize.u.xpos=42;		// set size of box
-	obj->osize.u.ypos=54;
-
-	obj->oxpos.u.intpos=((OBJECT *)current_proc->pa9)->oxpos.u.intpos-2;
-	obj->oypos.u.intpos=((OBJECT *)current_proc->pa9)->oypos.u.intpos-2;		// set coord
-
-	current_proc->pa8=obj;
-
-	return(obj);
+    return current_proc->pa8 = obj;
 }
 
 /******************************************************************************
@@ -1197,14 +1191,10 @@ void ladder_irq(void)
 	ladder_x.pos+=ladder_x_vel.pos;			// x vel if anx
 
 
-	ta10=SCX(192)<<8;
-	ta11=SCY(96)<<8;
+    ta10 = SCX(192) * ladder_scale.u.ypos >> 8;
+    ta11 = SCY(96) * ladder_scale.u.xpos >> 8;
 
-	ta11=ta11/ladder_scale.u.xpos;
-	ta10=ta10/ladder_scale.u.ypos;
-
-	ta3=SCX(0x19e)<<8;
-	ta3=ta3/ladder_scale.u.xpos;
+    ta3=SCX(0x19e) * ladder_scale.u.xpos >> 8;
 
 	current_proc->a3=ta3;
 	current_proc->a11=ta11;
@@ -1260,8 +1250,8 @@ void process_a_ladder(MHE_ORD *pa0,short pa2)
 		oa0=(OBJECT *)obj->oslink;					// ptr to assoc mug
 		oa0->oscale.yx=ladder_scale.yx;
 
-		oa0->oxpos.u.intpos=obj->oxpos.u.intpos+(sint16)((SCX(108)<<8)/ladder_scale.u.xpos)+1;
-		oa0->oypos.u.intpos=obj->oypos.u.intpos+(sint16)((18<<8)/ladder_scale.u.ypos);
+		oa0->oxpos.u.intpos=obj->oxpos.u.intpos+(sint16)(SCX(108)*ladder_scale.u.xpos >> 8)+1;
+		oa0->oypos.u.intpos=obj->oypos.u.intpos+(sint16)(18 * ladder_scale.u.ypos >> 8);
 
 		current_proc->a7 = (ADDRESS)obj;				// prev object
 		obj=obj->olink;

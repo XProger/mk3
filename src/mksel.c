@@ -634,6 +634,7 @@ void curs3(uint16 mug_index)
 	FNTTPAGE *fptr;
 	uint16 jpad;
     uint16 *pal;
+    OIMGTBL *img;
 
 	/* curs2 */
 	*((uint16 *)current_proc->pdata.p_mychar)=mug_shot_table[mug_index].m_char;
@@ -644,9 +645,11 @@ void curs3(uint16 mug_index)
     pal = (current_proc->pdata.p_store4 == OID_CURSOR1) ? pal_flash1 : pal_flash2;
 
 	/* curs4 */
-    obj = get_single_obj((uint32)&SCURSOR, pal, 1);
-
-	alloc_cache(&SCURSOR,&psel_anims,obj);
+    img = SCURSOR;
+    obj = get_single_obj((uint32)img, pal, 1);
+    obj->image = ABS_ADDR(img);
+    obj->header.t_width = img->xsize;
+    obj->header.t_height = img->ysize;
 
 	obj->oid=current_proc->pdata.p_store4;			// set oid of cur
 	((OBJECT *)current_proc->pa9)->oslink=(PROCESS*)obj;		// link cursor

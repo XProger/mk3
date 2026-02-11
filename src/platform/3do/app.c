@@ -361,13 +361,13 @@ void DrawPrim(PRIM *p)
     {
         if (rot & 1)
         {
-            w = (w << 8) / p->sy;
-            h = (h << 8) / p->sx;
+            w = w * p->sy >> 8;
+            h = h * p->sx >> 8;
         }
         else
         {
-            w = (w << 8) / p->sx;
-            h = (h << 8) / p->sy;
+            w = w * p->sx >> 8;
+            h = h * p->sy >> 8;
         }
     }
 
@@ -411,8 +411,8 @@ void DrawPrim(PRIM *p)
     {
         if (p->sx != 0x100 || p->sy != 0x100)
         {
-            sprite->ccb_HDY = (sprite->ccb_HDY / p->sy) << 8;
-            sprite->ccb_VDX = (sprite->ccb_VDX / p->sx) << 8;
+            sprite->ccb_HDY = (sprite->ccb_HDY >> 8) * p->sy;
+            sprite->ccb_VDX = (sprite->ccb_VDX >> 8) * p->sx;
         }
 
         if (p->flags & PRIM_FLAG_FLIPH)
@@ -436,8 +436,8 @@ void DrawPrim(PRIM *p)
     {
         if (p->sx != 0x100 || p->sy != 0x100)
         {
-            sprite->ccb_HDX = (sprite->ccb_HDX / p->sx) << 8;
-            sprite->ccb_VDY = (sprite->ccb_VDY / p->sy) << 8;
+            sprite->ccb_HDX = (sprite->ccb_HDX >> 8) * p->sx;
+            sprite->ccb_VDY = (sprite->ccb_VDY >> 8) * p->sy;
         }
 
         if (p->flags & PRIM_FLAG_FLIPH)

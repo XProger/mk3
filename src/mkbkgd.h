@@ -517,9 +517,10 @@ extern void *dlists_end2[];
 #define pal_flash1              (uint16*)&common_heap[0x00001748]
 #define pal_flash2              (uint16*)&common_heap[0x0000174c]
 #define pal_flash3              (uint16*)&common_heap[0x00001750]
-#define bpal_black_P            (uint16*)&common_heap[0x00001754]
-#define bpal_white_P            (uint16*)&common_heap[0x00001794]
-#define BUZZER                  (uint16*)&common_heap[0x000017d4]
+#define pal_red                 (uint16*)&common_heap[0x00001754]
+#define bpal_black_P            (uint16*)&common_heap[0x00001758]
+#define bpal_white_P            (uint16*)&common_heap[0x00001798]
+#define BUZZER                  (uint16*)&common_heap[0x000017d8]
 #define SHADOW_P                bpal_black_P
 
 // mktitle
@@ -637,7 +638,7 @@ extern void *dlists_end2[];
 #define BOX_01                  bkgd_heap[0x00000200]
 #define MKCOIN_01               bkgd_heap[0x00000270]
 #define HD_CHARS                bkgd_heap[0x000002e0]
-#define SCURSOR                 bkgd_heap[0x00000410]
+#define SCURSOR                 (OIMGTBL*)&bkgd_heap[0x00000410]
 #define MKBRICK1                bkgd_heap[0x0000041c]
 #define MKBRICK2                bkgd_heap[0x0000042c]
 #define UPEVILA                 bkgd_heap[0x0000043c]
