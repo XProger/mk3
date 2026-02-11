@@ -1,0 +1,51 @@
+    ALIGN 4
+    PUBLIC _character_sel_anitabs
+_character_sel_anitabs:
+    SD _kano_panitab1   - _character_sel_anitabs
+    SD _sonya_panitab1  - _character_sel_anitabs
+    SD _jax_panitab1    - _character_sel_anitabs
+    SD _ind_panitab1    - _character_sel_anitabs
+    SD _sz_panitab1     - _character_sel_anitabs
+    SD _swat_panitab1   - _character_sel_anitabs
+    SD _lia_panitab1    - _character_sel_anitabs
+    SD _robo1_panitab1  - _character_sel_anitabs
+    SD _robo2_panitab1  - _character_sel_anitabs
+    SD _lao_panitab1    - _character_sel_anitabs
+    SD _tusk_panitab1   - _character_sel_anitabs
+    SD _sg_panitab1     - _character_sel_anitabs
+    SD _st_panitab1     - _character_sel_anitabs
+    SD _lk_panitab1     - _character_sel_anitabs
+    SD _robo1_panitab1  - _character_sel_anitabs
+
+    PUBLIC _character_sel_pals
+_character_sel_pals:
+    SD _KANORED_P       - _character_sel_pals
+    SD _SBGREEN_P       - _character_sel_pals
+    SD _JAXPRP_P        - _character_sel_pals
+    SD _INBLU_P         - _character_sel_pals
+    SD _SZBLU_P         - _character_sel_pals
+    SD _OLTBLU_P        - _character_sel_pals
+    SD _LPRP_P          - _character_sel_pals
+    SD _R1PAL1_P        - _character_sel_pals
+    SD _R2PAL1_P        - _character_sel_pals
+    SD _KUNG_P          - _character_sel_pals
+    SD _TSKTAN_P        - _character_sel_pals
+    SD _FGRED_P         - _character_sel_pals
+    SD _TSYEL_P         - _character_sel_pals
+    SD _LKRED_P         - _character_sel_pals
+    SD _R3PAL1_P        - _character_sel_pals
+
+    include MKSONYAP.ANI
+    include MKKANOP.ANI
+    include MKJAXP.ANI
+    include MKLIAP.ANI
+    include MKLKP.ANI
+    include MKSTP.ANI
+    include MKINDP.ANI
+    include MKSGP.ANI
+    include MKROBO1P.ANI
+    include MKROBO2P.ANI
+    include MKLAOP.ANI
+    include MKSZP.ANI
+    include MKSWATP.ANI
+    include MKTUSKP.ANI

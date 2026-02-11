@@ -1,0 +1,105 @@
+_sz_panitab1:
+	SD a__sz_stance - $
+	SD a__sz_dummy - $
+	SD a__sz_dummy - $
+	SD a__sz_dummy - $
+	SD a__sz_dummy - $
+	SD a__sz_dummy - $
+	SD a__sz_dummy - $
+	SD a__sz_dummy - $
+	SD a__sz_dummy - $
+	SD a__sz_dummy - $
+	SD a__sz_dummy - $
+	SD a__sz_dummy - $
+	SD a__sz_dummy - $
+	SD a__sz_victory - $
+a__sz_dummy:
+a__sz_stance:
+	SD SZSTANCE1 - $
+	SD SZSTANCE2 - $
+	SD SZSTANCE3 - $
+	SD SZSTANCE4 - $
+	SD SZSTANCE5 - $
+	SD SZSTANCE6 - $
+	SD SZSTANCE7 - $
+	SD SZSTANCE8 - $
+	SD SZSTANCE9 - $
+	SD SZSTANCE10 - $
+	SD ani_jump
+	SD a__sz_stance - $
+a__sz_victory:
+	SD SZVICTORY1 - $
+	SD SZVICTORY2 - $
+	SD SZVICTORY3 - $
+	SD SZVICTORY4 - $
+	SD 0
+SZSTANCE1:
+	SD SZSTANCE1_SUB - $, 0
+SZSTANCE1_SUB:
+	SD img_subzero_stance1 - $
+	SW 45, 109, 14, -6
+SZSTANCE2:
+	SD SZSTANCE2_SUB - $, 0
+SZSTANCE2_SUB:
+	SD img_subzero_stance2 - $
+	SW 46, 109, 15, -6
+SZSTANCE3:
+	SD SZSTANCE3_SUB - $, 0
+SZSTANCE3_SUB:
+	SD img_subzero_stance3 - $
+	SW 46, 109, 15, -6
+SZSTANCE4:
+	SD SZSTANCE4_SUB - $, 0
+SZSTANCE4_SUB:
+	SD img_subzero_stance4 - $
+	SW 46, 110, 14, -5
+SZSTANCE5:
+	SD SZSTANCE5_SUB - $, 0
+SZSTANCE5_SUB:
+	SD img_subzero_stance5 - $
+	SW 50, 109, 14, -6
+SZSTANCE6:
+	SD SZSTANCE6_SUB - $, 0
+SZSTANCE6_SUB:
+	SD img_subzero_stance6 - $
+	SW 52, 109, 14, -6
+SZSTANCE7:
+	SD SZSTANCE7_SUB - $, 0
+SZSTANCE7_SUB:
+	SD img_subzero_stance7 - $
+	SW 51, 110, 14, -5
+SZSTANCE8:
+	SD SZSTANCE8_SUB - $, 0
+SZSTANCE8_SUB:
+	SD img_subzero_stance8 - $
+	SW 48, 110, 14, -5
+SZSTANCE9:
+	SD SZSTANCE9_SUB - $, 0
+SZSTANCE9_SUB:
+	SD img_subzero_stance9 - $
+	SW 44, 110, 14, -5
+SZSTANCE10:
+	SD SZSTANCE10_SUB - $, 0
+SZSTANCE10_SUB:
+	SD img_subzero_stance10 - $
+	SW 45, 109, 14, -6
+SZVICTORY1:
+	SD SZVICTORY1_SUB - $, 0
+SZVICTORY1_SUB:
+	SD img_subzero_victory1 - $
+	SW 52, 113, 26, -2
+SZVICTORY2:
+	SD SZVICTORY2_SUB - $, 0
+SZVICTORY2_SUB:
+	SD img_subzero_victory2 - $
+	SW 52, 116, 31, 1
+SZVICTORY3:
+	SD SZVICTORY3_SUB - $, 0
+SZVICTORY3_SUB:
+	SD img_subzero_victory3 - $
+	SW 47, 137, 28, 21
+SZVICTORY4:
+	SD SZVICTORY4_SUB - $, 0
+SZVICTORY4_SUB:
+	SD img_subzero_victory4 - $
+	SW 42, 145, 23, 29

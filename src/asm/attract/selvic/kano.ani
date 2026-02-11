@@ -1,0 +1,135 @@
+_kano_panitab1:
+	SD a_stance - $
+	SD a_dummy - $
+	SD a_dummy - $
+	SD a_dummy - $
+	SD a_dummy - $
+	SD a_dummy - $
+	SD a_dummy - $
+	SD a_dummy - $
+	SD a_dummy - $
+	SD a_dummy - $
+	SD a_dummy - $
+	SD a_dummy - $
+	SD a_dummy - $
+	SD a_victory - $
+a_dummy:
+a_stance:
+	SD KNSTANCE1 - $
+	SD KNSTANCE2 - $
+	SD KNSTANCE3 - $
+	SD KNSTANCE4 - $
+	SD KNSTANCE5 - $
+	SD KNSTANCE6 - $
+	SD KNSTANCE7 - $
+	SD KNSTANCE8 - $
+	SD KNSTANCE9 - $
+	SD ani_jump
+	SD a_stance - $
+a_victory:
+	SD KNVICTORY1 - $
+	SD KNVICTORY2 - $
+	SD KNVICTORY3 - $
+	SD KNVICTORY4 - $
+	SD KNVICTORY5 - $
+	SD KNVICTORY6 - $
+	SD KNVICTORY7 - $
+	SD KNVICTORY8 - $
+	SD KNVICTORY9 - $
+	SD KNVICTORY10 - $
+	SD 0
+KNSTANCE1:
+	SD KNSTANCE1_SUB - $, 0
+KNSTANCE1_SUB:
+	SD img_kano_stance1 - $
+	SW 57, 109, 25, -8
+KNSTANCE2:
+	SD KNSTANCE2_SUB - $, 0
+KNSTANCE2_SUB:
+	SD img_kano_stance2 - $
+	SW 56, 111, 24, -7
+KNSTANCE3:
+	SD KNSTANCE3_SUB - $, 0
+KNSTANCE3_SUB:
+	SD img_kano_stance3 - $
+	SW 54, 111, 22, -7
+KNSTANCE4:
+	SD KNSTANCE4_SUB - $, 0
+KNSTANCE4_SUB:
+	SD img_kano_stance4 - $
+	SW 54, 111, 22, -7
+KNSTANCE5:
+	SD KNSTANCE5_SUB - $, 0
+KNSTANCE5_SUB:
+	SD img_kano_stance5 - $
+	SW 54, 110, 22, -8
+KNSTANCE6:
+	SD KNSTANCE6_SUB - $, 0
+KNSTANCE6_SUB:
+	SD img_kano_stance6 - $
+	SW 54, 110, 22, -8
+KNSTANCE7:
+	SD KNSTANCE7_SUB - $, 0
+KNSTANCE7_SUB:
+	SD img_kano_stance7 - $
+	SW 55, 110, 23, -8
+KNSTANCE8:
+	SD KNSTANCE8_SUB - $, 0
+KNSTANCE8_SUB:
+	SD img_kano_stance8 - $
+	SW 57, 110, 25, -8
+KNSTANCE9:
+	SD KNSTANCE9_SUB - $, 0
+KNSTANCE9_SUB:
+	SD img_kano_stance9 - $
+	SW 58, 108, 26, -9
+KNVICTORY1:
+	SD KNVICTORY1_SUB - $, 0
+KNVICTORY1_SUB:
+	SD img_kano_victory1 - $
+	SW 58, 108, 25, -10
+KNVICTORY2:
+	SD KNVICTORY2_SUB - $, 0
+KNVICTORY2_SUB:
+	SD img_kano_victory2 - $
+	SW 46, 111, 15, -8
+KNVICTORY3:
+	SD KNVICTORY3_SUB - $, 0
+KNVICTORY3_SUB:
+	SD img_kano_victory3 - $
+	SW 46, 119, 15, 0
+KNVICTORY4:
+	SD KNVICTORY4_SUB - $, 0
+KNVICTORY4_SUB:
+	SD img_kano_victory4 - $
+	SW 46, 136, 15, 17
+KNVICTORY5:
+	SD KNVICTORY5_SUB - $, 0
+KNVICTORY5_SUB:
+	SD img_kano_victory5 - $
+	SW 80, 120, 32, 1
+KNVICTORY6:
+	SD KNVICTORY6_SUB - $, 0
+KNVICTORY6_SUB:
+	SD img_kano_victory6 - $
+	SW 96, 114, 42, -4
+KNVICTORY7:
+	SD KNVICTORY7_SUB - $, 0
+KNVICTORY7_SUB:
+	SD img_kano_victory7 - $
+	SW 94, 113, 41, -5
+KNVICTORY8:
+	SD KNVICTORY8_SUB - $, 0
+KNVICTORY8_SUB:
+	SD img_kano_victory8 - $
+	SW 66, 120, 27, 1
+KNVICTORY9:
+	SD KNVICTORY9_SUB - $, 0
+KNVICTORY9_SUB:
+	SD img_kano_victory9 - $
+	SW 54, 128, 22, 8
+KNVICTORY10:
+	SD KNVICTORY10_SUB - $, 0
+KNVICTORY10_SUB:
+	SD img_kano_victory10 - $
+	SW 58, 118, 22, 0

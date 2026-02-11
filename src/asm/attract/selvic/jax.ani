@@ -1,0 +1,124 @@
+_jax_panitab1:
+	SD a__jax_stance - $
+	SD a__jax_dummy - $
+	SD a__jax_dummy - $
+	SD a__jax_dummy - $
+	SD a__jax_dummy - $
+	SD a__jax_dummy - $
+	SD a__jax_dummy - $
+	SD a__jax_dummy - $
+	SD a__jax_dummy - $
+	SD a__jax_dummy - $
+	SD a__jax_dummy - $
+	SD a__jax_dummy - $
+	SD a__jax_dummy - $
+	SD a__jax_victory - $
+a__jax_dummy:
+a__jax_stance:
+	SD JXSTANCE1 - $
+	SD JXSTANCE2 - $
+	SD JXSTANCE3 - $
+	SD JXSTANCE4 - $
+	SD JXSTANCE5 - $
+	SD JXSTANCE6 - $
+	SD JXSTANCE7 - $
+	SD JXSTANCE8 - $
+	SD ani_jump
+	SD a__jax_stance - $
+a__jax_victory:
+	SD JXVICTORY6 - $
+	SD JXVICTORY7 - $
+	SD JXVICTORY8 - $
+	SD JXVICTORY9 - $
+	SD JXVICTORY10 - $
+	SD 0
+JXSTANCE1:
+	SD JXSTANCE1_SUB - $, 0
+JXSTANCE1_SUB:
+	SD img_jax_stance1 - $
+	SW 60, 114, 28, -16
+JXSTANCE2:
+	SD JXSTANCE2_SUB - $, 0
+JXSTANCE2_SUB:
+	SD img_jax_stance2 - $
+	SW 58, 114, 26, -16
+JXSTANCE3:
+	SD JXSTANCE3_SUB - $, 0
+JXSTANCE3_SUB:
+	SD img_jax_stance3 - $
+	SW 58, 114, 26, -16
+JXSTANCE4:
+	SD JXSTANCE4_SUB - $, 0
+JXSTANCE4_SUB:
+	SD img_jax_stance4 - $
+	SW 58, 114, 26, -16
+JXSTANCE5:
+	SD JXSTANCE5_SUB - $, 0
+JXSTANCE5_SUB:
+	SD img_jax_stance5 - $
+	SW 62, 114, 30, -16
+JXSTANCE6:
+	SD JXSTANCE6_SUB - $, 0
+JXSTANCE6_SUB:
+	SD img_jax_stance6 - $
+	SW 62, 114, 30, -16
+JXSTANCE7:
+	SD JXSTANCE7_SUB - $, 0
+JXSTANCE7_SUB:
+	SD img_jax_stance7 - $
+	SW 63, 113, 31, -17
+JXSTANCE8:
+	SD JXSTANCE8_SUB - $, 0
+JXSTANCE8_SUB:
+	SD img_jax_stance8 - $
+	SW 62, 114, 30, -16
+JXVICTORY1:
+	SD JXVICTORY1_SUB - $, 0
+JXVICTORY1_SUB:
+	SD img_jax_victory1 - $
+	SW 77, 123, 33, -7
+JXVICTORY2:
+	SD JXVICTORY2_SUB - $, 0
+JXVICTORY2_SUB:
+	SD img_jax_victory2 - $
+	SW 82, 122, 34, -8
+JXVICTORY3:
+	SD JXVICTORY3_SUB - $, 0
+JXVICTORY3_SUB:
+	SD img_jax_victory3 - $
+	SW 73, 121, 31, -9
+JXVICTORY4:
+	SD JXVICTORY4_SUB - $, 0
+JXVICTORY4_SUB:
+	SD img_jax_victory4 - $
+	SW 49, 120, 21, -10
+JXVICTORY5:
+	SD JXVICTORY5_SUB - $, 0
+JXVICTORY5_SUB:
+	SD img_jax_victory5 - $
+	SW 45, 121, 17, -9
+JXVICTORY6:
+	SD JXVICTORY6_SUB - $, 0
+JXVICTORY6_SUB:
+	SD img_jax_victory6 - $
+	SW 79, 122, 34, -8
+JXVICTORY7:
+	SD JXVICTORY7_SUB - $, 0
+JXVICTORY7_SUB:
+	SD img_jax_victory7 - $
+	SW 97, 122, 46, -8
+JXVICTORY8:
+	SD JXVICTORY8_SUB - $, 0
+JXVICTORY8_SUB:
+	SD img_jax_victory8 - $
+	SW 68, 134, 30, 4
+JXVICTORY9:
+	SD JXVICTORY9_SUB - $, 0
+JXVICTORY9_SUB:
+	SD img_jax_victory9 - $
+	SW 54, 135, 23, 5
+JXVICTORY10:
+	SD JXVICTORY10_SUB - $, 0
+JXVICTORY10_SUB:
+	SD img_jax_victory10 - $
+	SW 58, 127, 26, -3

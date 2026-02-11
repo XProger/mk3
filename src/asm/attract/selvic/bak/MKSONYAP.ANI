@@ -1,0 +1,118 @@
+_sonya_panitab1:
+	SD a__sonya_stance-_sonya_panitab1
+	SD a__sonya_dummy-_sonya_panitab1
+	SD a__sonya_dummy-_sonya_panitab1
+	SD a__sonya_dummy-_sonya_panitab1
+	SD a__sonya_dummy-_sonya_panitab1
+	SD a__sonya_dummy-_sonya_panitab1
+	SD a__sonya_dummy-_sonya_panitab1
+	SD a__sonya_dummy-_sonya_panitab1
+	SD a__sonya_dummy-_sonya_panitab1
+	SD a__sonya_dummy-_sonya_panitab1
+	SD a__sonya_dummy-_sonya_panitab1
+	SD a__sonya_dummy-_sonya_panitab1
+	SD a__sonya_dummy-_sonya_panitab1
+	SD a__sonya_victory-_sonya_panitab1
+a__sonya_dummy:
+a__sonya_stance:
+	SD SBSTANCE1-_sonya_panitab1
+	SD SBSTANCE2-_sonya_panitab1
+	SD SBSTANCE3-_sonya_panitab1
+	SD SBSTANCE4-_sonya_panitab1
+	SD SBSTANCE5-_sonya_panitab1
+	SD SBSTANCE6-_sonya_panitab1
+	SD SBSTANCE7-_sonya_panitab1
+	SD SBSTANCE8-_sonya_panitab1
+	SD ani_jump
+	SD a__sonya_stance-_sonya_panitab1
+a__sonya_victory:
+	SD SBVICTORY1-_sonya_panitab1
+	SD SBVICTORY2-_sonya_panitab1
+	SD SBVICTORY3-_sonya_panitab1
+	SD 0
+	SD SBVICTORY4-_sonya_panitab1
+	SD SBVICTORY5-_sonya_panitab1
+	SD SBVICTORY6-_sonya_panitab1
+	SD SBVICTORY7-_sonya_panitab1
+	SD SBVICTORY8-_sonya_panitab1
+	SD 0
+SBSTANCE1:
+	SD SBSTANCE1_SUB-_sonya_panitab1, 0
+SBSTANCE1_SUB:
+	SD SBSTANCE1_IMG-_sonya_panitab1
+	SW 51, 108, 18, -10
+SBSTANCE2:
+	SD SBSTANCE2_SUB-_sonya_panitab1, 0
+SBSTANCE2_SUB:
+	SD SBSTANCE2_IMG-_sonya_panitab1
+	SW 47, 107, 18, -11
+SBSTANCE3:
+	SD SBSTANCE3_SUB-_sonya_panitab1, 0
+SBSTANCE3_SUB:
+	SD SBSTANCE3_IMG-_sonya_panitab1
+	SW 46, 106, 18, -12
+SBSTANCE4:
+	SD SBSTANCE4_SUB-_sonya_panitab1, 0
+SBSTANCE4_SUB:
+	SD SBSTANCE4_IMG-_sonya_panitab1
+	SW 46, 106, 18, -12
+SBSTANCE5:
+	SD SBSTANCE5_SUB-_sonya_panitab1, 0
+SBSTANCE5_SUB:
+	SD SBSTANCE5_IMG-_sonya_panitab1
+	SW 46, 108, 18, -10
+SBSTANCE6:
+	SD SBSTANCE6_SUB-_sonya_panitab1, 0
+SBSTANCE6_SUB:
+	SD SBSTANCE6_IMG-_sonya_panitab1
+	SW 52, 109, 18, -9
+SBSTANCE7:
+	SD SBSTANCE7_SUB-_sonya_panitab1, 0
+SBSTANCE7_SUB:
+	SD SBSTANCE7_IMG-_sonya_panitab1
+	SW 55, 109, 18, -9
+SBSTANCE8:
+	SD SBSTANCE8_SUB-_sonya_panitab1, 0
+SBSTANCE8_SUB:
+	SD SBSTANCE8_IMG-_sonya_panitab1
+	SW 55, 109, 18, -9
+SBVICTORY1:
+	SD SBVICTORY1_SUB-_sonya_panitab1, 0
+SBVICTORY1_SUB:
+	SD SBVICTORY1_IMG-_sonya_panitab1
+	SW 58, 110, 32, -8
+SBVICTORY2:
+	SD SBVICTORY2_SUB-_sonya_panitab1, 0
+SBVICTORY2_SUB:
+	SD SBVICTORY2_IMG-_sonya_panitab1
+	SW 48, 113, 34, -5
+SBVICTORY3:
+	SD SBVICTORY3_SUB-_sonya_panitab1, 0
+SBVICTORY3_SUB:
+	SD SBVICTORY3_IMG-_sonya_panitab1
+	SW 41, 111, 35, -5
+SBVICTORY4:
+	SD SBVICTORY4_SUB-_sonya_panitab1, 0
+SBVICTORY4_SUB:
+	SD SBVICTORY4_IMG-_sonya_panitab1
+	SW 65, 112, 54, -4
+SBVICTORY5:
+	SD SBVICTORY5_SUB-_sonya_panitab1, 0
+SBVICTORY5_SUB:
+	SD SBVICTORY5_IMG-_sonya_panitab1
+	SW 51, 112, 45, -6
+SBVICTORY6:
+	SD SBVICTORY6_SUB-_sonya_panitab1, 0
+SBVICTORY6_SUB:
+	SD SBVICTORY6_IMG-_sonya_panitab1
+	SW 42, 112, 26, -6
+SBVICTORY7:
+	SD SBVICTORY7_SUB-_sonya_panitab1, 0
+SBVICTORY7_SUB:
+	SD SBVICTORY7_IMG-_sonya_panitab1
+	SW 45, 111, 19, -8
+SBVICTORY8:
+	SD SBVICTORY8_SUB-_sonya_panitab1, 0
+SBVICTORY8_SUB:
+	SD SBVICTORY8_IMG-_sonya_panitab1
+	SW 43, 111, 18, -8

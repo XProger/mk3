@@ -1,0 +1,172 @@
+_lk_panitab1:
+	SD a__lk_stance - $
+	SD a__lk_dummy - $
+	SD a__lk_dummy - $
+	SD a__lk_dummy - $
+	SD a__lk_dummy - $
+	SD a__lk_dummy - $
+	SD a__lk_dummy - $
+	SD a__lk_dummy - $
+	SD a__lk_dummy - $
+	SD a__lk_dummy - $
+	SD a__lk_dummy - $
+	SD a__lk_dummy - $
+	SD a__lk_dummy - $
+	SD a__lk_victory - $
+a__lk_dummy:
+a__lk_stance:
+	SD LUSTANCE1 - $
+	SD LUSTANCE2 - $
+	SD LUSTANCE3 - $
+	SD LUSTANCE4 - $
+	SD LUSTANCE5 - $
+	SD LUSTANCE6 - $
+	SD LUSTANCE7 - $
+	SD LUSTANCE8 - $
+	SD LUSTANCE9 - $
+	SD LUSTANCE8 - $
+	SD LUSTANCE7 - $
+	SD LUSTANCE6 - $
+	SD LUSTANCE5 - $
+	SD LUSTANCE4 - $
+	SD LUSTANCE3 - $
+	SD LUSTANCE2 - $
+	SD ani_jump
+	SD a__lk_stance - $
+a__lk_victory:
+	SD LUVICTORY1 - $
+	SD LUVICTORY2 - $
+	SD LUVICTORY3 - $
+	SD LUVICTORY4 - $
+	SD LUVICTORY5 - $
+	SD LUVICTORY6 - $
+	SD LUVICTORY7 - $
+	SD LUVICTORY8 - $
+	SD LUVICTORY9 - $
+	SD LUVICTORY10 - $
+	SD LUVICTORY11 - $
+	SD LUVICTORY12 - $
+	SD LUVICTORY13 - $
+	SD LUVICTORY14 - $
+	SD LUVICTORY15 - $
+	SD 0
+LUSTANCE1:
+	SD LUSTANCE1_SUB - $, 0
+LUSTANCE1_SUB:
+	SD img_kang_stance1 - $
+	SW 47, 106, 16, -7
+LUSTANCE2:
+	SD LUSTANCE2_SUB - $, 0
+LUSTANCE2_SUB:
+	SD img_kang_stance2 - $
+	SW 47, 107, 16, -6
+LUSTANCE3:
+	SD LUSTANCE3_SUB - $, 0
+LUSTANCE3_SUB:
+	SD img_kang_stance3 - $
+	SW 48, 108, 16, -5
+LUSTANCE4:
+	SD LUSTANCE4_SUB - $, 0
+LUSTANCE4_SUB:
+	SD img_kang_stance4 - $
+	SW 49, 109, 16, -4
+LUSTANCE5:
+	SD LUSTANCE5_SUB - $, 0
+LUSTANCE5_SUB:
+	SD img_kang_stance5 - $
+	SW 50, 109, 16, -4
+LUSTANCE6:
+	SD LUSTANCE6_SUB - $, 0
+LUSTANCE6_SUB:
+	SD img_kang_stance6 - $
+	SW 52, 109, 18, -4
+LUSTANCE7:
+	SD LUSTANCE7_SUB - $, 0
+LUSTANCE7_SUB:
+	SD img_kang_stance7 - $
+	SW 54, 108, 21, -5
+LUSTANCE8:
+	SD LUSTANCE8_SUB - $, 0
+LUSTANCE8_SUB:
+	SD img_kang_stance8 - $
+	SW 56, 106, 22, -7
+LUSTANCE9:
+	SD LUSTANCE9_SUB - $, 0
+LUSTANCE9_SUB:
+	SD img_kang_stance9 - $
+	SW 55, 105, 23, -8
+LUVICTORY1:
+	SD LUVICTORY1_SUB - $, 0
+LUVICTORY1_SUB:
+	SD img_kang_victory1 - $
+	SW 52, 115, 15, 2
+LUVICTORY2:
+	SD LUVICTORY2_SUB - $, 0
+LUVICTORY2_SUB:
+	SD img_kang_victory2 - $
+	SW 32, 117, 12, 5
+LUVICTORY3:
+	SD LUVICTORY3_SUB - $, 0
+LUVICTORY3_SUB:
+	SD img_kang_victory3 - $
+	SW 75, 117, 32, 5
+LUVICTORY4:
+	SD LUVICTORY4_SUB - $, 0
+LUVICTORY4_SUB:
+	SD img_kang_victory4 - $
+	SW 106, 117, 49, 5
+LUVICTORY5:
+	SD LUVICTORY5_SUB - $, 0
+LUVICTORY5_SUB:
+	SD img_kang_victory5 - $
+	SW 82, 133, 38, 20
+LUVICTORY6:
+	SD LUVICTORY6_SUB - $, 0
+LUVICTORY6_SUB:
+	SD img_kang_victory6 - $
+	SW 37, 145, 15, 33
+LUVICTORY7:
+	SD LUVICTORY7_SUB - $, 0
+LUVICTORY7_SUB:
+	SD img_kang_victory7 - $
+	SW 27, 142, 10, 30
+LUVICTORY8:
+	SD LUVICTORY8_SUB - $, 0
+LUVICTORY8_SUB:
+	SD img_kang_victory8 - $
+	SW 33, 130, 13, 18
+LUVICTORY9:
+	SD LUVICTORY9_SUB - $, 0
+LUVICTORY9_SUB:
+	SD img_kang_victory9 - $
+	SW 38, 116, 15, 4
+LUVICTORY10:
+	SD LUVICTORY10_SUB - $, 0
+LUVICTORY10_SUB:
+	SD img_kang_victory10 - $
+	SW 37, 117, 15, 5
+LUVICTORY11:
+	SD LUVICTORY11_SUB - $, 0
+LUVICTORY11_SUB:
+	SD img_kang_victory11 - $
+	SW 37, 117, 15, 5
+LUVICTORY12:
+	SD LUVICTORY12_SUB - $, 0
+LUVICTORY12_SUB:
+	SD img_kang_victory12 - $
+	SW 37, 115, 14, 3
+LUVICTORY13:
+	SD LUVICTORY13_SUB - $, 0
+LUVICTORY13_SUB:
+	SD img_kang_victory13 - $
+	SW 37, 108, 14, -3
+LUVICTORY14:
+	SD LUVICTORY14_SUB - $, 0
+LUVICTORY14_SUB:
+	SD img_kang_victory14 - $
+	SW 38, 104, 14, -8
+LUVICTORY15:
+	SD LUVICTORY15_SUB - $, 0
+LUVICTORY15_SUB:
+	SD img_kang_victory15 - $
+	SW 37, 98, 14, -13

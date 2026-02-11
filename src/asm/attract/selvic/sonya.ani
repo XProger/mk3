@@ -1,0 +1,118 @@
+_sonya_panitab1:
+	SD a__sonya_stance - $
+	SD a__sonya_dummy - $
+	SD a__sonya_dummy - $
+	SD a__sonya_dummy - $
+	SD a__sonya_dummy - $
+	SD a__sonya_dummy - $
+	SD a__sonya_dummy - $
+	SD a__sonya_dummy - $
+	SD a__sonya_dummy - $
+	SD a__sonya_dummy - $
+	SD a__sonya_dummy - $
+	SD a__sonya_dummy - $
+	SD a__sonya_dummy - $
+	SD a__sonya_victory - $
+a__sonya_dummy:
+a__sonya_stance:
+	SD SBSTANCE1 - $
+	SD SBSTANCE2 - $
+	SD SBSTANCE3 - $
+	SD SBSTANCE4 - $
+	SD SBSTANCE5 - $
+	SD SBSTANCE6 - $
+	SD SBSTANCE7 - $
+	SD SBSTANCE8 - $
+	SD ani_jump
+	SD a__sonya_stance - $
+a__sonya_victory:
+	SD SBVICTORY1 - $
+	SD SBVICTORY2 - $
+	SD SBVICTORY3 - $
+	SD 0
+	SD SBVICTORY4 - $
+	SD SBVICTORY5 - $
+	SD SBVICTORY6 - $
+	SD SBVICTORY7 - $
+	SD SBVICTORY8 - $
+	SD 0
+SBSTANCE1:
+	SD SBSTANCE1_SUB - $, 0
+SBSTANCE1_SUB:
+	SD img_sonya_stance1 - $
+	SW 51, 108, 18, -10
+SBSTANCE2:
+	SD SBSTANCE2_SUB - $, 0
+SBSTANCE2_SUB:
+	SD img_sonya_stance2 - $
+	SW 47, 107, 18, -11
+SBSTANCE3:
+	SD SBSTANCE3_SUB - $, 0
+SBSTANCE3_SUB:
+	SD img_sonya_stance3 - $
+	SW 46, 106, 18, -12
+SBSTANCE4:
+	SD SBSTANCE4_SUB - $, 0
+SBSTANCE4_SUB:
+	SD img_sonya_stance4 - $
+	SW 46, 106, 18, -12
+SBSTANCE5:
+	SD SBSTANCE5_SUB - $, 0
+SBSTANCE5_SUB:
+	SD img_sonya_stance5 - $
+	SW 46, 108, 18, -10
+SBSTANCE6:
+	SD SBSTANCE6_SUB - $, 0
+SBSTANCE6_SUB:
+	SD img_sonya_stance6 - $
+	SW 52, 109, 18, -9
+SBSTANCE7:
+	SD SBSTANCE7_SUB - $, 0
+SBSTANCE7_SUB:
+	SD img_sonya_stance7 - $
+	SW 55, 109, 18, -9
+SBSTANCE8:
+	SD SBSTANCE8_SUB - $, 0
+SBSTANCE8_SUB:
+	SD img_sonya_stance8 - $
+	SW 55, 109, 18, -9
+SBVICTORY1:
+	SD SBVICTORY1_SUB - $, 0
+SBVICTORY1_SUB:
+	SD img_sonya_victory1 - $
+	SW 58, 110, 32, -8
+SBVICTORY2:
+	SD SBVICTORY2_SUB - $, 0
+SBVICTORY2_SUB:
+	SD img_sonya_victory2 - $
+	SW 48, 113, 34, -5
+SBVICTORY3:
+	SD SBVICTORY3_SUB - $, 0
+SBVICTORY3_SUB:
+	SD img_sonya_victory3 - $
+	SW 41, 111, 35, -5
+SBVICTORY4:
+	SD SBVICTORY4_SUB - $, 0
+SBVICTORY4_SUB:
+	SD img_sonya_victory4 - $
+	SW 65, 112, 54, -4
+SBVICTORY5:
+	SD SBVICTORY5_SUB - $, 0
+SBVICTORY5_SUB:
+	SD img_sonya_victory5 - $
+	SW 51, 112, 45, -6
+SBVICTORY6:
+	SD SBVICTORY6_SUB - $, 0
+SBVICTORY6_SUB:
+	SD img_sonya_victory6 - $
+	SW 42, 112, 26, -6
+SBVICTORY7:
+	SD SBVICTORY7_SUB - $, 0
+SBVICTORY7_SUB:
+	SD img_sonya_victory7 - $
+	SW 45, 111, 19, -8
+SBVICTORY8:
+	SD SBVICTORY8_SUB - $, 0
+SBVICTORY8_SUB:
+	SD img_sonya_victory8 - $
+	SW 43, 111, 18, -8

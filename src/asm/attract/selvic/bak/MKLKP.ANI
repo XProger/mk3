@@ -1,0 +1,172 @@
+_lk_panitab1:
+	SD a__lk_stance-_lk_panitab1
+	SD a__lk_dummy-_lk_panitab1
+	SD a__lk_dummy-_lk_panitab1
+	SD a__lk_dummy-_lk_panitab1
+	SD a__lk_dummy-_lk_panitab1
+	SD a__lk_dummy-_lk_panitab1
+	SD a__lk_dummy-_lk_panitab1
+	SD a__lk_dummy-_lk_panitab1
+	SD a__lk_dummy-_lk_panitab1
+	SD a__lk_dummy-_lk_panitab1
+	SD a__lk_dummy-_lk_panitab1
+	SD a__lk_dummy-_lk_panitab1
+	SD a__lk_dummy-_lk_panitab1
+	SD a__lk_victory-_lk_panitab1
+a__lk_dummy:
+a__lk_stance:
+	SD LUSTANCE1-_lk_panitab1
+	SD LUSTANCE2-_lk_panitab1
+	SD LUSTANCE3-_lk_panitab1
+	SD LUSTANCE4-_lk_panitab1
+	SD LUSTANCE5-_lk_panitab1
+	SD LUSTANCE6-_lk_panitab1
+	SD LUSTANCE7-_lk_panitab1
+	SD LUSTANCE8-_lk_panitab1
+	SD LUSTANCE9-_lk_panitab1
+	SD LUSTANCE8-_lk_panitab1
+	SD LUSTANCE7-_lk_panitab1
+	SD LUSTANCE6-_lk_panitab1
+	SD LUSTANCE5-_lk_panitab1
+	SD LUSTANCE4-_lk_panitab1
+	SD LUSTANCE3-_lk_panitab1
+	SD LUSTANCE2-_lk_panitab1
+	SD ani_jump
+	SD a__lk_stance-_lk_panitab1
+a__lk_victory:
+	SD LUVICTORY1-_lk_panitab1
+	SD LUVICTORY2-_lk_panitab1
+	SD LUVICTORY3-_lk_panitab1
+	SD LUVICTORY4-_lk_panitab1
+	SD LUVICTORY5-_lk_panitab1
+	SD LUVICTORY6-_lk_panitab1
+	SD LUVICTORY7-_lk_panitab1
+	SD LUVICTORY8-_lk_panitab1
+	SD LUVICTORY9-_lk_panitab1
+	SD LUVICTORY10-_lk_panitab1
+	SD LUVICTORY11-_lk_panitab1
+	SD LUVICTORY12-_lk_panitab1
+	SD LUVICTORY13-_lk_panitab1
+	SD LUVICTORY14-_lk_panitab1
+	SD LUVICTORY15-_lk_panitab1
+	SD 0
+LUSTANCE1:
+	SD LUSTANCE1_SUB-_lk_panitab1, 0
+LUSTANCE1_SUB:
+	SD LUSTANCE1_IMG-_lk_panitab1
+	SW 47, 106, 16, -7
+LUSTANCE2:
+	SD LUSTANCE2_SUB-_lk_panitab1, 0
+LUSTANCE2_SUB:
+	SD LUSTANCE2_IMG-_lk_panitab1
+	SW 47, 107, 16, -6
+LUSTANCE3:
+	SD LUSTANCE3_SUB-_lk_panitab1, 0
+LUSTANCE3_SUB:
+	SD LUSTANCE3_IMG-_lk_panitab1
+	SW 48, 108, 16, -5
+LUSTANCE4:
+	SD LUSTANCE4_SUB-_lk_panitab1, 0
+LUSTANCE4_SUB:
+	SD LUSTANCE4_IMG-_lk_panitab1
+	SW 49, 109, 16, -4
+LUSTANCE5:
+	SD LUSTANCE5_SUB-_lk_panitab1, 0
+LUSTANCE5_SUB:
+	SD LUSTANCE5_IMG-_lk_panitab1
+	SW 50, 109, 16, -4
+LUSTANCE6:
+	SD LUSTANCE6_SUB-_lk_panitab1, 0
+LUSTANCE6_SUB:
+	SD LUSTANCE6_IMG-_lk_panitab1
+	SW 52, 109, 18, -4
+LUSTANCE7:
+	SD LUSTANCE7_SUB-_lk_panitab1, 0
+LUSTANCE7_SUB:
+	SD LUSTANCE7_IMG-_lk_panitab1
+	SW 54, 108, 21, -5
+LUSTANCE8:
+	SD LUSTANCE8_SUB-_lk_panitab1, 0
+LUSTANCE8_SUB:
+	SD LUSTANCE8_IMG-_lk_panitab1
+	SW 56, 106, 22, -7
+LUSTANCE9:
+	SD LUSTANCE9_SUB-_lk_panitab1, 0
+LUSTANCE9_SUB:
+	SD LUSTANCE9_IMG-_lk_panitab1
+	SW 55, 105, 23, -8
+LUVICTORY1:
+	SD LUVICTORY1_SUB-_lk_panitab1, 0
+LUVICTORY1_SUB:
+	SD LUVICTORY1_IMG-_lk_panitab1
+	SW 52, 115, 15, 2
+LUVICTORY2:
+	SD LUVICTORY2_SUB-_lk_panitab1, 0
+LUVICTORY2_SUB:
+	SD LUVICTORY2_IMG-_lk_panitab1
+	SW 32, 117, 12, 5
+LUVICTORY3:
+	SD LUVICTORY3_SUB-_lk_panitab1, 0
+LUVICTORY3_SUB:
+	SD LUVICTORY3_IMG-_lk_panitab1
+	SW 75, 117, 32, 5
+LUVICTORY4:
+	SD LUVICTORY4_SUB-_lk_panitab1, 0
+LUVICTORY4_SUB:
+	SD LUVICTORY4_IMG-_lk_panitab1
+	SW 106, 117, 49, 5
+LUVICTORY5:
+	SD LUVICTORY5_SUB-_lk_panitab1, 0
+LUVICTORY5_SUB:
+	SD LUVICTORY5_IMG-_lk_panitab1
+	SW 82, 133, 38, 20
+LUVICTORY6:
+	SD LUVICTORY6_SUB-_lk_panitab1, 0
+LUVICTORY6_SUB:
+	SD LUVICTORY6_IMG-_lk_panitab1
+	SW 37, 145, 15, 33
+LUVICTORY7:
+	SD LUVICTORY7_SUB-_lk_panitab1, 0
+LUVICTORY7_SUB:
+	SD LUVICTORY7_IMG-_lk_panitab1
+	SW 27, 142, 10, 30
+LUVICTORY8:
+	SD LUVICTORY8_SUB-_lk_panitab1, 0
+LUVICTORY8_SUB:
+	SD LUVICTORY8_IMG-_lk_panitab1
+	SW 33, 130, 13, 18
+LUVICTORY9:
+	SD LUVICTORY9_SUB-_lk_panitab1, 0
+LUVICTORY9_SUB:
+	SD LUVICTORY9_IMG-_lk_panitab1
+	SW 38, 116, 15, 4
+LUVICTORY10:
+	SD LUVICTORY10_SUB-_lk_panitab1, 0
+LUVICTORY10_SUB:
+	SD LUVICTORY10_IMG-_lk_panitab1
+	SW 37, 117, 15, 5
+LUVICTORY11:
+	SD LUVICTORY11_SUB-_lk_panitab1, 0
+LUVICTORY11_SUB:
+	SD LUVICTORY11_IMG-_lk_panitab1
+	SW 37, 117, 15, 5
+LUVICTORY12:
+	SD LUVICTORY12_SUB-_lk_panitab1, 0
+LUVICTORY12_SUB:
+	SD LUVICTORY12_IMG-_lk_panitab1
+	SW 37, 115, 14, 3
+LUVICTORY13:
+	SD LUVICTORY13_SUB-_lk_panitab1, 0
+LUVICTORY13_SUB:
+	SD LUVICTORY13_IMG-_lk_panitab1
+	SW 37, 108, 14, -3
+LUVICTORY14:
+	SD LUVICTORY14_SUB-_lk_panitab1, 0
+LUVICTORY14_SUB:
+	SD LUVICTORY14_IMG-_lk_panitab1
+	SW 38, 104, 14, -8
+LUVICTORY15:
+	SD LUVICTORY15_SUB-_lk_panitab1, 0
+LUVICTORY15_SUB:
+	SD LUVICTORY15_IMG-_lk_panitab1
+	SW 37, 98, 14, -13

@@ -1,0 +1,195 @@
+_st_panitab1:
+	SD a__st_stance - $
+	SD a__st_dummy - $
+	SD a__st_dummy - $
+	SD a__st_dummy - $
+	SD a__st_dummy - $
+	SD a__st_dummy - $
+	SD a__st_dummy - $
+	SD a__st_dummy - $
+	SD a__st_dummy - $
+	SD a__st_dummy - $
+	SD a__st_dummy - $
+	SD a__st_dummy - $
+	SD a__st_dummy - $
+	SD a__st_victory - $
+a__st_dummy:
+a__st_stance:
+	SD TSSTANCE1 - $
+	SD TSSTANCE2 - $
+	SD TSSTANCE3 - $
+	SD TSSTANCE4 - $
+	SD TSSTANCE5 - $
+	SD TSSTANCE6 - $
+	SD TSSTANCE7 - $
+	SD TSSTANCE8 - $
+	SD TSSTANCE9 - $
+	SD ani_jump
+	SD a__st_stance - $
+a__st_victory:
+	SD TSVICTORY1 - $
+	SD TSVICTORY2 - $
+	SD TSVICTORY3 - $
+	SD TSVICTORY4 - $
+	SD ani_sladd
+	SD GLOW01 - $
+	SD ani_slani_sleep
+	SD GLOW01 - $
+	SD ani_slani_sleep
+	SD GLOW02 - $
+	SD ani_slani_sleep
+	SD GLOW03 - $
+j__st_vic:
+	SD ani_slani_sleep
+	SD LOOP01 - $
+	SD ani_slani_sleep
+	SD LOOP02 - $
+	SD ani_slani_sleep
+	SD LOOP03 - $
+	SD ani_slani_sleep
+	SD LOOP04 - $
+	SD ani_slani_sleep
+	SD LOOP05 - $
+	SD ani_slani_sleep
+	SD LOOP06 - $
+	SD ani_slani_sleep
+	SD LOOP07 - $
+	SD ani_slani_sleep
+	SD LOOP08 - $
+	SD ani_slani_sleep
+	SD LOOP09 - $
+	SD ani_slani_sleep
+	SD LOOP10 - $
+	SD ani_jump
+	SD j__st_vic - $
+TSSTANCE1:
+	SD TSSTANCE1_SUB - $, 0
+TSSTANCE1_SUB:
+	SD img_shang_stance1 - $
+	SW 54, 103, 18, -7
+TSSTANCE2:
+	SD TSSTANCE2_SUB - $, 0
+TSSTANCE2_SUB:
+	SD img_shang_stance2 - $
+	SW 51, 104, 17, -6
+TSSTANCE3:
+	SD TSSTANCE3_SUB - $, 0
+TSSTANCE3_SUB:
+	SD img_shang_stance3 - $
+	SW 50, 105, 15, -5
+TSSTANCE4:
+	SD TSSTANCE4_SUB - $, 0
+TSSTANCE4_SUB:
+	SD img_shang_stance4 - $
+	SW 50, 105, 15, -5
+TSSTANCE5:
+	SD TSSTANCE5_SUB - $, 0
+TSSTANCE5_SUB:
+	SD img_shang_stance5 - $
+	SW 50, 104, 15, -6
+TSSTANCE6:
+	SD TSSTANCE6_SUB - $, 0
+TSSTANCE6_SUB:
+	SD img_shang_stance6 - $
+	SW 51, 104, 15, -6
+TSSTANCE7:
+	SD TSSTANCE7_SUB - $, 0
+TSSTANCE7_SUB:
+	SD img_shang_stance7 - $
+	SW 53, 104, 15, -6
+TSSTANCE8:
+	SD TSSTANCE8_SUB - $, 0
+TSSTANCE8_SUB:
+	SD img_shang_stance8 - $
+	SW 54, 104, 16, -6
+TSSTANCE9:
+	SD TSSTANCE9_SUB - $, 0
+TSSTANCE9_SUB:
+	SD img_shang_stance9 - $
+	SW 56, 104, 18, -6
+TSVICTORY1:
+	SD TSVICTORY1_SUB - $, 0
+TSVICTORY1_SUB:
+	SD img_shang_victory1 - $
+	SW 58, 104, 19, -6
+TSVICTORY2:
+	SD TSVICTORY2_SUB - $, 0
+TSVICTORY2_SUB:
+	SD img_shang_victory2 - $
+	SW 62, 106, 26, -4
+TSVICTORY3:
+	SD TSVICTORY3_SUB - $, 0
+TSVICTORY3_SUB:
+	SD img_shang_victory3 - $
+	SW 50, 123, 18, 12
+TSVICTORY4:
+	SD TSVICTORY4_SUB - $, 0
+TSVICTORY4_SUB:
+	SD img_shang_victory4 - $
+	SW 50, 125, 17, 14
+GLOW01:
+	SD GLOW01_SUB - $, 0
+GLOW01_SUB:
+	SD img_glow1 - $
+	SW 10, 10, 11, 15
+	SD pal_glow - $
+GLOW02:
+	SD GLOW02_SUB - $, 0
+GLOW02_SUB:
+	SD img_glow2 - $
+	SW 17, 18, 14, 20
+GLOW03:
+	SD GLOW03_SUB - $, 0
+GLOW03_SUB:
+	SD img_glow3 - $
+	SW 26, 22, 19, 22
+LOOP01:
+	SD LOOP01_SUB - $, 0
+LOOP01_SUB:
+	SD img_glow01 - $
+	SW 29, 26, 21, 24
+LOOP02:
+	SD LOOP02_SUB - $, 0
+LOOP02_SUB:
+	SD img_glow02 - $
+	SW 29, 26, 21, 24
+LOOP03:
+	SD LOOP03_SUB - $, 0
+LOOP03_SUB:
+	SD img_glow03 - $
+	SW 29, 26, 21, 24
+LOOP04:
+	SD LOOP04_SUB - $, 0
+LOOP04_SUB:
+	SD img_glow04 - $
+	SW 29, 26, 21, 24
+LOOP05:
+	SD LOOP05_SUB - $, 0
+LOOP05_SUB:
+	SD img_glow05 - $
+	SW 29, 26, 21, 24
+LOOP06:
+	SD LOOP06_SUB - $, 0
+LOOP06_SUB:
+	SD img_glow06 - $
+	SW 29, 26, 21, 24
+LOOP07:
+	SD LOOP07_SUB - $, 0
+LOOP07_SUB:
+	SD img_glow07 - $
+	SW 29, 26, 21, 24
+LOOP08:
+	SD LOOP08_SUB - $, 0
+LOOP08_SUB:
+	SD img_glow08 - $
+	SW 29, 26, 21, 24
+LOOP09:
+	SD LOOP09_SUB - $, 0
+LOOP09_SUB:
+	SD img_glow09 - $
+	SW 29, 26, 21, 24
+LOOP10:
+	SD LOOP10_SUB - $, 0
+LOOP10_SUB:
+	SD img_glow10 - $
+	SW 29, 26, 21, 24

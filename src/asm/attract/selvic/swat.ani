@@ -1,0 +1,222 @@
+_swat_panitab1:
+	SD a__swat_stance - $
+	SD a__swat_dummy - $
+	SD a__swat_dummy - $
+	SD a__swat_dummy - $
+	SD a__swat_dummy - $
+	SD a__swat_dummy - $
+	SD a__swat_dummy - $
+	SD a__swat_dummy - $
+	SD a__swat_dummy - $
+	SD a__swat_dummy - $
+	SD a__swat_dummy - $
+	SD a__swat_dummy - $
+	SD a__swat_dummy - $
+	SD a__swat_victory - $
+a__swat_dummy:
+a__swat_stance:
+	SD OBSTANCE1 - $
+	SD OBSTANCE2 - $
+	SD OBSTANCE3 - $
+	SD OBSTANCE4 - $
+	SD OBSTANCE5 - $
+	SD OBSTANCE6 - $
+	SD OBSTANCE7 - $
+	SD ani_jump
+	SD a__swat_stance - $
+a__swat_victory:
+	SD OBVICTORY1 - $
+	SD OBVICTORY2 - $
+	SD OBVICTORY3 - $
+	SD OBVICTORY4 - $
+	SD OBVICTORY5 - $
+	SD ani_nosleep
+	SD OBVICTORY6 - $
+	SD ani_sladd
+	SD BLASTVIC1 - $
+	SD 0
+	SD ani_slani_sleep
+	SD BLASTVIC1 - $
+	SD ani_ochar_sound
+	SD 5
+	SD ani_slani_sleep
+	SD BLASTVIC2 - $
+	SD ani_ochar_sound
+	SD 5
+	SD ani_slani_sleep
+	SD BLASTVIC3 - $
+	SD ani_ochar_sound
+	SD 5
+	SD ani_slani_sleep
+	SD BLASTVIC4 - $
+	SD ani_ochar_sound
+	SD 5
+	SD 0
+	SD OBVICTORY7 - $
+	SD OBVICTORY8 - $
+	SD OBVICTORY91 - $
+	SD OBVICTORY92 - $
+	SD OBVICTORY93 - $
+	SD OBVICTORY94 - $
+	SD OBVICTORY95 - $
+	SD OBVICTORY96 - $
+	SD OBVICTORY10 - $
+	SD OBVICTORY11 - $
+	SD OBVICTORY12 - $
+	SD OBVICTORY13 - $
+	SD OBVICTORY14 - $
+	SD 0
+a__swat_victory_bolts:
+	SD 0
+	SD 0
+OBSTANCE1:
+	SD OBSTANCE1_SUB - $, 0
+OBSTANCE1_SUB:
+	SD img_swat_stance1 - $
+	SW 45, 112, 14, -7
+OBSTANCE2:
+	SD OBSTANCE2_SUB - $, 0
+OBSTANCE2_SUB:
+	SD img_swat_stance2 - $
+	SW 45, 112, 14, -7
+OBSTANCE3:
+	SD OBSTANCE3_SUB - $, 0
+OBSTANCE3_SUB:
+	SD img_swat_stance3 - $
+	SW 46, 111, 14, -8
+OBSTANCE4:
+	SD OBSTANCE4_SUB - $, 0
+OBSTANCE4_SUB:
+	SD img_swat_stance4 - $
+	SW 46, 111, 14, -8
+OBSTANCE5:
+	SD OBSTANCE5_SUB - $, 0
+OBSTANCE5_SUB:
+	SD img_swat_stance5 - $
+	SW 45, 112, 14, -7
+OBSTANCE6:
+	SD OBSTANCE6_SUB - $, 0
+OBSTANCE6_SUB:
+	SD img_swat_stance6 - $
+	SW 48, 112, 17, -7
+OBSTANCE7:
+	SD OBSTANCE7_SUB - $, 0
+OBSTANCE7_SUB:
+	SD img_swat_stance7 - $
+	SW 49, 112, 18, -7
+OBVICTORY1:
+	SD OBVICTORY1_SUB - $, 0
+OBVICTORY1_SUB:
+	SD img_swat_victory1 - $
+	SW 38, 115, 13, -4
+OBVICTORY2:
+	SD OBVICTORY2_SUB - $, 0
+OBVICTORY2_SUB:
+	SD img_swat_victory2 - $
+	SW 40, 116, 8, -2
+OBVICTORY3:
+	SD OBVICTORY3_SUB - $, 0
+OBVICTORY3_SUB:
+	SD img_swat_victory3 - $
+	SW 41, 116, 10, -2
+OBVICTORY4:
+	SD OBVICTORY4_SUB - $, 0
+OBVICTORY4_SUB:
+	SD img_swat_victory4 - $
+	SW 45, 132, 15, 12
+OBVICTORY5:
+	SD OBVICTORY5_SUB - $, 0
+OBVICTORY5_SUB:
+	SD img_swat_victory5 - $
+	SW 38, 155, 10, 35
+OBVICTORY6:
+	SD OBVICTORY6_SUB - $, 0
+OBVICTORY6_SUB:
+	SD img_swat_victory6 - $
+	SW 38, 151, 10, 31
+BLASTVIC1:
+	SD BLASTVIC1_SUB - $, 0
+BLASTVIC1_SUB:
+	SD img_blast1 - $
+	SW 26, 48, 21, 60
+	SD pal_blast - $
+BLASTVIC2:
+	SD BLASTVIC2_SUB - $, 0
+BLASTVIC2_SUB:
+	SD img_blast2 - $
+	SW 14, 46, 14, 59
+BLASTVIC3:
+	SD BLASTVIC3_SUB - $, 0
+BLASTVIC3_SUB:
+	SD img_blast3 - $
+	SW 25, 45, 20, 58
+BLASTVIC4:
+	SD BLASTVIC4_SUB - $, 0
+BLASTVIC4_SUB:
+	SD img_blast4 - $
+	SW 15, 42, 14, 54
+OBVICTORY7:
+	SD OBVICTORY7_SUB - $, 0
+OBVICTORY7_SUB:
+	SD img_swat_victory7 - $
+	SW 44, 141, 18, 21
+OBVICTORY8:
+	SD OBVICTORY8_SUB - $, 0
+OBVICTORY8_SUB:
+	SD img_swat_victory8 - $
+	SW 53, 118, 26, -1
+OBVICTORY91:
+	SD OBVICTORY91_SUB - $, 0
+OBVICTORY91_SUB:
+	SD img_swat_victory91 - $
+	SW 58, 118, 32, -1
+OBVICTORY92:
+	SD OBVICTORY92_SUB - $, 0
+OBVICTORY92_SUB:
+	SD img_swat_victory92 - $
+	SW 50, 118, 25, -1
+OBVICTORY93:
+	SD OBVICTORY93_SUB - $, 0
+OBVICTORY93_SUB:
+	SD img_swat_victory93 - $
+	SW 52, 118, 26, -1
+OBVICTORY94:
+	SD OBVICTORY94_SUB - $, 0
+OBVICTORY94_SUB:
+	SD img_swat_victory94 - $
+	SW 49, 118, 23, -1
+OBVICTORY95:
+	SD OBVICTORY95_SUB - $, 0
+OBVICTORY95_SUB:
+	SD img_swat_victory95 - $
+	SW 50, 118, 25, -1
+OBVICTORY96:
+	SD OBVICTORY96_SUB - $, 0
+OBVICTORY96_SUB:
+	SD img_swat_victory96 - $
+	SW 46, 118, 20, -1
+OBVICTORY10:
+	SD OBVICTORY10_SUB - $, 0
+OBVICTORY10_SUB:
+	SD img_swat_victory10 - $
+	SW 43, 114, 16, -5
+OBVICTORY11:
+	SD OBVICTORY11_SUB - $, 0
+OBVICTORY11_SUB:
+	SD img_swat_victory11 - $
+	SW 36, 117, 8, -2
+OBVICTORY12:
+	SD OBVICTORY12_SUB - $, 0
+OBVICTORY12_SUB:
+	SD img_swat_victory12 - $
+	SW 42, 116, 10, -2
+OBVICTORY13:
+	SD OBVICTORY13_SUB - $, 0
+OBVICTORY13_SUB:
+	SD img_swat_victory13 - $
+	SW 38, 116, 14, -2
+OBVICTORY14:
+	SD OBVICTORY14_SUB - $, 0
+OBVICTORY14_SUB:
+	SD img_swat_victory14 - $
+	SW 38, 116, 14, -3

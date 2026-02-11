@@ -1,0 +1,177 @@
+_lao_panitab1:
+	SD a__lao_stance - $
+	SD a__lao_dummy - $
+	SD a__lao_dummy - $
+	SD a__lao_dummy - $
+	SD a__lao_dummy - $
+	SD a__lao_dummy - $
+	SD a__lao_dummy - $
+	SD a__lao_dummy - $
+	SD a__lao_dummy - $
+	SD a__lao_dummy - $
+	SD a__lao_dummy - $
+	SD a__lao_dummy - $
+	SD a__lao_dummy - $
+	SD a__lao_victory - $
+a__lao_dummy:
+a__lao_stance:
+	SD KLSTANCE1 - $
+	SD KLSTANCE2 - $
+	SD KLSTANCE3 - $
+	SD KLSTANCE4 - $
+	SD KLSTANCE5 - $
+	SD KLSTANCE6 - $
+	SD KLSTANCE7 - $
+	SD KLSTANCE8 - $
+	SD KLSTANCE9 - $
+	SD ani_jump
+	SD a__lao_stance - $
+a__lao_victory:
+	SD KLVICTORY1 - $
+	SD KLVICTORY2 - $
+	SD KLVICTORY3 - $
+	SD KLVICTORY4 - $
+	SD KLVICTORY5 - $
+	SD KLVICTORY6 - $
+	SD KLVICTORY7 - $
+	SD KLVICTORY8 - $
+	SD KLVICTORY9 - $
+	SD KLVICTORY10 - $
+	SD KLVICTORY11 - $
+	SD KLVICTORY12 - $
+	SD KLVICTORY13 - $
+	SD KLVICTORY14 - $
+	SD KLVICTORY15 - $
+	SD KLVICTORY17 - $
+	SD KLVICTORY18 - $
+	SD 0
+KLSTANCE1:
+	SD KLSTANCE1_SUB - $, 0
+KLSTANCE1_SUB:
+	SD img_lao_stance1 - $
+	SW 50, 106, 21, -6
+KLSTANCE2:
+	SD KLSTANCE2_SUB - $, 0
+KLSTANCE2_SUB:
+	SD img_lao_stance2 - $
+	SW 50, 108, 21, -4
+KLSTANCE3:
+	SD KLSTANCE3_SUB - $, 0
+KLSTANCE3_SUB:
+	SD img_lao_stance3 - $
+	SW 48, 109, 22, -3
+KLSTANCE4:
+	SD KLSTANCE4_SUB - $, 0
+KLSTANCE4_SUB:
+	SD img_lao_stance4 - $
+	SW 48, 110, 22, -2
+KLSTANCE5:
+	SD KLSTANCE5_SUB - $, 0
+KLSTANCE5_SUB:
+	SD img_lao_stance5 - $
+	SW 47, 109, 21, -3
+KLSTANCE6:
+	SD KLSTANCE6_SUB - $, 0
+KLSTANCE6_SUB:
+	SD img_lao_stance6 - $
+	SW 47, 108, 21, -4
+KLSTANCE7:
+	SD KLSTANCE7_SUB - $, 0
+KLSTANCE7_SUB:
+	SD img_lao_stance7 - $
+	SW 47, 107, 21, -5
+KLSTANCE8:
+	SD KLSTANCE8_SUB - $, 0
+KLSTANCE8_SUB:
+	SD img_lao_stance8 - $
+	SW 47, 106, 21, -6
+KLSTANCE9:
+	SD KLSTANCE9_SUB - $, 0
+KLSTANCE9_SUB:
+	SD img_lao_stance9 - $
+	SW 50, 106, 21, -6
+KLVICTORY1:
+	SD KLVICTORY1_SUB - $, 0
+KLVICTORY1_SUB:
+	SD img_lao_victory1 - $
+	SW 57, 112, 21, 0
+KLVICTORY2:
+	SD KLVICTORY2_SUB - $, 0
+KLVICTORY2_SUB:
+	SD img_lao_victory2 - $
+	SW 39, 111, 22, -7
+KLVICTORY3:
+	SD KLVICTORY3_SUB - $, 0
+KLVICTORY3_SUB:
+	SD img_lao_victory3 - $
+	SW 39, 107, 30, -6
+KLVICTORY4:
+	SD KLVICTORY4_SUB - $, 0
+KLVICTORY4_SUB:
+	SD img_lao_victory4 - $
+	SW 38, 107, 32, -9
+KLVICTORY5:
+	SD KLVICTORY5_SUB - $, 0
+KLVICTORY5_SUB:
+	SD img_lao_victory5 - $
+	SW 42, 107, 33, -16
+KLVICTORY6:
+	SD KLVICTORY6_SUB - $, 0
+KLVICTORY6_SUB:
+	SD img_lao_victory6 - $
+	SW 34, 99, 31, -26
+KLVICTORY7:
+	SD KLVICTORY7_SUB - $, 0
+KLVICTORY7_SUB:
+	SD img_lao_victory7 - $
+	SW 50, 99, 39, -14
+KLVICTORY8:
+	SD KLVICTORY8_SUB - $, 0
+KLVICTORY8_SUB:
+	SD img_lao_victory8 - $
+	SW 45, 107, 34, -6
+KLVICTORY9:
+	SD KLVICTORY9_SUB - $, 0
+KLVICTORY9_SUB:
+	SD img_lao_victory9 - $
+	SW 38, 111, 23, -3
+KLVICTORY10:
+	SD KLVICTORY10_SUB - $, 0
+KLVICTORY10_SUB:
+	SD img_lao_victory10 - $
+	SW 41, 110, 17, -5
+KLVICTORY11:
+	SD KLVICTORY11_SUB - $, 0
+KLVICTORY11_SUB:
+	SD img_lao_victory11 - $
+	SW 49, 109, 17, -5
+KLVICTORY12:
+	SD KLVICTORY12_SUB - $, 0
+KLVICTORY12_SUB:
+	SD img_lao_victory12 - $
+	SW 49, 109, 17, -5
+KLVICTORY13:
+	SD KLVICTORY13_SUB - $, 0
+KLVICTORY13_SUB:
+	SD img_lao_victory13 - $
+	SW 49, 109, 17, -5
+KLVICTORY14:
+	SD KLVICTORY14_SUB - $, 0
+KLVICTORY14_SUB:
+	SD img_lao_victory14 - $
+	SW 49, 109, 17, -5
+KLVICTORY15:
+	SD KLVICTORY15_SUB - $, 0
+KLVICTORY15_SUB:
+	SD img_lao_victory15 - $
+	SW 49, 109, 17, -5
+KLVICTORY17:
+	SD KLVICTORY17_SUB - $, 0
+KLVICTORY17_SUB:
+	SD img_lao_victory17 - $
+	SW 50, 109, 18, -5
+KLVICTORY18:
+	SD KLVICTORY18_SUB - $, 0
+KLVICTORY18_SUB:
+	SD img_lao_victory18 - $
+	SW 50, 108, 18, -6

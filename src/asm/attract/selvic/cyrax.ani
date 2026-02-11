@@ -1,0 +1,111 @@
+_robo2_panitab1:
+	SD a_r2_stance - $
+	SD a_r2_dummy - $
+	SD a_r2_dummy - $
+	SD a_r2_dummy - $
+	SD a_r2_dummy - $
+	SD a_r2_dummy - $
+	SD a_r2_dummy - $
+	SD a_r2_dummy - $
+	SD a_r2_dummy - $
+	SD a_r2_dummy - $
+	SD a_r2_dummy - $
+	SD a_r2_dummy - $
+	SD a_r2_dummy - $
+	SD a_r2_victory - $
+a_r2_dummy:
+a_r2_stance:
+	SD RB2STANCE1 - $
+	SD RB2STANCE2 - $
+	SD RB2STANCE3 - $
+	SD RB2STANCE4 - $
+	SD RB2STANCE5 - $
+	SD RB2STANCE6 - $
+	SD RB2STANCE7 - $
+	SD RB2STANCE8 - $
+	SD RB2STANCE9 - $
+	SD ani_jump
+	SD a_r2_stance - $
+a_r2_victory:
+	SD RB2VICTORY1 - $
+	SD RB2VICTORY2 - $
+	SD RB2VICTORY3 - $
+	SD RB2VICTORY4 - $
+	SD RB2VICTORY5 - $
+	SD RB2VICTORY6 - $
+	SD 0
+RB2STANCE1:
+	SD RB2STANCE1_SUB - $, 0
+RB2STANCE1_SUB:
+	SD img_cyrax_stance1 - $
+	SW 57, 116, 24, -5
+RB2STANCE2:
+	SD RB2STANCE2_SUB - $, 0
+RB2STANCE2_SUB:
+	SD img_cyrax_stance2 - $
+	SW 55, 116, 22, -5
+RB2STANCE3:
+	SD RB2STANCE3_SUB - $, 0
+RB2STANCE3_SUB:
+	SD img_cyrax_stance3 - $
+	SW 54, 116, 21, -5
+RB2STANCE4:
+	SD RB2STANCE4_SUB - $, 0
+RB2STANCE4_SUB:
+	SD img_cyrax_stance4 - $
+	SW 54, 116, 18, -5
+RB2STANCE5:
+	SD RB2STANCE5_SUB - $, 0
+RB2STANCE5_SUB:
+	SD img_cyrax_stance5 - $
+	SW 54, 111, 18, -9
+RB2STANCE6:
+	SD RB2STANCE6_SUB - $, 0
+RB2STANCE6_SUB:
+	SD img_cyrax_stance6 - $
+	SW 57, 111, 18, -10
+RB2STANCE7:
+	SD RB2STANCE7_SUB - $, 0
+RB2STANCE7_SUB:
+	SD img_cyrax_stance7 - $
+	SW 58, 111, 20, -9
+RB2STANCE8:
+	SD RB2STANCE8_SUB - $, 0
+RB2STANCE8_SUB:
+	SD img_cyrax_stance8 - $
+	SW 58, 112, 22, -8
+RB2STANCE9:
+	SD RB2STANCE9_SUB - $, 0
+RB2STANCE9_SUB:
+	SD img_cyrax_stance9 - $
+	SW 58, 113, 23, -8
+RB2VICTORY1:
+	SD RB2VICTORY1_SUB - $, 0
+RB2VICTORY1_SUB:
+	SD img_cyrax_victory1 - $
+	SW 49, 111, 24, -10
+RB2VICTORY2:
+	SD RB2VICTORY2_SUB - $, 0
+RB2VICTORY2_SUB:
+	SD img_cyrax_victory2 - $
+	SW 44, 110, 19, -11
+RB2VICTORY3:
+	SD RB2VICTORY3_SUB - $, 0
+RB2VICTORY3_SUB:
+	SD img_cyrax_victory3 - $
+	SW 45, 111, 19, -10
+RB2VICTORY4:
+	SD RB2VICTORY4_SUB - $, 0
+RB2VICTORY4_SUB:
+	SD img_cyrax_victory4 - $
+	SW 53, 114, 23, -7
+RB2VICTORY5:
+	SD RB2VICTORY5_SUB - $, 0
+RB2VICTORY5_SUB:
+	SD img_cyrax_victory5 - $
+	SW 50, 126, 23, 5
+RB2VICTORY6:
+	SD RB2VICTORY6_SUB - $, 0
+RB2VICTORY6_SUB:
+	SD img_cyrax_victory6 - $
+	SW 47, 134, 21, 13

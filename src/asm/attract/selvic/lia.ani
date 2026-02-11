@@ -1,0 +1,135 @@
+_lia_panitab1:
+	SD a__lia_stance - $
+	SD a__lia_dummy - $
+	SD a__lia_dummy - $
+	SD a__lia_dummy - $
+	SD a__lia_dummy - $
+	SD a__lia_dummy - $
+	SD a__lia_dummy - $
+	SD a__lia_dummy - $
+	SD a__lia_dummy - $
+	SD a__lia_dummy - $
+	SD a__lia_dummy - $
+	SD a__lia_dummy - $
+	SD a__lia_dummy - $
+	SD a__lia_victory - $
+a__lia_dummy:
+a__lia_stance:
+	SD LIASTANCE1 - $
+	SD LIASTANCE2 - $
+	SD LIASTANCE3 - $
+	SD LIASTANCE4 - $
+	SD LIASTANCE5 - $
+	SD LIASTANCE6 - $
+	SD LIASTANCE7 - $
+	SD LIASTANCE8 - $
+	SD LIASTANCE9 - $
+	SD ani_jump
+	SD a__lia_stance - $
+LIASTANCE1:
+	SD LIASTANCE1_SUB - $, 0
+LIASTANCE1_SUB:
+	SD img_lia_stance1 - $
+	SW 44, 108, 13, -8
+LIASTANCE2:
+	SD LIASTANCE2_SUB - $, 0
+LIASTANCE2_SUB:
+	SD img_lia_stance2 - $
+	SW 44, 107, 13, -9
+LIASTANCE3:
+	SD LIASTANCE3_SUB - $, 0
+LIASTANCE3_SUB:
+	SD img_lia_stance3 - $
+	SW 44, 107, 13, -9
+LIASTANCE4:
+	SD LIASTANCE4_SUB - $, 0
+LIASTANCE4_SUB:
+	SD img_lia_stance4 - $
+	SW 44, 107, 13, -9
+LIASTANCE5:
+	SD LIASTANCE5_SUB - $, 0
+LIASTANCE5_SUB:
+	SD img_lia_stance5 - $
+	SW 45, 108, 13, -8
+LIASTANCE6:
+	SD LIASTANCE6_SUB - $, 0
+LIASTANCE6_SUB:
+	SD img_lia_stance6 - $
+	SW 48, 108, 14, -8
+LIASTANCE7:
+	SD LIASTANCE7_SUB - $, 0
+LIASTANCE7_SUB:
+	SD img_lia_stance7 - $
+	SW 54, 108, 18, -8
+LIASTANCE8:
+	SD LIASTANCE8_SUB - $, 0
+LIASTANCE8_SUB:
+	SD img_lia_stance8 - $
+	SW 57, 107, 21, -9
+LIASTANCE9:
+	SD LIASTANCE9_SUB - $, 0
+LIASTANCE9_SUB:
+	SD img_lia_stance9 - $
+	SW 50, 108, 17, -8
+a__lia_victory:
+	SD LIAVICTORY1 - $
+	SD LIAVICTORY2 - $
+	SD LIAVICTORY3 - $
+	SD LIAVICTORY4 - $
+	SD LIAVICTORY5 - $
+	SD LIAVICTORY6 - $
+	SD LIAVICTORY7 - $
+	SD 0
+	SD LIAVICTORY1 - $
+	SD ani_adjustx
+	SD -3
+	SD LIAVICTORY2 - $
+	SD ani_adjustx
+	SD -3
+	SD LIAVICTORY3 - $
+	SD ani_adjustx
+	SD -3
+	SD LIAVICTORY4 - $
+	SD ani_adjustx
+	SD -3
+	SD LIAVICTORY5 - $
+	SD ani_adjustx
+	SD -3
+	SD LIAVICTORY6 - $
+	SD LIAVICTORY7 - $
+	SD 0
+LIAVICTORY1:
+	SD LIAVICTORY1_SUB - $, 0
+LIAVICTORY1_SUB:
+	SD img_lia_victory1 - $
+	SW 54, 110, 12, -8
+LIAVICTORY2:
+	SD LIAVICTORY2_SUB - $, 0
+LIAVICTORY2_SUB:
+	SD img_lia_victory2 - $
+	SW 50, 109, 8, -7
+LIAVICTORY3:
+	SD LIAVICTORY3_SUB - $, 0
+LIAVICTORY3_SUB:
+	SD img_lia_victory3 - $
+	SW 62, 110, 11, -6
+LIAVICTORY4:
+	SD LIAVICTORY4_SUB - $, 0
+LIAVICTORY4_SUB:
+	SD img_lia_victory4 - $
+	SW 67, 114, 13, -2
+LIAVICTORY5:
+	SD LIAVICTORY5_SUB - $, 0
+LIAVICTORY5_SUB:
+	SD img_lia_victory5 - $
+	SW 71, 115, 16, -1
+LIAVICTORY6:
+	SD LIAVICTORY6_SUB - $, 0
+LIAVICTORY6_SUB:
+	SD img_lia_victory6 - $
+	SW 75, 116, 20, 0
+LIAVICTORY7:
+	SD LIAVICTORY7_SUB - $, 0
+LIAVICTORY7_SUB:
+	SD img_lia_victory7 - $
+	SW 78, 116, 20, 0

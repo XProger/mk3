@@ -1,0 +1,111 @@
+_tusk_panitab1:
+	SD a__tusk_stance - $
+	SD a__tusk_dummy - $
+	SD a__tusk_dummy - $
+	SD a__tusk_dummy - $
+	SD a__tusk_dummy - $
+	SD a__tusk_dummy - $
+	SD a__tusk_dummy - $
+	SD a__tusk_dummy - $
+	SD a__tusk_dummy - $
+	SD a__tusk_dummy - $
+	SD a__tusk_dummy - $
+	SD a__tusk_dummy - $
+	SD a__tusk_dummy - $
+	SD a__tusk_victory - $
+a__tusk_dummy:
+a__tusk_stance:
+	SD TRSTANCE1 - $
+	SD TRSTANCE2 - $
+	SD TRSTANCE3 - $
+	SD TRSTANCE5 - $
+	SD TRSTANCE6 - $
+	SD TRSTANCE7 - $
+	SD TRSTANCE9 - $
+	SD ani_jump
+	SD a__tusk_stance - $
+a__tusk_victory:
+	SD TRVICTORY1 - $
+	SD TRVICTORY3 - $
+	SD TRVICTORY4 - $
+	SD TRVICTORY6 - $
+	SD TRVICTORY7 - $
+	SD TRVICTORY9 - $
+	SD TRVICTORY10 - $
+	SD TRVICTORY11 - $
+	SD 0
+TRSTANCE1:
+	SD TRSTANCE1_SUB - $, 0
+TRSTANCE1_SUB:
+	SD img_tusk_stance1 - $
+	SW 47, 115, 16, -6
+TRSTANCE2:
+	SD TRSTANCE2_SUB - $, 0
+TRSTANCE2_SUB:
+	SD img_tusk_stance2 - $
+	SW 45, 114, 14, -7
+TRSTANCE3:
+	SD TRSTANCE3_SUB - $, 0
+TRSTANCE3_SUB:
+	SD img_tusk_stance3 - $
+	SW 45, 112, 14, -9
+TRSTANCE5:
+	SD TRSTANCE5_SUB - $, 0
+TRSTANCE5_SUB:
+	SD img_tusk_stance5 - $
+	SW 50, 114, 19, -7
+TRSTANCE6:
+	SD TRSTANCE6_SUB - $, 0
+TRSTANCE6_SUB:
+	SD img_tusk_stance6 - $
+	SW 54, 113, 23, -8
+TRSTANCE7:
+	SD TRSTANCE7_SUB - $, 0
+TRSTANCE7_SUB:
+	SD img_tusk_stance7 - $
+	SW 56, 112, 25, -9
+TRSTANCE9:
+	SD TRSTANCE9_SUB - $, 0
+TRSTANCE9_SUB:
+	SD img_tusk_stance9 - $
+	SW 54, 113, 22, -8
+TRVICTORY1:
+	SD TRVICTORY1_SUB - $, 0
+TRVICTORY1_SUB:
+	SD img_tusk_victory1 - $
+	SW 63, 114, 33, -8
+TRVICTORY3:
+	SD TRVICTORY3_SUB - $, 0
+TRVICTORY3_SUB:
+	SD img_tusk_victory3 - $
+	SW 158, 115, 82, -7
+TRVICTORY4:
+	SD TRVICTORY4_SUB - $, 0
+TRVICTORY4_SUB:
+	SD img_tusk_victory4 - $
+	SW 142, 134, 60, 12
+TRVICTORY6:
+	SD TRVICTORY6_SUB - $, 0
+TRVICTORY6_SUB:
+	SD img_tusk_victory6 - $
+	SW 66, 155, 25, 33
+TRVICTORY7:
+	SD TRVICTORY7_SUB - $, 0
+TRVICTORY7_SUB:
+	SD img_tusk_victory7 - $
+	SW 62, 136, 24, 14
+TRVICTORY9:
+	SD TRVICTORY9_SUB - $, 0
+TRVICTORY9_SUB:
+	SD img_tusk_victory9 - $
+	SW 53, 113, 21, -9
+TRVICTORY10:
+	SD TRVICTORY10_SUB - $, 0
+TRVICTORY10_SUB:
+	SD img_tusk_victory10 - $
+	SW 55, 113, 21, -9
+TRVICTORY11:
+	SD TRVICTORY11_SUB - $, 0
+TRVICTORY11_SUB:
+	SD img_tusk_victory11 - $
+	SW 66, 114, 26, -8

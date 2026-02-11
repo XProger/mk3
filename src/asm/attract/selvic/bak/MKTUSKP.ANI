@@ -1,0 +1,111 @@
+_tusk_panitab1:
+	SD a__tusk_stance-_tusk_panitab1
+	SD a__tusk_dummy-_tusk_panitab1
+	SD a__tusk_dummy-_tusk_panitab1
+	SD a__tusk_dummy-_tusk_panitab1
+	SD a__tusk_dummy-_tusk_panitab1
+	SD a__tusk_dummy-_tusk_panitab1
+	SD a__tusk_dummy-_tusk_panitab1
+	SD a__tusk_dummy-_tusk_panitab1
+	SD a__tusk_dummy-_tusk_panitab1
+	SD a__tusk_dummy-_tusk_panitab1
+	SD a__tusk_dummy-_tusk_panitab1
+	SD a__tusk_dummy-_tusk_panitab1
+	SD a__tusk_dummy-_tusk_panitab1
+	SD a__tusk_victory-_tusk_panitab1
+a__tusk_dummy:
+a__tusk_stance:
+	SD TRSTANCE1-_tusk_panitab1
+	SD TRSTANCE2-_tusk_panitab1
+	SD TRSTANCE3-_tusk_panitab1
+	SD TRSTANCE5-_tusk_panitab1
+	SD TRSTANCE6-_tusk_panitab1
+	SD TRSTANCE7-_tusk_panitab1
+	SD TRSTANCE9-_tusk_panitab1
+	SD ani_jump
+	SD a__tusk_stance-_tusk_panitab1
+a__tusk_victory:
+	SD TRVICTORY1-_tusk_panitab1
+	SD TRVICTORY3-_tusk_panitab1
+	SD TRVICTORY4-_tusk_panitab1
+	SD TRVICTORY6-_tusk_panitab1
+	SD TRVICTORY7-_tusk_panitab1
+	SD TRVICTORY9-_tusk_panitab1
+	SD TRVICTORY10-_tusk_panitab1
+	SD TRVICTORY11-_tusk_panitab1
+	SD 0
+TRSTANCE1:
+	SD TRSTANCE1_SUB-_tusk_panitab1, 0
+TRSTANCE1_SUB:
+	SD TRSTANCE1_IMG-_tusk_panitab1
+	SW 47, 115, 16, -6
+TRSTANCE2:
+	SD TRSTANCE2_SUB-_tusk_panitab1, 0
+TRSTANCE2_SUB:
+	SD TRSTANCE2_IMG-_tusk_panitab1
+	SW 45, 114, 14, -7
+TRSTANCE3:
+	SD TRSTANCE3_SUB-_tusk_panitab1, 0
+TRSTANCE3_SUB:
+	SD TRSTANCE3_IMG-_tusk_panitab1
+	SW 45, 112, 14, -9
+TRSTANCE5:
+	SD TRSTANCE5_SUB-_tusk_panitab1, 0
+TRSTANCE5_SUB:
+	SD TRSTANCE5_IMG-_tusk_panitab1
+	SW 50, 114, 19, -7
+TRSTANCE6:
+	SD TRSTANCE6_SUB-_tusk_panitab1, 0
+TRSTANCE6_SUB:
+	SD TRSTANCE6_IMG-_tusk_panitab1
+	SW 54, 113, 23, -8
+TRSTANCE7:
+	SD TRSTANCE7_SUB-_tusk_panitab1, 0
+TRSTANCE7_SUB:
+	SD TRSTANCE7_IMG-_tusk_panitab1
+	SW 56, 112, 25, -9
+TRSTANCE9:
+	SD TRSTANCE9_SUB-_tusk_panitab1, 0
+TRSTANCE9_SUB:
+	SD TRSTANCE9_IMG-_tusk_panitab1
+	SW 54, 113, 22, -8
+TRVICTORY1:
+	SD TRVICTORY1_SUB-_tusk_panitab1, 0
+TRVICTORY1_SUB:
+	SD TRVICTORY1_IMG-_tusk_panitab1
+	SW 63, 114, 33, -8
+TRVICTORY3:
+	SD TRVICTORY3_SUB-_tusk_panitab1, 0
+TRVICTORY3_SUB:
+	SD TRVICTORY3_IMG-_tusk_panitab1
+	SW 158, 115, 82, -7
+TRVICTORY4:
+	SD TRVICTORY4_SUB-_tusk_panitab1, 0
+TRVICTORY4_SUB:
+	SD TRVICTORY4_IMG-_tusk_panitab1
+	SW 142, 134, 60, 12
+TRVICTORY6:
+	SD TRVICTORY6_SUB-_tusk_panitab1, 0
+TRVICTORY6_SUB:
+	SD TRVICTORY6_IMG-_tusk_panitab1
+	SW 66, 155, 25, 33
+TRVICTORY7:
+	SD TRVICTORY7_SUB-_tusk_panitab1, 0
+TRVICTORY7_SUB:
+	SD TRVICTORY7_IMG-_tusk_panitab1
+	SW 62, 136, 24, 14
+TRVICTORY9:
+	SD TRVICTORY9_SUB-_tusk_panitab1, 0
+TRVICTORY9_SUB:
+	SD TRVICTORY9_IMG-_tusk_panitab1
+	SW 53, 113, 21, -9
+TRVICTORY10:
+	SD TRVICTORY10_SUB-_tusk_panitab1, 0
+TRVICTORY10_SUB:
+	SD TRVICTORY10_IMG-_tusk_panitab1
+	SW 55, 113, 21, -9
+TRVICTORY11:
+	SD TRVICTORY11_SUB-_tusk_panitab1, 0
+TRVICTORY11_SUB:
+	SD TRVICTORY11_IMG-_tusk_panitab1
+	SW 66, 114, 26, -8

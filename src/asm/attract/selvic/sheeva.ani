@@ -1,0 +1,145 @@
+_sg_panitab1:
+	SD a__sg_stance - $
+	SD a__sg_dummy - $
+	SD a__sg_dummy - $
+	SD a__sg_dummy - $
+	SD a__sg_dummy - $
+	SD a__sg_dummy - $
+	SD a__sg_dummy - $
+	SD a__sg_dummy - $
+	SD a__sg_dummy - $
+	SD a__sg_dummy - $
+	SD a__sg_dummy - $
+	SD a__sg_dummy - $
+	SD a__sg_dummy - $
+	SD a__sg_victory - $
+a__sg_dummy:
+a__sg_stance:
+	SD SHSTANCE1 - $
+	SD SHSTANCE2 - $
+	SD SHSTANCE3 - $
+	SD SHSTANCE4 - $
+	SD SHSTANCE5 - $
+	SD SHSTANCE6 - $
+	SD SHSTANCE5 - $
+	SD SHSTANCE4 - $
+	SD SHSTANCE3 - $
+	SD SHSTANCE2 - $
+	SD ani_jump
+	SD a__sg_stance - $
+a__sg_victory:
+	SD SHVICTORY1 - $
+	SD SHVICTORY2 - $
+	SD SHVICTORY3 - $
+	SD SHVICTORY4 - $
+	SD SHVICTORY5 - $
+	SD SHVICTORY6 - $
+	SD SHVICTORY7 - $
+	SD SHVICTORY8 - $
+	SD SHVICTORY9 - $
+	SD SHVICTORY10 - $
+	SD SHVICTORY11 - $
+	SD SHVICTORY12 - $
+	SD SHVICTORY13 - $
+	SD SHVICTORY14 - $
+	SD 0
+SHSTANCE1:
+	SD SHSTANCE1_SUB - $, 0
+SHSTANCE1_SUB:
+	SD img_sheeva_stance1 - $
+	SW 62, 123, 26, -7
+SHSTANCE2:
+	SD SHSTANCE2_SUB - $, 0
+SHSTANCE2_SUB:
+	SD img_sheeva_stance2 - $
+	SW 62, 123, 25, -7
+SHSTANCE3:
+	SD SHSTANCE3_SUB - $, 0
+SHSTANCE3_SUB:
+	SD img_sheeva_stance3 - $
+	SW 62, 122, 24, -8
+SHSTANCE4:
+	SD SHSTANCE4_SUB - $, 0
+SHSTANCE4_SUB:
+	SD img_sheeva_stance4 - $
+	SW 62, 122, 24, -8
+SHSTANCE5:
+	SD SHSTANCE5_SUB - $, 0
+SHSTANCE5_SUB:
+	SD img_sheeva_stance5 - $
+	SW 62, 122, 24, -8
+SHSTANCE6:
+	SD SHSTANCE6_SUB - $, 0
+SHSTANCE6_SUB:
+	SD img_sheeva_stance6 - $
+	SW 62, 122, 24, -8
+SHVICTORY1:
+	SD SHVICTORY1_SUB - $, 0
+SHVICTORY1_SUB:
+	SD img_sheeva_victory1 - $
+	SW 60, 126, 23, -4
+SHVICTORY2:
+	SD SHVICTORY2_SUB - $, 0
+SHVICTORY2_SUB:
+	SD img_sheeva_victory2 - $
+	SW 74, 126, 26, -4
+SHVICTORY3:
+	SD SHVICTORY3_SUB - $, 0
+SHVICTORY3_SUB:
+	SD img_sheeva_victory3 - $
+	SW 89, 130, 34, 0
+SHVICTORY4:
+	SD SHVICTORY4_SUB - $, 0
+SHVICTORY4_SUB:
+	SD img_sheeva_victory4 - $
+	SW 95, 129, 36, -1
+SHVICTORY5:
+	SD SHVICTORY5_SUB - $, 0
+SHVICTORY5_SUB:
+	SD img_sheeva_victory5 - $
+	SW 98, 128, 38, -2
+SHVICTORY6:
+	SD SHVICTORY6_SUB - $, 0
+SHVICTORY6_SUB:
+	SD img_sheeva_victory6 - $
+	SW 90, 133, 35, 2
+SHVICTORY7:
+	SD SHVICTORY7_SUB - $, 0
+SHVICTORY7_SUB:
+	SD img_sheeva_victory7 - $
+	SW 78, 145, 30, 14
+SHVICTORY8:
+	SD SHVICTORY8_SUB - $, 0
+SHVICTORY8_SUB:
+	SD img_sheeva_victory8 - $
+	SW 54, 156, 17, 25
+SHVICTORY9:
+	SD SHVICTORY9_SUB - $, 0
+SHVICTORY9_SUB:
+	SD img_sheeva_victory9 - $
+	SW 82, 147, 31, 16
+SHVICTORY10:
+	SD SHVICTORY10_SUB - $, 0
+SHVICTORY10_SUB:
+	SD img_sheeva_victory10 - $
+	SW 99, 134, 38, 3
+SHVICTORY11:
+	SD SHVICTORY11_SUB - $, 0
+SHVICTORY11_SUB:
+	SD img_sheeva_victory11 - $
+	SW 112, 124, 44, -6
+SHVICTORY12:
+	SD SHVICTORY12_SUB - $, 0
+SHVICTORY12_SUB:
+	SD img_sheeva_victory12 - $
+	SW 113, 118, 43, -12
+SHVICTORY13:
+	SD SHVICTORY13_SUB - $, 0
+SHVICTORY13_SUB:
+	SD img_sheeva_victory13 - $
+	SW 116, 114, 46, -16
+SHVICTORY14:
+	SD SHVICTORY14_SUB - $, 0
+SHVICTORY14_SUB:
+	SD img_sheeva_victory14 - $
+	SW 117, 113, 46, -17

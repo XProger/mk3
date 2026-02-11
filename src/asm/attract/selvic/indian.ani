@@ -1,0 +1,169 @@
+_ind_panitab1:
+	SD a__ind_stance - $
+	SD a__ind_dummy - $
+	SD a__ind_dummy - $
+	SD a__ind_dummy - $
+	SD a__ind_dummy - $
+	SD a__ind_dummy - $
+	SD a__ind_dummy - $
+	SD a__ind_dummy - $
+	SD a__ind_dummy - $
+	SD a__ind_dummy - $
+	SD a__ind_dummy - $
+	SD a__ind_dummy - $
+	SD a__ind_dummy - $
+	SD a__ind_vicctory - $
+a__ind_dummy:
+a__ind_stance:
+	SD INSTANCE1 - $
+	SD INSTANCE2 - $
+	SD INSTANCE3 - $
+	SD INSTANCE4 - $
+	SD INSTANCE5 - $
+	SD INSTANCE6 - $
+	SD INSTANCE7 - $
+	SD INSTANCE8 - $
+	SD INSTANCE9 - $
+	SD ani_jump
+	SD a__ind_stance - $
+a__ind_vicctory:
+	SD INVICTORY1 - $
+	SD INVICTORY2 - $
+	SD INVICTORY3 - $
+	SD INVICTORY4 - $
+	SD INVICTORY5 - $
+	SD INVICTORY6 - $
+	SD INVICTORY7 - $
+	SD 0
+	SD ani_sladd
+	SD FLAME1 - $
+	SD INVICTORY7 - $
+	SD ani_slani
+	SD FLAME2 - $
+	SD INVICTORY7 - $
+j_flame:
+	SD ani_slani
+	SD FLAME3 - $
+	SD INVICTORY7 - $
+	SD ani_slani
+	SD FLAME4 - $
+	SD INVICTORY7 - $
+	SD ani_slani
+	SD FLAME5 - $
+	SD INVICTORY7 - $
+	SD ani_slani
+	SD FLAME6 - $
+	SD INVICTORY7 - $
+	SD ani_jump
+	SD j_flame - $
+INSTANCE1:
+	SD INSTANCE1_SUB - $, 0
+INSTANCE1_SUB:
+	SD img_indian_stance1 - $
+	SW 52, 106, 21, -10
+INSTANCE2:
+	SD INSTANCE2_SUB - $, 0
+INSTANCE2_SUB:
+	SD img_indian_stance2 - $
+	SW 52, 106, 20, -10
+INSTANCE3:
+	SD INSTANCE3_SUB - $, 0
+INSTANCE3_SUB:
+	SD img_indian_stance3 - $
+	SW 53, 106, 21, -10
+INSTANCE4:
+	SD INSTANCE4_SUB - $, 0
+INSTANCE4_SUB:
+	SD img_indian_stance4 - $
+	SW 53, 106, 22, -10
+INSTANCE5:
+	SD INSTANCE5_SUB - $, 0
+INSTANCE5_SUB:
+	SD img_indian_stance5 - $
+	SW 52, 106, 23, -10
+INSTANCE6:
+	SD INSTANCE6_SUB - $, 0
+INSTANCE6_SUB:
+	SD img_indian_stance6 - $
+	SW 53, 107, 25, -9
+INSTANCE7:
+	SD INSTANCE7_SUB - $, 0
+INSTANCE7_SUB:
+	SD img_indian_stance7 - $
+	SW 53, 107, 25, -9
+INSTANCE8:
+	SD INSTANCE8_SUB - $, 0
+INSTANCE8_SUB:
+	SD img_indian_stance8 - $
+	SW 51, 107, 23, -9
+INSTANCE9:
+	SD INSTANCE9_SUB - $, 0
+INSTANCE9_SUB:
+	SD img_indian_stance9 - $
+	SW 51, 107, 22, -9
+INVICTORY1:
+	SD INVICTORY1_SUB - $, 0
+INVICTORY1_SUB:
+	SD img_indian_victory1 - $
+	SW 71, 109, 43, -8
+INVICTORY2:
+	SD INVICTORY2_SUB - $, 0
+INVICTORY2_SUB:
+	SD img_indian_victory2 - $
+	SW 62, 120, 31, 2
+INVICTORY3:
+	SD INVICTORY3_SUB - $, 0
+INVICTORY3_SUB:
+	SD img_indian_victory3 - $
+	SW 53, 121, 20, 3
+INVICTORY4:
+	SD INVICTORY4_SUB - $, 0
+INVICTORY4_SUB:
+	SD img_indian_victory4 - $
+	SW 46, 103, 15, -14
+INVICTORY5:
+	SD INVICTORY5_SUB - $, 0
+INVICTORY5_SUB:
+	SD img_indian_victory5 - $
+	SW 47, 123, 16, 5
+INVICTORY6:
+	SD INVICTORY6_SUB - $, 0
+INVICTORY6_SUB:
+	SD img_indian_victory6 - $
+	SW 51, 132, 19, 14
+INVICTORY7:
+	SD INVICTORY7_SUB - $, 0
+INVICTORY7_SUB:
+	SD img_indian_victory7 - $
+	SW 58, 135, 27, 17
+FLAME1:
+	SD FLAME1_SUB - $, 0
+FLAME1_SUB:
+	SD img_flame1 - $
+	SW 46, 45, 32, 24
+	SD pal_flame - $
+FLAME2:
+	SD FLAME2_SUB - $, 0
+FLAME2_SUB:
+	SD img_flame2 - $
+	SW 45, 21, 32, 26
+FLAME3:
+	SD FLAME3_SUB - $, 0
+FLAME3_SUB:
+	SD img_flame3 - $
+	SW 49, 23, 34, 29
+FLAME4:
+	SD FLAME4_SUB - $, 0
+FLAME4_SUB:
+	SD img_flame4 - $
+	SW 50, 26, 35, 31
+FLAME5:
+	SD FLAME5_SUB - $, 0
+FLAME5_SUB:
+	SD img_flame5 - $
+	SW 53, 28, 36, 34
+FLAME6:
+	SD FLAME6_SUB - $, 0
+FLAME6_SUB:
+	SD img_flame6 - $
+	SW 54, 30, 37, 36
