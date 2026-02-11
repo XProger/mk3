@@ -5,7 +5,7 @@ BEGIN_BKGD
     ALIGN 4
 options_MOD:
     SW 320,   240
-    SW 1, options_BLK - options_MOD, options_HDR - options_MOD, options_CLT - options_MOD
+    SD 1, options_BLK - $, options_HDR - $, options_CLT - $
 
 options_BLK:
     SW 0,  12,  64,     00000h,     0
@@ -36,7 +36,7 @@ _options_module:
     ALIGN 4
 optcoin_MOD:
     SW 416,   444
-    SW 18, optcoin_BLK - optcoin_MOD, optcoin_HDR - optcoin_MOD, optcoin_CLT - optcoin_MOD
+    SD 18, optcoin_BLK - $, optcoin_HDR - $, optcoin_CLT - $
 
 optcoin_BLK:
     SW   8,     8,    64, 00000h,     0

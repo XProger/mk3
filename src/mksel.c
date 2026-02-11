@@ -645,7 +645,7 @@ void curs3(uint16 mug_index)
     pal = (current_proc->pdata.p_store4 == OID_CURSOR1) ? pal_flash1 : pal_flash2;
 
 	/* curs4 */
-    img = SCURSOR;
+    img = (OIMGTBL*)&SCURSOR;
     obj = get_single_obj((uint32)img, pal, 1);
     obj->image = ABS_ADDR(img);
     obj->header.t_width = img->xsize;

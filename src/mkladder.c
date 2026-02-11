@@ -968,7 +968,7 @@ OBJECT *solid_backdrop_box(void)
     OBJECT *obj;
     OIMGTBL *img;
 
-    img = SCURSOR;
+    img = (OIMGTBL*)&SCURSOR;
 
     obj = get_single_obj((uint32)img, pal_red, 1);
 

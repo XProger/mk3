@@ -8,7 +8,7 @@ BEGIN_BKGD
     ALIGN 4
 legal_MOD:
 	SW 0, 0
-	SW 1, legal_BLK - legal_MOD, legal_HDR - legal_MOD, legal_CLT - legal_MOD
+	SD 1, legal_BLK - $, legal_HDR - $, legal_CLT - $
 
 legal_BLK:
 	SW 34,    11,    64, 00000H,     0
@@ -41,7 +41,7 @@ _legal_module:
     ALIGN 4
 title_MOD:
     SW 0, 0
-    SW 1, title_BLK - title_MOD, title_HDR - title_MOD, title_CLT - title_MOD
+    SD 1, title_BLK - $, title_HDR - $, title_CLT - $
 
 title_BLK:
     SW 30,   24,    64, 00000H,     0
@@ -74,7 +74,7 @@ _title_module:
     ALIGN 4
 raidfly_MOD:
     SW 0, 0
-    SW 2, raidfly_BLK - raidfly_MOD, raidfly_HDR - raidfly_MOD, raidfly_CLT - raidfly_MOD
+    SD 2, raidfly_BLK - $, raidfly_HDR - $, raidfly_CLT - $
 
 raidfly_BLK:
     SW   0,  16,    64, 00000H,     0

@@ -1484,8 +1484,8 @@ void display_add(OBJECT **baklst,OMODULE *bakmod,uint32 *bakbit,XYTYPE *tl,XYTYP
 	OBLOCK *blk_ptr;
 	OHEADER *hdr_ptr,*hdr_info;
 
-	blk_ptr=(OBLOCK*)((uint8*)bakmod + bakmod->block_off);
-	hdr_ptr=(OHEADER*)((uint8*)bakmod + bakmod->header_off);
+	blk_ptr=(OBLOCK*)ABS_ADDR(&bakmod->block_off);
+	hdr_ptr=(OHEADER*)ABS_ADDR(&bakmod->header_off);
 
 	xpos =tl->u.xpos-BACKGROUND_WIDEST_BLOCK;
 	blk_cnt=(uint16)bakmod->blockcnt;
@@ -1523,7 +1523,7 @@ void display_add(OBJECT **baklst,OMODULE *bakmod,uint32 *bakbit,XYTYPE *tl,XYTYP
 					((sint16)blk_ptr->yoffset>lr->u.ypos) ||
 					((sint16)(blk_ptr->yoffset+hdr_info->t_height)<tl->u.ypos)))
 
-					if (add_block(baklst,bakbit+blk_index,blk_ptr,hdr_info,start,blk_mask, (uint16**)((uint8*)bakmod + bakmod->clut_off)))
+					if (add_block(baklst,bakbit+blk_index,blk_ptr,hdr_info,start,blk_mask, (uint16**)ABS_ADDR(&bakmod->clut_off)))
 						return;                                                                 /* no objects left */
 			}
 
@@ -1552,7 +1552,7 @@ void display_add(OBJECT **baklst,OMODULE *bakmod,uint32 *bakbit,XYTYPE *tl,XYTYP
 				((sint16)blk_ptr->yoffset>lr->u.ypos) ||
 				((sint16)(blk_ptr->yoffset+hdr_info->t_height)<tl->u.ypos)))
 
-					if (add_block(baklst,bakbit+blk_index,blk_ptr,hdr_info,start,blk_mask, (uint16**)((uint8*)bakmod + bakmod->clut_off)))
+					if (add_block(baklst,bakbit+blk_index,blk_ptr,hdr_info,start,blk_mask, (uint16**)ABS_ADDR(&bakmod->clut_off)))
 						return;                                                                 /* no objects left */
 		}
 

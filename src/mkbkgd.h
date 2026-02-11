@@ -191,10 +191,10 @@ typedef struct p_ram {
 /* background module header definition */
 typedef struct o_module {
 	XYTYPE size;							/* width & height of module */
-	uint16 blockcnt;						/* # of blocks in module */
-	sint16 block_off;						/* ptr to array of blocks */
-	sint16 header_off;						/* ptr to array of headers */
-	sint16 clut_off;						/* ptr to table of cluts */
+	uint32 blockcnt;						/* # of blocks in module */
+	sint32 block_off;						/* ptr to array of blocks */
+	sint32 header_off;						/* ptr to array of headers */
+	sint32 clut_off;						/* ptr to table of cluts */
 } OMODULE;
 
 typedef struct oimgtbl {
@@ -524,9 +524,9 @@ extern void *dlists_end2[];
 #define SHADOW_P                bpal_black_P
 
 // mktitle
-#define legal_module            bkgd_heap[0x00000028]
-#define title_module            bkgd_heap[0x00000070]
-#define raidfly_module          bkgd_heap[0x000000d0]
+#define legal_module            bkgd_heap[0x00000030]
+#define title_module            bkgd_heap[0x00000080]
+#define raidfly_module          bkgd_heap[0x000000e8]
 
 // mkhscore
 #define hscore_module           bkgd_heap[0x00000050]
@@ -619,31 +619,31 @@ extern void *dlists_end2[];
 #define T_TOBIAS                (*(OIMGTBL*)&bkgd_heap[0x000000C0])
 
 // mkoption
-#define options_module          bkgd_heap[0x00000028]
-#define optcoin_module          bkgd_heap[0x00000138]
-#define a_opt_dragon            bkgd_heap[0x00000158]
-#define options_anims           bkgd_heap[0x00000158]
-#define a_logo                  bkgd_heap[0x0000021c]
-#define a_credit                bkgd_heap[0x0000037c]
-#define FRAME01                 bkgd_heap[0x000003f4]
-#define POLE01                  bkgd_heap[0x000004f4]
+#define options_module          bkgd_heap[0x00000030]
+#define optcoin_module          bkgd_heap[0x00000148]
+#define a_opt_dragon            bkgd_heap[0x00000168]
+#define options_anims           bkgd_heap[0x00000168]
+#define a_logo                  bkgd_heap[0x0000022c]
+#define a_credit                bkgd_heap[0x0000038c]
+#define FRAME01                 bkgd_heap[0x00000404]
+#define POLE01                  bkgd_heap[0x00000504]
 
 // mkpsel
-#define psel_module             bkgd_heap[0x00000028]
-#define ladder_module           bkgd_heap[0x0000010c]
-#define ochar_picked_palettes   bkgd_heap[0x00000144]
-#define a_box_flip              bkgd_heap[0x00000188]
-#define psel_anims              bkgd_heap[0x00000188]
-#define a_badge_spin            bkgd_heap[0x000001d4]
-#define BOX_01                  bkgd_heap[0x00000200]
-#define MKCOIN_01               bkgd_heap[0x00000270]
-#define HD_CHARS                bkgd_heap[0x000002e0]
-#define SCURSOR                 (OIMGTBL*)&bkgd_heap[0x00000410]
-#define MKBRICK1                bkgd_heap[0x0000041c]
-#define MKBRICK2                bkgd_heap[0x0000042c]
-#define UPEVILA                 bkgd_heap[0x0000043c]
-#define UPEVILB                 bkgd_heap[0x0000044c]
-#define TXT_WARRIOR             bkgd_heap[0x0000045c]
+#define psel_module             bkgd_heap[0x00000030]
+#define ladder_module           bkgd_heap[0x0000011c]
+#define ochar_picked_palettes   bkgd_heap[0x00000154]
+#define a_box_flip              bkgd_heap[0x00000198]
+#define psel_anims              bkgd_heap[0x00000198]
+#define a_badge_spin            bkgd_heap[0x000001e4]
+#define BOX_01                  bkgd_heap[0x00000210]
+#define MKCOIN_01               bkgd_heap[0x00000280]
+#define HD_CHARS                bkgd_heap[0x000002f0]
+#define SCURSOR                 bkgd_heap[0x00000420]
+#define MKBRICK1                bkgd_heap[0x0000042c]
+#define MKBRICK2                bkgd_heap[0x0000043c]
+#define UPEVILA                 bkgd_heap[0x0000044c]
+#define UPEVILB                 bkgd_heap[0x0000045c]
+#define TXT_WARRIOR             bkgd_heap[0x0000046c]
 
 #define OCHAR_ORDER_MUG(index)      ((ADDRESS)&HD_CHARS + 16 * (index))
 #define OCHAR_PICKED_PALETTE(index) ((sint32*)&ochar_picked_palettes + index)

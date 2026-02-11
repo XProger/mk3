@@ -5,7 +5,7 @@ BEGIN_BKGD
     ALIGN 4
 psel_MOD:
     SW 361,   279
-    SW 1, psel_BLK - psel_MOD, psel_HDR - psel_MOD, psel_CLT - psel_MOD
+    SD 1, psel_BLK - $, psel_HDR - $, psel_CLT - $
 
 psel_BLK:
     SW 24, 24, 64, 00000h, 0
@@ -36,7 +36,7 @@ _psel_module:
     ALIGN 4
 ladder_MOD:
     SW 340,   259
-    SW 7, ladder_BLK - ladder_MOD, ladder_HDR - ladder_MOD, ladder_CLT - ladder_MOD
+    SD 7, ladder_BLK - $, ladder_HDR - $, ladder_CLT - $
 
 ladder_BLK:
     SW   8,     9,    64, 00000h,     0
