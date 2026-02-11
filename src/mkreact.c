@@ -3993,8 +3993,8 @@ void r_freeze(void)
 	if (obj->ochar==FT_TUSK)
 	{
 		ta9=current_proc->pa9;
-		animframe=get_char_ani(ANIM_TABLE2,ANIM_TUSK_BLUR);
-        animframe = COMPUTE_ADDR(animframe, 4 * sizeof(ADDRESS));
+		animframe = get_char_ani(ANIM_TABLE2,ANIM_TUSK_BLUR);
+        animframe = COMPUTE_ADDR(animframe, 4 * sizeof(sint32));
 		find_part2();
 		if ( (((ADDRESS)ta9)>=((ADDRESS)animframe)) && (((ADDRESS)ta9)<=((ADDRESS)current_proc->pa9)))
 		{

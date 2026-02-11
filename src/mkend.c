@@ -905,8 +905,7 @@ void rayman(void)
 	/* get frame */
 	get_char_ani(ANIM_TABLE1,*tbl);
 	find_part2();
-	animframe=current_proc->pa9;
-	animframe=(void*)COMPUTE_ADDR(oa11->oheap,GET_LONG(animframe));
+	animframe = ABS_ADDR(current_proc->pa9);
 
 	/* setup object */
 	gso_dmawnz(obj,(ADDRESS)animframe,oa11->oheap,0);
@@ -1009,8 +1008,7 @@ void sk_ray_setup(void)
 
 	/* setup first death ray animation */
 	get_char_ani(ANIM_TABLE1,aninum);
-	animframe=current_proc->pa9;
-	animframe=(void*)COMPUTE_ADDR(oa11->oheap,GET_LONG(animframe));
+	animframe = ABS_ADDR(current_proc->pa9);
 
 	/* setup object */
 	gso_dmawnz(obj,(ADDRESS)animframe,oa11->oheap,0);
@@ -1153,6 +1151,7 @@ void mk3_cast_o_characters(void)
 		/* coc3, print text of character names */
 		while (GET_LONG(ta11)!=0)
 		{
+            ASSERT(0); // TODO cast ABS_ADDR?
 			current_proc->pa8=(OBJECT*)(((ADDRESS)GET_LONG(ta11)++) + (ADDRESS)cast_table);		// get txt
 			current_proc->a0=GET_WORD(ta11)++;			// get x pos
 			current_proc->a1=GET_WORD(ta11)++;			// get y pos
@@ -1607,8 +1606,7 @@ void mk3_design_team(DTEAM *dptr)
 			/* cool face fadein */
 			ptemp=CREATE(PID_FADE,fadeproc);
 			pal=dptr->t1;
-            pal = (uint16*)COMPUTE_ADDR(pal, sizeof(OIMGTBL));
-			pal=(uint16 *)COMPUTE_ADDR(&team_anims, GET_LONG(pal));
+			pal=(uint16 *)ABS_ADDR((OIMGTBL*)pal + 1); // TODO fade team faces palette address
 			ptemp->a11=(ADDRESS)team_fade_in;
 			ptemp->pa9=(ADDRESS*)pal; // TODO fade check pa9 usage (it was pal_id before)
 			ptemp->pa8=(OBJECT*)pal;              // palette local

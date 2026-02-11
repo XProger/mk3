@@ -212,7 +212,7 @@ void turn_into_a_baby(void)
 
 	get_char_ani(ANIM_TABLE2,ANIM_OCHAR_BABY);			// get ptr to ochar_babies table
 	//((ADDRESS*)current_proc->pa9)+=obj->ochar;			// get correct baby, -MOD- DONT NEED OFFSET SINCE EACH FILE HAS ONLY CORRECT sint8
-	current_proc->pa9=(void*)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));	// get ptr to actual image data
+	current_proc->pa9 = (ADDRESS*)ABS_ADDR(current_proc->pa9);	// get ptr to actual image data
 	gso_dmawnz(obj,(ADDRESS)current_proc->pa9,obj->oheap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,obj->oheap,obj);
 
@@ -1485,7 +1485,6 @@ void scream_wave(void)
     obj = current_proc->pa8;			// a10 = my lia
     current_proc->a10 = (ADDRESS)obj;
 
-	//(uint32)current_proc->pa9=(uint32)COMPUTE_ADDR(obj->oheap ,(*(lia_anitab2+1)));
 	get_char_ani(ANIM_TABLE2,ANIM_LIA_SHOCK);
 
 	ptemp=gmo_proc((current_proc->pa8)->oheap);

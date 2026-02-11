@@ -1551,7 +1551,7 @@ void match_me_with_him(void)
 ******************************************************************************/
 PROCESS *gmo_proc(void *heapptr)
 {
-	uint32 animframe;
+	void *animframe;
 #if !MULTI_OFF
 	PROCESS *ptemp;
 
@@ -1560,11 +1560,10 @@ PROCESS *gmo_proc(void *heapptr)
 	ptemp->ptime=0x1000;                                                            // don't allow wakeup
 #endif
 
-	animframe=GET_LONG(current_proc->pa9);
-	animframe=(uint32)COMPUTE_ADDR(heapptr,animframe);
+	animframe = ABS_ADDR(current_proc->pa9);
 
 #if MULTI_OFF
-	get_multi_obj((ADDRESS *)animframe,0,heapptr,PFLAG_PALLOAD);
+	get_multi_obj((ADDRESS *)animframe,0,PFLAG_PALLOAD);
 	return(NULL);
 #else
 	get_multi_obj((ADDRESS *)animframe,&(ptemp->pdata),heapptr,PFLAG_PALLOAD);
@@ -1594,7 +1593,7 @@ void multi_dummy_proc(void)
 }
 
 /******************************************************************************
- Function: OBJECT *get_multi_obj(ADDRESS *framelist,void *mram,void *heapptr,uint16 getpal)
+ Function: OBJECT *get_multi_obj(ADDRESS *framelist,void *palram,uint16 getpal)
 
  By: David Schwartz
 
@@ -1611,16 +1610,15 @@ void multi_dummy_proc(void)
 
  Description -  get a multipart object
 ******************************************************************************/
-OBJECT *get_multi_obj(ADDRESS *framelist,void *mram,void *heapptr,uint16 getpal)
+OBJECT *get_multi_obj(ADDRESS *framelist, void *palram, uint16 getpal)
 {
 	OBJECT *obj;
 	uint32 frame;
 
-	frame=GET_LONG(framelist);
-	frame=(uint32)COMPUTE_ADDR(heapptr,frame);
+	frame=(uint32)ABS_ADDR(framelist);
 
-	current_proc->pa8=obj=object_setup((OIMGTBL *)frame,heapptr,mram,getpal & PFLAG_PALLOAD);
-	obj->oheap=heapptr;
+	current_proc->pa8=obj=object_setup((OIMGTBL *)frame, palram, getpal & PFLAG_PALLOAD);
+	obj->oheap=NULL;
 
 	obj->oflags2|=M_MULTIPART;                              // set multipart bit
 	if (getpal & PFLAG_FIGHTER)
@@ -1644,7 +1642,7 @@ OBJECT *get_multi_obj(ADDRESS *framelist,void *mram,void *heapptr,uint16 getpal)
 }
 
 /******************************************************************************
- Function: OBJECT *get_single_obj(uint32 frame,void *heapptr,void *pal,uint16 palflag)
+ Function: OBJECT *get_single_obj(uint32 frame, void *pal, uint16 palflag)
 
  By: David Schwartz
 
@@ -1659,15 +1657,15 @@ OBJECT *get_multi_obj(ADDRESS *framelist,void *mram,void *heapptr,uint16 getpal)
 
  Description -  get a single object
 ******************************************************************************/
-OBJECT *get_single_obj(uint32 frame,void *heapptr,void *pal,uint16 palflag)
+OBJECT *get_single_obj(uint32 frame, void *pal, uint16 palflag)
 {
 	OBJECT *obj;
     OIMGTBL *img;
 
     img = (OIMGTBL*)frame;
-	obj=object_setup(img,heapptr,pal,palflag & PFLAG_PALLOAD);         // flag: get a  pal
+	obj=object_setup(img, pal, palflag & PFLAG_PALLOAD);         // flag: get a  pal
 
-	obj->oheap=heapptr;
+	obj->oheap=NULL;
 
 	obj->oimg=(void*)frame;
 
@@ -1679,7 +1677,7 @@ OBJECT *get_single_obj(uint32 frame,void *heapptr,void *pal,uint16 palflag)
 }
 
 /******************************************************************************
- Function: OBJECT *object_setup(OIMGTBL *frame,void *mram,uint16 getpal)
+ Function: OBJECT *object_setup(OIMGTBL *frame,void *palram,uint16 getpal)
 
 
  By: David Schwartz
@@ -1696,7 +1694,7 @@ OBJECT *get_single_obj(uint32 frame,void *heapptr,void *pal,uint16 palflag)
  Description -  setup object
 ******************************************************************************/
 
-OBJECT *object_setup(OIMGTBL *frame, void *heapptr, void *palram, uint16 getpal)
+OBJECT *object_setup(OIMGTBL *frame, void *palram, uint16 getpal)
 {
 	OBJECT *obj;
 
@@ -1730,7 +1728,7 @@ OBJECT *object_setup(OIMGTBL *frame, void *heapptr, void *palram, uint16 getpal)
 }
 
 /******************************************************************************
- Function: OBJECT *gbo_dmawnz(OIMGTBL *frame,void *heapptr,void *palram)
+ Function: OBJECT *gbo_dmawnz(OIMGTBL *frame,void *palram)
 
 
  By: David Schwartz
@@ -1745,14 +1743,14 @@ OBJECT *object_setup(OIMGTBL *frame, void *heapptr, void *palram, uint16 getpal)
 
  Description -  setup object using a background palette
 ******************************************************************************/
-OBJECT *gbo_dmawnz(OIMGTBL *frame,void *heapptr,void *palram)
+OBJECT *gbo_dmawnz(OIMGTBL *frame, void *palram)
 {
 	OBJECT *obj;
 
 	if ((obj=current_proc->pa8=get_object())==NULL)
 		ermac(5);
 
-	obj->oheap=heapptr;
+	obj->oheap=NULL;
 
 	/* gbo3 */
 //WIN95: FIX_HARD_SONY_MEMORY_ADDRESSES
@@ -2437,11 +2435,10 @@ void back_to_shang_form(void)
 	}
 
 	animframe=get_char_ani(ANIM_TABLE2,ochar);              // get proper anim table
-	animframe = COMPUTE_ADDR(animframe, 3 * sizeof(ADDRESS));
-	animframe=(void*)COMPUTE_ADDR(obj->oheap,GET_LONG(animframe));
-	animframe=(void*)COMPUTE_ADDR(obj->oheap,GET_LONG(animframe));
-    animframe = COMPUTE_ADDR(animframe, sizeof(OIMGTBL));
-	player_swpal(current_proc,(ADDRESS *)GET_LONG(animframe),current_proc->pa8);
+	animframe = COMPUTE_ADDR(animframe, 3 * sizeof(sint32));
+	animframe = ABS_ADDR(animframe);
+	animframe = ABS_ADDR(animframe);
+	player_swpal(current_proc,(OIMGTBL*)animframe + 1,current_proc->pa8);
 
 	current_proc->pa9 += 4;
 

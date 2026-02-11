@@ -119,9 +119,9 @@ void match_me_with_him(void);
 void get_his_a11_ani(uint16);
 PROCESS *gmo_proc(void *);
 void multi_dummy_proc(void);
-OBJECT *get_multi_obj(ADDRESS *,void *,void *,uint16);
-OBJECT *object_setup(OIMGTBL *frame, void *heapptr, void *palram, uint16 getpal);
-OBJECT *gbo_dmawnz(OIMGTBL *frame,void *heapptr,void *palram);
+OBJECT *get_multi_obj(ADDRESS *framelist, void *palram, uint16 getpal);
+OBJECT *object_setup(OIMGTBL *frame, void *palram, uint16 getpal);
+OBJECT *gbo_dmawnz(OIMGTBL *frame, void *palram);
 void grab_screen(void);
 void move_object_list(OBJECT **,OBJECT **);
 void delolist(OBJECT **);
@@ -132,7 +132,7 @@ void start_shadows(void);
 void lineup_1pwm(OBJECT *,OBJECT *);
 void gravity_ani(uint16 anispeed, sint32 inity, sint32 gravity);
 uint16 hit_ground_yet(OBJECT *);
-OBJECT *get_single_obj(uint32,void *,void *,uint16);
+OBJECT *get_single_obj(uint32 frame, void *pal, uint16 palflag);
 void immune_mpp(void);
 void unimmune_mpp(void);
 void randomize(short,short);
@@ -290,29 +290,29 @@ extern const STRKTBL *combo_strike_table[];
 #define delobjp2(_obj) delobj2((_obj))
 
 /* gso_dmawnz, no dma flags to worry about, bypass setting */
-#define gso_dmawnz(_obj,_frm,_heap,_pal) (_obj)=get_single_obj((_frm),(_heap),(_pal),PFLAG_PALLOAD)
+#define gso_dmawnz(_obj,_frm,_heap,_pal) (_obj)=get_single_obj((_frm),(_pal),PFLAG_PALLOAD)
 
 /* gso_dmawnz_ns, no dma flags to worry about, bypass setting, ns=noscroll*/
-#define gso_dmawnz_ns(_obj,_frm,_heap,_pal)  (_obj)=get_single_obj((_frm),(_heap),(_pal),PFLAG_PALLOAD), set_noscroll(_obj)
+#define gso_dmawnz_ns(_obj,_frm,_heap,_pal)  (_obj)=get_single_obj((_frm),(_pal),PFLAG_PALLOAD), set_noscroll(_obj)
 
 /* gso_dmawnz_coor, no dma flags to worry about, bypass setting & set coords*/
 #define gso_dmawnz_coord(_obj,_frm,_heap,_pal,_x,_y)  \
 				{ \
-				(_obj)=get_single_obj((_frm),(_heap),(_pal),PFLAG_PALLOAD); \
+				(_obj)=get_single_obj((_frm),(_pal),PFLAG_PALLOAD); \
 				set_xy_coordinates((_obj),(_x),(_y)) \
 				}
 
 /* gso_dmawnz_ns_coor, no dma flags to worry about, bypass setting & set coords*/
 #define gso_dmawnz_ns_coor(_obj,_frm,_heap,_pal,_x,_y)  \
 				{ \
-				(_obj)=get_single_obj((_frm),(_heap),(_pal),PFLAG_PALLOAD); \
+				(_obj)=get_single_obj((_frm),(_pal),PFLAG_PALLOAD); \
 				set_xy_coordinates((_obj),(_x),(_y)); \
 				set_noscroll(_obj); \
 				}
 
 
 /* get single object without setting palette */
-#define get_single_obj_np(_frm,_heap,_pal) get_single_obj((_frm),(_heap),(_pal),PFLAG_CLEAR)
+#define get_single_obj_np(_frm,_heap,_pal) get_single_obj((_frm),(_pal),PFLAG_CLEAR)
 
 #define gso_dmawnz_np(_obj,_frm,_heap,_pal) (_obj)=get_single_obj_np((_frm),(_heap),(_pal))
 

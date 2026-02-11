@@ -93,26 +93,26 @@ void calla_subway(void)
 
 	/* set backrail */
 	//gso_dmawnz(obj,(ADDRESS)BKRAIL,bkgd_subway_anims,0);
-	obj=gbo_dmawnz((OIMGTBL *)BKRAIL,&bkgd_subway_anims,0);
+	obj=gbo_dmawnz((OIMGTBL *)BKRAIL,0);
 	set_xy_coordinates(obj,480,16+22-8+SCY(0x00ac));
 	alloc_cache(BKRAIL,&bkgd_subway_anims,obj);
 	insert_object(obj,&baklst3);
 
 	//gso_dmawnz(obj,(ADDRESS)BKRAIL,bkgd_subway_anims,0);
-	obj=gbo_dmawnz((OIMGTBL *)BKRAIL,&bkgd_subway_anims,0);
+	obj=gbo_dmawnz((OIMGTBL *)BKRAIL,0);
 	set_xy_coordinates(obj,480+161,16+22-8+SCY(0x00ac));
 	alloc_cache(BKRAIL,&bkgd_subway_anims,obj);
 	insert_object(obj,&baklst3);
 
 	/* set frontrail */
 	//gso_dmawnz(obj,(ADDRESS)FRTRAIL,bkgd_subway_anims,0);
-	obj=gbo_dmawnz((OIMGTBL *)FRTRAIL,&bkgd_subway_anims,0);
+	obj=gbo_dmawnz((OIMGTBL *)FRTRAIL,0);
 	set_xy_coordinates(obj,480,16+23-8+SCY(0x00c1));
 	alloc_cache(FRTRAIL,&bkgd_subway_anims,obj);
 	insert_object(obj,&baklst3);
 
 	//gso_dmawnz(obj,(ADDRESS)FRTRAIL,bkgd_subway_anims,0);
-	obj=gbo_dmawnz((OIMGTBL *)FRTRAIL,&bkgd_subway_anims,0);
+	obj=gbo_dmawnz((OIMGTBL *)FRTRAIL,0);
 	set_xy_coordinates(obj,480+161,16+23-8+SCY(0x00c1));
 	alloc_cache(FRTRAIL,&bkgd_subway_anims,obj);
 	insert_object(obj,&baklst3);
@@ -176,7 +176,7 @@ void make_a_gleam(OBJECT **olist,short x,short y)
 	OBJECT *obj;
 
 	//gso_dmawnz(obj,(ADDRESS)RAILGLEAM,bkgd_subway_anims,0);
-	obj=gbo_dmawnz((OIMGTBL *)RAILGLEAM,&bkgd_subway_anims,0);
+	obj=gbo_dmawnz((OIMGTBL *)RAILGLEAM,0);
 	set_xy_coordinates(obj,x,y);
 
 	alloc_cache(RAILGLEAM,&bkgd_subway_anims,obj);
@@ -289,7 +289,7 @@ OBJECT *get_lit_list(SLITE *table)
 		x=table->sxpos;					// get x coord
 		y=table->sypos;					// get y coord
 		//gso_dmawnz(obj,current_proc->a5,bkgd_subway_anims,(void *)current_proc->a6,0);
-		obj=gbo_dmawnz((OIMGTBL *)current_proc->a5,&bkgd_subway_anims,(void *)current_proc->a6);
+		obj=gbo_dmawnz((OIMGTBL *)current_proc->a5,(void *)current_proc->a6);
 		set_xy_coordinates(obj,x,y);
 
 		alloc_cache(img,&bkgd_subway_anims,obj);
@@ -353,7 +353,7 @@ TRAIN3:
 
 //TRAIN2:
 	//gso_dmawnz_ns(obj,(ADDRESS)train_frame=(ADDRESS)train_pieces[(uint16)current_proc->a5-1],&bkgd_subway_anims,0);
-	obj=gbo_dmawnz(train_frame=(OIMGTBL *)GET_ITEM(train_pieces, train_pieces, (uint16)current_proc->a5-1),&bkgd_subway_anims,0);
+	obj=gbo_dmawnz(train_frame=(OIMGTBL *)GET_ITEM(train_pieces, train_pieces, (uint16)current_proc->a5-1),0);
 	set_noscroll(obj);
 	obj->oid=OID_FX;						// mark train as an effect so that we can kill it later
 	obj->oflags2|=M_YLOCK;

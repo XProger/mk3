@@ -2223,7 +2223,7 @@ void get_paper_object(void)
 
 	init_anirate(4);
 
-	current_proc->a5=(ADDRESS)COMPUTE_ADDR(current_proc->a10,GET_LONG(current_proc->pa9));
+	current_proc->a5=(ADDRESS)ABS_ADDR(current_proc->pa9);
 	gso_dmawnz(obj,current_proc->a5,(void *)(current_proc->a10),0);
 	alloc_cache((void *)current_proc->a5,current_proc->a10,obj);
 	insert_object(obj,&baklst4);
@@ -3153,7 +3153,8 @@ void create_dumb_animators(DTBL_INIT *tbl,void *heap)
 	while (tbl->ani_speed !=0)
 	{
 		current_proc->pa9=tbl->a_list;
-		current_proc->a5=(ADDRESS)COMPUTE_ADDR(heap,GET_LONG(current_proc->pa9)++);      // check for correctness
+		current_proc->a5 = (ADDRESS)ABS_ADDR(current_proc->pa9);      // check for correctness
+        current_proc->pa9 = (ADDRESS*)COMPUTE_ADDR(current_proc->pa9, 4);
 		gso_dmawnz(obj,(ADDRESS)current_proc->a5,heap,0);
 		set_xy_coordinates(obj,tbl->x,tbl->y);
 		alloc_cache((void *)current_proc->a5,heap,obj);

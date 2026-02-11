@@ -245,7 +245,7 @@ typedef struct object {
     void *image;                    /* pointer to image data */
 	void *oimg;						/* pointer to image data table	*/
 	void *osag;						/* ptr to source address, A12 */
-	void *oheap;					/* ptr to start of heap for object */
+	void *oheap;					/* ptr to start of heap for object */ // TODO REMOVE!
 	uint16 *opal;					/* palette id #, A8 */
 	uint16 stringid;				/* id for string object */
 	XYTYPE osize;					/* size of object y:x, A9 */

@@ -157,7 +157,7 @@ void smoke_arm(void)
 	current_proc->a0=(ADDRESS)current_proc->pa9;
 	animframe=get_char_ani(ANIM_TABLE2,ANIM_ROBO_SBOMB);
 	current_proc->pa9=(void *)current_proc->a0;
-	animframe=(void*)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(animframe));
+	animframe = ABS_ADDR(animframe);
 	gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
 	alloc_cache((OIMGTBL *)animframe,(current_proc->pa8)->oheap,obj);
 	lineup_1pwm(obj,(OBJECT *)current_proc->a10);
@@ -233,7 +233,7 @@ void open_wide(void)
 	(current_proc->pa8)->oheap=(current_proc->pdata.p_otherguy)->oheap;				// set to correct heap ptr
 	get_char_ani(ANIM_TABLE2,ANIM_OCHAR_REACH);
 	current_proc->pa9 += (current_proc->pa8)->ochar;
-	current_proc->pa9=(void*)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));
+	current_proc->pa9 = (ADDRESS*)ABS_ADDR(current_proc->pa9);
 
 	current_proc->pa9 += 3;
 	do_next_a9_frame(current_proc->pa8);
@@ -679,8 +679,8 @@ void appearing_spikes(void)
 	shake_a11(3,3);
 	ochar_sound(7);
 	current_proc->a11=(ADDRESS)current_proc->pa8;
-	animframe=get_char_ani(ANIM_TABLE2,ANIM_ST_SPIKEBED);
-	animframe=(void*)COMPUTE_ADDR(obj->oheap,GET_LONG(animframe));
+	animframe = get_char_ani(ANIM_TABLE2,ANIM_ST_SPIKEBED);
+	animframe = ABS_ADDR(animframe);
 	gso_dmawnz(obj,(ADDRESS)animframe,obj->oheap,0);
 	alloc_cache((OIMGTBL *)animframe,obj->oheap,obj);
 
@@ -716,7 +716,7 @@ void sg_pound(void)
 	current_proc->pa8=(current_proc->pdata.p_otherguy);
 	(current_proc->pa8)->oheap=obj->oheap;			// switch other dudes heap
 	(current_proc->pa8)->oflags2&=(~M_MULTIPART);
-	current_proc->pa9=(void *)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));
+	current_proc->pa9 = (ADDRESS*)ABS_ADDR(current_proc->pa9);
 	animate(SINGLE_ANI,(OIMGTBL *)current_proc->pa9,(current_proc->pa8)->oflags);
 	current_proc->pa9=ta9;
 	current_proc->pa8=obj;
@@ -828,7 +828,7 @@ void flesh_ripped_off(void)
 	(current_proc->pa8)->oheap=(current_proc->pdata.p_otherguy)->oheap;
 	get_char_ani(ANIM_TABLE2,ANIM_OCHAR_REACH);
 	current_proc->pa9 += (current_proc->pa8)->ochar;
-	current_proc->pa9=(void*)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));
+	current_proc->pa9 = (ADDRESS*)ABS_ADDR(current_proc->pa9);
 	current_proc->pa9 += 2;
 	mframew(3);
 	wait_forever();
@@ -874,7 +874,7 @@ void ripped_skeleton(void)
 	if ((current_proc->pa8)->ochar==FT_SG)
 		current_proc->pa9++;				// sheeva use other skeleton
 
-	current_proc->pa9=(void*)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));
+	current_proc->pa9 = (ADDRESS*)ABS_ADDR(current_proc->pa9);
 	gmo_proc(obj->oheap);
 	insert_object(current_proc->pa8,&objlst);
 	(current_proc->pa8)->ochar=obj->ochar;
@@ -915,7 +915,7 @@ void kabal_scare(void)
 
 	current_proc->a10=(ADDRESS)current_proc->pa8;
 	get_char_ani(ANIM_TABLE2,ANIM_TUSK_UGLY2);
-	animframe=COMPUTE_ADDR(pa8->oheap,GET_LONG(current_proc->pa9));
+	animframe = ABS_ADDR(current_proc->pa9);
 	current_proc->a11=(ADDRESS)current_proc->pa9;
 	gso_dmawnz(obj,(ADDRESS)animframe,pa8->oheap,0);
 	alloc_cache((OIMGTBL*)animframe,pa8->oheap,obj);
@@ -1109,14 +1109,9 @@ void pumped(void)
 	OBJECT *ta8,*obj;
 	void *animframe;
 
-	//current_proc->pa9=(void *)current_proc->a11;
-	//((ADDRESS*)current_proc->pa9)+=(current_proc->pa8)->ochar;
-	//current_proc->a10=(ADDRESS)COMPUTE_ADDR(&fatal_anims,GET_LONG(current_proc->pa9));
-	//((ADDRESS*)current_proc->a10)+=3;
-
 	get_char_ani(ANIM_TABLE2,ANIM_BIGHEAD);
 	current_proc->pa9 += (current_proc->pa8)->ochar;
-	current_proc->a10=(ADDRESS)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));
+	current_proc->a10 = (ADDRESS)ABS_ADDR(current_proc->pa9);
 
 	get_char_ani(ANIM_TABLE2,ANIM_OCHAR_FLOAT);
 	current_proc->pa9 += (current_proc->pa8)->ochar;
@@ -1129,10 +1124,7 @@ void pumped(void)
 
 	ta8=current_proc->pa8;
 	current_proc->a11=(ADDRESS)ta8;
-	//animframe=COMPUTE_ADDR(&fatal_anims,GET_LONG(current_proc->a10));
-	//gso_dmawnz(obj,(ADDRESS)animframe,fatal_anims,0);
-	//alloc_cache((OIMGTBL *)animframe,&fatal_anims,obj);
-	animframe=COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->a10));
+	animframe=ABS_ADDR(current_proc->a10);
     current_proc->a10 += sizeof(ADDRESS);
 	gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
 	alloc_cache((OIMGTBL *)animframe,(current_proc->pa8)->oheap,obj);
@@ -1294,11 +1286,10 @@ void hat_sliced_xfer(void)
 	oa9=obj_free;
 	current_proc->pdata.p_store6=(ADDRESS)oa9;
 
-//	ta0=COMPUTE_ADDR(&fatal_anims,ochar_cutups[(current_proc->pa8)->ochar]);
 	(current_proc->pa8)->oheap=(current_proc->pdata.p_otherguy)->oheap;		// get jax heap ptr (where cutup frames are)
 	ta0=(ADDRESS*)get_char_ani(ANIM_TABLE2,ANIM_OCHAR_CUTUP);		// get ptr to animation tables
 	ta0 += (current_proc->pa8)->ochar;						// move to ptr of character
-	ta0=(ADDRESS*)COMPUTE_ADDR(((current_proc->pa8)->oheap),GET_LONG(ta0));		// get start of animation
+	ta0 = (ADDRESS*)ABS_ADDR(ta0);		// get start of animation
 	/* hatsl3 */
 	do
 	{
@@ -1306,7 +1297,7 @@ void hat_sliced_xfer(void)
 		if ( animframe==0 )
 			break;
 
-		animframe=(void*)COMPUTE_ADDR((current_proc->pa8)->oheap,animframe);
+		animframe = ABS_ADDR((uint32*)ta0 - 1);
 		gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
 		alloc_cache((OIMGTBL *)animframe,(current_proc->pa8)->oheap,obj);
 		cutup_correct_pal();
@@ -1559,11 +1550,10 @@ void hele_cutup(void)
 	current_proc->a10=(ADDRESS)current_proc->pa8;		// me
 	set_inviso(current_proc->pa8);
 
-  	//ta0=COMPUTE_ADDR(&fatal_anims,ochar_cutups[(current_proc->pa8)->ochar]);
 	(current_proc->pa8)->oheap=(current_proc->pdata.p_otherguy)->oheap;		// get jax heap ptr (where cutup frames are)
 	ta0=(ADDRESS*)get_char_ani(ANIM_TABLE2,ANIM_OCHAR_CUTUP);		// get ptr to animation tables
 	ta0 += (current_proc->pa8)->ochar;						// move to ptr of character
-	ta0=(ADDRESS*)COMPUTE_ADDR(((current_proc->pa8)->oheap),GET_LONG(ta0));		// get start of animation
+	ta0 = (ADDRESS*)ABS_ADDR(ta0);		// get start of animation
 	current_proc->a6=10;
 	current_proc->a11=0x10;
 	/* helec2 */
@@ -1573,7 +1563,7 @@ void hele_cutup(void)
 		if ( animframe==0 )
 			break;
 
-		animframe=(void*)COMPUTE_ADDR((current_proc->pa8)->oheap,animframe);
+		animframe = ABS_ADDR((uint32*)ta0 - 1);
 		gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
 		alloc_cache((OIMGTBL *)animframe,(current_proc->pa8)->oheap,obj);
 		cutup_correct_pal();
@@ -1719,8 +1709,8 @@ void jax_grow(void)
 	current_proc->pdata.p_store4=obj->oxpos.u.intpos;
 
 	get_char_ani(ANIM_TABLE2,ANIM_JAX_GROW);
-	animframe=(void *)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));
-	animframe=(void *)COMPUTE_ADDR(obj->oheap,GET_LONG(animframe));
+	animframe = ABS_ADDR(current_proc->pa9);
+	animframe = ABS_ADDR(animframe);
 	do_next_a9_frame(obj);
 
 	ochar_sound(0xa);
@@ -1748,7 +1738,7 @@ void jax_grow(void)
 	objhim->oflags&=(~M_FIGHTER);
 	objhim->oflags2&=(~M_MULTIPART);
 	get_char_ani(ANIM_TABLE2,ANIM_JAX_BOOT);
-	current_proc->pa9=(ADDRESS*)COMPUTE_ADDR(objhim->oheap,GET_LONG(current_proc->pa9));
+	current_proc->pa9=(ADDRESS*)ABS_ADDR(current_proc->pa9);
 	animate(SINGLE_ANI,(OIMGTBL*)current_proc->pa9,objhim->oflags);
 	insert_object(objhim,&objlst);
 	objhim->oscale.yx=0x01000100;
@@ -1928,11 +1918,10 @@ void post_sliced_up(void)
 
 	current_proc->a11=10;
 
-//	ta0=COMPUTE_ADDR(&fatal_anims,ochar_cutups[(current_proc->pa8)->ochar]);
 	(current_proc->pa8)->oheap=(current_proc->pdata.p_otherguy)->oheap;		// get jax heap ptr (where cutup frames are)
 	ta0 = (ADDRESS*)get_char_ani(ANIM_TABLE2,ANIM_OCHAR_CUTUP);		// get ptr to animation tables
 	ta0 += (current_proc->pa8)->ochar;						// move to ptr of character
-	ta0 = (ADDRESS*)COMPUTE_ADDR(((current_proc->pa8)->oheap),GET_LONG(ta0));		// get start of animation
+	ta0 = (ADDRESS*)ABS_ADDR(ta0);		// get start of animation
 
 	/* posts3 */
 	do
@@ -1941,7 +1930,7 @@ void post_sliced_up(void)
 		if ( animframe==0 )
 			wait_forever();
 
-		animframe=(void*)COMPUTE_ADDR((current_proc->pa8)->oheap,animframe);
+		animframe = ABS_ADDR((uint32*)ta0 - 1);
 		gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
 		alloc_cache((OIMGTBL *)animframe,(current_proc->pa8)->oheap,obj);
 		cutup_correct_pal();
@@ -2154,7 +2143,7 @@ void r_scream_ripped(void)
 		current_proc->pa9=((ADDRESS *)current_proc->a11+15);
 	else current_proc->pa9=((ADDRESS *)current_proc->a11+obj->ochar);
 
-	current_proc->pa9=(ADDRESS*)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));
+	current_proc->pa9=(ADDRESS*)ABS_ADDR(current_proc->pa9);
 
 	rip_ani();
 
@@ -2182,12 +2171,9 @@ void rip_ani(void)
 {
 	void *animframe;
 
-	animframe=COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));	// ptr to multi part info of frame
-	animframe=COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(animframe));					// ptr to actual frame
-	animframe = COMPUTE_ADDR(animframe, sizeof(OIMGTBL));			// check for new palette													// ptr to pal data if any
-	animframe=(void*)GET_LONG(animframe);		// pallete ptr if any
-	if (((ADDRESS)animframe) & 0x80000000)			// SONY PSX code test position
-		player_swpal(current_proc,animframe,current_proc->pa8);
+	animframe = ABS_ADDR(current_proc->pa9);	// ptr to multi part info of frame
+	animframe = ABS_ADDR(animframe);			// ptr to actual frame
+	player_swpal(current_proc,(OIMGTBL*)animframe + 1,current_proc->pa8);
 	do_next_a9_frame(current_proc->pa8);
 	return;
 }
@@ -2211,9 +2197,7 @@ void remaining_skel(void)
 		current_proc->pa9++;			// sheeva use her skelton
 
 	/* rsr1 */
-	//current_proc->pa9=COMPUTE_ADDR(&fatal_anims,GET_LONG(current_proc->pa9));
-	//gmo_proc(&fatal_anims);
-	current_proc->pa9=(ADDRESS*)COMPUTE_ADDR(oa10->oheap,GET_LONG(current_proc->pa9));
+	current_proc->pa9=(ADDRESS*)ABS_ADDR(current_proc->pa9);
 	gmo_proc(oa10->oheap);
 	insert_object(current_proc->pa8,&objlst);
 	lineup_a0_onto_a1(current_proc->pa8,oa10);
@@ -2538,10 +2522,9 @@ void freeze_into_boomer(void)
 
 	current_proc->pa9=(void *)get_his_char_ani(ANIM_TABLE2,ANIM_SZ_BOOMER);
 	obj->oheap=(current_proc->pdata.p_otherguy)->oheap;		// need to point to SZ data area
-	animframe=COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));
-	animframe=COMPUTE_ADDR(obj->oheap,GET_LONG(animframe));
-	animframe = COMPUTE_ADDR(animframe, sizeof(OIMGTBL));
-	swpal((void*)GET_LONG(animframe),obj);
+	animframe = ABS_ADDR(current_proc->pa9);
+	animframe = ABS_ADDR(animframe);
+	swpal((OIMGTBL*)animframe + 1,obj);
 	do_next_a9_frame(obj);
 
 	obj->oypos.u.intpos=ground_y-SCY(0x90);
@@ -2830,7 +2813,7 @@ void sonya_kiss(void)
 
 	find_ani2_part2(ANIM_SONYA_DKISS);
 	current_proc->a11=(ADDRESS)current_proc->pa9;
-	animframe=COMPUTE_ADDR(ta8->oheap,GET_LONG(current_proc->pa9));
+	animframe = ABS_ADDR(current_proc->pa9);
 	gso_dmawnz(obj,(ADDRESS)animframe,ta8->oheap,0);
 	alloc_cache((OIMGTBL *)animframe,ta8->oheap,obj);
 	current_proc->a10=(ADDRESS)obj;
@@ -2842,9 +2825,8 @@ void sonya_kiss(void)
 	kissani();
 	kissani();
 
-	animframe=COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->a11));
-    animframe = COMPUTE_ADDR(animframe, sizeof(OIMGTBL));
-	swpal((void*)GET_LONG(animframe),obj);		// new pal for orb
+	animframe = ABS_ADDR(current_proc->a11);
+	swpal((OIMGTBL*)animframe + 1,obj);		// new pal for orb
 
 	/* kiss4 */
 	do
@@ -3058,8 +3040,8 @@ void kano_skeleton(void)
 	current_proc->a0=(ADDRESS)current_proc->pa9;
 	animframe=get_char_ani(ANIM_TABLE2,ANIM_OCHAR_REACH);
 	current_proc->pa9=(ADDRESS*)current_proc->a0;
-	animframe = COMPUTE_ADDR(animframe, (current_proc->pdata.p_otherguy)->ochar * sizeof(ADDRESS));
-	current_proc->a11=(ADDRESS)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(animframe));
+	animframe = COMPUTE_ADDR(animframe, (current_proc->pdata.p_otherguy)->ochar * sizeof(sint32));
+	current_proc->a11=(ADDRESS)ABS_ADDR(animframe);
 	current_proc->a10=(ADDRESS)current_proc->pdata.p_otherguy;
 
 	double_next_a9();
@@ -3464,9 +3446,9 @@ void create_arm_obj(void)
 	current_proc->a10=(ADDRESS)oa8;
 
 	temp=current_proc->pa9;
-	animframe=get_char_ani(ANIM_TABLE2,ANIM_ROBO_4BAR);
+	animframe = get_char_ani(ANIM_TABLE2,ANIM_ROBO_4BAR);
 	current_proc->pa9=temp;
-	animframe=(void*)COMPUTE_ADDR(oa8->oheap,GET_LONG(animframe));
+	animframe = ABS_ADDR(animframe);
 
 	gso_dmawnz(obj,(ADDRESS)animframe,oa8->oheap,0);
 	alloc_cache((OIMGTBL*)animframe,oa8->oheap,obj);

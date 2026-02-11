@@ -63,15 +63,12 @@ void st_tumble_sound(void)
 
 void morph_swpal(void)
 {
-	uint32 animframe;
-	OBJECT *obj=current_proc->pa8;
+	void *ptr;
 
-	animframe=GET_LONG(current_proc->pa9);		// grab img which has pal
-	animframe=(uint32)((ADDRESS*)COMPUTE_ADDR(obj->oheap,animframe));
-	animframe=GET_LONG(animframe);
-	animframe=(uint32)((OIMGTBL*)COMPUTE_ADDR(obj->oheap,animframe)+1);
-	player_swpal(current_proc,(void *)(GET_LONG(animframe)),obj);
-	return;
+    ptr = ABS_ADDR(current_proc->pa9); // grab img which has pal
+    ptr = (OIMGTBL*)ABS_ADDR(ptr) + 1;
+    player_swpal(current_proc, ptr, current_proc->pa8);
+    return;
 }
 
 extern void sk_ray1(void);
@@ -289,12 +286,10 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
 #if !MULTI_OFF
 	while (((uint32)frame=GET_LONG(framelist)) != 0)
 	{
-#else
-	frame=(OIMGTBL*)GET_LONG(framelist);
 #endif
 
-		frame = (OIMGTBL *)COMPUTE_ADDR(obj->oheap,frame);
-		image = COMPUTE_ADDR(obj->oheap,frame->isagptr); // TODO $ relative
+        frame = (OIMGTBL*)ABS_ADDR(framelist);
+        image = ABS_ADDR(frame);
 
         obj->osize.u.xpos = pram_ptr->prsize.u.xpos = frame->xsize;
         obj->osize.u.ypos = pram_ptr->prsize.u.ypos = frame->ysize;
@@ -407,7 +402,7 @@ void do_first_a9_frame(short animnum)
 ******************************************************************************/
 uint16 do_next_a9_frame(OBJECT *obj)
 {
-	uint32 animframe;
+	ADDRESS animframe;
 	sint16 offset,offset1;
 	PROCESS *ptemp;
 	OBJECT *objslave;
@@ -419,7 +414,7 @@ uint16 do_next_a9_frame(OBJECT *obj)
 		switch (animframe)
 		{
 			case ANI_JUMP:		// animation script "jump" command
-				current_proc->pa9=(void*)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));	// get new animation ptr
+				current_proc->pa9=(void*)ABS_ADDR(current_proc->pa9);	// get new animation ptr
 				break;
 
 			case ANI_FLIP:		// animation script "flip" command
@@ -441,8 +436,8 @@ uint16 do_next_a9_frame(OBJECT *obj)
 				break;
 
 			case ANI_NOSLEEP:		// animation script "skip sleep" command
-				animframe=GET_LONG(current_proc->pa9)++;		// grab frame which does not sleep
-				animate2(obj,(ADDRESS *)COMPUTE_ADDR(obj->oheap,animframe));
+				animframe=(ADDRESS)ABS_ADDR(current_proc->pa9);		// grab frame which does not sleep
+				animate2(obj, (ADDRESS*)animframe);
 				return(SYSTEM_CARRY_SET+SYSTEM_ZERO_CLR);		// flag: dont sleep please, no end of anim
 				break;
 
@@ -460,7 +455,7 @@ uint16 do_next_a9_frame(OBJECT *obj)
 			case ANI_OCHAR_JUMP:	// animation script ochar conditional jump
 				animframe=GET_LONG(current_proc->pa9)++;		// grab ochar to check for
 				if (animframe==obj->ochar)
-					current_proc->pa9 = (ADDRESS*)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));	// get new animation ptr
+					current_proc->pa9 = (ADDRESS*)ABS_ADDR(current_proc->pa9);	// get new animation ptr
 				else
 					current_proc->pa9++;						// skip past jump
 				break;
@@ -517,11 +512,10 @@ uint16 do_next_a9_frame(OBJECT *obj)
 				break;
 
 			case ANI_SWPAL:			// animation script switch to next img pal
-				animframe=GET_LONG(current_proc->pa9);		// grab img which has pal
-				animframe=(uint32)((ADDRESS*)COMPUTE_ADDR(obj->oheap,animframe));
-				animframe=GET_LONG(animframe);
-				animframe=(uint32)((OIMGTBL*)COMPUTE_ADDR(obj->oheap,animframe)+1);
-				player_swpal(current_proc,(void *)(GET_LONG(animframe)),obj);
+				animframe=(ADDRESS)ABS_ADDR(current_proc->pa9); // grab img which has pal
+				animframe=(uint32)((OIMGTBL*)ABS_ADDR(animframe)+1);
+				//player_swpal(current_proc,(void *)(GET_LONG(animframe)),obj);
+				player_swpal(current_proc,(void*)animframe,obj);
 				break;
 
 			case ANI_OCHAR_SOUND:
@@ -530,7 +524,7 @@ uint16 do_next_a9_frame(OBJECT *obj)
 				ochar_sound(animframe);
 				break;
 			default:
-				animate2(obj,(ADDRESS *)COMPUTE_ADDR(obj->oheap,animframe));
+				animate2(obj,(ADDRESS *)ABS_ADDR(current_proc->pa9 - 1));
 				return(SYSTEM_CARRY_CLR+SYSTEM_ZERO_CLR);
 		}
 		animframe=GET_LONG(current_proc->pa9)++;				// get next frame
@@ -1078,7 +1072,7 @@ void bani2(OBJECT *obj,uint16 sleeptime)
 	do
 	{
         current_proc->pa9--;
-		animate2(obj,(ADDRESS *)COMPUTE_ADDR(current_proc->pa8->oheap,GET_LONG(current_proc->pa9)));
+		animate2(obj,(ADDRESS *)ABS_ADDR(current_proc->pa9));
 		process_sleep(sleeptime);
 	}
 	while((ADDRESS *)current_proc->pa9 != (ADDRESS *)current_proc->a10);
@@ -1194,8 +1188,8 @@ uint16 frame_a9(OBJECT *obj)
     /* -NOTE-, MODIFICATION TO ALLOW SWITCHING OF PALETTES */
     if (animframe == ANI_SWPAL)
     {
-        animframe = GET_LONG(current_proc->pa9);    // grab img which has pal
-        frame = (OIMGTBL*)COMPUTE_ADDR(current_proc->pa9, animframe);
+        // grab img which has pal
+        frame = (OIMGTBL*)ABS_ADDR(current_proc->pa9);
         swpal(frame + 1, obj);
         animframe = GET_LONG(current_proc->pa9)++;  // grab img to display
     }
@@ -1203,7 +1197,7 @@ uint16 frame_a9(OBJECT *obj)
     if (animframe > ANI_LASTCOM)
     {
         // TODO frame_a9
-        animate(SINGLE_ANI, (OIMGTBL*)COMPUTE_ADDR(current_proc->pa9 - 1, animframe), newflags);
+        animate(SINGLE_ANI, (OIMGTBL*)ABS_ADDR(current_proc->pa9 - 1), newflags);
 
         /* quick exit check */
         if ((animframe = GET_LONG(current_proc->pa9)) > ANI_LASTCOM)
@@ -1219,7 +1213,7 @@ uint16 frame_a9(OBJECT *obj)
         return(SYSTEM_CARRY_SET);
 
     if (animframe == ANI_JUMP)      // jump command so redirect
-        current_proc->pa9 = (ADDRESS*)COMPUTE_ADDR(current_proc->pa9 + 1, (sint32)current_proc->pa9[1]);	// get new animation ptr
+        current_proc->pa9 = (ADDRESS*)ABS_ADDR(current_proc->pa9 + 1);	// get new animation ptr
 
     return(SYSTEM_CARRY_CLR);
 }

@@ -322,7 +322,7 @@ void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
 void DrawPrim(PRIM *p)
 {
     Sprite *sprite;
-    uint32 w, h, rot;
+    uint32 w, h, pre0, rot;
     uint8 *src = p->image;
 
     if (!src)
@@ -332,6 +332,7 @@ void DrawPrim(PRIM *p)
     h = ((uint16*)src)[1];
     rot = h >> 14;
     h &= 0x3FFF;
+    pre0 = ((h - PRE0_VCNT_PREFETCH) << PRE0_VCNT_SHIFT) | PRE0_BPP_8;
     src += 4;
 
     sprite = sprite_last++;
@@ -408,10 +409,10 @@ void DrawPrim(PRIM *p)
 
     if (rot & 1)
     {
-        if (p->sx != 0x100 || p->sy != 100)
+        if (p->sx != 0x100 || p->sy != 0x100)
         {
-            sprite->ccb_HDY = (sprite->ccb_HDY << 8) / p->sx;
-            sprite->ccb_VDX = (sprite->ccb_VDX << 8) / p->sy;
+            sprite->ccb_HDY = (sprite->ccb_HDY / p->sy) << 8;
+            sprite->ccb_VDX = (sprite->ccb_VDX / p->sx) << 8;
         }
 
         if (p->flags & PRIM_FLAG_FLIPH)
@@ -433,10 +434,10 @@ void DrawPrim(PRIM *p)
     }
     else
     {
-        if (p->sx != 0x100 || p->sy != 100)
+        if (p->sx != 0x100 || p->sy != 0x100)
         {
-            sprite->ccb_HDX = (sprite->ccb_HDX << 8) / p->sx;
-            sprite->ccb_VDY = (sprite->ccb_VDY << 8) / p->sy;
+            sprite->ccb_HDX = (sprite->ccb_HDX / p->sx) << 8;
+            sprite->ccb_VDY = (sprite->ccb_VDY / p->sy) << 8;
         }
 
         if (p->flags & PRIM_FLAG_FLIPH)
@@ -460,6 +461,6 @@ void DrawPrim(PRIM *p)
     sprite->ccb_HDDX = 0;
     sprite->ccb_HDDY = 0;
     sprite->ccb_PIXC = PPMPC_MF_8 | PPMPC_SF_8 | PPMPC_MS_PIN;
-    sprite->ccb_PRE0 = ((h - PRE0_VCNT_PREFETCH) << PRE0_VCNT_SHIFT) | PRE0_BPP_8;
+    sprite->ccb_PRE0 = pre0;
     sprite->ccb_PRE1 = 0;
 }

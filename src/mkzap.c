@@ -1104,15 +1104,9 @@ void sg_zap_proc(void)
 
 	set_inviso(obj);
 
-#if 0
-	current_proc->pa9=a_small_explode;
-	ta5=(void *)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));
-#endif
-
 	get_char_ani(ANIM_TABLE2,ANIM_SG_SMEXPLODE);
-	ta5=(void *)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));
-    ta5 = COMPUTE_ADDR(ta5, sizeof(OIMGTBL));
-	swpal((void *)GET_LONG(ta5),obj);
+	ta5 = ABS_ADDR(current_proc->pa9);
+	swpal((OIMGTBL*)ta5 + 1,obj);
 
 	current_proc->pdata.p_action=ACT_SG_ZAP;
 
@@ -1173,11 +1167,13 @@ void sg_zap_trail(void)
 {
 	OBJECT *obj=current_proc->pa8;
 	void *heap;
+    void *animframe;
 
 	heap=(void*)current_proc->a10;
 	current_proc->a11=(ADDRESS)obj;
-	gso_dmawnz(obj,(ADDRESS)COMPUTE_ADDR(heap,GET_LONG(current_proc->pa9)),heap,0);
-	alloc_cache((OIMGTBL *)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9)),obj->oheap,obj);
+    animframe = ABS_ADDR(current_proc->pa9);
+	gso_dmawnz(obj,(ADDRESS)animframe,heap,0);
+	alloc_cache((OIMGTBL *)animframe,obj->oheap,obj);
 	lineup_1pwm(obj,(OBJECT *)current_proc->a11);
 
 	obj->ozval=1;
@@ -1594,7 +1590,7 @@ void rocket2_proc(void)
 	/* setup target */
 	ta9=current_proc->pa9;
 	get_char_ani(ANIM_TABLE2,ANIM_ROBO_TARGET);
-	target=(ADDRESS)COMPUTE_ADDR(obj->oheap,(void *)GET_LONG(current_proc->pa9));
+	target=(ADDRESS)ABS_ADDR(current_proc->pa9);
 	gso_dmawnz(objtarget,target,obj->oheap,0);			// create target
 	alloc_cache((void *)target,objtarget->oheap,objtarget);
 	insert_object(objtarget,&objlst);
@@ -3306,13 +3302,15 @@ void lao_zap_call(void)
 void hat_ring_proc(void)
 {
 	OBJECT *obj=current_proc->pa8;
+    void *animframe;
 
 	current_proc->a10 = (ADDRESS)obj;
 
 	obj->ochar=FT_LAO;
-	get_char_ani(ANIM_TABLE2,ANIM_LAO_HAT_RING);
+	animframe = get_char_ani(ANIM_TABLE2,ANIM_LAO_HAT_RING);
+    animframe = ABS_ADDR(animframe);
 
-	gso_dmawnz(obj,(ADDRESS)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9)),obj->oheap,0);
+	gso_dmawnz(obj,(ADDRESS)animframe,obj->oheap,0);
 
 	lineup_1pwm(obj,(OBJECT *)current_proc->a10);
 

@@ -507,11 +507,10 @@ void r_bat_bite(void)
 
 	current_proc->a10=(ADDRESS)current_proc->pa8;
 	set_inviso(current_proc->pa8);
-	//ta0=COMPUTE_ADDR(&animality_anims,ochar_cutups[(current_proc->pa8)->ochar]);
 	(current_proc->pa8)->oheap=(current_proc->pdata.p_otherguy)->oheap;             // get jax heap ptr (where cutup frames are)
 	ta0=get_char_ani(ANIM_TABLE2,ANIM_OCHAR_CUTUP);         // get ptr to animation tables
 	ta0 = COMPUTE_ADDR(ta0, current_proc->pa8->ochar * 4);                                            // move to ptr of character
-	ta0=COMPUTE_ADDR(((current_proc->pa8)->oheap),GET_LONG(ta0));           // get start of animation
+	ta0 = ABS_ADDR(ta0);           // get start of animation
 
 	current_proc->pdata.p_store2=(ADDRESS)obj_free;
 	current_proc->a11=20;
@@ -523,10 +522,7 @@ void r_bat_bite(void)
 		if ( animframe==0 )
 			break;
 
-		//animframe=(ADDRESS)COMPUTE_ADDR(&animality_anims,animframe);
-		//gso_dmawnz(obj,animframe,animality_anims,0);
-		//alloc_cache((OIMGTBL *)animframe,&animality_anims,obj);
-		animframe=(ADDRESS)COMPUTE_ADDR((current_proc->pa8)->oheap,animframe);
+		animframe = (ADDRESS)ABS_ADDR((uint32*)ta0 - 1);
 		gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
 		alloc_cache((OIMGTBL *)animframe,(current_proc->pa8)->oheap,obj);
 		cutup_correct_pal();
@@ -781,12 +777,10 @@ void bit_in_half(void)
 	(current_proc->pa8)->oheap=(current_proc->pdata.p_otherguy)->oheap;             // switch to heap with art
 	get_char_ani(ANIM_TABLE2,ANIM_OCHAR_HALF);                                                                                      // get ptr to start of table
 	current_proc->pa9 += current_proc->pa8->ochar;                      // index into table
-	//current_proc->pa9=(void*)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(animframe));        // get ptr to act frame
-
-	animframe=COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));
-	animframe=COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(animframe));
-	animframe=COMPUTE_ADDR(animframe, sizeof(OIMGTBL));                                        // get to palette ptr
-	swpal((void *)GET_LONG(animframe),current_proc->pa8);
+	
+	animframe=ABS_ADDR(current_proc->pa9);                              // get ptr to act frame
+	animframe=ABS_ADDR(animframe);
+	swpal((OIMGTBL*)animframe + 1,current_proc->pa8);
 
 	current_proc->a10=(ADDRESS)current_proc->pa8;
 	cutup_correct_pal();
@@ -1203,10 +1197,9 @@ void animal_morph(uint16 pa10)
 	(current_proc->pa8)->oheap=animality_anims;             // make sure and restore at end of animality
 #endif
 
-	animframe=COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));
-	animframe=COMPUTE_ADDR(obj->oheap,GET_LONG(animframe));
-	animframe=COMPUTE_ADDR(animframe, sizeof(OIMGTBL));                               // get ptr palette
-	player_swpal(current_proc,(void*)GET_LONG(animframe),current_proc->pa8);
+	animframe=ABS_ADDR(current_proc->pa9);
+	animframe=ABS_ADDR(animframe);
+	player_swpal(current_proc, (OIMGTBL*)animframe + 1, current_proc->pa8);
 	do_next_a9_frame(current_proc->pa8);
 	process_sleep(0x10);
 

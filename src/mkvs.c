@@ -448,12 +448,12 @@ void create_1_piece(void *pa7,short pa0,short pa1,short pa2)
 
 	if ( pa2==0 )
 	{
-		current_proc->pa9=(void *)COMPUTE_ADDR(p1_heap,(GET_LONG(pa7)));
+		current_proc->pa9 = (ADDRESS*)ABS_ADDR(pa7);
 		ptemp=gmo_proc(p1_heap);
 	}
 	else
 	{
-		current_proc->pa9=(void *)COMPUTE_ADDR(p2_heap,(GET_LONG(pa7)));
+		current_proc->pa9 = (ADDRESS*)ABS_ADDR(pa7);
 		ptemp=gmo_proc(p2_heap);
 	}
 

@@ -85,6 +85,7 @@ MUGS mug_shot_table[] =
 
 #define mug_box mug_shot_table[7] // hidden smoke
 
+// TODO split to "KOMBAT ZONE: " + names
 char txt_subway[]="KOMBAT ZONE: THE SUBWAY";
 char txt_steet[]="KOMBAT ZONE: THE STREET";
 char txt_bank[]="KOMBAT ZONE: THE BANK";
@@ -643,7 +644,7 @@ void curs3(uint16 mug_index)
     pal = (current_proc->pdata.p_store4 == OID_CURSOR1) ? pal_flash1 : pal_flash2;
 
 	/* curs4 */
-    obj = get_single_obj((uint32)&SCURSOR, &psel_anims, pal, 1);
+    obj = get_single_obj((uint32)&SCURSOR, pal, 1);
 
 	alloc_cache(&SCURSOR,&psel_anims,obj);
 

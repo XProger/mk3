@@ -304,16 +304,9 @@ void baby_letter(void)
 
 	process_sleep(randu_minimum(0x10,0x10));
 
-#if 0
-	baby_text=(ADDRESS*)get_char_ani(ANIM_TABLE2,ANIM_BABY_LETTER);			// get ptr to baby_text table
-	(ADDRESS)current_proc->pa9=*(baby_text+current_proc->a11);				// get ptr to correct letter
-	current_proc->pa9=(void *)COMPUTE_ADDR(obj->oheap,current_proc->pa9);
-	gso_dmawnz_ns(obj,(ADDRESS)current_proc->pa9,obj->oheap,0);
-	alloc_cache((OIMGTBL *)current_proc->pa9,obj->oheap,obj);
-#endif
-
 	baby_text=heap;							// get ptr to letter table
 	current_proc->pa9=(ADDRESS*)(*(baby_text+current_proc->a10));				// get ptr to correct letter
+    ASSERT(0); // TODO baby_letter what pa9 contains? Is there GET_LONG missing?
 	current_proc->pa9=(void *)COMPUTE_ADDR(heap,current_proc->pa9);
 	gso_dmawnz_ns(obj,(ADDRESS)current_proc->pa9,heap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,heap,obj);
@@ -463,11 +456,12 @@ void do_rox(uint16 pa0,uint16 pa6,void *pa11)
 {
 	OBJECT *obj;
 	PROCESS *ptemp;
+    void *animframe = ABS_ADDR(pa11);
 
 	do
 	{
-		gso_dmawnz(obj,(ADDRESS)COMPUTE_ADDR(&bkgd_subway_anims,GET_LONG(pa11)),&bkgd_subway_anims,0);
-		alloc_cache(COMPUTE_ADDR(&bkgd_subway_anims,GET_LONG(pa11)),&bkgd_subway_anims,obj);
+		gso_dmawnz(obj,(ADDRESS)animframe,&bkgd_subway_anims,0);
+		alloc_cache(animframe,&bkgd_subway_anims,obj);
 
 		obj->oxpos.u.intpos=((OBJECT*)current_proc->a10)->oxpos.u.intpos;
 		obj->oypos.u.intpos=((OBJECT*)current_proc->a10)->oypos.u.intpos;
@@ -834,11 +828,10 @@ void fx_mercy(void)
 void new_mercy_pal(void)
 {
 	OBJECT *obj=current_proc->pa8;
-	OIMGTBL *animframe;
+	void *animframe;
 
-	animframe=(OIMGTBL *)COMPUTE_ADDR(obj->oheap,GET_LONG(current_proc->pa9));
-	animframe++;
-	swpal((void*)GET_LONG(animframe),obj);
+	animframe = ABS_ADDR(current_proc->pa9);
+	swpal((OIMGTBL*)animframe + 1, obj);
 	return;
 }
 
@@ -1029,7 +1022,7 @@ void skinny_blood(void)
 	current_proc->a10=(ADDRESS)current_proc->pa8;		// obj to follow
 	current_proc->pa9=(ADDRESS*)&a_skinny_blood;
 
-	animframe=(void*)COMPUTE_ADDR(&blood_anims,GET_LONG(current_proc->pa9));
+	animframe = ABS_ADDR(current_proc->pa9);
 	gso_dmawnz(obj,(ADDRESS)animframe,&blood_anims,0);
 	alloc_cache((OIMGTBL *)animframe,&blood_anims,obj);
 	lineup_1pwm(obj,(OBJECT*)current_proc->a10);
@@ -1100,12 +1093,8 @@ void fatality_drip(void)
 #endif
 	}
 
-	//animframe=get_char_ani(ANIM_TABLE2,ANIM_FATALITY);		// get ptr to fatality data
-	//animframe=COMPUTE_ADDR(obj->oheap,GET_LONG(animframe));					// get ptr to frame w/pal
-	//gso_dmawnz_ns_coor(obj,(ADDRESS)animframe,obj->oheap,0,SCX(0x0),SCY(0x50)+4);
-	//alloc_cache((OIMGTBL *)animframe,obj->oheap,obj);
 	heap=animframe=(void *)current_proc->a11;
-	animframe=COMPUTE_ADDR(heap,GET_LONG(animframe));					// get ptr to frame w/pal
+	animframe = ABS_ADDR(animframe);					// get ptr to frame w/pal
 	gso_dmawnz_ns_coor(obj,(ADDRESS)animframe,heap,0,SCX(0x0),SCY(0x50)+4);
 	alloc_cache((OIMGTBL *)animframe,heap,obj);
 	center_obj_x(obj);
@@ -1153,7 +1142,7 @@ void fx_animality(void)
 	process_sleep(0x20);
 
 	heap=animframe=(void*)current_proc->a11;			// get ptr to animality data
-	animframe=COMPUTE_ADDR(heap,GET_LONG(animframe));					// get ptr to frame
+	animframe = ABS_ADDR(animframe);					// get ptr to frame
 	gso_dmawnz_ns_coor(obj,(ADDRESS)animframe,heap,0,SCX(0x50),SCY(0x50)+4);
 	alloc_cache((OIMGTBL *)animframe,heap,obj);
 
@@ -2422,6 +2411,7 @@ void one_dizzy_bolt(void)
 {
 	OBJECT *obj;
 	uint16 ta7;
+    void *animframe;
 
 	process_sleep(randu(30));		// random wait
 
@@ -2430,10 +2420,10 @@ void one_dizzy_bolt(void)
 
 	ta7=(current_proc->pa8)->ochar;
 
-	get_char_ani(ANIM_TABLE2,ANIM_ROBO_BOLT);
-
-	gso_dmawnz(obj,(ADDRESS)(COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9))),(current_proc->pa8)->oheap,0);
- 	alloc_cache((OIMGTBL *)(COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9))),obj->oheap,obj);
+    animframe = get_char_ani(ANIM_TABLE2,ANIM_ROBO_BOLT);
+    animframe = ABS_ADDR(current_proc->pa9);
+	gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
+ 	alloc_cache((OIMGTBL *)animframe,obj->oheap,obj);
 	obj->oid=OID_BOLT;
 
 	obj->ochar=ta7;
@@ -2767,13 +2757,13 @@ void trail_proc(void)
 		current_proc->a0=oa11->ochar;
 		current_proc->pa8=oa11;
 		get_char_ani(ANIM_TABLE1,ANIM_STANCE);
-		current_proc->a5=(ADDRESS)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(current_proc->pa9));
+		current_proc->a5 = (ADDRESS)ABS_ADDR(current_proc->pa9);
 
 		ptemp=CREATE(get_jc_pid(),shadow_dummy_proc);
 
 //WIN95: Fix a bad use of palette ram call 
 //		get_multi_obj((ADDRESS *)current_proc->a5,&(ptemp->pdata),oa11->oheap,PFLAG_PALLOAD);
-		get_multi_obj((ADDRESS *)current_proc->a5,NULL,oa11->oheap,PFLAG_PALLOAD);
+		get_multi_obj((ADDRESS *)current_proc->a5,NULL,PFLAG_PALLOAD);
 
 		(current_proc->pa8)->oid=get_shadow_oid(oa11);
 
@@ -2998,16 +2988,16 @@ void special_spawn_1_piece(GSEXPLODE *gtbl,short xpos,short ypos,uint16 flip)
 	{
 		heap=obj->oheap;
 		obj->oheap=finish_heap_ptr;
-		animframe=(void*)get_his_char_ani(ANIM_TABLE2,gtbl->g_anim);		// get ptr to anim offset
-		animframe=(void*)COMPUTE_ADDR(obj->oheap,GET_LONG(animframe));	// get ptr to frame
+		animframe = (void*)get_his_char_ani(ANIM_TABLE2,gtbl->g_anim);		// get ptr to anim offset
+		animframe = ABS_ADDR(animframe);	// get ptr to frame
 		gso_dmawnz(obj,(ADDRESS)animframe,obj->oheap,0);
  		alloc_cache(animframe,obj->oheap,obj);
 		(current_proc->pdata.p_otherguy)->oheap=heap;
 	}
 	else
 	{
-		animframe=(void*)get_his_char_ani(ANIM_TABLE2,gtbl->g_anim);		// get ptr to anim offset
-		animframe=(void*)COMPUTE_ADDR(obj->oheap,GET_LONG(animframe));	// get ptr to frame
+		animframe = (void*)get_his_char_ani(ANIM_TABLE2,gtbl->g_anim);		// get ptr to anim offset
+		animframe = ABS_ADDR(animframe);	// get ptr to frame
 		gso_dmawnz(obj,(ADDRESS)animframe,obj->oheap,0);
  		alloc_cache(animframe,obj->oheap,obj);
 	}
@@ -3953,8 +3943,8 @@ OBJECT *get_a_limb(uint16 pa0)
 	void *animframe;
 	OBJECT *obj;
 
-	animframe=get_char_ani(ANIM_TABLE2,limb_table[pa0]);
-	animframe=(void*)COMPUTE_ADDR((current_proc->pa8)->oheap,GET_LONG(animframe));
+	animframe = get_char_ani(ANIM_TABLE2,limb_table[pa0]);
+	animframe = ABS_ADDR(animframe);
 
 	gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
 	alloc_cache((OIMGTBL *)animframe,(current_proc->pa8)->oheap,obj);

@@ -25,7 +25,7 @@
 #include "mkguys.h"
 #include "psxsnd.h"
 
-#define CHARACTER_SEL_ANITABS(index) (void*)((ADDRESS)character_sel_anitabs + (ADDRESS)character_sel_anitabs[index])
+#define CHARACTER_SEL_ANITABS(index) ABS_ADDR(character_sel_anitabs + index)
 
 /* player select animation tables */
 sint16 shadow_adjustments[] =
@@ -207,26 +207,23 @@ void get_player_palette(sint32 ugly, sint32 swap)
     OBJECT *obj = current_proc->pa8;
     void *pal = NULL;
     sint32 colors;
+    sint32 *animtab;
+    void *animframe;
 
     if (gstate == PS_POST_PSEL) 
     {
         // player selection screen has own palette table (2 per character - default & ugly)
-        pal = COMPUTE_ADDR(character_sel_pals, character_sel_pals[obj->ochar]);
+        pal = ABS_ADDR(character_sel_pals + obj->ochar);
     }
     else
     {
         // in-game characters have own palettes
-        ADDRESS *animtab;
-        uint32 animframe;
+        animtab = (sint32*)obj->oheap;
+        animtab = (sint32*)ABS_ADDR(animtab + ANIM_STANCE);
 
-        animtab = (ADDRESS*)obj->oheap;
-        animtab = (ADDRESS*)COMPUTE_ADDR(obj->oheap, *(animtab + ANIM_STANCE));
-
-        animframe=GET_LONG(animtab);
-        animframe=(uint32)((ADDRESS*)COMPUTE_ADDR(obj->oheap,animframe));
-        animframe=GET_LONG(animframe);
-        animframe=(uint32)((OIMGTBL*)COMPUTE_ADDR(obj->oheap,animframe)+1);
-        pal = COMPUTE_ADDR(obj->oheap, GET_LONG(animframe));
+        animframe = ABS_ADDR(animtab);              // frame
+        animframe = ABS_ADDR(animframe);            // image table
+        pal = ABS_ADDR((OIMGTBL*)animframe + 1);    // pal
     }
 
     // 0 nice
@@ -388,18 +385,19 @@ OBJECT *make_player_obj(uint16 pchar,uint16 f_shad,uint16 player,void *heap,void
 
 	palflag=(player==0) ? PFLAG_FIGHTER:(PFLAG_FIGHTER|PFLAG_FIGHTER2);
 
-	animframe=(ADDRESS *)COMPUTE_ADDR(heap,*((ADDRESS *)heap));			// frame #1 stance
+	animframe=(ADDRESS *)ABS_ADDR(heap);			// frame #1 stance
 
 	/* mpo5 */
 	while (*animframe==ANI_OCHAR_JUMP)
 	{
 		animframe+=2;
-		animframe=(ADDRESS *)COMPUTE_ADDR(heap,*(animframe));
+		animframe=(ADDRESS *)ABS_ADDR(animframe);
 	}
 
 	/* mpo7 */
-	obj=get_multi_obj((ADDRESS *)COMPUTE_ADDR(heap,*animframe),mram,heap,palflag);			// init the object (palflag set for fighters)
+	obj=get_multi_obj((ADDRESS*)ABS_ADDR(animframe),mram,palflag);			// init the object (palflag set for fighters)
 
+    obj->oheap = heap; // TODO we must use something to store anim tables address!
 	obj->ochar=pchar;								// set character
 
 	obj->oflags |=(M_FIGHTER);					// set fighter flag for sony vram management
@@ -491,10 +489,9 @@ void ochar_bank_bit(OBJECT *pa8)
 ******************************************************************************/
 void *get_char_ani(uint16 tableindex,sint16 animnum)
 {
-	ADDRESS *animtab;
-
-	animtab=(tableindex==ANIM_TABLE1) ? (ADDRESS *)(current_proc->pa8->oheap):((ADDRESS *)(current_proc->pa8->oheap)+ANIM_TABLE2_OFFSET);
-	return(current_proc->pa9=(ADDRESS *)COMPUTE_ADDR(current_proc->pa8->oheap,(*(animtab+animnum))));
+    sint32 *animtab;
+    animtab = (tableindex == ANIM_TABLE1) ? (sint32*)(current_proc->pa8->oheap) : ((sint32*)(current_proc->pa8->oheap) + ANIM_TABLE2_OFFSET);
+    return current_proc->pa9 = (ADDRESS*)ABS_ADDR(animtab + animnum);
 }
 
 /******************************************************************************
@@ -616,17 +613,17 @@ static uint8 stance_speeds[] = {
 	/* stset0 */
 	while (GET_LONG(current_proc->a7)==ANI_OCHAR_JUMP)		// are we at the "loop back pt"
 	{
-		current_proc->a7 += 2 * sizeof(ADDRESS);
+		current_proc->a7 += 2 * sizeof(sint32);
 		current_proc->a7=GET_LONG(current_proc->a7);
 	}
 
 	/* stset1 */
-	current_proc->a7 += 6 * sizeof(ADDRESS);			// set least this far
+	current_proc->a7 += 6 * sizeof(sint32);			// set least this far
 
 	/* stset3 */
 	while (GET_LONG(current_proc->a7)!=ANI_JUMP)		// are we at the "loop back pt"
 	{
-		current_proc->a7 += sizeof(ADDRESS);
+		current_proc->a7 += sizeof(sint32);
 	}
 
 	if (current_proc->a5>current_proc->a7)			// we were not in stance ---> new ani
