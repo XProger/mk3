@@ -125,6 +125,7 @@
 /**************************************************************************
 			  GAME STATE EQUATES
 ***************************************************************************/
+#define GS_NONE			0x00
 #define GS_AMODE		0x01			/* game is in attract mode */
 #define GS_FIGHTING		0x02
 #define GS_BUYIN		0x03
@@ -144,6 +145,7 @@
 #define GS_PITFALL		0x11			/* falling down the pit */
 #define GS_SPACE_GAME	0x12
 #define GS_UNLOCK_SMOKE	0x13
+#define GS_UNKNOWN		0x14
 #define GS_OPTIONS		0x15			/* options screen state */
 
 /* when adding entries, add to jump table, start_gstate_jumps */

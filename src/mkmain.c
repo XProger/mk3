@@ -105,25 +105,25 @@ void start_entry(uint16 *pstate,uint16 poffset)
 	/* BASED ON GAME STATE EXECUTE CORRECT ACTION */
 	switch (gstate)
 	{
-		case 0x00:							// 0 -
-		case 0x08:							// 8 - diags
-		case 0x09:							// 9 - chop sequence
-		case 0x0a:							// a - enter initials
-		case 0x0c:							// c - octopus ??
-		case 0x0d:							// d - post player select fade
-		case 0x0e:							// e -
-		case 0x0f:							// f - intro effect
-		case 0x10:							// 10 -
-		case 0x11:							// 11 -
-		case 0x12:							// 12 -
-		case 0x13:							// 13 -
-		case 0x14:							// 14 -
-		case 0x15:							// 15 - already in options death
+		case GS_NONE:						// 0 -
+		case GS_DIAG:						// 8 - diags
+		case GS_VS:							// 9 - chop sequence
+		case GS_INITIALS:					// a - enter initials
+		case GS_OCTOPUS:					// c - octopus ??
+		case GS_POST_PSEL:					// d - post player select fade
+		case GS_BARGE:						// e -
+		case GS_SEC_INTRO:					// f - intro effect
+		case GS_DEBUG:						// 10 -
+		case GS_PITFALL:					// 11 -
+		case GS_SPACE_GAME:					// 12 -
+		case GS_UNLOCK_SMOKE:				// 13 -
+		case GS_UNKNOWN:					// 14 -
+		case GS_OPTIONS:					// 15 - already in options death
 			process_suicide();
 			break;
 
-		case 0x01: 							// 1 - attract mode
-		case 0x0b:							// b - game over start!!
+		case GS_AMODE: 						// 1 - attract mode
+		case GS_GAMEOVER:					// b - game over start!!
 			/* amode_game_start */
 			/* Note: This is an addition to the arcade game.
 				This is where we hooked in the option stuff
@@ -146,13 +146,13 @@ void start_entry(uint16 *pstate,uint16 poffset)
 
 			/* MUST FALL INTO do_pstate_jump case */
 
-		case 0x03:							// 3 - buyin
-		case 0x04:							// 4 - fighter select
+		case GS_BUYIN:						// 3 - buyin
+		case GS_PSEL:						// 4 - fighter select
 			/* do_pstate_jump */
 			switch (*pstate)
 			{
-				case 0x01:					// 1 - active
-				case 0x04:					// 4 -
+				case PS_ACTIVE:				// 1 - active
+				case PS_POST_PSEL:			// 4 -
 				case 0x05:					// 5 -
 				case 0x06:					// 6 -
 				case 0x07:					// 7 -
@@ -164,7 +164,7 @@ void start_entry(uint16 *pstate,uint16 poffset)
 					start_a_game(pstate,poffset);
 					break;
 
-				case 0x02:					// 2 - buyin
+				case PS_BUYIN:				// 2 - buyin
 					/* buyin_check */
 					if (count_active_players()==0 && credits==0 && f_freeplay==0)
 						process_suicide();					// one player game with no credits, its over with
@@ -172,7 +172,7 @@ void start_entry(uint16 *pstate,uint16 poffset)
 					start_a_game(pstate,poffset);
 					break;
 
-				case 0x03:					// 3 - auto select check
+				case PS_PSEL:				// 3 - auto select check
 					if (&p1_state==pstate)
 					{
 						current_proc->a5=MASK_JUP;		// p1 up mask
@@ -181,7 +181,7 @@ void start_entry(uint16 *pstate,uint16 poffset)
 					}
 					else
 					{
-						current_proc->a5=MASK_JUP<<16;		// p2 up mask
+						current_proc->a5=MASK_JUP<<16;	// p2 up mask
 						current_proc->a6=FT_LK;
 						current_proc->a0=PID_P2SEL;
 					}
@@ -206,7 +206,7 @@ void start_entry(uint16 *pstate,uint16 poffset)
 			}	/* pstate switch */
 			break;
 
-		case 0x02:							// 2 - fighting
+		case GS_FIGHTING:					// 2 - fighting
 			if (*pstate==PS_ACTIVE) 	// player is active so he is allowed to pause game
 			{
 				/* pause game */
@@ -220,9 +220,9 @@ void start_entry(uint16 *pstate,uint16 poffset)
 				pause_hold(poffset);
 				process_suicide();
 			}
-		case 0x05:							// 5 - bonus count
-		case 0x06:							// 6 - pre-fight setup
-		case 0x07:							// 7 - round intro
+		case GS_BONUS:						// 5 - bonus count
+		case GS_PFSETUP:					// 6 - pre-fight setup
+		case GS_ROUND_INTRO:				// 7 - round intro
 			/* barge_game_start */
 			if (*pstate==PS_ACTIVE || f_death>0)
 				process_suicide();
@@ -250,6 +250,7 @@ void start_entry(uint16 *pstate,uint16 poffset)
 	SHOULD ONLY GET TO THIS CODE FROM ONE OF THE ABOVE CASES
 	NOTHING SHOULD FALL THROUGH TO THIS POINT!!!
 */
+    ASSERT(0);
 	while (1);
 }
 

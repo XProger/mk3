@@ -1452,7 +1452,7 @@ void auto_player_select(void)
 	if ((ta0=process_exist(PID_MASTER,0xFFFF))!=NULL)
 	{
 		if (ta0->p_comp_flag==PC_PSEL_WAIT)
-			ta0->a11=0x40*5;				// tell him to wait nol longer
+			ta0->a11=0x40*5;				// tell him to wait no longer
 	}
 
 	/* aps0 */

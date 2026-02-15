@@ -243,6 +243,7 @@ void boonpal_stuff(void)
 	uint16 color_a;
 	uint16 color_b;
 	sint32 sleep;
+    sint32 i;
 
     fl_ptr = (uint16*)current_proc->a11;
 
@@ -254,9 +255,15 @@ void boonpal_stuff(void)
 
     while (1)
     {
-        pal[0] = color_a;
+        for (i = 0; i < 16; i++)
+        {
+            pal[i] = color_a;
+        }
         process_sleep(sleep);
-        pal[0] = color_b;
+        for (i = 0; i < 16; i++)
+        {
+            pal[i] = color_b;
+        }
         process_sleep(sleep);
     }
 }
