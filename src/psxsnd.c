@@ -1,4 +1,4 @@
-#include "psxcd.h"
+#include "system.h"
 #include "psxsnd.h"
 #include "mk3snd.h"
 #include "mkfile.h"

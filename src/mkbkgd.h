@@ -433,13 +433,10 @@ extern void *dlists_end2[];
 // - mkbgname
 #define combo_heap              common_heap[0x00000664]
 #define name_anim_imgs          common_heap[0x000006c4]
-#define combo_perm_list         common_heap[0x0000070c]
-#define misc_perm_list          common_heap[0x0000071c]
-
-#define damage_s                GET_ITEM(combo_perm_list, combo_perm_list, 0)
-#define hit_s                   GET_ITEM(combo_perm_list, combo_perm_list, 1)
-#define DANGER                  GET_ITEM(combo_perm_list, combo_perm_list, 2)
-#define TOASTY                  GET_ITEM(misc_perm_list, misc_perm_list, 0)
+#define DANGER                  &common_heap[0x00000664]
+#define TOASTY                  &common_heap[0x0000067c]
+#define damage_s                &common_heap[0x00000694]
+#define hit_s                   &common_heap[0x000006ac]
 
 // - mktext
 #define pf_credit_info1         (FNTSETUP*)&common_heap[0x00000724]
@@ -510,17 +507,18 @@ extern void *dlists_end2[];
 #define FITEYEL_P               (uint16*)&common_heap[0x000012c4]
 #define MERCYA_P                (uint16*)&common_heap[0x00001308]
 #define SCORE_P                 (uint16*)&common_heap[0x000014ec]
-#define BLACK_p                 (uint16*)&common_heap[0x000015e0]
-#define WHITE_p                 (uint16*)&common_heap[0x00001604]
-#define LOADING_P               (uint16*)&common_heap[0x00001628]
-#define YELLOW_p                (uint16*)&common_heap[0x00001724]
-#define pal_flash1              (uint16*)&common_heap[0x00001748]
-#define pal_flash2              (uint16*)&common_heap[0x0000174c]
-#define pal_flash3              (uint16*)&common_heap[0x00001750]
-#define pal_red                 (uint16*)&common_heap[0x00001754]
-#define bpal_black_P            (uint16*)&common_heap[0x00001758]
-#define bpal_white_P            (uint16*)&common_heap[0x00001798]
-#define BUZZER                  (uint16*)&common_heap[0x000017d8]
+#define pal_white               (uint16*)&common_heap[0x00001600]
+#define LOADING_P               (uint16*)&common_heap[0x00001620]
+#define pal_yellow              (uint16*)&common_heap[0x0000171c]
+#define pal_flash1              (uint16*)&common_heap[0x00001740]
+#define pal_flash2              (uint16*)&common_heap[0x00001744]
+#define pal_flash3              (uint16*)&common_heap[0x00001748]
+#define pal_red                 (uint16*)&common_heap[0x0000174c]
+#define bpal_black_P            (uint16*)&common_heap[0x00001750]
+#define bpal_white_P            (uint16*)&common_heap[0x00001790]
+#define BUZZER                  (uint16*)&common_heap[0x000017d0]
+#define img_font                &common_heap[0x00001854]
+
 #define SHADOW_P                bpal_black_P
 
 // mktitle

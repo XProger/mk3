@@ -12,7 +12,6 @@
 #include "system.h"
 #include "mkbkgd.h"
 #include "mkobj.h"
-#include "psxcd.h"
 #include "mkos.h"
 #include "mkgame.h"
 #include "mkinit.h"
@@ -2458,11 +2457,11 @@ void start_tune(void)
 		current_proc->p_comp_flag=999;				// quick hack before airport to prevent music during babality after mercy??????
 
 	/* wait until fight intro stream done */
-	do
-	{
-		results=psxcd_elapsed_sectors();
-		process_sleep(1);
-	} while ( results<250 );
+	//do
+	//{
+	//	results=psxcd_elapsed_sectors();
+	//	process_sleep(1);
+	//} while ( results<250 );
 
 	if ( winner_status!=3 && f_death==0)
 	{

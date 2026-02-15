@@ -45,7 +45,7 @@ IOInfo clearInfo = {
     { NULL, 320 * 240 * 2 }
 };
 
-#define MAX_SPRITES 32
+#define MAX_SPRITES 128
 Sprite sprites[MAX_SPRITES];
 Sprite *sprite_last;
 
@@ -317,6 +317,52 @@ void draw_clear(void)
 void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
 {
 	//
+}
+
+void DrawGlyph(PRIM *p)
+{
+    Sprite *sprite;
+    uint32 w, h;
+    uint8 *src = p->image;
+    uint32 woffset, skipx;
+
+    woffset = ((uint16*)src)[0] >> 3; // bitmap pitch in 32-bit words
+    skipx = p->sx & 7;
+
+    w = p->flags & 0xFFFF;
+    h = p->flags >> 16;
+
+    sprite = sprite_last++;
+    sprite->ccb_Flags =
+        CCB_NPABS |
+        CCB_SPABS |
+        CCB_PPABS |
+        CCB_LDSIZE |
+        CCB_LDPRS |
+        CCB_LDPPMP |
+        CCB_LDPLUT |
+        CCB_CCBPRE |
+        CCB_YOXY |
+        CCB_ACSC |
+        CCB_ALSC |
+        CCB_ACW |
+        CCB_ACCW |
+        CCB_ACE |
+        CCB_NOBLK;
+    sprite->ccb_SourcePtr = (uint32*)src + 1 + (p->sx >> 3) + p->sy * woffset;
+    sprite->ccb_NextPtr = sprite + 1;
+    sprite->ccb_PLUTPtr = p->clut;
+    sprite->ccb_XPos = p->x << 16;
+    sprite->ccb_YPos = p->y << 16;
+    sprite->ccb_HDX = 1 << 20;
+    sprite->ccb_HDY = 0;
+    sprite->ccb_VDX = 0;
+    sprite->ccb_VDY = 1 << 16;
+    sprite->ccb_HDDX = 0;
+    sprite->ccb_HDDY = 0;
+    sprite->ccb_PIXC = PPMPC_MF_8 | PPMPC_SF_8;
+    sprite->ccb_PRE0 = ((h - PRE0_VCNT_PREFETCH) << PRE0_VCNT_SHIFT) | PRE0_BPP_4 | (skipx << PRE0_SKIPX_SHIFT);
+    sprite->ccb_PRE1 = ((w + skipx - PRE1_TLHPCNT_PREFETCH) << PRE1_TLHPCNT_SHIFT) | PRE1_TLLSB_PDC0 | ((woffset - PRE1_WOFFSET_PREFETCH) << PRE1_WOFFSET8_SHIFT);
 }
 
 void DrawPrim(PRIM *p)

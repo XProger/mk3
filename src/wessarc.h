@@ -1,8 +1,7 @@
 #ifndef _WESSARC_H
 #define _WESSARC_H
 
-//#include "psxspu.h"
-#include "psxcd.h"
+#include "system.h"
 
 enum DriverIds {NoSound_ID,PSX_ID,GENERIC_ID=50};
 
@@ -335,9 +334,6 @@ extern void (**CmdFuncArr[10])(track_status *);
 extern volatile int SeqOn;
 extern volatile uint32 millicount;
 extern volatile int WessTimerActive;
-
-typedef PsxCd_File Wess_File_IO_Struct;
-typedef PsxCd_File Wess_Data_IO_Struct;
 
 extern short GetIntsPerSec(void);
 extern uint32 CalcPartsPerInt(short ips,short ppq,short qpm);

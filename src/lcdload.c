@@ -1,7 +1,7 @@
 // Reconstruido por Erick Vasquez Garcia 16/05/2019 [GEC]
 // Update 20/10/2019 [GEC]
 
-#include "psxcd.h"
+#include "system.h"
 #include "wessapi.h"
 #include "lcdload.h"
 #include "wessarc.h"

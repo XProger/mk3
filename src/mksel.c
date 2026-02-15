@@ -19,7 +19,6 @@
 #include "mktext.h"
 #include "mkinit.h"
 #include "mkgame.h"
-#include "psxcd.h"
 #include "mkfile.h"
 #include "mkmain.h"
 #include "mkguys.h"
@@ -214,26 +213,9 @@ void player_select(void)
 
 	/* psel2 */
 	if (curback<=10)
-//WIN95:		pds_centered(background_names[curback],SCX(0xc8),SCY(0xec)+12);
-		pds_centered(background_names[curback],SCX(0xc8),SCY(0xec)+8);
-
-//WIN95:
-	{
-		char *str;
-		char buffer[40];
-		str = MapStartKeyToString(1);
-		if ( str )
-		{
-			strcpy(buffer,"PRESS ");
-			strcat(buffer,str);
-			strcat(buffer, " TO SELECT PLAYER 2" );
-		}
-		else
-		{
-			strcpy(buffer,"NO PLAYER 2 START - KONFIGURE KEYBOARD");
-		}
-		pds_centered(buffer,SCX(0xc8),SCY(0xec)+26);
-	}
+    {
+        pds_centered(background_names[curback],SCX(0xc8),SCY(0xec)+12);
+    }
 
 	/* psela */
 	position_badge();
@@ -316,7 +298,8 @@ void psel6(void)
 	while (exprc(PID_P1SEL)!=NULL || exprc(PID_P2SEL)!=NULL)
 	{
 		current_proc->p_comp_flag=PC_PSEL_WAIT;
-		process_sleep(3);
+		//process_sleep(3); // TODO og
+		process_sleep(1);
 
 		/* NOTE: this is a mod from the arcade.  The arcade changes the stack and return address of this
 				 process when it is sleeping if another player joins in.  We cannont due this easily in C
@@ -331,7 +314,7 @@ void psel6(void)
 		}
 
 		/* waiting_for_psel */
-		if (0)//(--current_proc->a11==0) // TODO psel restore timeout
+		if (0)//(--current_proc->a11==0) // TODO og psel restore timeout
 		{
 			/* psel9 */
 			force_psel_choice(PID_P1SEL);		// timeout, force choice now
@@ -357,7 +340,7 @@ void psel6(void)
 	}
 
 	/* psel4 */
-	process_sleep(0x20);
+	//process_sleep(0x20); // TODO og
 
 	p1_state=((sint16)p1_char!=-1) ? PS_ACTIVE:0;		// activate dudes
 
@@ -365,7 +348,7 @@ void psel6(void)
 
 	gstate=GS_POST_PSEL;					// game state: post player select
 
-	process_sleep(0x30);
+	//process_sleep(0x30); // TODO og
 
 	dallobj(OID_CURSOR1);
 	dallobj(OID_CURSOR2);					// delete cursor objects
@@ -665,7 +648,7 @@ void curs3(uint16 mug_index)
 		ermac(5);
 	obj->osize.yx=0x000a000a;
 
-    obj->opal = pal;
+    obj->opal = pal_white;
 	obj->oid=current_proc->pdata.p_store4;
 	obj->ozval=2;
 
@@ -682,8 +665,7 @@ void curs3(uint16 mug_index)
 	}
 
 	/* curs5, setup object for display */
-	//obj->header.tpage=font_lists[FONT_15].f_tpage;
-    obj->image = NULL; // TODO image cursor font
+    obj->image = img_font;
 	obj->header.t_xoffset=fptr->u0;
 	obj->header.t_yoffset=fptr->v0;
 	obj->header.t_width=fptr->w;
@@ -692,7 +674,7 @@ void curs3(uint16 mug_index)
 	((OBJECT *)(current_proc->pa9))->oslink=(PROCESS*)obj;
 
 	/* set coords */
-	obj->oxpos.u.intpos=mug_shot_table[mug_index].m_xpos+22-3-8+5;
+	obj->oxpos.u.intpos=mug_shot_table[mug_index].m_xpos + (38 - fptr->w) / 2;
 	obj->oypos.u.intpos=mug_shot_table[mug_index].m_ypos+current_proc->a5-10;
 
 	insert_object(obj,&objlst);
@@ -706,7 +688,7 @@ void curs3(uint16 mug_index)
 	/*********************************/
 
 	process_sleep(0x1);
-	//process_sleep(0x20); // og
+	//process_sleep(0x20); // TODO og
 	current_proc->a10=0;			// joy debounce
 
 	/* cmove3 */
@@ -746,6 +728,11 @@ void curs3(uint16 mug_index)
             jpad = pad_hit_state >> 16;
         }
 
+        if (jpad)
+        {
+            current_proc->a10 = IN_UI_DELAY; // set repeat delay
+        }
+
         if (current_proc->a10 == 0)
         {
             jpad = *current_proc->pdata.p_joyport;
@@ -753,7 +740,11 @@ void curs3(uint16 mug_index)
 
 		if (jpad) // any joy movement and debounce speed
 		{
-            current_proc->a10 = 12;   // debounce speed
+            if (current_proc->a10 == 0) // don't interrupt repeat delay
+            {
+                current_proc->a10 = IN_UI_DEBOUNCE; // debounce speed
+            }
+
             current_proc->a1 = *((uint16*)(current_proc->pdata.p_mychar));	// get current ochar
 
             /* joystick up */
@@ -1652,66 +1643,79 @@ void badge_spinner(void)
 ******************************************************************************/
 void select_background(void)
 {
-	OBJECT *obj;
-	uint16 jpad;
-	uint16 oldback=0xffff;
+    OBJECT *obj;
+    uint16 jpad;
+    uint16 oldback = 0xffff;
 
-	/* setup joy */
-	dallobj(OID_TEXT);			// remove old text
+    /* setup joy */
+    dallobj(OID_TEXT);      // remove old text
 
-	p15_centered(txt_select_back,SCX(0xc8),SCY(0xb)+8);
+    p15_centered(txt_select_back, SCX(0xc8), SCY(0xb) + 8);
 
-	obj=(OBJECT *)&objlst2;
-	while((obj=obj->olink)!=NULL)
-		obj->oid=OID_R1;				// change all text id --> oid_r1
+    obj = (OBJECT*)&objlst2;
+    while ((obj = obj->olink) != NULL)
+    {
+        obj->oid = OID_R1;  // change all text id --> oid_r1
+    }
 
-	current_proc->a10=0;	// debounce
-	current_proc->pdata.p_store5=0x60*5;					// time to select kombat zone
+    current_proc->a10 = 0;                          // debounce
+    current_proc->pdata.p_store5 = 0x60 * 5;        // time to select kombat zone
 
-	do
-	{
-		jpad=swcurr.u.p1pad|swcurr.u.p2pad;
-		if (current_proc->a10!=0)
-			current_proc->a10--;
+    do
+    {
+        process_sleep(1);
 
-		if ((jpad & MASK_JLEFT) && current_proc->a10==0)
-		{
-			/* down # */
-			current_proc->a10=12;
+        if (current_proc->a10 != 0)
+        {
+            current_proc->a10--;
+        }
 
-			curback--;
-			if ((sint16)curback<0)
-				curback=MAX_BACKGROUNDS;
+        jpad = (pad_hit_state & 0xFFFF) | (pad_hit_state >> 16);
 
-		}
-		else
-		{
-			if ((jpad & MASK_JRIGHT) && current_proc->a10==0)
-			{
-				/* up # */
-				current_proc->a10=12;
+        if (jpad)
+        {
+            current_proc->a10 = IN_UI_DELAY;
+        }
 
-				curback++;
+        if (current_proc->a10 == 0)
+        {
+            jpad = swcurr.u.p1pad | swcurr.u.p2pad;
+        }
 
-				if (curback>MAX_BACKGROUNDS)
-					curback=0;
-			}
-		}
+        if (jpad & (MASK_JLEFT | MASK_JRIGHT))
+        {
+            if (jpad & MASK_JLEFT)
+            {
+                curback--;
+                if (curback < 0)
+                    curback = MAX_BACKGROUNDS;
 
-		if (oldback!=curback)
-		{
-			oldback=curback;
-			dallobj(OID_TEXT);
-			lm_setup(pf_bk_setup);
-			mk_printf(background_names[curback]);
-		}
-		process_sleep(1);
-	}
-	while((jpad & (P1B0|P1B2|P1B3|P1SF2|P1B1|P1B4))==0 && (--current_proc->pdata.p_store5>0));
+            }
+            else if (jpad & MASK_JRIGHT)
+            {
+                curback++;
+                if (curback > MAX_BACKGROUNDS)
+                    curback = 0;
+            }
+
+            if (current_proc->a10 == 0)
+            {
+                current_proc->a10 = IN_UI_DEBOUNCE;
+            }
+        }
+
+        if (oldback != curback)
+        {
+            oldback = curback;
+            dallobj(OID_TEXT);
+            lm_setup(pf_bk_setup);
+            mk_printf(background_names[curback]);
+        }
+
+    } while ((jpad & (P1B0 | P1B2 | P1B3 | P1SF2 | P1B1 | P1B4)) == 0 /*&& (--current_proc->pdata.p_store5 > 0)*/); // TODO og restore kombat zone timer
 
 	tsound(0xd);
 
 	dallobj(OID_TEXT);
 	dallobj(OID_R1);
-	return;
 }

@@ -23,7 +23,6 @@
 #include "mkbuyin.h"
 #include "mksound.h"
 #include "mkdiag.h"
-#include "psxcd.h"
 
 #include "mkfx.h"
 
@@ -464,7 +463,7 @@ void countdown_objects(void)
 		ermac(5);
 
 	obj->osize.yx=0x000a000a;
-    obj->opal = WHITE_p;
+    obj->opal = pal_white;
 
 	obj->ozval=2;
 	buyin_pick(&x,&y);

@@ -436,7 +436,7 @@ void count_down_timer(void)
 	if ((objnum=get_object())==NULL)
 		ermac(5);
 	objnum->osize.yx=0x000a000a;
-    objnum->opal = WHITE_p;
+    objnum->opal = pal_white;
 	objnum->ozval=2;
 	shape_buyin_num(9,objnum);
 	objnum->oypos.u.intpos=SCY(0xa0);

@@ -4,10 +4,7 @@ cls
 echo Select platform:
 echo  1. WIN
 echo  2. 3DO
-echo  3. MKTITLE.OVL
-echo  4. MKOPTION.OVL
-echo  5. MKPSEL.OVL
-echo  6. MKSELVIC.OVL
+echo  3. COMMON.OVL
 echo.
 
 set ML_EXE="C:\msys64\mingw64\bin\uasm.exe"
@@ -29,39 +26,13 @@ set DEFINE=
 set BIN_PATH=..\..\bin
 if /I '%INPUT%'=='3' goto :test1
 
-set DEFINE=
-set BIN_PATH=..\..\bin
-if /I '%INPUT%'=='4' goto :test2
-
-set DEFINE=
-set BIN_PATH=..\..\bin
-if /I '%INPUT%'=='5' goto :test3
-
-set DEFINE=
-set BIN_PATH=..\..\bin
-if /I '%INPUT%'=='6' goto :test4
-
 goto :select
 
 :test1
-    call :ovl attract\title ATTRACT MKTITLE
-    exit /b
-
-:test2
-    call :ovl attract\option ATTRACT MKOPTION
-    exit /b
-    
-:test3
-    call :ovl attract\psel ATTRACT MKPSEL
-    exit /b
-    
-:test4
-    call :ovl attract\selvic ATTRACT MKSELVIC
+    call :ovl common . COMMON
     exit /b
 
 :convert
-
-
 mkdir %BIN_PATH% 2>nul
 mkdir %BIN_PATH%\ATTRACT 2>nul
 mkdir %BIN_PATH%\BIOS 2>nul
@@ -87,8 +58,7 @@ mkdir %BIN_PATH%\SWAT 2>nul
 mkdir %BIN_PATH%\TUSK 2>nul
 mkdir %BIN_PATH%\VS 2>nul
 
-call :ovl common . TITLE
-call :ovl common . GAME
+call :ovl common . COMMON
 
 call :fxdata
 call :chars

@@ -1,0 +1,63 @@
+	PUBLIC _combo_heap
+_combo_heap:
+
+_DANGER:
+	SD _DANGER_TPG-_combo_heap
+	SW 43,9,0,0
+	SD _WHITE_p-_combo_heap
+_DANGER_TPG:
+	SW 0,139,41,0
+
+_TOASTY:
+	SD _TOASTY_TPG-_combo_heap
+	SW 78,70,0,0
+	SD _LOADING_P-_combo_heap
+_TOASTY_TPG:
+	SW 0,0,170,0
+
+_damage_s:
+	SD _damage_s_TPG-_combo_heap
+	SW 65,10,0,0
+	SD _WHITE_p-_combo_heap
+_damage_s_TPG:
+	SW 0,0,0,0
+
+_hit_s:
+	SD _hit_s_TPG-_combo_heap
+	SW 26,10,0,0
+	SD _WHITE_p-_combo_heap
+_hit_s_TPG:
+	SW 0,65,0,0
+
+ 	PUBLIC _name_anim_imgs
+_name_anim_imgs:
+	SD N_KANO_IMG - _name_anim_imgs
+	SD N_SONYA_IMG - _name_anim_imgs
+	SD N_JAX_IMG - _name_anim_imgs
+	SD N_NIGHTWOLF_IMG - _name_anim_imgs
+	SD N_SUBZERO_IMG - _name_anim_imgs
+	SD N_STRYKER_IMG - _name_anim_imgs
+	SD N_SINDEL_IMG - _name_anim_imgs
+	SD N_SEKTOR_IMG - _name_anim_imgs
+	SD N_CYRAX_IMG - _name_anim_imgs
+	SD N_KUNGLAO_IMG - _name_anim_imgs
+	SD N_KABAL_IMG - _name_anim_imgs
+	SD N_SHEEVA_IMG - _name_anim_imgs
+	SD N_SHANGTSUNG_IMG - _name_anim_imgs
+	SD N_LIUKANG_IMG - _name_anim_imgs
+	SD N_SMOKE_IMG - _name_anim_imgs
+	SD N_MOTARO_IMG - _name_anim_imgs
+	SD N_SHAOKAHN_IMG - _name_anim_imgs
+	SD N_NOOBSAIBOT_IMG - _name_anim_imgs
+
+	PUBLIC _combo_perm_list
+_combo_perm_list:
+	SD _damage_s - _combo_perm_list
+	SD _hit_s - _combo_perm_list
+	SD _DANGER - _combo_perm_list
+	SD 0
+
+	PUBLIC _misc_perm_list
+_misc_perm_list:
+	SD _TOASTY - _misc_perm_list
+	SD 0

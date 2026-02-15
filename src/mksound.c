@@ -16,7 +16,6 @@
 #include "mkgame.h"
 #include "mkbonus.h"
 #include "mksound.h"
-#include "psxcd.h"
 #include "psxsnd.h"
 #include "wessapi.h"
 
@@ -1500,14 +1499,14 @@ uint16 sound_pan_value(void)
 void sound_driver_config(void)
 {
 	/* configure panning */
-	wess_pan_mode_set((char)f_no_pan);			// set pan mode (0=off 1=l/r 2=r/l
+	//wess_pan_mode_set((char)f_no_pan);			// set pan mode (0=off 1=l/r 2=r/l
 
 	/* configure cd volume */
 	wess_master_mus_vol_set(cd_vol_tbl[f_music]>>7);
 
 	track_set_vol(cd_vol_tbl[f_music]);				// set cd music volume
-	psxcd_set_stereo(f_stereo);
-	psxcd_set_loop_volume(cd_vol_tbl[f_music]);		// set loop music
+	//psxcd_set_stereo(f_stereo);
+	//psxcd_set_loop_volume(cd_vol_tbl[f_music]);		// set loop music
 
 	/* configure stereo */
 	return;

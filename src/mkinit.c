@@ -158,8 +158,6 @@ void mkinit(void)
 	f_colbox=0;
 #endif
 
-	psxcd_init();
-
 	/* WMS Sound System Init */
 	PsxSoundInit((char *)p1_heap);
 	wess_master_sfx_vol_set(96);
@@ -527,8 +525,8 @@ void main_init(void)
 
 	object_initialize();				/* init object list */
 
-	/* load permanent art into VRAM */
-	load_perm_art();
+	/* load permanent art */
+	app_fread("COMMON.OVL", SYNC_LOAD, common_heap);
 
 	f_load=0;
 	p1_heap_char=p2_heap_char=0xffff;
@@ -568,8 +566,6 @@ void dipinit(void)
 	credits=GAME_CREDITS;
 	f_no_sfx=0;
 	f_music=2;
-	f_no_pan=0;				// pan normal (OFF)
-	f_stereo=1;				// stero on
 	f_no_vs=0;
 	f_blast=0;
 

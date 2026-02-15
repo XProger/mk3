@@ -67,6 +67,17 @@ void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
 #define PACK_TRANSPARENT    2
 #define PACK_REPEAT         3
 
+#define GET_PLUT4(value, result) {\
+    uint16 plut_color = plut[(value)];\
+    uint8 r = 0x1F & (plut_color);\
+    uint8 g = 0x1F & (plut_color >> 5);\
+    uint8 b = 0x1F & (plut_color >> 10);\
+    r <<= 3;\
+    g <<= 3;\
+    b <<= 3;\
+    result = r | (g << 8) | (b << 16) | 0xFF000000;\
+}
+
 #define GET_PLUT_COLOR(value, plut, result) {\
     uint8 index = (value) & 31;\
     uint8 shade = ((value) >> 5) + 1;\
@@ -79,6 +90,11 @@ void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
     b = (b * shade / 8) << 3;\
     result = r | (g << 8) | (b << 16) | 0xFF000000;\
 }
+
+#define SET_PIXEL(x, y, color)\
+    if ((x) >= 0 && (x) < BUFFER_WIDTH && (y) >= 0 && (y) < BUFFER_HEIGHT) { \
+        SCREEN[(x) + (y) * BUFFER_WIDTH] = color;                            \
+    }
 
 #define PUT_PIXEL(x, y, ix, iy, w, h, sx, sy, flags, rot, color) {          \
     sint32 px, py;                                                          \
@@ -93,11 +109,79 @@ void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
     py = py * sy >> 8;                                                      \
     px += x;                                                                \
     py += y;                                                                \
-    if (px >= 0 && px < BUFFER_WIDTH && py >= 0 && py < BUFFER_HEIGHT) {    \
-        SCREEN[px + py * BUFFER_WIDTH] = color;                             \
-    }                                                                       \
+    SET_PIXEL(px, py, color);                                               \
 }
 
+void DrawGlyph(PRIM *p)
+{
+    sint32 x = p->x;        // glyph screen x
+    sint32 y = p->y;        // glyph screen y
+    sint32 sx = p->sx;      // glyph x offset
+    sint32 sy = p->sy;      // glyph y offset
+    uint8 *src = p->image;  // 4bpp non-compressed
+    uint16 *plut = p->clut; // 16 colors
+    uint8 n1, n2;
+
+    sint32 ix, iy;
+    sint32 src_w, w, h;
+    uint32 color;
+    uint8 *ptr;
+
+    // goto glyph xy
+    src_w = ((uint16*)src)[0] / 2; // width in bytes
+    src += 4 + sy * src_w + sx / 2;
+
+    // get glyph wh
+    w = p->flags & 0xFFFF;
+    h = p->flags >> 16;
+
+    for (iy = y; iy < y + h; iy++)
+    {
+        if (iy >= 0)
+        {
+            if (iy >= BUFFER_HEIGHT)
+                break;
+
+            ix = 0;
+            ptr = src;
+            if (sx & 1) // odd x offset
+            {
+                n2 = (*ptr++) & 0xF;
+                if (n2)
+                {
+                    GET_PLUT4(n2, color);
+                    SET_PIXEL(x + 0, iy, color);
+                }
+                ix += 1;
+            }
+
+            while (ix < w)
+            {
+                n1 = *ptr++;
+                n2 = n1 & 0xF;
+                n1 = n1 >> 4;
+
+                if (n1)
+                {
+                    GET_PLUT4(n1, color);
+                    SET_PIXEL(x + ix, iy, color);
+                }
+                ix++;
+
+                if (ix < w)
+                {
+                    if (n2)
+                    {
+                        GET_PLUT4(n2, color);
+                        SET_PIXEL(x + ix, iy, color);
+                    }
+                    ix++;
+                }
+            }
+        }
+        src += src_w;
+    }
+}
 
 void DrawPrim(PRIM *p)
 {

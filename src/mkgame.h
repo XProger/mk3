@@ -328,6 +328,7 @@
 #define OID_VBOX		0x805
 #define OID_PROFILE		0x806				// profiler object
 #define OID_CD				0x807
+#define OID_OPT			0x810
 
 /**************************************************************************
      action equates
@@ -564,14 +565,14 @@ __EXTERN__ sint16 f_shadow_fighting;			// shadowing fighting
 __EXTERN__ sint16 f_p1_half_damage;		// p1 inflicts half damage
 __EXTERN__ sint16 f_p2_half_damage;		// p2 inflicts half damage
 __EXTERN__ sint16 f_no_special_moves;	// disable speical moves
-__EXTERN__ sint16 f_no_vs;							// disable vs screen coming up
+__EXTERN__ uint16 f_no_vs;							// disable vs screen coming up
 __EXTERN__ sint16 f_superjumps;			// allow sint32 super jumps
 __EXTERN__ sint16 f_no_combos;			// disable combos
-__EXTERN__ sint16 f_no_clock;				// if set clock disabled
-__EXTERN__ sint16 f_shang_morph;			/* shang morph, 0=NONE, 1=QUASI, 2=NORMAL */
-__EXTERN__ sint16 f_one_win;				/* need only 1 one to move on */
-__EXTERN__ sint16 f_unlim_fatal;			/* infinite time to comit fatalities */
-__EXTERN__ sint16 f_level_select;		/* if set allow level select */
+__EXTERN__ uint16 f_no_clock;				// if set clock disabled
+__EXTERN__ uint16 f_shang_morph;			/* shang morph, 0=NONE, 1=QUASI, 2=NORMAL */
+__EXTERN__ uint16 f_one_win;				/* need only 1 one to move on */
+__EXTERN__ uint16 f_unlim_fatal;			/* infinite time to comit fatalities */
+__EXTERN__ uint16 f_level_select;		/* if set allow level select */
 __EXTERN__ sint16 f_cheat_menu;			/* allow cheat menu features */
 __EXTERN__ sint16 f_pause;				/* flag: 1: game paused */
 __EXTERN__ sint16 f_nosound;				/* 1, sound disabled */
@@ -586,21 +587,17 @@ __EXTERN__ sint16 f_warnsound;			/* flag: warning sound has been made */
 __EXTERN__ sint16 f_nopmsg;				/* flag: dont print player message */
 __EXTERN__ sint16 f_start_pressed;		/* flag: a start button was pressed */
 __EXTERN__ sint16 f_hey;					/* jon hey yell short */
-__EXTERN__ sint16 f_no_violence;			/* flag: no violence */
-__EXTERN__ sint16 f_no_blood;				/* flag: no blood */
+__EXTERN__ uint16 f_no_violence;			/* flag: no violence */
+__EXTERN__ uint16 f_no_blood;				/* flag: no blood */
 __EXTERN__ sint16 f_fade;					/* flag: background is faded */
-//__EXTERN__ sint16 f_no_lb;				/* flag: no low blow */
 __EXTERN__ sint16 f_thatsall;				/* flag: thats all, round is over! */
 __EXTERN__ sint16 f_shadows;				/* flag: do shadows */
 __EXTERN__ sint16 f_show_ranking;			/* flag: show rankings */
-//__EXTERN__ short f_monitor;				/* flag: monitor type 0=ntsc 1=pal */
-__EXTERN__ sint16 f_no_pan;				/* flag: panning on=0,off=1 */
-__EXTERN__ sint16 f_music;			/* flag: music silent=0, quiet=1 rockin=2 kranked=3 */
-__EXTERN__ sint16 f_no_sfx;				/* flag: sound effect on=0, off=1*/
-__EXTERN__ sint16 f_stereo;				/* flag: stereo=0, mono=1 */
+__EXTERN__ uint16 f_music;			/* flag: music silent=0, quiet=1 rockin=2 kranked=3 */
+__EXTERN__ uint16 f_no_sfx;				/* flag: sound effect on=0, off=1*/
 
 __EXTERN__ sint16 curback;				/* current background */
-__EXTERN__ sint16 cmos_diff;				/* current game difficulty */
+__EXTERN__ uint16 cmos_diff;				/* current game difficulty */
 __EXTERN__ sint16 diff;				/* current game difficulty */
 __EXTERN__ uint16 perform;				/* human performance vs drone */
 __EXTERN__ uint16 round_num;				/* round # */

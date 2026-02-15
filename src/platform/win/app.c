@@ -85,7 +85,6 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
 
             if (msg != WM_KEYUP && msg != WM_SYSKEYUP) {
                 pad_state |= btn;
-                pad_hit_state |= btn;
             } else {
                 pad_state &= ~btn;
             }

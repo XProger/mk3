@@ -13,7 +13,6 @@
 #ifndef __mk_mkfile_h__
 #define __mk_mkfile_h__
 
-#include "psxcd.h"
 
 /*
  * 	DEFINITIONS

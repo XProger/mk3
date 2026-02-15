@@ -48,7 +48,7 @@ RGB_RED             equ 07C00H
     PUBLIC _pf_credit_info1
 _pf_credit_info1:
     SW FONT7N,2,84,200
-    SD _WHITE_p - _pf_credit_info1
+    SD pal_white - $
     SW STRCNRMOS,0
     SB "KREDITS %d",0
 
@@ -56,7 +56,7 @@ _pf_credit_info1:
     PUBLIC _pf_credit_info2
 _pf_credit_info2:
     SW FONT7N,2,244,200
-    SD _WHITE_p - _pf_credit_info2
+    SD pal_white - $
     SW STRCNRMOS,0
     SB "KREDITS %d",0
 
@@ -64,7 +64,7 @@ _pf_credit_info2:
     PUBLIC _pf_player1
 _pf_player1:
     SW FONT7N,2,84,143+12
-    SD _WHITE_p - _pf_player1
+    SD pal_white - $
     SW STRCNRMOS,0
     SB "PLAYER 1",0
 
@@ -72,7 +72,7 @@ _pf_player1:
     PUBLIC _pf_player2
 _pf_player2:
     SW FONT7N,2,244,143+12
-    SD _WHITE_p - _pf_player2
+    SD pal_white - $
     SW STRCNRMOS,0
     SB "PLAYER 2",0
 
@@ -80,7 +80,7 @@ _pf_player2:
     PUBLIC _pf_pmessage
 _pf_pmessage:
     SW FONT15,0,14,82
-    SD _WHITE_p - _pf_pmessage
+    SD pal_white - $
     SW STRCNRMOS,0
     SB 0
 
@@ -121,7 +121,7 @@ _txt_insert_start:
     PUBLIC _pf_round_num
 _pf_round_num:
     SW FONT15,0ffffh,160,75
-    SD _WHITE_p - _pf_round_num
+    SD pal_white - $
     SW STRCNRMOS_SCR,0
     SB "ROUND %d",0
 
@@ -129,7 +129,7 @@ _pf_round_num:
     PUBLIC _pf_entered ; TODO unused
 _pf_entered:
     SW FONT15,0,320/2,040h
-    SD pal_flash1 - _pf_entered
+    SD pal_flash1 - $
     SW STRCNRMOS_SCR,0
     SB 0
 
@@ -140,7 +140,7 @@ _pf_entered:
     PUBLIC _pf_15point
 _pf_15point:
     SW FONT15,0ffffh,0,0
-    SD _WHITE_p - _pf_15point
+    SD pal_white - $
     SW STRCNRMOS_SCR,0
     SB 0
 
@@ -148,7 +148,7 @@ _pf_15point:
     PUBLIC _pf_15point_soff
 _pf_15point_soff:
     SW FONT15,00h,0,0
-    SD _WHITE_p - _pf_15point_soff
+    SD pal_white - $
     SW STRCNRMO_SCR,0
     SB 0
 
@@ -156,7 +156,7 @@ _pf_15point_soff:
     PUBLIC _pf_7point
 _pf_7point:
     SW FONT7N,2,0,0
-    SD _WHITE_p - _pf_7point
+    SD pal_white - $
     SW STRCNRMOS_SCR,0
     SB 0
 
@@ -164,7 +164,7 @@ _pf_7point:
     PUBLIC _pf_7point_soff
 _pf_7point_soff:
     SW FONT7N,2,0,0
-    SD _WHITE_p - _pf_7point_soff
+    SD pal_white - $
     SW STRCNRMO_SCR,0
     SB 0
 
@@ -172,7 +172,7 @@ _pf_7point_soff:
     PUBLIC _pf_dave_smallc_soff
 _pf_dave_smallc_soff:
     SW FONT7,00h,0,0
-    SD _WHITE_p - _pf_dave_smallc_soff
+    SD pal_white - $
     SW STRCNRMO_SCR,0
     SB 0
 
@@ -180,7 +180,7 @@ _pf_dave_smallc_soff:
     PUBLIC _pf_dave_smallc
 _pf_dave_smallc:
     SW FONT7,00h,0,0
-    SD _WHITE_p - _pf_dave_smallc
+    SD pal_white - $
     SW STRCNRMOS_SCR,0
     SB 0
 
@@ -188,7 +188,7 @@ _pf_dave_smallc:
     PUBLIC _pf_dave_smallr
 _pf_dave_smallr:
     SW FONT7,0ffffh,0,0
-    SD _WHITE_p - _pf_dave_smallr
+    SD pal_white - $
     SW STRRNRMOS_SCR,0
     SB 0
 
@@ -196,7 +196,7 @@ _pf_dave_smallr:
     PUBLIC _pf_dave_smalll
 _pf_dave_smalll:
     SW FONT7,0ffffh,0,0
-    SD _WHITE_p - _pf_dave_smalll
+    SD pal_white - $
     SW STRLNRMOS_SCR,0
     SB 0
 
@@ -247,7 +247,7 @@ _fl_num:
     PUBLIC _pf_auto_msg_1
 _pf_auto_msg_1:
     SW FONT7N,2,26,68
-    SD pal_flash3 - _pf_auto_msg_1
+    SD pal_flash3 - $
     SW STRCNRMOS_SCR,0
     SB "RANDOM",13,"SELECT",0
 
@@ -255,7 +255,7 @@ _pf_auto_msg_1:
     PUBLIC _pf_auto_msg_2
 _pf_auto_msg_2:
     SW FONT7N,2,290,68
-    SD pal_flash3 - _pf_auto_msg_2
+    SD pal_flash3 - $
     SW STRCNRMOS_SCR,0
     SB "RANDOM",13,"SELECT",0
 
@@ -263,7 +263,7 @@ _pf_auto_msg_2:
     PUBLIC _pf_bk_setup
 _pf_bk_setup:
     SW FONT7N,2,160,214
-    SD _YELLOW_p - _pf_bk_setup
+    SD pal_yellow - $
     SW STRCNRMOS_SCR,0
     SB 0
 
@@ -271,7 +271,7 @@ _pf_bk_setup:
     PUBLIC _pf_iar_num
 _pf_iar_num:
     SW FONT7N,2,38,54
-    SD _YELLOW_p - _pf_iar_num
+    SD pal_yellow - $
     SW STRCNRMOS_SCR,0
     SB 0
 
@@ -279,7 +279,7 @@ _pf_iar_num:
     PUBLIC _pf_new_champ
 _pf_new_champ:
     SW FONT7N,2,160,54
-    SD _YELLOW_p - _pf_new_champ
+    SD pal_yellow - $
     SW STRCNRMOS_SCR,0
     SB 0
 
@@ -301,9 +301,9 @@ _txt_quote4:
 	ALIGN 4
 	PUBLIC _quote_table
 _quote_table:
-	SD _txt_quote1 - _quote_table
-	SD _txt_quote3 - _quote_table
-	SD _txt_quote4 - _quote_table
+	SD _txt_quote1 - $
+	SD _txt_quote3 - $
+	SD _txt_quote4 - $
 
     ALIGN 4
     PUBLIC _txt_space_game_intro
@@ -325,8 +325,8 @@ _txt_smoke1:
     ALIGN 4
     PUBLIC _end_winner_text
 _end_winner_text:
-    SD _txt_victory1 - _end_winner_text
-    SD _txt_victory2 - _end_winner_text
+    SD _txt_victory1 - $
+    SD _txt_victory2 - $
 
     ALIGN 4
 _txt_victory1:
@@ -341,7 +341,7 @@ _txt_victory2:
     PUBLIC _pf_rise
 _pf_rise:
     SW FONT15,0ffffh,160,240
-    SD _WHITE_p - _pf_rise
+    SD pal_white - $
     SW STRCNRMOS_SCR,0
     SB 0
 
@@ -437,7 +437,7 @@ _txt_gods:
     PUBLIC _pf_dave_smalll_soff
 _pf_dave_smalll_soff:
     SW FONT7,00h,8,16
-    SD _WHITE_p - _pf_dave_smalll_soff
+    SD pal_white - $
     SW STRLNRMO_SCR,0
     SB 0
 
@@ -445,7 +445,7 @@ _pf_dave_smalll_soff:
     PUBLIC _pf_dave_smallr_soff
 _pf_dave_smallr_soff:
     SW FONT7,00h,8,16
-    SD _WHITE_p - _pf_dave_smallr_soff
+    SD pal_white - $
     SW STRRNRMO_SCR,0
     SB 0
 
@@ -524,55 +524,55 @@ _txt_johnv:
     ALIGN 4
     PUBLIC _cast_table
 _cast_table:
-    SD _txt_rich - _cast_table        ; name
+    SD _txt_rich - $    ; name
     SW 160,020h         ; position
     SD 0                ; terminate names
     SW ft_kano,90       ; character & x pos
     SW ft_tusk,230
 
-    SD _txt_kerri - _cast_table
+    SD _txt_kerri - $
     SW 80,020h
-    SD _txt_johnp - _cast_table
+    SD _txt_johnp - $
     SW 240,020h
     SD 0
     SW ft_sonya,86      ; character & x pos
     SW ft_jax,238
 
-    SD _txt_tony - _cast_table
+    SD _txt_tony - $
     SW 80,020h
-    SD _txt_mike - _cast_table
+    SD _txt_mike - $
     SW 240,020h
     SD 0
     SW ft_lao,86        ; character & x pos
     SW ft_swat,236
 
-    SD _txt_sal1 - _cast_table       ; name
+    SD _txt_sal1 - $    ; name
     SW 160,020h         ; position
     SD 0                ; terminate names
     SW ft_indian,86     ; character & x pos
     SW ft_robo1,246
 
-    SD _txt_turk - _cast_table       ; name
+    SD _txt_turk - $    ; name
     SW 160,020h         ; position
     SD 0                ; terminate names
     SW ft_subzero,86    ; character & x pos
     SW ft_st,230
 
-    SD _txt_lia - _cast_table
+    SD _txt_lia - $
     SW 80,020h
-    SD _txt_wong - _cast_table
+    SD _txt_wong - $
     SW 240,020h
     SD 0
     SW ft_lia,70        ; character & x pos
     SW ft_lk,234
 
-    SD _txt_sal2 - _cast_table       ; name
+    SD _txt_sal2 - $    ; name
     SW 160,020h         ; position
     SD 0                ; terminate names
     SW ft_robo2,74      ; character & x pos
     SW ft_smoke,230
 
-    SD _txt_brian - _cast_table      ; name
+    SD _txt_brian - $   ; name
     SW 160,020h         ; position
     SD 0                ; terminate names
     SW ft_sk,160        ; character & x pos

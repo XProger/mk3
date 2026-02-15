@@ -355,7 +355,7 @@ if ( kludge_smoke_spear )
                         prim.clut = object_ptr->opal;
                         prim.image = object_ptr->image;
 
-				   		DrawPrim(&prim);
+                        DrawPrim(&prim);
 #if !MULTI_OFF
 						pram_ptr++;								/* next part of multipart image */
 					}
@@ -385,30 +385,36 @@ if ( kludge_smoke_spear )
 				}
 				else
 				{
-/*****************************
- * SINGLE PART OBJECT
- *****************************/
-					/* on screen check */
-                    prim.sx = object_ptr->oscale.u.xpos;
-                    prim.sy = object_ptr->oscale.u.ypos;
-
-					prim.flags = 0;
-                    if (object_ptr->oflags & M_FLIPH)
-                    {
-                        prim.flags |= PRIM_FLAG_FLIPH;
-                    }
-
-                    if (object_ptr->oflags & M_FLIPV)
-                    {
-                        prim.flags |= PRIM_FLAG_FLIPV;
-                    }
-
                     prim.x = objpos.u.xpos;
                     prim.y = objpos.u.ypos;
                     prim.clut = object_ptr->opal;
                     prim.image = object_ptr->image;
 
-					DrawPrim(&prim);
+                    if (prim.image == img_font)
+                    {
+                        prim.sx = object_ptr->header.t_xoffset;
+                        prim.sy = object_ptr->header.t_yoffset;
+                        prim.flags = object_ptr->header.t_width | (object_ptr->header.t_height << 16);
+                        DrawGlyph(&prim);
+                    }
+                    else
+                    {
+                        prim.sx = object_ptr->oscale.u.xpos;
+                        prim.sy = object_ptr->oscale.u.ypos;
+
+                        prim.flags = 0;
+                        if (object_ptr->oflags & M_FLIPH)
+                        {
+                            prim.flags |= PRIM_FLAG_FLIPH;
+                        }
+
+                        if (object_ptr->oflags & M_FLIPV)
+                        {
+                            prim.flags |= PRIM_FLAG_FLIPV;
+                        }
+
+                        DrawPrim(&prim);
+                    }
 				}
 			}
 		}

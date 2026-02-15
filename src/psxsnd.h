@@ -1,9 +1,6 @@
 #ifndef _PSXSND_H
 #define _PSXSND_H
 
-#include "wessapi.h"
-#include "lcdload.h"
-
 #define WMD_SIZE (1024 * 128)
 //WIN95: These sound positions are not used in win version 
 //#define SRAM_START 4112

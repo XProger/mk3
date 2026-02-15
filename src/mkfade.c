@@ -156,7 +156,7 @@ uint16 *death_fade_excludes[] =
 	BLOOD_P,
 	OIL_P,
 	SHEEBL_P,
-	WHITE_p,
+	pal_white,
 */
 	NULL
 };

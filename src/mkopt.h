@@ -55,73 +55,10 @@
 #define OPT_P2MASK		(0xffff0000)
 
 /* option screen index */
-#define OPT_SCRN_GAME			0
-#define OPT_SCRN_MUSIC			1
-#define OPT_SCRN_CONTROLS		2
-#define OPT_SCRN_CONTROLS2	3
-#define OPT_SCRN_CHEAT		4
-#define OPT_SCRN_CHEAT1		5
-
-/* Indexes into option text */
-#define OIND_VIOLENCE			0x00
-#define OIND_ON					0x01
-#define OIND_OFF				0x02
-#define OIND_BLOOD				0x03
-#define OIND_DIFF				0x04
-#define OIND_MED				0x05
-#define OIND_VEASY				0x06
-#define OIND_EASY				0x07
-#define OIND_VHARD				0x08
-#define OIND_HARD				0x09
-//#define OIND_RGB				0x0a
-//#define OIND_NTSC				0x0b
-#define OIND_MONO				0x0c
-#define OIND_STEREO				0x0d
-#define OIND_EXIT				0x0e
-#define OIND_MASTER_VC			0x0f
-//#define OIND_MUSIC_TEST			0x18
-#define OIND_MUSIC				0x11
-#define OIND_SOUND				0x12
-//#define OIND_SOUND_TEST			0x17
-#define OIND_SOUND_FX			0x14
-#define OIND_PAN				0x15
-#define OIND_MONITOR			0x16
-#define OIND_SILENT				0x19
-#define OIND_QUIET				0x1a
-#define OIND_ROCKIN				0x1b
-#define OIND_KRANKED			0x1c
-#define OIND_HP					0x1d
-#define OIND_LP					0x1e
-#define OIND_HK					0x1f
-#define OIND_LK					0x20
-#define OIND_RUN				0x21
-#define OIND_BLOCK				0x22
-#define OIND_SQUARE			0x23
-#define OIND_TRIANGLE   0x24
-#define OIND_CIRCLE     0x25
-#define OIND_X          0x26
-#define OIND_L1         0x27
-#define OIND_L2         0x28
-#define OIND_R1         0x29
-#define OIND_R2         0x2a
-#define OIND_NOTASSIGN	0x2b
-#define OIND_SHANG		0x2c		// shang morph
-#define OIND_DISABLED	0x2d
-#define OIND_OPPONENT	0x2e
-#define OIND_ALL		0x2f
-#define OIND_CLOCK		0x30
-#define OIND_FREEPLAY	0x31
-#define OIND_SMOKE		0x32
-#define OIND_ENABLED	0x33
-#define OIND_LR			0x34
-#define OIND_RL			0x35
-#define OIND_FATAL_TIME	0x36
-#define OIND_ROUND		0x37
-#define OIND_MATCH_DEAD	0x38
-#define OIND_SELECT		0x39
-#define OIND_VS				0x3a
-
-#define OIND_END				0xff
+#define OPT_SCRN_GAME           0
+#define OPT_SCRN_MUSIC          1
+#define OPT_SCRN_CONTROLS       2
+#define OPT_SCRN_CHEAT          3
 
 /* Controller Pad 1 Defines */
 #define PAD1_L2          (1 << 0)
@@ -186,23 +123,14 @@
 /* list structures for options */
 typedef struct optlst
 {
-	OBJECT *lobj;				// label object
-	OBJECT *cobj;				// choice object
-	uint16 *var;					// ptr to varible that will store results
-	sint16 y;					// line text is located on
-	sint16 xlabel;				// x position of label
-	sint16 xchoice;				// x posiiton of choices
-	uint16 lab_index;				// label index into graphics info list
-	uint8 *choicetbl;			// ptr to a list of choices
-	FUNC toggle_func;		// toggle function
-	uint32 index;					// index into choice table
+    uint16 *var;                // ptr to varible that will store results
+    uint8 font;                 // FONT_15, FONT_7, FONT7_N
+    uint8 y;                    // line text is located on
+    sint16 xlabel;              // x position of label
+    sint16 xchoice;             // x posiiton of choices
+    const char *label;          // label index into graphics info list
+    const char **choicetbl;     // ptr to a list of choices
 } OPTLIST;
-
-typedef struct optpage
-{
-	uint8 u0,v0;						// offset within tpage (u0 even)
-	uint8 w,h;						// width & height of sprite
-} OPTPAGE;
 
 typedef struct optmap
 {
@@ -211,8 +139,8 @@ typedef struct optmap
 } OPTMAP;
 
 /* color scheme */
-#define OPT_NORMAL_COLOR    WHITE_p // ((uint16*)&optextbg_PAL)
-#define OPT_HILITE_COLOR    YELLOW_p
+#define OPT_NORMAL_COLOR    pal_white // ((uint16*)&optextbg_PAL)
+#define OPT_HILITE_COLOR    pal_yellow
 
 /* active process for test */
 #define OPT_ACTIVE_NONE			0x00
@@ -225,10 +153,9 @@ typedef struct optmap
 /*
  *	RAM
  */
-__EXTERN__ uint16 option_tpage;
-__EXTERN__ uint16 opt_mnum;						// current music #
-__EXTERN__ uint16 opt_snum;						// sound #
-__EXTERN__ uint16 opt_active;					// (0=none active, 1=music active, 2=sound active)
+__EXTERN__ uint16 opt_mnum;				// current music #
+__EXTERN__ uint16 opt_snum;				// sound #
+__EXTERN__ uint16 opt_active;			// (0=none active, 1=music active, 2=sound active)
 __EXTERN__ uint16 opt_done;				// flag: option select done
 
 /*
@@ -237,22 +164,6 @@ __EXTERN__ uint16 opt_done;				// flag: option select done
 void opt_main(void);
 void opt_dragon(void);
 void opt_logo(void);
-
-void option_select(uint16 scrnindex);
-void option_toggle(void);
-void option_exit(void);
-void option_test_toggle(uint16 aflag,uint16 max);
-void option_mtest(void);
-void option_stest(void);
-void soundtest_proc(void);
-void option_toggle_sound(void);
-
-uint16 init_option_table(OPTLIST *otbl);
-OBJECT *get_option_object(short x,short y,uint16 lindex);
-void opt_disp_num(uint16 sndnum,uint16 x,uint16 y,uint16 id);
-void opt_pad_setup(OPTMAP *omap, uint16 *padmap);
-void opt_pad_remap(OPTMAP *omap, uint16 *padmap);
-void opt_proc(void);
 
 /*
  *	MACROS

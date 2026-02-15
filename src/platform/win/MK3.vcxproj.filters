@@ -116,7 +116,6 @@
     <ClInclude Include="..\..\mkvs.h" />
     <ClInclude Include="..\..\mkzap.h" />
     <ClInclude Include="..\..\moves.h" />
-    <ClInclude Include="..\..\psxcd.h" />
     <ClInclude Include="..\..\psxsnd.h" />
     <ClInclude Include="..\..\system.h" />
     <ClInclude Include="..\..\wessapi.h" />

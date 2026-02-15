@@ -78,8 +78,8 @@ void amode(void)
             }
         }
 		raiden_intro();
-		title_page(); // TODO make quote first
 		quote();
+		title_page();
 		send_code_a3(0);
 		print_rankings();
 		amode_coin_page;
@@ -292,13 +292,11 @@ void raiden_intro(void)
 //char revnum[]="REVISION 2.1";
 void title_page(void)
 {
-#ifndef __3DO__
 	object_initialize();
 	do_background(BKGD_MK3_TITLE);
 	//pds_centered(revnum,160,224);
 	process_sleep(0x40*5);
 	smooth_black_retp();
-#endif
 	return;
 }
 

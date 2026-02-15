@@ -22,14 +22,6 @@
 #define FONT_7	0x01	// 7 point italic font
 #define FONT_7N	0x02	// 7 point normal font
 
-#define FONT15_XOFF (FONT_15_BASE_X%128)			// # of pixels offset from tpage where 15 pt font is located
-#define FONT7_XOFF (FONT_15_BASE_X%128)				// # of pixels offset from tpage where 7 pt font is located
-#define FONT7N_XOFF (FONT_15_BASE_X%128)				// # of pixels offset from tpage where 7 pt font is located
-
-#define FONT15_YOFF (FONT_15_BASE_Y%256)			// # of pixels offset from tpage where 15 pt font is located
-#define FONT7_YOFF (FONT_15_BASE_Y%256)			// # of pixels offset from tpage where 7 pt font is located
-#define FONT7N_YOFF (FONT_15_BASE_Y%256)			// # of pixels offset from tpage where 7 pt font is located
-
 /* font routines definitions, update mkchar.inc */
 #define STRCNRMOS 0x00				// set noscroll,shadow, insert objlst bits, center justify
 #define STRCNRMOS_SCR 0x01			// shadow, insert objlst bits, center justify
@@ -82,7 +74,7 @@ typedef struct fnt_setup
 	sint16 fnt_posy;					// fnt position y (a9)
 	uint16 *fnt_pal;					// fnt palette/color (a5)
 	uint16 fnt_routine;				// fnt routine index to execute (a1)
-	uint16 fnt_sleep;					// fnt sleep (a0)
+	sint16 fnt_sleep;					// fnt sleep (a0)
 } FNTSETUP;
 
 /*
@@ -105,7 +97,7 @@ extern FNTLOOKUP font_lists[];
  *	PROTOTYPES
  */
 
-typedef int hString;
+typedef sint32 hString;
 
 hString p15_centered(char *pa8,short pa9x,short pa9y);
 hString p15_centered_soff(char *pa8,short pa9x,short pa9y);
@@ -121,7 +113,7 @@ void lm_printf(FNTSETUP *);
 void lm_printf_p1(FNTSETUP *fnt_info,uint16 parm1);
 void printf_p1(char *msg,uint16 parm1);
 void printf_s1(char *msg,char *parm1);
-hString mk_printf(char *);			// equiv to printf in arcade game
+hString mk_printf(const char *cptr);			// equiv to printf in arcade game
 hString stringer(void);
 void spacing(void);
 void justify(uint16);
@@ -135,7 +127,7 @@ void delete_string(hString stringid,OBJECT **olist);
  */
 
 /* setup the fnt draw state */
-#define lm_setup(_info) memcpy(&fnt_state,(_info),sizeof(FNTSETUP)); fnt_state.fnt_pal = (uint16*)((ADDRESS)fnt_state.fnt_pal + (ADDRESS)_info)
+#define lm_setup(_info) memcpy(&fnt_state,(_info),sizeof(FNTSETUP)); fnt_state.fnt_pal = (uint16*)ABS_ADDR(&(_info)->fnt_pal)
 
 #define lm_setup_pal(_inf,_pal) \
 	memcpy(&fnt_state,(_inf),sizeof(FNTSETUP)); \

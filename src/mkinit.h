@@ -57,10 +57,6 @@ void switch_queue(uint16,uint32 *);
 void update_bar_common(uint16 *,uint16 *,uint16 *,uint16);
 void shadow_p1p2(void);
 
-char *GetKeyString(int keyval);
-void ClearKeyBuffer(void);
-uint32 GetKeyNowait(void);
-
 void p1_button0_open(void);
 void p1_button1_open(void);
 void p1_button2_open(void);

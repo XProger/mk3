@@ -713,12 +713,14 @@ void cd_preload_fade(void)
 {
 	/* kill fade so loads are more async */
   track_fade(SND_FADE_TIME,0);
+/*
   while(track_fade_status())
 		process_sleep(1);
 	psxcd_stop();
+
   while(psxcd_waiting_for_pause())
 		process_sleep(1);
-
+*/
 	return;
 }
 

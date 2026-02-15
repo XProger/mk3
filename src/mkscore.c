@@ -757,18 +757,6 @@ void load_control_page(void)
 	load_p1_name();
 	load_p2_name();
 
-	/* make combo text permanent */
-	pchar=bkgd_base_tpage;					// save bkgd tpage
-	bkgd_base_tpage=control_floor_tpage;		// fool routine to where bkgds are
-	alloc_vram_perm_bg_list((ADDRESS *)&combo_perm_list,&combo_heap);
-	bkgd_base_tpage=pchar;					// restore bkgd tpage
-
-	/* make misc (toasty) text permanent */
-	pchar=bkgd_base_tpage;					// save bkgd tpage
-	bkgd_base_tpage=load_tpage;		// fool routine to where bkgds are
-	alloc_vram_perm_bg_list((ADDRESS *)&misc_perm_list,&combo_heap);
-	bkgd_base_tpage=pchar;					// restore bkgd tpage
-
 	return;
 }
 

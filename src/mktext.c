@@ -21,202 +21,199 @@
 #include "mkfile.h"
 #include "mktext.h"
 
-/* 7 Point Italics */
-FNTTPAGE font7_panel_info[]=
+FNTTPAGE font7_panel_info[] =
 {
-	{FONT7_XOFF+138,FONT7_YOFF+39,6,10},			//	!, 0x21
-	{FONT7_XOFF+217,FONT7_YOFF+39,7,5},				//	"
-	{FONT7_XOFF+0,FONT7_YOFF+0,0,0},				//	#, invalid
-	{FONT7_XOFF+0,FONT7_YOFF+0,0,0},				//	$, invalid
-	{FONT7_XOFF+151,FONT7_YOFF+40,10,9},			//	%
-	{FONT7_XOFF+0,FONT7_YOFF+0,0,0},				//	&, invalid
-	{FONT7_XOFF+211,FONT7_YOFF+39,6,5},				//	'
-	{FONT7_XOFF+193,FONT7_YOFF+39,9,12},			//	(
-	{FONT7_XOFF+202,FONT7_YOFF+39,9,12},			//	)
-	{FONT7_XOFF+0,FONT7_YOFF+0,0,0},				//	*, invalid
-	{FONT7_XOFF+0,FONT7_YOFF+0,0,0},				//	+, invalid
-	{FONT7_XOFF+133,FONT7_YOFF+39,4,11},			//	,
-	{FONT7_XOFF+145,FONT7_YOFF+39,5,6},				//	-
-	{FONT7_XOFF+122,FONT7_YOFF+39,3,10},			//	.
-	{FONT7_XOFF+184,FONT7_YOFF+38,9,11},			//	/
-	{FONT7_XOFF+42,FONT7_YOFF+37,8,9},				//	0
-	{FONT7_XOFF+50,FONT7_YOFF+37,6,9},				//	1
-	{FONT7_XOFF+56,FONT7_YOFF+37,9,9},				//	2
-	{FONT7_XOFF+65,FONT7_YOFF+37,9,9},				//	3
-	{FONT7_XOFF+74,FONT7_YOFF+37,8,9},				//	4
-	{FONT7_XOFF+82,FONT7_YOFF+37,7,9},				//	5
-	{FONT7_XOFF+89,FONT7_YOFF+37,8,10},				//	6
-	{FONT7_XOFF+97,FONT7_YOFF+37,8,9},				//	7
-	{FONT7_XOFF+105,FONT7_YOFF+37,9,10},			//	8
-	{FONT7_XOFF+114,FONT7_YOFF+37,8,10},			//	9
-	{FONT7_XOFF+126,FONT7_YOFF+39,4,9},				//	:
-	{FONT7_XOFF+0,FONT7_YOFF+0,0,0},				//	;, invalid
-	{FONT7_XOFF+0,FONT7_YOFF+0,0,0},				//	<, invalid
-	{FONT7_XOFF+145,FONT7_YOFF+39,5,6},				//	=, map to dash
-	{FONT7_XOFF+0,FONT7_YOFF+0,0,0},				//	>, invalid
-	{FONT7_XOFF+177,FONT7_YOFF+39,6,10},			//	?
-	{FONT7_XOFF+0,FONT7_YOFF+0,0,0},				//	@, invalid
-	{FONT7_XOFF+57,FONT7_YOFF+27,9,10},				//	A, 0x61
-	{FONT7_XOFF+66,FONT7_YOFF+27,9,9},				//	B
-	{FONT7_XOFF+75,FONT7_YOFF+27,6,9},				//	C
-	{FONT7_XOFF+81,FONT7_YOFF+27,9,9},				//	D
-	{FONT7_XOFF+90,FONT7_YOFF+27,8,9},				//	E
-	{FONT7_XOFF+98,FONT7_YOFF+27,9,9},				//	F
-	{FONT7_XOFF+107,FONT7_YOFF+27,9,9},				//	G
-	{FONT7_XOFF+116,FONT7_YOFF+27,9,10},			//	H
-	{FONT7_XOFF+125,FONT7_YOFF+27,6,9},				//	I
-	{FONT7_XOFF+131,FONT7_YOFF+27,8,11},			//	J
-	{FONT7_XOFF+139,FONT7_YOFF+27,10,9},			//	K
-	{FONT7_XOFF+149,FONT7_YOFF+27,7,9},				//	L
-	{FONT7_XOFF+156,FONT7_YOFF+27,11,9},			//	M
-	{FONT7_XOFF+167,FONT7_YOFF+27,10,9},			//	N
-	{FONT7_XOFF+178,FONT7_YOFF+27,8,9},				//	O
-	{FONT7_XOFF+186,FONT7_YOFF+27,9,9},				//	P
-	{FONT7_XOFF+195,FONT7_YOFF+29,9,10},			//	Q
-	{FONT7_XOFF+204,FONT7_YOFF+29,10,10},			//	R
-	{FONT7_XOFF+214,FONT7_YOFF+27,8,9},				//	S
-	{FONT7_XOFF+222,FONT7_YOFF+27,8,9},				//	T
-	{FONT7_XOFF+230,FONT7_YOFF+27,8,9},				//	U
-	{FONT7_XOFF+238,FONT7_YOFF+27,8,9},				//	V
-	{FONT7_XOFF+0,FONT7_YOFF+41,11,9},				//	W
-	{FONT7_XOFF+11,FONT7_YOFF+41,10,10},			//	X
-	{FONT7_XOFF+21,FONT7_YOFF+41,8,10},				//	Y
-	{FONT7_XOFF+29,FONT7_YOFF+41,9,9},				//	Z
-	{FONT7_XOFF+161,FONT7_YOFF+39,7,10},			//	[
-	{FONT7_XOFF+0,FONT7_YOFF+0,0,0},				//	\, invalid
-	{FONT7_XOFF+169,FONT7_YOFF+39,7,10}				//	]
+    {66,57,6,10},   //  !, 0x21
+    {44,98,7,5},    //  "
+    {0,0,0,0},      //  #, invalid
+    {0,0,0,0},      //  $, invalid
+    {72,57,10,9},   //  %
+    {0,0,0,0},      //  &, invalid
+    {51,98,6,5},    //  '
+    {14,91,9,12},   //  (
+    {23,91,9,12},   //  )
+    {0,0,0,0},      //  *, invalid
+    {0,0,0,0},      //  +, invalid
+    {64,86,4,11},   //  ,
+    {118,88,5,6},   //  -
+    {11,93,3,10},   //  .
+    {65,74,9,11},   //  /
+    {90,0,8,9},     //  0
+    {76,94,6,9},    //  1
+    {82,94,9,9},    //  2
+    {91,94,9,9},    //  3
+    {80,32,8,9},    //  4
+    {87,20,7,9},    //  5
+    {74,66,8,10},   //  6
+    {92,9,8,9},     //  7
+    {71,24,9,10},   //  8
+    {77,12,8,10},   //  9
+    {98,0,4,9},     //  :
+    {0,0,0,0},      //  ;, invalid
+    {0,0,0,0},      //  <, invalid
+    {120,94,5,6},   //  =, map to dash
+    {0,0,0,0},      //  >, invalid
+    {84,0,6,10},    //  ?
+    {0,0,0,0},      //  @, invalid
+    {71,34,9,10},   //  A, 0x61
+    {86,41,9,9},    //  B
+    {88,29,6,9},    //  C
+    {91,50,9,9},    //  D
+    {92,59,8,9},    //  E
+    {94,18,9,9},    //  F
+    {100,9,9,9},    //  G
+    {77,44,9,10},   //  H
+    {102,0,6,9},    //  I
+    {68,85,8,11},   //  J
+    {74,76,10,9},   //  K
+    {108,0,7,9},    //  L
+    {0,93,11,9},    //  M
+    {76,85,10,9},   //  N
+    {94,27,8,9},    //  O
+    {95,36,9,9},    //  P
+    {82,54,9,10},   //  Q
+    {82,64,10,10},  //  R
+    {102,27,8,9},   //  S
+    {103,18,8,9},   //  T
+    {109,9,8,9},    //  U
+    {115,0,8,9},    //  V
+    {66,48,11,9},   //  W
+    {84,74,10,10},  //  X
+    {86,84,8,10},   //  Y
+    {94,68,9,9},    //  Z
+    {80,22,7,10},   //  [
+    {0,0,0,0},      //  \, invalid
+    {85,10,7,10},   //  ]
 };
 
-/* 7 Point Normal */
-FNTTPAGE font7N_panel_info[]=
+FNTTPAGE font7N_panel_info[] =
 {
-	{FONT7N_XOFF+234,FONT7N_YOFF+52,2,7},		//	!, 0x21
-	{FONT7N_XOFF+32,FONT7N_YOFF+61,5,3},		//	"
-	{FONT7N_XOFF+0,FONT7N_YOFF+0,0,0},			//	#, invalid
-	{FONT7N_XOFF+0,FONT7N_YOFF+0,0,0},			//	$, invalid
-	{FONT7N_XOFF+243,FONT7N_YOFF+52,8,7},		//	%
-	{FONT7N_XOFF+0,FONT7N_YOFF+0,0,0},			//	&, invalid
-	{FONT7N_XOFF+29,FONT7N_YOFF+61,2,3},		//	'
-	{FONT7N_XOFF+19,FONT7N_YOFF+60,4,9},		//	(
-	{FONT7N_XOFF+24,FONT7N_YOFF+60,4,9},		//	)
-	{FONT7N_XOFF+0,FONT7N_YOFF+0,0,0},			//	*, invalid
-	{FONT7N_XOFF+0,FONT7N_YOFF+0,0,0},			//	+, invalid
-	{FONT7N_XOFF+231,FONT7N_YOFF+52,2,8},		//	,
-	{FONT7N_XOFF+238,FONT7N_YOFF+52,4,4},		//	-
-	{FONT7N_XOFF+223,FONT7N_YOFF+52,2,7},		//	.
-	{FONT7N_XOFF+14,FONT7N_YOFF+60,4,9},		//	/
-	{FONT7N_XOFF+165,FONT7N_YOFF+52,5,7},		//	0
-	{FONT7N_XOFF+171,FONT7N_YOFF+52,3,7},		//	1
-	{FONT7N_XOFF+175,FONT7N_YOFF+52,5,7},		//	2
-	{FONT7N_XOFF+181,FONT7N_YOFF+52,5,7},		//	3
-	{FONT7N_XOFF+187,FONT7N_YOFF+52,5,7},		//	4
-	{FONT7N_XOFF+193,FONT7N_YOFF+52,5,7},		//	5
-	{FONT7N_XOFF+199,FONT7N_YOFF+52,5,7},		//	6
-	{FONT7N_XOFF+205,FONT7N_YOFF+52,5,7},		//	7
-	{FONT7N_XOFF+211,FONT7N_YOFF+52,5,7},		//	8
-	{FONT7N_XOFF+217,FONT7N_YOFF+52,5,7},		//	9
-	{FONT7N_XOFF+227,FONT7N_YOFF+52,2,7},		//	:
-	{FONT7N_XOFF+0,FONT7N_YOFF+0,0,0},			//	;, invalid
-	{FONT7N_XOFF+0,FONT7N_YOFF+0,0,0},			//	<, invalid
-	{FONT7N_XOFF+238,FONT7N_YOFF+52,4,4},		//	-, map to dash
-	{FONT7N_XOFF+0,FONT7N_YOFF+0,0,0},			//	>, invalid
-	{FONT7N_XOFF+8,FONT7N_YOFF+60,5,9},			//	?
-	{FONT7N_XOFF+0,FONT7N_YOFF+0,0,0},			//	@, invalid
-	{FONT7N_XOFF+0,FONT7N_YOFF+52,5,7},			//	A, 0x61
-	{FONT7N_XOFF+6,FONT7N_YOFF+52,5,7},			//	B
-	{FONT7N_XOFF+12,FONT7N_YOFF+52,5,7},		//	C
-	{FONT7N_XOFF+18,FONT7N_YOFF+52,5,7},		//	D
-	{FONT7N_XOFF+24,FONT7N_YOFF+52,5,7},		//	E
-	{FONT7N_XOFF+30,FONT7N_YOFF+52,5,7},		//	F
-	{FONT7N_XOFF+36,FONT7N_YOFF+52,5,7},		//	G
-	{FONT7N_XOFF+42,FONT7N_YOFF+52,5,7},		//	H
-	{FONT7N_XOFF+48,FONT7N_YOFF+52,2,7},		//	I
-	{FONT7N_XOFF+51,FONT7N_YOFF+52,5,7},		//	J
-	{FONT7N_XOFF+57,FONT7N_YOFF+52,5,7},		//	K
-	{FONT7N_XOFF+63,FONT7N_YOFF+52,4,7},		//	L
-	{FONT7N_XOFF+68,FONT7N_YOFF+52,8,7},		//	M
-	{FONT7N_XOFF+77,FONT7N_YOFF+52,6,7},		//	N
-	{FONT7N_XOFF+84,FONT7N_YOFF+52,6,7},		//	O
-	{FONT7N_XOFF+91,FONT7N_YOFF+52,5,7},		//	P
-	{FONT7N_XOFF+97,FONT7N_YOFF+52,6,9},		//	Q
-	{FONT7N_XOFF+104,FONT7N_YOFF+52,5,7},		//	R
-	{FONT7N_XOFF+110,FONT7N_YOFF+52,5,7},		//	S
-	{FONT7N_XOFF+116,FONT7N_YOFF+52,6,7},		//	T
-	{FONT7N_XOFF+123,FONT7N_YOFF+52,5,7},		//	U
-	{FONT7N_XOFF+129,FONT7N_YOFF+52,6,7},		//	V
-	{FONT7N_XOFF+136,FONT7N_YOFF+52,9,7},		//	W
-	{FONT7N_XOFF+146,FONT7N_YOFF+52,6,7},		//	X
-	{FONT7N_XOFF+153,FONT7N_YOFF+52,5,7},		//	Y
-	{FONT7N_XOFF+159,FONT7N_YOFF+52,5,7},		//	Z
-	{FONT7N_XOFF+0,FONT7N_YOFF+60,3,9},			//	[
-	{FONT7N_XOFF+0,FONT7N_YOFF+0,0,0},			//	\, invalid
-	{FONT7N_XOFF+4,FONT7N_YOFF+60,3,9}			//	]
+    {73,96,2,7},    //  !, 0x21
+    {77,54,5,3},    //  "
+    {0,0,0,0},      //  #, invalid
+    {0,0,0,0},      //  $, invalid
+    {66,67,8,7},    //  %
+    {0,0,0,0},      //  &, invalid
+    {115,48,2,3},   //  '
+    {123,0,4,9},    //  (
+    {94,77,4,9},    //  )
+    {0,0,0,0},      //  *, invalid
+    {0,0,0,0},      //  +, invalid
+    {94,86,2,8},    //  ,
+    {86,50,4,4},    //  -
+    {96,86,2,7},    //  .
+    {98,77,4,9},    //  /
+    {110,27,5,7},   //  0
+    {111,18,3,7},   //  1
+    {114,18,5,7},   //  2
+    {117,9,5,7},    //  3
+    {100,61,5,7},   //  4
+    {103,68,5,7},   //  5
+    {105,61,5,7},   //  6
+    {108,53,5,7},   //  7
+    {110,44,5,7},   //  8
+    {111,34,5,7},   //  9
+    {98,86,2,7},    //  :
+    {0,0,0,0},      //  ;, invalid
+    {0,0,0,0},      //  <, invalid
+    {27,87,4,4},    //  =, map to dash
+    {0,0,0,0},      //  >, invalid
+    {100,86,5,9},   //  ?
+    {0,0,0,0},      //  @, invalid
+    {115,25,5,7},   //  A, 0x61
+    {119,16,5,7},   //  B
+    {122,9,5,7},    //  C
+    {108,68,5,7},   //  D
+    {110,60,5,7},   //  E
+    {113,51,5,7},   //  F
+    {115,41,5,7},   //  G
+    {116,32,5,7},   //  H
+    {120,23,2,7},   //  I
+    {108,75,5,7},   //  J
+    {108,82,5,7},   //  K
+    {109,89,4,7},   //  L
+    {100,54,8,7},   //  M
+    {109,96,6,7},   //  N
+    {113,67,6,7},   //  O
+    {115,58,5,7},   //  P
+    {102,77,6,9},   //  Q
+    {118,48,5,7},   //  R
+    {120,39,5,7},   //  S
+    {121,30,6,7},   //  T
+    {122,23,5,7},   //  U
+    {113,74,6,7},   //  V
+    {100,95,9,7},   //  W
+    {113,81,6,7},   //  X
+    {113,88,5,7},   //  Y
+    {115,95,5,7},   //  Z
+    {105,86,3,9},   //  [
+    {0,0,0,0},      //  \, invalid
+    {100,45,3,9},   //  ]
 };
 
-/* 15 Point Italics */
-FNTTPAGE font15_panel_info[]=
+FNTTPAGE font15_panel_info[] =
 {
-	{FONT15_XOFF+207,FONT15_YOFF+15,8,12},				//	!, 0x21
-	{FONT15_XOFF+48,FONT15_YOFF+27,9,5},				//	"
-	{FONT15_XOFF+0,FONT15_YOFF+0,0,0},					//	#, invalid
-	{FONT15_XOFF+0,FONT15_YOFF+0,0,0},					//	$, invalid
-	{FONT15_XOFF+222,FONT15_YOFF+15,13,12},				//	%
-	{FONT15_XOFF+0,FONT15_YOFF+0,0,0},					//	&, invalid
-	{FONT15_XOFF+42,FONT15_YOFF+27,6,5},				//	'
-	{FONT15_XOFF+20,FONT15_YOFF+27,11,14},				//	(
-	{FONT15_XOFF+31,FONT15_YOFF+27,11,14}, 				//	)
-	{FONT15_XOFF+0,FONT15_YOFF+0,0,0},					//	*, invalid
-	{FONT15_XOFF+0,FONT15_YOFF+0,0,0},					//	+, invalid
-	{FONT15_XOFF+201,FONT15_YOFF+15,6,14}, 				//	,
-	{FONT15_XOFF+215,FONT15_YOFF+15,7,8},				//	-
-	{FONT15_XOFF+191,FONT15_YOFF+15,4,12},				//	.
-	{FONT15_XOFF+10,FONT15_YOFF+27,10,12}, 				//	/
-	{FONT15_XOFF+80,FONT15_YOFF+15,12,12}, 				//	0
-	{FONT15_XOFF+92,FONT15_YOFF+15,8,12}, 				//	1
-	{FONT15_XOFF+100,FONT15_YOFF+15,12,12},				//	2
-	{FONT15_XOFF+112,FONT15_YOFF+15,11,12},				//	3
-	{FONT15_XOFF+123,FONT15_YOFF+15,11,12},				//	4
-	{FONT15_XOFF+133,FONT15_YOFF+15,12,12},				//	5
-	{FONT15_XOFF+145,FONT15_YOFF+15,10,12},				//	6
-	{FONT15_XOFF+155,FONT15_YOFF+15,11,12},				//	7
-	{FONT15_XOFF+166,FONT15_YOFF+15,13,12},				//	8
-	{FONT15_XOFF+179,FONT15_YOFF+15,11,12},				//	9
-	{FONT15_XOFF+195,FONT15_YOFF+15,6,12},				//	:
-	{FONT15_XOFF+0,FONT15_YOFF+0,0,0},					//	;, invalid
-	{FONT15_XOFF+0,FONT15_YOFF+0,0,0},					//	<, invalid
-	{FONT15_XOFF+215,FONT15_YOFF+15,7,8},				//	-, map to dash
-	{FONT15_XOFF+0,FONT15_YOFF+0,0,0},					//	>, invalid
-	{FONT15_XOFF+0,FONT15_YOFF+27,10,12},				//	?
-	{FONT15_XOFF+0,FONT15_YOFF+0,0,0},					//	@, invalid
-	{FONT15_XOFF+0,FONT15_YOFF+0,14,14},				//	A, 0x61
-	{FONT15_XOFF+14,FONT15_YOFF+0,13,12},				//	B
-	{FONT15_XOFF+27,FONT15_YOFF+0,10,12},				//	C
-	{FONT15_XOFF+37,FONT15_YOFF+0,14,12},				//	D
-	{FONT15_XOFF+51,FONT15_YOFF+0,12,12},				//	E
-	{FONT15_XOFF+64,FONT15_YOFF+0,12,14},				//	F
-	{FONT15_XOFF+76,FONT15_YOFF+0,12,12},				//	G
-	{FONT15_XOFF+88,FONT15_YOFF+0,15,14},				//	H
-	{FONT15_XOFF+103,FONT15_YOFF+0,8,12},				//	I
-	{FONT15_XOFF+111,FONT15_YOFF+0,11,15},				//	J
-	{FONT15_XOFF+122,FONT15_YOFF+0,14,12},				//	K
-	{FONT15_XOFF+136,FONT15_YOFF+0,9,12},				//	L
-	{FONT15_XOFF+145,FONT15_YOFF+0,15,12},				//	M
-	{FONT15_XOFF+160,FONT15_YOFF+0,14,12},				//	N
-	{FONT15_XOFF+174,FONT15_YOFF+0,12,12},				//	O
-	{FONT15_XOFF+186,FONT15_YOFF+0,12,12},				//	P
-	{FONT15_XOFF+198,FONT15_YOFF+0,12,12},				//	Q
-	{FONT15_XOFF+210,FONT15_YOFF+0,13,14},				//	R
-	{FONT15_XOFF+223,FONT15_YOFF+0,11,12},				//	S
-	{FONT15_XOFF+234,FONT15_YOFF+0,11,12},				//	T
-	{FONT15_XOFF+0,FONT15_YOFF+14,13,12},				//	U
-	{FONT15_XOFF+13,FONT15_YOFF+14,12,12},				//	V
-	{FONT15_XOFF+25,FONT15_YOFF+14,17,12},				//	W
-	{FONT15_XOFF+42,FONT15_YOFF+14,14,12},				//	X
-	{FONT15_XOFF+56,FONT15_YOFF+14,11,13},				//	Y
-	{FONT15_XOFF+67,FONT15_YOFF+14,13,12},				//	Z
-	{FONT15_XOFF+235,FONT15_YOFF+15,9,12},				//	[
-	{FONT15_XOFF+0,FONT15_YOFF+0,0,0},					//	\, invalid
-	{FONT15_XOFF+244,FONT15_YOFF+15,9,12}				//	]
+    {27,63,8,12},   //  !, 0x21
+    {64,97,9,5},    //  "
+    {0,0,0,0},      //  #, invalid
+    {0,0,0,0},      //  $, invalid
+    {29,26,13,12},  //  %
+    {0,0,0,0},      //  &, invalid
+    {57,98,6,5},    //  '
+    {0,39,11,14},   //  (
+    {0,53,11,14},   //  )
+    {0,0,0,0},      //  *, invalid
+    {0,0,0,0},      //  +, invalid
+    {11,12,6,14},   //  ,
+    {103,45,7,8},   //  -
+    {27,75,4,12},   //  .
+    {31,75,10,12},  //  /
+    {32,87,12,12},  //  0
+    {35,50,8,12},   //  1
+    {37,38,12,12},  //  2
+    {42,26,11,12},  //  3
+    {44,12,11,12},  //  4
+    {45,0,12,12},   //  5
+    {35,62,10,12},  //  6
+    {43,50,11,12},  //  7
+    {31,14,13,12},  //  8
+    {49,38,11,12},  //  9
+    {53,24,6,12},   //  :
+    {0,0,0,0},      //  ;, invalid
+    {0,0,0,0},      //  <, invalid
+    {104,36,7,8},   //  =, map to dash
+    {0,0,0,0},      //  >, invalid
+    {55,12,10,12},  //  ?
+    {0,0,0,0},      //  @, invalid
+    {0,67,14,14},   //  A, 0x61
+    {32,0,13,12},   //  B
+    {57,0,10,12},   //  C
+    {0,81,14,12},   //  D
+    {59,24,12,12},  //  E
+    {11,39,12,14},  //  F
+    {65,12,12,12},  //  G
+    {17,0,15,14},   //  H
+    {67,0,8,12},    //  I
+    {0,12,11,15},   //  J
+    {15,26,14,12},  //  K
+    {75,0,9,12},    //  L
+    {0,27,15,12},   //  M
+    {17,14,14,12},  //  N
+    {41,74,12,12},  //  O
+    {45,62,12,12},  //  P
+    {54,50,12,12},  //  Q
+    {11,53,13,14},  //  R
+    {60,36,11,12},  //  S
+    {44,86,11,12},  //  T
+    {14,67,13,12},  //  U
+    {53,74,12,12},  //  V
+    {0,0,17,12},    //  W
+    {23,38,14,12},  //  X
+    {24,50,11,13},  //  Y
+    {14,79,13,12},  //  Z
+    {57,62,9,12},   //  [
+    {0,0,0,0},      //  \, invalid
+    {55,86,9,12},   //  ]
 };
 
 FNTLOOKUP font_lists[] =
@@ -507,7 +504,7 @@ void printf_s1(char *msg,char *parm1)
 
  Description:	print out the string
 ******************************************************************************/
-hString mk_printf(char *cptr)
+hString mk_printf(const char *cptr)
 {
 	memcpy(fnt_buffer,cptr,strlen(cptr)+1);
 	current_proc->pa8 = (OBJECT*)fnt_buffer;
@@ -550,7 +547,12 @@ static uint16 stringid = 0;
 	FNTTPAGE *fptr;
 	OBJECT *obj,*tobj;			// current object
     char *str;
+    uint32 oid = OID_TEXT;
 
+    if (fnt_state.fnt_sleep < 0)
+    {
+        oid = -fnt_state.fnt_sleep;
+    }
 
 	if(++stringid == 0) // generate pseudo handle for string of letter objects
 		stringid = 1;
@@ -671,31 +673,15 @@ static uint16 stringid = 0;
 				obj->oxpos.pos=0;
 				obj->oypos.pos=0;
 
-#if CD_DEBUG
-				if ( f_cdbug==1 )
-				{
-					obj->oid=OID_CD;				// stuff findable ID
-					obj->opal=get_fore_pal(YELLOW_p);
-					obj->ozval=1000;
-				}
-				else
-				{
-					obj->oid=OID_TEXT;				// stuff findable ID
-					obj->opal=get_fore_pal(fnt_state.fnt_pal);
-					obj->ozval=1;
-				}
-#else
-				obj->oid=OID_TEXT;				// stuff findable ID
+				obj->oid=oid;				// stuff findable ID
                 obj->opal = fnt_state.fnt_pal;
 				obj->ozval=1;
-#endif
 
 				obj->oxpos.u.intpos=fnt_state.fnt_posx;		// eliminated anim point stuff
 				obj->oypos.u.intpos=fnt_state.fnt_posy;
 
 				/* setup header stuff */
-				//obj->header.tpage=font_lists[fnt_state.fnt_num].f_tpage;
-				obj->image = NULL; // TODO font image
+				obj->image = img_font;
 				obj->header.t_xoffset=(fptr->u0);
 				obj->header.t_yoffset=fptr->v0;
 				obj->header.t_width=fptr->w;
@@ -714,20 +700,12 @@ static uint16 stringid = 0;
 					{
 						copy_obj(tobj,obj);
 
-						if (fnt_state.fnt_num==FONT_15)
-						{
-							obj->oxpos.u.intpos+=1;
-							obj->oypos.u.intpos+=1;
-						}
-						else
-						{
-							obj->oxpos.u.intpos+=1;
-							obj->oypos.u.intpos+=1;
-						}
+						obj->oxpos.u.intpos+=1;
+						obj->oypos.u.intpos+=1;
 
 						obj->ozval=0;				// normal letters in front of shadows
 
-                        obj->opal = bpal_black_P;	// shadow is done in black
+                        obj->opal = bpal_black_P;	// shadow is done in black TODO make a proper 3DO plut
 
 						insert_object(obj,&objlst2);
 					}
@@ -749,7 +727,7 @@ static uint16 stringid = 0;
 			}
 
 			/* strng_bypass_1 */
-			if (fnt_state.fnt_sleep!=0)
+			if (fnt_state.fnt_sleep > 0)
 				process_sleep(fnt_state.fnt_sleep);
 		}
 

@@ -26,8 +26,6 @@
 #include "mksound.h"
 #include "mkbio.h"
 
-#include "psxcd.h"
-
 /* local prototypes */
 void game_over_w(void);
 void game_over_win_proc(void);

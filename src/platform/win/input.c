@@ -125,8 +125,6 @@ void input_update(void)
             }
         }
 
-        pad_hit_state |= (mask & ~joy_dev[i].mask) << (i * 16);
-
         joy_dev[i].mask = mask;
     }
 }
@@ -135,8 +133,16 @@ void app_messages(void);
 
 uint32 input_get_state(void)
 {
-    pad_hit_state = 0;
+    uint32 old_state;
+    uint32 new_state;
+
+    old_state = pad_state | joy_dev[0].mask | (joy_dev[1].mask << 16);
+    
     app_messages();
     input_update();
-    return pad_state | joy_dev[0].mask | (joy_dev[1].mask << 16);
+
+    new_state = pad_state | joy_dev[0].mask | (joy_dev[1].mask << 16);
+    pad_hit_state = new_state & ~old_state;
+
+    return new_state;
 }

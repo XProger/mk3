@@ -53,10 +53,21 @@ typedef int intptr_t;
 #define ArrayCount(a) (sizeof(a)/sizeof(a[0]))
 #define OPTR(base,offset) ((void*)((uint8*)((void *)base)+(offset))) 
 
+#define IN_UI_DEBOUNCE  12
+#define IN_UI_DELAY     (IN_UI_DEBOUNCE * 2)
+
 /*
  *      Target System
  */
 #define SONY_PSX 1
+
+#define psxcd_stop()
+#define psxcd_seeking_for_play() 0
+#define psxcd_async_on() 0
+#define psxcd_play_at(trk,vol,flags)
+#define psxcd_play_at_andloop(trk,vol,flags,a,b,c,d,e)
+#define psxcd_restart(vol)
+#define psxcd_pause()
 
 /*
  *      System State Defines
@@ -309,9 +320,6 @@ typedef union u_xytype {
 #define PLYR_2_BASE_X	(640+128+128)+1
 #define PLYR_2_BASE_Y	0
 
-#define FONT_15_BASE_X	(640+128)		/* 15 point font vram start x local */
-#define FONT_15_BASE_Y	(170)					/* 15 point font vram start y local */
-
 #define LOADING_BASE_X	(640+128+128)		/* loading vram start x local */
 #define LOADING_BASE_Y	(170)						/* loading vram start y local */
 
@@ -347,7 +355,7 @@ typedef struct c_reg {
 #endif
 
 /* Player Heap Area */
-#define COMMON_HEAP_SIZE    (48 * 1024)
+#define COMMON_HEAP_SIZE    (64 * 1024)
 #define BKGD_HEAP_SIZE      (512 * 1024) // TODO reduce align to the actual bkgd data size
 #define PLAYER_HEAP_SIZE    (656 * 1024)//(496745*2)
 
@@ -399,7 +407,6 @@ void init_sony_system(void);
 void mk_vblank_int(void);
 void ermac(uint16);
 uint16 joy_remap(uint16,uint16 *);
-void load_perm_art(void);
 
 /*
  *	MACROS
@@ -426,24 +433,13 @@ void load_perm_art(void);
 #define x_min(a,b) ((a)<(b)?(a):(b))
 #define x_max(a,b) ((a)>(b)?(a):(b))
 
-extern uint16 GetClut(int x, int y) ;
-extern uint16 GetTPage(int tp, int abr, int x, int y) ;
+extern void DrawGlyph(PRIM *p);
 extern void DrawPrim(PRIM *p);
-
-typedef struct {
-    // TODO
-    uint16 psxclut[32];
-    sint32 x, y;
-} KludgePic;
 
 extern uint32 pad_state;
 extern uint32 pad_hit_state;
 
 uint32 input_get_state(void);
-
-int CheckForDefautNoKeys(int buttonix);
-
-char* MapStartKeyToString(int player);
 
 void app_blit(void);
 void app_sync(void);

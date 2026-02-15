@@ -143,7 +143,7 @@ void bonus_count(void)
 		psxcd_stop();
 
 		count=0;
-		while ( psxcd_waiting_for_pause() && ++count<2*55 )
+		while ( /*psxcd_waiting_for_pause() &&*/ ++count<2*55 )
 		{
 			process_sleep(1);
 		}
