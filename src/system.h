@@ -436,8 +436,8 @@ uint16 joy_remap(uint16,uint16 *);
 extern void DrawGlyph(PRIM *p);
 extern void DrawPrim(PRIM *p);
 
-extern uint32 pad_state;
-extern uint32 pad_hit_state;
+extern volatile uint32 pad_state;
+extern volatile uint32 pad_hit_state;
 
 uint32 input_get_state(void);
 

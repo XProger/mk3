@@ -701,72 +701,80 @@ void build_right_tower(void)
 ******************************************************************************/
 void ladder_switch_scan(void)
 {
-	volatile uint16 *pa3;
+    uint32 jpad;
 
-	current_proc->a11=2;				// start pos = center
-	current_proc->a10=0;				// debounce
+    current_proc->a11 = 2;				// start pos = center
+    current_proc->a10 = 0;				// debounce
 
-	/* lad91 */
-	if (p1_state==PS_ACTIVE)
-	{
-		current_proc->pdata.p_store1=M_P1ACTION;
-		pa3=&swcurr.u.p1pad;
-	}
-	else
-	{
-		current_proc->pdata.p_store1=M_P2ACTION;
-		pa3=&swcurr.u.p2pad;
-	}
+    /* lad92 */
+    current_proc->a0 = 0x40 * 5;
+    do
+    {
+        process_sleep(1);
 
-	/* lad92 */
-	current_proc->a0=0x40*5;
-	do
-	{
-		current_proc->pdata.p_store3=current_proc->a0;
-		process_sleep(1);
+        if (current_proc->a10 != 0)
+        {
+            current_proc->a10--;
+        }
 
-		if (current_proc->a10!=0)
-		{
-			--current_proc->a10;
-			if (current_proc->a10>0)
-				goto LAD97;
-		}
+        if (p1_state == PS_ACTIVE)
+        {
+            jpad = pad_hit_state & 0xFFFF;
+        }
+        else
+        {
+            jpad = pad_hit_state >> 16;
+        }
 
-		/* lad93 */
-		if ((*pa3) & current_proc->pdata.p_store1)
-			return;								// action button exit
+        if (jpad)
+        {
+            current_proc->a10 = IN_UI_DELAY;
+        }
 
-		if ((*pa3) & M_PJOY)
-		{
-			/* stick left */
-			current_proc->a10=10;					// debounce speed
-			if ((*pa3) & MASK_JLEFT)
-			{
-				if (current_proc->a11!=0)
-				{
-					current_proc->a11--;
-					move_dragon_logo(-84);
-				}
-			}
-			else
-			{
-				/* lad96, stick right */
-				if ((*pa3) & MASK_JRIGHT)
-				{
-					if (current_proc->a11 !=2)
-					{
-						current_proc->a11++;
-					   	move_dragon_logo(84);
-					}
-				}
-			}
-		}
-LAD97:
-		current_proc->a0=current_proc->pdata.p_store3;
-	}
-	while(--current_proc->a0>0);
+        if (current_proc->a10 == 0)
+        {
+            if (p1_state == PS_ACTIVE)
+            {
+                jpad = swcurr.u.p1pad;
+            }
+            else
+            {
+                jpad = swcurr.u.p2pad;
+            }
+        }
 
-	return;
+        /* lad93 */
+        ASSERT(M_P1ACTION == M_P2ACTION);
+        if (jpad & M_P1ACTION)  // TODO why never happen?
+            return;                         // action button exit
+
+        if (jpad & (MASK_JLEFT|MASK_JRIGHT))
+        {
+            if (jpad & MASK_JLEFT)
+            {
+                if (current_proc->a11 != 0)
+                {
+                    current_proc->a11--;
+                    move_dragon_logo(-84);
+                }
+            }
+            else if (jpad & MASK_JRIGHT)
+            {
+                if (current_proc->a11 != 2)
+                {
+                    current_proc->a11++;
+                    move_dragon_logo(84);
+                }
+            }
+
+            if (current_proc->a10 == 0)
+            {
+                current_proc->a10 = IN_UI_DEBOUNCE;
+            }
+        }
+    } while (--current_proc->a0 > 0);
+
+    return;
 }
 
 /******************************************************************************

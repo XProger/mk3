@@ -312,6 +312,7 @@ void opt_main(void)
     OBJECT *obj;
     PROCESS *ptemp;
     PROCESS *pcube;
+    uint32 jpad;
 
     current_proc->pdata.p_store5 = gstate;		// save current state so we can restore it
 
@@ -363,7 +364,6 @@ void opt_main(void)
         ptemp->a10 = DRAGON_SPIN;
         current_proc->pdata.p_store2 = (ADDRESS)ptemp;			// keep ptr to dragon so that we can control him
 
-
         current_proc->a10 = 0;					// joy debounce
         /* main select loop */
         for (;;)
@@ -371,119 +371,154 @@ void opt_main(void)
             process_sleep(1);
 
             if (current_proc->a10 != 0)
+            {
                 current_proc->a10--;
+            }
 
-            if (pad_hit_state & P1P2_ACTION || pad_hit_state & (MASK_START | MASK_START << 16))
+            jpad = pad_hit_state;
+
+            if (jpad)
+            {
+                current_proc->a10 = IN_UI_DELAY;
+            }
+
+            if (jpad & (P1P2_ACTION | (MASK_START | (MASK_START << 16))))
             {
                 ptemp = (PROCESS*)current_proc->pdata.p_store2;			// get dragon spin process and tell him to finish
                 ptemp->a10 = DRAGON_FINISH;
                 break;
             }
 
-            if ((swcurr.padvalue & P1P2_LEFT) && current_proc->a10 == 0 && pcube->a11 == 0 && current_proc->pdata.p_store1 != OPT_CREDIT)
+            if (current_proc->a10 == 0)
             {
-                /* turn cube to the left */
-                current_proc->a10 = 12;
-                if (current_proc->pdata.p_store1 == 0)
-                    current_proc->pdata.p_store1 = OPT_MAX_SEL;
-                else current_proc->pdata.p_store1--;
-
-                pcube->a10 = current_proc->pdata.p_store1;			// set new cube face
-                tsound(0x5e);
-
+                jpad = swcurr.padvalue;
             }
-            else
+
+            if (pcube->a11 == 0 && jpad & (P1P2_LEFT|P1P2_RIGHT|P1P2_UP|P1P2_DOWN))
             {
-                if ((swcurr.padvalue & P1P2_RIGHT) && current_proc->a10 == 0 && pcube->a11 == 0 && current_proc->pdata.p_store1 != OPT_CREDIT)
+                if ((jpad & P1P2_LEFT) && current_proc->pdata.p_store1 != OPT_CREDIT)
                 {
-                    /* turn cube to the right */
-                    current_proc->a10 = 12;
-                    if (current_proc->pdata.p_store1 == OPT_MAX_SEL)
-                        current_proc->pdata.p_store1 = 0;
-                    else current_proc->pdata.p_store1++;
+                    /* turn cube to the left */
+                    if (current_proc->a10 == 0)
+                    {
+                        current_proc->a10 = IN_UI_DEBOUNCE;
+                    }
+
+                    if (current_proc->pdata.p_store1 == 0)
+                    {
+                        current_proc->pdata.p_store1 = OPT_MAX_SEL;
+                    }
+                    else
+                    {
+                        current_proc->pdata.p_store1--;
+                    }
 
                     pcube->a10 = current_proc->pdata.p_store1;			// set new cube face
                     tsound(0x5e);
 
                 }
-                else
+                else if ((jpad & P1P2_RIGHT) && current_proc->pdata.p_store1 != OPT_CREDIT)
                 {
-                    if ((swcurr.padvalue & P1P2_UP) && current_proc->a10 == 0 && pcube->a11 == 0)
+                    /* turn cube to the right */
+                    if (current_proc->pdata.p_store1 == OPT_MAX_SEL)
                     {
-                        if (current_proc->pdata.p_store1 == OPT_START && f_cheat_menu != 0)
-                        {
-                            /* ONLY START CAN GOTO CREDITS w/ cheats enabled */
-                            current_proc->a10 = 12;
-                            current_proc->pdata.p_store1 = pcube->a10 = OPT_CREDIT;
-                            tsound(0x5e);
-                        }
+                        current_proc->pdata.p_store1 = 0;
                     }
                     else
                     {
-                        if ((swcurr.padvalue & P1P2_DOWN) && current_proc->a10 == 0 && pcube->a11 == 0)
-                        {
-                            if (current_proc->pdata.p_store1 == OPT_CREDIT)
-                            {
-                                /* ONLY CREDIT CAN GOTO START */
-                                current_proc->a10 = 12;
-                                current_proc->pdata.p_store1 = pcube->a10 = OPT_START;
-                                tsound(0x5e);
-                            }
-                        }
+                        current_proc->pdata.p_store1++;
                     }
+
+                    pcube->a10 = current_proc->pdata.p_store1;			// set new cube face
+                    tsound(0x5e);
+
+                }
+                else if (jpad & P1P2_UP)
+                {
+                    if (current_proc->pdata.p_store1 == OPT_START && f_cheat_menu != 0)
+                    {
+                        /* ONLY START CAN GOTO CREDITS w/ cheats enabled */
+                        current_proc->pdata.p_store1 = pcube->a10 = OPT_CREDIT;
+                        tsound(0x5e);
+                    }
+                }
+                else if (jpad & P1P2_DOWN)
+                {
+                    if (current_proc->pdata.p_store1 == OPT_CREDIT)
+                    {
+                        /* ONLY CREDIT CAN GOTO START */
+                        current_proc->pdata.p_store1 = pcube->a10 = OPT_START;
+                        tsound(0x5e);
+                    }
+                }
+
+                if (current_proc->a10 == 0)
+                {
+                    current_proc->a10 = IN_UI_DEBOUNCE;
                 }
             }
         }
 
         /* selection made, do it */
         while (ptemp->a10 != DRAGON_STOP)
-            process_sleep(1);					// wait for dragon to stop spinning
+        {
+            process_sleep(1);   // wait for dragon to stop spinning
+        }
 
         //process_sleep(30); // TODO removed extra sleep on option select
         //fast_fadeout_jsrp(20); // TODO fadeout
 
+        murder_myoinit_score();
+
         switch (current_proc->pdata.p_store1)
         {
-        case OPT_START:			// ready to start playing
-            gstate = current_proc->pdata.p_store5;
-            murder_myoinit_score();
-            //WIN95: CD just to make sure it's really stoped
-            if (!f_music)
-                psxcd_stop();
-            return;
-            break;
-        case OPT_GAME:		// game options
-            murder_myoinit_score();
-            option_select(OPT_SCRN_GAME);
-            break;
-        case OPT_MUSIC:		// music options
-            murder_myoinit_score();
-            option_select(OPT_SCRN_MUSIC);
+            case OPT_START:     // ready to start playing
+            {
+                gstate = current_proc->pdata.p_store5;
+                //WIN95: CD just to make sure it's really stoped
+                if (!f_music)
+                    psxcd_stop();
+                return;
+            }
 
-            //WIN95: CD hack silence music after selection 
-            if (!f_music)
-                psxcd_pause();
-            else
-                psxcd_restart(cd_vol_tbl[f_music]);
+            case OPT_GAME:      // game options
+            {
+                option_select(OPT_SCRN_GAME);
+                break;
+            }
 
+            case OPT_MUSIC:     // music options
+            {
+                option_select(OPT_SCRN_MUSIC);
+                //WIN95: CD hack silence music after selection 
+                if (!f_music)
+                    psxcd_pause();
+                else
+                    psxcd_restart(cd_vol_tbl[f_music]);
+                break;
+            }
 
-            break;
-        case OPT_CONTROL:		// joystick configuration
-            murder_myoinit_score();
-            opt_pad_setup(opt_p1bridge,pad1_map_tbl);
-            opt_pad_setup(opt_p2bridge,pad2_map_tbl);
-            option_select(OPT_SCRN_CONTROLS);
-            opt_pad_remap(opt_p1bridge,pad1_map_tbl);
-            opt_pad_remap(opt_p2bridge,pad2_map_tbl);
-            break;
-        case OPT_CREDIT:
-            murder_myoinit_score();
-            if (f_cheat_menu)
-                option_select(OPT_SCRN_CHEAT);
-            break;
+            case OPT_CONTROL:   // joystick configuration
+            {
+                opt_pad_setup(opt_p1bridge,pad1_map_tbl);
+                opt_pad_setup(opt_p2bridge,pad2_map_tbl);
+                option_select(OPT_SCRN_CONTROLS);
+                opt_pad_remap(opt_p1bridge,pad1_map_tbl);
+                opt_pad_remap(opt_p2bridge,pad2_map_tbl);
+                break;
+            }
+
+            case OPT_CREDIT:
+            {
+                murder_myoinit_score();
+                if (f_cheat_menu)
+                {
+                    option_select(OPT_SCRN_CHEAT);
+                }
+                break;
+            }
         }
     }
-    return;
 }
 
 /******************************************************************************

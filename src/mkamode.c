@@ -180,48 +180,6 @@ void quote(void)
 	fadein_jsrp(0x40*4);
 }
 
-#if 0
-/******************************************************************************
- Function: void midway_presents(void);
-
- By: David Schwartz
-
- Date: Mar 1995
-
- Parameters: None
-
- Returns: None
-
- Description:	midway presents
-******************************************************************************/
-char txt_midway_presents[]="WILLIAMS ENTERTAINMENT PRESENTS";
-char txt_beta[]="BETA VERSION 2.0";
-void midway_presents(void)
-{
-	nosounds();
-
-	load_bkgd=BKGD_MK3_RAIDFLY;				// set system up to for title screen stuff (don't want music intrupted later)
-	sony_graphics_setup();
-	bkgd_texture_load(bkgd_base_x,BACK_TEXTURE_BASE_Y);
-	play_generic_tune(TRK_ATTRACT);			// send_code_a3(0x3e)
-
-	process_sleep(1);
-
-#if 0
-	f_load=0;
-	amode_init_no_score();
-	pds_centered(txt_midway_presents,SCX(0xc8),SCY(0x70));
-#if 0
-	fadein_jsrp(0x40*2);
-#else
-	pds_centered(txt_beta,SCX(0xc8),SCY(0x70)+32);
-	fadein_jsrp(0x40*4);
-#endif
-#endif
-	return;
-}
-#endif
-
 /******************************************************************************
  Function: void legal_page(void)
 

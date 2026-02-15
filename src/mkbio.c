@@ -95,14 +95,6 @@ void mk3_bio(void)
 {
 	load_bkgd=c_amode_bio+BKGD_BIO_KANO;								// load correct BIO
 	init_background_module(table_o_mods[load_bkgd]);
-
-	// place textures in memory
-	//LoadBinToVram(bio_texture_addr[c_amode_bio], TODO bio bin
-	//			  bkgd_base_x,BACK_TEXTURE_BASE_Y);
-	
-	// 	vram_texture_load(bkgd_base_x,BACK_TEXTURE_BASE_Y,bio_texture_addr[c_amode_bio]);		
-
-	
 	multi_plane();
 
 	triple_sound(0x28+c_amode_bio);						// lets say there name!!

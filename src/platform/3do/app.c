@@ -12,7 +12,7 @@ typedef struct {
     uint32 ccb_Flags;
     void *ccb_NextPtr;
     void *ccb_SourcePtr;
-    void *ccb_PLUTPtr;
+    uint16 *ccb_PLUTPtr;
     sint32 ccb_XPos;
     sint32 ccb_YPos;
     sint32 ccb_HDX;
@@ -48,6 +48,7 @@ IOInfo clearInfo = {
 #define MAX_SPRITES 128
 Sprite sprites[MAX_SPRITES];
 Sprite *sprite_last;
+uint16 *plut_prev;
 
 sint32 frame_index;
 
@@ -125,6 +126,7 @@ void app_blit(void)
         sprite_last[-1].ccb_Flags |= CCB_LAST;
         DrawScreenCels(context.sc_ScreenItems[context.sc_CurrentScreen], (CCB*)sprites);
         sprite_last = sprites;
+        plut_prev = NULL;
     }
 
     {
@@ -324,7 +326,9 @@ void DrawGlyph(PRIM *p)
     Sprite *sprite;
     uint32 w, h;
     uint8 *src = p->image;
+    uint16 *plut = p->clut;
     uint32 woffset, skipx;
+    uint32 flags;
 
     woffset = ((uint16*)src)[0] >> 3; // bitmap pitch in 32-bit words
     skipx = p->sx & 7;
@@ -332,15 +336,13 @@ void DrawGlyph(PRIM *p)
     w = p->flags & 0xFFFF;
     h = p->flags >> 16;
 
-    sprite = sprite_last++;
-    sprite->ccb_Flags =
+    flags =
         CCB_NPABS |
         CCB_SPABS |
         CCB_PPABS |
         CCB_LDSIZE |
         CCB_LDPRS |
         CCB_LDPPMP |
-        CCB_LDPLUT |
         CCB_CCBPRE |
         CCB_YOXY |
         CCB_ACSC |
@@ -349,9 +351,19 @@ void DrawGlyph(PRIM *p)
         CCB_ACCW |
         CCB_ACE |
         CCB_NOBLK;
+
+    sprite = sprite_last++;
+
+    if (plut_prev != plut)
+    {
+        plut_prev = plut;
+        flags |= CCB_LDPLUT;
+        sprite->ccb_PLUTPtr = plut;
+    }
+
+    sprite->ccb_Flags = flags;
     sprite->ccb_SourcePtr = (uint32*)src + 1 + (p->sx >> 3) + p->sy * woffset;
     sprite->ccb_NextPtr = sprite + 1;
-    sprite->ccb_PLUTPtr = p->clut;
     sprite->ccb_XPos = p->x << 16;
     sprite->ccb_YPos = p->y << 16;
     sprite->ccb_HDX = 1 << 20;
@@ -369,7 +381,9 @@ void DrawPrim(PRIM *p)
 {
     Sprite *sprite;
     uint32 w, h, pre0, rot;
+    uint32 flags;
     uint8 *src = p->image;
+    uint16 *plut = p->clut;
 
     if (!src)
         return;
@@ -381,15 +395,13 @@ void DrawPrim(PRIM *p)
     pre0 = ((h - PRE0_VCNT_PREFETCH) << PRE0_VCNT_SHIFT) | PRE0_BPP_8;
     src += 4;
 
-    sprite = sprite_last++;
-    sprite->ccb_Flags =
+    flags =
         CCB_NPABS |
         CCB_SPABS |
         CCB_PPABS |
         CCB_LDSIZE |
         CCB_LDPRS |
         CCB_LDPPMP |
-        CCB_LDPLUT |
         CCB_CCBPRE |
         CCB_PACKED |
         CCB_YOXY |
@@ -399,9 +411,19 @@ void DrawPrim(PRIM *p)
         CCB_ACCW |
         CCB_ACE |
         CCB_NOBLK;
+
+    sprite = sprite_last++;
+
+    if (plut_prev != plut)
+    {
+        plut_prev = plut;
+        flags |= CCB_LDPLUT;
+        sprite->ccb_PLUTPtr = plut;
+    }
+
+    sprite->ccb_Flags = flags;
     sprite->ccb_SourcePtr = src;
     sprite->ccb_NextPtr = sprite + 1;
-    sprite->ccb_PLUTPtr = p->clut;
 
     if (p->sx != 0x100 || p->sy != 0x100)
     {

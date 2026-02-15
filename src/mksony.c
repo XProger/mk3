@@ -318,8 +318,8 @@ uint16 joy_remap(uint16 input,uint16 *tbl)
 	return(output);
 }
 
-uint32 pad_state;
-uint32 pad_hit_state;
+volatile uint32 pad_state;
+volatile uint32 pad_hit_state;
 
 // wess
 void wess_master_sfx_vol_set(char volume)

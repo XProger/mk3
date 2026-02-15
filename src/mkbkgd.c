@@ -738,49 +738,6 @@ void background_clear(void)
 	return;
 }
 
-/* Format:
-	uint16    TPAGE X START,# of DYN TPAGE
-	uint16    x,y dyn tpage
-	uint16    x,y dyn tpage
-	uint16    x,y dyn tpage
-*/
-
-uint16 bkgd_vmem_list[] =
-{
-	BACK_TEXTURE_BASE_X,3,
-	0,256,
-	128,256,
-	256,256
-};
-
-uint16 mock_vmem_list[] =
-{
-	BACK_TEXTURE_BASE_X+128,4,
-	0,256,
-	128,256,
-	256,256,
-	256+128,256
-};
-
-uint16 vs_vmem_list[] =
-{
-	BACK_TEXTURE_BASE_X+128+128,5,
-	0,256,
-	128,256,
-	256,256,
-	256+128,256,
-	256+128+128,256
-};
-
-#if 0
-uint16 sel_vmem_list[] =
-{
-	BACK_TEXTURE_BASE_X-128,2,
-	0,256,
-	128,256
-};
-#endif
-
 /******************************************************************************
  Function: void sony_graphics_setup(void)
 
@@ -942,110 +899,7 @@ void init_background_module(void *module_ptr)
 	if (GET_LONG(module_ptr) != 0)
 		setup_floor_info(module_ptr);
 
-	/* load in module TEXTURE data, SONY ADDITION */
-	//bkgd_texture_load(bkgd_base_x,BACK_TEXTURE_BASE_Y);
-
-    vram_texture_load(bkgd_base_x, BACK_TEXTURE_BASE_Y, (ADDRESS*)((ADDRESS)ovl_start + ovl.img_off));
-
-	return;
-}
-
-/******************************************************************************
- Function: void bkgd_texture_load(uint16 tsx,uint16 tsy)
-
- By: David Schwartz
-
- Date: Dec 1994
-
- Parameters: tsx - start x position in frame buffer
-			 tsy - start y position in frame buffer
-			 text_tbl_size - # of entires in text_tbl
-			 text_tbl - list of ptr to address of texture data
-
- Returns: None
-
- Description:   Load a list of 256 x 256 (8 bit) textures into the frame starting at tsx,tsy.
-				The routine will only load if the current level loaded does not match the load_bkgd level
-******************************************************************************/
-void bkgd_texture_load(uint16 tsx,uint16 tsy)
-{
-	if (table_o_levels[load_bkgd]!=load_level && table_o_levels[load_bkgd]!=LVL_NONE)
-	{
-		/* set new level & load data into VRAM */
-		load_level=table_o_levels[load_bkgd];
-
-		if (bkgd_preload)
-			vram_texture_load(tsx,tsy,(ADDRESS *)p2_heap);
-
-		bkgd_preload=0;
-	}
-	else
-	{
-		load_level=table_o_levels[load_bkgd];
-	}
-
-	return;
-}
-
-/******************************************************************************
- Function: void vram_texture_load(uint16 tsx,uint16 tsy,ADDRESS *text_tbl)
-
- By: David Schwartz
-
- Date: Dec 1994
-
- Parameters: tsx - start x position in frame buffer
-						 tsy - start y position in frame buffer
-						 text_tbl - list of ptr to address of texture data
-
- Returns: None
-
- Description:   Load a list of 256 x 256 (8 bit) textures into the frame starting at tsx,tsy.
-				The routine will only load if the current level loaded does not match the curback's level
-******************************************************************************/
-void vram_texture_load(uint16 tsx,uint16 tsy,ADDRESS *text_tbl)
-{
-//	uint16 l;
-//	RECT_PSX frame;
-//	void *text_info;
-//	uint32 text_tbl_size;
-//	void *text_heap=text_tbl;
-//	void *idcomp_temp=idcomp_ptr;                                   // save value
-
-	/* set new level & load data */
-	load_level=table_o_levels[load_bkgd];
-#if 0
-	/* setup start of data info */
-	text_tbl_size=GET_LONG(text_tbl)++;                                     // # of tpages to load
-
-	/* load all of the tpages into vram memory */
-	frame.w=128;
-	frame.h=256;
-	frame.x=tsx;
-	frame.y=tsy;
-	for (l=0;l<text_tbl_size;l++)
-	{
-		text_info=(void*)GET_LONG(text_tbl)++;                      /* get ptr to textyre data */
-		text_info=COMPUTE_ADDR(text_heap,text_info);         // compute abs addr
-
-		//#if BACKGROUND_COMPRESS
-		//if ( load_bkgd == 8)
-		{
-			idcomp_ptr=(l & 1)?(uint32*)(&player_heap[PLAYER_HEAP_SIZE]-75*1024):(uint32*)(&player_heap[PLAYER_HEAP_SIZE]-75*1024*2); // use last 75K Pages
-			text_info=(void*)back_uncompress_image((uint8 *)text_info);
-		}
-		//#endif
-
-		LoadImagePSX(&frame,(uint32*)text_info);                            /* load data */
-
-		frame.x +=128;                                          /* move to next texture pos */
-	}
-
-//#if BACKGROUND_COMPRESS
-	idcomp_ptr=idcomp_temp;
-//#endif
-#endif
-	return;
+    load_level = table_o_levels[load_bkgd];
 }
 
 /******************************************************************************
@@ -1061,7 +915,6 @@ void vram_texture_load(uint16 tsx,uint16 tsy,ADDRESS *text_tbl)
 
  Description:   setup floor info parameters
 ******************************************************************************/
-
 void setup_floor_info(void *modptr)
 {
 	uint8 *srcfloor;

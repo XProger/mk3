@@ -133,9 +133,7 @@ void start_entry(uint16 *pstate,uint16 poffset)
    		    wess_seq_stop(TUNE_GAMEOVER);
 			opt_main();
 
-			//WIN95: Force Player 1
-			pstate=&p1_state;
-			poffset=0;
+            pstate = (poffset == 0) ? &p1_state : &p2_state;
 		 
 			/* gover_game_start */
 			murder_myoinit_score();

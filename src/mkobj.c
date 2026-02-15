@@ -48,9 +48,6 @@ void free_all_objects(void)
 ******************************************************************************/
 void object_initialize(void)
 {
-#ifdef TODO_EMU
-	Emu.kludgeflags = 0;   // ahh the kludge!
-#endif
 	zero_word_init();				/* initialze all word values */
 
 	zero_long_init();				/* initialze all sint32 values */

@@ -303,8 +303,6 @@ __EXTERN__ ADDRESS *skew_scroll;	// pointer to which scroller skew uses
 void do_background(uint16 background);
 void background_clear(void);
 void init_background_module(void *);
-void bkgd_texture_load(uint16 tsx,uint16 tsy);
-void vram_texture_load(uint16 tsx,uint16 tsy,ADDRESS *text_tbl);
 void setup_floor_info(void *modptr);
 void use_next_y(void);
 void use_worldtly(void);
