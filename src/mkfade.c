@@ -369,6 +369,7 @@ void fadeout_mercy(uint16 **pa0)
 ******************************************************************************/
 void fast_fadeout_jsrp(uint16 pa10)
 {
+#if 0 // TODO fade rework
 	PROCESS *ptemp;
 
 	ptemp=CREATE(PID_FADE,skydown);
@@ -378,6 +379,7 @@ void fast_fadeout_jsrp(uint16 pa10)
 	fade_sleep_a0(pa10);
 
 	return;
+#endif
 }
 
 /******************************************************************************
@@ -415,6 +417,7 @@ void fadeout_jsrp(uint16 pa10)
 ******************************************************************************/
 void fast_fadein_jsrp(uint16 pa10)
 {
+#if 0 // TODO fade rework
 	PROCESS *ptemp;
 
 	fadeblak(all_palettes);
@@ -429,6 +432,7 @@ void fast_fadein_jsrp(uint16 pa10)
 		fade_sleep_a0(pa10-1);
 
 	return;
+#endif
 }
 
 /******************************************************************************
@@ -446,6 +450,7 @@ void fast_fadein_jsrp(uint16 pa10)
 ******************************************************************************/
 void fadein_jsrp(uint16 pa10)
 {
+#if 0 // TODO fade rework
 	PROCESS *ptemp;
 
 	fadeblak(all_palettes);				// fade all pal black (instant)
@@ -461,6 +466,7 @@ void fadein_jsrp(uint16 pa10)
 		fade_sleep_a0(pa10-2);
 
 	return;
+#endif
 }
 
 /******************************************************************************
@@ -499,8 +505,10 @@ void fade_sleep_a0(uint16 pa0)
 ******************************************************************************/
 void fade_all_sky(void)
 {
+#if 0 // TODO fade rework
 	CREATE(PID_FADE,skydown);
 	fadeout(all_palettes);
+#endif
 	return;
 }
 
@@ -975,6 +983,7 @@ if ( pa0 == NULL || pa1 == NULL || pa2 == NULL )
 	return;
 }
 
+#if 0 // TODO rework sky fade
 /******************************************************************************
  Function: void skydown(void)
 
@@ -1056,14 +1065,14 @@ uint16 xcolor(uint16 pa0,uint32 pa1)
 	uint32 ta3;
 	uint16 ta4=0;
 
-	ta4=(((pa0 & 0x1f) * pa1) & 0x1f0000);		// red
+	ta4=(((pa0 & 0x1f) * pa1) & 0x1f0000) >> 16;		// red
 
-	ta3=(((pa0 & 0x3e0) * pa1) & 0x1f0000)>>11;		// green
+	ta3=(((pa0 & 0x3e0) * pa1) & 0x3e00000) >> 16;		// green
 	ta4|=(uint16)ta3;
 
-	ta3=(((pa0 & 0x7c00) * pa1) & 0x1f0000)>>6;		// blue
+	ta3=(((pa0 & 0x7c00) * pa1) & 0x7c000000) >> 16;	// blue
 	ta4|=(uint16)ta3;
 
 	return(ta4);
 }
-
+#endif

@@ -116,8 +116,8 @@ void printf_s1(char *msg,char *parm1);
 hString mk_printf(const char *cptr);			// equiv to printf in arcade game
 hString stringer(void);
 void spacing(void);
-void justify(uint16);
-short strnglen(void);
+void justify(const char *str, uint16);
+sint16 strnglen(const char *fptr);
 void copy_obj(OBJECT *,OBJECT *);
 
 void delete_string(hString stringid,OBJECT **olist);

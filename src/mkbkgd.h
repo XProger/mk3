@@ -704,13 +704,12 @@ extern void *dlists_end2[];
 #define KANDLE1                 GET_ITEM(temple_perm_list, temple_perm_list, 10)
 
 // mkgrav
-#define grave_module            bkgd_heap[0x0000085C]
-#define grave_perm_list         bkgd_heap[0x000008FC]
-#define tomb_table              bkgd_heap[0x00000968]
-#define a_moon                  bkgd_heap[0x000009C8]
-#define grave_anims             bkgd_heap[0x000009C8]
+#define grave_module            bkgd_heap[0x00000948]
+#define tomb_table              bkgd_heap[0x000009dc]
+#define a_moon                  bkgd_heap[0x00000a3c]
+#define grave_anims             bkgd_heap[0x00000a3c]
 
-#define MOONA28                 GET_ITEM(grave_perm_list, grave_perm_list, 13)
+#define MOONA28                 ABS_ADDR(&grave_anims)
 
 // mkpit
 #define pit_module              bkgd_heap[0x000009F8]

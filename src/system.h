@@ -357,7 +357,7 @@ typedef struct c_reg {
 /* Player Heap Area */
 #define COMMON_HEAP_SIZE    (64 * 1024)
 #define BKGD_HEAP_SIZE      (512 * 1024) // TODO reduce align to the actual bkgd data size
-#define PLAYER_HEAP_SIZE    (656 * 1024)//(496745*2)
+#define PLAYER_HEAP_SIZE    (496745*2) // (656 * 1024)//
 
 /*
  *	RAM
@@ -457,7 +457,7 @@ void input_reset(void);
 void sound_init(void);
 void sound_fill(void);
 
-void draw_clear(void);
+void draw_clear(uint16 color);
 void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color);
 
 #define setRECT(r,_x,_y,_w,_h)\

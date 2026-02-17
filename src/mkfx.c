@@ -842,7 +842,9 @@ void mercy_fader(void)
 
 	pa9=current_proc->pa9;
 	current_proc->pa9=(ADDRESS*)900;
+#if 0 // TODO fade rework
 	CREATE(PID_FADE,skydown);
+#endif
 	current_proc->pa9=pa9;
 	fadeout_mercy(death_fade_excludes);
 

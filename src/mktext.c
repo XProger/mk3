@@ -595,7 +595,7 @@ static uint16 stringid = 0;
 	initpos.u.xpos=fnt_state.fnt_posx;
 	initpos.u.ypos=fnt_state.fnt_posy;
 
-	justify(str_flags & STR_JUSTIFY);
+	justify(str, str_flags & STR_JUSTIFY);
 
 	/* stringr2 */
 	while (*str)
@@ -624,7 +624,7 @@ static uint16 stringid = 0;
 					fnt_state.fnt_posy=initpos.u.ypos+fnt_spacing.u.ypos;	// move down 1 line
 					initpos.u.xpos=fnt_state.fnt_posx;		// store position
 					initpos.u.ypos=fnt_state.fnt_posy;
-					justify(str_flags & STR_JUSTIFY);
+					justify(str, str_flags & STR_JUSTIFY);
 					break;
 				case ADD_DYDX:
 					fnt_state.fnt_posx+=((sint16)(*str));		// add delta x
@@ -777,7 +777,7 @@ void spacing(void)
 }
 
 /******************************************************************************
- Function: void justify(uint16 jindex)
+ Function: void justify(const char *str, uint16 jindex)
 
  By: David Schwartz
 
@@ -797,15 +797,15 @@ void spacing(void)
 
  Description:	justify the string position
 ******************************************************************************/
-void justify(uint16 jindex)
+void justify(const char *str, uint16 jindex)
 {
 	switch (jindex)
 	{
 		case 1:	// center justify
-			fnt_state.fnt_posx=fnt_state.fnt_posx-strnglen()/2;
+			fnt_state.fnt_posx=fnt_state.fnt_posx-strnglen(str)/2;
 			break;
 		case 2: // right justify
-			fnt_state.fnt_posx=fnt_state.fnt_posx-strnglen();
+			fnt_state.fnt_posx=fnt_state.fnt_posx-strnglen(str);
 			break;
 	}
 
@@ -819,7 +819,7 @@ uint8 control_tab[] =
 };
 
 /******************************************************************************
- Function: short strnglen(void)
+ Function: sint16 strnglen(const char *fptr)
 
  By: David Schwartz
 
@@ -832,9 +832,8 @@ uint8 control_tab[] =
 
  Description:	return length of string (pixels)
 ******************************************************************************/
-short strnglen(void)
+sint16 strnglen(const char *fptr)
 {
-	char *fptr;
 	short fontsize=0;
 	short xsize;
 	FNTTPAGE *fntptr;
@@ -843,11 +842,11 @@ short strnglen(void)
 	fntptr=font_lists[fnt_state.fnt_num].f_ptr;			// get pointer to font info
 	xsize=((fntptr+'H'-0x21)->w)>>1;
 
-	fptr=((char *)current_proc->pa8);
+	//fptr=((char *)current_proc->pa8); // TODO pa8 wasn't set in stringer() so I pass fptr in args
 
 	while (*fptr!=0 && *fptr!=ASCII_CR)
 	{
-		if (*fptr<0x20)
+		if (*fptr<' ')
 		{
 			fptr+=control_tab[(uint16)*fptr];		// skip past control command args
 		}

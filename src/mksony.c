@@ -143,7 +143,7 @@ void mk_vblank_int(void)
 		stack_switch_bits(swstate.padvalue,SW_STACK_OPEN_OFFSET);
 	}
 
-    draw_clear();
+    draw_clear(irqskye);
 
 	return;
 }

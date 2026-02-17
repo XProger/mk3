@@ -1,0 +1,116 @@
+    ALIGN 4
+    PUBLIC _grave_anims
+_grave_anims:
+
+    PUBLIC _a_moon
+_a_moon:
+    SD _MOONA28 - $
+    SD _MOONA2  - $
+    SD _MOONA4  - $
+    SD _MOONA6  - $
+    SD _MOONA8  - $
+    SD _MOONA10 - $
+    SD _MOONA12 - $
+    SD _MOONA14 - $
+    SD _MOONA16 - $
+    SD _MOONA18 - $
+    SD _MOONA20 - $
+    SD _MOONA22 - $
+    SD _MOONA24 - $
+    SD _MOONA26 - $
+    SD _MOONA28 - $
+    SD 0
+
+_VOGEL:
+    SD img_tomb_vogel - $
+    SW 34, 43, 0, 0
+    SD pal_tomb - $
+_BERAN:
+    SD img_tomb_beran - $
+    SW 34, 43, 0, 0
+    SD pal_tomb - $
+_GOSKIE:
+    SD img_tomb_goskie - $
+    SW 34, 43, 0, 0
+    SD pal_tomb - $
+_MICHIC:
+    SD img_tomb_michic - $
+    SW 34, 43, 0, 0
+    SD pal_tomb - $
+_BOON:
+    SD img_tomb_boon - $
+    SW 34, 43, 0, 0
+    SD pal_tomb - $
+_TOBIAS:
+    SD img_tomb_tobias - $
+    SW 34, 43, 0, 0
+    SD pal_tomb - $
+_LYDY:
+    SD img_tomb_lydy - $
+    SW 34, 43, 0, 0
+    SD pal_tomb - $
+_MAY:
+    SD img_tomb_may - $
+    SW 34, 43, 0, 0
+    SD pal_tomb - $
+_MILLER:
+    SD img_tomb_miller - $
+    SW 34, 43, 0, 0
+    SD pal_tomb - $
+_SCHWARTZ:
+    SD img_tomb_schwartz - $
+    SW 34, 43, 0, 0
+    SD pal_tomb - $
+_GUIDO:
+    SD img_tomb_guido - $
+    SW 34, 43, 0, 0
+    SD pal_tomb - $
+_ABBOT:
+    SD img_tomb_abbot - $
+    SW 34, 43, 0, 0
+    SD pal_tomb - $
+
+_MOONA2:
+    SD img_moon2 - $
+    SW 75, 65,  - 13, 0
+    SD pal_moon - $
+_MOONA4:
+    SD img_moon4 - $
+    SW 76, 65,  - 12, 0
+_MOONA6:
+    SD img_moon6 - $
+    SW 74, 65,  - 13, 0
+_MOONA8:
+    SD img_moon8 - $
+    SW 89, 65, 0, 0
+_MOONA10:
+    SD img_moon10 - $
+    SW 82, 65,  - 6, 0
+_MOONA12:
+    SD img_moon12 - $
+    SW 93, 65, 0, 0
+_MOONA14:
+    SD img_moon14 - $
+    SW 98, 65,  - 6, 0
+_MOONA16:
+    SD img_moon16 - $
+    SW 96, 65,  - 11, 0
+_MOONA18:
+    SD img_moon18 - $
+    SW 89, 65,  - 16, 0
+_MOONA20:
+    SD img_moon20 - $
+    SW 79, 65,  - 16, 0
+_MOONA22:
+    SD img_moon22 - $
+    SW 86, 65,  - 16, 0
+_MOONA24:
+    SD img_moon24 - $
+    SW 83, 65,  - 16, 0
+_MOONA26:
+    SD img_moon26 - $
+    SW 83, 65,  - 16, 0
+_MOONA28:
+    SD img_moon28 - $
+    SW 72, 65,  - 16, 0
+    SD pal_moon - $

@@ -5,6 +5,7 @@ echo Select platform:
 echo  1. WIN
 echo  2. 3DO
 echo  3. COMMON.OVL
+echo  4. BKGDGRAV.OVL
 echo.
 
 set ML_EXE="C:\msys64\mingw64\bin\uasm.exe"
@@ -26,10 +27,18 @@ set DEFINE=
 set BIN_PATH=..\..\bin
 if /I '%INPUT%'=='3' goto :test1
 
+set DEFINE=
+set BIN_PATH=..\..\bin
+if /I '%INPUT%'=='4' goto :test2
+
 goto :select
 
 :test1
     call :ovl common . COMMON
+    exit /b
+
+:test2
+    call :ovl2 bkgd BKGDS BKGDGRAV
     exit /b
 
 :convert
@@ -207,7 +216,41 @@ exit /b 0
     sort temp_split.txt > temp.txt
 
     for /f "tokens=1-2" %%a in (temp.txt) do (
-        echo #define %%b        player_heap[%%a]
+        echo #define %%b        heap[%%a]
+    )
+
+    rm temp_split.txt 2>nul
+    rm temp.txt 2>nul
+
+    echo:
+
+    endlocal
+exit /b 0
+
+:ovl2
+    setlocal
+    pushd .
+    cd %~1
+    %ML_EXE% %DEFINE% -Icel\ -I..\..\ -I..\ -coff -nologo %~3\%~3.asm
+    popd
+    %OBJCOPY_EXE% -O binary %~1\%~3.obj %BIN_PATH%\%~2\%~3.OVL
+    %OBJDUMP_EXE% -t "%~1\%~3.obj" | findstr /c:"(nx 0)" > temp.txt
+
+    rm %~1\%~3.obj 2>nul
+    rm temp_split.txt 2>nul
+	
+	setlocal enabledelayedexpansion
+
+    for /f "tokens=* eol=" %%a in (temp.txt) do (
+        set "line=%%a"
+        set "str=!line:*(nx 0)=!"
+        echo !str! >> temp_split.txt
+    )
+
+    sort temp_split.txt > temp.txt
+
+    for /f "tokens=1-2" %%a in (temp.txt) do (
+        echo #define %%b        heap[%%a]
     )
 
     rm temp_split.txt 2>nul

@@ -890,7 +890,7 @@ void init_background_module(void *module_ptr)
 
 			world_ptr = &worldtlx[GET_LONG(module_ptr)++];      /* get ptr to worldtlx var */
 
-			world_ptr->pos= ((((OMODULE *)(base + temp))->size.u.xpos-SCRRGT)/2)<<16;      /* calc middle of screen */
+			world_ptr->pos= ((((OMODULE *)((ADDRESS)module_ptr - 8 + temp))->size.u.xpos-SCRRGT)/2)<<16;      /* calc middle of screen */
 		}
 	}
 

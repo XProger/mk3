@@ -555,7 +555,7 @@ void dipinit(void)
 	diff=4;
 	cmos_diff=2;
 	f_freeplay=0;					// no free play
-	f_no_clock=0;
+	f_no_clock=1; // TODO restore 0
 	f_smoke=1;
 	f_cheat_menu=1; // TODO disable cheats by default
 	f_nopower=0;
@@ -566,7 +566,7 @@ void dipinit(void)
 	credits=GAME_CREDITS;
 	f_no_sfx=0;
 	f_music=2;
-	f_no_vs=0;
+	f_no_vs=1; // TODO restore 0
 	f_blast=0;
 
 	/* configure sound driver */

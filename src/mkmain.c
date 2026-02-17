@@ -555,7 +555,8 @@ void clear_combo_ram(void)
 ******************************************************************************/
 void game_init(void)
 {
-    curback = randu(9);					/* background 0 */
+    // TODO restore random stage
+    curback = BKGD_GRAVE_MOD;// randu(9);					/* background 0 */
 
 	f_secret=0;
 	f_shadows=0;
@@ -1182,8 +1183,8 @@ void round_intro_fx(void)
 #endif
 //**********************************************************
 
-		//-DHS-psxcd_seek_for_play_at(get_background_tune(),2);
-		print_round_num();
+	//-DHS-psxcd_seek_for_play_at(get_background_tune(),2);
+	print_round_num();
 
 //**********************************************************
 //WIN95:
@@ -1198,18 +1199,18 @@ void round_intro_fx(void)
 //			psxcd_play_at_andloop(get_background_tune(),cd_vol_tbl[f_music],(f_no_sfx==0)?2:300,0,get_background_tune(),cd_vol_tbl[f_music],450,3000);
 		//psxcd_play_at(get_background_tune(),cd_vol_tbl[f_music],(f_no_sfx==0)?2:300);
 //**********************************************************
-		tsound(0x10);
+	tsound(0x10);
 
-		process_sleep(0x10);
+	process_sleep(0x10);
 
 #if _CD_VERSION_==1
 		while (psxcd_elapsed_sectors()==0)
 			process_sleep(1);
 #endif
 
-		create_fx(FX_FIGHT_INTRO);
+	create_fx(FX_FIGHT_INTRO);
 
-		dallobj(OID_TEXT);						// erase round #
+	dallobj(OID_TEXT);						// erase round #
 
 	process_suicide();
 }

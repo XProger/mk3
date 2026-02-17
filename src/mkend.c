@@ -217,26 +217,6 @@ void arcade_page(void)
 	return;
 }
 #endif
-//WIN95:
-extern uint16 *all_palettes[];
-void KLUGE_fadein_jsrp(uint16 pa10)
-{
-	PROCESS *ptemp;
-
-	fadeblak(all_palettes);				// fade all pal black (instant)
-	process_sleep(5);							// akllow time for process to die out
-
-	fadein(all_palettes);				// fade in
-
-	ptemp=CREATE(PID_FADE,skyup);
-	ptemp->pa9=(void*)0x800;
-	ptemp->a10=irqskye;
-
-	if ( pa10 > 2 )
-		fade_sleep_a0(pa10-2);
-
-	return;
-}
 
 /******************************************************************************
  Function: void smoke_page(void)
@@ -319,8 +299,6 @@ void smoke_page(void)
 	while(--i > 0);
 
 	//pds_centered(txt_end_gameover,SCX(0xc8),SCY(0x10)+16);
-
-	KLUGE_fadein_jsrp(10);			// pause after fade
 	process_sleep(1);
 
 	/* ultimate_scan */

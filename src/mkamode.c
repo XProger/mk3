@@ -515,11 +515,13 @@ void amode_init_system(void)
 ******************************************************************************/
 void gover_amode_entry(void)
 {
-	PROCESS *ptemp;
+#if 0 // TODO fade rework
+    PROCESS *ptemp;
 
 	ptemp=CREATE(PID_FADE,skydown);
 	ptemp->pa9=(void*)0x800;
 	amode_fade_retp();
+#endif
 
 	amode_init();
 	gstate=GS_AMODE;

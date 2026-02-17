@@ -3613,7 +3613,9 @@ void death_blow_fader(void)
 	dallprc(PID_CYCLE);			// kill any color cycle
 
 	f_fade=1;
+#if 0 // TODO fade rework
 	(CREATE(PID_FADE,skydown))->pa9 = (ADDRESS*)0x800;
+#endif
 	fadeout(death_fade_excludes);
 	process_sleep(7);
 

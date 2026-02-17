@@ -1,11 +1,33 @@
 #include "system.h"
 
-uint16 EMU_VRAM[1024 * 512];
 uint32 SCREEN[BUFFER_WIDTH * BUFFER_HEIGHT];
 
-void draw_clear(void)
+void draw_clear(uint16 color)
 {
-    memset(SCREEN, 0, sizeof(SCREEN));
+    uint32 i, color32;
+    uint8 r, g, b;
+
+    if (color == 0)
+    {
+        memset(SCREEN, 0, sizeof(SCREEN));
+    }
+    else
+    {
+        r = 0x1F & (color);
+        g = 0x1F & (color >> 5);
+        b = 0x1F & (color >> 10);
+
+        r <<= 3;
+        g <<= 3;
+        b <<= 3;
+
+        color32 = b | (g << 8) | (r << 16) | 0xFF000000;
+
+        for (i = 0; i < BUFFER_WIDTH * BUFFER_HEIGHT; i++)
+        {
+            SCREEN[i] = color32;
+        }
+    }
 }
 
 void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)

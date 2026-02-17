@@ -57,8 +57,6 @@ void grave_calla(void)
 	sint32 frame_off;
     sint32 frame;
 
-	alloc_vram_perm_bg_list((ADDRESS *)&grave_perm_list,&grave_anims);
-
 	/* set moon process */
 	gso_dmawnz_ns(obj,(ADDRESS)MOONA28,&grave_anims,0);
 	set_xy_coordinates(obj,0x60,0x20-6);
@@ -75,7 +73,7 @@ void grave_calla(void)
 	/* tomb3 */
 	do
 	{
-        frame = (ADDRESS)GET_ITEM(tomb_table, tomb_table, frame_off + current_proc->a11 - 1);
+        frame = (ADDRESS)ABS_ADDR((sint32*)&tomb_table + frame_off + current_proc->a11 - 1);
 		gso_dmawnz(obj,frame,&grave_anims,0);
 		obj->oxpos.u.intpos=worldtlx[1].u.intpos+tomb_spots[current_proc->a11-1];
 		obj->oypos.u.intpos=ground_y-SCY(0x58)-1;

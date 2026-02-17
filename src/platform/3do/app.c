@@ -311,9 +311,9 @@ void sample_stopall(void)
 	//
 }
 
-void draw_clear(void)
+void draw_clear(uint16 color)
 {
-	//
+	// TODO set SPORT color
 }
 
 void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
