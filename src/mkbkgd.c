@@ -890,7 +890,7 @@ void init_background_module(void *module_ptr)
 
 			world_ptr = &worldtlx[GET_LONG(module_ptr)++];      /* get ptr to worldtlx var */
 
-			world_ptr->pos= ((((OMODULE *)((ADDRESS)module_ptr - 8 + temp))->size.u.xpos-SCRRGT)/2)<<16;      /* calc middle of screen */
+			world_ptr->pos= ((((OMODULE *)((ADDRESS)module_ptr - 8 + temp))->width-SCRRGT)/2)<<16;      /* calc middle of screen */
 		}
 	}
 
@@ -1228,7 +1228,8 @@ void display_modify(OBJECT **baklst,void *bak_info,uint32 *bakbit,XYTYPE *tl,XYT
 
     mod_ptr = (OMODULE*)ABS_ADDR(bak_info);
     GET_LONG(bak_info)++;
-    mod_xysize.yx = mod_ptr->size.yx;
+    mod_xysize.u.xpos = mod_ptr->width;
+    mod_xysize.u.ypos = mod_ptr->height;
 
 	/* set module start position */
 	mod_start.u.xpos=GET_WORD(bak_info)++;

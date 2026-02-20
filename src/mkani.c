@@ -278,7 +278,6 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
     uint8 *addr, *temp_ptr;
     void *image;
 
-    if (obj == p1_obj || obj == p2_obj) return; // TODO players
 
 	pram_ptr=(P_RAM *)obj->oimg;
 

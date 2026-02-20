@@ -1,0 +1,2734 @@
+lia_anitab1:
+	SD a_stance - $
+	SD a_walkf - $
+	SD a_walkb - $
+	SD a_turn - $
+	SD a_duck - $
+	SD a_duck_turn - $
+	SD a_duck_block - $
+	SD a_duck_hit - $
+	SD a_duck_punch - $
+	SD a_duck_kick_hi - $
+	SD a_duck_kick_lo - $
+	SD a_uppercut - $
+	SD a_block - $
+	SD a_victory - $
+	SD a_hipunch - $
+	SD a_lopunch - $
+	SD a_elbow - $
+	SD a_hikick - $
+	SD a_lokick - $
+	SD a_knee - $
+	SD a_sweep_kick - $
+	SD a_roundhouse - $
+	SD a_jump - $
+	SD a_jump_kick - $
+	SD a_flip_punch - $
+	SD a_flip_kick - $
+	SD a_fflip - $
+	SD a_bflip - $
+	SD a_hit_hi - $
+	SD a_hit_lo - $
+	SD a_knockdown - $
+	SD a_sweep_fall - $
+	SD a_stumble - $
+	SD a_getup - $
+	SD a_sweepup - $
+	SD a_throw - $
+	SD a_zap - $
+	SD a_dizzy - $
+	SD a_fb_kano - $
+	SD a_fb_sonya - $
+	SD a_fb_jax - $
+	SD a_fb_ind - $
+	SD a_fb_sz - $
+	SD a_fb_swat - $
+	SD a_fb_lia - $
+	SD a_fb_robo - $
+	SD a_fb_robo2 - $
+	SD a_fb_lao - $
+	SD a_fb_tusk - $
+	SD a_fb_sg - $
+	SD a_fb_st - $
+	SD a_fb_lk - $
+	SD a_fb_smoke - $
+	SD a_afb_kano - $
+	SD a_legged - $
+	SD a_projectile - $
+	SD a_shook - $
+	SD a_afb_robo2 - $
+	SD a_zoomed - $
+	SD 0
+	SD 0
+	SD a_back_broke - $
+	SD a_run - $
+	SD a_thudd - $
+	SD a_scared - $
+lia_anitab2:
+	SD a_lia_scream - $
+	SD a_shock_wave - $
+	SD a_fly_up - $
+	SD a_fly_forward - $
+	SD a_fly_backward - $
+	SD a_unforward - $
+	SD a_unbackoff - $
+	SD a_angle_zap - $
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+a_dummy:
+a_stance:
+	SD LIASTANCE1 - $
+	SD LIASTANCE2 - $
+	SD LIASTANCE3 - $
+	SD LIASTANCE5 - $
+	SD LIASTANCE6 - $
+	SD LIASTANCE7 - $
+	SD LIASTANCE8 - $
+	SD LIASTANCE9 - $
+	SD ani_jump
+	SD a_stance - $
+a_turn:
+	SD LITURN1 - $
+	SD LITURN2 - $
+	SD ani_flip
+	SD LITURN1 - $
+	SD 0
+a_walkf:
+	SD LIWALK1 - $
+	SD LIWALK2 - $
+	SD LIWALK3 - $
+	SD LIWALK4 - $
+	SD LIWALK5 - $
+	SD LIWALK6 - $
+	SD LIWALK7 - $
+	SD LIWALK8 - $
+	SD LIWALK9 - $
+	SD ani_jump
+	SD a_walkf - $
+a_walkb:
+	SD LIWALK9 - $
+	SD LIWALK8 - $
+	SD LIWALK7 - $
+	SD LIWALK6 - $
+	SD LIWALK5 - $
+	SD LIWALK4 - $
+	SD LIWALK3 - $
+	SD LIWALK2 - $
+	SD LIWALK1 - $
+	SD ani_jump
+	SD a_walkb - $
+a_duck:
+	SD LIDUCK1 - $
+	SD LIDUCK2 - $
+	SD LIDUCK3 - $
+	SD 0
+a_duck_turn:
+	SD LIDUCKTURN1 - $
+	SD LIDUCKTURN2 - $
+	SD ani_flip
+	SD LIDUCKTURN1 - $
+	SD LIDUCK3 - $
+	SD 0
+a_duck_block:
+	SD LIDUCKBLOCK1 - $
+	SD LIDUCKBLOCK2 - $
+	SD LIDUCKBLOCK3 - $
+	SD 0
+a_duck_punch:
+	SD LIDUCKPUNCH1 - $
+	SD LIDUCKPUNCH2 - $
+	SD LIDUCKPUNCH3 - $
+	SD 0
+	SD LIDUCKPUNCH2 - $
+	SD LIDUCKPUNCH1 - $
+	SD LIDUCK3 - $
+	SD 0
+a_duck_kick_lo:
+	SD LIDUCKHIKICK1 - $
+	SD LIDUCKHIKICK2 - $
+	SD LIDUCKLOKICK1 - $
+	SD LIDUCKLOKICK2 - $
+	SD 0
+	SD LIDUCKLOKICK1 - $
+	SD LIDUCKHIKICK2 - $
+	SD LIDUCKHIKICK1 - $
+	SD LIDUCK3 - $
+	SD 0
+a_duck_kick_hi:
+	SD LIDUCKHIKICK1 - $
+	SD LIDUCKHIKICK2 - $
+	SD LIDUCKHIKICK3 - $
+	SD LIDUCKHIKICK4 - $
+	SD 0
+	SD LIDUCKHIKICK3 - $
+	SD LIDUCKHIKICK2 - $
+	SD LIDUCKHIKICK1 - $
+	SD LIDUCK3 - $
+	SD 0
+a_uppercut:
+	SD LIUPPERCUT2 - $
+	SD LIUPPERCUT3 - $
+	SD LIUPPERCUT4 - $
+	SD LIUPPERCUT5 - $
+	SD ani_nosleep
+	SD LIUPPERCUT6 - $
+	SD 0
+	SD LIUPPERCUT5 - $
+	SD 0
+a_duck_hit:
+	SD LIDUCKHIT2 - $
+	SD LIDUCKHIT3 - $
+	SD LIDUCKHIT2 - $
+	SD LIDUCKHIT1 - $
+	SD 0
+a_hipunch:
+	SD LIHIPUNCH1 - $
+	SD LIHIPUNCH2 - $
+	SD LIHIPUNCH3 - $
+	SD 0
+	SD LIHIPUNCH4 - $
+	SD LIHIPUNCH5 - $
+	SD LIHIPUNCH6 - $
+	SD 0
+	SD LIHIPUNCH5 - $
+	SD LIHIPUNCH4 - $
+	SD ani_jump
+	SD a_hipunch+((32*2)/8) - $
+	SD 0
+	SD LIHIPUNCH2 - $
+	SD LIHIPUNCH1 - $
+	SD 0
+	SD LIHIPUNCH7 - $
+	SD 0
+	SD LIHIPUNCH4 - $
+	SD LILOPUNCH5 - $
+	SD ani_jump
+	SD a_lopunch+((32*6)/8) - $
+	SD 0
+	SD LIHIPUNCH5 - $
+	SD LILOPUNCH2 - $
+	SD ani_jump
+	SD a_lopunch+((32*2)/8) - $
+	SD 0
+a_lopunch:
+	SD LIHIPUNCH1 - $
+	SD LILOPUNCH1 - $
+	SD LILOPUNCH2 - $
+	SD 0
+	SD LILOPUNCH3 - $
+	SD LILOPUNCH4 - $
+	SD LILOPUNCH5 - $
+	SD 0
+	SD LILOPUNCH4 - $
+	SD LILOPUNCH3 - $
+	SD ani_jump
+	SD a_lopunch+((32*2)/8) - $
+	SD 0
+	SD LILOPUNCH1 - $
+	SD LIHIPUNCH1 - $
+	SD 0
+	SD LILOPUNCH4 - $
+	SD 0
+	SD LILOPUNCH1 - $
+	SD LIHIPUNCH5 - $
+	SD ani_jump
+	SD a_hipunch+((32*6)/8) - $
+	SD 0
+	SD LILOPUNCH4 - $
+	SD LIHIPUNCH5 - $
+	SD ani_jump
+	SD a_hipunch+((32*2)/8) - $
+a_elbow:
+	SD LICOMBO1 - $
+	SD LICOMBO2 - $
+	SD LICOMBO3 - $
+	SD ani_nosleep
+	SD LICOMBO4 - $
+	SD 0
+	SD LICOMBO2 - $
+	SD LICOMBO1 - $
+	SD 0
+	SD LICOMBO5 - $
+	SD ani_adjustx
+	SD 010H
+	SD LICOMBO6 - $
+	SD ani_adjustx
+	SD 010H
+	SD LICOMBO7 - $
+	SD LICOMBO8 - $
+	SD 0
+	SD LICOMBO9 - $
+	SD ani_adjustx
+	SD 5
+	SD LICOMBO10 - $
+	SD ani_adjustx
+	SD 5
+	SD LICOMBO11 - $
+	SD ani_adjustx
+	SD 5
+	SD LICOMBO12 - $
+	SD ani_adjustx
+	SD 5
+	SD LICOMBO13 - $
+	SD ani_adjustx
+	SD 5
+	SD LICOMBO14 - $
+	SD ani_adjustx
+	SD 5
+	SD LICOMBO15 - $
+	SD 0
+	SD LICOMBO16 - $
+	SD 0
+a_block:
+	SD LIHIBLOCK1 - $
+	SD LIHIBLOCK2 - $
+	SD LIHIBLOCK3 - $
+	SD 0
+a_lokick:
+	SD LILOKICK1 - $
+	SD LILOKICK2 - $
+	SD LILOKICK3 - $
+	SD LILOKICK4 - $
+	SD LILOKICK5 - $
+	SD LILOKICK6 - $
+	SD 0
+	SD LILOKICK5 - $
+	SD LILOKICK4 - $
+	SD LILOKICK3 - $
+	SD LILOKICK2 - $
+	SD LILOKICK1 - $
+	SD 0
+a_hikick:
+	SD LILOKICK1 - $
+	SD LILOKICK2 - $
+	SD LILOKICK3 - $
+	SD LIHIKICK1 - $
+	SD LIHIKICK2 - $
+	SD LIHIKICK3 - $
+	SD 0
+	SD LIHIKICK2 - $
+	SD LIHIKICK1 - $
+	SD LILOKICK3 - $
+	SD LILOKICK2 - $
+	SD LILOKICK1 - $
+	SD 0
+a_knee:
+	SD LIKNEECOMBO1 - $
+	SD LIKNEECOMBO2 - $
+	SD LIKNEECOMBO3 - $
+	SD 0
+	SD LIKNEECOMBO2 - $
+	SD LIKNEECOMBO1 - $
+	SD 0
+	SD LIKNEECOMBO4 - $
+	SD LIKNEECOMBO5 - $
+	SD LIKNEECOMBO6 - $
+	SD LIKNEECOMBO7 - $
+a_roundhouse:
+	SD LISPINKICK1 - $
+	SD LISPINKICK2 - $
+	SD LISPINKICK3 - $
+	SD LISPINKICK4 - $
+	SD LISPINKICK5 - $
+	SD 0
+	SD LISPINKICK6 - $
+	SD LISPINKICK7 - $
+	SD LISPINKICK8 - $
+	SD 0
+a_sweep_kick:
+	SD LISWEEPKICK1 - $
+	SD LISWEEPKICK2 - $
+	SD LISWEEPKICK3 - $
+	SD ani_calla
+	SD sweep_sounds
+	SD LISWEEPKICK4 - $
+	SD LISWEEPKICK5 - $
+	SD 0
+	SD LISWEEPKICK6 - $
+	SD LISWEEPKICK7 - $
+	SD LISWEEPKICK8 - $
+	SD 0
+a_jump:
+	SD LIJUMP1 - $
+	SD LIJUMP2 - $
+	SD LIJUMP3 - $
+	SD 0
+	SD LIJUMP2 - $
+	SD LIJUMP1 - $
+	SD 0
+a_jump_kick:
+	SD LIJUMPKICK1 - $
+	SD LIJUMPKICK2 - $
+	SD LIJUMPKICK3 - $
+	SD 0
+	SD LIJUMPKICK2 - $
+	SD LIJUMPKICK1 - $
+	SD 0
+a_fflip:
+	SD LIJUMPFLIP1 - $
+	SD LIJUMPFLIP2 - $
+	SD LIJUMPFLIP3 - $
+	SD LIJUMPFLIP4 - $
+	SD LIJUMPFLIP5 - $
+	SD LIJUMPFLIP6 - $
+	SD LIJUMPFLIP7 - $
+	SD LIJUMPFLIP8 - $
+	SD ani_jump
+	SD a_fflip+(32/8) - $
+a_bflip:
+	SD LIJUMPFLIP1 - $
+	SD LIJUMPFLIP8 - $
+	SD LIJUMPFLIP7 - $
+	SD LIJUMPFLIP6 - $
+	SD LIJUMPFLIP5 - $
+	SD LIJUMPFLIP4 - $
+	SD LIJUMPFLIP3 - $
+	SD LIJUMPFLIP2 - $
+	SD ani_jump
+	SD a_bflip+(32/8) - $
+a_flip_kick:
+	SD LIFLIPKICK1 - $
+	SD LIFLIPKICK2 - $
+	SD LIFLIPKICK3 - $
+	SD 0
+	SD LIFLIPKICK2 - $
+	SD LIFLIPKICK1 - $
+	SD 0
+a_flip_punch:
+	SD LIFLIPUNCH1 - $
+	SD LIFLIPUNCH2 - $
+	SD LIFLIPUNCH3 - $
+	SD 0
+	SD LIFLIPUNCH2 - $
+	SD LIFLIPUNCH1 - $
+	SD 0
+a_hit_hi:
+	SD LIHIHIT2 - $
+	SD LIHIHIT3 - $
+	SD LIHIHIT2 - $
+	SD LIHIHIT1 - $
+	SD 0
+a_hit_lo:
+	SD LILOHIT2 - $
+	SD LILOHIT3 - $
+	SD LILOHIT2 - $
+	SD LILOHIT1 - $
+	SD 0
+a_stumble:
+	SD LISTUMBLE1 - $
+	SD LISTUMBLE2 - $
+	SD LISTUMBLE3 - $
+	SD LISTUMBLE4 - $
+	SD LISTUMBLE5 - $
+	SD LISTUMBLE6 - $
+	SD 0
+j_stumble:
+	SD LISTUMBLE1 - $
+	SD LISTUMBLE2 - $
+	SD LISTUMBLE3 - $
+	SD LISTUMBLE4 - $
+	SD LISTUMBLE5 - $
+	SD LISTUMBLE6 - $
+	SD ani_jump
+	SD j_stumble - $
+a_dizzy:
+	SD LISTUNNED1 - $
+	SD LISTUNNED3 - $
+	SD LISTUNNED5 - $
+	SD LISTUNNED6 - $
+	SD LISTUNNED7 - $
+	SD LISTUNNED8 - $
+	SD LISTUNNED9 - $
+	SD ani_jump
+	SD a_dizzy - $
+a_knockdown:
+	SD LIKNOCKDOWN1 - $
+	SD LIKNOCKDOWN2 - $
+	SD LIKNOCKDOWN3 - $
+	SD LIKNOCKDOWN4 - $
+	SD 0
+	SD LIKNOCKDOWN5 - $
+	SD LIKNOCKDOWN6 - $
+	SD 0
+a_getup:
+	SD LIGETUP1 - $
+	SD LIGETUP2 - $
+	SD LIGETUP3 - $
+	SD LIGETUP4 - $
+	SD LIGETUP5 - $
+	SD LIGETUP6 - $
+	SD 0
+a_afb_kano:
+	SD ani_offset_xy
+	SW -029H
+	SW -003H
+	SD LIKNOCKDOWN1 - $
+	SD ani_offset_xy
+	SW -02dH
+	SW 005H
+	SD LIKNOCKDOWN3 - $
+	SD ani_offset_xy
+	SW -036H
+	SW 014H
+	SD LIKNOCKDOWN4 - $
+	SD 0
+	SD LIKNOCKDOWN4 - $
+	SD LIKNOCKDOWN5 - $
+	SD LIKNOCKDOWN6 - $
+	SD 0
+a_fb_smoke:
+a_afb_robo2:
+	SD ani_offset_xy
+	SW -01eH
+	SW -032H
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW 007H
+	SW -047H
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 037H
+	SW -04eH
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 055H
+	SW -026H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 067H
+	SW -015H
+	SD LIKNOCKDOWN6 - $
+	SD ani_offset_xy
+	SW 072H
+	SW 016H
+	SD LIKNOCKDOWN6 - $
+	SD 0
+a_fb_lao:
+	SD ani_offset_xy
+	SW -02bH
+	SW 01aH
+	SD LISTUMBLE1 - $
+	SD ani_offset_xy
+	SW -00fH
+	SW 033H
+	SD LISTUMBLE1 - $
+	SD ani_flip
+	SD ani_offset_xy
+	SW -02bH
+	SW 01dH
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -046H
+	SW -01eH
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW -02cH
+	SW -05eH
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 01dH
+	SW -074H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 054H
+	SW -070H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 060H
+	SW -056H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 077H
+	SW 002H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 077H
+	SW 052H
+	SD LIFLIPPED4 - $
+	SD 0
+a_fb_tusk:
+	SD ani_offset_xy
+	SW -06eH
+	SW 000H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -05dH
+	SW -04aH
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW -00cH
+	SW -081H
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 04bH
+	SW -061H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 04aH
+	SW -01cH
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 017H
+	SW -004H
+	SD LIKNOCKDOWN6 - $
+	SD ani_offset_xy
+	SW -024H
+	SW -019H
+	SD LIKNOCKDOWN6 - $
+	SD ani_offset_xy
+	SW -068H
+	SW 001H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -04eH
+	SW -054H
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW 026H
+	SW -072H
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 065H
+	SW -005H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 064H
+	SW 009H
+	SD LIKNOCKDOWN6 - $
+	SD 0
+a_fb_sg:
+	SD ani_offset_xy
+	SW -03dH
+	SW -030H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -008H
+	SW -052H
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW -001H
+	SW -05eH
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 018H
+	SW -04fH
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 01aH
+	SW -035H
+	SD LIFLIPPED3 - $
+	SD ani_flip
+	SD ani_offset_xy
+	SW -01cH
+	SW -009H
+	SD LIKNOCKDOWN6 - $
+	SD 0
+a_fb_st:
+	SD ani_offset_xy
+	SW -04cH
+	SW 000H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -041H
+	SW 007H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -02aH
+	SW 001H
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW -007H
+	SW 003H
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 024H
+	SW 013H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 002H
+	SW -004H
+	SD LIKNOCKDOWN6 - $
+	SD ani_offset_xy
+	SW -023H
+	SW -004H
+	SD LIKNOCKDOWN6 - $
+	SD ani_offset_xy
+	SW -038H
+	SW -004H
+	SD LIKNOCKDOWN6 - $
+	SD ani_offset_xy
+	SW -060H
+	SW 019H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -067H
+	SW -00bH
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -03cH
+	SW -04cH
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW 03bH
+	SW -054H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 04cH
+	SW -018H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 05bH
+	SW -008H
+	SD LIKNOCKDOWN6 - $
+	SD 0
+a_fb_lk:
+	SD ani_offset_xy
+	SW -044H
+	SW -001H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -03bH
+	SW 007H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -013H
+	SW 008H
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW 001H
+	SW 010H
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW 02cH
+	SW -004H
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 088H
+	SW -01fH
+	SD LIFLIPPED4 - $
+	SD 0
+	SD LIFLIPPED4 - $
+	SD LIKNOCKDOWN5 - $
+	SD LIKNOCKDOWN6 - $
+	SD 0
+a_fb_kano:
+	SD ani_offset_xy
+	SW -03dH
+	SW -016H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -011H
+	SW -02dH
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW 033H
+	SW -037H
+	SD LIFLIPPED3 - $
+	SD 0
+	SD LIFLIPPED4 - $
+	SD LIFLIPPED4 - $
+	SD LIKNOCKDOWN4 - $
+	SD LIKNOCKDOWN5 - $
+	SD 0
+a_fb_sonya:
+	SD ani_offset_xy
+	SW -02dH
+	SW 005H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -011H
+	SW 004H
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW 019H
+	SW -013H
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 071H
+	SW -027H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 09fH
+	SW -041H
+	SD LIFLIPPED4 - $
+	SD 0
+	SD LIFLIPPED4 - $
+	SD LIKNOCKDOWN4 - $
+	SD LIKNOCKDOWN5 - $
+	SD 0
+a_fb_jax:
+	SD ani_offset_xy
+	SW -04aH
+	SW -01aH
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -01eH
+	SW -03bH
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW 015H
+	SW -051H
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 04eH
+	SW -038H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 05fH
+	SW -00bH
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 04cH
+	SW 006H
+	SD LIKNOCKDOWN6 - $
+	SD 0
+a_fb_ind:
+	SD ani_offset_xy
+	SW -05cH
+	SW -010H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -04dH
+	SW -03eH
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW -013H
+	SW -065H
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 039H
+	SW -055H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 057H
+	SW -01dH
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 046H
+	SW 000H
+	SD LIKNOCKDOWN6 - $
+	SD 0
+a_fb_sz:
+	SD ani_offset_xy
+	SW -04aH
+	SW -039H
+	SD LIFLIPPED1 - $
+	SD ani_flip
+	SD ani_offset_xy
+	SW 055H
+	SW -026H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 03aH
+	SW -007H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 002H
+	SW -016H
+	SD LIKNOCKDOWN5 - $
+	SD ani_offset_xy
+	SW -03aH
+	SW -03eH
+	SD LIKNOCKDOWN5 - $
+	SD ani_offset_xy
+	SW -060H
+	SW -063H
+	SD LIKNOCKDOWN5 - $
+	SD 0
+a_fb_swat:
+	SD ani_offset_xy
+	SW -04cH
+	SW -011H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -036H
+	SW -044H
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW 026H
+	SW -05fH
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 065H
+	SW -026H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 050H
+	SW 000H
+	SD LIKNOCKDOWN6 - $
+	SD 0
+a_fb_lia:
+	SD ani_offset_xy
+	SW -064H
+	SW 000H
+	SD LISTUMBLE1 - $
+	SD ani_offset_xy
+	SW -073H
+	SW 003H
+	SD LISTUMBLE1 - $
+	SD ani_offset_xy
+	SW -075H
+	SW -01eH
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -057H
+	SW -03dH
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -023H
+	SW -046H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW 01eH
+	SW -04eH
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW 0a8H
+	SW 012H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 08dH
+	SW 000H
+	SD LIKNOCKDOWN6 - $
+	SD 0
+a_fb_robo:
+	SD ani_offset_xy
+	SW -04fH
+	SW -00bH
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -04dH
+	SW -03cH
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW -038H
+	SW -051H
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW 000H
+	SW -074H
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 045H
+	SW -079H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 071H
+	SW -067H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 080H
+	SW -01eH
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 06dH
+	SW -00eH
+	SD LIKNOCKDOWN6 - $
+	SD 0
+a_fb_robo2:
+	SD ani_offset_xy
+	SW -029H
+	SW -007H
+	SD LISTUMBLE1 - $
+	SD ani_offset_xy
+	SW -02bH
+	SW -01cH
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -00eH
+	SW -024H
+	SD LIFLIPPED2 - $
+	SD ani_offset_xy
+	SW 019H
+	SW -026H
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 031H
+	SW -00bH
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 025H
+	SW 006H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW -00dH
+	SW -015H
+	SD LIKNOCKDOWN6 - $
+	SD 0
+a_legged:
+	SD ani_offset_xy
+	SW -063H
+	SW 003H
+	SD LIKNOCKDOWN1 - $
+	SD ani_offset_xy
+	SW -054H
+	SW -026H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -01dH
+	SW -04aH
+	SD LIFLIPPED3 - $
+	SD ani_offset_xy
+	SW 037H
+	SW -040H
+	SD LIFLIPPED4 - $
+	SD ani_offset_xy
+	SW 05aH
+	SW -00aH
+	SD LIFLIPPED4 - $
+	SD 0
+a_zoomed:
+	SD ani_offset_xy
+	SW 059H
+	SW -025H
+	SD LIKNOCKDOWN3 - $
+	SD ani_offset_xy
+	SW 057H
+	SW -00aH
+	SD LIKNOCKDOWN4 - $
+	SD ani_offset_xy
+	SW 031H
+	SW 001H
+	SD LIKNOCKDOWN5 - $
+	SD ani_offset_xy
+	SW -030H
+	SW 002H
+	SD LIKNOCKDOWN5 - $
+	SD ani_offset_xy
+	SW -088H
+	SW -013H
+	SD LIFLIPPED1 - $
+	SD ani_offset_xy
+	SW -02fH
+	SW -05fH
+	SD LIFLIPPED3 - $
+	SD 0
+	SD LIFLIPPED3 - $
+	SD LIFLIPPED4 - $
+	SD LIKNOCKDOWN5 - $
+	SD LIKNOCKDOWN6 - $
+	SD 0
+a_shook:
+	SD ani_offset_xy
+	SW -050H
+	SW -003H
+	SD LISTUMBLE1 - $
+	SD ani_offset_xy
+	SW -037H
+	SW -01eH
+	SD LISTUMBLE1 - $
+	SD ani_offset_xy
+	SW -01aH
+	SW -014H
+	SD LISTUMBLE1 - $
+	SD 0
+	SD ani_offset_xy
+	SW -020H
+	SW -018H
+	SD LISTUMBLE1 - $
+	SD ani_offset_xy
+	SW -036H
+	SW -022H
+	SD LISTUMBLE1 - $
+	SD ani_offset_xy
+	SW -045H
+	SW -026H
+	SD LISTUMBLE1 - $
+	SD ani_offset_xy
+	SW -036H
+	SW -022H
+	SD LISTUMBLE1 - $
+	SD 0
+a_sweep_fall:
+	SD LISWEEPFALL1 - $
+	SD LISWEEPFALL2 - $
+	SD LISWEEPFALL3 - $
+	SD LISWEEPFALL4 - $
+	SD 0
+	SD LISWEEPFALL5 - $
+	SD LISWEEPFALL6 - $
+	SD 0
+a_sweepup:
+	SD LISWEEPUP1 - $
+	SD LISWEEPUP2 - $
+	SD LISWEEPUP3 - $
+	SD LISWEEPUP4 - $
+	SD LISWEEPUP5 - $
+	SD LISWEEPUP6 - $
+	SD 0
+a_victory:
+	SD RBVICTORY1 - $
+	SD RBVICTORY2 - $
+	SD RBVICTORY3 - $
+	SD RBVICTORY4 - $
+	SD RBVICTORY5 - $
+	SD RBVICTORY6 - $
+	SD RBVICTORY7 - $
+	SD 0
+	SD RBVICTORY1 - $
+	SD ani_adjustx
+	SD -3
+	SD RBVICTORY2 - $
+	SD ani_adjustx
+	SD -3
+	SD RBVICTORY3 - $
+	SD ani_adjustx
+	SD -3
+	SD RBVICTORY4 - $
+	SD ani_adjustx
+	SD -3
+	SD RBVICTORY5 - $
+	SD ani_adjustx
+	SD -3
+	SD RBVICTORY6 - $
+	SD RBVICTORY7 - $
+	SD 0
+a_throw:
+	SD LIHAIRTHRO1 - $
+	SD LIHAIRTHRO2 - $
+	SD LIHAIRTHRO3 - $
+	SD LIHAIRTHRO5 - $
+	SD LIHAIRTHRO6 - $
+	SD 0
+	SD LIHAIRTHRO7 - $
+	SD LIHAIRTHRO9 - $
+	SD LIHAIRTHRO11 - $
+	SD LIHAIRTHRO12 - $
+	SD LIHAIRTHRO13 - $
+	SD LIHAIRTHRO14 - $
+	SD LIHAIRTHRO15 - $
+	SD LIHAIRTHRO16 - $
+	SD 0
+	SD LIHAIRTHRO17 - $
+	SD LIHAIRTHRO18 - $
+	SD LIHAIRTHRO19 - $
+	SD 0
+a_lia_scream:
+	SD LIMOUTHPRO1 - $
+	SD LIMOUTHPRO2 - $
+	SD LIMOUTHPRO3 - $
+	SD LIMOUTHPRO5 - $
+	SD 0
+j_scream:
+	SD LIMOUTHPRO6 - $
+	SD LIMOUTHPRO7 - $
+	SD LIMOUTHPRO7 - $ ; LIMOUTHPRO8 is the same on PSX
+	SD LIMOUTHPRO9 - $
+	SD LIMOUTHPRO10 - $
+	SD LIMOUTHPRO11 - $
+	SD LIMOUTHPRO12 - $
+	SD LIMOUTHPRO5 - $
+	SD ani_jump
+	SD j_scream - $
+	SD 0
+	SD LIMOUTHPRO3 - $
+	SD LIMOUTHPRO2 - $
+	SD LIMOUTHPRO1 - $
+	SD 0
+a_zap:
+	SD LIMOUTHPRO1 - $
+	SD LIMOUTHPRO2 - $
+	SD LIMOUTHPRO3 - $
+	SD LIMOUTHPRO5 - $
+	SD 0
+	SD SIDES1 - $
+	SD SIDES2 - $
+	SD SIDES3 - $
+	SD SIDES4 - $
+	SD SIDES5 - $
+	SD SIDES6 - $
+	SD SIDES7 - $
+	SD SIDES8 - $
+	SD SIDES9 - $
+	SD 0
+a_shock_wave:
+	SD LISHOKWAV1 - $
+	SD LISHOKWAV2 - $
+	SD LISHOKWAV3 - $
+	SD LISHOKWAV4 - $
+	SD LISHOKWAV5 - $
+	SD LISHOKWAV6 - $
+	SD LISHOKWAV7 - $
+	SD LISHOKWAV8 - $
+	SD LISHOKWAV9 - $
+	SD 0
+a_fly_up:
+	SD LIHOVR1 - $
+	SD LIHOVR2 - $
+	SD 0
+	SD LIHOVR2 - $
+	SD LIHOVR2 - $
+	SD LIHOVR2 - $
+	SD LIHOVR2 - $
+	SD LIHOVR3 - $
+	SD LIHOVR4 - $
+j_hair:
+	SD LIHOVR51 - $
+	SD LIHOVR53 - $
+	SD LIHOVR54 - $
+	SD ani_jump
+	SD j_hair - $
+a_fly_backward:
+	SD LIHOVRA - $
+	SD LIHOVRB - $
+j_backw:
+	SD LIHOVRC1 - $
+	SD LIHOVRC2 - $
+	SD LIHOVRC3 - $
+	SD ani_jump
+	SD j_backw - $
+a_fly_forward:
+	SD LIHOVR6 - $
+	SD LIHOVR7 - $
+	SD LIHOVR8 - $
+j_right:
+	SD LIHOVR91 - $
+	SD LIHOVR93 - $
+	SD ani_jump
+	SD j_right - $
+	SD 0
+	SD LIHOVR8 - $
+	SD LIHOVR7 - $
+	SD LIHOVR6 - $
+	SD ani_flip
+	SD ani_jump
+	SD a_fly_forward - $
+a_unforward:
+	SD LIHOVR8 - $
+	SD LIHOVR7 - $
+	SD LIHOVR6 - $
+	SD ani_calla
+	SD new_float_ani
+	SD ani_jump
+	SD j_hair - $
+a_unbackoff:
+	SD LIHOVRB - $
+	SD LIHOVRA - $
+	SD ani_calla
+	SD new_float_ani
+	SD ani_jump
+	SD j_hair - $
+a_angle_zap:
+	SD LIHOVRPRO1 - $
+	SD LIHOVRPRO2 - $
+	SD LIHOVRPRO3 - $
+	SD ani_sladd
+	SD FACELIT - $
+	SD LIHOVRPRO4 - $
+	SD 0
+	SD ani_calla
+	SD slave_inviso
+	SD LIHOVRPRO4 - $
+	SD ani_calla
+	SD slave_viso
+	SD LIHOVRPRO4 - $
+	SD ani_calla
+	SD slave_inviso
+	SD LIHOVRPRO4 - $
+	SD 0
+	SD LIHOVRPRO3 - $
+	SD LIHOVRPRO2 - $
+	SD LIHOVRPRO1 - $
+	SD 0
+a_projectile:
+	SD LIAFB1 - $
+	SD LIAFB2 - $
+	SD LIAFB3 - $
+j_fireball:
+	SD LIAFB4 - $
+	SD LIAFB5 - $
+	SD LIAFB6 - $
+	SD ani_jump
+	SD j_fireball - $
+	SD 0
+	SD LIAFB7 - $
+	SD LIAFB8 - $
+	SD LIAFB9 - $
+    SD ani_swpal
+	SD LIABANG1 - $
+	SD LIABANG2 - $
+	SD LIABANG3 - $
+	SD LIABANG4 - $
+	SD LIABANG5 - $
+	SD LIABANG6 - $
+	SD LIABANG7 - $
+	SD LIABANG8 - $
+	SD LIABANG9 - $
+	SD 0
+a_run:
+	SD LIRUN1 - $
+	SD LIRUN3 - $
+	SD ani_calla
+	SD rsnd_footstep
+	SD LIRUN5 - $
+	SD LIRUN7 - $
+	SD ani_calla
+	SD rsnd_footstep
+	SD LIRUN9 - $
+	SD LIRUN10 - $
+	SD LIRUN11 - $
+	SD ani_jump
+	SD a_run - $
+	SD 0
+a_scared:
+	SD LISCARED3 - $
+	SD 0
+a_thudd:
+	SD LITHUD1 - $
+	SD LITHUD3 - $
+	SD LITHUD4 - $
+	SD LITHUD5 - $
+	SD LITHUD6 - $
+	SD LITHUD7 - $
+	SD 0
+LIASTANCE1:
+	SD LIASTANCE1_SUB - $, 0
+LIASTANCE1_SUB:
+	SD img_stance1 - $
+	SW 44, 108, 13, -8
+	SD pal_a - $
+LIASTANCE2:
+	SD LIASTANCE2_SUB - $, 0
+LIASTANCE2_SUB:
+	SD img_stance2 - $
+	SW 44, 107, 13, -9
+LIASTANCE3:
+	SD LIASTANCE3_SUB - $, 0
+LIASTANCE3_SUB:
+	SD img_stance3 - $
+	SW 44, 107, 13, -9
+LIASTANCE5:
+	SD LIASTANCE5_SUB - $, 0
+LIASTANCE5_SUB:
+	SD img_stance5 - $
+	SW 45, 108, 13, -8
+LIASTANCE6:
+	SD LIASTANCE6_SUB - $, 0
+LIASTANCE6_SUB:
+	SD img_stance6 - $
+	SW 48, 108, 14, -8
+LIASTANCE7:
+	SD LIASTANCE7_SUB - $, 0
+LIASTANCE7_SUB:
+	SD img_stance7 - $
+	SW 54, 108, 18, -8
+LIASTANCE8:
+	SD LIASTANCE8_SUB - $, 0
+LIASTANCE8_SUB:
+	SD img_stance8 - $
+	SW 57, 107, 21, -9
+LIASTANCE9:
+	SD LIASTANCE9_SUB - $, 0
+LIASTANCE9_SUB:
+	SD img_stance9 - $
+	SW 50, 108, 17, -8
+LIWALK1:
+	SD LIWALK1_SUB - $, 0
+LIWALK1_SUB:
+	SD img_walk1 - $
+	SW 46, 111, 18, -7
+LIWALK2:
+	SD LIWALK2_SUB - $, 0
+LIWALK2_SUB:
+	SD img_walk2 - $
+	SW 46, 114, 18, -5
+LIWALK3:
+	SD LIWALK3_SUB - $, 0
+LIWALK3_SUB:
+	SD img_walk3 - $
+	SW 46, 112, 18, -6
+LIWALK4:
+	SD LIWALK4_SUB - $, 0
+LIWALK4_SUB:
+	SD img_walk4 - $
+	SW 46, 111, 18, -7
+LIWALK5:
+	SD LIWALK5_SUB - $, 0
+LIWALK5_SUB:
+	SD img_walk5 - $
+	SW 46, 111, 18, -8
+LIWALK6:
+	SD LIWALK6_SUB - $, 0
+LIWALK6_SUB:
+	SD img_walk6 - $
+	SW 46, 111, 16, -7
+LIWALK7:
+	SD LIWALK7_SUB - $, 0
+LIWALK7_SUB:
+	SD img_walk7 - $
+	SW 46, 112, 16, -6
+LIWALK8:
+	SD LIWALK8_SUB - $, 0
+LIWALK8_SUB:
+	SD img_walk8 - $
+	SW 46, 112, 17, -6
+LIWALK9:
+	SD LIWALK9_SUB - $, 0
+LIWALK9_SUB:
+	SD img_walk9 - $
+	SW 46, 112, 18, -6
+LITURN1:
+	SD LITURN1_SUB - $, 0
+LITURN1_SUB:
+	SD img_turn1 - $
+	SW 49, 111, 16, -5
+LITURN2:
+	SD LITURN2_SUB - $, 0
+LITURN2_SUB:
+	SD img_turn2 - $
+	SW 42, 111, 12, -6
+LIDUCK1:
+	SD LIDUCK1_SUB - $, 0
+LIDUCK1_SUB:
+	SD img_duck1 - $
+	SW 53, 99, 12, -17
+LIDUCK2:
+	SD LIDUCK2_SUB - $, 0
+LIDUCK2_SUB:
+	SD img_duck2 - $
+	SW 50, 79, 12, -37
+LIDUCK3:
+	SD LIDUCK3_SUB - $, 0
+LIDUCK3_SUB:
+	SD img_duck3 - $
+	SW 42, 55, 12, -61
+LIDUCKTURN1:
+	SD LIDUCKTURN1_SUB - $, 0
+LIDUCKTURN1_SUB:
+	SD img_duckturn1 - $
+	SW 42, 56, 11, -60
+LIDUCKTURN2:
+	SD LIDUCKTURN2_SUB - $, 0
+LIDUCKTURN2_SUB:
+	SD img_duckturn2 - $
+	SW 47, 56, 14, -59
+LIDUCKBLOCK1:
+	SD LIDUCKBLOCK1_SUB - $, 0
+LIDUCKBLOCK1_SUB:
+	SD img_duckblock1 - $
+	SW 50, 64, 14, -53
+LIDUCKBLOCK2:
+	SD LIDUCKBLOCK2_SUB - $, 0
+LIDUCKBLOCK2_SUB:
+	SD img_duckblock2 - $
+	SW 43, 71, 12, -46
+LIDUCKBLOCK3:
+	SD LIDUCKBLOCK3_SUB - $, 0
+LIDUCKBLOCK3_SUB:
+	SD img_duckblock3 - $
+	SW 43, 73, 12, -43
+LIDUCKHIT2:
+	SD LIDUCKHIT2_SUB - $, 0
+LIDUCKHIT2_SUB:
+	SD img_duckhit2 - $
+	SW 45, 73, 14, -43
+LIDUCKHIT3:
+	SD LIDUCKHIT3_SUB - $, 0
+LIDUCKHIT3_SUB:
+	SD img_duckhit3 - $
+	SW 46, 75, 15, -42
+LIDUCKHIT1:
+	SD LIDUCKHIT1_SUB - $, 0
+LIDUCKHIT1_SUB:
+	SD img_duckhit1 - $
+	SW 44, 69, 13, -47
+LIDUCKPUNCH1:
+	SD LIDUCKPUNCH1_SUB - $, 0
+LIDUCKPUNCH1_SUB:
+	SD img_duckpunch1 - $
+	SW 46, 69, 12, -47
+LIDUCKPUNCH2:
+	SD LIDUCKPUNCH2_SUB - $, 0
+LIDUCKPUNCH2_SUB:
+	SD img_duckpunch2 - $
+	SW 53, 70, 13, -47
+LIDUCKPUNCH3:
+	SD LIDUCKPUNCH3_SUB - $, 0
+LIDUCKPUNCH3_SUB:
+	SD img_duckpunch3 - $
+	SW 73, 68, 12, -48
+LIDUCKHIKICK1:
+	SD LIDUCKHIKICK1_SUB - $, 0
+LIDUCKHIKICK1_SUB:
+	SD img_duckhikick1 - $
+	SW 47, 58, 16, -68
+LIDUCKHIKICK2:
+	SD LIDUCKHIKICK2_SUB - $, 0
+LIDUCKHIKICK2_SUB:
+	SD img_duckhikick2 - $
+	SW 37, 58, 5, -67
+LIDUCKHIKICK3:
+	SD LIDUCKHIKICK3_SUB - $, 0
+LIDUCKHIKICK3_SUB:
+	SD img_duckhikick3 - $
+	SW 60, 55, 1, -70
+LIDUCKHIKICK4:
+	SD LIDUCKHIKICK4_SUB - $, 0
+LIDUCKHIKICK4_SUB:
+	SD img_duckhikick4 - $
+	SW 68, 72, -2, -53
+LIDUCKLOKICK1:
+	SD LIDUCKLOKICK1_SUB - $, 0
+LIDUCKLOKICK1_SUB:
+	SD img_ducklokick1 - $
+	SW 55, 60, 10, -66
+LIDUCKLOKICK2:
+	SD LIDUCKLOKICK2_SUB - $, 0
+LIDUCKLOKICK2_SUB:
+	SD img_ducklokick2 - $
+	SW 70, 52, 0, -73
+LIUPPERCUT2:
+	SD LIUPPERCUT2_SUB - $, 0
+LIUPPERCUT2_SUB:
+	SD img_uppercut2 - $
+	SW 43, 71, 13, -46
+LIUPPERCUT3:
+	SD LIUPPERCUT3_SUB - $, 0
+LIUPPERCUT3_SUB:
+	SD img_uppercut3 - $
+	SW 63, 85, 12, -31
+LIUPPERCUT4:
+	SD LIUPPERCUT4_SUB - $, 0
+LIUPPERCUT4_SUB:
+	SD img_uppercut4 - $
+	SW 69, 93, 12, -24
+LIUPPERCUT5:
+	SD LIUPPERCUT5_SUB - $, 0
+LIUPPERCUT5_SUB:
+	SD img_uppercut5 - $
+	SW 62, 100, 12, -16
+LIUPPERCUT6:
+	SD LIUPPERCUT6_SUB - $, 0
+LIUPPERCUT6_SUB:
+	SD img_uppercut6 - $
+	SW 46, 127, 10, 9
+LIHIBLOCK1:
+	SD LIHIBLOCK1_SUB - $, 0
+LIHIBLOCK1_SUB:
+	SD img_hiblock1 - $
+	SW 50, 109, 14, -8
+LIHIBLOCK2:
+	SD LIHIBLOCK2_SUB - $, 0
+LIHIBLOCK2_SUB:
+	SD img_hiblock2 - $
+	SW 45, 109, 14, -8
+LIHIBLOCK3:
+	SD LIHIBLOCK3_SUB - $, 0
+LIHIBLOCK3_SUB:
+	SD img_hiblock3 - $
+	SW 45, 105, 14, -11
+RBVICTORY1:
+	SD RBVICTORY1_SUB - $, 0
+RBVICTORY1_SUB:
+	SD img_victory1 - $
+	SW 54, 110, 12, -8
+RBVICTORY2:
+	SD RBVICTORY2_SUB - $, 0
+RBVICTORY2_SUB:
+	SD img_victory2 - $
+	SW 50, 109, 8, -7
+RBVICTORY3:
+	SD RBVICTORY3_SUB - $, 0
+RBVICTORY3_SUB:
+	SD img_victory3 - $
+	SW 62, 110, 11, -6
+RBVICTORY4:
+	SD RBVICTORY4_SUB - $, 0
+RBVICTORY4_SUB:
+	SD img_victory4 - $
+	SW 67, 114, 13, -2
+RBVICTORY5:
+	SD RBVICTORY5_SUB - $, 0
+RBVICTORY5_SUB:
+	SD img_victory5 - $
+	SW 71, 115, 16, -1
+RBVICTORY6:
+	SD RBVICTORY6_SUB - $, 0
+RBVICTORY6_SUB:
+	SD img_victory6 - $
+	SW 75, 116, 20, 0
+RBVICTORY7:
+	SD RBVICTORY7_SUB - $, 0
+RBVICTORY7_SUB:
+	SD img_victory7 - $
+	SW 78, 116, 20, 0
+LIHIPUNCH1:
+	SD LIHIPUNCH1_SUB - $, 0
+LIHIPUNCH1_SUB:
+	SD img_hipunch1 - $
+	SW 45, 107, 13, -9
+LIHIPUNCH2:
+	SD LIHIPUNCH2_SUB - $, 0
+LIHIPUNCH2_SUB:
+	SD img_hipunch2 - $
+	SW 58, 107, 13, -9
+LIHIPUNCH3:
+	SD LIHIPUNCH3_SUB - $, 0
+LIHIPUNCH3_SUB:
+	SD img_hipunch3 - $
+	SW 78, 105, 13, -11
+LIHIPUNCH4:
+	SD LIHIPUNCH4_SUB - $, 0
+LIHIPUNCH4_SUB:
+	SD img_hipunch4 - $
+	SW 68, 108, 12, -8
+LIHIPUNCH5:
+	SD LIHIPUNCH5_SUB - $, 0
+LIHIPUNCH5_SUB:
+	SD img_hipunch5 - $
+	SW 68, 108, 12, -8
+LIHIPUNCH6:
+	SD LIHIPUNCH6_SUB - $, 0
+LIHIPUNCH6_SUB:
+	SD img_hipunch6 - $
+	SW 79, 106, 12, -10
+LIHIPUNCH7:
+	SD LIHIPUNCH7_SUB - $, 0
+LIHIPUNCH7_SUB:
+	SD img_hipunch7 - $
+	SW 55, 109, 13, -8
+LILOPUNCH5:
+	SD LILOPUNCH5_SUB - $, 0
+LILOPUNCH5_SUB:
+	SD img_lopunch5 - $
+	SW 77, 101, 12, -15
+LILOPUNCH2:
+	SD LILOPUNCH2_SUB - $, 0
+LILOPUNCH2_SUB:
+	SD img_lopunch2 - $
+	SW 79, 100, 12, -16
+LILOPUNCH1:
+	SD LILOPUNCH1_SUB - $, 0
+LILOPUNCH1_SUB:
+	SD img_lopunch1 - $
+	SW 55, 105, 12, -11
+LILOPUNCH3:
+	SD LILOPUNCH3_SUB - $, 0
+LILOPUNCH3_SUB:
+	SD img_lopunch3 - $
+	SW 71, 101, 12, -15
+LILOPUNCH4:
+	SD LILOPUNCH4_SUB - $, 0
+LILOPUNCH4_SUB:
+	SD img_lopunch4 - $
+	SW 66, 102, 12, -14
+LICOMBO1:
+	SD LICOMBO1_SUB - $, 0
+LICOMBO1_SUB:
+	SD img_combo1 - $
+	SW 47, 105, 26, -10
+LICOMBO2:
+	SD LICOMBO2_SUB - $, 0
+LICOMBO2_SUB:
+	SD img_combo2 - $
+	SW 49, 116, 25, 0
+LICOMBO3:
+	SD LICOMBO3_SUB - $, 0
+LICOMBO3_SUB:
+	SD img_combo3 - $
+	SW 76, 109, 25, -7
+LICOMBO4:
+	SD LICOMBO4_SUB - $, 0
+LICOMBO4_SUB:
+	SD img_combo4 - $
+	SW 58, 104, 25, -12
+LICOMBO5:
+	SD LICOMBO5_SUB - $, 0
+LICOMBO5_SUB:
+	SD img_combo5 - $
+	SW 57, 96, 25, -19
+LICOMBO6:
+	SD LICOMBO6_SUB - $, 0
+LICOMBO6_SUB:
+	SD img_combo6 - $
+	SW 71, 98, 24, -18
+LICOMBO7:
+	SD LICOMBO7_SUB - $, 0
+LICOMBO7_SUB:
+	SD img_combo7 - $
+	SW 70, 104, 24, -12
+LICOMBO8:
+	SD LICOMBO8_SUB - $, 0
+LICOMBO8_SUB:
+	SD img_combo8 - $
+	SW 59, 120, 24, 3
+LICOMBO9:
+	SD LICOMBO9_SUB - $, 0
+LICOMBO9_SUB:
+	SD img_combo9 - $
+	SW 45, 116, 26, 0
+LICOMBO10:
+	SD LICOMBO10_SUB - $, 0
+LICOMBO10_SUB:
+	SD img_combo10 - $
+	SW 46, 116, 26, 0
+LICOMBO11:
+	SD LICOMBO11_SUB - $, 0
+LICOMBO11_SUB:
+	SD img_combo11 - $
+	SW 58, 103, 36, -13
+LICOMBO12:
+	SD LICOMBO12_SUB - $, 0
+LICOMBO12_SUB:
+	SD img_combo12 - $
+	SW 69, 103, 47, -13
+LICOMBO13:
+	SD LICOMBO13_SUB - $, 0
+LICOMBO13_SUB:
+	SD img_combo13 - $
+	SW 46, 105, 24, -12
+LICOMBO14:
+	SD LICOMBO14_SUB - $, 0
+LICOMBO14_SUB:
+	SD img_combo14 - $
+	SW 76, 103, 25, -13
+LICOMBO15:
+	SD LICOMBO15_SUB - $, 0
+LICOMBO15_SUB:
+	SD img_combo15 - $
+	SW 56, 98, 27, -19
+LICOMBO16:
+	SD LICOMBO16_SUB - $, 0
+LICOMBO16_SUB:
+	SD img_combo16 - $
+	SW 66, 105, 24, -11
+LILOKICK1:
+	SD LILOKICK1_SUB - $, 0
+LILOKICK1_SUB:
+	SD img_lokick1 - $
+	SW 48, 110, 12, -7
+LILOKICK2:
+	SD LILOKICK2_SUB - $, 0
+LILOKICK2_SUB:
+	SD img_lokick2 - $
+	SW 38, 108, 7, -8
+LILOKICK3:
+	SD LILOKICK3_SUB - $, 0
+LILOKICK3_SUB:
+	SD img_lokick3 - $
+	SW 38, 104, 2, -11
+LIHIKICK1:
+	SD LIHIKICK1_SUB - $, 0
+LIHIKICK1_SUB:
+	SD img_hikick1 - $
+	SW 53, 101, 9, -13
+LIHIKICK2:
+	SD LIHIKICK2_SUB - $, 0
+LIHIKICK2_SUB:
+	SD img_hikick2 - $
+	SW 78, 98, 15, -17
+LIHIKICK3:
+	SD LIHIKICK3_SUB - $, 0
+LIHIKICK3_SUB:
+	SD img_hikick3 - $
+	SW 90, 99, 20, -15
+LILOKICK4:
+	SD LILOKICK4_SUB - $, 0
+LILOKICK4_SUB:
+	SD img_lokick4 - $
+	SW 40, 102, 4, -12
+LILOKICK5:
+	SD LILOKICK5_SUB - $, 0
+LILOKICK5_SUB:
+	SD img_lokick5 - $
+	SW 68, 99, 7, -15
+LILOKICK6:
+	SD LILOKICK6_SUB - $, 0
+LILOKICK6_SUB:
+	SD img_lokick6 - $
+	SW 87, 98, 11, -16
+LIKNEECOMBO1:
+	SD LIKNEECOMBO1_SUB - $, 0
+LIKNEECOMBO1_SUB:
+	SD img_kneecombo1 - $
+	SW 38, 107, 7, -8
+LIKNEECOMBO2:
+	SD LIKNEECOMBO2_SUB - $, 0
+LIKNEECOMBO2_SUB:
+	SD img_kneecombo2 - $
+	SW 42, 112, -1, -3
+LIKNEECOMBO3:
+	SD LIKNEECOMBO3_SUB - $, 0
+LIKNEECOMBO3_SUB:
+	SD img_kneecombo3 - $
+	SW 70, 111, -1, -4
+LIKNEECOMBO4:
+	SD LIKNEECOMBO4_SUB - $, 0
+LIKNEECOMBO4_SUB:
+	SD img_kneecombo4 - $
+	SW 59, 111, 0, -4
+LIKNEECOMBO5:
+	SD LIKNEECOMBO5_SUB - $, 0
+LIKNEECOMBO5_SUB:
+	SD img_kneecombo5 - $
+	SW 49, 106, 6, -10
+LIKNEECOMBO6:
+	SD LIKNEECOMBO6_SUB - $, 0
+LIKNEECOMBO6_SUB:
+	SD img_kneecombo6 - $
+	SW 59, 116, 3, -1
+LIKNEECOMBO7:
+	SD LIKNEECOMBO7_SUB - $, 0
+LIKNEECOMBO7_SUB:
+	SD img_kneecombo7 - $
+	SW 78, 111, 6, -6
+LISWEEPKICK1:
+	SD LISWEEPKICK1_SUB - $, 0
+LISWEEPKICK1_SUB:
+	SD img_sweepkick1 - $
+	SW 57, 89, 14, -25
+LISWEEPKICK2:
+	SD LISWEEPKICK2_SUB - $, 0
+LISWEEPKICK2_SUB:
+	SD img_sweepkick2 - $
+	SW 52, 58, 18, -58
+LISWEEPKICK3:
+	SD LISWEEPKICK3_SUB - $, 0
+LISWEEPKICK3_SUB:
+	SD img_sweepkick3 - $
+	SW 59, 50, 18, -71
+LISWEEPKICK4:
+	SD LISWEEPKICK4_SUB - $, 0
+LISWEEPKICK4_SUB:
+	SD img_sweepkick4 - $
+	SW 75, 54, 23, -72
+LISWEEPKICK5:
+	SD LISWEEPKICK5_SUB - $, 0
+LISWEEPKICK5_SUB:
+	SD img_sweepkick5 - $
+	SW 114, 49, 28, -71
+LISWEEPKICK6:
+	SD LISWEEPKICK6_SUB - $, 0
+LISWEEPKICK6_SUB:
+	SD img_sweepkick6 - $
+	SW 62, 60, 6, -65
+LISWEEPKICK7:
+	SD LISWEEPKICK7_SUB - $, 0
+LISWEEPKICK7_SUB:
+	SD img_sweepkick7 - $
+	SW 68, 73, 4, -55
+LISWEEPKICK8:
+	SD LISWEEPKICK8_SUB - $, 0
+LISWEEPKICK8_SUB:
+	SD img_sweepkick8 - $
+	SW 85, 101, 29, -18
+LISPINKICK1:
+	SD LISPINKICK1_SUB - $, 0
+LISPINKICK1_SUB:
+	SD img_spinkick1 - $
+	SW 50, 109, 18, -10
+LISPINKICK2:
+	SD LISPINKICK2_SUB - $, 0
+LISPINKICK2_SUB:
+	SD img_spinkick2 - $
+	SW 47, 106, 18, -9
+LISPINKICK3:
+	SD LISPINKICK3_SUB - $, 0
+LISPINKICK3_SUB:
+	SD img_spinkick3 - $
+	SW 55, 110, 18, -6
+LISPINKICK4:
+	SD LISPINKICK4_SUB - $, 0
+LISPINKICK4_SUB:
+	SD img_spinkick4 - $
+	SW 84, 111, 28, -4
+LISPINKICK5:
+	SD LISPINKICK5_SUB - $, 0
+LISPINKICK5_SUB:
+	SD img_spinkick5 - $
+	SW 76, 119, 20, 3
+LISPINKICK6:
+	SD LISPINKICK6_SUB - $, 0
+LISPINKICK6_SUB:
+	SD img_spinkick6 - $
+	SW 52, 105, 20, -11
+LISPINKICK7:
+	SD LISPINKICK7_SUB - $, 0
+LISPINKICK7_SUB:
+	SD img_spinkick7 - $
+	SW 45, 105, 17, -11
+LISPINKICK8:
+	SD LISPINKICK8_SUB - $, 0
+LISPINKICK8_SUB:
+	SD img_spinkick8 - $
+	SW 50, 107, 19, -9
+LIJUMP1:
+	SD LIJUMP1_SUB - $, 0
+LIJUMP1_SUB:
+	SD img_jump1 - $
+	SW 53, 99, 14, -18
+LIJUMP2:
+	SD LIJUMP2_SUB - $, 0
+LIJUMP2_SUB:
+	SD img_jump2 - $
+	SW 56, 118, 17, 2
+LIJUMP3:
+	SD LIJUMP3_SUB - $, 0
+LIJUMP3_SUB:
+	SD img_jump3 - $
+	SW 48, 90, 14, 14
+LIJUMPKICK1:
+	SD LIJUMPKICK1_SUB - $, 0
+LIJUMPKICK1_SUB:
+	SD img_jumpkick1 - $
+	SW 44, 111, 5, 18
+LIJUMPKICK2:
+	SD LIJUMPKICK2_SUB - $, 0
+LIJUMPKICK2_SUB:
+	SD img_jumpkick2 - $
+	SW 70, 113, 3, 14
+LIJUMPKICK3:
+	SD LIJUMPKICK3_SUB - $, 0
+LIJUMPKICK3_SUB:
+	SD img_jumpkick3 - $
+	SW 63, 114, 5, 17
+LIFLIPUNCH1:
+	SD LIFLIPUNCH1_SUB - $, 0
+LIFLIPUNCH1_SUB:
+	SD img_flipunch1 - $
+	SW 37, 71, 0, -1
+LIFLIPUNCH2:
+	SD LIFLIPUNCH2_SUB - $, 0
+LIFLIPUNCH2_SUB:
+	SD img_flipunch2 - $
+	SW 74, 66, 23, -1
+LIFLIPUNCH3:
+	SD LIFLIPUNCH3_SUB - $, 0
+LIFLIPUNCH3_SUB:
+	SD img_flipunch3 - $
+	SW 101, 64, 34, 4
+LIFLIPKICK1:
+	SD LIFLIPKICK1_SUB - $, 0
+LIFLIPKICK1_SUB:
+	SD img_flipkick1 - $
+	SW 40, 56, -1, -2
+LIFLIPKICK2:
+	SD LIFLIPKICK2_SUB - $, 0
+LIFLIPKICK2_SUB:
+	SD img_flipkick2 - $
+	SW 57, 61, 1, 0
+LIFLIPKICK3:
+	SD LIFLIPKICK3_SUB - $, 0
+LIFLIPKICK3_SUB:
+	SD img_flipkick3 - $
+	SW 88, 76, 17, 9
+LIJUMPFLIP1:
+	SD LIJUMPFLIP1_SUB - $, 0
+LIJUMPFLIP1_SUB:
+	SD img_jumpflip1 - $
+	SW 36, 122, -1, 6
+LIJUMPFLIP2:
+	SD LIJUMPFLIP2_SUB - $, 0
+LIJUMPFLIP2_SUB:
+	SD img_jumpflip2 - $
+	SW 38, 48, -1, -8
+LIJUMPFLIP3:
+	SD LIJUMPFLIP3_SUB - $, 0
+LIJUMPFLIP3_SUB:
+	SD img_jumpflip3 - $
+	SW 46, 41, 7, -8
+LIJUMPFLIP4:
+	SD LIJUMPFLIP4_SUB - $, 0
+LIJUMPFLIP4_SUB:
+	SD img_jumpflip4 - $
+	SW 45, 42, 7, -6
+LIJUMPFLIP5:
+	SD LIJUMPFLIP5_SUB - $, 0
+LIJUMPFLIP5_SUB:
+	SD img_jumpflip5 - $
+	SW 38, 48, -1, 2
+LIJUMPFLIP6:
+	SD LIJUMPFLIP6_SUB - $, 0
+LIJUMPFLIP6_SUB:
+	SD img_jumpflip6 - $
+	SW 39, 48, 0, 2
+LIJUMPFLIP7:
+	SD LIJUMPFLIP7_SUB - $, 0
+LIJUMPFLIP7_SUB:
+	SD img_jumpflip7 - $
+	SW 46, 41, -1, -6
+LIJUMPFLIP8:
+	SD LIJUMPFLIP8_SUB - $, 0
+LIJUMPFLIP8_SUB:
+	SD img_jumpflip8 - $
+	SW 45, 43, -2, -8
+LIHIHIT2:
+	SD LIHIHIT2_SUB - $, 0
+LIHIHIT2_SUB:
+	SD img_hihit2 - $
+	SW 47, 105, 18, -12
+LIHIHIT3:
+	SD LIHIHIT3_SUB - $, 0
+LIHIHIT3_SUB:
+	SD img_hihit3 - $
+	SW 52, 102, 22, -14
+LIHIHIT1:
+	SD LIHIHIT1_SUB - $, 0
+LIHIHIT1_SUB:
+	SD img_hihit1 - $
+	SW 44, 108, 13, -8
+LILOHIT2:
+	SD LILOHIT2_SUB - $, 0
+LILOHIT2_SUB:
+	SD img_lohit2 - $
+	SW 46, 105, 16, -11
+LILOHIT3:
+	SD LILOHIT3_SUB - $, 0
+LILOHIT3_SUB:
+	SD img_lohit3 - $
+	SW 53, 105, 23, -11
+LILOHIT1:
+	SD LILOHIT1_SUB - $, 0
+LILOHIT1_SUB:
+	SD img_lohit1 - $
+	SW 42, 107, 13, -9
+LIKNOCKDOWN1:
+	SD LIKNOCKDOWN1_SUB - $, 0
+LIKNOCKDOWN1_SUB:
+	SD img_knockdown1 - $
+	SW 67, 101, 25, -9
+LIKNOCKDOWN2:
+	SD LIKNOCKDOWN2_SUB - $, 0
+LIKNOCKDOWN2_SUB:
+	SD img_knockdown2 - $
+	SW 89, 81, 34, -22
+LIKNOCKDOWN3:
+	SD LIKNOCKDOWN3_SUB - $, 0
+LIKNOCKDOWN3_SUB:
+	SD img_knockdown3 - $
+	SW 93, 45, 39, -43
+LIKNOCKDOWN4:
+	SD LIKNOCKDOWN4_SUB - $, 0
+LIKNOCKDOWN4_SUB:
+	SD img_knockdown4 - $
+	SW 86, 48, 41, -59
+LIKNOCKDOWN5:
+	SD LIKNOCKDOWN5_SUB - $, 0
+LIKNOCKDOWN5_SUB:
+	SD img_knockdown5 - $
+	SW 102, 43, 44, -77
+LIKNOCKDOWN6:
+	SD LIKNOCKDOWN6_SUB - $, 0
+LIKNOCKDOWN6_SUB:
+	SD img_knockdown6 - $
+	SW 106, 25, 45, -98
+LISWEEPFALL1:
+	SD LISWEEPFALL1_SUB - $, 0
+LISWEEPFALL1_SUB:
+	SD img_sweepfall1 - $
+	SW 58, 113, 19, -6
+LISWEEPFALL2:
+	SD LISWEEPFALL2_SUB - $, 0
+LISWEEPFALL2_SUB:
+	SD img_sweepfall2 - $
+	SW 65, 89, 26, -25
+LISWEEPFALL3:
+	SD LISWEEPFALL3_SUB - $, 0
+LISWEEPFALL3_SUB:
+	SD img_sweepfall3 - $
+	SW 58, 54, 20, -47
+LISWEEPFALL4:
+	SD LISWEEPFALL4_SUB - $, 0
+LISWEEPFALL4_SUB:
+	SD img_sweepfall4 - $
+	SW 55, 47, 19, -63
+LISWEEPFALL5:
+	SD LISWEEPFALL5_SUB - $, 0
+LISWEEPFALL5_SUB:
+	SD img_sweepfall5 - $
+	SW 64, 44, 25, -77
+LISWEEPFALL6:
+	SD LISWEEPFALL6_SUB - $, 0
+LISWEEPFALL6_SUB:
+	SD img_sweepfall6 - $
+	SW 64, 48, 24, -88
+LISTUMBLE1:
+	SD LISTUMBLE1_SUB - $, 0
+LISTUMBLE1_SUB:
+	SD img_stumble1 - $
+	SW 50, 111, 13, -8
+LISTUMBLE2:
+	SD LISTUMBLE2_SUB - $, 0
+LISTUMBLE2_SUB:
+	SD img_stumble2 - $
+	SW 66, 107, 31, -11
+LISTUMBLE3:
+	SD LISTUMBLE3_SUB - $, 0
+LISTUMBLE3_SUB:
+	SD img_stumble3 - $
+	SW 42, 116, 21, -2
+LISTUMBLE4:
+	SD LISTUMBLE4_SUB - $, 0
+LISTUMBLE4_SUB:
+	SD img_stumble4 - $
+	SW 32, 106, 7, -9
+LISTUMBLE5:
+	SD LISTUMBLE5_SUB - $, 0
+LISTUMBLE5_SUB:
+	SD img_stumble5 - $
+	SW 57, 106, 20, -13
+LISTUMBLE6:
+	SD LISTUMBLE6_SUB - $, 0
+LISTUMBLE6_SUB:
+	SD img_stumble6 - $
+	SW 50, 105, 16, -13
+LIGETUP1:
+	SD LIGETUP1_SUB - $, 0
+LIGETUP1_SUB:
+	SD img_getup1 - $
+	SW 62, 60, 46, -62
+LIGETUP2:
+	SD LIGETUP2_SUB - $, 0
+LIGETUP2_SUB:
+	SD img_getup2 - $
+	SW 79, 61, 46, -63
+LIGETUP3:
+	SD LIGETUP3_SUB - $, 0
+LIGETUP3_SUB:
+	SD img_getup3 - $
+	SW 81, 54, 35, -65
+LIGETUP4:
+	SD LIGETUP4_SUB - $, 0
+LIGETUP4_SUB:
+	SD img_getup4 - $
+	SW 59, 59, 28, -60
+LIGETUP5:
+	SD LIGETUP5_SUB - $, 0
+LIGETUP5_SUB:
+	SD img_getup5 - $
+	SW 57, 75, 8, -41
+LIGETUP6:
+	SD LIGETUP6_SUB - $, 0
+LIGETUP6_SUB:
+	SD img_getup6 - $
+	SW 54, 107, 7, -8
+LISWEEPUP1:
+	SD LISWEEPUP1_SUB - $, 0
+LISWEEPUP1_SUB:
+	SD img_sweepup1 - $
+	SW 64, 43, 25, -78
+LISWEEPUP2:
+	SD LISWEEPUP2_SUB - $, 0
+LISWEEPUP2_SUB:
+	SD img_sweepup2 - $
+	SW 64, 77, 25, -45
+LISWEEPUP3:
+	SD LISWEEPUP3_SUB - $, 0
+LISWEEPUP3_SUB:
+	SD img_sweepup3 - $
+	SW 55, 60, 20, -63
+LISWEEPUP4:
+	SD LISWEEPUP4_SUB - $, 0
+LISWEEPUP4_SUB:
+	SD img_sweepup4 - $
+	SW 46, 60, 14, -63
+LISWEEPUP5:
+	SD LISWEEPUP5_SUB - $, 0
+LISWEEPUP5_SUB:
+	SD img_sweepup5 - $
+	SW 55, 70, 18, -48
+LISWEEPUP6:
+	SD LISWEEPUP6_SUB - $, 0
+LISWEEPUP6_SUB:
+	SD img_sweepup6 - $
+	SW 69, 98, 21, -20
+LIHAIRTHRO1:
+	SD LIHAIRTHRO1_SUB - $, 0
+LIHAIRTHRO1_SUB:
+	SD img_hairthro1 - $
+	SW 56, 94, 22, -23
+LIHAIRTHRO2:
+	SD LIHAIRTHRO2_SUB - $, 0
+LIHAIRTHRO2_SUB:
+	SD img_hairthro2 - $
+	SW 50, 94, 15, -23
+LIHAIRTHRO3:
+	SD LIHAIRTHRO3_SUB - $, 0
+LIHAIRTHRO3_SUB:
+	SD img_hairthro3 - $
+	SW 71, 95, 15, -21
+LIHAIRTHRO5:
+	SD LIHAIRTHRO5_SUB - $, 0
+LIHAIRTHRO5_SUB:
+	SD img_hairthro5 - $
+	SW 78, 91, 15, -25
+LIHAIRTHRO6:
+	SD LIHAIRTHRO6_SUB - $, 0
+LIHAIRTHRO6_SUB:
+	SD img_hairthro6 - $
+	SW 100, 84, 15, -32
+LIHAIRTHRO7:
+	SD LIHAIRTHRO7_SUB - $, 0
+LIHAIRTHRO7_SUB:
+	SD img_hairthro7 - $
+	SW 119, 77, 15, -40
+LIHAIRTHRO9:
+	SD LIHAIRTHRO9_SUB - $, 0
+LIHAIRTHRO9_SUB:
+	SD img_hairthro9 - $
+	SW 130, 92, 15, -25
+LIHAIRTHRO11:
+	SD LIHAIRTHRO11_SUB - $, 0
+LIHAIRTHRO11_SUB:
+	SD img_hairthro11 - $
+	SW 126, 111, 17, -6
+LIHAIRTHRO12:
+	SD LIHAIRTHRO12_SUB - $, 0
+LIHAIRTHRO12_SUB:
+	SD img_hairthro12 - $
+	SW 98, 141, 17, 24
+LIHAIRTHRO13:
+	SD LIHAIRTHRO13_SUB - $, 0
+LIHAIRTHRO13_SUB:
+	SD img_hairthro13 - $
+	SW 105, 148, 61, 31
+LIHAIRTHRO14:
+	SD LIHAIRTHRO14_SUB - $, 0
+LIHAIRTHRO14_SUB:
+	SD img_hairthro14 - $
+	SW 124, 145, 90, 28
+LIHAIRTHRO15:
+	SD LIHAIRTHRO15_SUB - $, 0
+LIHAIRTHRO15_SUB:
+	SD img_hairthro15 - $
+	SW 172, 63, 138, -53
+LIHAIRTHRO16:
+	SD LIHAIRTHRO16_SUB - $, 0
+LIHAIRTHRO16_SUB:
+	SD img_hairthro16 - $
+	SW 185, 64, 151, -53
+LIHAIRTHRO17:
+	SD LIHAIRTHRO17_SUB - $, 0
+LIHAIRTHRO17_SUB:
+	SD img_hairthro17 - $
+	SW 131, 70, 99, -47
+LIHAIRTHRO18:
+	SD LIHAIRTHRO18_SUB - $, 0
+LIHAIRTHRO18_SUB:
+	SD img_hairthro18 - $
+	SW 100, 85, 60, -32
+LIHAIRTHRO19:
+	SD LIHAIRTHRO19_SUB - $, 0
+LIHAIRTHRO19_SUB:
+	SD img_hairthro19 - $
+	SW 70, 102, 34, -15
+LIMOUTHPRO1:
+	SD LIMOUTHPRO1_SUB - $, 0
+LIMOUTHPRO1_SUB:
+	SD img_mouthpro1 - $
+	SW 48, 109, 22, -8
+LIMOUTHPRO2:
+	SD LIMOUTHPRO2_SUB - $, 0
+LIMOUTHPRO2_SUB:
+	SD img_mouthpro2 - $
+	SW 66, 107, 22, -9
+LIMOUTHPRO3:
+	SD LIMOUTHPRO3_SUB - $, 0
+LIMOUTHPRO3_SUB:
+	SD img_mouthpro3 - $
+	SW 63, 96, 24, -20
+LIMOUTHPRO5:
+	SD LIMOUTHPRO5_SUB - $, 0
+LIMOUTHPRO5_SUB:
+	SD img_mouthpro5 - $
+	SW 61, 89, 24, -27
+SIDES1:
+	SD SIDES1_SUB - $, 0
+SIDES1_SUB:
+	SD img_sides1 - $
+	SW 28, 24, -29, -1
+	SD pal_spit - $
+SIDES2:
+	SD SIDES2_SUB - $, 0
+SIDES2_SUB:
+	SD img_sides2 - $
+	SW 62, 22, -29, -3
+SIDES3:
+	SD SIDES3_SUB - $, 0
+SIDES3_SUB:
+	SD img_sides3 - $
+	SW 94, 24, -31, -2
+SIDES4:
+	SD SIDES4_SUB - $, 0
+SIDES4_SUB:
+	SD img_sides4 - $
+	SW 106, 26, -32, 0
+SIDES5:
+	SD SIDES5_SUB - $, 0
+SIDES5_SUB:
+	SD img_sides5 - $
+	SW 102, 25, -35, -1
+SIDES6:
+	SD SIDES6_SUB - $, 0
+SIDES6_SUB:
+	SD img_sides6 - $
+	SW 106, 26, -33, 0
+SIDES7:
+	SD SIDES7_SUB - $, 0
+SIDES7_SUB:
+	SD img_sides7 - $
+	SW 65, 25, -73, -1
+SIDES8:
+	SD SIDES8_SUB - $, 0
+SIDES8_SUB:
+	SD img_sides8 - $
+	SW 55, 30, -85, 0
+SIDES9:
+	SD SIDES9_SUB - $, 0
+SIDES9_SUB:
+	SD img_sides9 - $
+	SW 46, 40, -96, 6
+LISTUNNED1:
+	SD LISTUNNED1_SUB - $, 0
+LISTUNNED1_SUB:
+	SD img_stunned1 - $
+	SW 42, 111, 13, -6
+LISTUNNED3:
+	SD LISTUNNED3_SUB - $, 0
+LISTUNNED3_SUB:
+	SD img_stunned3 - $
+	SW 42, 110, 13, -7
+LISTUNNED5:
+	SD LISTUNNED5_SUB - $, 0
+LISTUNNED5_SUB:
+	SD img_stunned5 - $
+	SW 42, 106, 13, -11
+LISTUNNED6:
+	SD LISTUNNED6_SUB - $, 0
+LISTUNNED6_SUB:
+	SD img_stunned6 - $
+	SW 42, 101, 13, -16
+LISTUNNED7:
+	SD LISTUNNED7_SUB - $, 0
+LISTUNNED7_SUB:
+	SD img_stunned7 - $
+	SW 46, 100, 13, -17
+LISTUNNED8:
+	SD LISTUNNED8_SUB - $, 0
+LISTUNNED8_SUB:
+	SD img_stunned8 - $
+	SW 42, 105, 13, -12
+LISTUNNED9:
+	SD LISTUNNED9_SUB - $, 0
+LISTUNNED9_SUB:
+	SD img_stunned9 - $
+	SW 43, 109, 14, -8
+LIFLIPPED1:
+	SD LIFLIPPED1_SUB - $, 0
+LIFLIPPED1_SUB:
+	SD img_flipped1 - $
+	SW 48, 96, 15, -13
+LIFLIPPED2:
+	SD LIFLIPPED2_SUB - $, 0
+LIFLIPPED2_SUB:
+	SD img_flipped2 - $
+	SW 63, 75, 27, -18
+LIFLIPPED3:
+	SD LIFLIPPED3_SUB - $, 0
+LIFLIPPED3_SUB:
+	SD img_flipped3 - $
+	SW 75, 56, 49, -33
+LIFLIPPED4:
+	SD LIFLIPPED4_SUB - $, 0
+LIFLIPPED4_SUB:
+	SD img_flipped4 - $
+	SW 54, 84, 41, -11
+LIAFB1:
+	SD LIAFB1_SUB - $, 0
+LIAFB1_SUB:
+	SD img_fb1 - $
+	SW 24, 24, -31, -36
+	SD pal_spit - $
+LIAFB2:
+	SD LIAFB2_SUB - $, 0
+LIAFB2_SUB:
+	SD img_fb2 - $
+	SW 45, 48, -32, -36
+LIAFB3:
+	SD LIAFB3_SUB - $, 0
+LIAFB3_SUB:
+	SD img_fb3 - $
+	SW 70, 71, -30, -36
+LIAFB4:
+	SD LIAFB4_SUB - $, 0
+LIAFB4_SUB:
+	SD img_fb4 - $
+	SW 76, 78, -30, -36
+LIAFB5:
+	SD LIAFB5_SUB - $, 0
+LIAFB5_SUB:
+	SD img_fb5 - $
+	SW 78, 81, -29, -34
+LIAFB6:
+	SD LIAFB6_SUB - $, 0
+LIAFB6_SUB:
+	SD img_fb6 - $
+	SW 78, 82, -29, -33
+LIAFB7:
+	SD LIAFB7_SUB - $, 0
+LIAFB7_SUB:
+	SD img_fb7 - $
+	SW 52, 54, -56, -62
+LIAFB8:
+	SD LIAFB8_SUB - $, 0
+LIAFB8_SUB:
+	SD img_fb8 - $
+	SW 45, 44, -65, -73
+LIAFB9:
+	SD LIAFB9_SUB - $, 0
+LIAFB9_SUB:
+	SD img_fb9 - $
+	SW 42, 41, -75, -81
+LIABANG1:
+	SD LIABANG1_SUB - $, 0
+LIABANG1_SUB:
+	SD img_bang1 - $
+	SW 41, 35, -79, -87
+	SD pal_bang - $
+LIABANG2:
+	SD LIABANG2_SUB - $, 0
+LIABANG2_SUB:
+	SD img_bang2 - $
+	SW 44, 37, -80, -87
+LIABANG3:
+	SD LIABANG3_SUB - $, 0
+LIABANG3_SUB:
+	SD img_bang3 - $
+	SW 58, 54, -71, -79
+LIABANG4:
+	SD LIABANG4_SUB - $, 0
+LIABANG4_SUB:
+	SD img_bang4 - $
+	SW 55, 43, -73, -82
+LIABANG5:
+	SD LIABANG5_SUB - $, 0
+LIABANG5_SUB:
+	SD img_bang5 - $
+	SW 56, 44, -75, -81
+LIABANG6:
+	SD LIABANG6_SUB - $, 0
+LIABANG6_SUB:
+	SD img_bang6 - $
+	SW 53, 48, -77, -80
+LIABANG7:
+	SD LIABANG7_SUB - $, 0
+LIABANG7_SUB:
+	SD img_bang7 - $
+	SW 54, 48, -77, -79
+LIABANG8:
+	SD LIABANG8_SUB - $, 0
+LIABANG8_SUB:
+	SD img_bang8 - $
+	SW 54, 37, -76, -86
+LIABANG9:
+	SD LIABANG9_SUB - $, 0
+LIABANG9_SUB:
+	SD img_bang9 - $
+	SW 46, 35, -78, -87
+LIRUN1:
+	SD LIRUN1_SUB - $, 0
+LIRUN1_SUB:
+	SD img_run1 - $
+	SW 59, 112, 26, -5+5
+LIRUN3:
+	SD LIRUN3_SUB - $, 0
+LIRUN3_SUB:
+	SD img_run3 - $
+	SW 55, 111, 26, -12+5
+LIRUN5:
+	SD LIRUN5_SUB - $, 0
+LIRUN5_SUB:
+	SD img_run5 - $
+	SW 50, 111, 14, -12+5
+LIRUN7:
+	SD LIRUN7_SUB - $, 0
+LIRUN7_SUB:
+	SD img_run7 - $
+	SW 59, 111, 22, -7+5
+LIRUN9:
+	SD LIRUN9_SUB - $, 0
+LIRUN9_SUB:
+	SD img_run9 - $
+	SW 57, 108, 24, -13+5
+LIRUN10:
+	SD LIRUN10_SUB - $, 0
+LIRUN10_SUB:
+	SD img_run10 - $
+	SW 41, 107, 13, -13+5
+LIRUN11:
+	SD LIRUN11_SUB - $, 0
+LIRUN11_SUB:
+	SD img_run11 - $
+	SW 43, 110, 7, -11+5
+LITHUD1:
+	SD LITHUD1_SUB - $, 0
+LITHUD1_SUB:
+	SD img_thud1 - $
+	SW 26, 112, 2, -8
+LITHUD3:
+	SD LITHUD3_SUB - $, 0
+LITHUD3_SUB:
+	SD img_thud3 - $
+	SW 41, 109, 18, -11
+LITHUD4:
+	SD LITHUD4_SUB - $, 0
+LITHUD4_SUB:
+	SD img_thud4 - $
+	SW 54, 104, 31, -16
+LITHUD5:
+	SD LITHUD5_SUB - $, 0
+LITHUD5_SUB:
+	SD img_thud5 - $
+	SW 66, 97, 44, -23
+LITHUD6:
+	SD LITHUD6_SUB - $, 0
+LITHUD6_SUB:
+	SD img_thud6 - $
+	SW 88, 67, 67, -51
+LITHUD7:
+	SD LITHUD7_SUB - $, 0
+LITHUD7_SUB:
+	SD img_thud7 - $
+	SW 89, 37, 69, -82
+LISCARED3:
+	SD LISCARED3_SUB - $, 0
+LISCARED3_SUB:
+	SD img_scared3 - $
+	SW 37, 106, 8, -13
+LIMOUTHPRO6:
+	SD LIMOUTHPRO6_SUB - $, 0
+LIMOUTHPRO6_SUB:
+	SD img_mouthpro6 - $
+	SW 61, 89, 24, -27
+LIMOUTHPRO7:
+	SD LIMOUTHPRO7_SUB - $, 0
+LIMOUTHPRO7_SUB:
+	SD img_mouthpro7 - $
+	SW 61, 89, 24, -27
+LIMOUTHPRO9:
+	SD LIMOUTHPRO9_SUB - $, 0
+LIMOUTHPRO9_SUB:
+	SD img_mouthpro9 - $
+	SW 61, 89, 24, -27
+LIMOUTHPRO10:
+	SD LIMOUTHPRO10_SUB - $, 0
+LIMOUTHPRO10_SUB:
+	SD img_mouthpro10 - $
+	SW 61, 89, 24, -27
+LIMOUTHPRO11:
+	SD LIMOUTHPRO11_SUB - $, 0
+LIMOUTHPRO11_SUB:
+	SD img_mouthpro11 - $
+	SW 61, 89, 24, -27
+LIMOUTHPRO12:
+	SD LIMOUTHPRO12_SUB - $, 0
+LIMOUTHPRO12_SUB:
+	SD img_mouthpro12 - $
+	SW 61, 89, 24, -27
+LISHOKWAV1:
+	SD LISHOKWAV1_SUB - $, 0
+LISHOKWAV1_SUB:
+	SD img_shokwav1 - $
+	SW 8, 20, -32, -28
+	SD pal_shock - $
+LISHOKWAV2:
+	SD LISHOKWAV2_SUB - $, 0
+LISHOKWAV2_SUB:
+	SD img_shokwav2 - $
+	SW 9, 25, -35, -25
+LISHOKWAV3:
+	SD LISHOKWAV3_SUB - $, 0
+LISHOKWAV3_SUB:
+	SD img_shokwav3 - $
+	SW 12, 30, -38, -23
+LISHOKWAV4:
+	SD LISHOKWAV4_SUB - $, 0
+LISHOKWAV4_SUB:
+	SD img_shokwav4 - $
+	SW 14, 40, -49, -18
+LISHOKWAV5:
+	SD LISHOKWAV5_SUB - $, 0
+LISHOKWAV5_SUB:
+	SD img_shokwav5 - $
+	SW 28, 51, -45, -12
+LISHOKWAV6:
+	SD LISHOKWAV6_SUB - $, 0
+LISHOKWAV6_SUB:
+	SD img_shokwav6 - $
+	SW 32, 65, -62, -7
+LISHOKWAV7:
+	SD LISHOKWAV7_SUB - $, 0
+LISHOKWAV7_SUB:
+	SD img_shokwav7 - $
+	SW 40, 78, -75, 0
+LISHOKWAV8:
+	SD LISHOKWAV8_SUB - $, 0
+LISHOKWAV8_SUB:
+	SD img_shokwav8 - $
+	SW 18, 88, -121, 5
+LISHOKWAV9:
+	SD LISHOKWAV9_SUB - $, 0
+LISHOKWAV9_SUB:
+	SD img_shokwav9 - $
+	SW 30, 95, -122, 9
+LIHOVR1:
+	SD LIHOVR1_SUB - $, 0
+LIHOVR1_SUB:
+	SD img_hovr1 - $
+	SW 85, 112, 34, -4
+LIHOVR2:
+	SD LIHOVR2_SUB - $, 0
+LIHOVR2_SUB:
+	SD img_hovr2 - $
+	SW 70, 122, 26, 4
+LIHOVR3:
+	SD LIHOVR3_SUB - $, 0
+LIHOVR3_SUB:
+	SD img_hovr3 - $
+	SW 81, 115, 32, -2
+LIHOVR4:
+	SD LIHOVR4_SUB - $, 0
+LIHOVR4_SUB:
+	SD img_hovr4 - $
+	SW 82, 114, 32, -3
+LIHOVR51:
+	SD LIHOVR51_SUB - $, 0
+LIHOVR51_SUB:
+	SD img_hovr51 - $
+	SW 70, 115, 26, -2
+LIHOVR53:
+	SD LIHOVR53_SUB - $, 0
+LIHOVR53_SUB:
+	SD img_hovr53 - $
+	SW 70, 115, 26, -2
+LIHOVR54:
+	SD LIHOVR54_SUB - $, 0
+LIHOVR54_SUB:
+	SD img_hovr54 - $
+	SW 70, 115, 26, -2
+LIHOVR6:
+	SD LIHOVR6_SUB - $, 0
+LIHOVR6_SUB:
+	SD img_hovr6 - $
+	SW 49, 117, 11, -1
+LIHOVR7:
+	SD LIHOVR7_SUB - $, 0
+LIHOVR7_SUB:
+	SD img_hovr7 - $
+	SW 44, 108, 13, -2
+LIHOVR8:
+	SD LIHOVR8_SUB - $, 0
+LIHOVR8_SUB:
+	SD img_hovr8 - $
+	SW 66, 109, 22, -3
+LIHOVR91:
+	SD LIHOVR91_SUB - $, 0
+LIHOVR91_SUB:
+	SD img_hovr91 - $
+	SW 76, 98, 14, -7
+LIHOVR93:
+	SD LIHOVR93_SUB - $, 0
+LIHOVR93_SUB:
+	SD img_hovr93 - $
+	SW 79, 98, 18, -7
+LIHOVRA:
+	SD LIHOVRA_SUB - $, 0
+LIHOVRA_SUB:
+	SD img_hovra - $
+	SW 48, 99, 6, -5
+LIHOVRB:
+	SD LIHOVRB_SUB - $, 0
+LIHOVRB_SUB:
+	SD img_hovrb - $
+	SW 62, 83, 10, -3
+LIHOVRC1:
+	SD LIHOVRC1_SUB - $, 0
+LIHOVRC1_SUB:
+	SD img_hovrc1 - $
+	SW 74, 82, 18, -3
+LIHOVRC2:
+	SD LIHOVRC2_SUB - $, 0
+LIHOVRC2_SUB:
+	SD img_hovrc2 - $
+	SW 74, 82, 18, -3
+LIHOVRC3:
+	SD LIHOVRC3_SUB - $, 0
+LIHOVRC3_SUB:
+	SD img_hovrc3 - $
+	SW 72, 82, 17, -3
+LIHOVRPRO1:
+	SD LIHOVRPRO1_SUB - $, 0
+LIHOVRPRO1_SUB:
+	SD img_hovrpro1 - $
+	SW 72, 116, 27, -2
+LIHOVRPRO2:
+	SD LIHOVRPRO2_SUB - $, 0
+LIHOVRPRO2_SUB:
+	SD img_hovrpro2 - $
+	SW 41, 113, 12, -2
+LIHOVRPRO3:
+	SD LIHOVRPRO3_SUB - $, 0
+LIHOVRPRO3_SUB:
+	SD img_hovrpro3 - $
+	SW 46, 106, 10, -7
+FACELIT:
+	SD FACELIT_SUB - $, 0
+FACELIT_SUB:
+	SD img_facelit - $
+	SW 26, 22, -19, -23
+	SD pal_facelit - $
+LIHOVRPRO4:
+	SD LIHOVRPRO4_SUB - $, 0
+LIHOVRPRO4_SUB:
+	SD img_hovrpro4 - $
+	SW 51, 92, 6, -17
+
+a_back_broke:
+	SD	LIBACKBROKEN1 - $
+	SD	0
+
+LIBACKBROKEN1:
+	SD LIBACKBROKEN1_SUB - $, 0
+LIBACKBROKEN1_SUB:
+	SD img_backbroken1 - $
+	SW 82, 68, 24, -56

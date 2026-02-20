@@ -6,6 +6,7 @@ echo  1. WIN
 echo  2. 3DO
 echo  3. COMMON.OVL
 echo  4. BKGDGRAV.OVL
+echo  5. LIA.BIN
 echo.
 
 set ML_EXE="C:\msys64\mingw64\bin\uasm.exe"
@@ -31,6 +32,10 @@ set DEFINE=
 set BIN_PATH=..\..\bin
 if /I '%INPUT%'=='4' goto :test2
 
+set DEFINE=
+set BIN_PATH=..\..\bin
+if /I '%INPUT%'=='5' goto :test3
+
 goto :select
 
 :test1
@@ -39,6 +44,13 @@ goto :select
 
 :test2
     call :ovl2 bkgd BKGDS BKGDGRAV
+    exit /b
+    
+:test3
+    pushd .
+    cd chars\LIA
+    call :bin ..\..\%BIN_PATH%\LIA\LIA.BIN LIA "-Icel\ -I..\..\ -I..\..\common\"
+    popd    
     exit /b
 
 :convert
@@ -176,7 +188,7 @@ exit /b 0
 :bkgds
     call :ovl bkgd BKGDS BKGDBELL
     call :ovl bkgd BKGDS BKGDTEMP
-    call :ovl bkgd BKGDS BKGDGRAV
+    call :ovl2 bkgd BKGDS BKGDGRAV
     call :ovl bkgd BKGDS BKGDPIT
     call :ovl bkgd BKGDS BKGDSBST
     call :ovl bkgd BKGDS BKGDCITY

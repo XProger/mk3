@@ -351,7 +351,6 @@ if ( kludge_smoke_spear )
                         prim.clut = object_ptr->opal;
                         prim.image = object_ptr->image;
 
-                        if (object_ptr != p1_obj && object_ptr != p2_obj) // TODO players
                         DrawPrim(&prim);
 #if !MULTI_OFF
 						pram_ptr++;								/* next part of multipart image */
@@ -410,7 +409,6 @@ if ( kludge_smoke_spear )
                             prim.flags |= PRIM_FLAG_FLIPV;
                         }
 
-                        if (object_ptr != p1_obj && object_ptr != p2_obj) // TODO players
                         DrawPrim(&prim);
                     }
 				}

@@ -72,6 +72,10 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
             // TODO player 2 keys
                 case VK_BACK   : btn = PAD2_START; break;
                 case 'P'       : btn = PAD2_CROSS; break;
+                case 'H'       : btn = PAD2_LEFT; break;
+                case 'L'       : btn = PAD2_RIGHT; break;
+                case 'K'       : btn = PAD2_UP; break;
+                case 'J'       : btn = PAD2_DOWN; break;
 
 
             // cheats

@@ -171,14 +171,6 @@ typedef struct o_header {
 	uint16 t_height;						/* texture height */
 } OHEADER;
 
-/* background animation header */
-typedef struct obg_header {
-	uint16 tpage;							/* texture page */                 // TODO image index on 3DO
-	uint16 t_xoffset;						/* x offset within texture page */ // TODO don't need on 3DO
-	uint16 t_yoffset;						/* y offset within texture page */ // TODO don't need on 3DO
-	uint16 padding;
-} OBGHEADER;
-
 /* layout for player multipart ram */
 typedef struct p_ram {
 	ADDRESS prsagptr;							// address to image data
@@ -190,7 +182,8 @@ typedef struct p_ram {
 
 /* background module header definition */
 typedef struct o_module {
-	XYTYPE size;							/* width & height of module */
+    uint16 width;
+    uint16 height;
 	uint32 blockcnt;						/* # of blocks in module */
 	sint32 block_off;						/* ptr to array of blocks */
 	sint32 header_off;						/* ptr to array of headers */
@@ -204,16 +197,6 @@ typedef struct oimgtbl {
     sint16 anixoff;     /* animation x offset */
     sint16 aniyoff;     /* animation y offset */
 } OIMGTBL;
-
-/* object init table definition */
-typedef struct oinit_tbl {
-	OIMGTBL *oimgptr;			/* ptr to image data */
-	void *opalptr;				/* ptr to palette data */
-	uint16 oid;					/* object id */
-	short oxoff;				/* x offset */
-	short oyoff;				/* y offset */
-	short ozdepth;				/* z depth */
-} OINIT_TBL;
 
 /* dumb animator init table struct */
 typedef struct dtbl_init {

@@ -490,8 +490,22 @@ void ochar_bank_bit(OBJECT *pa8)
 void *get_char_ani(uint16 tableindex,sint16 animnum)
 {
     sint32 *animtab;
-    animtab = (tableindex == ANIM_TABLE1) ? (sint32*)(current_proc->pa8->oheap) : ((sint32*)(current_proc->pa8->oheap) + ANIM_TABLE2_OFFSET);
-    return current_proc->pa9 = (ADDRESS*)ABS_ADDR(animtab + animnum);
+
+    if (gstate == PS_PSEL || gstate == PS_POST_PSEL)
+    {
+        animtab = (sint32*)ABS_ADDR((sint32*)p1_heap + current_proc->pa8->ochar); // get the current psel character animation table address
+    }
+    else
+    {
+        animtab = (current_proc == p1_proc) ? (sint32*)p1_heap : (sint32*)p2_heap;
+    }
+
+    if (tableindex != ANIM_TABLE1)
+    {
+        animtab += ANIM_TABLE2_OFFSET;
+    }
+
+    return (current_proc->pa9 = (ADDRESS*)ABS_ADDR(animtab + animnum));
 }
 
 /******************************************************************************

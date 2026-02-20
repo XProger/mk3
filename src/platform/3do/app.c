@@ -313,7 +313,15 @@ void sample_stopall(void)
 
 void draw_clear(uint16 color)
 {
-	// TODO set SPORT color
+    uint32 value;
+    uint8 r, g, b;
+
+    r = 0x1F & (color);
+    g = 0x1F & (color >> 5);
+    b = 0x1F & (color >> 10);
+    value = b | (g << 5) | (r << 10);
+
+    clearInfo.ioi_Offset = value | (value << 16);
 }
 
 void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)

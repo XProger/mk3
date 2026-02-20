@@ -687,6 +687,8 @@ uint16 play_1_round(void)
 	/* playm */
 	do_background(curback);				// -VSON- need to adjust for process sleep
 
+    p2_heap = p1_heap; // TODO players need more player_heap space
+
 	round_init();
 	update_knotches();
 	update_pmsg();

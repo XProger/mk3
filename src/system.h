@@ -110,7 +110,7 @@ typedef int intptr_t;
 
 // TODO use 256 words stack size
 #ifdef __3DO__
-#define STKSIZE (1024)                                                   /* process stack size */
+#define STKSIZE (256)                                                   /* process stack size */
 #else
 #define STKSIZE (4096)                                                  /* process stack size */
 #endif
@@ -357,7 +357,7 @@ typedef struct c_reg {
 /* Player Heap Area */
 #define COMMON_HEAP_SIZE    (64 * 1024)
 #define BKGD_HEAP_SIZE      (512 * 1024) // TODO reduce align to the actual bkgd data size
-#define PLAYER_HEAP_SIZE    (496745*2) // (656 * 1024)//
+#define PLAYER_HEAP_SIZE    (656 * 1024)
 
 /*
  *	RAM

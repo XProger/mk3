@@ -3,11 +3,10 @@
 BEGIN_CHAR
 
 ANI
-    include mklia.ani
+    include lia.ani
 PAL
-    include mklia.pal
+    include lia.pal
 IMG
-    include mklia.img
-    include liab.img
+    include lia.img
 
 END_CHAR
