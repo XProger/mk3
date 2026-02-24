@@ -1917,7 +1917,7 @@ void drone_rfp(uint16 pa0,uint16 pa1,uint16 pa2,uint16 pa9)
  Description: magical routine which asks mr diff if i can perform
                 a certain act.
 ******************************************************************************/
-uint16 ask_mr_diff(uint16 *pa0)
+uint16 ask_mr_diff(const uint16 *pa0)
 {
 	if (diff>9)
 		return(randper(*(pa0+7)));		// diff is fucked up use 7
@@ -1942,10 +1942,10 @@ void random_do(FUNC *pa0)
 {
 	uint16 ta0;
 
-	ta0=*((uint16 *)pa0);
-	ta0=randu(ta0);
+	ta0=((ADDRESS*)pa0)[0];
+	ta0=randu(ta0); // 1..ta0
 
-	(*(pa0+ta0))();
+	pa0[ta0]();
 
 	/* code hopefully never gets here */
 #if DEBUG
@@ -3695,7 +3695,8 @@ void d_beware(void)
 	return;
 }
 
-uint16 rpt_angle[]={100,100,100,150,200,400,450,600,700,750};
+static const uint16 rpt_angle[]={100,100,100,150,200,400,450,600,700,750};
+
 void c_angle_jump(void)
 {
 	if (diff!=0)

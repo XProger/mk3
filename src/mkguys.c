@@ -159,7 +159,8 @@ void setup_player_2(void)
 	make_player_2_obj();
 	current_proc->procid=tid;
 
-	if (p2_state==PS_ACTIVE)
+	// TODO restore 2 players game
+	if (0)//p2_state==PS_ACTIVE)
 		p2_proc=process_create(PID_P2,joy_begin);
 	else p2_proc=process_create(PID_P2,drone_begin);
 
@@ -592,26 +593,26 @@ void player_normpal(void)
 ******************************************************************************/
 void stance_setup(void)
 {
-static uint8 stance_speeds[] = {
-	6,   					// 0 - kano
-	6,						// 1 - sonya
-	6,						// 2 - jax
-	6,						// 3 - indian
-	6,						// 4 - turk (subzero)
-	6,						// 5 - swat
-	6,						// 6 - lia
-	6,						// 7 - robot ninja
-	8,						// 8 - robot ninja
-	6,						// 9 - kung lao
-	8,						// 10 - tusk
-	6,						// 11 - she goro
-	6,						// 12 - shang tsu
-	4,						// 13 - liu kang
-	6,						// 14 - smoke
-	6,						// 15 - motaro
-	8,						// 16 - shao kahn
-	6,						// 17 - noob saibot
-};
+    static const uint8 stance_speeds[] = {
+        6,  // 0 - kano
+        6,  // 1 - sonya
+        6,  // 2 - jax
+        6,  // 3 - indian
+        6,  // 4 - turk (subzero)
+        6,  // 5 - swat
+        6,  // 6 - lia
+        6,  // 7 - robot ninja
+        8,  // 8 - robot ninja
+        6,  // 9 - kung lao
+        8,  // 10 - tusk
+        6,  // 11 - she goro
+        6,  // 12 - shang tsu
+        4,  // 13 - liu kang
+        6,  // 14 - smoke
+        6,  // 15 - motaro
+        8,  // 16 - shao kahn
+        6,  // 17 - noob saibot
+    };
 
 	current_proc->pdata.p_action=ACT_STANCE;
 

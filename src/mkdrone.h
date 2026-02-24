@@ -108,7 +108,7 @@ void d_hi_kick(void);
 void d_rapid_lo(void);
 void d_rapid_hi(void);
 void drone_rfp(uint16 pa0,uint16 pa1,uint16 pa2,uint16 pa9);
-uint16 ask_mr_diff(uint16 *pa0);
+uint16 ask_mr_diff(const uint16 *pa0);
 void random_do(FUNC *pa0);
 void chance_do(uint32 d_prop, FUNC d_routine);
 void drone_post_duck_hit(void);
