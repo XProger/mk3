@@ -1036,10 +1036,6 @@ void dark_velocities(void)
 			return;
 		}
 
-		/* -SONY- SONY CODE SPACE AT 0x80000000 */
-#if SONY_PSX
-#endif
-
 		if ((ADDRESS)obj!=0xffffffff)
 		{
 			/* darkv3 */
