@@ -1,0 +1,195 @@
+lia_anitab1:
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+lia_anitab2:
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD a_animality-base_anims
+
+	SD a_wasp-lia_anitab1
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+a_dummy:
+a_wasp:
+	SD WASP1-lia_anitab1
+	SD WASP3-lia_anitab1
+	SD WASP4-lia_anitab1
+	SD WASP5-lia_anitab1
+	SD WASP6-lia_anitab1
+	SD 0
+j_wasp:
+	SD WASP7-lia_anitab1
+	SD WASP9-lia_anitab1
+	SD ani_jump
+	SD j_wasp-lia_anitab1
+	SD 0
+j_wasp2:
+	SD WASP9-lia_anitab1
+	SD WASP10-lia_anitab1
+	SD WASP11-lia_anitab1
+	SD ani_calla
+	SD rsnd_stab
+	SD WASP10-lia_anitab1
+	SD ani_jump
+	SD j_wasp2-lia_anitab1
+WASP1:
+	SD WASP1_SUB-lia_anitab1, 0
+WASP1_SUB:
+	SD WASP1_IMG-lia_anitab1
+	SW 44, 107, 13, -8
+	SD _WASP_P-base_anims
+WASP3:
+	SD WASP3_SUB-lia_anitab1, 0
+WASP3_SUB:
+	SD WASP3_IMG-lia_anitab1
+	SW 58, 108, 22, -13
+WASP4:
+	SD WASP4_SUB-lia_anitab1, 0
+WASP4_SUB:
+	SD WASP4_IMG-lia_anitab1
+	SW 66, 99, 28, -20
+WASP5:
+	SD WASP5_SUB-lia_anitab1, 0
+WASP5_SUB:
+	SD WASP5_IMG-lia_anitab1
+	SW 94, 101, 35, -16
+WASP6:
+	SD WASP6_SUB-lia_anitab1, 0
+WASP6_SUB:
+	SD WASP6_IMG-lia_anitab1
+	SW 116, 105, 42, -12
+WASP7:
+	SD WASP7_SUB-lia_anitab1, 0
+WASP7_SUB:
+	SD WASP7_IMG-lia_anitab1
+	SW 116, 131, 42, 13
+WASP9:
+	SD WASP9_SUB-lia_anitab1, 0
+WASP9_SUB:
+	SD WASP9_IMG-lia_anitab1
+	SW 109, 135, 35, 13
+WASP10:
+	SD WASP10_SUB-lia_anitab1, 0
+WASP10_SUB:
+	SD WASP10_IMG-lia_anitab1
+	SW 111, 122, 43, -6
+WASP11:
+	SD WASP11_SUB-lia_anitab1, 0
+WASP11_SUB:
+	SD WASP11_IMG-lia_anitab1
+	SW 107, 131, 39, 8

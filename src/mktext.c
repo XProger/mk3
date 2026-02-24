@@ -705,7 +705,7 @@ static uint16 stringid = 0;
 
 						obj->ozval=0;				// normal letters in front of shadows
 
-                        obj->opal = bpal_black_P;	// shadow is done in black TODO make a proper 3DO plut
+                        obj->opal = pal_bpal_black;	// shadow is done in black TODO make a proper 3DO plut
 
 						insert_object(obj,&objlst2);
 					}

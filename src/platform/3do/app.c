@@ -335,14 +335,24 @@ void DrawGlyph(PRIM *p)
     uint32 w, h;
     uint8 *src = p->image;
     uint16 *plut = p->clut;
-    uint32 woffset, skipx;
+    uint32 woffset, skipx, scale_x;
     uint32 flags;
 
     woffset = ((uint16*)src)[0] >> 3; // bitmap pitch in 32-bit words
     skipx = p->sx & 7;
 
-    w = p->flags & 0xFFFF;
-    h = p->flags >> 16;
+    w = p->flags & 0xFF;
+    h = (p->flags >> 8) & 0xFF;
+
+    if (p->flags & PRIM_FLAG_BAR)
+    {
+        scale_x = w;
+        w = 1;
+    }
+    else
+    {
+        scale_x = 1;
+    }
 
     flags =
         CCB_NPABS |
@@ -374,7 +384,7 @@ void DrawGlyph(PRIM *p)
     sprite->ccb_NextPtr = sprite + 1;
     sprite->ccb_XPos = p->x << 16;
     sprite->ccb_YPos = p->y << 16;
-    sprite->ccb_HDX = 1 << 20;
+    sprite->ccb_HDX = scale_x << 20;
     sprite->ccb_HDY = 0;
     sprite->ccb_VDX = 0;
     sprite->ccb_VDY = 1 << 16;
@@ -388,7 +398,7 @@ void DrawGlyph(PRIM *p)
 void DrawPrim(PRIM *p)
 {
     Sprite *sprite;
-    uint32 w, h, pre0, rot;
+    uint32 w, h, cw, ch, pre0, rot;
     uint32 flags;
     uint8 *src = p->image;
     uint16 *plut = p->clut;
@@ -398,10 +408,15 @@ void DrawPrim(PRIM *p)
 
     w = ((uint16*)src)[0];
     h = ((uint16*)src)[1];
+    cw = (w >> 10) & 0x0F;
+    ch = (h >> 10) & 0x0F;
     rot = h >> 14;
-    h &= 0x3FFF;
+    w &= 0x3FF;
+    h &= 0x3FF;
     pre0 = ((h - PRE0_VCNT_PREFETCH) << PRE0_VCNT_SHIFT) | PRE0_BPP_8;
     src += 4;
+
+    cw = ch = 0; // TODO
 
     flags =
         CCB_NPABS |
@@ -459,22 +474,22 @@ void DrawPrim(PRIM *p)
             break;
         case 1:
             sprite->ccb_XPos = p->x << 16;
-            sprite->ccb_YPos = (p->y + w) << 16;
+            sprite->ccb_YPos = (p->y + w + ch) << 16;
             sprite->ccb_HDX = 0;
             sprite->ccb_HDY = -(1 << 20);
             sprite->ccb_VDX = 1 << 16;
             sprite->ccb_VDY = 0;
             break;
         case 2:
-            sprite->ccb_XPos = (p->x + w) << 16;
-            sprite->ccb_YPos = (p->y + h) << 16;
+            sprite->ccb_XPos = (p->x + w + cw) << 16;
+            sprite->ccb_YPos = (p->y + h + ch) << 16;
             sprite->ccb_HDX = -(1 << 20);
             sprite->ccb_HDY = 0;
             sprite->ccb_VDX = 0;
             sprite->ccb_VDY = -(1 << 16);
             break;
         case 3:
-            sprite->ccb_XPos = (p->x + h) << 16;
+            sprite->ccb_XPos = (p->x + h + cw) << 16;
             sprite->ccb_YPos = p->y << 16;
             sprite->ccb_HDX = 0;
             sprite->ccb_HDY = 1 << 20;
@@ -494,17 +509,17 @@ void DrawPrim(PRIM *p)
         if (p->flags & PRIM_FLAG_FLIPH)
         {
             if (rot == 1)
-                sprite->ccb_XPos += h << 16;
+                sprite->ccb_XPos += (h + cw) << 16;
             else // rot == 3
-                sprite->ccb_XPos -= h << 16;
+                sprite->ccb_XPos -= (h + cw) << 16;
             sprite->ccb_VDX = -sprite->ccb_VDX;
         }
         else if (p->flags & PRIM_FLAG_FLIPV)
         {
             if (rot == 1)
-                sprite->ccb_YPos += w << 16;
+                sprite->ccb_YPos += (w + ch) << 16;
             else // rot == 3
-                sprite->ccb_YPos -= w << 16;
+                sprite->ccb_YPos -= (w + ch) << 16;
             sprite->ccb_HDY = -sprite->ccb_HDY;
         }
     }
@@ -519,24 +534,24 @@ void DrawPrim(PRIM *p)
         if (p->flags & PRIM_FLAG_FLIPH)
         {
             if (rot == 0)
-                sprite->ccb_XPos += w << 16;
+                sprite->ccb_XPos += (w + cw) << 16;
             else // rot == 2
-                sprite->ccb_XPos -= w << 16;
+                sprite->ccb_XPos -= (w) << 16;
             sprite->ccb_HDX = -sprite->ccb_HDX;
         }
         else if (p->flags & PRIM_FLAG_FLIPV)
         {
             if (rot == 0)
-                sprite->ccb_YPos += h << 16;
+                sprite->ccb_YPos += (h + ch) << 16;
             else // rot == 2
-                sprite->ccb_YPos -= h << 16;
+                sprite->ccb_YPos -= (h) << 16;
             sprite->ccb_VDY = -sprite->ccb_VDY;
         }
     }
 
     sprite->ccb_HDDX = 0;
     sprite->ccb_HDDY = 0;
-    sprite->ccb_PIXC = PPMPC_MF_8 | PPMPC_SF_8 | PPMPC_MS_PIN;
+    sprite->ccb_PIXC = (PPMPC_MF_8 | PPMPC_SF_8 | PPMPC_MS_PIN) | ((PPMPC_1S_CFBD | PPMPC_SF_8 | PPMPC_2S_PDC | (7 << PPMPC_MF_SHIFT)) << 16);
     sprite->ccb_PRE0 = pre0;
     sprite->ccb_PRE1 = 0;
 }

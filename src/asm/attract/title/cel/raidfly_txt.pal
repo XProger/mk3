@@ -1,3 +1,4 @@
     ALIGN 4
 pal_raidfly_txt:
     SW 07BDEH, 03DEFH, 06739H, 04E73H
+

@@ -386,11 +386,11 @@ if ( kludge_smoke_spear )
                     prim.clut = object_ptr->opal;
                     prim.image = object_ptr->image;
 
-                    if (prim.image == img_font)
+                    if (prim.image == img_font || prim.image == img_bar_combo)
                     {
                         prim.sx = object_ptr->header.t_xoffset;
                         prim.sy = object_ptr->header.t_yoffset;
-                        prim.flags = object_ptr->header.t_width | (object_ptr->header.t_height << 16);
+                        prim.flags = object_ptr->header.t_width | (object_ptr->header.t_height << 8);
                         DrawGlyph(&prim);
                     }
                     else

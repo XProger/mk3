@@ -1,0 +1,263 @@
+lia_anitab1:
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+lia_anitab2:
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0	;baby_text-base_anims
+	SD 0	;a_ground_explode-base_anims
+	SD 0	;ochar_babies-base_anims
+	SD 0
+	
+	SD 0
+	SD 0
+	SD a_friend-base_anims
+	SD a_ship-base_anims
+	SD a_lia_friend-lia_anitab1
+	SD a_football-lia_anitab1
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+a_dummy:
+a_lia_friend:
+	SD ani_sladd
+	SD FBALL1-lia_anitab1
+	SD ani_slani_sleep
+	SD FBALL1-lia_anitab1
+	SD ani_slani_sleep
+	SD FBALL2-lia_anitab1
+	SD ani_slani_sleep
+	SD FBALL3-lia_anitab1
+	SD ani_slani_sleep
+	SD FBALL4-lia_anitab1
+	SD ani_slani_sleep
+	SD FBALL5-lia_anitab1
+	SD ani_slani_sleep
+	SD FBALL6-lia_anitab1
+	SD ani_slani_sleep
+	SD FBALL7-lia_anitab1
+	SD LIFRIENDSHIP1-lia_anitab1
+	SD LIFRIENDSHIP1-lia_anitab1
+	SD LIFRIENDSHIP2-lia_anitab1
+	SD 0
+	SD LIFRIENDSHIP3-lia_anitab1
+	SD LIFRIENDSHIP4-lia_anitab1
+	SD LIFRIENDSHIP5-lia_anitab1
+	SD LIFRIENDSHIP6-lia_anitab1
+	SD LIFRIENDSHIP7-lia_anitab1
+	SD LIFRIENDSHIP8-lia_anitab1
+	SD 0
+a_football:
+	SD FBALL1-lia_anitab1
+	SD FBALL2-lia_anitab1
+	SD FBALL3-lia_anitab1
+	SD FBALL4-lia_anitab1
+	SD FBALL5-lia_anitab1
+	SD FBALL6-lia_anitab1
+	SD FBALL7-lia_anitab1
+	SD 0
+j_footb:
+	SD FBALL8-lia_anitab1
+	SD FBALL9-lia_anitab1
+	SD FBALL10-lia_anitab1
+	SD FBALL11-lia_anitab1
+	SD ani_jump
+	SD j_footb-lia_anitab1
+FBALL1:
+	SD FBALL1_SUB-lia_anitab1, 0
+FBALL1_SUB:
+	SD FBALL1_IMG-lia_anitab1
+	SW 29, 10, -38, -110
+	SD _FUTBALL2_P-base_anims
+FBALL2:
+	SD FBALL2_SUB-lia_anitab1, 0
+FBALL2_SUB:
+	SD FBALL2_IMG-lia_anitab1
+	SW 18, 9, -45, -110
+FBALL3:
+	SD FBALL3_SUB-lia_anitab1, 0
+FBALL3_SUB:
+	SD FBALL3_IMG-lia_anitab1
+	SW 17, 10, -45, -108
+FBALL4:
+	SD FBALL4_SUB-lia_anitab1, 0
+FBALL4_SUB:
+	SD FBALL4_IMG-lia_anitab1
+	SW 14, 13, -46, -105
+FBALL5:
+	SD FBALL5_SUB-lia_anitab1, 0
+FBALL5_SUB:
+	SD FBALL5_IMG-lia_anitab1
+	SW 12, 15, -48, -103
+FBALL6:
+	SD FBALL6_SUB-lia_anitab1, 0
+FBALL6_SUB:
+	SD FBALL6_IMG-lia_anitab1
+	SW 12, 18, -48, -99
+FBALL7:
+	SD FBALL7_SUB-lia_anitab1, 0
+FBALL7_SUB:
+	SD FBALL7_IMG-lia_anitab1
+	SW 12, 17, -48, -99
+LIFRIENDSHIP1:
+	SD LIFRIENDSHIP1_SUB-lia_anitab1, 0
+LIFRIENDSHIP1_SUB:
+	SD LIFRIENDSHIP1_IMG-lia_anitab1
+	SW 67, 109, 32, -8
+LIFRIENDSHIP2:
+	SD LIFRIENDSHIP2_SUB-lia_anitab1, 0
+LIFRIENDSHIP2_SUB:
+	SD LIFRIENDSHIP2_IMG-lia_anitab1
+	SW 47, 111, -4, -7
+LIFRIENDSHIP3:
+	SD LIFRIENDSHIP3_SUB-lia_anitab1, 0
+LIFRIENDSHIP3_SUB:
+	SD LIFRIENDSHIP3_IMG-lia_anitab1
+	SW 72, 105, 1, -12
+LIFRIENDSHIP4:
+	SD LIFRIENDSHIP4_SUB-lia_anitab1, 0
+LIFRIENDSHIP4_SUB:
+	SD LIFRIENDSHIP4_IMG-lia_anitab1
+	SW 63, 108, -2, -9
+LIFRIENDSHIP5:
+	SD LIFRIENDSHIP5_SUB-lia_anitab1, 0
+LIFRIENDSHIP5_SUB:
+	SD LIFRIENDSHIP5_IMG-lia_anitab1
+	SW 33, 109, -2, -8
+LIFRIENDSHIP6:
+	SD LIFRIENDSHIP6_SUB-lia_anitab1, 0
+LIFRIENDSHIP6_SUB:
+	SD LIFRIENDSHIP6_IMG-lia_anitab1
+	SW 58, 111, 11, -8
+LIFRIENDSHIP7:
+	SD LIFRIENDSHIP7_SUB-lia_anitab1, 0
+LIFRIENDSHIP7_SUB:
+	SD LIFRIENDSHIP7_IMG-lia_anitab1
+	SW 83, 111, 32, -8
+LIFRIENDSHIP8:
+	SD LIFRIENDSHIP8_SUB-lia_anitab1, 0
+LIFRIENDSHIP8_SUB:
+	SD LIFRIENDSHIP8_IMG-lia_anitab1
+	SW 54, 114, 21, -4
+FBALL8:
+	SD FBALL8_SUB-lia_anitab1, 0
+FBALL8_SUB:
+	SD FBALL8_IMG-lia_anitab1
+	SW 12, 16, -48, -99
+FBALL9:
+	SD FBALL9_SUB-lia_anitab1, 0
+FBALL9_SUB:
+	SD FBALL9_IMG-lia_anitab1
+	SW 13, 14, -48, -101
+FBALL10:
+	SD FBALL10_SUB-lia_anitab1, 0
+FBALL10_SUB:
+	SD FBALL10_IMG-lia_anitab1
+	SW 18, 12, -45, -102
+FBALL11:
+	SD FBALL11_SUB-lia_anitab1, 0
+FBALL11_SUB:
+	SD FBALL11_IMG-lia_anitab1
+	SW 13, 14, -48, -101

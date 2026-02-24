@@ -760,9 +760,6 @@ void sony_graphics_setup(void)
         level_overlay_load(table_o_levels[load_bkgd]);
         f_street = 0;
     }
-
-    /* load control panel graphics names */
-    load_control_page();
 }
 
 /******************************************************************************

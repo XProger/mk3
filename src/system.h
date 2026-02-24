@@ -203,6 +203,7 @@ typedef struct {
 #define PRIM_FLAG_TRANS (1 << 0)
 #define PRIM_FLAG_FLIPH (1 << 1)
 #define PRIM_FLAG_FLIPV (1 << 2)
+#define PRIM_FLAG_BAR   (1 << 16)
 
 typedef struct {
     sint32 x, y;

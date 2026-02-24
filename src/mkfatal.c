@@ -332,8 +332,9 @@ void smoke_blowup_earth(void)
 	/* starz */
 	do
 	{
-		gso_dmawnz(obj,(ADDRESS)&smstar,&misc_anims,0);
-		alloc_cache(&smstar,&misc_anims,obj);
+        ASSERT(0); // TODO star
+        //gso_dmawnz(obj,(ADDRESS)&smstar,NULL,0);
+		//alloc_cache(&smstar,NULL,obj);
 		obj->oxpos.u.intpos=randu(SCX(400));
 		obj->oypos.u.intpos=randu(SCY(256));
 		insert_object(obj,&objlst);

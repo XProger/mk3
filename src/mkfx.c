@@ -27,6 +27,7 @@
 #include "mkblood.h"
 #include "mksound.h"
 #include "mkfile.h"
+#include "mkscore.h"
 
 /******************************************************************************
  Function: void shake_a11(uint16 pixels,uint16 shake)
@@ -793,7 +794,7 @@ void fx_mercy(void)
 //	play_generic_stream(triple_sndtab[current_proc->a10+0x4e]);			// tsound(0x5d)
 	tsnd0(triple_sndtab + (current_proc->a10+0x4e),64);
 
-	grow_in_grow_out(0xffff,&MERCY_13);
+	grow_in_grow_out(0xffff, (OIMGTBL*)MERCY_13);
 #if 0
 	gso_dmawnz_ns_coor(obj,(ADDRESS)MERCY_01,mercy_anims,0,SCX(0),0xffd0);
 	alloc_cache(MERCY_01,&mercy_anims,obj);
@@ -974,15 +975,7 @@ void pit_blood_explode_proc(void)
 	obj->ozval=100;
 	insert_object(obj,&objlst);
 
-//***********************************
-    if (oa11->ochar <= FT_SK)
-        current_proc->a0 = (ADDRESS)GET_ITEM(ochar_bloodxpd_palettes, ochar_bloodxpd_palettes, oa11->ochar);
-    else 
-        current_proc->a0 = BLDXPD_P;
-
-	if (current_proc->a0 != BLDXPD_P)
-        swpal((void*)current_proc->a0, obj);    // not normal blood switch
-//***********************************
+    obj->opal = (uint16*)ABS_ADDR((sint32*)&ochar_xpd_pals + oa11->ochar);
 
 	mframew(5);
 	delobjp(obj);
@@ -1033,16 +1026,7 @@ void skinny_blood(void)
 	obj->ozval=100;
 	insert_object(obj,&objlst);
 
-
-//***********************************
-    if (oa11->ochar <= FT_SK)
-        current_proc->a0 = (ADDRESS)GET_ITEM(ochar_blooddrip_palettes, ochar_blooddrip_palettes, oa11->ochar);
-    else
-        current_proc->a0 = SMDRIP_P;
-
-    if (current_proc->a0 != SMDRIP_P)
-        swpal((void*)current_proc->a0, obj);    // not normal blood switch
-//***********************************
+    obj->opal = (uint16*)ABS_ADDR((sint32*)&ochar_smdrip_pals + oa11->ochar);
 
 	framew(5);				// drip stretch
 	init_anirate(6);
@@ -1350,7 +1334,7 @@ void fx_combo(void)
 	ta0->pdata.p_store1=current_proc->pdata.p_store1;
 	process_sleep(10);
 
-	setup_combo_message(SCX(0),SCY(0x58)+16,damage_s,1,current_proc->a10);
+    setup_combo_message(SCX(0), BACKBAR_Y + 56, DAMAGE, 1, current_proc->a10);
 
 	stack_jump(slide_combo_msg);
 }
@@ -1370,7 +1354,7 @@ void fx_combo(void)
 ******************************************************************************/
 void hits_msg(void)
 {
-	setup_combo_message(SCX(0),SCY(0x48)+16,hit_s,7,current_proc->a11);
+    setup_combo_message(SCX(0), BACKBAR_Y + 40, HITS, 7, current_proc->a11);
 
 	if (current_proc->pdata.p_store1!=PID_P2)
 	{
@@ -1411,21 +1395,23 @@ void setup_combo_message(short pa4x,short pa4y,void *pa5,uint16 pa6,uint16 pa11)
 		pa11=99;
 
 	/* setc2 */
-	ta3=pa11/10;			// compute tens digit
+    ta3 = pa11 / 10;        // compute tens digit
 	if (ta3!=0)
 	{
 		current_proc->a10=(ADDRESS)a3_combo_number_obj(ta3,pa4x,pa4y,pa5);		// a10 = 1st digit
 	}
 
 	/* setc3 */
-	ta3=pa11%10;			// compute ones digit
+    ta3 = pa11 - ta3 * 10;  // compute ones digit
 	current_proc->pa9=(ADDRESS*)a3_combo_number_obj(ta3,pa4x,pa4y,pa5);		// a10 = 1st digit
 
 	/* now do the "message" part */
-	gso_dmawnz_ns_coor(obj,(ADDRESS)pa5,&combo_heap,0,pa4x,pa4y);
-	alloc_cache(pa5,&combo_heap,obj);
+	gso_dmawnz_ns_coor(obj,(ADDRESS)pa5,NULL,0,pa4x,pa4y);
+	alloc_cache(pa5,NULL,obj);
 	/* arcade mod, need to remap palette for message from white_p to score_p */
-    obj->opal = SCORE_P;
+    obj->header.t_xoffset = ((OIMGTBL*)pa5)->anixoff;
+    obj->header.t_yoffset = ((OIMGTBL*)pa5)->aniyoff;
+    obj->opal = pal_white;
 
 	obj->oid=OID_COMBO_MSG;
 	((OBJECT *)(current_proc->pa9))->oid=OID_COMBO_MSG;
@@ -1490,20 +1476,17 @@ OBJECT *a3_combo_number_obj(uint16 pa3,short pa4x,short pa4y,void *pa5)
 	FNTTPAGE *fptr;
 	OBJECT *obj;
 
-	gso_dmawnz_ns_coor(obj,(ADDRESS)pa5,&combo_heap,0,pa4x,pa4y);		// setup object & paleet
+	gso_dmawnz_ns_coor(obj,(ADDRESS)pa5,NULL,0,pa4x,pa4y);		// setup object & paleet
 
 	/* setup small number object */
 	fptr=font7_num+pa3;
 
-    ASSERT(0);
-#if 0
 	/* load correct number */
-	obj->header.tpage=font_lists[FONT_7].f_tpage;
+	obj->image = img_font;
 	obj->header.t_xoffset=fptr->u0;
 	obj->header.t_yoffset=fptr->v0;
 	obj->osize.u.xpos=obj->header.t_width=fptr->w;
 	obj->osize.u.ypos=obj->header.t_height=fptr->h;
-#endif
 
 	return(obj);
 }
@@ -1763,8 +1746,8 @@ void forden_peek(uint16 pa11)
 
 	current_proc->pa9=(ADDRESS*)pa11;
 	current_proc->procid=PID_FORDEN;
-	gso_dmawnz_ns(obj,(ADDRESS)TOASTY,&combo_heap,0);
-	alloc_cache(TOASTY,&combo_heap,obj);
+	gso_dmawnz_ns(obj,(ADDRESS)TOASTY,NULL,0);
+	alloc_cache(TOASTY,NULL,obj);
 	set_xy_coordinates(obj,SCX(0x158)+8,(0xa0)+12);
 	obj->ozval=100;
 	insert_object(obj,&objlst2);
@@ -1811,7 +1794,7 @@ void forden_peek(uint16 pa11)
 ******************************************************************************/
 void fx_fight_intro(void)
 {
-	grow_in_grow_out(0x00,&FINFITE1);
+	grow_in_grow_out(0x00, (OIMGTBL*)FINFITE1);
 	process_suicide();
 
 }
@@ -1831,7 +1814,7 @@ void fx_fight_intro(void)
 ******************************************************************************/
 void fx_finish_him(void)
 {
-	grow_in_grow_out(0x15,&FINHIM1);
+	grow_in_grow_out(0x15, (OIMGTBL*)FINHIM1);
 	process_suicide();
 }
 
@@ -1850,7 +1833,7 @@ void fx_finish_him(void)
 ******************************************************************************/
 void fx_finish_her(void)
 {
-	grow_in_grow_out(0x16,&FINHER1);
+	grow_in_grow_out(0x16, (OIMGTBL*)FINHER1);
 	process_suicide();
 }
 
@@ -1950,15 +1933,15 @@ void grow_in_grow_out(uint16 pa0,OIMGTBL *pa5)
 
 	current_proc->procid=PID_GROW;
 
-	current_proc->a11=(pa5->xsize)<<8;			// shift for the formula
-	current_proc->a10=(pa5->ysize)<<8;			// shift for the formula
+    current_proc->a11 = pa5->xsize;
+    current_proc->a10 = pa5->ysize;
 
-	gso_dmawnz_ns(obj,(ADDRESS)pa5,&fight_fx_anims,0);
-	alloc_cache((void *)pa5,&fight_fx_anims,obj);
+	gso_dmawnz_ns(obj,(ADDRESS)pa5,NULL,0);
+	alloc_cache((void *)pa5,NULL,obj);
 
 	obj->oypos.u.intpos=SCY(0x48);
 	center_obj_x(obj);
-	ta9.yx=0x03000300;
+	ta9.yx=0x00000000;
 	obj->oscale.yx=ta9.yx;					// start off real small
 	insert_object(obj,&objlst);
 
@@ -1973,29 +1956,32 @@ void grow_in_grow_out(uint16 pa0,OIMGTBL *pa5)
 		center_scale(obj,ta9.yx);
 		process_sleep(1);
 
-		ta9.u.xpos-=0x0020;
-		ta9.u.ypos-=0x0020;
+		ta9.u.xpos+=0x0010;
+		ta9.u.ypos+=0x0010;
 	}
 	while(ta9.yx!=0x01000100);			// full size
 
 
 	ta9.yx=6;
 	/* grow5 */
-	do
-	{
-		if ( pa0==0xffff )
-			swpal(MERCY_P,obj);
-		else swpal(FITEYEL_P,obj);
-		process_sleep(4);
-		if ( pa0==0xffff )
-			swpal(MERCYA_P,obj);
-		else swpal(MKFIGHT_P,obj);
-		process_sleep(4);				// flash yellow and red
+    do
+    {
+        // flash yellow and red
+        if (pa0 == 0xffff)
+            obj->opal = pal_mercy_b;
+        else
+            obj->opal = pal_fight_b;
+        process_sleep(4);
 
-		if ( ta9.yx==3 )
-			f_sync=1;								// quee event
-	}
-	while(--ta9.yx>0);
+        if (pa0 == 0xffff)
+            obj->opal = pal_mercy_a;
+        else
+            obj->opal = pal_fight_a;
+        process_sleep(4);
+
+        if (ta9.yx == 3)
+            f_sync = 1;                 // quee event
+    } while (--ta9.yx > 0);
 
 
 	/* grow7, shrink loop */
@@ -2006,10 +1992,10 @@ void grow_in_grow_out(uint16 pa0,OIMGTBL *pa5)
 		center_scale(obj,ta9.yx);
 		process_sleep(1);
 
-		ta9.u.xpos+=0x0020;
-		ta9.u.ypos+=0x0020;
+		ta9.u.xpos-=0x0010;
+		ta9.u.ypos-=0x0010;
 	}
-	while(ta9.yx!=0x03000300);			// full size
+	while(ta9.yx!=0x00000000);			// zero size
 
 	delobjp(obj);
 
@@ -2038,12 +2024,12 @@ void center_scale(OBJECT *obj,sint32 pa9)
 	short ta3;
 
 	ta3=pa9&0xffff;				// look at x
-	ta3=((sint32)current_proc->a11)/((sint16)ta3);
+	ta3=((sint32)current_proc->a11 * ta3) >> 8;
 	obj->oxpos.u.intpos=(SCRRGT/2)-(ta3>>1);			// center image on the screen
 
 
 	ta3=pa9>>16;				// look at y
-	ta3=((sint32)current_proc->a10)/ta3;
+	ta3=((sint32)current_proc->a10 * ta3) >> 8;
 	obj->oypos.u.intpos=(SCRBOT/2)-SCY(0x30)-(ta3>>1);			// center image on the screen
 
 	return;
@@ -2213,9 +2199,9 @@ void get_explode_obj(void)
 	current_proc->procid=PID_EXPLODE;
 
 	current_proc->pa9=(ADDRESS*)&a_dave_explode;
-	ptemp=gmo_proc(&explode_anims);
+	ptemp=gmo_proc(NULL);
 	obj=current_proc->pa8;
-	obj->oheap=&explode_anims;
+	obj->oheap=NULL;
 	obj->oplink=ptemp;
 
 	a8_back_minus_1(obj);
@@ -2330,8 +2316,8 @@ OBJECT *puff_init(uint16 zval)
 
 	current_proc->a10=(ADDRESS)current_proc->pa8;			// a10 = rocket to follow
 
-	gso_dmawnz(obj,(ADDRESS)PUFF1,&explode_anims,0);
-	alloc_cache((OIMGTBL*)PUFF1,&explode_anims,obj);
+	gso_dmawnz(obj,(ADDRESS)PUFF1,NULL,0);
+	alloc_cache((OIMGTBL*)PUFF1,NULL,obj);
 	obj->ozval=zval;
 
 
@@ -2498,9 +2484,9 @@ void lineup_explode(void)
 	current_proc->procid=PID_EXPLODE;
 
 	current_proc->pa9=(ADDRESS*)&a_dave_explode;
-	ptemp=gmo_proc(&explode_anims);
+	ptemp=gmo_proc(NULL);
 	obj=current_proc->pa8;
-	obj->oheap=&explode_anims;
+	obj->oheap=NULL;
 
 	obj->oplink=ptemp;
 
@@ -2540,9 +2526,9 @@ void dave_explode(void)
 	current_proc->procid=PID_EXPLODE;
 
 	current_proc->pa9=(ADDRESS*)&a_dave_explode;
-	ptemp=gmo_proc(&explode_anims);
+	ptemp=gmo_proc(NULL);
 	obj=current_proc->pa8;
-	obj->oheap=&explode_anims;
+	obj->oheap=NULL;
 
 	obj->oplink=ptemp;
 
@@ -3747,15 +3733,7 @@ void blood_explode(void)
 	obj->ozval=100;
 	insert_object(obj,&objlst);
 
-//***********************************
-    if (oa11->ochar <= FT_SK)
-        current_proc->a0 = (ADDRESS)GET_ITEM(ochar_bloodxpd_palettes, ochar_bloodxpd_palettes, oa11->ochar);
-    else
-        current_proc->a0 = BLDXPD_P;
-
-    if (current_proc->a0 != BLDXPD_P)
-        swpal((void*)current_proc->a0, obj);    // not normal blood switch
-//***********************************
+    obj->opal = (uint16*)ABS_ADDR((sint32*)&ochar_xpd_pals + oa11->ochar);
 
 	mframew(5);
 	delobjp(obj);
@@ -3782,22 +3760,24 @@ void danger_danger(void)
 	if (gstate==GS_AMODE)
 		process_suicide();
 
-	gso_dmawnz_ns(obj,(ADDRESS)DANGER,&combo_heap,0);
-	alloc_cache(DANGER,&combo_heap,obj);
+	gso_dmawnz_ns(obj,(ADDRESS)DANGER,NULL,0);
+	alloc_cache(DANGER,NULL,obj);
+    obj->header.t_xoffset = ((OIMGTBL*)DANGER)->anixoff;
+    obj->header.t_yoffset = ((OIMGTBL*)DANGER)->aniyoff;
 
 	if (current_proc->a11==1)
 	{
 		/* p1 in danger */
 		(current_proc->pa8)->oid=PID_DANGER1;
 		current_proc->procid=PID_DANGER1;
-		set_xy_coordinates(current_proc->pa8,SCX(0x92)-10,SCY(0x27)+16);
+        set_xy_coordinates(current_proc->pa8, P1_DANGER_X, DANGER_Y);
 	}
 	else
 	{
 		/* p2 in danger */
 		(current_proc->pa8)->oid=PID_DANGER2;
 		current_proc->procid=PID_DANGER2;
-		set_xy_coordinates(current_proc->pa8,SCX(0xd7),SCY(0x27)+16);
+        set_xy_coordinates(current_proc->pa8, P2_DANGER_X, DANGER_Y);
 
 	}
 

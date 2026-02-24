@@ -1,36 +1,33 @@
-    PUBLIC _fight_fx_anims
-_fight_fx_anims:
-fight_anims:
-    PUBLIC _FINFITE1
-_FINFITE1:
-    SD FINFITE1_IMG - fight_anims
-    SW 136 ,  39 ,  0 ,   - 32
-    SD _MKFIGHT_P - fight_anims
+    PUBLIC FINFITE1
+FINFITE1:
+    SD img_fight - $
+    SW 136, 39, 0, -32
+    SD pal_fight_a - $
 
     ALIGN 4
-    PUBLIC _FINHIM1
-_FINHIM1:
-    SD FINHIM1_IMG - fight_anims
-    SW 222 ,  35 ,  0 ,   - 61
-    SD _MKFIGHT_P - fight_anims
+    PUBLIC FINHIM1
+FINHIM1:
+    SD img_finhim - $
+    SW 222, 35, 0, -61
+    SD pal_fight_a - $
 
     ALIGN 4
-    PUBLIC _FINHER1
-_FINHER1:
-    SD FINHER1_IMG - fight_anims
-    SW 227 ,  36 ,  0 ,   - 61
-    SD _MKFIGHT_P - fight_anims
+    PUBLIC FINHER1
+FINHER1:
+    SD img_finher - $
+    SW 227, 36, 0, -61
+    SD pal_fight_a - $
 
-    PUBLIC _MERCY_13
-_MERCY_13:
-    SD MERCY_13_IMG - fight_anims
-    SW 126 ,  34 ,  64 ,   - 98
-    SD _MERCY_P - fight_anims
+    PUBLIC MERCY_13
+MERCY_13:
+    SD img_mercy - $
+    SW 126, 34, 64, -98
+    SD pal_mercy_a - $
 
-    ALIGN 4
-    PUBLIC _misc_anims
-_misc_anims:
-_smstar:
-    SD star_IMG - _misc_anims
-    SW 1 , 1 , 0 , 0
-    SD wstar_p - _misc_anims
+; TODO hidden game
+;    ALIGN 4
+;    PUBLIC _misc_anims
+;_misc_anims:
+;    SD img_star - $
+;    SW 1, 1, 0, 0
+;    SD pal_star - $

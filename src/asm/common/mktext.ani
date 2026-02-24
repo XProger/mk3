@@ -41,93 +41,57 @@ RGB_GREEN           equ 003E0H
 RGB_DARK_RED        equ 03C00H
 RGB_RED             equ 07C00H
 
-;*************************************************
-;buyin text, mkbuyin.c
-;*************************************************
     ALIGN 4
-    PUBLIC _pf_credit_info1
-_pf_credit_info1:
+    PUBLIC pf_credit_info1
+pf_credit_info1:
     SW FONT7N,2,84,200
     SD pal_white - $
     SW STRCNRMOS,0
     SB "KREDITS %d",0
 
     ALIGN 4
-    PUBLIC _pf_credit_info2
-_pf_credit_info2:
+    PUBLIC pf_credit_info2
+pf_credit_info2:
     SW FONT7N,2,244,200
     SD pal_white - $
     SW STRCNRMOS,0
     SB "KREDITS %d",0
 
     ALIGN 4
-    PUBLIC _pf_player1
-_pf_player1:
+    PUBLIC pf_player1
+pf_player1:
     SW FONT7N,2,84,143+12
     SD pal_white - $
     SW STRCNRMOS,0
     SB "PLAYER 1",0
 
     ALIGN 4
-    PUBLIC _pf_player2
-_pf_player2:
+    PUBLIC pf_player2
+pf_player2:
     SW FONT7N,2,244,143+12
     SD pal_white - $
     SW STRCNRMOS,0
     SB "PLAYER 2",0
 
     ALIGN 4
-    PUBLIC _pf_pmessage
-_pf_pmessage:
+    PUBLIC pf_pmessage
+pf_pmessage:
     SW FONT15,0,14,82
     SD pal_white - $
     SW STRCNRMOS,0
     SB 0
 
-    PUBLIC _txt_prepare
-_txt_prepare:
-    SB "PREPARE",13
-    SB "FOR YOUR",13
-    SB "NEXT",13
-    SB "CHALLENGE",0
-
-    PUBLIC _txt_start_to_continue
-_txt_start_to_continue:
-    SB "PRESS START",13
-    SB "TO KONTINUE"
-    SB 0
-
     ALIGN 4
-    PUBLIC _txt_press_join
-_txt_press_join:
-    SB "PRESS START",13
-    SB "TO",13
-    SB "JOIN IN"
-    SB 0
-
-    ALIGN 4
-    PUBLIC _txt_insert_start
-_txt_insert_start:
-    SB 13,"GAME OVER",13,0
-    SB "INSERT KOIN",13
-    SB "TO",13
-    SB "JOIN IN"
-    SB 0
-
-;*************************************************
-; main text, mkmain.c
-;*************************************************
-    ALIGN 4
-    PUBLIC _pf_round_num
-_pf_round_num:
+    PUBLIC pf_round_num
+pf_round_num:
     SW FONT15,0ffffh,160,75
     SD pal_white - $
     SW STRCNRMOS_SCR,0
     SB "ROUND %d",0
 
     ALIGN 4
-    PUBLIC _pf_entered ; TODO unused
-_pf_entered:
+    PUBLIC pf_entered ; TODO unused
+pf_entered:
     SW FONT15,0,320/2,040h
     SD pal_flash1 - $
     SW STRCNRMOS_SCR,0
@@ -137,177 +101,178 @@ _pf_entered:
 ; text, mktext.c
 ;*************************************************
     ALIGN 4
-    PUBLIC _pf_15point
-_pf_15point:
+    PUBLIC pf_15point
+pf_15point:
     SW FONT15,0ffffh,0,0
     SD pal_white - $
     SW STRCNRMOS_SCR,0
     SB 0
 
     ALIGN 4
-    PUBLIC _pf_15point_soff
-_pf_15point_soff:
+    PUBLIC pf_15point_soff
+pf_15point_soff:
     SW FONT15,00h,0,0
     SD pal_white - $
     SW STRCNRMO_SCR,0
     SB 0
 
     ALIGN 4
-    PUBLIC _pf_7point
-_pf_7point:
+    PUBLIC pf_7point
+pf_7point:
     SW FONT7N,2,0,0
     SD pal_white - $
     SW STRCNRMOS_SCR,0
     SB 0
 
     ALIGN 4
-    PUBLIC _pf_7point_soff
-_pf_7point_soff:
+    PUBLIC pf_7point_soff
+pf_7point_soff:
     SW FONT7N,2,0,0
     SD pal_white - $
     SW STRCNRMO_SCR,0
     SB 0
 
     ALIGN 4
-    PUBLIC _pf_dave_smallc_soff
-_pf_dave_smallc_soff:
+    PUBLIC pf_dave_smallc_soff
+pf_dave_smallc_soff:
     SW FONT7,00h,0,0
     SD pal_white - $
     SW STRCNRMO_SCR,0
     SB 0
 
     ALIGN 4
-    PUBLIC _pf_dave_smallc
-_pf_dave_smallc:
+    PUBLIC pf_dave_smallc
+pf_dave_smallc:
     SW FONT7,00h,0,0
     SD pal_white - $
     SW STRCNRMOS_SCR,0
     SB 0
 
     ALIGN 4
-    PUBLIC _pf_dave_smallr
-_pf_dave_smallr:
+    PUBLIC pf_dave_smallr
+pf_dave_smallr:
     SW FONT7,0ffffh,0,0
     SD pal_white - $
     SW STRRNRMOS_SCR,0
     SB 0
 
     ALIGN 4
-    PUBLIC _pf_dave_smalll
-_pf_dave_smalll:
+    PUBLIC pf_dave_smalll
+pf_dave_smalll:
     SW FONT7,0ffffh,0,0
     SD pal_white - $
     SW STRLNRMOS_SCR,0
     SB 0
 
-;*************************************************
-; player select text, mksel.c
-;*************************************************
     ALIGN 4
-    PUBLIC _fl_cursor1
-_fl_cursor1:
-    SD pal_flash1 - $
-    SW RGB_DARK_GREEN
-    SW RGB_GREEN
-    SW 4
-
-    ALIGN 4
-    PUBLIC _fl_cursor2
-_fl_cursor2:
-    SD pal_flash2 - $
-    SW RGB_DARK_RED
-    SW RGB_RED
-    SW 4
-
-    ALIGN 4
-    PUBLIC _fl_auto
-_fl_auto:
-    SD pal_flash3 - $
-    SW RGB_BLUE
-    SW RGB_WHITE
-    SW 4
-
-    ALIGN 4
-    PUBLIC _fl_entered
-_fl_entered:
-    SD pal_flash1 - $
-    SW RGB_BLUE
-    SW RGB_WHITE
-    SW 4
-
-    ALIGN 4
-    PUBLIC _fl_num
-_fl_num:
-    SD pal_flash2 - $
-    SW RGB_RED
-    SW RGB_WHITE
-    SW 6
-
-    ALIGN 4
-    PUBLIC _pf_auto_msg_1
-_pf_auto_msg_1:
+    PUBLIC pf_auto_msg_1
+pf_auto_msg_1:
     SW FONT7N,2,26,68
     SD pal_flash3 - $
     SW STRCNRMOS_SCR,0
     SB "RANDOM",13,"SELECT",0
 
     ALIGN 4
-    PUBLIC _pf_auto_msg_2
-_pf_auto_msg_2:
+    PUBLIC pf_auto_msg_2
+pf_auto_msg_2:
     SW FONT7N,2,290,68
     SD pal_flash3 - $
     SW STRCNRMOS_SCR,0
     SB "RANDOM",13,"SELECT",0
 
     ALIGN 4
-    PUBLIC _pf_bk_setup
-_pf_bk_setup:
+    PUBLIC pf_bk_setup
+pf_bk_setup:
     SW FONT7N,2,160,214
     SD pal_yellow - $
     SW STRCNRMOS_SCR,0
     SB 0
 
     ALIGN 4
-    PUBLIC _pf_iar_num
-_pf_iar_num:
+    PUBLIC pf_iar_num
+pf_iar_num:
     SW FONT7N,2,38,54
     SD pal_yellow - $
     SW STRCNRMOS_SCR,0
     SB 0
 
     ALIGN 4
-    PUBLIC _pf_new_champ
-_pf_new_champ:
+    PUBLIC pf_new_champ
+pf_new_champ:
     SW FONT7N,2,160,54
     SD pal_yellow - $
     SW STRCNRMOS_SCR,0
     SB 0
 
-;*************************************************
-; attract mode, amode
-;*************************************************
     ALIGN 4
-_txt_quote1:
+    PUBLIC pf_rise
+pf_rise:
+    SW FONT15,0ffffh,160,240
+    SD pal_white - $
+    SW STRCNRMOS_SCR,0
+    SB 0
+
+    ALIGN 4
+    PUBLIC pf_dave_smalll_soff
+pf_dave_smalll_soff:
+    SW FONT7,00h,8,16
+    SD pal_white - $
+    SW STRLNRMO_SCR,0
+    SB 0
+
+    ALIGN 4
+    PUBLIC pf_dave_smallr_soff
+pf_dave_smallr_soff:
+    SW FONT7,00h,8,16
+    SD pal_white - $
+    SW STRRNRMO_SCR,0
+    SB 0
+
+    PUBLIC txt_prepare
+txt_prepare:
+    SB "PREPARE",13
+    SB "FOR YOUR",13
+    SB "NEXT",13
+    SB "CHALLENGE",0
+
+    PUBLIC txt_start_to_continue
+txt_start_to_continue:
+    SB "PRESS START",13
+    SB "TO KONTINUE"
+    SB 0
+
+    ALIGN 4
+    PUBLIC txt_press_join
+txt_press_join:
+    SB "PRESS START",13
+    SB "TO",13
+    SB "JOIN IN"
+    SB 0
+
+    ALIGN 4
+    PUBLIC txt_insert_start
+txt_insert_start:
+    SB 13,"GAME OVER",13,0
+    SB "INSERT KOIN",13
+    SB "TO",13
+    SB "JOIN IN"
+    SB 0
+
+    ALIGN 4
+txt_quote1:
     SB "THERE IS NO KNOWLEDGE THAT IS NOT POWER",0
 
     ALIGN 4
-_txt_quote3:
+txt_quote3:
     SB "THE MEEK SHALL INHERIT THE EARTH",0
 
     ALIGN 4
-_txt_quote4:
+txt_quote4:
     SB "IMAGINATION IS MORE IMPORTANT",13,"THAN KNOWLEDGE",0
 
-	ALIGN 4
-	PUBLIC _quote_table
-_quote_table:
-	SD _txt_quote1 - $
-	SD _txt_quote3 - $
-	SD _txt_quote4 - $
-
     ALIGN 4
-    PUBLIC _txt_space_game_intro
-_txt_space_game_intro:
+    PUBLIC txt_space_game_intro
+txt_space_game_intro:
     SB "YOU HAVE BEEN TRANSPORTED",13
     SB "TO ANOTHER REALM",13,13
     SB "A REALM WHERE NEITHER",13
@@ -316,39 +281,23 @@ _txt_space_game_intro:
     SB "BEWARE THE REALM OF",13
     SB "RELLIM OHCANEP",0
 
-; Ending Stuff (MKEND.C)
     ALIGN 4
-    PUBLIC _txt_smoke1
-_txt_smoke1:
+    PUBLIC txt_smoke1
+txt_smoke1:
     SB "ENTER",13,"THE ULTIMATE KOMBAT KODE",0
 
     ALIGN 4
-    PUBLIC _end_winner_text
-_end_winner_text:
-    SD _txt_victory1 - $
-    SD _txt_victory2 - $
-
-    ALIGN 4
-_txt_victory1:
+txt_victory1:
     SB "SHAO KAHN IS NO MORE",0
 
     ALIGN 4
-_txt_victory2:
+txt_victory2:
     SB "YOU ARE THE MK3",13
     SB "CHAMPION",0
 
     ALIGN 4
-    PUBLIC _pf_rise
-_pf_rise:
-    SW FONT15,0ffffh,160,240
-    SD pal_white - $
-    SW STRCNRMOS_SCR,0
-    SB 0
-
-;*********************************
-    ALIGN 4
-    PUBLIC _txt_execs
-_txt_execs:
+    PUBLIC txt_execs
+txt_execs:
     SB "EXECUTIVE PRODUCERS",13,13
     SB "NEIL NICASTRO",13
     SB "KEN FEDESNA",13
@@ -358,13 +307,13 @@ _txt_execs:
     SB "KEVIN LYDY",13,13,0
 
     ALIGN 4
-    PUBLIC _txt_ssr
-_txt_ssr:
+    PUBLIC txt_ssr
+txt_ssr:
     SB "STEVE RITCHIE",13,"AS",13,"THE VOICE OF SHAO KAHN",13,0
 
     ALIGN 4
-    PUBLIC _txt_voices
-_txt_voices:
+    PUBLIC txt_voices
+txt_voices:
     SB "GRUNTS, SCREAMS, GROANS AND GIBBERISH",13,13
     SB "JON HEY",13
     SB "PEG BURR",13
@@ -374,14 +323,14 @@ _txt_voices:
     SB "ED BOON",13,13,0
 
     ALIGN 4
-    PUBLIC _txt_scea
-_txt_scea:
+    PUBLIC txt_scea
+txt_scea:
     SB "SCEA PRODUCER",13,13
     SB "PERRY RODGERS",13,13,0
 
     ALIGN 4
-    PUBLIC _txt_thanx_alot
-_txt_thanx_alot:
+    PUBLIC txt_thanx_alot
+txt_thanx_alot:
     SB "MANY THANKS GO TO",13,13
     SB "ED BOON",13,13
     SB "JOHN TOBIAS",13,13
@@ -392,8 +341,8 @@ _txt_thanx_alot:
     SB "KERRY",13,13,0
 
     ALIGN 4
-    PUBLIC _txt_testers
-_txt_testers:
+    PUBLIC txt_testers
+txt_testers:
     SB "UNBEATABLE KOMBAT MASTERS",13,"(GAME TESTERS)",13,13
     SB "BRIAN JOHNSON",13
     SB "WILL SHEN",13
@@ -407,26 +356,26 @@ _txt_testers:
 
 ;high score stuff (mkhstd.h)
     ALIGN 4
-    PUBLIC _txt_p1_enter
-_txt_p1_enter:
+    PUBLIC txt_p1_enter
+txt_p1_enter:
     SB "PLAYER 1",13
     SB "INCREDIBLE WINNING STREAK",0
 
     ALIGN 4
-    PUBLIC _txt_p2_enter
-_txt_p2_enter:
+    PUBLIC txt_p2_enter
+txt_p2_enter:
     SB "PLAYER 2",13
     SB "INCREDIBLE WINNING STREAK",0
 
     ALIGN 4
-    PUBLIC _txt_enter_your
-_txt_enter_your:
+    PUBLIC txt_enter_your
+txt_enter_your:
     SB "ENTER YOUR INITIALS",13
     SB "TO BECOME IMMORTALIZED",0
 
     ALIGN 4
-    PUBLIC _txt_gods
-_txt_gods:
+    PUBLIC txt_gods
+txt_gods:
     SB "YOU HAVE PROVEN TO BE THE SUPREME",13
     SB "MORTAL KOMBAT WARRIOR. THE ELDER",13
     SB "GODS NOW DESCEND UPON YOUR WORLD TO",13
@@ -434,192 +383,228 @@ _txt_gods:
     SB "MORE KOMBAT . . . . WINTER OF 96",0
 
     ALIGN 4
-    PUBLIC _pf_dave_smalll_soff
-_pf_dave_smalll_soff:
-    SW FONT7,00h,8,16
-    SD pal_white - $
-    SW STRLNRMO_SCR,0
-    SB 0
-
-    ALIGN 4
-    PUBLIC _pf_dave_smallr_soff
-_pf_dave_smallr_soff:
-    SW FONT7,00h,8,16
-    SD pal_white - $
-    SW STRRNRMO_SCR,0
-    SB 0
-
-    ALIGN 4
-    PUBLIC _txt_rank_wiar
-_txt_rank_wiar:
+    PUBLIC txt_rank_wiar
+txt_rank_wiar:
     SB "%d  WINS IN A ROW",13,0
 
 ;ending stuff
     ALIGN 4
-    PUBLIC _txt_david
-_txt_david:
+    PUBLIC txt_david
+txt_david:
     SB "DAVID SCHWARTZ",13,"SOFTWARE",0
 
     ALIGN 4
-    PUBLIC _txt_greg
-_txt_greg:
+    PUBLIC txt_greg
+txt_greg:
     SB "GREG MILLER",13,"GRAPHICS",0
 
     ALIGN 4
-    PUBLIC _txt_markm
-_txt_markm:
+    PUBLIC txt_markm
+txt_markm:
     SB "MARK MAY",13,"GRAPHICS",0
 
     ALIGN 4
-    PUBLIC _txt_markg
-_txt_markg:
+    PUBLIC txt_markg
+txt_markg:
     SB "MARK GUIDARELLI",13,"ART TOOLS",0
 
     ALIGN 4
-    PUBLIC _txt_scott
-_txt_scott:
+    PUBLIC txt_scott
+txt_scott:
     SB "SCOTT PATTERSON",13,"WILLIAMS AUDIO SOUND SYSTEM",0
 
     ALIGN 4
-    PUBLIC _txt_rob
-_txt_rob:
+    PUBLIC txt_rob
+txt_rob:
     SB "ROB ATESALP",13,"SOUND",0
 
     ALIGN 4
-    PUBLIC _txt_ed
-_txt_ed:
+    PUBLIC txt_ed
+txt_ed:
     SB "ED BOON",13,"SOFTWARE",0
 
     ALIGN 4
-    PUBLIC _txt_johnt
-_txt_johnt:
+    PUBLIC txt_johnt
+txt_johnt:
     SB "JOHN TOBIAS",13,"GRAPHICS",0
 
     ALIGN 4
-    PUBLIC _txt_steve
-_txt_steve:
+    PUBLIC txt_steve
+txt_steve:
     SB "STEVE BERAN",13,"GRAPHICS",0
 
     ALIGN 4
-    PUBLIC _txt_dan
-_txt_dan:
+    PUBLIC txt_dan
+txt_dan:
     SB "DAN FORDEN",13,"SOUNDS AND MUSIC",0
 
     ALIGN 4
-    PUBLIC _txt_tonyg
-_txt_tonyg:
+    PUBLIC txt_tonyg
+txt_tonyg:
     SB "TONY GOSKIE",13,"GRAPHICS",0
 
     ALIGN 4
-    PUBLIC _txt_dave
-_txt_dave:
+    PUBLIC txt_dave
+txt_dave:
     SB "DAVE MICHICICH",13,"GRAPHICS",0
 
     ALIGN 4
-    PUBLIC _txt_johnv
-_txt_johnv:
+    PUBLIC txt_johnv
+txt_johnv:
     SB "JOHN VOGEL",13,"GRAPHICS",0
 
-;cast table
     ALIGN 4
-    PUBLIC _cast_table
-_cast_table:
-    SD _txt_rich - $    ; name
+txt_rich:
+    SB "RICHARD DIVIZIO",13,"AS",13,"KANO AND KABAL",0
+
+    ALIGN 4
+txt_kerri:
+    SB "KERRI HOSKINS",13,"AS",13,"SONYA",0
+
+    ALIGN 4
+txt_johnp:
+    SB "JOHN PARRISH",13,"AS",13,"JAX",0
+
+    ALIGN 4
+txt_tony:
+    SB "TONY MARQUEZ",13,"AS",13,"KUNG LAO",0
+
+    ALIGN 4
+txt_mike:
+    SB "MICHAEL OBRIEN",13,"AS",13,"STRYKER",0
+
+    ALIGN 4
+txt_turk:
+    SB "JOHN TURK",13,"AS",13,"SUB-ZERO  AND  SHANG TSUNG",0
+
+    ALIGN 4
+txt_lia:
+    SB "LIA MONTELONGO",13,"AS",13,"SINDEL",0
+
+    ALIGN 4
+txt_wong:
+    SB "EDDIE WONG",13,"AS",13,"LIU KANG",0
+
+    ALIGN 4
+txt_sal1:
+    SB "SAL DIVITA",13,"AS",13,"NIGHTWOLF  AND  SEKTOR",0
+
+    ALIGN 4
+txt_sal2:
+    SB "SAL DIVITA",13,"AS",13,"CYRAX  AND  SMOKE",0
+
+    ALIGN 4
+txt_brian:
+    SB "BRIAN GLYNN",13,"AS",13,"SHAO KAHN",0
+
+    ALIGN 4
+    PUBLIC fl_cursor1
+fl_cursor1:
+    SD pal_flash1 - $
+    SW RGB_DARK_GREEN
+    SW RGB_GREEN
+    SW 4
+
+    ALIGN 4
+    PUBLIC fl_cursor2
+fl_cursor2:
+    SD pal_flash2 - $
+    SW RGB_DARK_RED
+    SW RGB_RED
+    SW 4
+
+    ALIGN 4
+    PUBLIC fl_auto
+fl_auto:
+    SD pal_flash3 - $
+    SW RGB_BLUE
+    SW RGB_WHITE
+    SW 4
+
+    ALIGN 4
+    PUBLIC fl_entered
+fl_entered:
+    SD pal_flash1 - $
+    SW RGB_BLUE
+    SW RGB_WHITE
+    SW 4
+
+    ALIGN 4
+    PUBLIC fl_num
+fl_num:
+    SD pal_flash2 - $
+    SW RGB_RED
+    SW RGB_WHITE
+    SW 6
+
+    ALIGN 4
+    PUBLIC quote_table
+quote_table:
+    SD txt_quote1 - $
+    SD txt_quote3 - $
+    SD txt_quote4 - $
+
+    ALIGN 4
+    PUBLIC end_winner_text
+end_winner_text:
+    SD txt_victory1 - $
+    SD txt_victory2 - $
+
+    ALIGN 4
+    PUBLIC cast_table
+cast_table:
+    SD txt_rich - $     ; name
     SW 160,020h         ; position
     SD 0                ; terminate names
     SW ft_kano,90       ; character & x pos
     SW ft_tusk,230
 
-    SD _txt_kerri - $
+    SD txt_kerri - $
     SW 80,020h
-    SD _txt_johnp - $
+    SD txt_johnp - $
     SW 240,020h
     SD 0
     SW ft_sonya,86      ; character & x pos
     SW ft_jax,238
 
-    SD _txt_tony - $
+    SD txt_tony - $
     SW 80,020h
-    SD _txt_mike - $
+    SD txt_mike - $
     SW 240,020h
     SD 0
     SW ft_lao,86        ; character & x pos
     SW ft_swat,236
 
-    SD _txt_sal1 - $    ; name
+    SD txt_sal1 - $     ; name
     SW 160,020h         ; position
     SD 0                ; terminate names
     SW ft_indian,86     ; character & x pos
     SW ft_robo1,246
 
-    SD _txt_turk - $    ; name
+    SD txt_turk - $     ; name
     SW 160,020h         ; position
     SD 0                ; terminate names
     SW ft_subzero,86    ; character & x pos
     SW ft_st,230
 
-    SD _txt_lia - $
+    SD txt_lia - $
     SW 80,020h
-    SD _txt_wong - $
+    SD txt_wong - $
     SW 240,020h
     SD 0
     SW ft_lia,70        ; character & x pos
     SW ft_lk,234
 
-    SD _txt_sal2 - $    ; name
+    SD txt_sal2 - $     ; name
     SW 160,020h         ; position
     SD 0                ; terminate names
     SW ft_robo2,74      ; character & x pos
     SW ft_smoke,230
 
-    SD _txt_brian - $   ; name
+    SD txt_brian - $    ; name
     SW 160,020h         ; position
     SD 0                ; terminate names
     SW ft_sk,160        ; character & x pos
     SW 0ffffh,0
 
     SD 0                ; terminate cast list
-
-    ALIGN 4
-_txt_rich:
-    SB "RICHARD DIVIZIO",13,"AS",13,"KANO AND KABAL",0
-
-    ALIGN 4
-_txt_kerri:
-    SB "KERRI HOSKINS",13,"AS",13,"SONYA",0
-
-    ALIGN 4
-_txt_johnp:
-    SB "JOHN PARRISH",13,"AS",13,"JAX",0
-
-    ALIGN 4
-_txt_tony:
-    SB "TONY MARQUEZ",13,"AS",13,"KUNG LAO",0
-
-    ALIGN 4
-_txt_mike:
-    SB "MICHAEL OBRIEN",13,"AS",13,"STRYKER",0
-
-    ALIGN 4
-_txt_turk:
-    SB "JOHN TURK",13,"AS",13,"SUB-ZERO  AND  SHANG TSUNG",0
-
-    ALIGN 4
-_txt_lia:
-    SB "LIA MONTELONGO",13,"AS",13,"SINDEL",0
-
-    ALIGN 4
-_txt_wong:
-    SB "EDDIE WONG",13,"AS",13,"LIU KANG",0
-
-    ALIGN 4
-_txt_sal1:
-    SB "SAL DIVITA",13,"AS",13,"NIGHTWOLF  AND  SEKTOR",0
-
-    ALIGN 4
-_txt_sal2:
-    SB "SAL DIVITA",13,"AS",13,"CYRAX  AND  SMOKE",0
-
-    ALIGN 4
-_txt_brian:
-    SB "BRIAN GLYNN",13,"AS",13,"SHAO KAHN",0

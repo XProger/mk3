@@ -138,24 +138,33 @@ void DrawGlyph(PRIM *p)
 {
     sint32 x = p->x;        // glyph screen x
     sint32 y = p->y;        // glyph screen y
-    sint32 sx = p->sx;      // glyph x offset
-    sint32 sy = p->sy;      // glyph y offset
+    sint32 ox = p->sx;      // glyph x offset
+    sint32 oy = p->sy;      // glyph y offset
     uint8 *src = p->image;  // 4bpp non-compressed
     uint16 *plut = p->clut; // 16 colors
     uint8 n1, n2;
 
     sint32 ix, iy;
-    sint32 src_w, w, h;
+    sint32 src_w, w, h, scale_x, scale_n;
     uint32 color;
     uint8 *ptr;
 
     // goto glyph xy
     src_w = ((uint16*)src)[0] / 2; // width in bytes
-    src += 4 + sy * src_w + sx / 2;
+    src += 4 + oy * src_w + ox / 2;
 
     // get glyph wh
-    w = p->flags & 0xFFFF;
-    h = p->flags >> 16;
+    w = p->flags & 0xFF;
+    h = (p->flags >> 8) & 0xFF;
+
+    if (p->flags & PRIM_FLAG_BAR)
+    {
+        scale_x = w;
+    }
+    else
+    {
+        scale_x = 0;
+    }
 
     for (iy = y; iy < y + h; iy++)
     {
@@ -166,7 +175,7 @@ void DrawGlyph(PRIM *p)
 
             ix = 0;
             ptr = src;
-            if (sx & 1) // odd x offset
+            if (ox & 1) // odd x offset
             {
                 n2 = (*ptr++) & 0xF;
                 if (n2)
@@ -177,11 +186,20 @@ void DrawGlyph(PRIM *p)
                 ix += 1;
             }
 
+            scale_n = 0;
             while (ix < w)
             {
-                n1 = *ptr++;
-                n2 = n1 & 0xF;
-                n1 = n1 >> 4;
+                if (scale_n == 0)
+                {
+                    scale_n = scale_x;
+                    n1 = *ptr++;
+                    n2 = n1 & 0xF;
+                    n1 = n1 >> 4;
+                }
+                else
+                {
+                    scale_n--;
+                }
 
                 if (n1)
                 {
@@ -216,7 +234,7 @@ void DrawPrim(PRIM *p)
     uint32 flags = p->flags;
     sint32 ix, iy;
 
-    sint32 w, h, rot;
+    sint32 w, h, cw, ch, rot;
     sint32 code;
     sint32 count;
     uint32 color;
@@ -228,8 +246,11 @@ void DrawPrim(PRIM *p)
 
     w = ((uint16*)src)[0];
     h = ((uint16*)src)[1];
+    cw = (w >> 10) & 0x0F;
+    ch = (h >> 10) & 0x0F;
     rot = h >> 14;
-    h &= 0x3FFF;
+    w &= 0x3FF;
+    h &= 0x3FF;
     src += 4;
 
     if (w <= 0 || w > 512 || h <= 0 || h > 512)

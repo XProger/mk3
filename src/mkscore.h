@@ -17,57 +17,64 @@
  * 	DEFINITIONS
  */
 
-#define P1_NAME_TXT_X	110
-#define P1_NAME_TXT_Y	26
-#define P2_NAME_TXT_X	176
-#define P2_NAME_TXT_Y	26
+#define POWERBAR_WIDTH_MIN  2
+#define POWERBAR_HEIGHT     7       // ysize of powerbar
 
-#define POWERBAR_Y_SIZE		0x0007				// ysize of powerbar
-#define POWERBAR_X_SIZE_MIN	0x0002				// min xside for powerbar display
+#define FULL_TURBO      0x30    // turbo max bar
+#define TURBOBAR_WIDTH  40
+#define TURBOBAR_HEIGHT	3
+#define BACKBAR_WIDTH	140
 
-#define FULL_TURBO 0x30							// turbo max bar
-#define TURBOBAR_WIDTH	SCX(FULL_TURBO)
+#define BACKBAR_Y       32
+#define P1_BACKBAR_X    11
+#define P2_BACKBAR_X    (SCRRGT-BACKBAR_WIDTH-P1_BACKBAR_X)
 
-#define BACKBAR_WIDTH	SCX(168)
+#define P1_TURBO_Y      (BACKBAR_Y + POWERBAR_HEIGHT + 1)
+#define P2_TURBO_Y      P1_TURBO_Y
 
-#define BACKBAR_Y		(18+SCY(0x19))
-#define P1_BACKBAR_X	(SCX(0x14))
-#define P2_BACKBAR_X	(SCRRGT-BACKBAR_WIDTH-P1_BACKBAR_X)
+#define P1_TURBO_X      P1_BACKBAR_X
+#define P2_TURBO_X      (P2_BACKBAR_X + (BACKBAR_WIDTH - TURBOBAR_WIDTH))
 
-#define P1_TURBO_Y		(18+SCY(0x23))
-#define P2_TURBO_Y		P1_TURBO_Y
+#define PUSH_START_WIDTH    74
 
-#define P1_TURBO_X		(P1_BACKBAR_X)
-#define P2_TURBO_X		(SCRRGT-TURBOBAR_WIDTH-P1_TURBO_X)
+#define WINS_WIDTH      35
+#define WINS_HEIGHT     11
 
-#define P1_MSG_Y		(18+SCY(0x000a))
-#define P1_MSG_X		SCX(0x0015)
+#define P1_MSG_Y        (BACKBAR_Y - WINS_HEIGHT - 1)
+#define P1_MSG_X        P1_BACKBAR_X
 
-#define P2_MSG_Y		(18+SCY(0x000a))
-#define P2_MSG_X		SCX(0x0164)
+#define P2_MSG_Y        P1_MSG_Y
+#define P2_MSG_X        (P2_BACKBAR_X + BACKBAR_WIDTH)
 
-#define P1_SIC_Y		(18+SCY(0x000a))						// p1 "START/INSERT COIN"
-#define P1_SIC_X		SCX(0x0014)
+#define P1_SIC_Y        P1_MSG_Y    // p1 "START/INSERT COIN"
+#define P1_SIC_X        P2_MSG_X
 
-#define P2_SIC_Y		(18+SCY(0x000a))						// p2 "START/INSERT COIN"
-#define P2_SIC_X		SCX(0x011d)
+#define P2_SIC_Y        P2_MSG_Y    // p2 "START/INSERT COIN"
+#define P2_SIC_X        (P2_BACKBAR_X + BACKBAR_WIDTH - PUSH_START_WIDTH)
 
-#define P1_K1_X			SCX(0x0018)
-#define P1_K2_X			SCX(0x0026)+4
-#define P2_K1_X			SCX(0x016b)
-#define P2_K2_X			SCX(0x015d)-4
+#define P1_K1_X         (P1_BACKBAR_X + 2)
+#define P1_K2_X         (P1_K1_X + 15)
+#define P2_K1_X         (P2_BACKBAR_X + BACKBAR_WIDTH - 15)
+#define P2_K2_X         (P2_K1_X - 15)
 
-#define P_KNOTCH_Y		(18+SCY(0x002a))
+#define P_KNOTCH_Y      (BACKBAR_Y + 15)
 
-#define CLOCK_TENS_Y	(18+SCY(0x0007))						// tens digit pos
-#define CLOCK_TENS_X	SCX(0x00bb)
+#define CLOCK_TENS_Y    17                  // tens digit pos
+#define CLOCK_TENS_X    (SCRRGT/2 - 9)
 
-#define CLOCK_ONES_Y	(18+SCY(0x0007))						// ones digit pos
-#define CLOCK_ONES_X	SCX(0x00c8)
+#define CLOCK_ONES_Y    17                  // ones digit pos
+#define CLOCK_ONES_X    (SCRRGT/2 + 2)
 
 #define DIGIT_SIZE 10
+#define SCORE_NUMS_HEIGHT   11
+#define SCORE_NUMS_WIDTH    9   // max width (0 digit)
+#define CLOCK_NUMS_HEIGHT   14
+#define CLOCK_NUMS_WIDTH    9   // max width (0 digit)
 
-#define TURBOBAR_Y_SIZE	3
+#define DANGER_WIDTH    43
+#define DANGER_Y        (BACKBAR_Y + 10)
+#define P1_DANGER_X     (P1_BACKBAR_X + BACKBAR_WIDTH - DANGER_WIDTH)
+#define P2_DANGER_X     P2_BACKBAR_X
 
 /* score ram entries */
 #define p1_knotch1	(score_ram+0)
@@ -178,17 +185,9 @@ void uwc_stuff(uint16,CPENTRY *,uint16,uint16);
 void update_clock_digit(CPENTRY *,uint16,uint16,uint16);
 void update_knotches(void);
 void update_pmsg(void);
-uint16 start_or_insertcoin(void);
 void qwerty(void);
 void update_control_panel(void);
-void position_p2_bar(void);
 void refresh_score(void);
-void load_control_page(void);
-void load_p1_name(void);
-void load_p2_name(void);
-
-/* score texture (mkcontro.s) */
-extern void *cptpage_TXT[];
 
 /*
  *	MACROS
@@ -198,7 +197,7 @@ extern void *cptpage_TXT[];
 		((_p)->x0=(_x)),((_p)->y0=(_y)),((_p)->cpentry=(_i)),((_p)->disp_flag=(_df))
 
 /* get_safe_powerbar, keep bar at min size */
-#define get_safe_powerbar(_pb) (((*(_pb))>POWERBAR_X_SIZE_MIN) ? (*(_pb)):POWERBAR_X_SIZE_MIN)
+#define get_safe_powerbar(_pb) (((*(_pb))>POWERBAR_WIDTH_MIN) ? (*(_pb)):POWERBAR_WIDTH_MIN)
 
 /* update ones digit */
 #define update_clock_ones(_sr,_d) update_clock_digit((_sr),CLOCK_ONES_X,CLOCK_ONES_Y,(_d))

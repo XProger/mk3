@@ -609,8 +609,8 @@ void shao_kahn_death_fx(void)
 	stop_me(p1_obj);
 	stop_me(p2_obj);
 
-	swpal(bpal_black_P,p1_obj);				// both players --> black
-	swpal(bpal_black_P,p2_obj);
+    p1_obj->opal = pal_bpal_black;      // both players --> black
+    p2_obj->opal = pal_bpal_black;
 
 	stop_scrolling();
 	ta1=(ADDRESS)baklst1;
@@ -634,8 +634,8 @@ void shao_kahn_death_fx(void)
 	do
 	{
 		tsound(0x7f);
-		kahn_flash(0,bpal_white_P);
-		kahn_flash(0xffff,bpal_black_P);
+		kahn_flash(0, pal_bpal_white);
+		kahn_flash(0xffff, pal_bpal_black);
 	}
 	while(--current_proc->a10>0);
 
@@ -928,8 +928,8 @@ void sk_die_setup(void)
 void kahn_flash(uint16 pa0,void *pa1)
 {
 	irqskye=pa0;
-	swpal(pa1,p1_obj);
-	swpal(pa1,p2_obj);
+    p1_obj->opal = (uint16*)pa1;
+    p2_obj->opal = (uint16*)pa1;
 	process_sleep(4);
 	return;
 }

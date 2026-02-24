@@ -706,7 +706,7 @@ void tdrip2(void)
 	insert_object(current_proc->pa8,&objlst);
 
 	current_proc->a0=(current_proc->pdata.p_store6>>16) & 0xffff;
-	current_proc->pa9=GET_ITEM(drip_ani_table, drip_ani_table, current_proc->pdata.p_store6 & 0xffff);
+	current_proc->pa9=(ADDRESS*)ABS_ADDR((sint32*)&drip_ani_table + (current_proc->pdata.p_store6 & 0xffff));
 	current_proc->a10=SCY(0x4000);
 	drip_fall_2();
 }
@@ -783,16 +783,10 @@ void gbld3(void *pa5)
 
 	ta3=current_proc->pa8;				// save player object we are following
 
-	gso_dmawnz(obj,(ADDRESS)pa5,&blood_anims,0);
-	alloc_cache(pa5,&blood_anims,obj);
+	gso_dmawnz(obj,(ADDRESS)pa5,NULL,0);
+	alloc_cache(pa5,NULL,obj);
 
-    if (ta3->ochar <= FT_SK)
-        current_proc->a0 = (ADDRESS)GET_ITEM(ochar_blood_palettes, ochar_blood_palettes, ta3->ochar);
-    else
-        current_proc->a0 = BLOOD_P;
-
-    if (current_proc->a0 != BLOOD_P)
-        swpal((void*)current_proc->a0, obj);    // not normal blood switch
+    obj->opal = (uint16*)ABS_ADDR((sint32*)&ochar_blood_pals + ta3->ochar);
 
 	/* gbld5 */
 	obj->ozval=FRONT_Z+1;

@@ -1,69 +1,23 @@
-	PUBLIC _combo_heap ; TODO hide
-_combo_heap:
+    PUBLIC TOASTY
+TOASTY:
+    SD img_toasty - $
+    SW 78, 70, 0, 0
+    SD pal_toasty - $
 
-    PUBLIC _DANGER
-_DANGER:
-	SD _DANGER_TPG - $
-	SW 43,9,0,0
-	SD pal_white - $
-_DANGER_TPG:
-	SW 0,139,41,0
+    PUBLIC DANGER
+DANGER:
+    SD img_bar_combo - $
+    SW 43, 9, 65 + 27, 0
+    SD pal_white - $
 
-    PUBLIC _TOASTY
-_TOASTY:
-	SD _TOASTY_TPG - $
-	SW 78,70,0,0
-	SD _LOADING_P - $
-_TOASTY_TPG:
-	SW 0,0,170,0
+    PUBLIC DAMAGE
+DAMAGE:
+    SD img_bar_combo - $
+    SW 65, 9, 0, 0
+    SD pal_white - $
 
-    PUBLIC _damage_s
-_damage_s:
-	SD _damage_s_TPG - $
-	SW 65,10,0,0
-	SD pal_white - $
-_damage_s_TPG:
-	SW 0,0,0,0
-
-    PUBLIC _hit_s
-_hit_s:
-	SD _hit_s_TPG - $
-	SW 26,10,0,0
-	SD pal_white - $
-_hit_s_TPG:
-	SW 0,65,0,0
-
- 	PUBLIC _name_anim_imgs
-_name_anim_imgs:
-	SD N_KANO_IMG - $
-	SD N_SONYA_IMG - $
-	SD N_JAX_IMG - $
-	SD N_NIGHTWOLF_IMG - $
-	SD N_SUBZERO_IMG - $
-	SD N_STRYKER_IMG - $
-	SD N_SINDEL_IMG - $
-	SD N_SEKTOR_IMG - $
-	SD N_CYRAX_IMG - $
-	SD N_KUNGLAO_IMG - $
-	SD N_KABAL_IMG - $
-	SD N_SHEEVA_IMG - $
-	SD N_SHANGTSUNG_IMG - $
-	SD N_LIUKANG_IMG - $
-	SD N_SMOKE_IMG - $
-	SD N_MOTARO_IMG - $
-	SD N_SHAOKAHN_IMG - $
-	SD N_NOOBSAIBOT_IMG - $
-
-; TODO remove
-	PUBLIC _combo_perm_list
-_combo_perm_list:
-	SD _damage_s - $
-	SD _hit_s - $
-	SD _DANGER - $
-	SD 0
-
-; TODO remove
-	PUBLIC _misc_perm_list
-_misc_perm_list:
-	SD _TOASTY - _misc_perm_list
-	SD 0
+    PUBLIC HITS
+HITS:
+    SD img_bar_combo - $
+    SW 27, 9, 65, 0
+    SD pal_white - $

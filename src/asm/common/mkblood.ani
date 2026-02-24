@@ -1,351 +1,270 @@
-    PUBLIC _blood_anims
-_blood_anims:
-    PUBLIC _a_face_blood
-_a_face_blood:
-    SD SPLAT1 - _blood_anims
-    SD SPLAT2 - _blood_anims
-    SD SPLAT3 - _blood_anims
-    SD SPLAT4 - _blood_anims
-    SD SPLAT5 - _blood_anims
-    SD SPLAT6 - _blood_anims
-    SD SPLAT7 - _blood_anims
+    PUBLIC a_face_blood
+a_face_blood:
+    SD SPLAT1 - $
+    SD SPLAT2 - $
+    SD SPLAT3 - $
+    SD SPLAT4 - $
+    SD SPLAT5 - $
+    SD SPLAT6 - $
+    SD SPLAT7 - $
     SD 0
 
-    PUBLIC _a_decap_spray
-_a_decap_spray:
-    SD SPRAY1 - _blood_anims
-    SD SPRAY2 - _blood_anims
-    SD SPRAY3 - _blood_anims
-    SD SPRAY4 - _blood_anims
-    SD SPRAY5 - _blood_anims
-    SD SPRAY6 - _blood_anims
-;   SW SPRAY7 - _blood_anims
-    SD SPRAY8 - _blood_anims
-    SD SPRAY9 - _blood_anims
-    SD SPRAY10 - _blood_anims
-    SD SPRAY11 - _blood_anims
-    SD SPRAY12 - _blood_anims
-    SD SPRAY13 - _blood_anims
+    PUBLIC a_decap_spray
+a_decap_spray:
+    SD SPRAY1 - $
+    SD SPRAY2 - $
+    SD SPRAY3 - $
+    SD SPRAY4 - $
+    SD SPRAY5 - $
+    SD SPRAY6 - $
+;   SW SPRAY7 - $
+    SD SPRAY8 - $
+    SD SPRAY9 - $
+    SD SPRAY10 - $
+    SD SPRAY11 - $
+    SD SPRAY12 - $
+    SD SPRAY13 - $
     SD 0
 
-    PUBLIC _a_skinny_blood
-_a_skinny_blood:
-    SD SMDRIP1 - _blood_anims
-    SD SMDRIP2 - _blood_anims
-    SD SMDRIP3 - _blood_anims
+    PUBLIC a_skinny_blood
+a_skinny_blood:
+    SD SMDRIP1 - $
+    SD SMDRIP2 - $
+    SD SMDRIP3 - $
     SD 0
-    SD SMDRIP4 - _blood_anims
-    SD SMDRIP5 - _blood_anims
-    SD SMDRIP6 - _blood_anims
-    SD SMDRIP7 - _blood_anims
+    SD SMDRIP4 - $
+    SD SMDRIP5 - $
+    SD SMDRIP6 - $
+    SD SMDRIP7 - $
     SD 0
-    SD SMDRIP8 - _blood_anims
-    SD SMDRIP9 - _blood_anims
-    SD 0
-
-    PUBLIC _a_bigger
-_a_bigger:
-    SD BIGGERBLUD1 - _blood_anims
-    SD BIGGERBLUD1 - _blood_anims
-    SD BIGGERBLUD2 - _blood_anims
-    SD BIGGERBLUD2 - _blood_anims
-    SD BIGGERBLUD3 - _blood_anims
-    SD BIGGERBLUD4 - _blood_anims
-    SD BIGGERBLUD5 - _blood_anims
-    SD BIGGERBLUD6 - _blood_anims
+    SD SMDRIP8 - $
+    SD SMDRIP9 - $
     SD 0
 
-    PUBLIC _a_drip
-_a_drip:
-    SD DRIP1 - _blood_anims
-    SD DRIP2 - _blood_anims
-    SD DRIP3 - _blood_anims
-    SD DRIP4 - _blood_anims
+    PUBLIC a_bigger
+a_bigger:
+    SD BIGGERBLUD1 - $
+    SD BIGGERBLUD1 - $
+    SD BIGGERBLUD2 - $
+    SD BIGGERBLUD2 - $
+    SD BIGGERBLUD3 - $
+    SD BIGGERBLUD4 - $
+    SD BIGGERBLUD5 - $
+    SD BIGGERBLUD6 - $
     SD 0
 
-    PUBLIC _a_drip_splat
-_a_drip_splat:
-    SD DRIP5 - _blood_anims
-    SD DRIP6 - _blood_anims
-    SD DRIP7 - _blood_anims
+    PUBLIC a_drip
+a_drip:
+    SD DRIP1 - $
+    SD DRIP2 - $
+    SD DRIP3 - $
+    SD DRIP4 - $
+    SD 0
+; a_drip_splat
+    SD DRIP5 - $
+    SD DRIP6 - $
+    SD DRIP7 - $
     SD 0
 
-_a_rotate_12:
-    SD bludglob1 - _blood_anims
-    SD bludglob2 - _blood_anims
-    SD bludglob3 - _blood_anims
-_a_rotate_standard:
-    SD bludglob4 - _blood_anims
-    SD bludglob5 - _blood_anims
-_a_rotate_9:
-    SD bludglob6 - _blood_anims
-    SD bludglob7 - _blood_anims
-    SD bludglob8 - _blood_anims
-_a_rotate_7:
-    SD bludglob9 - _blood_anims
-    SD bludglob10 - _blood_anims
-    SD bludglob11 - _blood_anims
-    SD bludglob12 - _blood_anims
+a_rotate_12:
+    SD bludglob1 - $
+    SD bludglob2 - $
+    SD bludglob3 - $
+a_rotate_standard:
+    SD bludglob4 - $
+    SD bludglob5 - $
+a_rotate_9:
+    SD bludglob6 - $
+    SD bludglob7 - $
+    SD bludglob8 - $
+a_rotate_7:
+    SD bludglob9 - $
+    SD bludglob10 - $
+    SD bludglob11 - $
+    SD bludglob12 - $
     SD 0
 
-	PUBLIC _drip_ani_table
-_drip_ani_table:
-	SD _a_rotate_12 - _drip_ani_table
-	SD _a_rotate_standard - _drip_ani_table
-	SD _a_rotate_9 - _drip_ani_table
-	SD _a_rotate_7 - _drip_ani_table
+    PUBLIC drip_ani_table
+drip_ani_table:
+    SD a_rotate_12 - $
+    SD a_rotate_standard - $
+    SD a_rotate_9 - $
+    SD a_rotate_7 - $
 
 SPLAT1:
-    SD SPLAT1_IMG - _blood_anims
+    SD img_splat1 - $
     SW 7, 9, 0, 6
 SPLAT2:
-    SD SPLAT2_IMG - _blood_anims
+    SD img_splat2 - $
     SW 15, 15, 0, 13
 SPLAT3:
-    SD SPLAT3_IMG - _blood_anims
+    SD img_splat3 - $
     SW 25, 27, 1, 20
 SPLAT4:
-    SD SPLAT4_IMG - _blood_anims
-    SW 26, 39,  - 3, 29
+    SD img_splat4 - $
+    SW 26, 39,  -3, 29
 SPLAT5:
-    SD SPLAT5_IMG - _blood_anims
-    SW 37, 45,  - 1, 36
+    SD img_splat5 - $
+    SW 37, 45,  -1, 36
 SPLAT6:
-    SD SPLAT6_IMG - _blood_anims
-    SW 39, 51,  - 5, 37
+    SD img_splat6 - $
+    SW 39, 51,  -5, 37
 SPLAT7:
-    SD SPLAT7_IMG - _blood_anims
-    SW 29, 43,  - 12, 27
+    SD img_splat7 - $
+    SW 29, 43,  -12, 27
+
 SPRAY1:
-    SD SPRAY1_IMG - _blood_anims
-    SW 9, 10,  - 3, 12
+    SD img_spray1 - $
+    SW 9, 10,  -3, 12
 SPRAY2:
-    SD SPRAY2_IMG - _blood_anims
-    SW 19, 20,  - 4, 23
+    SD img_spray2 - $
+    SW 19, 20,  -4, 23
 SPRAY3:
-    SD SPRAY3_IMG - _blood_anims
-    SW 25, 27,  - 4, 30
+    SD img_spray3 - $
+    SW 25, 27,  -4, 30
 SPRAY4:
-    SD SPRAY4_IMG - _blood_anims
-    SW 38, 40,  - 4, 42
+    SD img_spray4 - $
+    SW 38, 40,  -4, 42
 SPRAY5:
-    SD SPRAY5_IMG - _blood_anims
-    SW 52, 57,  - 4, 54
+    SD img_spray5 - $
+    SW 52, 57,  -4, 54
 SPRAY6:
-    SD SPRAY6_IMG - _blood_anims
-    SW 63, 70,  - 4, 60
+    SD img_spray6 - $
+    SW 63, 70,  -4, 60
 ;SPRAY7
-;   SW SPRAY7_IMG - _blood_anims
-;   DH 78, 85,  - 4, 63
+;   SW img_spray7 - $
+;   DH 78, 85,  -4, 63
 SPRAY8:
-    SD SPRAY8_IMG - _blood_anims
-    SW 90, 89,  - 5, 60
+    SD img_spray8 - $
+    SW 90, 89,  -5, 60
 SPRAY9:
-    SD SPRAY9_IMG - _blood_anims
-    SW 66, 64,  - 6, 57
+    SD img_spray9 - $
+    SW 66, 64,  -6, 57
 SPRAY10:
-    SD SPRAY10_IMG - _blood_anims
-    SW 76, 54,  - 9, 52
+    SD img_spray10 - $
+    SW 76, 54,  -9, 52
 SPRAY11:
-    SD SPRAY11_IMG - _blood_anims
-    SW 70, 51,  - 9, 44
+    SD img_spray11 - $
+    SW 70, 51,  -9, 44
 SPRAY12:
-    SD SPRAY12_IMG - _blood_anims
-    SW 54, 47,  - 17, 37
+    SD img_spray12 - $
+    SW 54, 47,  -17, 37
 SPRAY13:
-    SD SPRAY13_IMG - _blood_anims
-    SW 52, 38,  - 23, 27
+    SD img_spray13 - $
+    SW 52, 38,  -23, 27
+
 BIGGERBLUD1:
-    SD BIGGERBLUD1_IMG - _blood_anims
-    SW 21, 12, 11,  - 20
+    SD img_biggerblud1 - $
+    SW 21, 12, 11,  -20
 BIGGERBLUD2:
-    SD BIGGERBLUD2_IMG - _blood_anims
-    SW 22, 20, 18,  - 17
+    SD img_biggerblud2 - $
+    SW 22, 20, 18,  -17
 BIGGERBLUD3:
-    SD BIGGERBLUD3_IMG - _blood_anims
-    SW 16, 24, 22,  - 14
+    SD img_biggerblud3 - $
+    SW 16, 24, 22,  -14
 BIGGERBLUD4:
-    SD BIGGERBLUD4_IMG - _blood_anims
-    SW 20, 27, 30,  - 12
+    SD img_biggerblud4 - $
+    SW 20, 27, 30,  -12
 BIGGERBLUD5:
-    SD BIGGERBLUD5_IMG - _blood_anims
-    SW 18, 25, 36,  - 13
+    SD img_biggerblud5 - $
+    SW 18, 25, 36,  -13
 BIGGERBLUD6:
-    SD BIGGERBLUD6_IMG - _blood_anims
-    SW 18, 22, 42,  - 14
+    SD img_biggerblud6 - $
+    SW 18, 22, 42,  -14
+
 DRIP1:
-    SD DRIP1_IMG - _blood_anims
+    SD img_drip1 - $
     SW 18, 12, 0, 11
 DRIP2:
-    SD DRIP2_IMG - _blood_anims
+    SD img_drip2 - $
     SW 11, 17, 0, 17
 DRIP3:
-    SD DRIP3_IMG - _blood_anims
+    SD img_drip3 - $
     SW 8, 20, 2, 20
 DRIP4:
-    SD DRIP4_IMG - _blood_anims
+    SD img_drip4 - $
     SW 6, 23, 2, 22
 DRIP5:
-    SD DRIP5_IMG - _blood_anims
+    SD img_drip5 - $
     SW 18, 11, 8, 9
 DRIP6:
-    SD DRIP6_IMG - _blood_anims
+    SD img_drip6 - $
     SW 24, 11, 12, 8
 DRIP7:
-    SD DRIP7_IMG - _blood_anims
+    SD img_drip7 - $
     SW 28, 9, 14, 5
-_STAB1:
-    SD STAB1_IMG - _blood_anims
+
+    PUBLIC STAB1
+STAB1:
+    SD img_stab1 - $
     SW 6, 9, 0, 5
-    SD _BLOOD_P - _blood_anims
-_BIGBLD1:
-    SD BIGBLD1_IMG - _blood_anims
-    SW 14, 9, 5,  - 22
-    SD _BLOOD_P - _blood_anims
-	
-	PUBLIC _blood_list
-_blood_list:
-	SD _STAB1 - _blood_list
-	SD _BIGBLD1 - _blood_list
-	
+
+    PUBLIC BIGBLD1
+BIGBLD1:
+    SD img_bigbld1 - $
+    SW 14, 9, 5, -22
+
 bludglob1:
-    SD bludglob1_IMG - _blood_anims
+    SD img_bludglob1 - $
     SW 6, 18, 0, 0
 bludglob2:
-    SD bludglob2_IMG - _blood_anims
+    SD img_bludglob2 - $
     SW 7, 20, 0, 0
 bludglob3:
-    SD bludglob3_IMG - _blood_anims
+    SD img_bludglob3 - $
     SW 10, 17, 0, 0
 bludglob4:
-    SD bludglob4_IMG - _blood_anims
+    SD img_bludglob4 - $
     SW 14, 16, 0, 0
 bludglob5:
-    SD bludglob5_IMG - _blood_anims
+    SD img_bludglob5 - $
     SW 19, 12, 0, 0
 bludglob6:
-    SD bludglob6_IMG - _blood_anims
+    SD img_bludglob6 - $
     SW 21, 7, 0, 0
 bludglob7:
-    SD bludglob7_IMG - _blood_anims
+    SD img_bludglob7 - $
     SW 21, 9, 0, 3
 bludglob8:
-    SD bludglob8_IMG - _blood_anims
+    SD img_bludglob8 - $
     SW 19, 12, 0, 6
 bludglob9:
-    SD bludglob9_IMG - _blood_anims
+    SD img_bludglob9 - $
     SW 15, 15, 0, 9
 bludglob10:
-    SD bludglob10_IMG - _blood_anims
+    SD img_bludglob10 - $
     SW 11, 17, 0, 10
 bludglob11:
-    SD bludglob11_IMG - _blood_anims
+    SD img_bludglob11 - $
     SW 8, 20, 0, 14
 bludglob12:
-    SD bludglob12_IMG - _blood_anims
+    SD img_bludglob12 - $
     SW 6, 23, 0, 15
+
 SMDRIP1:
-    SD SMDRIP1_IMG - _blood_anims
+    SD img_smdrip1 - $
     SW 2, 5, 0, 0
-    SD _SMDRIP_P - _blood_anims
 SMDRIP2:
-    SD SMDRIP2_IMG - _blood_anims
+    SD img_smdrip2 - $
     SW 2, 9, 0, 0
-    SD _SMDRIP_P - _blood_anims
 SMDRIP3:
-    SD SMDRIP3_IMG - _blood_anims
+    SD img_smdrip3 - $
     SW 2, 13, 0, 0
-    SD _SMDRIP_P - _blood_anims
 SMDRIP4:
-    SD SMDRIP4_IMG - _blood_anims
+    SD img_smdrip3 - $
     SW 2, 13, 0, 0
-    SD _SMDRIP_P - _blood_anims
 SMDRIP5:
-    SD SMDRIP5_IMG - _blood_anims
+    SD img_smdrip3 - $
     SW 2, 13, 0, 0
-    SD _SMDRIP_P - _blood_anims
 SMDRIP6:
-    SD SMDRIP6_IMG - _blood_anims
+    SD img_smdrip3 - $
     SW 2, 13, 0, 0
-    SD _SMDRIP_P - _blood_anims
 SMDRIP7:
-    SD SMDRIP7_IMG - _blood_anims
+    SD img_smdrip3 - $
     SW 2, 13, 0, 0
-    SD _SMDRIP_P - _blood_anims
 SMDRIP8:
-    SD SMDRIP8_IMG - _blood_anims
-    SW 7, 10, 3,  - 3
-    SD _SMDRIP_P - _blood_anims
+    SD img_smdrip8 - $
+    SW 7, 10, 3, -3
 SMDRIP9:
-    SD SMDRIP9_IMG - _blood_anims
-    SW 14, 4, 6,  - 9
-    SD _SMDRIP_P - _blood_anims
-
-    PUBLIC _ochar_blood_palettes
-_ochar_blood_palettes:
-	SD _BLOOD_P     - _ochar_blood_palettes
-	SD _BLOOD_P     - _ochar_blood_palettes
-	SD _BLOOD_P     - _ochar_blood_palettes
-	SD _BLOOD_P     - _ochar_blood_palettes
-	SD _BLOOD_P     - _ochar_blood_palettes
-	SD _BLOOD_P     - _ochar_blood_palettes
-	SD _BLOOD_P     - _ochar_blood_palettes
-	SD _OIL_P       - _ochar_blood_palettes
-	SD _OIL_P       - _ochar_blood_palettes
-	SD _BLOOD_P     - _ochar_blood_palettes
-	SD _BLOOD_P     - _ochar_blood_palettes
-	SD _SHEEBL_P    - _ochar_blood_palettes
-	SD _BLOOD_P     - _ochar_blood_palettes
-	SD _BLOOD_P     - _ochar_blood_palettes
-	SD _OIL_P       - _ochar_blood_palettes
-	SD _SHEEBL_P    - _ochar_blood_palettes
-	SD _BLOOD_P     - _ochar_blood_palettes
-	SD _BLOOD_P     - _ochar_blood_palettes
-	SD _BLOOD_P     - _ochar_blood_palettes
-	SD _BLOOD_P     - _ochar_blood_palettes
-
-    PUBLIC _ochar_bloodxpd_palettes
-_ochar_bloodxpd_palettes:
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-    SD _RBLDXPD_P   - _ochar_bloodxpd_palettes
-    SD _RBLDXPD_P   - _ochar_bloodxpd_palettes
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-    SD _SBLDXPD_P   - _ochar_bloodxpd_palettes
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-    SD _RBLDXPD_P   - _ochar_bloodxpd_palettes
-    SD _SBLDXPD_P   - _ochar_bloodxpd_palettes
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-    SD _BLDXPD_P    - _ochar_bloodxpd_palettes
-
-    PUBLIC _ochar_blooddrip_palettes
-_ochar_blooddrip_palettes:
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
-    SD _ROBOSMDRIP6_PAL - _ochar_blooddrip_palettes
-    SD _ROBOSMDRIP6_PAL - _ochar_blooddrip_palettes
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
-    SD _SHEDRIP6_PAL    - _ochar_blooddrip_palettes
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
-    SD _ROBOSMDRIP6_PAL - _ochar_blooddrip_palettes
-    SD _SHEDRIP6_PAL    - _ochar_blooddrip_palettes
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
-    SD _SMDRIP_P        - _ochar_blooddrip_palettes
+    SD img_smdrip9 - $
+    SW 14, 4, 6, -9

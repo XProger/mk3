@@ -664,11 +664,9 @@ __EXTERN__ uint16 f_block;				/* flag: set if strike check detects a block */
 
 __EXTERN__ uint16 p1_bar_view;			/* bar size viewable */
 __EXTERN__ uint16 p2_bar_view;			/* bar size viewable */
-__EXTERN__ uint16 p2_bar_xpos;			/* right justify pos for bars */
 
 __EXTERN__ uint16 p1_turbo_view;			/* turbo size viewable */
 __EXTERN__ uint16 p2_turbo_view;			/* turbo size viewable */
-__EXTERN__ uint16 p2_turbo_xpos;			/* right justify pos for turbos */
 
 __EXTERN__ sint16 clk_tens;				/* clock tens digit */
 __EXTERN__ sint16 clk_ones;				/* clock ones digit */

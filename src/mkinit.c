@@ -236,8 +236,6 @@ void mkinit(void)
 		update_bar(&p2_bar,&p2_bar_view);				/* update player 2 strength bar */
 		raise_turbo_bar(&p2_turbo,&p2_turbo_view,&p2_dont_raise);
 
-		position_p2_bar();
-
 		/* joystick switch process */
 		current_proc=(PROCESS *)&active_head;
 
