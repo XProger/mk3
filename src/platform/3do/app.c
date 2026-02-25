@@ -398,13 +398,16 @@ void DrawGlyph(PRIM *p)
 void DrawPrim(PRIM *p)
 {
     Sprite *sprite;
-    uint32 w, h, cw, ch, pre0, rot;
+    uint32 w, h, cw, ch, pre0, rot, sx, sy, skew;
     uint32 flags;
     uint8 *src = p->image;
     uint16 *plut = p->clut;
 
     if (!src)
         return;
+
+    sx = p->sx;
+    sy = p->sy;
 
     w = ((uint16*)src)[0];
     h = ((uint16*)src)[1];
@@ -415,6 +418,16 @@ void DrawPrim(PRIM *p)
     h &= 0x3FF;
     pre0 = ((h - PRE0_VCNT_PREFETCH) << PRE0_VCNT_SHIFT) | PRE0_BPP_8;
     src += 4;
+
+    if (p->flags & PRIM_FLAG_FLOOR)
+    {
+        skew = sx;
+        sx = sy;
+    }
+    else
+    {
+        skew = 0;
+    }
 
     cw = ch = 0; // TODO
 
@@ -448,17 +461,17 @@ void DrawPrim(PRIM *p)
     sprite->ccb_SourcePtr = src;
     sprite->ccb_NextPtr = sprite + 1;
 
-    if (p->sx != 0x100 || p->sy != 0x100)
+    if (sx != 0x100 || sy != 0x100)
     {
         if (rot & 1)
         {
-            w = w * p->sy >> 8;
-            h = h * p->sx >> 8;
+            w = w * sy >> 8;
+            h = h * sx >> 8;
         }
         else
         {
-            w = w * p->sx >> 8;
-            h = h * p->sy >> 8;
+            w = w * sx >> 8;
+            h = h * sy >> 8;
         }
     }
 
@@ -469,7 +482,7 @@ void DrawPrim(PRIM *p)
             sprite->ccb_YPos = p->y << 16;
             sprite->ccb_HDX = 1 << 20;
             sprite->ccb_HDY = 0;
-            sprite->ccb_VDX = 0;
+            sprite->ccb_VDX = skew; // << 16 already
             sprite->ccb_VDY = 1 << 16;
             break;
         case 1:
@@ -500,10 +513,10 @@ void DrawPrim(PRIM *p)
 
     if (rot & 1)
     {
-        if (p->sx != 0x100 || p->sy != 0x100)
+        if (sx != 0x100 || sy != 0x100)
         {
-            sprite->ccb_HDY = (sprite->ccb_HDY >> 8) * p->sy;
-            sprite->ccb_VDX = (sprite->ccb_VDX >> 8) * p->sx;
+            sprite->ccb_HDY = (sprite->ccb_HDY >> 8) * sy;
+            sprite->ccb_VDX = (sprite->ccb_VDX >> 8) * sx;
         }
 
         if (p->flags & PRIM_FLAG_FLIPH)
@@ -525,10 +538,10 @@ void DrawPrim(PRIM *p)
     }
     else
     {
-        if (p->sx != 0x100 || p->sy != 0x100)
+        if (sx != 0x100 || sy != 0x100)
         {
-            sprite->ccb_HDX = (sprite->ccb_HDX >> 8) * p->sx;
-            sprite->ccb_VDY = (sprite->ccb_VDY >> 8) * p->sy;
+            sprite->ccb_HDX = (sprite->ccb_HDX >> 8) * sx;
+            sprite->ccb_VDY = (sprite->ccb_VDY >> 8) * sy;
         }
 
         if (p->flags & PRIM_FLAG_FLIPH)

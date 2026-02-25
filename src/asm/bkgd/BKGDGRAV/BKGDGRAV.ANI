@@ -1,24 +1,21 @@
     ALIGN 4
-    PUBLIC _grave_anims
-_grave_anims:
-
-    PUBLIC _a_moon
-_a_moon:
-    SD _MOONA28 - $
-    SD _MOONA2  - $
-    SD _MOONA4  - $
-    SD _MOONA6  - $
-    SD _MOONA8  - $
-    SD _MOONA10 - $
-    SD _MOONA12 - $
-    SD _MOONA14 - $
-    SD _MOONA16 - $
-    SD _MOONA18 - $
-    SD _MOONA20 - $
-    SD _MOONA22 - $
-    SD _MOONA24 - $
-    SD _MOONA26 - $
-    SD _MOONA28 - $
+    PUBLIC a_moon
+a_moon:
+    SD MOONA28 - $
+    SD MOONA2  - $
+    SD MOONA4  - $
+    SD MOONA6  - $
+    SD MOONA8  - $
+    SD MOONA10 - $
+    SD MOONA12 - $
+    SD MOONA14 - $
+    SD MOONA16 - $
+    SD MOONA18 - $
+    SD MOONA20 - $
+    SD MOONA22 - $
+    SD MOONA24 - $
+    SD MOONA26 - $
+    SD MOONA28 - $
     SD 0
 
 _VOGEL:
@@ -70,47 +67,48 @@ _ABBOT:
     SW 34, 43, 0, 0
     SD pal_tomb - $
 
-_MOONA2:
+MOONA2:
     SD img_moon2 - $
     SW 75, 65,  - 13, 0
     SD pal_moon - $
-_MOONA4:
+MOONA4:
     SD img_moon4 - $
     SW 76, 65,  - 12, 0
-_MOONA6:
+MOONA6:
     SD img_moon6 - $
     SW 74, 65,  - 13, 0
-_MOONA8:
+MOONA8:
     SD img_moon8 - $
     SW 89, 65, 0, 0
-_MOONA10:
+MOONA10:
     SD img_moon10 - $
     SW 82, 65,  - 6, 0
-_MOONA12:
+MOONA12:
     SD img_moon12 - $
     SW 93, 65, 0, 0
-_MOONA14:
+MOONA14:
     SD img_moon14 - $
     SW 98, 65,  - 6, 0
-_MOONA16:
+MOONA16:
     SD img_moon16 - $
     SW 96, 65,  - 11, 0
-_MOONA18:
+MOONA18:
     SD img_moon18 - $
     SW 89, 65,  - 16, 0
-_MOONA20:
+MOONA20:
     SD img_moon20 - $
     SW 79, 65,  - 16, 0
-_MOONA22:
+MOONA22:
     SD img_moon22 - $
     SW 86, 65,  - 16, 0
-_MOONA24:
+MOONA24:
     SD img_moon24 - $
     SW 83, 65,  - 16, 0
-_MOONA26:
+MOONA26:
     SD img_moon26 - $
     SW 83, 65,  - 16, 0
-_MOONA28:
+    PUBLIC MOONA28
+MOONA28:
     SD img_moon28 - $
     SW 72, 65,  - 16, 0
     SD pal_moon - $

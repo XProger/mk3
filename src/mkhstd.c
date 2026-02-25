@@ -30,6 +30,7 @@
 
 extern HSCORE factory_initials[];
 
+// TODO remove RECT_PSX
 RECT_PSX box;
 
 /******************************************************************************
@@ -142,7 +143,6 @@ void enter_initials(void)
 		p1_wiar=0;
 	else p2_wiar=0;
 
-	noflip=0;
 	clr_scrn();
 	murder_myoinit_score();
 	return;

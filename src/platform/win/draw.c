@@ -232,7 +232,7 @@ void DrawPrim(PRIM *p)
     uint8 *src = p->image;
     uint16 *plut = p->clut;
     uint32 flags = p->flags;
-    sint32 ix, iy;
+    sint32 ix, iy, skew;
 
     sint32 w, h, cw, ch, rot;
     sint32 code;
@@ -253,7 +253,17 @@ void DrawPrim(PRIM *p)
     h &= 0x3FF;
     src += 4;
 
-    if (w <= 0 || w > 512 || h <= 0 || h > 512)
+    if (flags & PRIM_FLAG_FLOOR)
+    {
+        skew = sx;
+        sx = sy;
+    }
+    else
+    {
+        skew = 0;
+    }
+
+    if (w <= 0 || w > 960 || h <= 0 || h > 512)
     {
         printf("bad image\n");
         return;
@@ -283,7 +293,7 @@ void DrawPrim(PRIM *p)
                 while (count--)
                 {
                     GET_PLUT_COLOR(*src, plut, color);
-                    PUT_PIXEL(x, y, ix, iy, w, h, sx, sy, flags, rot, color);
+                    PUT_PIXEL(x, y, ix + (skew * iy >> 16), iy, w, h, sx, sy, flags, rot, color);
                     src++;
                     ix++;
                 }
@@ -299,7 +309,7 @@ void DrawPrim(PRIM *p)
 
                 while (count--)
                 {
-                    PUT_PIXEL(x, y, ix, iy, w, h, sx, sy, flags, rot, color);
+                    PUT_PIXEL(x, y, ix + (skew * iy >> 16), iy, w, h, sx, sy, flags, rot, color);
                     ix++;
                 }
             }

@@ -165,8 +165,8 @@ void insert_object(OBJECT *obj,OBJECT **obj_list)
 void zero_word_init(void)
 {
 
-	f_novel=f_auto_erase=f_shadows=noflip=0;
-	f_skew=skew_y=skew_height=skew_stack=0;
+	f_novel=f_auto_erase=f_shadows=0;
+	f_skew=skew_y=skew_height=0;
 	f_only_t=0;
 
 	return;
@@ -720,140 +720,18 @@ void shadow_code(OBJECT *obj,short sadj)
 	return;
 }
 
-/******************************************************************************
- Function: void floor_code_setup(void)
-
- By: David Schwartz
-
- Date: Dec 1994
-
- Parameters: None
-
- Returns: None
-
- Description:	floor code, this computes the src pt for each scan line and then
-			 	copies the src into a left and right buffer.  There are two buffers
-				because the SONY cannot handle a texture wider then 256.  So I have made
-				two buffers of 160.  These two buffers will get loaded into VRAM and two
-				primes will be added to display the floor.
-******************************************************************************/
 void floor_code_setup(void)
 {
-#if 0 // TODO hw floor skew
-	RECT_PSX rect;
-	uint8 *buffer;
-	uint8 *src,*start;
-	sint32 soc;
-	short flrcnt;						// b4
+    sint32 soc;
 
-	if (f_skew==0)						// skew ground check
-		return;
+    if (f_skew == 0)                // skew ground check
+        return;
 
-	/* scroll the floor */
-	soc=(sint32)(*skew_scroll);			// a9
-	skew_oc-=soc;					// a10, scroll offcenter indicator
+    /* scroll the floor */
+    soc = (sint32)(*skew_scroll);
+    skew_oc -= soc;                 //scroll offcenter indicator
 
-	skew_7(soc);				// a11 = skew_dx
-
-	/* skew_rets */
-	if ((skew_y-worldtly.u.intpos)>240)
-		return;							// floor offscreen --> exit
-
-#if ONE_FLOOR_BUFFER==0
-	/* draw left half of floor */
-	flrcnt=skew_height+12;					// b4 = # of lines to DMA out
-	start=skew_sag;
-	buffer=floor_draw_buf;				// ptr to buffer
-	soc=skew_oc;
-	dbr=floor_draw_bufr;				// ptr to buffer
-
-	/* floor6 */
-	do
-	{
-		/* calc src left start pt */
-		src=start-(soc>>16);			// compute start pt for line in current floor
-
-		/* copy src left */
-		memcpy(buffer,src,FLR_BUFFER_X);
-		src+=FLR_BUFFER_X;
-		memcpy(dbr,src,FLR_BUFFER_X);
-
-		/* next line */
-		soc+=skew_dx.pos;						// skew next line
-		start+=FLOOR_X;
-
-		buffer+=FLR_BUFFER_X;					// next buffer start pt
-		dbr+=FLR_BUFFER_X;
-	}
-	while(--flrcnt>0);
-
-	/* blast images into memory */
-	rect.x = FLR_L_BASE_X, rect.y = FLR_L_BASE_Y, rect.w = FLR_BUFFER_X/2, rect.h = skew_height+12;
-	LoadImagePSX(&rect, (uint32*)floor_draw_buf);
-
-	rect.x = FLR_R_BASE_X, rect.y = FLR_R_BASE_Y;
-	LoadImagePSX(&rect, (uint32*)floor_draw_bufr);
-#else
-	/* draw left half of floor */
-	flrcnt=skew_height+12;					// b4 = # of lines to DMA out
-	start=skew_sag;
-	buffer=floor_draw_buf;				// ptr to buffer
-	//buffer=dbr=(uint8 *)idcomp_ptr;
-	soc=skew_oc;
-
-	/* floor6 */
-	do
-	{
-		/* calc src left start pt */
-		src=start-(soc>>16);			// compute start pt for line in current floor
-
-		/* copy src left */
-		memcpy(buffer,src,FLR_BUFFER_X);
-
-		/* next line */
-		soc+=skew_dx.pos;						// skew next line
-		start+=FLOOR_X;
-
-		buffer+=FLR_BUFFER_X;					// next buffer start pt
-	}
-	while(--flrcnt>0);
-
-	/* blast images into memory */
-	rect.x = FLR_L_BASE_X, rect.y = FLR_L_BASE_Y, rect.w = FLR_BUFFER_X/2, rect.h = skew_height+12;
-	LoadImagePSX(&rect, (uint32*)floor_draw_buf);
-	//LOADIMAGE(&rect, (ADDRESS *)dbr);
-
-	/* draw right half */
-	flrcnt=skew_height+12;					// b4 = # of lines to DMA out
-	start=skew_sag;
-	buffer=floor_draw_buf;				// ptr to buffer
-	//buffer=dbr;
-	soc=skew_oc;
-
-	/* floor6 */
-	do
-	{
-		/* calc src left start pt */
-		src=start-(soc>>16);			// compute start pt for line in current floor
-		src+=FLR_BUFFER_X;
-
-		/* copy src */
-		memcpy(buffer,src,FLR_BUFFER_X);
-
-		/* next line */
-		soc+=skew_dx.pos;						// skew next line
-		start+=FLOOR_X;
-
-		buffer+=FLR_BUFFER_X;					// next buffer line
-	}
-	while(--flrcnt>0);
-
-	/* blast images into memory */
-	rect.x = FLR_R_BASE_X, rect.y = FLR_R_BASE_Y;
-	LoadImagePSX(&rect, (uint32*)floor_draw_buf);
-	//LOADIMAGE(&rect, (ADDRESS *)dbr);
-#endif
-#endif
+    skew_7(soc);                    // a11 = skew_dx
 }
 
 /******************************************************************************
@@ -871,33 +749,19 @@ void floor_code_setup(void)
 ******************************************************************************/
 void floor_code(void)
 {
-#if 0 // TODO hw floor skew
-	PRIM prim;
+    PRIM prim;
 
-	if (f_skew==0)						// skew ground check
-		return;
+    if (f_skew == 0)            // skew ground check
+        return;
 
-    // set common params
-    prim.clut = skew_constpal;
-    prim.tpage = control_floor_tpage;
-    prim.w = prim.du = (uint8)(FLR_BUFFER_X);
-    prim.h = prim.dv = (uint8)(skew_height - 1 + 12);
-    prim.y = (skew_y - worldtly.u.intpos);
-
-	/* load buffer left */
-	prim.u=(uint8)(FLR_L_BASE_X%128)/2;
-	prim.v=(uint8)(FLR_L_BASE_Y%256);
-	prim.x=0;
-	prim.y=(skew_y-worldtly.u.intpos);
-	DrawPrim(&prim);							// add to order table
-
-	/* load buffer right */
-	prim.u=(uint8)(FLR_R_BASE_X%128)/2;
-	prim.v=(uint8)(FLR_R_BASE_Y%256);
-	prim.x=160;
-	DrawPrim(&prim);							// add to order table
-#endif
-	return;
+    prim.x = (skew_oc >> 16) - (FLOOR_X/3);
+    prim.y = skew_y - worldtly.u.intpos;
+    prim.sx = skew_dx.pos;  // skew for PRIM_FLAG_FLOOR
+    prim.sy = 0x100;        // uniform scale
+    prim.flags = PRIM_FLAG_FLOOR;
+    prim.clut = floor_pal;
+    prim.image = floor_img;
+    DrawPrim(&prim);
 }
 
 

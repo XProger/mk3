@@ -271,13 +271,12 @@ __EXTERN__ const void *dark_dlist;
 /* skewing floor related ram */
 __EXTERN__ uint16 f_skew;				// flag: skew the ground
 __EXTERN__ POS skew_dx;
-__EXTERN__ sint32 skew_oc;			// how far off (and direction) center
-__EXTERN__ short skew_y; 			// starting y position of floor
-__EXTERN__ short skew_height;		// floor height
-__EXTERN__ uint16 skew_stack;			// # of times to stack floor
-__EXTERN__ uint16 *skew_constpal;		// skew: const:pal
-__EXTERN__ uint8 *skew_sag;		// skew ground image pointer
+__EXTERN__ sint32 skew_oc;
+__EXTERN__ sint16 skew_y; 			// starting y position of floor
+__EXTERN__ sint16 skew_height;		// floor height
 __EXTERN__ ADDRESS *skew_scroll;	// pointer to which scroller skew uses
+__EXTERN__ uint16 *floor_pal;
+__EXTERN__ void *floor_img;
 
 
 /*
@@ -675,11 +674,9 @@ extern void *dlists_end2[];
 
 // mkgrav
 #define grave_module            bkgd_heap[0x00000948]
-#define tomb_table              bkgd_heap[0x000009dc]
-#define a_moon                  bkgd_heap[0x00000a3c]
-#define grave_anims             bkgd_heap[0x00000a3c]
-
-#define MOONA28                 ABS_ADDR(&grave_anims)
+#define tomb_table              bkgd_heap[0x000009d8]
+#define a_moon                  bkgd_heap[0x00000a38]
+#define MOONA28                 &bkgd_heap[0x00000bd8]
 
 // mkpit
 #define pit_module              bkgd_heap[0x000009F8]

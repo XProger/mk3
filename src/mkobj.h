@@ -27,10 +27,8 @@
 #define RIGHT_PADDING	SCX(0x30)			/* right edge padding */
 
 /* floor code stuff */
-#define FLOOR_X 960					/* # of pixels per floor scan line */
-
-#define FLR_BUFFER_X 160					/* half of the floor draw area */
-#define FLR_BUFFER_Y FLOOR_Y				/* height of floor buffer */
+#define FLOOR_X 960     /* # of pixels per floor scan line */
+#define FLOOR_Y 84      /* # of pixels per floor in height */
 
 /* oflags */
 #define M_WRZERO 		0x0001				// write zero data
@@ -134,19 +132,8 @@ __EXTERN__ uint32 bakbit3[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit 
 __EXTERN__ uint32 bakbit2[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #2 */
 __EXTERN__ uint32 bakbit1[BACK_BIT_SIZE/BACK_BIT_RESOLUTION];	/* background bit object on/off list #1 */
 
-// TODO use hw skew_7
-#if 0
-/* floor ram */
-//__EXTERN__ uint8 floor_src_buffer[FLOOR_X*FLOOR_Y] __attribute__ ((aligned (4)));				// src buffer area for floor
-#if ONE_FLOOR_BUFFER==0
-__EXTERN__ uint8 floor_draw_bufr[FLR_BUFFER_X*FLR_BUFFER_Y];// __attribute__ ((aligned (4)));		// draw buffer left half
-#endif
-__EXTERN__ uint8 floor_draw_buf[FLR_BUFFER_X*FLR_BUFFER_Y]; // __attribute__ ((aligned (4)));		// draw buffer right half
-#endif
 /* display stuff */
-__EXTERN__ uint16 noflip;						/* if set no page flipping needed */
 __EXTERN__ FUNC call_every_tick;			/* call routine every tick */
-
 
 __EXTERN__ POS scrollx[9];					/* background x scroll value */
 __EXTERN__ POS scrolly;						/* y scroll value */

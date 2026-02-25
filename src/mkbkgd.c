@@ -914,57 +914,45 @@ void init_background_module(void *module_ptr)
 ******************************************************************************/
 void setup_floor_info(void *modptr)
 {
-	uint8 *srcfloor;
-	uint16 *temp;
-    uint8 *addr, *temp_ptr;
-
 	/* #1 - sag */
-	srcfloor = (uint8*)modtbl_ptr + (GET_LONG(modptr)++);                    // centered
+	floor_img = (void*)ABS_ADDR(modptr);                    // centered
+    GET_LONG(modptr)++;
 
-	if ( load_bkgd==BKGD_STREET_MOD)                                        // hack to make floor space less for SBST module
-	{
-		if ( f_street==0 )
-		{
-            addr = temp_ptr = &subflor_addr + (*(sint32*)&subflor_addr);
-            ASSERT(0);
-			//unbetterSimpleRLE(srcfloor, &addr);
-			srcfloor = temp_ptr;
-			f_street=1;
-		}
-		else
-		{
-			srcfloor = &subflor_addr;
-		}
-	}
+    // TODO subway -> street hack
+	//if ( load_bkgd==BKGD_STREET_MOD)                                        // hack to make floor space less for SBST module
+	//{
+	//	if ( f_street==0 )
+	//	{
+    //        addr = temp_ptr = &subflor_addr + (*(sint32*)&subflor_addr);
+    //        ASSERT(0);
+	//		//unbetterSimpleRLE(srcfloor, &addr);
+	//		srcfloor = temp_ptr;
+	//		f_street=1;
+	//	}
+	//	else
+	//	{
+	//		srcfloor = &subflor_addr;
+	//	}
+	//}
 
-	/* #2 - set const:pal */
-	temp=(uint16*)((uint8*)modtbl_ptr + (GET_LONG(modptr)++));
-    skew_constpal = temp;
+    /* #2 - set const:pal */
+    floor_pal = (uint16*)ABS_ADDR(modptr);
+    GET_LONG(modptr)++;
 
-	skew_oc=0;                                                                                              // off center = 0
+    skew_oc = 0;
 
-	/* #3 - height of floor */
-	skew_height=(sint16)GET_LONG(modptr)++;                                                 // floor height
+    /* #3 - height of floor */
+    skew_height = (sint16)GET_LONG(modptr)++;                     // floor height
 
-	skew_y=worldtly.u.intpos+(BUFFER_HEIGHT-10)-skew_height;        // align floor with bottom of screen
+    skew_y = worldtly.u.intpos + (BUFFER_HEIGHT - 10) - skew_height;    // align floor with bottom of screen
 
-	/* #4 - scroll x to use */
-	skew_scroll=(ADDRESS *)&scrollx[GET_LONG(modptr)++];
+    /* #4 - scroll x to use */
+    skew_scroll = (ADDRESS *)&scrollx[GET_LONG(modptr)];
 
-	/* #5 - scroll call routine */
-    // skew_calla was removed, we store dummy 0 in the data because it's always skew_7 func
-    // TODO remove from data
-    // (FLRCALL)GET_LONG(modptr)++;
-    temp = (uint16*)GET_LONG(modptr)++;
-    //skew_calla = (FLRCALL)GET_LONG(modptr)++;
+    /* #5 - scroll call routine */
+    // skew_calla was removed, because it's always skew_7 func
 
-	/* transfer floor into src buffer */
-	//memcpy(floor_src_buffer,srcfloor,FLOOR_X*FLOOR_Y);            // copy memory and set skew address
-	//skew_sag=floor_src_buffer+(FLOOR_X/3);                                        // center 1 pixels/byte, ( 3 scrns wide so center is screen 1)
-	skew_sag=srcfloor+(FLOOR_X/3);                                  // center 1 pixels/byte, ( 3 scrns wide so center is screen 1)
-
-
-	f_skew=1;
+    f_skew = 1;
 
 	return;
 }

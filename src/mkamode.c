@@ -464,7 +464,6 @@ void amode_oinit(void)
 	dlists=dlists_bogus;
 
 	irqskye=0;
-	noflip=0;
 	f_doscore=1;
 	return;
 }
@@ -490,7 +489,6 @@ void amode_init_system(void)
 	//file_load_message();
 
 	irqskye=0;
-	noflip=0;
 //	f_doscore=1;
 	f_auto_erase=1;
 	DONT_SHOW_SCORES;

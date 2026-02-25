@@ -366,8 +366,8 @@ bak_CLT:
     SD pal_bak0_D   - $
     SD pal_bak4_E   - $
 
-    PUBLIC _grave_module
-_grave_module:
+    PUBLIC grave_module
+grave_module:
     SW (32*32*4) + (32*0) + 0          ; autoerase color
     SW 000H                            ; initial world y
     SW 0e0H                            ; ground y offset
@@ -408,10 +408,9 @@ _grave_module:
     SD pal_floor - $    ; palette for floor
     SD 36               ; floor height
     SD scrollx1         ; which scroll variable to follow
-    SD skew_7
     
-    PUBLIC _tomb_table
-_tomb_table:
+    PUBLIC tomb_table
+tomb_table:
     ; tomb_stones1
     SD _BOON        - $
     SD _BERAN       - $

@@ -204,6 +204,7 @@ typedef struct {
 #define PRIM_FLAG_FLIPH (1 << 1)
 #define PRIM_FLAG_FLIPV (1 << 2)
 #define PRIM_FLAG_BAR   (1 << 16)
+#define PRIM_FLAG_FLOOR (1 << 17)
 
 typedef struct {
     sint32 x, y;
@@ -304,25 +305,6 @@ typedef union u_xytype {
 
 #define CLUT_BASE_PAL_X	0						/* base vram CLUT X addr */
 #define CLUT_BASE_PAL_Y 240						/* base vram CLUT Y addr */
-
-#define FLOOR_Y 84							/* # of pixels per floor in height */
-
-/* floor goes below control panel stuff, cp art cannot exceed 68 lines */
-/* floors cannont go below line 239 */
-#define FLR_L_BASE_X	CP_TEXT_X		//640+128
-#define FLR_L_BASE_Y	68			//(255-FLOOR_Y)
-
-#define FLR_R_BASE_X	CP_TEXT_X				//(640+128+128)
-#define FLR_R_BASE_Y	FLR_L_BASE_Y+FLOOR_Y	//(255-FLOOR_Y)
-
-#define PLYR_1_BASE_X	640+128+1
-#define PLYR_1_BASE_Y	0
-
-#define PLYR_2_BASE_X	(640+128+128)+1
-#define PLYR_2_BASE_Y	0
-
-#define LOADING_BASE_X	(640+128+128)		/* loading vram start x local */
-#define LOADING_BASE_Y	(170)						/* loading vram start y local */
 
 /* screen sizing information */
 #define SCRTOP 0

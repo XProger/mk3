@@ -274,10 +274,7 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
 {
 	OIMGTBL *frame;
 	P_RAM *pram_ptr;
-	RECT_PSX frame_info;
-    uint8 *addr, *temp_ptr;
     void *image;
-
 
 	pram_ptr=(P_RAM *)obj->oimg;
 
@@ -315,37 +312,11 @@ void animate2(OBJECT *obj,ADDRESS *framelist)
 				break;
 		}
 
-		/* transfer image to correct page */
-		frame_info.w=pram_ptr->prsize.u.xpos;
-		frame_info.h=pram_ptr->prsize.u.ypos;
-
-		if ((obj->oflags & M_FIGHTER)==0)
-		{
-			/* vram manager call */
-			obj->header.t_width=frame_info.w;
-			obj->header.t_height=frame_info.h;
-			obj->image = image;
-		}
-		else
-		{
-			if (obj==p1_obj)
-			{
-				frame_info.x=PLYR_1_BASE_X;
-				frame_info.y=PLYR_1_BASE_Y;
-			}
-			else
-			{
-				frame_info.x=PLYR_2_BASE_X;
-				frame_info.y=PLYR_2_BASE_Y;
-			}
-
-			/* load image and setup header for fighters */
-			obj->image = image;
-			obj->header.t_xoffset=(frame_info.x%128)*2;
-			obj->header.t_yoffset=frame_info.y%256;
-			obj->header.t_width=frame_info.w;
-			obj->header.t_height=frame_info.h;
-		}
+		obj->header.t_xoffset=0;
+		obj->header.t_yoffset=0;
+		obj->header.t_width=pram_ptr->prsize.u.xpos;
+		obj->header.t_height=pram_ptr->prsize.u.ypos;
+		obj->image = image;
 
 #if !MULTI_OFF
 		/* next part */
