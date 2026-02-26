@@ -1,4 +1,37 @@
     ALIGN 4
+    PUBLIC tomb_table
+tomb_table:
+    ; tomb_stones1
+    SD _BOON        - $
+    SD _BERAN       - $
+    SD _TOBIAS      - $
+    SD _GOSKIE      - $
+    ; tomb_stones2:
+	SD _GOSKIE      - $
+	SD _BOON        - $
+	SD _VOGEL       - $
+	SD _MICHIC      - $
+    ; tomb_stones3
+	SD _BERAN       - $
+	SD _MILLER      - $
+	SD _TOBIAS      - $
+	SD _MICHIC      - $
+    ; tomb_stones4
+	SD _GUIDO       - $
+	SD _MAY         - $
+	SD _SCHWARTZ    - $
+	SD _MILLER      - $
+    ; tomb_stones5
+	SD _GUIDO       - $
+	SD _BOON        - $
+	SD _SCHWARTZ    - $
+	SD _TOBIAS      - $
+    ; tomb_stones6
+	SD _MILLER      - $
+	SD _MAY         - $
+	SD _VOGEL       - $
+	SD _BERAN       - $
+
     PUBLIC a_moon
 a_moon:
     SD MOONA28 - $
@@ -21,56 +54,43 @@ a_moon:
 _VOGEL:
     SD img_tomb_vogel - $
     SW 34, 43, 0, 0
-    SD pal_tomb - $
 _BERAN:
     SD img_tomb_beran - $
     SW 34, 43, 0, 0
-    SD pal_tomb - $
 _GOSKIE:
     SD img_tomb_goskie - $
     SW 34, 43, 0, 0
-    SD pal_tomb - $
 _MICHIC:
     SD img_tomb_michic - $
     SW 34, 43, 0, 0
-    SD pal_tomb - $
 _BOON:
     SD img_tomb_boon - $
     SW 34, 43, 0, 0
-    SD pal_tomb - $
 _TOBIAS:
     SD img_tomb_tobias - $
     SW 34, 43, 0, 0
-    SD pal_tomb - $
 _LYDY:
     SD img_tomb_lydy - $
     SW 34, 43, 0, 0
-    SD pal_tomb - $
 _MAY:
     SD img_tomb_may - $
     SW 34, 43, 0, 0
-    SD pal_tomb - $
 _MILLER:
     SD img_tomb_miller - $
     SW 34, 43, 0, 0
-    SD pal_tomb - $
 _SCHWARTZ:
     SD img_tomb_schwartz - $
     SW 34, 43, 0, 0
-    SD pal_tomb - $
 _GUIDO:
     SD img_tomb_guido - $
     SW 34, 43, 0, 0
-    SD pal_tomb - $
 _ABBOT:
     SD img_tomb_abbot - $
     SW 34, 43, 0, 0
-    SD pal_tomb - $
 
 MOONA2:
     SD img_moon2 - $
     SW 75, 65,  - 13, 0
-    SD pal_moon - $
 MOONA4:
     SD img_moon4 - $
     SW 76, 65,  - 12, 0
@@ -107,8 +127,8 @@ MOONA24:
 MOONA26:
     SD img_moon26 - $
     SW 83, 65,  - 16, 0
+
     PUBLIC MOONA28
 MOONA28:
     SD img_moon28 - $
     SW 72, 65,  - 16, 0
-    SD pal_moon - $

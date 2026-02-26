@@ -52,38 +52,37 @@ short tomb_spots[]=
 ******************************************************************************/
 void grave_calla(void)
 {
-	OBJECT *obj;
-	PROCESS *ptemp;
-	sint32 frame_off;
+    OBJECT* obj;
+    PROCESS* ptemp;
+    sint32 frame_off;
     sint32 frame;
 
-	/* set moon process */
-	gso_dmawnz_ns(obj,(ADDRESS)MOONA28,NULL,0);
-	set_xy_coordinates(obj,0x60,0x20-6);
-	alloc_cache(MOONA28,NULL,obj);
+    /* set moon process */
+    gso_dmawnz_ns(obj, (ADDRESS)MOONA28, NULL, pal_moon);
+    set_xy_coordinates(obj, 0x60, 0x20 - 6);
+    alloc_cache(MOONA28, NULL, obj);
 
-	ptemp=CREATE(PID_BANI,moon_proc);
-	ptemp->pa8=obj;
-	insert_object(obj,&baklst8);
+    ptemp = CREATE(PID_BANI, moon_proc);
+    ptemp->pa8 = obj;
+    insert_object(obj, &baklst7); // was baklst8 in og, but moved to mountains because of restoring front branches
 
-	current_proc->a11=4;
-	frame_off = (randu(6) - 1) * 4; 	// add our names
-	//tombtbl=tomb_table[0];
+    current_proc->a11 = 4;
+    frame_off = (randu(6) - 1) * 4;     // add our names
+    //tombtbl=tomb_table[0];
 
-	/* tomb3 */
-	do
-	{
+    /* tomb3 */
+    do
+    {
         frame = (ADDRESS)ABS_ADDR((sint32*)&tomb_table + frame_off + current_proc->a11 - 1);
-		gso_dmawnz(obj,frame,NULL,0);
-		obj->oxpos.u.intpos=worldtlx[1].u.intpos+tomb_spots[current_proc->a11-1];
-		obj->oypos.u.intpos=ground_y-SCY(0x58)-1;
-		alloc_cache(frame,NULL,obj);
+        gso_dmawnz(obj, frame, NULL, pal_tomb);
+        obj->oxpos.u.intpos = worldtlx[1].u.intpos + tomb_spots[current_proc->a11 - 1];
+        obj->oypos.u.intpos = ground_y - SCY(0x58) - 1;
+        alloc_cache(frame, NULL, obj);
 
-		insert_object(obj,&baklst9);
-	}
-	while(--current_proc->a11>0);
+        insert_object(obj, &baklst9);
+    } while (--current_proc->a11 > 0);
 
-	return;
+    return;
 }
 
 /******************************************************************************

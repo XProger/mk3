@@ -248,10 +248,10 @@ exit /b 0
     %OBJCOPY_EXE% -O binary %~1\%~3.obj %BIN_PATH%\%~2\%~3.OVL
     %OBJDUMP_EXE% -t "%~1\%~3.obj" | findstr /c:"(nx 0)" > temp.txt
 
-    rm %~1\%~3.obj 2>nul
-    rm temp_split.txt 2>nul
-	
-	setlocal enabledelayedexpansion
+    del %~1\%~3.obj 2>nul
+    del temp_split.txt 2>nul
+
+    setlocal enabledelayedexpansion
 
     for /f "tokens=* eol=" %%a in (temp.txt) do (
         set "line=%%a"
@@ -265,8 +265,8 @@ exit /b 0
         echo #define %%b        heap[%%a]
     )
 
-    rm temp_split.txt 2>nul
-    rm temp.txt 2>nul
+    del temp_split.txt 2>nul
+    del temp.txt 2>nul
 
     echo:
 

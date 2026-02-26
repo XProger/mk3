@@ -377,9 +377,6 @@ grave_module:
 
     SD calla_grave + scroll_grave + dlists_grave
 
-    ; TODO restore somehow
-    ;SD bak0_MOD - $   ; _baklst0 = near layer
-    ;SW 000H,000H
     SD bak1_MOD - $   ; _baklst1 = front grass
     SW 000H,009H
     SD bak2_MOD - $   ; _baklst2 = shovel
@@ -394,6 +391,8 @@ grave_module:
     SW 0ffe0H,068H
     SD bak7_MOD - $   ; _baklst7 = mountains
     SW 000H,039H
+    SD bak0_MOD - $   ; _baklst8 = front branches (restored for 3DO)
+    SW 000H,009H + 166
 
     SD CENTER_X
     SD bak1_MOD - $, worldtlx1
@@ -402,49 +401,20 @@ grave_module:
     SD bak4_MOD - $, worldtlx4
     SD bak6_MOD - $, worldtlx6
     SD bak7_MOD - $, worldtlx7
+    SD bak0_MOD - $, worldtlx8
     SD END_LIST
 
     SD img_floor - $    ; sag
     SD pal_floor - $    ; palette for floor
     SD 36               ; floor height
     SD scrollx1         ; which scroll variable to follow
-    
-    PUBLIC tomb_table
-tomb_table:
-    ; tomb_stones1
-    SD _BOON        - $
-    SD _BERAN       - $
-    SD _TOBIAS      - $
-    SD _GOSKIE      - $
-    ; tomb_stones2:
-	SD _GOSKIE      - $
-	SD _BOON        - $
-	SD _VOGEL       - $
-	SD _MICHIC      - $
-    ; tomb_stones3
-	SD _BERAN       - $
-	SD _MILLER      - $
-	SD _TOBIAS      - $
-	SD _MICHIC      - $
-    ; tomb_stones4
-	SD _GUIDO       - $
-	SD _MAY         - $
-	SD _SCHWARTZ    - $
-	SD _MILLER      - $
-    ; tomb_stones5
-	SD _GUIDO       - $
-	SD _BOON        - $
-	SD _SCHWARTZ    - $
-	SD _TOBIAS      - $
-    ; tomb_stones6
-	SD _MILLER      - $
-	SD _MAY         - $
-	SD _VOGEL       - $
-	SD _BERAN       - $
 
     include BKGDGRAV.ANI
 
 PAL
+    PUBLIC pal_moon
+    PUBLIC pal_tomb
+
     include BKGDGRAV.PAL
 
 IMG

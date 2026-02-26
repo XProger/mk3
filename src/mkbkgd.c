@@ -184,14 +184,14 @@ static const sint32 bank_scroll[] = {
 };
 
 static const sint32 grave_scroll[] = {
-    0,                      // 8
-    0x00000,                // 7
-    0x08000,                // 6
+    0x028000,               // 8 restored front branches for 3DO
+    0x000000,               // 7
+    0x008000,               // 6
     0x0c000,                // 5
     0x010000,               // 4
     0x014000,               // 3
     0x018000,               // 2
-    0x01c000,               // 1
+    0x01c000,               // 1 TODO 0x018000 to avoid floor underfetch or find a better solution
     0x020000                // player list
 };
 
@@ -396,7 +396,6 @@ void* dlists_bank_to_roof[] = {
 };
 
 void* dlists_grave[] = {
-    &baklst8,   &worldtlx[8].u.intpos,
     &baklst7,   &worldtlx[7].u.intpos,
     &baklst6,   &worldtlx[6].u.intpos,
     &baklst5,   &worldtlx[5].u.intpos,
@@ -408,6 +407,7 @@ void* dlists_grave[] = {
     BGFUNC,     (void*)floor_code,
     BGFUNC,     (void*)shadow_p1p2,
     &objlst,    &worldtlx[0].u.intpos,
+    &baklst8,   &worldtlx[8].u.intpos, // restored front branches for 3DO
     &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
