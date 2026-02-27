@@ -24,6 +24,83 @@ extern uint32 SCREEN[BUFFER_WIDTH * BUFFER_HEIGHT];
 
 sint32 wnd_width = WND_WIDTH;
 sint32 wnd_height = WND_HEIGHT;
+sint32 wnd_active;
+
+STICKYKEYS sticky_old, sticky_off;
+
+BOOL(WINAPI* _SetProcessDpiAwarenessContext)(HANDLE);  // Win 10
+BOOL(WINAPI* _SetProcessDpiAwareness)(int);            // Win 8.1
+BOOL(WINAPI* _SetProcessDPIAware)();                   // Win Vista
+BOOL(WINAPI* _EnableNonClientDpiScaling)(HWND);        // Win 10
+
+#define GetProcAddr(lib, x) (x = (void*)GetProcAddress(lib, #x + 1))
+
+void enable_hdpi(void)
+{
+    HMODULE hUser32 = NULL, hShcore = NULL;
+
+    hUser32 = LoadLibrary("User32.dll");
+    hShcore = LoadLibrary("Shcore.dll");
+
+    if (hUser32)
+    {
+        GetProcAddr(hUser32, _SetProcessDpiAwarenessContext);
+    }
+    
+    GetProcAddr(hShcore, _SetProcessDpiAwareness);
+    GetProcAddr(hUser32, _SetProcessDPIAware);
+    GetProcAddr(hUser32, _EnableNonClientDpiScaling);
+
+    if (_SetProcessDpiAwarenessContext) {
+        _SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE);
+    }
+    else if (_SetProcessDpiAwareness) {
+        _SetProcessDpiAwareness(DPI_AWARENESS_PER_MONITOR_AWARE);
+    }
+    else if (_SetProcessDPIAware) {
+        _SetProcessDPIAware();
+    }
+}
+
+void sticky_keys(sint32 enable)
+{
+    if (enable)
+    {
+        SystemParametersInfo(SPI_SETSTICKYKEYS, sizeof(sticky_old), &sticky_old, 0);
+    }
+    else
+    {
+        sticky_old.cbSize = sizeof(sticky_old);
+        SystemParametersInfo(SPI_GETSTICKYKEYS, sizeof(sticky_old), &sticky_old, 0);
+
+        sticky_off = sticky_old;
+        sticky_off.dwFlags &= ~(SKF_STICKYKEYSON | SKF_HOTKEYACTIVE | SKF_CONFIRMHOTKEY);
+        SystemParametersInfo(SPI_SETSTICKYKEYS, sizeof(sticky_off), &sticky_off, 0);
+    }
+}
+
+void switch_wnd_mode(void)
+{
+    static WINDOWPLACEMENT pLast;
+    DWORD style = GetWindowLong(hWnd, GWL_STYLE);
+
+    if (style & WS_OVERLAPPEDWINDOW)
+    {
+        MONITORINFO mInfo;
+        mInfo.cbSize = sizeof(mInfo);
+        if (GetWindowPlacement(hWnd, &pLast) && GetMonitorInfo(MonitorFromWindow(hWnd, MONITOR_DEFAULTTOPRIMARY), &mInfo))
+        {
+            const RECT* r = &mInfo.rcMonitor;
+            SetWindowLong(hWnd, GWL_STYLE, style & ~WS_OVERLAPPEDWINDOW);
+            MoveWindow(hWnd, r->left, r->top, r->right - r->left, r->bottom - r->top, FALSE);
+        }
+    }
+    else
+    {
+        SetWindowLong(hWnd, GWL_STYLE, style | WS_OVERLAPPEDWINDOW);
+        SetWindowPlacement(hWnd, &pLast);
+    }
+}
 
 LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
 {
@@ -32,21 +109,22 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
         case WM_ACTIVATE:
         {
             input_reset();
-            break;
+            wnd_active = (wParam != WA_INACTIVE);
+            return 0;
         }
 
         case WM_DESTROY:
         {
             PostQuitMessage(0);
             is_quit = 1;
-            break;
+            return 0;
         }
 
         case WM_SIZE:
         {
             wnd_width = LOWORD(lParam);
             wnd_height = HIWORD(lParam);
-            break;
+            return 0;
         }
 
         case WM_KEYDOWN:
@@ -55,6 +133,15 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
         case WM_SYSKEYDOWN:
         {
             uint32 btn = 0;
+
+            // Alt + Enter
+            if (msg == WM_SYSKEYDOWN && wParam == VK_RETURN)
+            {
+                switch_wnd_mode();
+                return 0;
+            }
+
+            // Keyboard input
             switch (wParam)
             {
                 case VK_RIGHT  : btn = PAD1_RIGHT; break;
@@ -77,7 +164,6 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
                 case 'K'       : btn = PAD2_UP; break;
                 case 'J'       : btn = PAD2_DOWN; break;
 
-
             // cheats
                 case VK_F1:
                     p1_bar = 0;
@@ -92,8 +178,7 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
             } else {
                 pad_state &= ~btn;
             }
-
-            break;
+            return 0;
         }
 
         case WM_DEVICECHANGE:
@@ -103,12 +188,40 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
 
         case MM_WOM_DONE:
             sound_fill();
-            break;
+            return 0;
 
-        default :
-            return DefWindowProc(hWnd, msg, wParam, lParam);
+        case WM_SETCURSOR:
+        {
+            if (wnd_active && (LOWORD(lParam) == HTCLIENT))
+            {
+                SetCursor(NULL);
+                return TRUE;
+            }
+            break; // DefWindowProc
+        }
+
+        case WM_NCCREATE:
+        {
+            if (_EnableNonClientDpiScaling) {
+                _EnableNonClientDpiScaling(hWnd);
+            }
+            break; // DefWindowProc
+        }
+
+        case WM_SYSCOMMAND:
+        {
+            switch (wParam)
+            {
+                case SC_SCREENSAVE:
+                case SC_MONITORPOWER:
+                case SC_KEYMENU:
+                    return 0;
+            }
+            break; // DefWindowProc
+        }
     }
-    return 0;
+
+    return DefWindowProc(hWnd, msg, wParam, lParam);
 }
 
 void app_fread(const char *name, sint32 sync, void *buf)
@@ -177,6 +290,9 @@ int main(int argc, char **argv)
     WNDCLASSEX wcex;
     RECT r = { 0, 0, wnd_width, wnd_height };
 
+    sticky_keys(0);
+    enable_hdpi();
+
     AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, 0);
     wx = (GetSystemMetrics(SM_CXSCREEN) - (r.right - r.left)) / 2;
     wy = (GetSystemMetrics(SM_CYSCREEN) - (r.bottom - r.top)) / 2;
@@ -206,6 +322,8 @@ int main(int argc, char **argv)
     last_frame = frame - 1;
 
     mkinit();
+
+    sticky_keys(1);
 
     return 0;
 }
