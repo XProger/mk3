@@ -675,10 +675,10 @@ extern void *dlists_end2[];
 // mkgrav
 #define grave_module            bkgd_heap[0x00000948]
 #define tomb_table              bkgd_heap[0x000009e8]
-#define a_moon                  bkgd_heap[0x00000a48]
-#define MOONA28                 &bkgd_heap[0x00000bb4]
-#define pal_moon                (uint16*)&bkgd_heap[0x00000f74]
-#define pal_tomb                (uint16*)&bkgd_heap[0x00000fb4]
+#define a_moon                  bkgd_heap[0x00000a58]
+#define MOONA28                 &bkgd_heap[0x00000bd0]
+#define pal_moon                (uint16*)&bkgd_heap[0x00000f90]
+#define pal_tomb                (uint16*)&bkgd_heap[0x00000fd0]
 
 // mkpit
 #define pit_module              bkgd_heap[0x000009F8]

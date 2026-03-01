@@ -31,6 +31,11 @@ tomb_table:
 	SD _MAY         - $
 	SD _VOGEL       - $
 	SD _BERAN       - $
+    ; tomb_stones7
+	SD _BOON        - $
+	SD _SCHWARTZ    - $
+	SD _GAGIEV      - $
+	SD _TOBIAS      - $
 
     PUBLIC a_moon
 a_moon:
@@ -86,6 +91,9 @@ _GUIDO:
     SW 34, 43, 0, 0
 _ABBOT:
     SD img_tomb_abbot - $
+    SW 34, 43, 0, 0
+_GAGIEV:
+    SD img_tomb_gagiev - $
     SW 34, 43, 0, 0
 
 MOONA2:

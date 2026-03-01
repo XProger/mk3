@@ -54,7 +54,7 @@ void grave_calla(void)
 {
     OBJECT* obj;
     PROCESS* ptemp;
-    sint32 frame_off;
+    sint32 *tomb_tbl;
     sint32 frame;
 
     /* set moon process */
@@ -67,13 +67,13 @@ void grave_calla(void)
     insert_object(obj, &baklst7); // was baklst8 in og, but moved to mountains because of restoring front branches
 
     current_proc->a11 = 4;
-    frame_off = (randu(6) - 1) * 4;     // add our names
-    //tombtbl=tomb_table[0];
+    tomb_tbl = (sint32*)&tomb_table + (randu(7) - 1) * 4; // add our names
+    //tomb_tbl = (sint32*)&tomb_table + (7 - 1) * 4;
 
     /* tomb3 */
     do
     {
-        frame = (ADDRESS)ABS_ADDR((sint32*)&tomb_table + frame_off + current_proc->a11 - 1);
+        frame = (ADDRESS)ABS_ADDR(tomb_tbl + current_proc->a11 - 1);
         gso_dmawnz(obj, frame, NULL, pal_tomb);
         obj->oxpos.u.intpos = worldtlx[1].u.intpos + tomb_spots[current_proc->a11 - 1];
         obj->oypos.u.intpos = ground_y - SCY(0x58) - 1;
