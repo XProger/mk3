@@ -64,7 +64,7 @@ int loop;
 
 	current_proc=(PROCESS *)&active_head;  // kludgy but will make a NULL
 
-	context_init_main((CONTEXT_PSX *)&main_context);
+	context_init_main((PROC_CONTEXT *)&main_context);
 
 	return;
 }
@@ -316,7 +316,7 @@ void process_suicide(void)
 			pcount--;
 #endif
 
-			context_kill_switch((CONTEXT_PSX *)&main_context);
+			context_kill_switch((PROC_CONTEXT *)&main_context);
 
 		}
 	}
@@ -441,7 +441,7 @@ void process_sleep(sint32 sleep_time)
 	current_proc->ptime=sleep_time;			/* set sleep time */
 #endif
 
-	context_switch((CONTEXT_PSX *)&main_context,&(current_proc->p_context));
+	context_switch((PROC_CONTEXT *)&main_context,&(current_proc->p_context));
 
 	return;
 }
