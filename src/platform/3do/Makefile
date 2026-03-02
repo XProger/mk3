@@ -59,7 +59,7 @@ iso:
 	$(3DOENCRYPT) genromtags $(ISONAME)
 
 run:
-	/c/RetroArch/retroarch.exe -L C:\RetroArch\cores\opera_libretro.dll C:\Projects\mk3\src\platform\3do\$(ISONAME)
+	c:/RetroArch/retroarch.exe -L C:/RetroArch/cores/opera_libretro.dll C:/Projects/mk3/src/platform/3do/$(ISONAME)
 
 builddir:
 	mkdir -p _build/

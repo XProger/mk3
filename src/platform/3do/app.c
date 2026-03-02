@@ -398,7 +398,7 @@ void DrawGlyph(PRIM *p)
 void DrawPrim(PRIM *p)
 {
     Sprite *sprite;
-    uint32 w, h, cw, ch, pre0, rot, sx, sy, skew;
+    uint32 w, h, pre0, rot, sx, sy, skew;
     uint32 flags;
     uint8 *src = p->image;
     uint16 *plut = p->clut;
@@ -411,12 +411,12 @@ void DrawPrim(PRIM *p)
 
     w = ((uint16*)src)[0];
     h = ((uint16*)src)[1];
-    cw = (w >> 10) & 0x0F;
-    ch = (h >> 10) & 0x0F;
+    //cw = (w >> 10) & 0x0F;
+    //ch = (h >> 10) & 0x0F;
     rot = h >> 14;
     w &= 0x3FF;
     h &= 0x3FF;
-    pre0 = ((h - PRE0_VCNT_PREFETCH) << PRE0_VCNT_SHIFT) | PRE0_BPP_8;
+    pre0 = ((h - PRE0_VCNT_PREFETCH) << PRE0_VCNT_SHIFT) | PRE0_BPP_8 | PRE0_BGND;
     src += 4;
 
     if (p->flags & PRIM_FLAG_FLOOR)
@@ -428,8 +428,6 @@ void DrawPrim(PRIM *p)
     {
         skew = 0;
     }
-
-    cw = ch = 0; // TODO
 
     flags =
         CCB_NPABS |
@@ -446,7 +444,8 @@ void DrawPrim(PRIM *p)
         CCB_ACW |
         CCB_ACCW |
         CCB_ACE |
-        CCB_NOBLK;
+        CCB_NOBLK |
+        CCB_BGND;
 
     sprite = sprite_last++;
 
@@ -478,87 +477,98 @@ void DrawPrim(PRIM *p)
     switch (rot)
     {
         case 0:
-            sprite->ccb_XPos = p->x << 16;
-            sprite->ccb_YPos = p->y << 16;
-            sprite->ccb_HDX = 1 << 20;
-            sprite->ccb_HDY = 0;
-            sprite->ccb_VDX = skew; // << 16 already
-            sprite->ccb_VDY = 1 << 16;
+            if (p->flags & PRIM_FLAG_FLIPH)
+            {
+                sprite->ccb_XPos = (p->x + 1) << 16; // diff
+                sprite->ccb_YPos = p->y << 16;
+                sprite->ccb_HDX = -(1 << 20); // diff
+                sprite->ccb_HDY = 0;
+                sprite->ccb_VDX = skew; // << 16 already
+                sprite->ccb_VDY = 1 << 16;
+            }
+            else
+            {
+                sprite->ccb_XPos = p->x << 16;
+                sprite->ccb_YPos = p->y << 16;
+                sprite->ccb_HDX = 1 << 20;
+                sprite->ccb_HDY = 0;
+                sprite->ccb_VDX = skew; // << 16 already
+                sprite->ccb_VDY = 1 << 16;
+            }
             break;
         case 1:
-            sprite->ccb_XPos = p->x << 16;
-            sprite->ccb_YPos = (p->y + w + ch) << 16;
-            sprite->ccb_HDX = 0;
-            sprite->ccb_HDY = -(1 << 20);
-            sprite->ccb_VDX = 1 << 16;
-            sprite->ccb_VDY = 0;
+            if (p->flags & PRIM_FLAG_FLIPH)
+            {
+                sprite->ccb_XPos = (p->x + 1) << 16; // diff
+                sprite->ccb_YPos = (p->y + w) << 16;
+                sprite->ccb_HDX = 0;
+                sprite->ccb_HDY = -(1 << 20);
+                sprite->ccb_VDX = -(1 << 16); // diff
+                sprite->ccb_VDY = 0;
+            }
+            else
+            {
+                sprite->ccb_XPos = p->x << 16;
+                sprite->ccb_YPos = (p->y + w) << 16;
+                sprite->ccb_HDX = 0;
+                sprite->ccb_HDY = -(1 << 20);
+                sprite->ccb_VDX = 1 << 16;
+                sprite->ccb_VDY = 0;
+            }
             break;
         case 2:
-            sprite->ccb_XPos = (p->x + w + cw) << 16;
-            sprite->ccb_YPos = (p->y + h + ch) << 16;
-            sprite->ccb_HDX = -(1 << 20);
-            sprite->ccb_HDY = 0;
-            sprite->ccb_VDX = 0;
-            sprite->ccb_VDY = -(1 << 16);
+            if (p->flags & PRIM_FLAG_FLIPH)
+            {
+                sprite->ccb_XPos = (p->x - w + 1) << 16; // diff
+                sprite->ccb_YPos = (p->y + h) << 16;
+                sprite->ccb_HDX = (1 << 20); // diff
+                sprite->ccb_HDY = 0;
+                sprite->ccb_VDX = 0;
+                sprite->ccb_VDY = -(1 << 16);
+            }
+            else
+            {
+                sprite->ccb_XPos = (p->x + w) << 16;
+                sprite->ccb_YPos = (p->y + h) << 16;
+                sprite->ccb_HDX = -(1 << 20);
+                sprite->ccb_HDY = 0;
+                sprite->ccb_VDX = 0;
+                sprite->ccb_VDY = -(1 << 16);
+            }
             break;
         case 3:
-            sprite->ccb_XPos = (p->x + h + cw) << 16;
-            sprite->ccb_YPos = p->y << 16;
-            sprite->ccb_HDX = 0;
-            sprite->ccb_HDY = 1 << 20;
-            sprite->ccb_VDX = -(1 << 16);
-            sprite->ccb_VDY = 0;
+            if (p->flags & PRIM_FLAG_FLIPH)
+            {
+                sprite->ccb_XPos = (p->x - h + 1) << 16; // diff
+                sprite->ccb_YPos = p->y << 16;
+                sprite->ccb_HDX = 0;
+                sprite->ccb_HDY = 1 << 20;
+                sprite->ccb_VDX = (1 << 16); // diff
+                sprite->ccb_VDY = 0;
+            }
+            else
+            {
+                sprite->ccb_XPos = (p->x + h) << 16;
+                sprite->ccb_YPos = p->y << 16;
+                sprite->ccb_HDX = 0;
+                sprite->ccb_HDY = 1 << 20;
+                sprite->ccb_VDX = -(1 << 16);
+                sprite->ccb_VDY = 0;
+            }
             break;
     }
 
-    if (rot & 1)
+    if (sx != 0x100 || sy != 0x100)
     {
-        if (sx != 0x100 || sy != 0x100)
+        if (rot & 1)
         {
             sprite->ccb_HDY = (sprite->ccb_HDY >> 8) * sy;
             sprite->ccb_VDX = (sprite->ccb_VDX >> 8) * sx;
         }
-
-        if (p->flags & PRIM_FLAG_FLIPH)
-        {
-            if (rot == 1)
-                sprite->ccb_XPos += (h + cw) << 16;
-            else // rot == 3
-                sprite->ccb_XPos -= (h + cw) << 16;
-            sprite->ccb_VDX = -sprite->ccb_VDX;
-        }
-        else if (p->flags & PRIM_FLAG_FLIPV)
-        {
-            if (rot == 1)
-                sprite->ccb_YPos += (w + ch) << 16;
-            else // rot == 3
-                sprite->ccb_YPos -= (w + ch) << 16;
-            sprite->ccb_HDY = -sprite->ccb_HDY;
-        }
-    }
-    else
-    {
-        if (sx != 0x100 || sy != 0x100)
+        else
         {
             sprite->ccb_HDX = (sprite->ccb_HDX >> 8) * sx;
             sprite->ccb_VDY = (sprite->ccb_VDY >> 8) * sy;
-        }
-
-        if (p->flags & PRIM_FLAG_FLIPH)
-        {
-            if (rot == 0)
-                sprite->ccb_XPos += (w + cw) << 16;
-            else // rot == 2
-                sprite->ccb_XPos -= (w) << 16;
-            sprite->ccb_HDX = -sprite->ccb_HDX;
-        }
-        else if (p->flags & PRIM_FLAG_FLIPV)
-        {
-            if (rot == 0)
-                sprite->ccb_YPos += (h + ch) << 16;
-            else // rot == 2
-                sprite->ccb_YPos -= (h) << 16;
-            sprite->ccb_VDY = -sprite->ccb_VDY;
         }
     }
 

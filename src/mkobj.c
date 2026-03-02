@@ -283,14 +283,19 @@ void display_object_lists(XYTYPE *world,OBJECT *object_ptr)
                         prim.sx = object_ptr->oscale.u.xpos;
                         prim.sy = object_ptr->oscale.u.ypos;
 
+                        prim.x = objpos.u.xpos - pram_ptr->prpos.u.xpos;
+                        prim.y = objpos.u.ypos - pram_ptr->prpos.u.ypos;
+
                         if (object_ptr->oflags & M_FLIPH)
                         {
                             prim.flags |= PRIM_FLAG_FLIPH;
+                            prim.x += pram_ptr->prsize.u.xpos - 1;
                         }
 
                         if (object_ptr->oflags & M_FLIPV)
                         {
                             prim.flags |= PRIM_FLAG_FLIPV;
+                            prim.y += pram_ptr->prsize.u.ypos - 1;
                         }
 
                         // TODO jax ground grow Y offset
@@ -318,9 +323,6 @@ void display_object_lists(XYTYPE *world,OBJECT *object_ptr)
 								object_ptr->header.t_width, \
 								object_ptr->header.t_height);
                         */
-
-                        prim.x = objpos.u.xpos - pram_ptr->prpos.u.xpos;
-                        prim.y = objpos.u.ypos - pram_ptr->prpos.u.ypos;
 
 
 //WIN95: VERY CHEEZY HACK TO GET SMOKE SPEAR TO WORK!!!
@@ -402,11 +404,13 @@ if ( kludge_smoke_spear )
                         if (object_ptr->oflags & M_FLIPH)
                         {
                             prim.flags |= PRIM_FLAG_FLIPH;
+                            prim.x += object_ptr->header.t_width - 1;
                         }
 
                         if (object_ptr->oflags & M_FLIPV)
                         {
                             prim.flags |= PRIM_FLAG_FLIPV;
+                            prim.y += object_ptr->header.t_height - 1;
                         }
 
                         DrawPrim(&prim);

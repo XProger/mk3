@@ -180,7 +180,7 @@ void setup_score_ram(void)
 	SET_SCORE_RAM(sr_ptr,P1_BACKBAR_X,BACKBAR_Y,PWRBAR_LA,1);		// p1 bar backdrop
 	sr_ptr++;
 
-	SET_SCORE_RAM(sr_ptr,P2_BACKBAR_X,BACKBAR_Y,PWRBAR_RA,1);		// p2 bar backdrop
+	SET_SCORE_RAM(sr_ptr,P2_BACKBAR_X + BACKBAR_WIDTH - 1,BACKBAR_Y,PWRBAR_RA,1);		// p2 bar backdrop
 	sr_ptr++;
 
 	return;
@@ -640,8 +640,8 @@ void update_control_panel(void)
                     break;
 
                 case PWRBAR_LA:
-                    prim.x = P1_BACKBAR_X;
-                    prim.y = BACKBAR_Y;
+                    prim.x = sr_ptr->x0;
+                    prim.y = sr_ptr->y0;
                     prim.sx = 0x100;
                     prim.sy = 0x100;
                     prim.flags = 0;
@@ -651,8 +651,8 @@ void update_control_panel(void)
                     break;
 
                 case PWRBAR_RA:
-                    prim.x = P2_BACKBAR_X;
-                    prim.y = BACKBAR_Y;
+                    prim.x = sr_ptr->x0;
+                    prim.y = sr_ptr->y0;
                     prim.sx = 0x100;
                     prim.sy = 0x100;
                     prim.flags = PRIM_FLAG_FLIPH;
