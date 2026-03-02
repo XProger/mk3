@@ -278,8 +278,7 @@ void display_object_lists(XYTYPE *world,OBJECT *object_ptr)
 					while (pram_ptr->prsagptr != 0)
 					{
 #endif
-						/* add object to OT */
-						prim.flags = 0;
+                        prim.flags = 0;
                         prim.sx = object_ptr->oscale.u.xpos;
                         prim.sy = object_ptr->oscale.u.ypos;
 
@@ -666,8 +665,7 @@ void shadow_code(OBJECT *obj,short sadj)
 	P_RAM *pram_ptr;
 	short ypos,dist;
     PRIM prim;
-    // TODO shadows
-    return;
+
 	/* object shadow code  */
 	if (obj->oflags2 & M_SHADOW)
 	{
@@ -682,39 +680,27 @@ void shadow_code(OBJECT *obj,short sadj)
 		{
 #endif
 
-			/* add object to OT */
-			ypos=ground_y-worldtly.u.intpos+sadj;
-			dist=(ypos-(objpos.u.ypos-pram_ptr->prpos.u.ypos))/4;
-            /* TODO use scale instead
-			switch ((obj->oflags & (M_FLIPH+M_FLIPV))>>4)
-			{
-				case 0: // no flip
-					setXYWH(prim, objpos.u.xpos - pram_ptr->prpos.u.xpos, ypos - dist, obj->header.t_width, obj->header.t_height >> 2);
-					break;
-				case 1: // H flip
-					setXYWH(prim, objpos.u.xpos - pram_ptr->prpos.u.xpos + obj->header.t_width, ypos - dist, -(sint32)obj->header.t_width, obj->header.t_height >> 2);
-					break;
-				case 2: // V flip
-					ASSERT(0); // og bug?
-					setXYWH(prim, objpos.u.xpos - pram_ptr->prpos.u.xpos, ypos - dist + (obj->header.t_height >> 2), obj->header.t_width, -(obj->header.t_height >> 2));
-					break;
-				case 3: // H & V flip
-					ASSERT(0); // og bug?
-					setXYWH(prim, objpos.u.xpos - pram_ptr->prpos.u.xpos + obj->header.t_width, ypos - dist + (obj->header.t_height >> 2), -(sint32)obj->header.t_width, -(sint32)(obj->header.t_height >> 2));
-					break;
-			}
+            ypos = ground_y - worldtly.u.intpos + sadj;
+            dist = (ypos - (objpos.u.ypos - pram_ptr->prpos.u.ypos)) / 4;
 
-			setUVWH(prim,obj->header.t_xoffset,	\
-					obj->header.t_yoffset, \
-					obj->header.t_width, \
-					obj->header.t_height);
-            */
-			/* enable transluceny on shadows */
-			prim.flags = PRIM_FLAG_TRANS;
+            prim.flags = PRIM_FLAG_TRANS;// | PRIM_FLAG_FLOOR;
+            prim.sx = 0x100; // (160 - objpos.u.xpos) << 12; // TODO 3DO shadow skew feature
+            prim.sy = 0x100 >> 2;
+            prim.x = objpos.u.xpos - pram_ptr->prpos.u.xpos;
+            prim.y = ypos - dist;
+
+            if (obj->oflags & M_FLIPH)
+            {
+                prim.flags |= PRIM_FLAG_FLIPH;
+                prim.x += pram_ptr->prsize.u.xpos - 1;
+            }
+
+            ASSERT((obj->oflags & M_FLIPV) == 0);
+
             prim.clut = SHADOW_P;
             prim.image = obj->image;
 
-			DrawPrim(&prim);
+            DrawPrim(&prim);
 
 #if !MULTI_OFF
 			pram_ptr++;								/* next part of multipart image */

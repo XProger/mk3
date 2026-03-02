@@ -129,6 +129,7 @@ void app_blit(void)
         plut_prev = NULL;
     }
 
+    #if 0
     {
         static sint32 counter;
         char buf[32];
@@ -139,6 +140,7 @@ void app_blit(void)
         sprintf(buf, "%d", (int)counter);// fps);
         DrawText8(&con, context.sc_BitmapItems[context.sc_CurrentScreen], (uint8*)buf);
     }
+    #endif
 
     DisplayScreen(context.sc_ScreenItems[context.sc_CurrentScreen], NULL);
     context.sc_CurrentScreen ^= 1;
@@ -574,7 +576,14 @@ void DrawPrim(PRIM *p)
 
     sprite->ccb_HDDX = 0;
     sprite->ccb_HDDY = 0;
-    sprite->ccb_PIXC = (PPMPC_MF_8 | PPMPC_SF_8 | PPMPC_MS_PIN) | ((PPMPC_1S_CFBD | PPMPC_SF_8 | PPMPC_2S_PDC | (7 << PPMPC_MF_SHIFT)) << 16);
+    if (p->flags & PRIM_FLAG_TRANS) // shadow blending
+    {
+        sprite->ccb_PIXC = PPMPC_1S_CFBD | PPMPC_SF_8 | PPMPC_2S_PDC | (3 << PPMPC_MF_SHIFT);
+    }
+    else
+    {
+        sprite->ccb_PIXC = (PPMPC_MF_8 | PPMPC_SF_8 | PPMPC_MS_PIN) | ((PPMPC_1S_CFBD | PPMPC_SF_8 | PPMPC_2S_PDC | (7 << PPMPC_MF_SHIFT)) << 16);
+    }
     sprite->ccb_PRE0 = pre0;
     sprite->ccb_PRE1 = 0;
 }
