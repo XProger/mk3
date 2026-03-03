@@ -409,16 +409,18 @@ uint8 *special_fx_load(uint16 fxtype)
 {
 	uint8 *dest;
 
+    // TODO FATAL_LOAD
+
 	/* place art at end of loser buffer */
 	if ((uint32 *)finish_heap_ptr>=(uint32 *)p2_heap)
 	{
 		/* player 1 lost, stick at end of his heap */
-		dest=p2_heap;                           // place at end of p1 heap minus size of data to load
+		dest = p1_heap + PLAYER_HEAP_SIZE;  // place at end of p1 heap minus size of data to load
 	}
 	else
 	{
 		/* player 2 lost, stick at end of his heap */
-		dest=&player_heap[PLAYER_HEAP_SIZE];    // place at end of heap minus size of data
+		dest = p2_heap + PLAYER_HEAP_SIZE;  // place at end of heap minus size of data
 	}
 
     CallOnBigStack((void*)app_fread, texture_fx[fxtype], FATAL_LOAD, dest);
@@ -447,7 +449,7 @@ const char* goverlay_table[]=
 
 int generic_overlay_load(uint16 overnum)
 {
-    CallOnBigStack((void*)app_fread, goverlay_table[overnum], ASYNC_LOAD, player_heap);
+    CallOnBigStack((void*)app_fread, goverlay_table[overnum], ASYNC_LOAD, p1_heap);
     return(0);
 }
 
@@ -546,21 +548,21 @@ int level_overlay_load(uint16 level)
         return(0);
 
     // TODO mksken hack, use custom heap address for modules
-    if (level == 60)
-    {
-        memcpy(p2_heap, p1_heap, PLAYER_HEAP_SIZE / 2);
-        p1_heap = p2_heap;
-    }
+    //if (level == 60)
+    //{
+    //    memcpy(p2_heap, p1_heap, PLAYER_HEAP_SIZE);
+    //    p1_heap = p2_heap;
+    //}
 
     CallOnBigStack((void*)app_fread, level_overlay_table[level], 0, bkgd_heap);
     memcpy(&ovl, ovl_last, sizeof(OVL_HEADER));
     ovl_start = ovl_last_start;
 
     // TODO check mksken
-    if (level != 60)
-    {
-        p1_heap = player_heap;
-    }
+    //if (level != 60)
+    //{
+    //    p1_heap = player_heap;
+    //}
 
     return(0);
 }

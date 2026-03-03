@@ -138,9 +138,6 @@ void mkinit(void)
 	ADDRESS *display_list;
     PRIM prim;
 
-    p1_heap = &player_heap[0];
-    p2_heap = &player_heap[PLAYER_HEAP_SIZE / 2];
-	
 #if PROFILE	  
 	int vstart,vend;
 #endif

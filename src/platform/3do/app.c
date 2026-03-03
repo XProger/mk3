@@ -58,9 +58,14 @@ void mem_init(void)
 {
     MemInfo memInfoVRAM;
     AvailMem(&memInfoVRAM, MEMTYPE_DRAM);
-    printf("DRAM: %d\n", (int)memInfoVRAM.minfo_SysFree);
+    printf("DRAM: %dk\n", (int)memInfoVRAM.minfo_SysFree / 1024);
     AvailMem(&memInfoVRAM, MEMTYPE_VRAM);
-    printf("VRAM: %d\n", (int)memInfoVRAM.minfo_SysFree);
+    printf("VRAM: %dk of %dk\n", (int)memInfoVRAM.minfo_SysFree / 1024, VRAM_HEAP_SIZE / 1024);
+
+    if (VRAM_HEAP_SIZE > memInfoVRAM.minfo_SysFree)
+    {
+        printf("! OUT OF VRAM !");
+    }
 
     //DRAM = (uint8*)AllocMem(16 * 1024, MEMTYPE_DRAM);
     VRAM = (uint8*)AllocMem(memInfoVRAM.minfo_SysFree, MEMTYPE_VRAM); // reserve all VRAM just in case
@@ -178,7 +183,7 @@ int main(int argc, char **argv)
 {
     app_init();
 
-    while (VRAM != common_heap)
+    while (VRAM != vram_heap)
     {
         char buf[128];
         GrafCon con;

@@ -92,8 +92,6 @@ typedef int intptr_t;
 #define SEL_BKGD        1                       /* allow player to choose background cheat */
 #define MULTI_OFF 1                             /* if set, then mutli part objs are singles and alloc is different */
 #define SMOKE_PAGE      1                       /* set if want ultimate kombat code */
-#define ONE_FLOOR_BUFFER        1               /* set for only one floor buffer */
-#define BACKGROUND_COMPRESS 0                   /* if set then TPG files have been compressed */
 
 /*
  *      Miscellaneous Defines
@@ -339,36 +337,30 @@ typedef struct c_reg {
 
 /* Player Heap Area */
 #define COMMON_HEAP_SIZE    (64 * 1024)
-#define BKGD_HEAP_SIZE      (512 * 1024) // TODO reduce align to the actual bkgd data size
-#define PLAYER_HEAP_SIZE    (656 * 1024)
+#define BKGD_HEAP_SIZE      (320 * 1024)
+#define PLAYER_HEAP_SIZE    (672 * 1024)
 
 /*
  *	RAM
  */
-// TODO remove tpage infos
-__EXTERN__ uint16 tpages[3];
-__EXTERN__ uint16 bkgd_base_tpage;			/* base texture page for backgrounds */
-#define control_floor_tpage tpages[0]		/* tpage info for control panel texture page & floors */
-#define font_tpage          tpages[1]		/* tpage font */
-#define load_tpage          tpages[2]		/* loading message tpage */
-
 __EXTERN__ sint32 vbEvent;					/* event # for vblank routine */
 
 __EXTERN__ uint16 pad1_map_tbl[MAP_TBL_ENTRIES];			// remap table for joystick 1
 __EXTERN__ uint16 pad2_map_tbl[MAP_TBL_ENTRIES];			// remap table for joystick 2
 __EXTERN__ uint16 game_map_tbl[MAP_TBL_ENTRIES];			// table for non fight modes
 
+#define VRAM_HEAP_SIZE PLAYER_HEAP_SIZE
+
 #ifdef __3DO__
-    #define common_heap ((uint8*)0x0024b000)    // hardcoded VRAM address
+    #define vram_heap ((uint8*)0x0024b000)    // hardcoded VRAM address
 #else
-    __EXTERN__ uint8 common_heap[COMMON_HEAP_SIZE + BKGD_HEAP_SIZE];
+    __EXTERN__ uint8 vram_heap[VRAM_HEAP_SIZE];
 #endif
 
-__EXTERN__ uint8 player_heap[PLAYER_HEAP_SIZE];
+__EXTERN__ uint8 common_heap[COMMON_HEAP_SIZE + BKGD_HEAP_SIZE + PLAYER_HEAP_SIZE];
 #define bkgd_heap (common_heap + COMMON_HEAP_SIZE)
-
-__EXTERN__ uint8 *p1_heap;
-__EXTERN__ uint8 *p2_heap;
+#define p1_heap   (common_heap + COMMON_HEAP_SIZE + BKGD_HEAP_SIZE)
+#define p2_heap   vram_heap
 
 typedef struct {
     sint32 pal_off;

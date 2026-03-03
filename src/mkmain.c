@@ -687,8 +687,6 @@ uint16 play_1_round(void)
 	/* playm */
 	do_background(curback);				// -VSON- need to adjust for process sleep
 
-    p2_heap = p1_heap; // TODO players need more player_heap space
-
 	round_init();
 	update_knotches();
 	update_pmsg();
@@ -2834,9 +2832,9 @@ void player_heap_adj(void)
 	if (p1_obj->oheap==p2_obj->oheap)				// heap ptrs are different, no problem will exists
 	{
 		freeheap=(obj->oheap==p1_heap)?p2_heap:p1_heap;		// determine which heap not being used
-		finish_heap_ptr=((uint8 *)freeheap)+PLAYER_HEAP_SIZE/2;
+		finish_heap_ptr=((uint8 *)freeheap)+PLAYER_HEAP_SIZE;
 	}
-	else finish_heap_ptr=((uint8 *)obj->oheap)+PLAYER_HEAP_SIZE/2;
+	else finish_heap_ptr=((uint8 *)obj->oheap)+PLAYER_HEAP_SIZE;
 
 	return;
 }
