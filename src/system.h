@@ -110,7 +110,7 @@ typedef int intptr_t;
 
 // TODO use 256 words stack size
 #ifdef __3DO__
-#define STKSIZE (256)                                                   /* process stack size */
+#define STKSIZE (96)                                                    /* process stack size */
 #else
 #define STKSIZE (4096)                                                  /* process stack size */
 #endif

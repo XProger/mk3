@@ -15,13 +15,7 @@
 #include "mkmain.h"
 #include "mkani.h"
 
-#ifndef BLOCK_MEMOVERFLOW_CHECK
-int pheap_beginmark = 0xFFFFFFFF;
-#endif
-
-#ifndef BLOCK_MEMOVERFLOW_CHECK
-int pheap_endmark   = 0xFFFFFFFF;
-#endif
+//#define DEBUG_STACK // max STKSIZE check, platform dependent
 
 int InMainProc = 1;	// kludgy but will make a NULL
 
@@ -50,15 +44,20 @@ int loop;
 	pcount=0;
 #endif
 
-	// link up process ram into a list
-
-	for (loop=0;loop<NUM_PROCESS-1;loop++)
-	{
-		process_ram[loop].plink=&process_ram[loop+1];
-#ifndef BLOCK_MEMOVERFLOW_CHECK
-		process_ram[loop].endmark = 0xffffffff;
+    // link up process ram into a list
+    for (loop = 0; loop < NUM_PROCESS - 1; loop++)
+    {
+        process_ram[loop].plink = &process_ram[loop + 1];
+#ifdef DEBUG_STACK
+        {
+            sint32 i;
+            for (i = 0; i < STKSIZE - 2; i++)
+            {
+                process_ram[loop].Stack[i] = 0xDEADBEEF;
+            }
+        }
 #endif
-	}
+    }
 
 	process_ram[NUM_PROCESS-1].plink=NULL;
 
@@ -360,6 +359,29 @@ void validate_process(void)
 }
 #endif
 
+#ifdef DEBUG_STACK
+static sint32 max_stack_size;
+static sint32 max_stack_proc;
+
+void check_stksize(PROCESS *proc)
+{
+    sint32 i;
+
+    for (i = 0; i < STKSIZE - 2; i++)
+    {
+        if (proc->Stack[i] != 0xDEADBEEF)
+        {
+            if (STKSIZE - 2 - i > max_stack_size)
+            {
+                max_stack_size = STKSIZE - 2 - i;
+                max_stack_proc = proc->procid;
+            }
+            break;
+        }
+    }
+}
+#endif
+
 void process_dispatch(void)
 {
 	InMainProc = 0;
@@ -368,19 +390,15 @@ void process_dispatch(void)
 
 	POLLING;
 
-#ifndef BLOCK_MEMOVERFLOW_CHECK
-	{
-	int loop;
-	for (loop=0;loop<NUM_PROCESS-1;loop++)
-		if ( process_ram[loop].endmark != 0xffffffff )
-			Log("Stack overflow");
-
-	if ( pheap_beginmark != 0xFFFFFFFF )
-		Log("Player heap corubted");
-
-	if ( pheap_endmark != 0xFFFFFFFF )
-		Log("Player heap corubted");
-	}
+#ifdef DEBUG_STACK
+    {
+        sint32 loop;
+        for (loop = 0; loop < NUM_PROCESS - 1; loop++)
+        {
+            check_stksize(process_ram + loop);
+        }
+        printf("MAX STKSIZE: %d (%d)\n", max_stack_size, max_stack_proc);
+    }
 #endif
 
 	if (f_pause<PAUSE_OFF)

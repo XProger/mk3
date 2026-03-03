@@ -199,7 +199,7 @@ extern uint16 bt_jump[];
 
 #define MASK_JOYSTICK(_p) ((_p)->pdata.p_store4 & JOYSTICK_IN_A0(_p))	// 1, if mask==current joyvalue
 
-#define inc_downcount(_p) (_p)->pdata.p_downcount++
+#define inc_downcount(_p) /* (_p)->pdata.p_downcount++ */
 
 /* striek check, clear not test flag */
 #define strike_check_a0(_obj,_offset) strike_check(get_char_stk(_obj,_offset),0)

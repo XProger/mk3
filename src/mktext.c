@@ -666,8 +666,6 @@ static uint16 stringid = 0;
 				if (str_flags & STR_SCROLL)
 					obj->oflags2|=M_NOSCROLL;		// set no scroll bit
 
-				obj->osag=fptr;
-
 				obj->oxvel.pos=0;			// clear out position & vel info
 				obj->oyvel.pos=0;
 				obj->oxpos.pos=0;

@@ -128,8 +128,8 @@ void setup_player_1(void)
 	current_proc->procid=PID_P1;
 	make_player_1_obj();
 	current_proc->procid=tid;
-
-	if (p1_state==PS_ACTIVE)
+    // TODO restore P1 controls
+	if (0)//(p1_state==PS_ACTIVE)
 		p1_proc=process_create(PID_P1,joy_begin);
 	else p1_proc=process_create(PID_P1,drone_begin);
 
@@ -160,7 +160,7 @@ void setup_player_2(void)
 	current_proc->procid=tid;
 
 	// TODO restore 2 players game
-	if (0)//p2_state==PS_ACTIVE)
+	if (0)//(p2_state==PS_ACTIVE)
 		p2_proc=process_create(PID_P2,joy_begin);
 	else p2_proc=process_create(PID_P2,drone_begin);
 

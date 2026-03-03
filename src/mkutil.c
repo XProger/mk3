@@ -1666,17 +1666,15 @@ OBJECT *get_single_obj(uint32 frame, void *pal, uint16 palflag)
     OIMGTBL *img;
 
     img = (OIMGTBL*)frame;
-	obj=object_setup(img, pal, palflag & PFLAG_PALLOAD);         // flag: get a  pal
+    obj = object_setup(img, pal, palflag & PFLAG_PALLOAD);         // flag: get a  pal
+    ASSERT(obj);
 
-	obj->oheap=NULL;
-
-	obj->oimg=(void*)frame;
-
-	obj->osag = img->isagptr;
+    obj->oheap = NULL;
+    obj->oimg = (void*)frame;
     obj->osize.u.xpos = img->xsize;
     obj->osize.u.ypos = img->ysize;
 
-	return(obj);
+    return(obj);
 }
 
 /******************************************************************************
@@ -1748,33 +1746,25 @@ OBJECT *object_setup(OIMGTBL *frame, void *palram, uint16 getpal)
 ******************************************************************************/
 OBJECT *gbo_dmawnz(OIMGTBL *frame, void *palram)
 {
-	OBJECT *obj;
+    OBJECT* obj;
 
-	if ((obj=current_proc->pa8=get_object())==NULL)
-		ermac(5);
+    obj = current_proc->pa8 = get_object();
+    ASSERT(obj);
 
-	obj->oheap=NULL;
-
-	/* gbo3 */
-//WIN95: FIX_HARD_SONY_MEMORY_ADDRESSES
-//	if ((sint32)((frame+1)->isagptr)<0)
-//		palram=(frame+1)->isagptr;
-	if (palram == 0)
-		palram=(frame+1)->isagptr;
+    if (palram == 0)
+        palram = (frame + 1)->isagptr;
 
     palram = ABS_ADDR(&palram);
 
-    obj->opal = (uint16 *)palram;
-
-	obj->ozval=0;                                                   // initial z
-	obj->oimg=(void *)frame;
-	obj->osag=frame->isagptr;
+    obj->oheap = NULL;
+    obj->opal = (uint16*)palram;
+    obj->ozval = 0;                         // initial z
+    obj->oimg = (void *)frame;
     obj->osize.u.xpos = frame->xsize;
     obj->osize.u.ypos = frame->ysize;
+    obj->oflags &= 0xfff0;
 
-	obj->oflags&=0xfff0;
-
-	return(obj);
+    return(obj);
 }
 
 /******************************************************************************

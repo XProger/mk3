@@ -223,14 +223,13 @@ typedef struct object {
 	uint32 oblockmask;				/* mask to access correct bit with block bit array */
 	uint32 oflags2;					/* game flags, A7 */
 	OHEADER header;					/* object display information */
-	uint16 oid;						/* object id */
 	ADDRESS *oshape;				/* multipart shape */
+    uint16* opal;					/* palette id #, A8 */
     void *image;                    /* pointer to image data */
 	void *oimg;						/* pointer to image data table	*/
-	void *osag;						/* ptr to source address, A12 */
 	void *oheap;					/* ptr to start of heap for object */ // TODO REMOVE!
-	uint16 *opal;					/* palette id #, A8 */
-	uint16 stringid;				/* id for string object */
+    uint16 oid;						/* object id */
+    uint16 stringid;				/* id for string object */
 	XYTYPE osize;					/* size of object y:x, A9 */
 	XYTYPE oscale;					/* scale factor y:x */
 	uint16 oflags;					/* DMA control, flip stuff, A11 */

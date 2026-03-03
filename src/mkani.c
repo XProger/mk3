@@ -1406,11 +1406,9 @@ void animate(uint16 aniindex,OIMGTBL *frame,uint16 newflags)
 
     obj->osize.u.xpos = frame->xsize;
     obj->osize.u.ypos = frame->ysize;
-    obj->osag = frame->isagptr;
 
 	ganiof(frame,newflags);
 
-	/* gsagof sets osize, osag */
 	obj->oflags=newflags;
 
 	obj->oimg=frame;

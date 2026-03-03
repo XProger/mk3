@@ -375,7 +375,7 @@ JOY_ENTRY:
 	else goto JOY_DOWN;							// fighter is standing
 
 JOYE4:
-	current_proc->pdata.p_downcount=0;				// not down anymore
+	//current_proc->pdata.p_downcount=0;				// not down anymore
 	stance_setup();
 
 /************************************
@@ -1008,7 +1008,7 @@ JOY_DUCK_KICKH:
 
 	retract_strike(4);
 
-	current_proc->pdata.p_downcount+=0x26;						// count kick time as "down time"
+	//current_proc->pdata.p_downcount+=0x26;						// count kick time as "down time"
 
 	/* POST_JOY_DUCK_KICK */
 	if (JOYSTICK_IN_A0(current_proc) & MASK_JDOWN)
@@ -1028,7 +1028,7 @@ JOY_DUCK_KICKL:
 
 	retract_strike(2);
 
-	current_proc->pdata.p_downcount+=0x8;						// count kick time as "down time"
+	//current_proc->pdata.p_downcount+=0x8;						// count kick time as "down time"
 
 	/* POST_JOY_DUCK_KICK */
 	if (JOYSTICK_IN_A0(current_proc) & MASK_JDOWN)

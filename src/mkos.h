@@ -56,28 +56,27 @@ typedef struct ps_data {
 	ADDRESS p_store6;					/* sint32 storage #6 */
 	ADDRESS p_store7;					/* sint32 storage #7 */
 	ADDRESS p_store8;					/* sint32 storage #8 */
-	uint32 p_dronevar1;					/* drone variable 1 */
+	//uint32 p_dronevar1;					/* drone variable 1 */
 	uint16 p_otheract;				/* drone info: other dudes last action */
 	uint16 p_anirate;					/* animation speed */
 	uint16 p_anicount;				/* animation count */
 	uint16 p_action;					/* current action */
 	sint16 p_ganiy;					/* grounded animation point y */
 	uint16 p_flags;					/* more flags */
-	uint16 p_downcount;				/* # of ticks i have been ducking */
+	//uint16 p_downcount;				/* # of ticks i have been ducking */
 	uint16 p_stk;							/* strike table i am using */
 	uint16 p_hitby;						/* i was "hit by" this last */
 	uint16 p_damage;					// (16) - damage (for combo message)
 	uint16 p_power;					// (8)  - power (for invincibilities)
 	uint16 p_block;					// (8)  - block count
 	uint16 p_hit;						// (8)  - hit count
-    uint16 _padding;
+    //uint16 _padding;
 } PDATA;
 
 /* Process Structure */
 typedef struct process {
 	struct process *plink;			// link THIS MUST BE FIRST FIELD
 	PROC_CONTEXT	p_context;				// registers for context switching
-	uint32		endmark;				// Check for stack overflow
 	ADDRESS Stack[STKSIZE-2];       // Stack ram for process 
 	ADDRESS StackTop[2];			// Top of Stack with pad
 
