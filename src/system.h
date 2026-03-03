@@ -319,11 +319,11 @@ typedef union u_xytype {
 
 // context switch register storage 
 #ifdef __3DO__
-typedef struct CONTEXT_PSX {
+typedef struct c_reg {
     uint32 c_wakeup;    // resume point (pc / lr)
     uint32 c_stackptr;  // sp
     uint32 regs[8];     // r4–r11
-} CONTEXT_PSX;
+} PROC_CONTEXT;
 #define c_frameptr regs[7]
 #else
 typedef struct c_reg {
@@ -334,7 +334,7 @@ typedef struct c_reg {
 	ADDRESS _ecx;
 	ADDRESS _esi;
 	ADDRESS _edi;
-} CONTEXT_PSX;
+} PROC_CONTEXT;
 #endif
 
 /* Player Heap Area */
