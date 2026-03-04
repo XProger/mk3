@@ -373,7 +373,7 @@ grave_module:
     SW 0e0H                            ; ground y offset
     SW 320                             ; initial world x
     SW 0                               ; scroll left limit
-    SW 580                             ; scroll right limit
+    SW 640                             ; scroll right limit
 
     SD calla_grave + scroll_grave + dlists_grave
 
