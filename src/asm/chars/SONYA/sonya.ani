@@ -1,0 +1,2524 @@
+sonya_anitab1:
+	SD a_stance - $
+	SD a_walkf - $
+	SD a_walkb - $
+	SD a_turn - $
+	SD a_duck - $
+	SD a_duck_turn - $
+	SD a_duck_block - $
+	SD a_duck_hit - $
+	SD a_duck_punch - $
+	SD a_duck_kick_hi - $
+	SD a_duck_kick_lo - $
+	SD a_uppercut - $
+	SD a_block - $
+	SD a_victory - $
+	SD a_hipunch - $
+	SD a_lopunch - $
+	SD a_elbow - $
+	SD a_hikick - $
+	SD a_lokick - $
+	SD a_knee - $
+	SD a_sweep_kick - $
+	SD a_roundhouse - $
+	SD a_jump - $
+	SD a_jump_kick - $
+	SD a_flip_punch - $
+	SD a_flip_kick - $
+	SD a_fflip - $
+	SD a_bflip - $
+	SD a_hit_hi - $
+	SD a_hit_lo - $
+	SD a_knockdown - $
+	SD a_sweep_fall - $
+	SD a_stumble - $
+	SD a_getup - $
+	SD a_sweepup - $
+	SD a_throw - $
+	SD a_zap - $
+	SD a_dizzy - $
+	SD a_fb_kano - $
+	SD a_fb_sonya - $
+	SD a_fb_jax - $
+	SD a_fb_ind - $
+	SD a_fb_sz - $
+	SD a_fb_swat - $
+	SD a_fb_lia - $
+	SD a_fb_robo - $
+	SD a_fb_robo2 - $
+	SD a_fb_lao - $
+	SD a_fb_tusk - $
+	SD a_fb_sg - $
+	SD a_fb_st - $
+	SD a_fb_lk - $
+	SD a_fb_smoke - $
+	SD a_afb_kano - $
+	SD a_legged - $
+	SD a_projectile - $
+	SD a_shook - $
+	SD a_afb_robo2 - $
+	SD a_zoomed - $
+	SD 0
+	SD 0
+	SD a_back_broke - $
+	SD a_run - $
+	SD a_thudd - $
+	SD a_scared - $
+sonya_anitab2:
+	SD a_leg_grab - $
+	SD a_bike - $
+	SD 0
+	SD a_square - $
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+a_dummy:
+a_stance:
+	SD SBSTANCE1 - $
+	SD SBSTANCE2 - $
+	SD SBSTANCE3 - $
+	SD SBSTANCE4 - $
+	SD SBSTANCE5 - $
+	SD SBSTANCE6 - $
+	SD SBSTANCE7 - $
+	SD SBSTANCE8 - $
+	SD ani_jump
+	SD a_stance - $
+a_walkf:
+	SD SBWALK1 - $
+	SD SBWALK2 - $
+	SD SBWALK3 - $
+	SD SBWALK4 - $
+	SD SBWALK5 - $
+	SD SBWALK6 - $
+	SD SBWALK7 - $
+	SD SBWALK8 - $
+	SD SBWALK9 - $
+	SD ani_jump
+	SD a_walkf - $
+a_walkb:
+	SD SBWALK9 - $
+	SD SBWALK8 - $
+	SD SBWALK7 - $
+	SD SBWALK6 - $
+	SD SBWALK5 - $
+	SD SBWALK4 - $
+	SD SBWALK3 - $
+	SD SBWALK2 - $
+	SD SBWALK1 - $
+	SD ani_jump
+	SD a_walkb - $
+a_duck_turn:
+	SD SBDUCKTURN1 - $
+	SD SBDUCKTURN2 - $
+	SD ani_flip
+	SD SBDUCKTURN1 - $
+	SD SBDUCK3 - $
+	SD 0
+a_turn:
+	SD SBTURN1 - $
+	SD SBTURN2 - $
+	SD ani_flip
+	SD SBTURN1 - $
+	SD 0
+a_duck:
+	SD SBDUCK1 - $
+	SD SBDUCK2 - $
+	SD SBDUCK3 - $
+	SD 0
+a_duck_block:
+	SD SBDUCKBLOCK1 - $
+	SD SBDUCKBLOCK2 - $
+	SD SBDUCKBLOCK3 - $
+	SD 0
+a_duck_punch:
+	SD SBDUCKPUNCH1 - $
+	SD SBDUCKPUNCH2 - $
+	SD SBDUCKPUNCH3 - $
+	SD 0
+	SD SBDUCKPUNCH2 - $
+	SD SBDUCKPUNCH1 - $
+	SD SBDUCK3 - $
+	SD 0
+a_duck_hit:
+	SD SBDUCKHIT2 - $
+	SD SBDUCKHIT3 - $
+	SD SBDUCKHIT2 - $
+	SD SBDUCKHIT1 - $
+	SD 0
+a_duck_kick_hi:
+	SD SBDUCKHIKICK1 - $
+	SD SBDUCKHIKICK2 - $
+	SD SBDUCKHIKICK4 - $
+	SD 0
+	SD SBDUCKHIKICK3 - $
+	SD SBDUCKHIKICK2 - $
+	SD SBDUCKHIKICK1 - $
+	SD SBDUCK3 - $
+	SD 0
+a_duck_kick_lo:
+	SD SBDUCKLOKICK1 - $
+	SD SBDUCKLOKICK2 - $
+	SD SBDUCKLOKICK3 - $
+	SD 0
+	SD SBDUCKLOKICK2 - $
+	SD SBDUCKLOKICK1 - $
+	SD SBDUCK3 - $
+	SD 0
+a_uppercut:
+	SD SBUPPERCUT1 - $
+	SD SBUPPERCUT2 - $
+	SD SBUPPERCUT3 - $
+	SD SBUPPERCUT4 - $
+	SD ani_nosleep
+	SD SBUPPERCUT5 - $
+	SD 0
+	SD SBUPPERCUT6 - $
+	SD 0
+a_block:
+	SD SBHIBLOCK1 - $
+	SD SBHIBLOCK2 - $
+	SD SBHIBLOCK3 - $
+	SD 0
+a_elbow:
+	SD SBBELBO1 - $
+	SD SBBELBO2 - $
+	SD SBBELBO3 - $
+	SD 0
+	SD SBBELBO2 - $
+	SD SBBELBO1 - $
+	SD 0
+	SD ani_adjustx
+	SD 8
+	SD SBCOMBO1 - $
+	SD ani_adjustx
+	SD 8
+	SD SBCOMBO2 - $
+	SD SBCOMBO3 - $
+	SD ani_nosleep
+	SD SBCOMBO4 - $
+	SD 0
+	SD ani_adjustx
+	SD 8
+	SD SBCOMBO5 - $
+	SD ani_adjustx
+	SD 8
+	SD SBCOMBO6 - $
+	SD SBCOMBO7 - $
+	SD 0
+	SD ani_adjustx
+	SD 8
+	SD SBCOMBO8 - $
+	SD ani_adjustx
+	SD 8
+	SD SBCOMBO9 - $
+	SD SBCOMBO10 - $
+	SD SBCOMBO11 - $
+	SD SBCOMBO12 - $
+	SD 0
+	SD SBCOMBO11 - $
+	SD SBCOMBO10 - $
+	SD SBCOMBO9 - $
+	SD SBCOMBO8 - $
+	SD SBCOMBO2 - $
+	SD SBCOMBO1 - $
+	SD 0
+	SD ani_adjustx
+	SD 10
+	SD SBBELBO1 - $
+	SD ani_adjustx
+	SD 10
+	SD SBBELBO2 - $
+	SD SBBELBO3 - $
+	SD 0
+a_hipunch:
+	SD SBHIPUNCH1 - $
+	SD SBHIPUNCH2 - $
+	SD SBHIPUNCH3 - $
+	SD 0
+	SD SBHIPUNCH4 - $
+	SD SBHIPUNCH5 - $
+	SD SBHIPUNCH6 - $
+	SD 0
+	SD SBHIPUNCH5 - $
+	SD SBHIPUNCH4 - $
+	SD ani_jump
+	SD a_hipunch+((32*2)/8) - $
+	SD 0
+	SD SBHIPUNCH2 - $
+	SD SBHIPUNCH1 - $
+	SD 0
+	SD SBHIPUNCH7 - $
+	SD 0
+	SD SBHIPUNCH4 - $
+	SD SBLOPUNCH5 - $
+	SD ani_jump
+	SD a_lopunch+((32*6)/8) - $
+	SD 0
+	SD SBHIPUNCH5 - $
+	SD SBLOPUNCH2 - $
+	SD ani_jump
+	SD a_lopunch+((32*2)/8) - $
+	SD 0
+a_lopunch:
+	SD SBLOPUNCH1 - $
+	SD SBLOPUNCH2 - $
+	SD SBLOPUNCH3 - $
+	SD 0
+	SD SBLOPUNCH4 - $
+	SD SBLOPUNCH5 - $
+	SD SBLOPUNCH6 - $
+	SD 0
+	SD SBLOPUNCH5 - $
+	SD SBLOPUNCH4 - $
+	SD ani_jump
+	SD a_lopunch+((32*2)/8) - $
+	SD 0
+	SD SBLOPUNCH2 - $
+	SD SBLOPUNCH1 - $
+	SD 0
+	SD SBHIPUNCH7 - $
+	SD 0
+	SD SBLOPUNCH4 - $
+	SD SBLOPUNCH5 - $
+	SD ani_jump
+	SD a_hipunch+((32*6)/8) - $
+	SD 0
+	SD SBLOPUNCH4 - $
+	SD SBHIPUNCH5 - $
+	SD ani_jump
+	SD a_hipunch+((32*2)/8) - $
+a_jump:
+	SD SBJUMP1 - $
+	SD SBJUMP2 - $
+	SD SBJUMP3 - $
+	SD 0
+a_jump_kick:
+	SD SBJUMPKICK1 - $
+	SD SBJUMPKICK2 - $
+	SD SBJUMPKICK3 - $
+	SD 0
+	SD SBJUMPKICK2 - $
+	SD SBJUMPKICK1 - $
+	SD 0
+a_flip_kick:
+	SD SBFLIPKICK1 - $
+	SD SBFLIPKICK2 - $
+	SD SBFLIPKICK3 - $
+	SD 0
+	SD SBFLIPKICK2 - $
+	SD SBFLIPKICK1 - $
+	SD 0
+a_flip_punch:
+	SD SBFLIPUNCH1 - $
+	SD SBFLIPUNCH2 - $
+	SD SBFLIPUNCH3 - $
+	SD 0
+	SD SBFLIPUNCH2 - $
+	SD SBFLIPUNCH1 - $
+	SD 0
+a_fflip:
+	SD SBJUMPFLIP1 - $
+	SD SBJUMPFLIP2 - $
+	SD SBJUMPFLIP3 - $
+	SD SBJUMPFLIP4 - $
+	SD SBJUMPFLIP5 - $
+	SD SBJUMPFLIP6 - $
+	SD SBJUMPFLIP7 - $
+	SD SBJUMPFLIP8 - $
+	SD ani_jump
+	SD a_fflip+(32/8) - $
+a_bflip:
+	SD SBJUMPFLIP1 - $
+	SD SBJUMPFLIP8 - $
+	SD SBJUMPFLIP7 - $
+	SD SBJUMPFLIP6 - $
+	SD SBJUMPFLIP5 - $
+	SD SBJUMPFLIP4 - $
+	SD SBJUMPFLIP3 - $
+	SD SBJUMPFLIP2 - $
+	SD ani_jump
+	SD a_bflip+(32/8) - $
+a_stumble:
+	SD SBSTUMBLE1 - $
+	SD SBSTUMBLE2 - $
+	SD SBSTUMBLE3 - $
+	SD SBSTUMBLE4 - $
+	SD SBSTUMBLE5 - $
+	SD SBSTUMBLE6 - $
+	SD 0
+j_stumble:
+	SD SBSTUMBLE1 - $
+	SD SBSTUMBLE2 - $
+	SD SBSTUMBLE3 - $
+	SD SBSTUMBLE4 - $
+	SD SBSTUMBLE5 - $
+	SD SBSTUMBLE6 - $
+	SD ani_jump
+	SD j_stumble - $
+a_hit_hi:
+	SD SBHIHIT2 - $
+	SD SBHIHIT3 - $
+	SD SBHIHIT2 - $
+	SD SBHIHIT1 - $
+	SD 0
+a_hit_lo:
+	SD SBLOHIT2 - $
+	SD SBLOHIT3 - $
+	SD SBLOHIT2 - $
+	SD SBLOHIT1 - $
+	SD 0
+a_knockdown:
+	SD SBKNOCKDOWN1 - $
+	SD SBKNOCKDOWN2 - $
+	SD SBKNOCKDOWN3 - $
+	SD SBKNOCKDOWN4 - $
+	SD SBKNOCKDOWN5 - $
+	SD 0
+	SD SBKNOCKDOWN6 - $
+	SD SBKNOCKDOWN7 - $
+	SD 0
+a_getup:
+	SD SBGETUP1 - $
+	SD SBGETUP2 - $
+	SD SBGETUP3 - $
+	SD SBGETUP4 - $
+	SD SBGETUP5 - $
+	SD SBGETUP6 - $
+	SD 0
+a_throw:
+	SD SBFLIP1 - $
+	SD 0
+	SD SBFLIP2 - $
+	SD SBFLIP3 - $
+	SD SBFLIP4 - $
+	SD SBFLIP5 - $
+	SD SBFLIP6 - $
+	SD 0
+	SD SBFLIP5 - $
+	SD SBFLIP4 - $
+	SD 0
+a_afb_kano:
+	SD ani_offset_xy
+	SW -029h
+	SW -003h
+	SD SBKNOCKDOWN1 - $
+	SD ani_offset_xy
+	SW -02dh
+	SW 005h
+	SD SBKNOCKDOWN3 - $
+	SD ani_offset_xy
+	SW -036h
+	SW 014h
+	SD SBKNOCKDOWN4 - $
+	SD 0
+	SD SBKNOCKDOWN4 - $
+	SD SBKNOCKDOWN5 - $
+	SD SBKNOCKDOWN6 - $
+	SD SBKNOCKDOWN7 - $
+	SD 0
+a_fb_smoke:
+a_afb_robo2:
+	SD ani_offset_xy
+	SW -019h
+	SW -03bh
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW 016h
+	SW -052h
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 037h
+	SW -040h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 04fh
+	SW -026h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 066h
+	SW -017h
+	SD SBKNOCKDOWN6 - $
+	SD ani_offset_xy
+	SW 078h
+	SW 00fh
+	SD SBKNOCKDOWN6 - $
+	SD 0
+a_fb_lao:
+	SD ani_offset_xy
+	SW -01dh
+	SW 01ah
+	SD SBSTUMBLE1 - $
+	SD ani_offset_xy
+	SW 000h
+	SW 033h
+	SD SBSTUMBLE1 - $
+	SD ani_flip
+	SD ani_offset_xy
+	SW -022h
+	SW 01dh
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -046h
+	SW -00fh
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW -02ch
+	SW -057h
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 014h
+	SW -06dh
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 04fh
+	SW -070h
+	SD SBFLIPPED5 - $
+	SD ani_offset_xy
+	SW 05ah
+	SW -056h
+	SD SBFLIPPED5 - $
+	SD ani_offset_xy
+	SW 077h
+	SW 002h
+	SD SBFLIPPED5 - $
+	SD ani_offset_xy
+	SW 077h
+	SW 052h
+	SD SBFLIPPED5 - $
+	SD 0
+a_fb_tusk:
+	SD ani_offset_xy
+	SW -06eh
+	SW 000h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -05dh
+	SW -04ah
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW -00ch
+	SW -081h
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 040h
+	SW -057h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 04ch
+	SW -020h
+	SD SBFLIPPED5 - $
+	SD ani_offset_xy
+	SW 016h
+	SW 019h
+	SD SBFLIPPED5 - $
+	SD ani_offset_xy
+	SW -01fh
+	SW -014h
+	SD SBKNOCKDOWN6 - $
+	SD ani_offset_xy
+	SW -06ch
+	SW -005h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -051h
+	SW -05fh
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW 026h
+	SW -072h
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 072h
+	SW -00fh
+	SD SBFLIPPED5 - $
+	SD ani_offset_xy
+	SW 06bh
+	SW -001h
+	SD SBKNOCKDOWN6 - $
+	SD 0
+a_fb_sg:
+	SD ani_offset_xy
+	SW -03dh
+	SW -030h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -008h
+	SW -052h
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW -001h
+	SW -05eh
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 018h
+	SW -04fh
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 01ah
+	SW -035h
+	SD SBFLIPPED3 - $
+	SD ani_flip
+	SD ani_offset_xy
+	SW -015h
+	SW -009h
+	SD SBKNOCKDOWN7 - $
+	SD 0
+a_fb_st:
+	SD ani_offset_xy
+	SW -04ch
+	SW 000h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -041h
+	SW 007h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -02ah
+	SW 001h
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW -007h
+	SW 003h
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 00eh
+	SW 025h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW -00fh
+	SW -004h
+	SD SBKNOCKDOWN6 - $
+	SD ani_offset_xy
+	SW -023h
+	SW -004h
+	SD SBKNOCKDOWN6 - $
+	SD ani_offset_xy
+	SW -038h
+	SW -004h
+	SD SBKNOCKDOWN6 - $
+	SD ani_offset_xy
+	SW -060h
+	SW 019h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -067h
+	SW -00bh
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -03ch
+	SW -04ch
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW 02bh
+	SW -041h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 04ch
+	SW -018h
+	SD SBFLIPPED5 - $
+	SD ani_offset_xy
+	SW 05bh
+	SW -008h
+	SD SBKNOCKDOWN6 - $
+	SD 0
+a_fb_lk:
+	SD ani_offset_xy
+	SW -03dh
+	SW -001h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -03bh
+	SW 007h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -013h
+	SW 002h
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW 01dh
+	SW 000h
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 03eh
+	SW 003h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 088h
+	SW -01fh
+	SD SBFLIPPED4 - $
+	SD 0
+	SD SBFLIPPED5 - $
+	SD SBKNOCKDOWN5 - $
+	SD SBKNOCKDOWN6 - $
+	SD SBKNOCKDOWN7 - $
+	SD 0
+a_fb_kano:
+	SD ani_offset_xy
+	SW -031h
+	SW -015h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -00ch
+	SW -037h
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW 051h
+	SW -037h
+	SD SBFLIPPED3 - $
+	SD 0
+	SD SBFLIPPED4 - $
+	SD SBFLIPPED5 - $
+	SD SBKNOCKDOWN4 - $
+	SD SBKNOCKDOWN5 - $
+	SD 0
+a_fb_sonya:
+	SD ani_offset_xy
+	SW -01eh-8
+	SW 000h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW 003h-8
+	SW -003h
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW 034h-8
+	SW -01ah
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 076h-8
+	SW -021h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 0c0h-8
+	SW -026h
+	SD SBFLIPPED4 - $
+	SD 0
+	SD SBFLIPPED5 - $
+	SD SBKNOCKDOWN4 - $
+	SD SBKNOCKDOWN5 - $
+	SD 0
+a_fb_jax:
+	SD ani_offset_xy
+	SW -039h
+	SW -020h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -01ah
+	SW -043h
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW 01dh
+	SW -051h
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 04eh
+	SW -026h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 05ah
+	SW 010h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 054h
+	SW 009h
+	SD SBKNOCKDOWN6 - $
+	SD 0
+a_fb_ind:
+	SD ani_offset_xy
+	SW -053h
+	SW -022h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -03ch
+	SW -044h
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW -009h
+	SW -05ah
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 032h
+	SW -049h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 054h
+	SW -033h
+	SD SBKNOCKDOWN6 - $
+	SD ani_offset_xy
+	SW 060h
+	SW 000h
+	SD SBKNOCKDOWN6 - $
+	SD 0
+a_fb_sz:
+	SD ani_offset_xy
+	SW -043h
+	SW -040h
+	SD SBFLIPPED1 - $
+	SD ani_flip
+	SD ani_offset_xy
+	SW 052h
+	SW -02eh
+	SD SBFLIPPED5 - $
+	SD ani_offset_xy
+	SW 040h
+	SW -003h
+	SD SBFLIPPED5 - $
+	SD ani_offset_xy
+	SW 002h
+	SW -004h
+	SD SBKNOCKDOWN5 - $
+	SD ani_offset_xy
+	SW -03ah
+	SW -036h
+	SD SBKNOCKDOWN5 - $
+	SD ani_offset_xy
+	SW -060h
+	SW -05bh
+	SD SBKNOCKDOWN5 - $
+	SD 0
+a_fb_swat:
+	SD ani_offset_xy
+	SW -046h
+	SW -016h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -036h
+	SW -04fh
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW 034h
+	SW -056h
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 066h
+	SW -01dh
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 056h
+	SW 004h
+	SD SBKNOCKDOWN6 - $
+	SD 0
+a_fb_lia:
+	SD ani_offset_xy
+	SW -064h
+	SW 000h
+	SD SBSTUMBLE1 - $
+	SD ani_offset_xy
+	SW -073h
+	SW 003h
+	SD SBSTUMBLE1 - $
+	SD ani_offset_xy
+	SW -075h
+	SW -01eh
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -057h
+	SW -03dh
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -023h
+	SW -046h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW 01eh
+	SW -04eh
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW 0a8h
+	SW 012h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 08dh
+	SW 000h
+	SD SBKNOCKDOWN7 - $
+	SD 0
+a_fb_robo:
+	SD ani_offset_xy
+	SW -048h
+	SW -011h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -04ah
+	SW -03ch
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW -035h
+	SW -055h
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW 005h
+	SW -070h
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 03ch
+	SW -068h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 065h
+	SW -054h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 080h
+	SW -020h
+	SD SBFLIPPED5 - $
+	SD ani_offset_xy
+	SW 068h
+	SW -010h
+	SD SBKNOCKDOWN7 - $
+	SD 0
+a_fb_robo2:
+	SD ani_offset_xy
+	SW -023h
+	SW -007h
+	SD SBSTUMBLE1 - $
+	SD ani_offset_xy
+	SW -024h
+	SW -022h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -009h
+	SW -02fh
+	SD SBFLIPPED2 - $
+	SD ani_offset_xy
+	SW 020h
+	SW -027h
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 030h
+	SW -005h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 01eh
+	SW 000h
+	SD SBFLIPPED5 - $
+	SD ani_offset_xy
+	SW -00eh
+	SW -010h
+	SD SBKNOCKDOWN7 - $
+	SD 0
+a_legged:
+	SD ani_offset_xy
+	SW -050h-8
+	SW 003h
+	SD SBKNOCKDOWN1 - $
+	SD ani_offset_xy
+	SW -03bh-8
+	SW -029h
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW 001h-8
+	SW -04ah
+	SD SBFLIPPED3 - $
+	SD ani_offset_xy
+	SW 03fh-8
+	SW -026h
+	SD SBFLIPPED4 - $
+	SD ani_offset_xy
+	SW 077h-8
+	SW 000h
+	SD SBFLIPPED5 - $
+	SD 0
+a_zoomed:
+	SD ani_offset_xy
+	SW 061h
+	SW -022h
+	SD SBKNOCKDOWN3 - $
+	SD ani_offset_xy
+	SW 057h
+	SW 001h
+	SD SBKNOCKDOWN4 - $
+	SD ani_offset_xy
+	SW 027h
+	SW 009h
+	SD SBKNOCKDOWN5 - $
+	SD ani_offset_xy
+	SW -030h
+	SW 012h
+	SD SBKNOCKDOWN5 - $
+	SD ani_offset_xy
+	SW -085h
+	SW -00dh
+	SD SBFLIPPED1 - $
+	SD ani_offset_xy
+	SW -029h
+	SW -05ch
+	SD SBFLIPPED3 - $
+	SD 0
+	SD SBFLIPPED3 - $
+	SD SBFLIPPED4 - $
+	SD SBFLIPPED5 - $
+	SD SBKNOCKDOWN5 - $
+	SD SBKNOCKDOWN6 - $
+	SD SBKNOCKDOWN7 - $
+	SD 0
+a_shook:
+	SD ani_offset_xy
+	SW -04dh
+	SW -013h
+	SD SBSTUMBLE1 - $
+	SD ani_offset_xy
+	SW -034h
+	SW -02bh
+	SD SBSTUMBLE1 - $
+	SD ani_offset_xy
+	SW -01ah
+	SW -024h
+	SD SBSTUMBLE1 - $
+	SD 0
+	SD ani_offset_xy
+	SW -01dh
+	SW -024h
+	SD SBSTUMBLE1 - $
+	SD ani_offset_xy
+	SW -036h
+	SW -032h
+	SD SBSTUMBLE1 - $
+	SD ani_offset_xy
+	SW -040h
+	SW -032h
+	SD SBSTUMBLE1 - $
+	SD ani_offset_xy
+	SW -036h
+	SW -032h
+	SD SBSTUMBLE1 - $
+	SD 0
+a_sweepup:
+	SD SBSWEEPUP1 - $
+	SD SBSWEEPUP2 - $
+	SD SBSWEEPUP3 - $
+	SD SBSWEEPUP4 - $
+	SD SBSWEEPUP5 - $
+	SD 0
+a_sweep_fall:
+	SD SBSWEEPFALL1 - $
+	SD SBSWEEPFALL2 - $
+	SD SBSWEEPFALL3 - $
+	SD SBSWEEPFALL4 - $
+	SD SBSWEEPFALL5 - $
+	SD 0
+	SD SBSWEEPFALL6 - $
+	SD 0
+a_dizzy:
+	SD SBSTUNNED1 - $
+	SD SBSTUNNED2 - $
+	SD SBSTUNNED3 - $
+	SD SBSTUNNED4 - $
+	SD SBSTUNNED5 - $
+	SD SBSTUNNED6 - $
+	SD SBSTUNNED7 - $
+	SD ani_jump
+	SD a_dizzy - $
+a_leg_grab:
+	SD ani_adjustx
+	SD 12
+	SD SBLEGTHRO1 - $
+	SD ani_adjustx
+	SD 12
+	SD SBLEGTHRO2 - $
+	SD ani_adjustxy
+	SW 12
+	SW 0
+	SD SBLEGTHRO3 - $
+	SD SBLEGTHRO4 - $
+	SD SBLEGTHRO5 - $
+	SD SBLEGTHRO6 - $
+	SD SBLEGTHRO7 - $
+	SD 0
+	SD SBLEGTHRO7 - $
+	SD SBLEGTHRO6 - $
+	SD SBLEGTHRO5 - $
+	SD SBLEGTHRO4 - $
+	SD SBLEGTHRO3 - $
+	SD 0
+	SD SBLEGTHRO2 - $
+	SD SBLEGTHRO1 - $
+	SD 0
+a_run:
+	SD SBRUN1 - $
+	SD SBRUN2 - $
+run_loop:
+	SD SBRUN3 - $
+	SD SBRUN4 - $
+	SD SBRUN5 - $
+	SD ani_calla
+	SD rsnd_footstep
+	SD SBRUN6 - $
+	SD SBRUN7 - $
+	SD SBRUN8 - $
+	SD SBRUN9 - $
+	SD SBRUN10 - $
+	SD ani_calla
+	SD rsnd_footstep
+	SD SBRUN11 - $
+	SD ani_jump
+	SD run_loop - $
+a_hikick:
+	SD SBLOKICK2 - $
+	SD SBLOKICK3 - $
+	SD SBHIKICK1 - $
+	SD SBHIKICK2 - $
+	SD SBHIKICK3 - $
+	SD SBHIKICK4 - $
+	SD 0
+	SD SBHIKICK3 - $
+	SD SBHIKICK2 - $
+	SD SBHIKICK1 - $
+	SD SBLOKICK3 - $
+	SD SBLOKICK2 - $
+	SD 0
+a_lokick:
+	SD SBLOKICK1 - $
+	SD SBLOKICK2 - $
+	SD SBLOKICK3 - $
+	SD SBLOKICK4 - $
+	SD SBLOKICK5 - $
+	SD SBLOKICK6 - $
+	SD 0
+	SD SBLOKICK5 - $
+	SD SBLOKICK4 - $
+	SD SBLOKICK3 - $
+	SD SBLOKICK2 - $
+	SD SBLOKICK1 - $
+	SD 0
+a_knee:
+	SD SBKNEEKICK1 - $
+	SD SBKNEEKICK2 - $
+	SD SBKNEEKICK3 - $
+	SD 0
+	SD SBKNEEKICK2 - $
+	SD SBKNEEKICK1 - $
+	SD 0
+a_sweep_kick:
+	SD SBSWEEPKICK1 - $
+	SD SBSWEEPKICK2 - $
+	SD SBSWEEPKICK3 - $
+	SD ani_calla
+	SD sweep_sounds
+	SD SBSWEEPKICK4 - $
+	SD SBSWEEPKICK5 - $
+	SD 0
+	SD SBSWEEPKICK6 - $
+	SD SBSWEEPKICK7 - $
+	SD 0
+a_roundhouse:
+	SD SBSPINKICK1 - $
+	SD SBSPINKICK2 - $
+	SD SBSPINKICK3 - $
+	SD 0
+	SD SBSPINKICK4 - $
+	SD SBSPINKICK5 - $
+	SD SBSPINKICK6 - $
+	SD SBSPINKICK7 - $
+	SD SBSPINKICK8 - $
+	SD 0
+a_victory:
+	SD SBVICTORY1 - $
+	SD SBVICTORY2 - $
+	SD SBVICTORY3 - $
+	SD 0
+	SD SBVICTORY4 - $
+	SD SBVICTORY5 - $
+	SD SBVICTORY6 - $
+	SD SBVICTORY7 - $
+	SD SBVICTORY8 - $
+	SD 0
+a_zap:
+	SD ani_calla
+	SD sonya_zap_pal
+	SD SBENG1 - $
+	SD SBENG2 - $
+	SD SBENG3 - $
+	SD SBENG4 - $
+	SD ani_sladd
+	SD SBENG5 - $
+	SD ani_calla
+	SD player_normpal
+	SD SBTHROWPRO4 - $
+	SD 0
+	SD SBENG1 - $
+	SD SBENG2 - $
+	SD SBENG3 - $
+	SD SBENG4 - $
+	SD 0
+a_sonya_drop:
+	SD SBDROP01 - $
+	SD SBDROP02 - $
+	SD SBDROP03 - $
+	SD SBDROP04 - $
+	SD SBDROP05 - $
+	SD SBDROP5B - $
+	SD 0
+	SD SBDROP06 - $
+	SD SBDROP07 - $
+	SD SBDROP08 - $
+	SD SBDROP09 - $
+	SD SBDROP10 - $
+	SD SBDROP11 - $
+	SD SBDROP12 - $
+	SD SBDROP13 - $
+	SD 0
+a_projectile:
+a_proj_loop:
+	SD SBZAP6 - $
+	SD SBZAP7 - $
+	SD SBZAP8 - $
+	SD SBZAP9 - $
+	SD ani_jump
+	SD a_proj_loop - $
+	SD 0
+	SD SBZAP10 - $
+	SD SBZAP11 - $
+	SD SBZAP12 - $
+	SD SBZAP13 - $
+	SD SBZAP14 - $
+	SD SBZAP15 - $
+	SD SBZAP16 - $
+	SD 0
+a_bike:
+	SD ani_calla
+	SD sans_repell_3
+	SD ani_adjustxy
+	SW 005h
+	SW 00ah
+	SD SBBIKE1 - $
+	SD ani_calla
+	SD sans_repell_3
+	SD ani_adjustxy
+	SW 005h
+	SW 00ah
+	SD SBBIKE2 - $
+	SD ani_calla
+	SD sans_repell_3
+	SD ani_adjustxy
+	SW 005h
+	SW 00ah
+	SD SBBIKE3 - $
+	SD 0
+j_bike:
+	SD SBBIKE4 - $
+	SD SBBIKE5 - $
+	SD SBBIKE6 - $
+	SD SBBIKE7 - $
+	SD SBBIKE8 - $
+	SD SBBIKE9 - $
+	SD SBBIKE8 - $
+	SD SBBIKE7 - $
+	SD SBBIKE6 - $
+	SD SBBIKE5 - $
+	SD ani_jump
+	SD j_bike - $
+	SD 0
+	SD SBBIKE3 - $
+	SD SBBIKE2 - $
+	SD SBBIKE1 - $
+	SD 0
+a_scared:
+	SD SBSCARED2 - $
+	SD 0
+a_thudd:
+	SD SBTHUD1 - $
+	SD SBTHUD2 - $
+	SD SBTHUD3 - $
+	SD SBTHUD4 - $
+	SD SBTHUD5 - $
+	SD SBTHUD6 - $
+	SD 0
+a_square:
+	SD SBFLIPUNCH1 - $
+	SD SBFLIPUNCH2 - $
+	SD SBAIRPUNCH1 - $
+	SD 0
+SBSTANCE1:
+	SD SBSTANCE1_SUB - $, 0
+SBSTANCE1_SUB:
+	SD img_stance1 - $
+	SW 51, 108, 18, -10
+	SD pal_a - $
+SBAIRPUNCH1:
+	SD SBAIRPUNCH1_SUB - $, 0
+SBAIRPUNCH1_SUB:
+	SD img_airpunch1 - $
+	SW 130, 48, 61, -9
+SBSTANCE2:
+	SD SBSTANCE2_SUB - $, 0
+SBSTANCE2_SUB:
+	SD img_stance2 - $
+	SW 47, 107, 18, -11
+SBSTANCE3:
+	SD SBSTANCE3_SUB - $, 0
+SBSTANCE3_SUB:
+	SD img_stance3 - $
+	SW 46, 106, 18, -12
+SBSTANCE4:
+	SD SBSTANCE4_SUB - $, 0
+SBSTANCE4_SUB:
+	SD img_stance4 - $
+	SW 46, 106, 18, -12
+SBSTANCE5:
+	SD SBSTANCE5_SUB - $, 0
+SBSTANCE5_SUB:
+	SD img_stance5 - $
+	SW 46, 108, 18, -10
+SBSTANCE6:
+	SD SBSTANCE6_SUB - $, 0
+SBSTANCE6_SUB:
+	SD img_stance6 - $
+	SW 52, 109, 18, -9
+SBSTANCE7:
+	SD SBSTANCE7_SUB - $, 0
+SBSTANCE7_SUB:
+	SD img_stance7 - $
+	SW 55, 109, 18, -9
+SBSTANCE8:
+	SD SBSTANCE8_SUB - $, 0
+SBSTANCE8_SUB:
+	SD img_stance8 - $
+	SW 55, 109, 18, -9
+SBWALK1:
+	SD SBWALK1_SUB - $, 0
+SBWALK1_SUB:
+	SD img_walk1 - $
+	SW 62, 110, 26, -8
+SBWALK2:
+	SD SBWALK2_SUB - $, 0
+SBWALK2_SUB:
+	SD img_walk2 - $
+	SW 58, 112, 21, -7
+SBWALK3:
+	SD SBWALK3_SUB - $, 0
+SBWALK3_SUB:
+	SD img_walk3 - $
+	SW 58, 111, 21, -6
+SBWALK4:
+	SD SBWALK4_SUB - $, 0
+SBWALK4_SUB:
+	SD img_walk4 - $
+	SW 58, 111, 21, -7
+SBWALK5:
+	SD SBWALK5_SUB - $, 0
+SBWALK5_SUB:
+	SD img_walk5 - $
+	SW 58, 109, 21, -8
+SBWALK6:
+	SD SBWALK6_SUB - $, 0
+SBWALK6_SUB:
+	SD img_walk6 - $
+	SW 58, 108, 20, -9
+SBWALK7:
+	SD SBWALK7_SUB - $, 0
+SBWALK7_SUB:
+	SD img_walk7 - $
+	SW 58, 109, 20, -8
+SBWALK8:
+	SD SBWALK8_SUB - $, 0
+SBWALK8_SUB:
+	SD img_walk8 - $
+	SW 58, 109, 20, -8
+SBWALK9:
+	SD SBWALK9_SUB - $, 0
+SBWALK9_SUB:
+	SD img_walk9 - $
+	SW 58, 109, 21, -8
+SBTURN1:
+	SD SBTURN1_SUB - $, 0
+SBTURN1_SUB:
+	SD img_turn1 - $
+	SW 46, 108, 16, -10
+SBTURN2:
+	SD SBTURN2_SUB - $, 0
+SBTURN2_SUB:
+	SD img_turn2 - $
+	SW 43, 108, 15, -10
+SBDUCK1:
+	SD SBDUCK1_SUB - $, 0
+SBDUCK1_SUB:
+	SD img_duck1 - $
+	SW 50, 94, 25, -24
+SBDUCK2:
+	SD SBDUCK2_SUB - $, 0
+SBDUCK2_SUB:
+	SD img_duck2 - $
+	SW 43, 75, 20, -43
+SBDUCK3:
+	SD SBDUCK3_SUB - $, 0
+SBDUCK3_SUB:
+	SD img_duck3 - $
+	SW 45, 61, 22, -57
+SBDUCKTURN1:
+	SD SBDUCKTURN1_SUB - $, 0
+SBDUCKTURN1_SUB:
+	SD img_duckturn1 - $
+	SW 45, 64, 27, -54
+SBDUCKTURN2:
+	SD SBDUCKTURN2_SUB - $, 0
+SBDUCKTURN2_SUB:
+	SD img_duckturn2 - $
+	SW 45, 64, 22, -54
+SBDUCKBLOCK1:
+	SD SBDUCKBLOCK1_SUB - $, 0
+SBDUCKBLOCK1_SUB:
+	SD img_duckblock1 - $
+	SW 46, 60, 23, -59
+SBDUCKBLOCK2:
+	SD SBDUCKBLOCK2_SUB - $, 0
+SBDUCKBLOCK2_SUB:
+	SD img_duckblock2 - $
+	SW 44, 71, 20, -47
+SBDUCKBLOCK3:
+	SD SBDUCKBLOCK3_SUB - $, 0
+SBDUCKBLOCK3_SUB:
+	SD img_duckblock3 - $
+	SW 50, 77, 25, -41
+SBDUCKHIT2:
+	SD SBDUCKHIT2_SUB - $, 0
+SBDUCKHIT2_SUB:
+	SD img_duckhit2 - $
+	SW 50, 69, 30, -49
+SBDUCKHIT3:
+	SD SBDUCKHIT3_SUB - $, 0
+SBDUCKHIT3_SUB:
+	SD img_duckhit3 - $
+	SW 54, 69, 34, -50
+SBDUCKHIT1:
+	SD SBDUCKHIT1_SUB - $, 0
+SBDUCKHIT1_SUB:
+	SD img_duckhit1 - $
+	SW 46, 63, 26, -56
+SBDUCKPUNCH1:
+	SD SBDUCKPUNCH1_SUB - $, 0
+SBDUCKPUNCH1_SUB:
+	SD img_duckpunch1 - $
+	SW 44, 62, 23, -56
+SBDUCKPUNCH2:
+	SD SBDUCKPUNCH2_SUB - $, 0
+SBDUCKPUNCH2_SUB:
+	SD img_duckpunch2 - $
+	SW 46, 64, 22, -54
+SBDUCKPUNCH3:
+	SD SBDUCKPUNCH3_SUB - $, 0
+SBDUCKPUNCH3_SUB:
+	SD img_duckpunch3 - $
+	SW 66, 64, 22, -55
+SBDUCKHIKICK1:
+	SD SBDUCKHIKICK1_SUB - $, 0
+SBDUCKHIKICK1_SUB:
+	SD img_duckhikick1 - $
+	SW 50, 61, 22, -64
+SBDUCKHIKICK2:
+	SD SBDUCKHIKICK2_SUB - $, 0
+SBDUCKHIKICK2_SUB:
+	SD img_duckhikick2 - $
+	SW 46, 58, 10, -66
+SBDUCKHIKICK4:
+	SD SBDUCKHIKICK4_SUB - $, 0
+SBDUCKHIKICK4_SUB:
+	SD img_duckhikick4 - $
+	SW 64, 80, 10, -44
+SBDUCKHIKICK3:
+	SD SBDUCKHIKICK3_SUB - $, 0
+SBDUCKHIKICK3_SUB:
+	SD img_duckhikick3 - $
+	SW 61, 55, 10, -70
+SBDUCKLOKICK1:
+	SD SBDUCKLOKICK1_SUB - $, 0
+SBDUCKLOKICK1_SUB:
+	SD img_ducklokick1 - $
+	SW 48, 58, 18, -66
+SBDUCKLOKICK2:
+	SD SBDUCKLOKICK2_SUB - $, 0
+SBDUCKLOKICK2_SUB:
+	SD img_ducklokick2 - $
+	SW 70, 57, 13, -67
+SBDUCKLOKICK3:
+	SD SBDUCKLOKICK3_SUB - $, 0
+SBDUCKLOKICK3_SUB:
+	SD img_ducklokick3 - $
+	SW 90, 48, 13, -76
+SBUPPERCUT1:
+	SD SBUPPERCUT1_SUB - $, 0
+SBUPPERCUT1_SUB:
+	SD img_uppercut1 - $
+	SW 63, 60, 43, -57
+SBUPPERCUT2:
+	SD SBUPPERCUT2_SUB - $, 0
+SBUPPERCUT2_SUB:
+	SD img_uppercut2 - $
+	SW 50, 75, 29, -43
+SBUPPERCUT3:
+	SD SBUPPERCUT3_SUB - $, 0
+SBUPPERCUT3_SUB:
+	SD img_uppercut3 - $
+	SW 78, 85, 30, -33
+SBUPPERCUT4:
+	SD SBUPPERCUT4_SUB - $, 0
+SBUPPERCUT4_SUB:
+	SD img_uppercut4 - $
+	SW 82, 98, 30, -20
+SBUPPERCUT5:
+	SD SBUPPERCUT5_SUB - $, 0
+SBUPPERCUT5_SUB:
+	SD img_uppercut5 - $
+	SW 66, 124, 30, 5
+SBUPPERCUT6:
+	SD SBUPPERCUT6_SUB - $, 0
+SBUPPERCUT6_SUB:
+	SD img_uppercut6 - $
+	SW 51, 133, 25, 14
+SBHIBLOCK1:
+	SD SBHIBLOCK1_SUB - $, 0
+SBHIBLOCK1_SUB:
+	SD img_hiblock1 - $
+	SW 48, 106, 18, -12
+SBHIBLOCK2:
+	SD SBHIBLOCK2_SUB - $, 0
+SBHIBLOCK2_SUB:
+	SD img_hiblock2 - $
+	SW 46, 106, 18, -12
+SBHIBLOCK3:
+	SD SBHIBLOCK3_SUB - $, 0
+SBHIBLOCK3_SUB:
+	SD img_hiblock3 - $
+	SW 45, 106, 18, -12
+SBVICTORY1:
+	SD SBVICTORY1_SUB - $, 0
+SBVICTORY1_SUB:
+	SD img_victory1 - $
+	SW 58, 110, 32, -8
+SBVICTORY2:
+	SD SBVICTORY2_SUB - $, 0
+SBVICTORY2_SUB:
+	SD img_victory2 - $
+	SW 48, 113, 34, -5
+SBVICTORY3:
+	SD SBVICTORY3_SUB - $, 0
+SBVICTORY3_SUB:
+	SD img_victory3 - $
+	SW 41, 111, 35, -5
+SBVICTORY4:
+	SD SBVICTORY4_SUB - $, 0
+SBVICTORY4_SUB:
+	SD img_victory4 - $
+	SW 65, 112, 54, -4
+SBVICTORY5:
+	SD SBVICTORY5_SUB - $, 0
+SBVICTORY5_SUB:
+	SD img_victory5 - $
+	SW 51, 112, 45, -6
+SBVICTORY6:
+	SD SBVICTORY6_SUB - $, 0
+SBVICTORY6_SUB:
+	SD img_victory6 - $
+	SW 42, 112, 26, -6
+SBVICTORY7:
+	SD SBVICTORY7_SUB - $, 0
+SBVICTORY7_SUB:
+	SD img_victory7 - $
+	SW 45, 111, 19, -8
+SBVICTORY8:
+	SD SBVICTORY8_SUB - $, 0
+SBVICTORY8_SUB:
+	SD img_victory8 - $
+	SW 43, 111, 18, -8
+SBHIPUNCH1:
+	SD SBHIPUNCH1_SUB - $, 0
+SBHIPUNCH1_SUB:
+	SD img_hipunch1 - $
+	SW 48, 108, 20, -9
+SBHIPUNCH2:
+	SD SBHIPUNCH2_SUB - $, 0
+SBHIPUNCH2_SUB:
+	SD img_hipunch2 - $
+	SW 62, 107, 22, -10
+SBHIPUNCH3:
+	SD SBHIPUNCH3_SUB - $, 0
+SBHIPUNCH3_SUB:
+	SD img_hipunch3 - $
+	SW 77, 104, 24, -13
+SBHIPUNCH4:
+	SD SBHIPUNCH4_SUB - $, 0
+SBHIPUNCH4_SUB:
+	SD img_hipunch4 - $
+	SW 68, 105, 24, -12
+SBHIPUNCH5:
+	SD SBHIPUNCH5_SUB - $, 0
+SBHIPUNCH5_SUB:
+	SD img_hipunch5 - $
+	SW 67, 104, 23, -13
+SBHIPUNCH6:
+	SD SBHIPUNCH6_SUB - $, 0
+SBHIPUNCH6_SUB:
+	SD img_hipunch6 - $
+	SW 82, 101, 22, -16
+SBHIPUNCH7:
+	SD SBHIPUNCH7_SUB - $, 0
+SBHIPUNCH7_SUB:
+	SD img_hipunch7 - $
+	SW 60, 107, 19, -10
+SBLOPUNCH5:
+	SD SBLOPUNCH5_SUB - $, 0
+SBLOPUNCH5_SUB:
+	SD img_lopunch5 - $
+	SW 68, 100, 23, -17
+SBLOPUNCH2:
+	SD SBLOPUNCH2_SUB - $, 0
+SBLOPUNCH2_SUB:
+	SD img_lopunch2 - $
+	SW 68, 103, 22, -14
+SBLOPUNCH1:
+	SD SBLOPUNCH1_SUB - $, 0
+SBLOPUNCH1_SUB:
+	SD img_lopunch1 - $
+	SW 46, 105, 18, -12
+SBLOPUNCH3:
+	SD SBLOPUNCH3_SUB - $, 0
+SBLOPUNCH3_SUB:
+	SD img_lopunch3 - $
+	SW 82, 99, 24, -18
+SBLOPUNCH4:
+	SD SBLOPUNCH4_SUB - $, 0
+SBLOPUNCH4_SUB:
+	SD img_lopunch4 - $
+	SW 63, 100, 24, -17
+SBLOPUNCH6:
+	SD SBLOPUNCH6_SUB - $, 0
+SBLOPUNCH6_SUB:
+	SD img_lopunch6 - $
+	SW 82, 97, 19, -20
+SBBELBO1:
+	SD SBBELBO1_SUB - $, 0
+SBBELBO1_SUB:
+	SD img_belbo1 - $
+	SW 54, 97, 25, -21
+SBBELBO2:
+	SD SBBELBO2_SUB - $, 0
+SBBELBO2_SUB:
+	SD img_belbo2 - $
+	SW 55, 97, 18, -21
+SBBELBO3:
+	SD SBBELBO3_SUB - $, 0
+SBBELBO3_SUB:
+	SD img_belbo3 - $
+	SW 62, 100, 20, -19
+SBCOMBO1:
+	SD SBCOMBO1_SUB - $, 0
+SBCOMBO1_SUB:
+	SD img_combo1 - $
+	SW 64, 106, 14, -11
+SBCOMBO2:
+	SD SBCOMBO2_SUB - $, 0
+SBCOMBO2_SUB:
+	SD img_combo2 - $
+	SW 53, 105, 14, -13
+SBCOMBO3:
+	SD SBCOMBO3_SUB - $, 0
+SBCOMBO3_SUB:
+	SD img_combo3 - $
+	SW 78, 103, 17, -14
+SBCOMBO4:
+	SD SBCOMBO4_SUB - $, 0
+SBCOMBO4_SUB:
+	SD img_combo4 - $
+	SW 78, 94, 22, -23
+SBCOMBO5:
+	SD SBCOMBO5_SUB - $, 0
+SBCOMBO5_SUB:
+	SD img_combo5 - $
+	SW 66, 99, 19, -18
+SBCOMBO6:
+	SD SBCOMBO6_SUB - $, 0
+SBCOMBO6_SUB:
+	SD img_combo6 - $
+	SW 71, 104, 16, -13
+SBCOMBO7:
+	SD SBCOMBO7_SUB - $, 0
+SBCOMBO7_SUB:
+	SD img_combo7 - $
+	SW 49, 112, 14, -5
+SBCOMBO8:
+	SD SBCOMBO8_SUB - $, 0
+SBCOMBO8_SUB:
+	SD img_combo8 - $
+	SW 52, 108, 12, -11
+SBCOMBO9:
+	SD SBCOMBO9_SUB - $, 0
+SBCOMBO9_SUB:
+	SD img_combo9 - $
+	SW 49, 107, 11, -10
+SBCOMBO10:
+	SD SBCOMBO10_SUB - $, 0
+SBCOMBO10_SUB:
+	SD img_combo10 - $
+	SW 41, 110, 1, -8
+SBCOMBO11:
+	SD SBCOMBO11_SUB - $, 0
+SBCOMBO11_SUB:
+	SD img_combo11 - $
+	SW 66, 108, 5, -9
+SBCOMBO12:
+	SD SBCOMBO12_SUB - $, 0
+SBCOMBO12_SUB:
+	SD img_combo12 - $
+	SW 74, 102, 10, -15
+SBLOKICK2:
+	SD SBLOKICK2_SUB - $, 0
+SBLOKICK2_SUB:
+	SD img_lokick2 - $
+	SW 47, 107, 7, -9
+SBLOKICK3:
+	SD SBLOKICK3_SUB - $, 0
+SBLOKICK3_SUB:
+	SD img_lokick3 - $
+	SW 47, 105, 9, -11
+SBHIKICK1:
+	SD SBHIKICK1_SUB - $, 0
+SBHIKICK1_SUB:
+	SD img_hikick1 - $
+	SW 63, 95, 16, -21
+SBHIKICK2:
+	SD SBHIKICK2_SUB - $, 0
+SBHIKICK2_SUB:
+	SD img_hikick2 - $
+	SW 69, 89, 15, -27
+SBHIKICK3:
+	SD SBHIKICK3_SUB - $, 0
+SBHIKICK3_SUB:
+	SD img_hikick3 - $
+	SW 82, 98, 18, -19
+SBHIKICK4:
+	SD SBHIKICK4_SUB - $, 0
+SBHIKICK4_SUB:
+	SD img_hikick4 - $
+	SW 88, 104, 22, -12
+SBLOKICK1:
+	SD SBLOKICK1_SUB - $, 0
+SBLOKICK1_SUB:
+	SD img_lokick1 - $
+	SW 54, 106, 13, -11
+SBLOKICK4:
+	SD SBLOKICK4_SUB - $, 0
+SBLOKICK4_SUB:
+	SD img_lokick4 - $
+	SW 47, 104, 10, -13
+SBLOKICK5:
+	SD SBLOKICK5_SUB - $, 0
+SBLOKICK5_SUB:
+	SD img_lokick5 - $
+	SW 78, 105, 22, -11
+SBLOKICK6:
+	SD SBLOKICK6_SUB - $, 0
+SBLOKICK6_SUB:
+	SD img_lokick6 - $
+	SW 95, 101, 24, -15
+SBKNEEKICK1:
+	SD SBKNEEKICK1_SUB - $, 0
+SBKNEEKICK1_SUB:
+	SD img_kneekick1 - $
+	SW 46, 106, 15, -12
+SBKNEEKICK2:
+	SD SBKNEEKICK2_SUB - $, 0
+SBKNEEKICK2_SUB:
+	SD img_kneekick2 - $
+	SW 38, 105, 6, -10
+SBKNEEKICK3:
+	SD SBKNEEKICK3_SUB - $, 0
+SBKNEEKICK3_SUB:
+	SD img_kneekick3 - $
+	SW 48, 105, 1, -10
+SBSWEEPKICK1:
+	SD SBSWEEPKICK1_SUB - $, 0
+SBSWEEPKICK1_SUB:
+	SD img_sweepkick1 - $
+	SW 44, 92, 16, -25
+SBSWEEPKICK2:
+	SD SBSWEEPKICK2_SUB - $, 0
+SBSWEEPKICK2_SUB:
+	SD img_sweepkick2 - $
+	SW 49, 68, 18, -49
+SBSWEEPKICK3:
+	SD SBSWEEPKICK3_SUB - $, 0
+SBSWEEPKICK3_SUB:
+	SD img_sweepkick3 - $
+	SW 58, 47, 18, -71
+SBSWEEPKICK4:
+	SD SBSWEEPKICK4_SUB - $, 0
+SBSWEEPKICK4_SUB:
+	SD img_sweepkick4 - $
+	SW 82, 47, 22, -72
+SBSWEEPKICK5:
+	SD SBSWEEPKICK5_SUB - $, 0
+SBSWEEPKICK5_SUB:
+	SD img_sweepkick5 - $
+	SW 105, 54, 26, -64
+SBSWEEPKICK6:
+	SD SBSWEEPKICK6_SUB - $, 0
+SBSWEEPKICK6_SUB:
+	SD img_sweepkick6 - $
+	SW 37, 80, 0, -44
+SBSWEEPKICK7:
+	SD SBSWEEPKICK7_SUB - $, 0
+SBSWEEPKICK7_SUB:
+	SD img_sweepkick7 - $
+	SW 63, 90, 20, -28
+SBSPINKICK1:
+	SD SBSPINKICK1_SUB - $, 0
+SBSPINKICK1_SUB:
+	SD img_spinkick1 - $
+	SW 46, 104, 14, -13
+SBSPINKICK2:
+	SD SBSPINKICK2_SUB - $, 0
+SBSPINKICK2_SUB:
+	SD img_spinkick2 - $
+	SW 54, 107, 10, -9
+SBSPINKICK3:
+	SD SBSPINKICK3_SUB - $, 0
+SBSPINKICK3_SUB:
+	SD img_spinkick3 - $
+	SW 72, 107, 10, -9
+SBSPINKICK4:
+	SD SBSPINKICK4_SUB - $, 0
+SBSPINKICK4_SUB:
+	SD img_spinkick4 - $
+	SW 56, 116, 9, 0
+SBSPINKICK5:
+	SD SBSPINKICK5_SUB - $, 0
+SBSPINKICK5_SUB:
+	SD img_spinkick5 - $
+	SW 46, 104, 11, -13
+SBSPINKICK6:
+	SD SBSPINKICK6_SUB - $, 0
+SBSPINKICK6_SUB:
+	SD img_spinkick6 - $
+	SW 50, 107, 14, -9
+SBSPINKICK7:
+	SD SBSPINKICK7_SUB - $, 0
+SBSPINKICK7_SUB:
+	SD img_spinkick7 - $
+	SW 57, 108, 26, -13
+SBSPINKICK8:
+	SD SBSPINKICK8_SUB - $, 0
+SBSPINKICK8_SUB:
+	SD img_spinkick8 - $
+	SW 58, 101, 23, -17
+SBJUMP1:
+	SD SBJUMP1_SUB - $, 0
+SBJUMP1_SUB:
+	SD img_jump1 - $
+	SW 54, 91, 17, -27
+SBJUMP2:
+	SD SBJUMP2_SUB - $, 0
+SBJUMP2_SUB:
+	SD img_jump2 - $
+	SW 74, 116, 25, -1
+SBJUMP3:
+	SD SBJUMP3_SUB - $, 0
+SBJUMP3_SUB:
+	SD img_jump3 - $
+	SW 72, 97, 23, -2
+SBJUMPKICK1:
+	SD SBJUMPKICK1_SUB - $, 0
+SBJUMPKICK1_SUB:
+	SD img_jumpkick1 - $
+	SW 57, 95, 26, -2
+SBJUMPKICK2:
+	SD SBJUMPKICK2_SUB - $, 0
+SBJUMPKICK2_SUB:
+	SD img_jumpkick2 - $
+	SW 63, 107, 14, -1
+SBJUMPKICK3:
+	SD SBJUMPKICK3_SUB - $, 0
+SBJUMPKICK3_SUB:
+	SD img_jumpkick3 - $
+	SW 68, 120, 15, 3
+SBFLIPUNCH1:
+	SD SBFLIPUNCH1_SUB - $, 0
+SBFLIPUNCH1_SUB:
+	SD img_flipunch1 - $
+	SW 56, 49, 24, -13
+SBFLIPUNCH2:
+	SD SBFLIPUNCH2_SUB - $, 0
+SBFLIPUNCH2_SUB:
+	SD img_flipunch2 - $
+	SW 71, 60, 34, -4
+SBFLIPUNCH3:
+	SD SBFLIPUNCH3_SUB - $, 0
+SBFLIPUNCH3_SUB:
+	SD img_flipunch3 - $
+	SW 112, 64, 58, 0
+SBFLIPKICK1:
+	SD SBFLIPKICK1_SUB - $, 0
+SBFLIPKICK1_SUB:
+	SD img_flipkick1 - $
+	SW 43, 52, 9, -10
+SBFLIPKICK2:
+	SD SBFLIPKICK2_SUB - $, 0
+SBFLIPKICK2_SUB:
+	SD img_flipkick2 - $
+	SW 66, 64, 18, 1
+SBFLIPKICK3:
+	SD SBFLIPKICK3_SUB - $, 0
+SBFLIPKICK3_SUB:
+	SD img_flipkick3 - $
+	SW 89, 64, 31, 0
+SBJUMPFLIP1:
+	SD SBJUMPFLIP1_SUB - $, 0
+SBJUMPFLIP1_SUB:
+	SD img_jumpflip1 - $
+	SW 31, 115, 5, 0
+SBJUMPFLIP2:
+	SD SBJUMPFLIP2_SUB - $, 0
+SBJUMPFLIP2_SUB:
+	SD img_jumpflip2 - $
+	SW 36, 55, 8, -8
+SBJUMPFLIP3:
+	SD SBJUMPFLIP3_SUB - $, 0
+SBJUMPFLIP3_SUB:
+	SD img_jumpflip3 - $
+	SW 52, 38, 23, -14
+SBJUMPFLIP4:
+	SD SBJUMPFLIP4_SUB - $, 0
+SBJUMPFLIP4_SUB:
+	SD img_jumpflip4 - $
+	SW 42, 50, 21, -8
+SBJUMPFLIP5:
+	SD SBJUMPFLIP5_SUB - $, 0
+SBJUMPFLIP5_SUB:
+	SD img_jumpflip5 - $
+	SW 36, 57, 16, 4
+SBJUMPFLIP6:
+	SD SBJUMPFLIP6_SUB - $, 0
+SBJUMPFLIP6_SUB:
+	SD img_jumpflip6 - $
+	SW 46, 43, 19, -1
+SBJUMPFLIP7:
+	SD SBJUMPFLIP7_SUB - $, 0
+SBJUMPFLIP7_SUB:
+	SD img_jumpflip7 - $
+	SW 52, 38, 14, -8
+SBJUMPFLIP8:
+	SD SBJUMPFLIP8_SUB - $, 0
+SBJUMPFLIP8_SUB:
+	SD img_jumpflip8 - $
+	SW 41, 50, 8, -2
+SBHIHIT2:
+	SD SBHIHIT2_SUB - $, 0
+SBHIHIT2_SUB:
+	SD img_hihit2 - $
+	SW 58, 106, 29, -12
+SBHIHIT3:
+	SD SBHIHIT3_SUB - $, 0
+SBHIHIT3_SUB:
+	SD img_hihit3 - $
+	SW 58, 104, 28, -14
+SBHIHIT1:
+	SD SBHIHIT1_SUB - $, 0
+SBHIHIT1_SUB:
+	SD img_hihit1 - $
+	SW 58, 107, 29, -11
+SBLOHIT2:
+	SD SBLOHIT2_SUB - $, 0
+SBLOHIT2_SUB:
+	SD img_lohit2 - $
+	SW 54, 105, 26, -13
+SBLOHIT3:
+	SD SBLOHIT3_SUB - $, 0
+SBLOHIT3_SUB:
+	SD img_lohit3 - $
+	SW 61, 105, 32, -13
+SBLOHIT1:
+	SD SBLOHIT1_SUB - $, 0
+SBLOHIT1_SUB:
+	SD img_lohit1 - $
+	SW 52, 105, 25, -13
+SBKNOCKDOWN1:
+	SD SBKNOCKDOWN1_SUB - $, 0
+SBKNOCKDOWN1_SUB:
+	SD img_knockdown1 - $
+	SW 70, 113, 32, -2
+SBKNOCKDOWN2:
+	SD SBKNOCKDOWN2_SUB - $, 0
+SBKNOCKDOWN2_SUB:
+	SD img_knockdown2 - $
+	SW 93, 87, 44, -27
+SBKNOCKDOWN3:
+	SD SBKNOCKDOWN3_SUB - $, 0
+SBKNOCKDOWN3_SUB:
+	SD img_knockdown3 - $
+	SW 103, 55, 50, -38
+SBKNOCKDOWN4:
+	SD SBKNOCKDOWN4_SUB - $, 0
+SBKNOCKDOWN4_SUB:
+	SD img_knockdown4 - $
+	SW 101, 67, 57, -44
+SBKNOCKDOWN5:
+	SD SBKNOCKDOWN5_SUB - $, 0
+SBKNOCKDOWN5_SUB:
+	SD img_knockdown5 - $
+	SW 88, 62, 53, -47
+SBKNOCKDOWN6:
+	SD SBKNOCKDOWN6_SUB - $, 0
+SBKNOCKDOWN6_SUB:
+	SD img_knockdown6 - $
+	SW 97, 45, 53, -73
+SBKNOCKDOWN7:
+	SD SBKNOCKDOWN7_SUB - $, 0
+SBKNOCKDOWN7_SUB:
+	SD img_knockdown7 - $
+	SW 115, 26, 54, -93
+SBSWEEPFALL1:
+	SD SBSWEEPFALL1_SUB - $, 0
+SBSWEEPFALL1_SUB:
+	SD img_sweepfall1 - $
+	SW 60, 111, 30, -7
+SBSWEEPFALL2:
+	SD SBSWEEPFALL2_SUB - $, 0
+SBSWEEPFALL2_SUB:
+	SD img_sweepfall2 - $
+	SW 78, 70, 36, -36
+SBSWEEPFALL3:
+	SD SBSWEEPFALL3_SUB - $, 0
+SBSWEEPFALL3_SUB:
+	SD img_sweepfall3 - $
+	SW 72, 52, 28, -47
+SBSWEEPFALL4:
+	SD SBSWEEPFALL4_SUB - $, 0
+SBSWEEPFALL4_SUB:
+	SD img_sweepfall4 - $
+	SW 70, 60, 25, -47
+SBSWEEPFALL5:
+	SD SBSWEEPFALL5_SUB - $, 0
+SBSWEEPFALL5_SUB:
+	SD img_sweepfall5 - $
+	SW 66, 46, 26, -77
+SBSWEEPFALL6:
+	SD SBSWEEPFALL6_SUB - $, 0
+SBSWEEPFALL6_SUB:
+	SD img_sweepfall6 - $
+	SW 54, 43, 26, -91
+SBSTUMBLE1:
+	SD SBSTUMBLE1_SUB - $, 0
+SBSTUMBLE1_SUB:
+	SD img_stumble1 - $
+	SW 53, 105, 22, -13
+SBSTUMBLE2:
+	SD SBSTUMBLE2_SUB - $, 0
+SBSTUMBLE2_SUB:
+	SD img_stumble2 - $
+	SW 64, 128, 30, 9
+SBSTUMBLE3:
+	SD SBSTUMBLE3_SUB - $, 0
+SBSTUMBLE3_SUB:
+	SD img_stumble3 - $
+	SW 58, 119, 44, 0
+SBSTUMBLE4:
+	SD SBSTUMBLE4_SUB - $, 0
+SBSTUMBLE4_SUB:
+	SD img_stumble4 - $
+	SW 73, 105, 39, -11
+SBSTUMBLE5:
+	SD SBSTUMBLE5_SUB - $, 0
+SBSTUMBLE5_SUB:
+	SD img_stumble5 - $
+	SW 56, 99, 27, -17
+SBSTUMBLE6:
+	SD SBSTUMBLE6_SUB - $, 0
+SBSTUMBLE6_SUB:
+	SD img_stumble6 - $
+	SW 55, 108, 18, -11
+SBGETUP1:
+	SD SBGETUP1_SUB - $, 0
+SBGETUP1_SUB:
+	SD img_getup1 - $
+	SW 86, 37, 46, -81
+SBGETUP2:
+	SD SBGETUP2_SUB - $, 0
+SBGETUP2_SUB:
+	SD img_getup2 - $
+	SW 57, 61, 47, -55
+SBGETUP3:
+	SD SBGETUP3_SUB - $, 0
+SBGETUP3_SUB:
+	SD img_getup3 - $
+	SW 49, 59, 46, -56
+SBGETUP4:
+	SD SBGETUP4_SUB - $, 0
+SBGETUP4_SUB:
+	SD img_getup4 - $
+	SW 78, 58, 42, -62
+SBGETUP5:
+	SD SBGETUP5_SUB - $, 0
+SBGETUP5_SUB:
+	SD img_getup5 - $
+	SW 69, 60, 34, -59
+SBGETUP6:
+	SD SBGETUP6_SUB - $, 0
+SBGETUP6_SUB:
+	SD img_getup6 - $
+	SW 56, 96, 22, -22
+SBSWEEPUP1:
+	SD SBSWEEPUP1_SUB - $, 0
+SBSWEEPUP1_SUB:
+	SD img_sweepup1 - $
+	SW 42, 37, 20, -76
+SBSWEEPUP2:
+	SD SBSWEEPUP2_SUB - $, 0
+SBSWEEPUP2_SUB:
+	SD img_sweepup2 - $
+	SW 41, 56, 17, -56
+SBSWEEPUP3:
+	SD SBSWEEPUP3_SUB - $, 0
+SBSWEEPUP3_SUB:
+	SD img_sweepup3 - $
+	SW 46, 41, 25, -71
+SBSWEEPUP4:
+	SD SBSWEEPUP4_SUB - $, 0
+SBSWEEPUP4_SUB:
+	SD img_sweepup4 - $
+	SW 61, 65, 22, -53
+SBSWEEPUP5:
+	SD SBSWEEPUP5_SUB - $, 0
+SBSWEEPUP5_SUB:
+	SD img_sweepup5 - $
+	SW 72, 86, 23, -32
+SBFLIP1:
+	SD SBFLIP1_SUB - $, 0
+SBFLIP1_SUB:
+	SD img_flip1 - $
+	SW 64, 99, 10, -18
+SBFLIP2:
+	SD SBFLIP2_SUB - $, 0
+SBFLIP2_SUB:
+	SD img_flip2 - $
+	SW 54, 78, 22, -38
+SBFLIP3:
+	SD SBFLIP3_SUB - $, 0
+SBFLIP3_SUB:
+	SD img_flip3 - $
+	SW 74, 65, 23, -51
+SBFLIP4:
+	SD SBFLIP4_SUB - $, 0
+SBFLIP4_SUB:
+	SD img_flip4 - $
+	SW 60, 71, 38, -44
+SBFLIP5:
+	SD SBFLIP5_SUB - $, 0
+SBFLIP5_SUB:
+	SD img_flip5 - $
+	SW 65, 78, 56, -36
+SBFLIP6:
+	SD SBFLIP6_SUB - $, 0
+SBFLIP6_SUB:
+	SD img_flip6 - $
+	SW 56, 61, 58, -53
+SBENG1:
+	SD SBENG1_SUB - $, 0
+SBENG1_SUB:
+	SD img_eng1 - $
+	SW 57, 112, 20, -9
+	SD pal_eng_a - $
+SBENG2:
+	SD SBENG2_SUB - $, 0
+SBENG2_SUB:
+	SD img_eng2 - $
+	SW 61, 107, 18, -13
+SBENG3:
+	SD SBENG3_SUB - $, 0
+SBENG3_SUB:
+	SD img_eng3 - $
+	SW 76, 99, 18, -19
+SBENG4:
+	SD SBENG4_SUB - $, 0
+SBENG4_SUB:
+	SD img_eng4 - $
+	SW 81, 95, 18, -23
+SBENG5:
+	SD SBENG5_SUB - $, 0
+SBENG5_SUB:
+	SD img_eng5 - $
+	SW 34, 23, -27, -30
+	SD pal_zap - $
+SBTHROWPRO4:
+	SD SBTHROWPRO4_SUB - $, 0
+SBTHROWPRO4_SUB:
+	SD img_throwpro4 - $
+	SW 78, 94, 18, -24
+SBDROP01:
+	SD img_drop01 - $
+	SW 7, 12, 4, 3
+	SD pal_drop - $
+SBDROP02:
+	SD img_drop02 - $
+	SW 6, 12, 3, 3
+SBDROP03:
+	SD img_drop03 - $
+	SW 11, 8, 3, 3
+SBDROP04:
+	SD img_drop04 - $
+	SW 11, 8, 2, 3
+SBDROP05:
+	SD img_drop05 - $
+	SW 7, 13, 2, 9
+SBDROP5B:
+	SD img_drop5b - $
+	SW 6, 13, 2, 9
+SBDROP06:
+	SD img_drop06 - $
+	SW 14, 10, 6, 7
+SBDROP07:
+	SD img_drop07 - $
+	SW 18, 7, 8, 3
+SBDROP08:
+	SD img_drop08 - $
+	SW 19, 12, 9, 7
+SBDROP09:
+	SD img_drop09 - $
+	SW 25, 10, 13, 4
+SBDROP10:
+	SD img_drop10 - $
+	SW 29, 5, 16, -1
+SBDROP11:
+	SD img_drop11 - $
+	SW 32, 9, 18, -1
+SBDROP12:
+	SD img_drop12 - $
+	SW 5, 5, 19, -5
+SBDROP13:
+	SD img_drop13 - $
+	SW 3, 3, 22, -8
+SBSTUNNED1:
+	SD SBSTUNNED1_SUB - $, 0
+SBSTUNNED1_SUB:
+	SD img_stunned1 - $
+	SW 46, 107, 20, -11
+SBSTUNNED2:
+	SD SBSTUNNED2_SUB - $, 0
+SBSTUNNED2_SUB:
+	SD img_stunned2 - $
+	SW 49, 108, 23, -10
+SBSTUNNED3:
+	SD SBSTUNNED3_SUB - $, 0
+SBSTUNNED3_SUB:
+	SD img_stunned3 - $
+	SW 51, 108, 25, -10
+SBSTUNNED4:
+	SD SBSTUNNED4_SUB - $, 0
+SBSTUNNED4_SUB:
+	SD img_stunned4 - $
+	SW 42, 105, 16, -13
+SBSTUNNED5:
+	SD SBSTUNNED5_SUB - $, 0
+SBSTUNNED5_SUB:
+	SD img_stunned5 - $
+	SW 42, 107, 16, -11
+SBSTUNNED6:
+	SD SBSTUNNED6_SUB - $, 0
+SBSTUNNED6_SUB:
+	SD img_stunned6 - $
+	SW 42, 107, 16, -11
+SBSTUNNED7:
+	SD SBSTUNNED7_SUB - $, 0
+SBSTUNNED7_SUB:
+	SD img_stunned7 - $
+	SW 42, 107, 16, -11
+SBFLIPPED1:
+	SD SBFLIPPED1_SUB - $, 0
+SBFLIPPED1_SUB:
+	SD img_flipped1 - $
+	SW 47, 107, 22, -11
+SBFLIPPED2:
+	SD SBFLIPPED2_SUB - $, 0
+SBFLIPPED2_SUB:
+	SD img_flipped2 - $
+	SW 75, 75, 34, -28
+SBFLIPPED3:
+	SD SBFLIPPED3_SUB - $, 0
+SBFLIPPED3_SUB:
+	SD img_flipped3 - $
+	SW 75, 68, 50, -29
+SBFLIPPED4:
+	SD SBFLIPPED4_SUB - $, 0
+SBFLIPPED4_SUB:
+	SD img_flipped4 - $
+	SW 60, 71, 50, -25
+SBFLIPPED5:
+	SD SBFLIPPED5_SUB - $, 0
+SBFLIPPED5_SUB:
+	SD img_flipped5 - $
+	SW 70, 71, 58, -25
+SBZAP6:
+	SD SBZAP6_SUB - $, 0
+SBZAP6_SUB:
+	SD img_zap6 - $
+	SW 28, 25, -57, -29
+SBZAP7:
+	SD SBZAP7_SUB - $, 0
+SBZAP7_SUB:
+	SD img_zap7 - $
+	SW 29, 25, -57, -29
+SBZAP8:
+	SD SBZAP8_SUB - $, 0
+SBZAP8_SUB:
+	SD img_zap8 - $
+	SW 30, 25, -57, -29
+SBZAP9:
+	SD SBZAP9_SUB - $, 0
+SBZAP9_SUB:
+	SD img_zap9 - $
+	SW 29, 25, -57, -29
+SBZAP10:
+	SD SBZAP10_SUB - $, 0
+SBZAP10_SUB:
+	SD img_zap10 - $
+	SW 43, 88, -57, 1
+SBZAP11:
+	SD SBZAP11_SUB - $, 0
+SBZAP11_SUB:
+	SD img_zap11 - $
+	SW 50, 102, -57, 4
+SBZAP12:
+	SD SBZAP12_SUB - $, 0
+SBZAP12_SUB:
+	SD img_zap12 - $
+	SW 64, 139, -53, 16
+SBZAP13:
+	SD SBZAP13_SUB - $, 0
+SBZAP13_SUB:
+	SD img_zap13 - $
+	SW 79, 138, -49, 14
+SBZAP14:
+	SD SBZAP14_SUB - $, 0
+SBZAP14_SUB:
+	SD img_zap14 - $
+	SW 88, 65, -44, -62
+SBZAP15:
+	SD SBZAP15_SUB - $, 0
+SBZAP15_SUB:
+	SD img_zap15 - $
+	SW 60, 28, -42, -97
+SBZAP16:
+	SD SBZAP16_SUB - $, 0
+SBZAP16_SUB:
+	SD img_zap16 - $
+	SW 63, 29, -40, -98
+SBRUN1:
+	SD SBRUN1_SUB - $, 0
+SBRUN1_SUB:
+	SD img_run1 - $
+	SW 54, 109, 14, -9
+SBRUN2:
+	SD SBRUN2_SUB - $, 0
+SBRUN2_SUB:
+	SD img_run2 - $
+	SW 53, 106, 8, -11
+SBRUN3:
+	SD SBRUN3_SUB - $, 0
+SBRUN3_SUB:
+	SD img_run3 - $
+	SW 73, 102, 28, -16
+SBRUN4:
+	SD SBRUN4_SUB - $, 0
+SBRUN4_SUB:
+	SD img_run4 - $
+	SW 74, 100, 38, -18
+SBRUN5:
+	SD SBRUN5_SUB - $, 0
+SBRUN5_SUB:
+	SD img_run5 - $
+	SW 56, 99, 22, -19
+SBRUN6:
+	SD SBRUN6_SUB - $, 0
+SBRUN6_SUB:
+	SD img_run6 - $
+	SW 51, 101, 11, -17
+SBRUN7:
+	SD SBRUN7_SUB - $, 0
+SBRUN7_SUB:
+	SD img_run7 - $
+	SW 58, 103, 15, -15
+SBRUN8:
+	SD SBRUN8_SUB - $, 0
+SBRUN8_SUB:
+	SD img_run8 - $
+	SW 74, 103, 36, -15
+SBRUN9:
+	SD SBRUN9_SUB - $, 0
+SBRUN9_SUB:
+	SD img_run9 - $
+	SW 66, 99, 38, -19
+SBRUN10:
+	SD SBRUN10_SUB - $, 0
+SBRUN10_SUB:
+	SD img_run10 - $
+	SW 56, 99, 26, -19
+SBRUN11:
+	SD SBRUN11_SUB - $, 0
+SBRUN11_SUB:
+	SD img_run11 - $
+	SW 52, 107, 11, -11
+SBTHUD1:
+	SD SBTHUD1_SUB - $, 0
+SBTHUD1_SUB:
+	SD img_thud1 - $
+	SW 18, 110, 2, -9
+SBTHUD2:
+	SD SBTHUD2_SUB - $, 0
+SBTHUD2_SUB:
+	SD img_thud2 - $
+	SW 29, 109, 14, -10
+SBTHUD3:
+	SD SBTHUD3_SUB - $, 0
+SBTHUD3_SUB:
+	SD img_thud3 - $
+	SW 41, 107, 26, -12
+SBTHUD4:
+	SD SBTHUD4_SUB - $, 0
+SBTHUD4_SUB:
+	SD img_thud4 - $
+	SW 60, 99, 46, -19
+SBTHUD5:
+	SD SBTHUD5_SUB - $, 0
+SBTHUD5_SUB:
+	SD img_thud5 - $
+	SW 86, 77, 72, -42
+SBTHUD6:
+	SD SBTHUD6_SUB - $, 0
+SBTHUD6_SUB:
+	SD img_thud6 - $
+	SW 98, 48, 82, -70
+SBSCARED2:
+	SD SBSCARED2_SUB - $, 0
+SBSCARED2_SUB:
+	SD img_scared2 - $
+	SW 32, 113, 15, -5
+SBLEGTHRO1:
+	SD SBLEGTHRO1_SUB - $, 0
+SBLEGTHRO1_SUB:
+	SD img_legthro1 - $
+	SW 62, 91, 22, -25
+SBLEGTHRO2:
+	SD SBLEGTHRO2_SUB - $, 0
+SBLEGTHRO2_SUB:
+	SD img_legthro2 - $
+	SW 85, 66, 46, -50
+SBLEGTHRO3:
+	SD SBLEGTHRO3_SUB - $, 0
+SBLEGTHRO3_SUB:
+	SD img_legthro3 - $
+	SW 78, 112, 47, -8
+SBLEGTHRO4:
+	SD SBLEGTHRO4_SUB - $, 0
+SBLEGTHRO4_SUB:
+	SD img_legthro4 - $
+	SW 74, 139, 43, 18
+SBLEGTHRO5:
+	SD SBLEGTHRO5_SUB - $, 0
+SBLEGTHRO5_SUB:
+	SD img_legthro5 - $
+	SW 42, 136, 2, 14
+SBLEGTHRO6:
+	SD SBLEGTHRO6_SUB - $, 0
+SBLEGTHRO6_SUB:
+	SD img_legthro6 - $
+	SW 59, 116, -11, -4
+SBLEGTHRO7:
+	SD SBLEGTHRO7_SUB - $, 0
+SBLEGTHRO7_SUB:
+	SD img_legthro7 - $
+	SW 78, 88, -13, -31
+SBBIKE1:
+	SD SBBIKE1_SUB - $, 0
+SBBIKE1_SUB:
+	SD img_bike1 - $
+	SW 45, 100, 14, -8
+SBBIKE2:
+	SD SBBIKE2_SUB - $, 0
+SBBIKE2_SUB:
+	SD img_bike2 - $
+	SW 83, 78, 20, -11
+SBBIKE3:
+	SD SBBIKE3_SUB - $, 0
+SBBIKE3_SUB:
+	SD img_bike3 - $
+	SW 90, 53, 30, -30
+SBBIKE4:
+	SD SBBIKE4_SUB - $, 0
+SBBIKE4_SUB:
+	SD img_bike4 - $
+	SW 72, 80, 29, -6
+SBBIKE5:
+	SD SBBIKE5_SUB - $, 0
+SBBIKE5_SUB:
+	SD img_bike5 - $
+	SW 62, 83, 24, -5
+SBBIKE6:
+	SD SBBIKE6_SUB - $, 0
+SBBIKE6_SUB:
+	SD img_bike6 - $
+	SW 71, 93, 29, 6
+SBBIKE7:
+	SD SBBIKE7_SUB - $, 0
+SBBIKE7_SUB:
+	SD img_bike7 - $
+	SW 66, 82, 27, -5
+SBBIKE8:
+	SD SBBIKE8_SUB - $, 0
+SBBIKE8_SUB:
+	SD img_bike8 - $
+	SW 62, 84, 27, -2
+SBBIKE9:
+	SD SBBIKE9_SUB - $, 0
+SBBIKE9_SUB:
+	SD img_bike9 - $
+	SW 66, 96, 24, 3
+
+a_back_broke:
+	SD SBBROKEN1 - $
+	SD 0
+SBBROKEN1:
+	SD SBBROKEN1_SUB - $, 0
+SBBROKEN1_SUB:
+	SD img_broken1 - $
+	SW 70, 55, 32, -32

@@ -1,0 +1,210 @@
+sonya_anitab1:
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+sonya_anitab2:
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+
+	SD 0
+	SD 0	;baby_text-base_anims
+	SD 0	;a_ground_explode-base_anims
+	SD 0	;ochar_babies-base_anims
+	SD 0
+
+	SD 0
+	SD 0
+	SD a_friend-base_anims
+	SD a_ship-base_anims
+	SD a_sonya_friend-sonya_anitab1
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+	SD 0
+a_dummy:
+a_sonya_friend:
+	SD SBFRIENDSHIP1-sonya_anitab1
+	SD SBFRIENDSHIP2-sonya_anitab1
+	SD SBFRIENDSHIP3-sonya_anitab1
+	SD SBFRIENDSHIP4-sonya_anitab1
+	SD SBFRIENDSHIP5-sonya_anitab1
+	SD SBFRIENDSHIP6-sonya_anitab1
+	SD SBFRIENDSHIP7-sonya_anitab1
+	SD 0
+j_sonyaf:
+	SD SBFRIENDSHIP8-sonya_anitab1
+	SD SBFRIENDSHIP9-sonya_anitab1
+	SD ani_calla
+	SD rsnd_whoosh
+	SD SBFRIENDSHIP10-sonya_anitab1
+	SD SBFRIENDSHIP11-sonya_anitab1
+	SD ani_calla
+	SD rsnd_whoosh
+	SD SBFRIENDSHIP10-sonya_anitab1
+	SD SBFRIENDSHIP9-sonya_anitab1
+	SD ani_calla
+	SD rsnd_whoosh
+	SD SBFRIENDSHIP8-sonya_anitab1
+	SD SBFRIENDSHIP7-sonya_anitab1
+	SD SBFRIENDSHIP6-sonya_anitab1
+	SD SBFRIENDSHIP5-sonya_anitab1
+	SD SBFRIENDSHIP4-sonya_anitab1
+	SD SBFRIENDSHIP5-sonya_anitab1
+	SD SBFRIENDSHIP6-sonya_anitab1
+	SD SBFRIENDSHIP7-sonya_anitab1
+	SD ani_jump
+	SD j_sonyaf-sonya_anitab1
+SBFRIENDSHIP1:
+	SD SBFRIENDSHIP1_SUB-sonya_anitab1, 0
+SBFRIENDSHIP1_SUB:
+	SD SBFRIENDSHIP1_IMG-sonya_anitab1
+	SW 46, 108, 19, -11
+SBFRIENDSHIP2:
+	SD SBFRIENDSHIP2_SUB-sonya_anitab1, 0
+SBFRIENDSHIP2_SUB:
+	SD SBFRIENDSHIP2_IMG-sonya_anitab1
+	SW 62, 110, 36, -9
+SBFRIENDSHIP3:
+	SD SBFRIENDSHIP3_SUB-sonya_anitab1, 0
+SBFRIENDSHIP3_SUB:
+	SD SBFRIENDSHIP3_IMG-sonya_anitab1
+	SW 86, 111, 44, -8
+SBFRIENDSHIP4:
+	SD SBFRIENDSHIP4_SUB-sonya_anitab1, 0
+SBFRIENDSHIP4_SUB:
+	SD SBFRIENDSHIP4_IMG-sonya_anitab1
+	SW 79, 111, 42, -8
+SBFRIENDSHIP5:
+	SD SBFRIENDSHIP5_SUB-sonya_anitab1, 0
+SBFRIENDSHIP5_SUB:
+	SD SBFRIENDSHIP5_IMG-sonya_anitab1
+	SW 65, 111, 38, -8
+SBFRIENDSHIP6:
+	SD SBFRIENDSHIP6_SUB-sonya_anitab1, 0
+SBFRIENDSHIP6_SUB:
+	SD SBFRIENDSHIP6_IMG-sonya_anitab1
+	SW 49, 111, 23, -8
+SBFRIENDSHIP7:
+	SD SBFRIENDSHIP7_SUB-sonya_anitab1, 0
+SBFRIENDSHIP7_SUB:
+	SD SBFRIENDSHIP7_IMG-sonya_anitab1
+	SW 45, 111, 19, -8
+SBFRIENDSHIP8:
+	SD SBFRIENDSHIP8_SUB-sonya_anitab1, 0
+SBFRIENDSHIP8_SUB:
+	SD SBFRIENDSHIP8_IMG-sonya_anitab1
+	SW 45, 111, 19, -8
+SBFRIENDSHIP9:
+	SD SBFRIENDSHIP9_SUB-sonya_anitab1, 0
+SBFRIENDSHIP9_SUB:
+	SD SBFRIENDSHIP9_IMG-sonya_anitab1
+	SW 45, 111, 19, -8
+SBFRIENDSHIP10:
+	SD SBFRIENDSHIP10_SUB-sonya_anitab1, 0
+SBFRIENDSHIP10_SUB:
+	SD SBFRIENDSHIP10_IMG-sonya_anitab1
+	SW 45, 111, 19, -8
+SBFRIENDSHIP11:
+	SD SBFRIENDSHIP11_SUB-sonya_anitab1, 0
+SBFRIENDSHIP11_SUB:
+	SD SBFRIENDSHIP11_IMG-sonya_anitab1
+	SW 46, 111, 20, -8

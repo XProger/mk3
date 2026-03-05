@@ -3,11 +3,10 @@
 BEGIN_CHAR
 
 ANI
-    include mksonya.ani
+    include sonya.ani
 PAL
-    include mksonya.pal
+    include sonya.pal
 IMG
-    include mksonya.img
-    include sbb.img
+    include sonya.img
 
 END_CHAR
