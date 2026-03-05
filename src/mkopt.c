@@ -350,8 +350,8 @@ void opt_main(void)
         pcube->a11 = 0;						// cube not spinning
 
         /* setup and create spinning dragon */
-        gso_dmawnz_ns(obj, (ADDRESS)&POLE01, &options_anims, PFLAG_CLEAR);
-        alloc_cache((ADDRESS)&POLE01, &options_anims, obj);
+        gso_dmawnz_ns(obj, (OIMGTBL*)&POLE01, &options_anims, PFLAG_CLEAR);
+        alloc_cache((OIMGTBL*)&POLE01, &options_anims, obj);
         insert_object(obj, &objlst);
         obj->ozval = 2;
         obj->oxpos.u.intpos = OPT_DRAGON_X;
@@ -598,8 +598,8 @@ void opt_logo(void)
 
 	current_proc->pdata.p_store1=current_proc->a10;			// get current face
 
-	gso_dmawnz_ns(obj,(ADDRESS)&FRAME01,&options_anims,PFLAG_CLEAR);
-	alloc_cache((ADDRESS)&FRAME01,&options_anims,obj);
+	gso_dmawnz_ns(obj, (OIMGTBL*)&FRAME01,&options_anims,PFLAG_CLEAR);
+	alloc_cache((OIMGTBL*)&FRAME01,&options_anims,obj);
 	insert_object(obj,&objlst);
 	obj->ozval=0;
 	obj->oxpos.u.intpos=OPT_CUBE_X;			// start at left edge

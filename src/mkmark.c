@@ -246,7 +246,7 @@ void create_player_2_ship(void)
 {
 	OBJECT *obj;
 
-	gso_dmawnz(obj,(ADDRESS)&ship3,&hidden_anims,0);
+	gso_dmawnz(obj, (OIMGTBL*)&ship3,&hidden_anims,0);
 	alloc_cache(&ship3,&hidden_anims,obj);
 	set_xy_coordinates(obj,SCX(0x140),SCY(0xe0));
 	player_2_ship=obj;
@@ -258,7 +258,7 @@ void create_player_1_ship(void)
 {
 	OBJECT *obj;
 
-	gso_dmawnz(obj,(ADDRESS)&ship1,&hidden_anims,0);
+	gso_dmawnz(obj, (OIMGTBL*)&ship1,&hidden_anims,0);
 	alloc_cache(&ship1,&hidden_anims,obj);
 	set_xy_coordinates(obj,SCX(0x50),SCY(0xe0));
 	player_1_ship=obj;
@@ -929,7 +929,7 @@ void create_baiters(void)
 		if (pa10->b_ypos<0)
 			return;
 
-		gso_dmawnz_ns(obj,(ADDRESS)pa10->b_frame,&hidden_anims,0);
+		gso_dmawnz_ns(obj,pa10->b_frame,&hidden_anims,0);
 		alloc_cache(pa10->b_frame,&hidden_anims,obj);
 
 		obj->ochar=(uint16)pa10->b_xpos;
@@ -1096,7 +1096,7 @@ void ce4b(void)
 	OBJECT *obj;
 	XYTYPE temp;
 
-	gso_dmawnz(obj,(ADDRESS)&expld1,&hidden_anims,0);
+	gso_dmawnz(obj, (OIMGTBL*)&expld1,&hidden_anims,0);
 	alloc_cache(&expld1,&hidden_anims,obj);
 	temp.yx=(uint32)current_proc->pa9;
 	set_xy_coordinates(obj,temp.u.xpos+2,temp.u.ypos+5);
@@ -1137,7 +1137,7 @@ void ce4s(void)
 	OBJECT *obj;
 	XYTYPE temp;
 
-	gso_dmawnz(obj,(ADDRESS)&expld6,&hidden_anims,0);
+	gso_dmawnz(obj, (OIMGTBL*)&expld6,&hidden_anims,0);
 	alloc_cache(&expld1,&hidden_anims,obj);
 	temp.yx=(uint32)current_proc->pa9;
 	set_xy_coordinates(obj,temp.u.xpos,temp.u.ypos);
@@ -1218,7 +1218,7 @@ OBJECT *makestar(void)
 {
 	OBJECT *obj;
 
-	gso_dmawnz(obj,(ADDRESS)&star,&hidden_anims,0);
+	gso_dmawnz(obj, (OIMGTBL*)&star,&hidden_anims,0);
 	alloc_cache(&star,&hidden_anims,obj);
 	obj->ozval=-100;
 	obj->oxpos.u.intpos=randu(SCX(400))-1;

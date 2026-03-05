@@ -157,8 +157,8 @@ void smoke_arm(void)
 	animframe=get_char_ani(ANIM_TABLE2,ANIM_ROBO_SBOMB);
 	current_proc->pa9=(void *)current_proc->a0;
 	animframe = ABS_ADDR(animframe);
-	gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
-	alloc_cache((OIMGTBL *)animframe,(current_proc->pa8)->oheap,obj);
+	gso_dmawnz(obj, (OIMGTBL*)animframe,(current_proc->pa8)->oheap,0);
+	alloc_cache((OIMGTBL*)animframe,(current_proc->pa8)->oheap,obj);
 	lineup_1pwm(obj,(OBJECT *)current_proc->a10);
 	multi_adjust_xy(obj,0,-SCY(0x10));
 	insert_object(obj,&objlst);
@@ -448,7 +448,7 @@ void mk_game_cabinet(void)
 	OBJECT *obj=current_proc->pa8;
 
 	get_char_ani(ANIM_TABLE2,ANIM_LK_MK1GAME);
-	gso_dmawnz(obj,(ADDRESS)current_proc->pa9,obj->oheap,0);
+	gso_dmawnz(obj, (OIMGTBL*)current_proc->pa9,obj->oheap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,obj->oheap,obj);
 	a8_front_plus_1(obj);
 
@@ -681,7 +681,7 @@ void appearing_spikes(void)
 	current_proc->a11=(ADDRESS)current_proc->pa8;
 	animframe = get_char_ani(ANIM_TABLE2,ANIM_ST_SPIKEBED);
 	animframe = ABS_ADDR(animframe);
-	gso_dmawnz(obj,(ADDRESS)animframe,obj->oheap,0);
+	gso_dmawnz(obj, (OIMGTBL*)animframe,obj->oheap,0);
 	alloc_cache((OIMGTBL *)animframe,obj->oheap,obj);
 
 	//gso_dmawnz(obj,(ADDRESS)&SPIKE9,fatal_anims,0);
@@ -917,7 +917,7 @@ void kabal_scare(void)
 	get_char_ani(ANIM_TABLE2,ANIM_TUSK_UGLY2);
 	animframe = ABS_ADDR(current_proc->pa9);
 	current_proc->a11=(ADDRESS)current_proc->pa9;
-	gso_dmawnz(obj,(ADDRESS)animframe,pa8->oheap,0);
+	gso_dmawnz(obj, (OIMGTBL*)animframe,pa8->oheap,0);
 	alloc_cache((OIMGTBL*)animframe,pa8->oheap,obj);
 	a8_front_plus_1(obj);
 	lineup_1pwm(obj,pa8);
@@ -1126,7 +1126,7 @@ void pumped(void)
 	current_proc->a11=(ADDRESS)ta8;
 	animframe=ABS_ADDR(current_proc->a10);
     current_proc->a10 += sizeof(ADDRESS);
-	gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
+	gso_dmawnz(obj, (OIMGTBL*)animframe,(current_proc->pa8)->oheap,0);
 	alloc_cache((OIMGTBL *)animframe,(current_proc->pa8)->oheap,obj);
 	lineup_1pwm(obj,(OBJECT *)current_proc->a11);
 	a8_front_plus_1(obj);
@@ -1298,7 +1298,7 @@ void hat_sliced_xfer(void)
 			break;
 
 		animframe = ABS_ADDR((uint32*)ta0 - 1);
-		gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
+		gso_dmawnz(obj, (OIMGTBL*)animframe,(current_proc->pa8)->oheap,0);
 		alloc_cache((OIMGTBL *)animframe,(current_proc->pa8)->oheap,obj);
 		cutup_correct_pal();
 
@@ -1564,7 +1564,7 @@ void hele_cutup(void)
 			break;
 
 		animframe = ABS_ADDR((uint32*)ta0 - 1);
-		gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
+		gso_dmawnz(obj, (OIMGTBL*)animframe,(current_proc->pa8)->oheap,0);
 		alloc_cache((OIMGTBL *)animframe,(current_proc->pa8)->oheap,obj);
 		cutup_correct_pal();
 
@@ -1931,7 +1931,7 @@ void post_sliced_up(void)
 			wait_forever();
 
 		animframe = ABS_ADDR((uint32*)ta0 - 1);
-		gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
+		gso_dmawnz(obj, (OIMGTBL*)animframe,(current_proc->pa8)->oheap,0);
 		alloc_cache((OIMGTBL *)animframe,(current_proc->pa8)->oheap,obj);
 		cutup_correct_pal();
 
@@ -2814,7 +2814,7 @@ void sonya_kiss(void)
 	find_ani2_part2(ANIM_SONYA_DKISS);
 	current_proc->a11=(ADDRESS)current_proc->pa9;
 	animframe = ABS_ADDR(current_proc->pa9);
-	gso_dmawnz(obj,(ADDRESS)animframe,ta8->oheap,0);
+	gso_dmawnz(obj, (OIMGTBL*)animframe,ta8->oheap,0);
 	alloc_cache((OIMGTBL *)animframe,ta8->oheap,obj);
 	current_proc->a10=(ADDRESS)obj;
 	insert_object(obj,&objlst);
@@ -3450,7 +3450,7 @@ void create_arm_obj(void)
 	current_proc->pa9=temp;
 	animframe = ABS_ADDR(animframe);
 
-	gso_dmawnz(obj,(ADDRESS)animframe,oa8->oheap,0);
+	gso_dmawnz(obj, (OIMGTBL*)animframe,oa8->oheap,0);
 	alloc_cache((OIMGTBL*)animframe,oa8->oheap,obj);
 
 	lineup_1pwm(obj,oa8);

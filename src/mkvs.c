@@ -173,14 +173,14 @@ void mk_vs(void)
 {
 	OBJECT *obj;
 
-	gso_dmawnz_ns(obj,(ADDRESS)BURNV1,&vs_anims,0);
+	gso_dmawnz_ns(obj, (OIMGTBL*)BURNV1,&vs_anims,0);
 	set_xy_coordinates(obj,SCX(0xab),SCY(0x50)+4);
 	alloc_cache(BURNV1,&vs_anims,obj);
 	insert_object(obj,&objlst);
 	current_proc->pa9=(ADDRESS*)&a_vs_v;
 	framew(2);
 
-	gso_dmawnz_ns(obj,(ADDRESS)BURNS1,&vs_anims,0);
+	gso_dmawnz_ns(obj, (OIMGTBL*)BURNS1,&vs_anims,0);
 	set_xy_coordinates(obj,SCX(0xd3),SCY(0x50)+4);
 	alloc_cache(BURNS1,&vs_anims,obj);
 	insert_object(obj,&objlst);
@@ -208,7 +208,7 @@ void mk_battle(void)
 	OBJECT *obj;
 	uint16 b0,b1,b2;
 
-	gso_dmawnz_ns(obj,(ADDRESS)BATTLE,&vs_anims,0);
+	gso_dmawnz_ns(obj, (OIMGTBL*)BATTLE,&vs_anims,0);
 	obj->oypos.u.intpos=10+4;
 	center_obj_x(obj);
 	alloc_cache(BATTLE,&vs_anims,obj);
@@ -282,7 +282,7 @@ void do_mk_number(uint16 pa0)
 {
 	OBJECT *obj;
 
-	gso_dmawnz_ns(obj,(ADDRESS)BATTLE0,&vs_anims,0);
+	gso_dmawnz_ns(obj, (OIMGTBL*)BATTLE0,&vs_anims,0);
 	set_xy_coordinates(obj,SCX(0xc8),SCY(0x20)+4+3);
 	alloc_cache(BATTLE0,&vs_anims,obj);
 	insert_object(obj,&objlst);
@@ -361,7 +361,7 @@ OBJECT *make_a_mk_light(short pa9x,short pa9y)
 {
 	OBJECT *obj;
 
-	gso_dmawnz_ns(obj,(ADDRESS)MKLIGHT1,&vs_anims,0);
+	gso_dmawnz_ns(obj, (OIMGTBL*)MKLIGHT1,&vs_anims,0);
 	set_xy_coordinates(obj,pa9x,pa9y);
 	alloc_cache(BATTLE0,&vs_anims,obj);
 	insert_object(obj,&objlst);
@@ -508,7 +508,7 @@ void combination_proc(void)
 	ADDRESS *ta3;
 	OBJECT *obj;
 
-	gso_dmawnz_ns(obj,(ADDRESS)BOX2,&vs_anims,0);
+	gso_dmawnz_ns(obj, (OIMGTBL*)BOX2,&vs_anims,0);
 	alloc_cache(BOX2,&vs_anims,obj);
 
 	obj->ozval=1;
@@ -526,7 +526,7 @@ void combination_proc(void)
 	/* cproc5 */
 	do
 	{
-		gso_dmawnz_ns(obj,(ADDRESS)I_DRAGON,&vs_anims,0);
+		gso_dmawnz_ns(obj, (OIMGTBL*)I_DRAGON,&vs_anims,0);
 		alloc_cache(I_DRAGON,&vs_anims,obj);
 		obj->oxpos.u.intpos=((OBJECT *)current_proc->pa9)->oxpos.u.intpos+current_proc->a6;
 		obj->oypos.u.intpos=((OBJECT *)current_proc->pa9)->oypos.u.intpos+2;

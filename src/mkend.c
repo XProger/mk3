@@ -286,8 +286,8 @@ void smoke_page(void)
 	do
 	{
 		current_proc->a1=(ADDRESS)GET_ITEM(ultimate_anims, ultimate_anims, 0);
-		gso_dmawnz(obj,(ADDRESS)current_proc->a1,&ultimate_anims,0);
-		alloc_cache((OIMGTBL *)current_proc->a1,&ultimate_anims,obj);
+		gso_dmawnz(obj,(OIMGTBL*)current_proc->a1,&ultimate_anims,0);
+		alloc_cache((OIMGTBL*)current_proc->a1,&ultimate_anims,obj);
 		insert_object(obj,&objlst);
 		obj->oypos.u.intpos=((OBJECT *)current_proc->a10)->oypos.u.intpos+2;
 		obj->oxpos.u.intpos=(sint16)current_proc->a11;
@@ -875,18 +875,18 @@ void rayman(void)
 	OBJECT *obj;
 	OBJECT *oa11=current_proc->pa8;
 	sint16 aninum=(sint16)current_proc->a11;
-	void *animframe;
+    OIMGTBL *animframe;
 	sint16 *tbl;
 
 	tbl=ray_table+(aninum<<1)+aninum;
 	/* get frame */
 	get_char_ani(ANIM_TABLE1,*tbl);
 	find_part2();
-	animframe = ABS_ADDR(current_proc->pa9);
+	animframe = (OIMGTBL*)ABS_ADDR(current_proc->pa9);
 
 	/* setup object */
-	gso_dmawnz(obj,(ADDRESS)animframe,oa11->oheap,0);
-	alloc_cache((OIMGTBL *)animframe,oa11->oheap,obj);
+	gso_dmawnz(obj,animframe,oa11->oheap,0);
+	alloc_cache(animframe,oa11->oheap,obj);
 	obj->ozval=20+FRONT_Z;
 	lineup_1pwm(obj,oa11);
 	multi_adjust_xy(obj,*(tbl+1),*(tbl+2));
@@ -980,16 +980,16 @@ void sk_ray_setup(void)
 {
 	OBJECT *obj;
 	OBJECT *oa11=current_proc->pa8;
-	void *animframe;
+    OIMGTBL *animframe;
 	sint16 aninum=(sint16)current_proc->a11;
 
 	/* setup first death ray animation */
 	get_char_ani(ANIM_TABLE1,aninum);
-	animframe = ABS_ADDR(current_proc->pa9);
+	animframe = (OIMGTBL*)ABS_ADDR(current_proc->pa9);
 
 	/* setup object */
-	gso_dmawnz(obj,(ADDRESS)animframe,oa11->oheap,0);
-	alloc_cache((OIMGTBL *)animframe,oa11->oheap,obj);
+	gso_dmawnz(obj, animframe,oa11->oheap,0);
+	alloc_cache(animframe,oa11->oheap,obj);
 	obj->ozval=20+FRONT_Z;
 	lineup_1pwm(obj,oa11);
 	multi_adjust_xy(obj,(sint16)current_proc->pdata.p_store1,(sint16)current_proc->pdata.p_store2);
@@ -1572,8 +1572,8 @@ void mk3_design_team(DTEAM *dptr)
 		/* draw face */
 		while ( dptr->x1!=-1 )
 		{
-			gso_dmawnz_ns(oa0,(ADDRESS)dptr->t1,&team_anims,0);
-			alloc_cache((OIMGTBL *)dptr->t1,&team_anims,oa0);
+			gso_dmawnz_ns(oa0, (OIMGTBL*)dptr->t1,&team_anims,0);
+			alloc_cache((OIMGTBL*)dptr->t1,&team_anims,oa0);
 			animate(SINGLE_ANI,(OIMGTBL*)dptr->t1,oa0->oflags);
 			oa0->ozval=(sint16)current_proc->a10;
 			current_proc->a10--;

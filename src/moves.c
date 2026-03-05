@@ -2971,7 +2971,7 @@ void init_special(OBJECT *obj)
 	me_in_front();
 
 //*******************
-	player_normpal();						// keep raiden at correct pal
+	player_normpal();						// keep raiden at correct pal // TODO WHO? %)
 //*******************
 
 	current_proc->pdata.p_flags |=PM_SPECIAL;	// flag: i am doing a special move

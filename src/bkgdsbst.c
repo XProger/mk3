@@ -497,7 +497,7 @@ void storm_proc(void)
 {
 	OBJECT *obj;
 
-	gso_dmawnz(obj,(ADDRESS)STORM01,&street_anims,0);
+	gso_dmawnz(obj,STORM01,&street_anims,0);
 	set_xy_coordinates(obj,0x140+SCX(0x70)-8,-SCY(11)+40-0x10 );
 	alloc_cache(STORM01,&street_anims,obj);
 	insert_object(obj,&baklst6);

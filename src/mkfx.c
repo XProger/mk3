@@ -308,7 +308,7 @@ void baby_letter(void)
 	current_proc->pa9=(ADDRESS*)(*(baby_text+current_proc->a10));				// get ptr to correct letter
     ASSERT(0); // TODO baby_letter what pa9 contains? Is there GET_LONG missing?
 	current_proc->pa9=(void *)COMPUTE_ADDR(heap,current_proc->pa9);
-	gso_dmawnz_ns(obj,(ADDRESS)current_proc->pa9,heap,0);
+	gso_dmawnz_ns(obj, (OIMGTBL*)current_proc->pa9,heap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,heap,obj);
 
 	obj->oxpos.u.intpos=current_proc->a10*SCX(0x26)+SCX(0x38);
@@ -460,7 +460,7 @@ void do_rox(uint16 pa0,uint16 pa6,void *pa11)
 
 	do
 	{
-		gso_dmawnz(obj,(ADDRESS)animframe,&bkgd_subway_anims,0);
+		gso_dmawnz(obj, (OIMGTBL*)animframe,&bkgd_subway_anims,0);
 		alloc_cache(animframe,&bkgd_subway_anims,obj);
 
 		obj->oxpos.u.intpos=((OBJECT*)current_proc->a10)->oxpos.u.intpos;
@@ -1017,7 +1017,7 @@ void skinny_blood(void)
 	current_proc->pa9=(ADDRESS*)&a_skinny_blood;
 
 	animframe = ABS_ADDR(current_proc->pa9);
-	gso_dmawnz(obj,(ADDRESS)animframe,&blood_anims,0);
+	gso_dmawnz(obj, (OIMGTBL*)animframe,&blood_anims,0);
 	alloc_cache((OIMGTBL *)animframe,&blood_anims,obj);
 	lineup_1pwm(obj,(OBJECT*)current_proc->a10);
 
@@ -1080,7 +1080,7 @@ void fatality_drip(void)
 
 	heap=animframe=(void *)current_proc->a11;
 	animframe = ABS_ADDR(animframe);					// get ptr to frame w/pal
-	gso_dmawnz_ns_coor(obj,(ADDRESS)animframe,heap,0,SCX(0x0),SCY(0x50)+4);
+	gso_dmawnz_ns_coor(obj, (OIMGTBL*)animframe,heap,0,SCX(0x0),SCY(0x50)+4);
 	alloc_cache((OIMGTBL *)animframe,heap,obj);
 	center_obj_x(obj);
 	obj->ozval=1000;
@@ -1128,7 +1128,7 @@ void fx_animality(void)
 
 	heap=animframe=(void*)current_proc->a11;			// get ptr to animality data
 	animframe = ABS_ADDR(animframe);					// get ptr to frame
-	gso_dmawnz_ns_coor(obj,(ADDRESS)animframe,heap,0,SCX(0x50),SCY(0x50)+4);
+	gso_dmawnz_ns_coor(obj, (OIMGTBL*)animframe,heap,0,SCX(0x50),SCY(0x50)+4);
 	alloc_cache((OIMGTBL *)animframe,heap,obj);
 
 	obj->ozval=100;
@@ -1406,7 +1406,7 @@ void setup_combo_message(short pa4x,short pa4y,void *pa5,uint16 pa6,uint16 pa11)
 	current_proc->pa9=(ADDRESS*)a3_combo_number_obj(ta3,pa4x,pa4y,pa5);		// a10 = 1st digit
 
 	/* now do the "message" part */
-	gso_dmawnz_ns_coor(obj,(ADDRESS)pa5,NULL,0,pa4x,pa4y);
+	gso_dmawnz_ns_coor(obj, (OIMGTBL*)pa5,NULL,0,pa4x,pa4y);
 	alloc_cache(pa5,NULL,obj);
 	/* arcade mod, need to remap palette for message from white_p to score_p */
     obj->header.t_xoffset = ((OIMGTBL*)pa5)->anixoff;
@@ -1476,7 +1476,7 @@ OBJECT *a3_combo_number_obj(uint16 pa3,short pa4x,short pa4y,void *pa5)
 	FNTTPAGE *fptr;
 	OBJECT *obj;
 
-	gso_dmawnz_ns_coor(obj,(ADDRESS)pa5,NULL,0,pa4x,pa4y);		// setup object & paleet
+	gso_dmawnz_ns_coor(obj, (OIMGTBL*)pa5,NULL,0,pa4x,pa4y);		// setup object & paleet
 
 	/* setup small number object */
 	fptr=font7_num+pa3;
@@ -1746,7 +1746,7 @@ void forden_peek(uint16 pa11)
 
 	current_proc->pa9=(ADDRESS*)pa11;
 	current_proc->procid=PID_FORDEN;
-	gso_dmawnz_ns(obj,(ADDRESS)TOASTY,NULL,0);
+	gso_dmawnz_ns(obj, (OIMGTBL*)TOASTY,NULL,0);
 	alloc_cache(TOASTY,NULL,obj);
 	set_xy_coordinates(obj,SCX(0x158)+8,(0xa0)+12);
 	obj->ozval=100;
@@ -1936,7 +1936,7 @@ void grow_in_grow_out(uint16 pa0,OIMGTBL *pa5)
     current_proc->a11 = pa5->xsize;
     current_proc->a10 = pa5->ysize;
 
-	gso_dmawnz_ns(obj,(ADDRESS)pa5,NULL,0);
+	gso_dmawnz_ns(obj, (OIMGTBL*)pa5,NULL,0);
 	alloc_cache((void *)pa5,NULL,obj);
 
 	obj->oypos.u.intpos=SCY(0x48);
@@ -2316,7 +2316,7 @@ OBJECT *puff_init(uint16 zval)
 
 	current_proc->a10=(ADDRESS)current_proc->pa8;			// a10 = rocket to follow
 
-	gso_dmawnz(obj,(ADDRESS)PUFF1,NULL,0);
+	gso_dmawnz(obj, (OIMGTBL*)PUFF1,NULL,0);
 	alloc_cache((OIMGTBL*)PUFF1,NULL,obj);
 	obj->ozval=zval;
 
@@ -2409,7 +2409,7 @@ void one_dizzy_bolt(void)
 
     animframe = get_char_ani(ANIM_TABLE2,ANIM_ROBO_BOLT);
     animframe = ABS_ADDR(current_proc->pa9);
-	gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
+	gso_dmawnz(obj, (OIMGTBL*)animframe,(current_proc->pa8)->oheap,0);
  	alloc_cache((OIMGTBL *)animframe,obj->oheap,obj);
 	obj->oid=OID_BOLT;
 
@@ -2639,7 +2639,7 @@ void glob_fly(void)
 		flip=0;
 
 	/* gfly1 */
-	if ((obj->oflags & M_FLIPH)==flip)
+	if ((obj->oflags & M_FLIPH)!=flip)
 		flip_single(obj);			// point in correct direction
 
 	/* gfly2 */
@@ -2676,7 +2676,9 @@ void get_glob_obj(sint32 xvel_range,sint32 xvel_add,sint32 yvel_range,sint32 yve
 
 	find_ani_part_a14(ANIM_ZAP,3);
 
-	gso_dmawnz(obj,GET_LONG(current_proc->pa9),(current_proc->pa8)->oheap,0);
+	gso_dmawnz(obj,ABS_ADDR(current_proc->pa9),(current_proc->pa8)->oheap,0);
+
+    obj->oheap = ((OBJECT*)(current_proc->a10))->oheap;     // TODO remove oheap somehow
 
 	obj->ochar=((OBJECT *)(current_proc->a10))->ochar;		// pass sonya id
 
@@ -2977,7 +2979,7 @@ void special_spawn_1_piece(GSEXPLODE *gtbl,short xpos,short ypos,uint16 flip)
 		obj->oheap=finish_heap_ptr;
 		animframe = (void*)get_his_char_ani(ANIM_TABLE2,gtbl->g_anim);		// get ptr to anim offset
 		animframe = ABS_ADDR(animframe);	// get ptr to frame
-		gso_dmawnz(obj,(ADDRESS)animframe,obj->oheap,0);
+		gso_dmawnz(obj, (OIMGTBL*)animframe,obj->oheap,0);
  		alloc_cache(animframe,obj->oheap,obj);
 		(current_proc->pdata.p_otherguy)->oheap=heap;
 	}
@@ -2985,7 +2987,7 @@ void special_spawn_1_piece(GSEXPLODE *gtbl,short xpos,short ypos,uint16 flip)
 	{
 		animframe = (void*)get_his_char_ani(ANIM_TABLE2,gtbl->g_anim);		// get ptr to anim offset
 		animframe = ABS_ADDR(animframe);	// get ptr to frame
-		gso_dmawnz(obj,(ADDRESS)animframe,obj->oheap,0);
+		gso_dmawnz(obj, (OIMGTBL*)animframe,obj->oheap,0);
  		alloc_cache(animframe,obj->oheap,obj);
 	}
 
@@ -3090,8 +3092,8 @@ void spawn_1_piece(GEXPLODE *gtbl,short xpos,short ypos,uint16 flip,void *heap)
 	sint32 min,range;
     ADDRESS img = (ADDRESS)heap + ((sint32*)gtbl->g_anim)[0];
 
-	gso_dmawnz(obj,img,heap,0);
- 	alloc_cache(img,heap,obj);
+	gso_dmawnz(obj, (OIMGTBL*)img,heap,0);
+ 	alloc_cache((OIMGTBL*)img,heap,obj);
 
 	min=(gtbl->g_xvmin)<<7;
 	range=(gtbl->g_xvrange & 0xfffe)<<8;				// rid "do a flip bit"
@@ -3365,19 +3367,19 @@ void spit_in_half(void)
 
 	if ( load_level==LVL_SUBWAY_STREET )
 	{
-		gso_dmawnz(obj,(ADDRESS)MEDIUM01,&street_anims,0);
+		gso_dmawnz(obj, (OIMGTBL*)MEDIUM01,&street_anims,0);
 	}
 	else
 	{
 		if ( load_level==LVL_CITY )
 		{
-			gso_dmawnz(obj,(ADDRESS)CITY_MEDIUM01,&city_anims,0);
+			gso_dmawnz(obj, (OIMGTBL*)CITY_MEDIUM01,&city_anims,0);
 		}
 		else
 		{
 			if ( load_level==LVL_SOUL )
 			{
-				gso_dmawnz(obj,(ADDRESS)TOWER_MEDIUM01,&tower_anims,0);
+				gso_dmawnz(obj, (OIMGTBL*)TOWER_MEDIUM01,&tower_anims,0);
 			}
 		}
 	}
@@ -3760,7 +3762,7 @@ void danger_danger(void)
 	if (gstate==GS_AMODE)
 		process_suicide();
 
-	gso_dmawnz_ns(obj,(ADDRESS)DANGER,NULL,0);
+	gso_dmawnz_ns(obj, (OIMGTBL*)DANGER,NULL,0);
 	alloc_cache(DANGER,NULL,obj);
     obj->header.t_xoffset = ((OIMGTBL*)DANGER)->anixoff;
     obj->header.t_yoffset = ((OIMGTBL*)DANGER)->aniyoff;
@@ -3927,7 +3929,7 @@ OBJECT *get_a_limb(uint16 pa0)
 	animframe = get_char_ani(ANIM_TABLE2,limb_table[pa0]);
 	animframe = ABS_ADDR(animframe);
 
-	gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
+	gso_dmawnz(obj, (OIMGTBL*)animframe,(current_proc->pa8)->oheap,0);
 	alloc_cache((OIMGTBL *)animframe,(current_proc->pa8)->oheap,obj);
 	obj->ozval=FRONT_Z+2;
 	insert_object(obj,&objlst);

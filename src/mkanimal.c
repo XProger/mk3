@@ -496,7 +496,8 @@ uint16 q_bat_1(void)
 void r_bat_bite(void)
 {
 	void *ta0;
-	ADDRESS animframe;
+    sint32 frame_off;
+    OIMGTBL *frame;
 	OBJECT *obj;
 
 	shake_a11(6,8);
@@ -517,13 +518,13 @@ void r_bat_bite(void)
 	/* bb3 */
 	do
 	{
-		animframe=GET_LONG(ta0)++;
-		if ( animframe==0 )
-			break;
+        frame_off = GET_LONG(ta0)++;
+        if (frame_off == 0)
+            break;
 
-		animframe = (ADDRESS)ABS_ADDR((uint32*)ta0 - 1);
-		gso_dmawnz(obj,(ADDRESS)animframe,(current_proc->pa8)->oheap,0);
-		alloc_cache((OIMGTBL *)animframe,(current_proc->pa8)->oheap,obj);
+		frame = (OIMGTBL*)ABS_ADDR((uint32*)ta0 - 1);
+		gso_dmawnz(obj,frame,(current_proc->pa8)->oheap,0);
+		alloc_cache(frame,(current_proc->pa8)->oheap,obj);
 		cutup_correct_pal();
 
 		lineup_1pwm(obj,(OBJECT*)current_proc->a10);

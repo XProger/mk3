@@ -1166,13 +1166,13 @@ void sg_zap_trail(void)
 {
 	OBJECT *obj=current_proc->pa8;
 	void *heap;
-    void *animframe;
+    OIMGTBL *animframe;
 
 	heap=(void*)current_proc->a10;
 	current_proc->a11=(ADDRESS)obj;
-    animframe = ABS_ADDR(current_proc->pa9);
-	gso_dmawnz(obj,(ADDRESS)animframe,heap,0);
-	alloc_cache((OIMGTBL *)animframe,obj->oheap,obj);
+    animframe = (OIMGTBL*)ABS_ADDR(current_proc->pa9);
+	gso_dmawnz(obj,animframe,heap,0);
+	alloc_cache(animframe,obj->oheap,obj);
 	lineup_1pwm(obj,(OBJECT *)current_proc->a11);
 
 	obj->ozval=1;
@@ -1566,7 +1566,7 @@ void rocket2_proc(void)
 	OBJECT *obj=current_proc->pa8;
 	OBJECT *objtarget;
 	void *ta9;
-	ADDRESS target;
+    OIMGTBL *target;
 
 	p1p2_pid_stuff(current_proc,obj,PID_P1ROCKET2,PID_P2ROCKET2);
 
@@ -1586,12 +1586,12 @@ void rocket2_proc(void)
 	current_proc->pdata.p_store1=(ADDRESS)rocket_routines[0].r_accelcnt;
 	a8_front_plus_1(obj);				// pos rocket
 
-	/* setup target */
+    /* setup target */
 	ta9=current_proc->pa9;
 	get_char_ani(ANIM_TABLE2,ANIM_ROBO_TARGET);
-	target=(ADDRESS)ABS_ADDR(current_proc->pa9);
+    target = (OIMGTBL*)ABS_ADDR(current_proc->pa9);
 	gso_dmawnz(objtarget,target,obj->oheap,0);			// create target
-	alloc_cache((void *)target,objtarget->oheap,objtarget);
+	alloc_cache(target,objtarget->oheap,objtarget);
 	insert_object(objtarget,&objlst);
 	current_proc->pdata.p_store5=5;							// ani speed
 	current_proc->pdata.p_store6 = (ADDRESS)objtarget;		// target obj
@@ -3309,7 +3309,7 @@ void hat_ring_proc(void)
 	animframe = get_char_ani(ANIM_TABLE2,ANIM_LAO_HAT_RING);
     animframe = ABS_ADDR(animframe);
 
-	gso_dmawnz(obj,(ADDRESS)animframe,obj->oheap,0);
+	gso_dmawnz(obj, (OIMGTBL*)animframe,obj->oheap,0);
 
 	lineup_1pwm(obj,(OBJECT *)current_proc->a10);
 

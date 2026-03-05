@@ -245,7 +245,7 @@ void f_indian(void)
 	current_proc->pa9=(void*)current_proc->a0;
     animframe = ABS_ADDR(animframe);
 
-	gso_dmawnz(obj,(ADDRESS)animframe,ta8->oheap,0);
+	gso_dmawnz(obj, (OIMGTBL*)animframe,ta8->oheap,0);
 	alloc_cache((OIMGTBL*)animframe,ta8->oheap,obj);
 
 	lineup_1pwm(obj,(OBJECT *)current_proc->a10);
@@ -370,7 +370,7 @@ void swat_crossing_people(void)
 	get_char_ani(ANIM_TABLE2,ANIM_F2_FRIEND);						// get ptr to anim table
 	dogani=current_proc->pa9;
 	current_proc->pa9=(ADDRESS*)ABS_ADDR(current_proc->pa9);	// get ptr to frame
-	gso_dmawnz(odog,(ADDRESS)current_proc->pa9,(current_proc->pa8)->oheap,0);
+	gso_dmawnz(odog, (OIMGTBL*)current_proc->pa9,(current_proc->pa8)->oheap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,(current_proc->pa8)->oheap,odog);
 
 	odog->oxpos.u.intpos=worldtlx[0].u.intpos-SCX(0x30);
@@ -383,7 +383,7 @@ void swat_crossing_people(void)
 	get_char_ani(ANIM_TABLE2,ANIM_F3_FRIEND);						// get ptr to anim table
 	wagonani=current_proc->pa9;
 	current_proc->pa9=(ADDRESS*)ABS_ADDR(current_proc->pa9);	// get ptr to frame
-	gso_dmawnz(owagon,(ADDRESS)current_proc->pa9,(current_proc->pa8)->oheap,0);
+	gso_dmawnz(owagon, (OIMGTBL*)current_proc->pa9,(current_proc->pa8)->oheap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,(current_proc->pa8)->oheap,owagon);
 
 	match_ani_points(odog,owagon);				// match to two
@@ -605,7 +605,7 @@ void cute_lil_doggy(void)
 	current_proc->a10=(ADDRESS)current_proc->pa8;
 	get_char_ani(ANIM_TABLE2,ANIM_F2_FRIEND);						// get ptr to anim table
 	current_proc->pa9=(ADDRESS*)ABS_ADDR(current_proc->pa9);	// get ptr to frame
-	gso_dmawnz(obj,(ADDRESS)current_proc->pa9,(current_proc->pa8)->oheap,0);
+	gso_dmawnz(obj, (OIMGTBL*)current_proc->pa9,(current_proc->pa8)->oheap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,(current_proc->pa8)->oheap,obj);
 
 	if (((OBJECT *)current_proc->a10)->oflags & M_FLIPH)
@@ -649,7 +649,7 @@ void hat_proc(void)
 	//alloc_cache(&FETCHHAT2,&friendship_anims,obj);
 	get_char_ani(ANIM_TABLE2,ANIM_F3_FRIEND);						// get ptr to anim table
 	current_proc->pa9=(ADDRESS*)ABS_ADDR(current_proc->pa9);	// get ptr to frame
-	gso_dmawnz(obj,(ADDRESS)current_proc->pa9,(current_proc->pa8)->oheap,0);
+	gso_dmawnz(obj, (OIMGTBL*)current_proc->pa9,(current_proc->pa8)->oheap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,(current_proc->pa8)->oheap,obj);
 
 	lineup_a0_onto_a1(obj,(OBJECT *)current_proc->a10);
@@ -740,7 +740,7 @@ void f_shang(void)
 	get_char_ani(ANIM_TABLE2,ANIM_F1_FRIEND);
 	animframe = ABS_ADDR(current_proc->pa9);
 
-	gso_dmawnz(obj,(ADDRESS)animframe,obj->oheap,0);
+	gso_dmawnz(obj, (OIMGTBL*)animframe,obj->oheap,0);
 	alloc_cache((OIMGTBL *)animframe,obj->oheap,obj);
 
 	obj->oxpos.u.intpos=((OBJECT*)current_proc->a10)->oxpos.u.intpos;

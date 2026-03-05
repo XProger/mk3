@@ -73,7 +73,7 @@ void city_storm_proc(void)
 {
 	OBJECT *obj;
 
-	gso_dmawnz(obj,(ADDRESS)CSTORM01,&city_anims,0);
+	gso_dmawnz(obj,CSTORM01,&city_anims,0);
 	set_xy_coordinates(obj,SCX(0xa8)+34,SCY(0x30)+20);
 	alloc_cache(CSTORM01,&city_anims,obj);
 	insert_object(obj,&baklst7);

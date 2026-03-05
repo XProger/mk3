@@ -132,7 +132,7 @@ void start_shadows(void);
 void lineup_1pwm(OBJECT *,OBJECT *);
 void gravity_ani(uint16 anispeed, sint32 inity, sint32 gravity);
 uint16 hit_ground_yet(OBJECT *);
-OBJECT *get_single_obj(uint32 frame, void *pal, uint16 palflag);
+OBJECT *get_single_obj(void *frame, void *pal, uint16 palflag);
 void immune_mpp(void);
 void unimmune_mpp(void);
 void randomize(short,short);

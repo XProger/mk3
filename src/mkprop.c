@@ -584,7 +584,7 @@ void prop_do_tele_explode(void)
 {
 	OBJECT *obj=current_proc->pa8;
 	sint32 a5,a6;
-
+    OIMGTBL *frame;
     a5 = obj->oxvel.pos;
     a6 = obj->oyvel.pos;
     current_proc->a5 = a5;
@@ -610,7 +610,8 @@ void prop_do_tele_explode(void)
 		get_char_ani(ANIM_TABLE2,ANIM_ROBO_TELE_EXP);
 		find_part_a14((uint16)current_proc->a11);
 
-		gso_dmawnz_np(obj,GET_LONG(current_proc->pa9),obj->oheap,0);
+        frame = (OIMGTBL*)ABS_ADDR(current_proc->pa9);
+		gso_dmawnz_np(obj,frame,obj->oheap,0);
 		obj->ochar=((OBJECT*)current_proc->a10)->ochar;
 		get_player_palette(PAL_NICE, 0);
 		obj->oid=OID_ROBO_LIMB;
@@ -643,6 +644,7 @@ void cyrax_implode(void)
 {
 	OBJECT *obj=current_proc->pa8;
 	PROCESS *ptemp;
+    OIMGTBL *frame;
 
 	/* implode */
 	current_proc->a10=(ADDRESS)current_proc->pa8;
@@ -654,7 +656,8 @@ void cyrax_implode(void)
 		get_char_ani(ANIM_TABLE2,ANIM_ROBO_TELE_EXP);
 		find_part_a14(current_proc->a11);
 
-		gso_dmawnz_np(obj,GET_LONG(current_proc->pa9),obj->oheap,0);
+        frame = (OIMGTBL*)ABS_ADDR(current_proc->pa9);
+		gso_dmawnz_np(obj,frame,obj->oheap,0);
 		obj->ochar=((OBJECT*)current_proc->a10)->ochar;
 		get_player_palette(PAL_NICE, 0);
 		obj->oid=OID_ROBO_LIMB;

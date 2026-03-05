@@ -60,7 +60,7 @@ void mem_init(void)
     AvailMem(&memInfoVRAM, MEMTYPE_DRAM);
     printf("DRAM: %dk\n", (int)memInfoVRAM.minfo_SysFree / 1024);
     AvailMem(&memInfoVRAM, MEMTYPE_VRAM);
-    printf("VRAM: %dk of %dk\n", (int)memInfoVRAM.minfo_SysFree / 1024, VRAM_HEAP_SIZE / 1024);
+    printf("VRAM: %dk\n", ((int)memInfoVRAM.minfo_SysFree - VRAM_HEAP_SIZE) / 1024);
 
     if (VRAM_HEAP_SIZE > memInfoVRAM.minfo_SysFree)
     {

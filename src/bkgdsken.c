@@ -71,7 +71,7 @@ void shao_storm_proc(void)
 {
 	OBJECT *obj;
 
-	gso_dmawnz(obj,(ADDRESS)SSTORM01,&sk_anims,0);
+	gso_dmawnz(obj,SSTORM01,&sk_anims,0);
 	set_xy_coordinates(obj,SCX(0xa8)+34-0x38,SCY(0x30)+20-0x34);
 	alloc_cache(SSTORM01,&sk_anims,obj);
 	insert_object(obj,&baklst6);

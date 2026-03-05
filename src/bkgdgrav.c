@@ -55,10 +55,10 @@ void grave_calla(void)
     OBJECT* obj;
     PROCESS* ptemp;
     sint32 *tomb_tbl;
-    sint32 frame;
+    OIMGTBL *frame;
 
     /* set moon process */
-    gso_dmawnz_ns(obj, (ADDRESS)MOONA28, NULL, pal_moon);
+    gso_dmawnz_ns(obj, MOONA28, NULL, pal_moon);
     set_xy_coordinates(obj, 0x60, 0x20 - 6);
     alloc_cache(MOONA28, NULL, obj);
 
@@ -73,7 +73,7 @@ void grave_calla(void)
     /* tomb3 */
     do
     {
-        frame = (ADDRESS)ABS_ADDR(tomb_tbl + current_proc->a11 - 1);
+        frame = (OIMGTBL*)ABS_ADDR(tomb_tbl + current_proc->a11 - 1);
         gso_dmawnz(obj, frame, NULL, pal_tomb);
         obj->oxpos.u.intpos = worldtlx[1].u.intpos + tomb_spots[current_proc->a11 - 1];
         obj->oypos.u.intpos = ground_y - SCY(0x58) - 1;

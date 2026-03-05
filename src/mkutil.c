@@ -1567,6 +1567,7 @@ PROCESS *gmo_proc(void *heapptr)
 
 #if MULTI_OFF
 	get_multi_obj((ADDRESS *)animframe,0,PFLAG_PALLOAD);
+    current_proc->pa8->oheap = heapptr; // TODO remove oheap
 	return(NULL);
 #else
 	get_multi_obj((ADDRESS *)animframe,&(ptemp->pdata),heapptr,PFLAG_PALLOAD);
@@ -1645,7 +1646,7 @@ OBJECT *get_multi_obj(ADDRESS *framelist, void *palram, uint16 getpal)
 }
 
 /******************************************************************************
- Function: OBJECT *get_single_obj(uint32 frame, void *pal, uint16 palflag)
+ Function: OBJECT *get_single_obj(void *frame, void *pal, uint16 palflag)
 
  By: David Schwartz
 
@@ -1660,7 +1661,7 @@ OBJECT *get_multi_obj(ADDRESS *framelist, void *palram, uint16 getpal)
 
  Description -  get a single object
 ******************************************************************************/
-OBJECT *get_single_obj(uint32 frame, void *pal, uint16 palflag)
+OBJECT *get_single_obj(void *frame, void *pal, uint16 palflag)
 {
 	OBJECT *obj;
     OIMGTBL *img;

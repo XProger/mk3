@@ -478,8 +478,9 @@ void setup_close_ladder(void)
 	while(oa1!=NULL);
 	f_novel=0;							// and allow normal vel
 
-	gso_dmawnz_ns_coor(obj,(current_proc->a5=get_player_ochar_a5()),&psel_anims,0,SCX(0x88),182);
-	alloc_cache((void *)current_proc->a5,&psel_anims,obj);
+    current_proc->a5 = get_player_ochar_a5();
+	gso_dmawnz_ns_coor(obj, (OIMGTBL*)current_proc->a5,&psel_anims,0,SCX(0x88),182);
+	alloc_cache((OIMGTBL*)current_proc->a5,&psel_anims,obj);
 	insert_object(obj,&objlst2);
 	current_proc->pa9=(ADDRESS*)obj;
 	obj=solid_backdrop_box();
@@ -546,13 +547,13 @@ void setup_distant_ladder(void)
 
 	call_every_tick=ladder_irq;
 
-	gso_dmawnz_ns_coor(obj,(ADDRESS)&MKCOIN_01,&psel_anims,0,SCX(0xb3+0x68)+1,SCY(0xd0)+16);	// start at novice
+	gso_dmawnz_ns_coor(obj, (OIMGTBL*)&MKCOIN_01,&psel_anims,0,SCX(0xb3+0x68)+1,SCY(0xd0)+16);	// start at novice
 	alloc_cache(&MKCOIN_01,&psel_anims,obj);
 	insert_object(obj,&objlst2);
     oa9 = current_proc->pa8;
     current_proc->pa9 = (ADDRESS*)oa9;
 
-	gso_dmawnz_ns(obj,(ADDRESS)TXT_NOVICE,&psel_anims,0);
+	gso_dmawnz_ns(obj, (OIMGTBL*)TXT_NOVICE,&psel_anims,0);
 	alloc_cache(TXT_NOVICE,&psel_anims,obj);
 	obj->oypos.u.intpos=oa9->oypos.u.intpos+SCY(0x10)+2;
 	obj->ozval=oa9->ozval+1;
@@ -977,7 +978,7 @@ OBJECT *solid_backdrop_box(void)
 
     img = (OIMGTBL*)&SCURSOR;
 
-    obj = get_single_obj((uint32)img, pal_red, 1);
+    obj = get_single_obj(img, pal_red, 1);
 
     obj->image = ABS_ADDR(img);
     obj->header.t_width = img->xsize;
@@ -1036,7 +1037,7 @@ void create_base_object(void)
 	while(obj!=NULL);
 
 
-	gso_dmawnz_ns(obj,(ADDRESS)&MKBRICK2,&psel_anims,0);
+	gso_dmawnz_ns(obj, (OIMGTBL*)&MKBRICK2,&psel_anims,0);
 	alloc_cache(&MKBRICK2,&psel_anims,obj);
 	obj->oyvel.pos=-PANDOWN;
 	obj->oxpos.u.intpos=((OBJECT *)current_proc->a10)->oxpos.u.intpos;
@@ -1139,8 +1140,8 @@ void base_offset_obj(ADDRESS pa5,short pa6,short pa7)
 {
 	OBJECT *obj;
 
-	gso_dmawnz_ns(obj,pa5,&psel_anims,0);
-	alloc_cache((void *)pa5,&psel_anims,obj);
+	gso_dmawnz_ns(obj, (OIMGTBL*)pa5,&psel_anims,0);
+	alloc_cache((OIMGTBL*)pa5,&psel_anims,obj);
 
 	obj->olink=NULL;
 	obj->ozval=500;
@@ -1293,12 +1294,12 @@ void get_a_brick(uint16 pa7,OBJECT **olist)
 	OBJECT *obj;
 	OBJECT *obj1;
 
-	gso_dmawnz_ns(obj,(ADDRESS)&MKBRICK1,&psel_anims,0);
+	gso_dmawnz_ns(obj, (OIMGTBL*)&MKBRICK1,&psel_anims,0);
 	alloc_cache(&MKBRICK1,&psel_anims,obj);
 	obj->oyvel.pos=-PANDOWN;
 
-	gso_dmawnz_ns(obj1,OCHAR_ORDER_MUG(pa7),&psel_anims,0);
-	alloc_cache(OCHAR_ORDER_MUG(pa7),&psel_anims,obj1);
+	gso_dmawnz_ns(obj1, (OIMGTBL*)OCHAR_ORDER_MUG(pa7),&psel_anims,0);
+	alloc_cache((OIMGTBL*)OCHAR_ORDER_MUG(pa7),&psel_anims,obj1);
 	obj1->oyvel.pos=-PANDOWN;
 
 	insert_object(obj1,olist);

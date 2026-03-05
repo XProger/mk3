@@ -1764,21 +1764,21 @@ OBJECT *gcb3(void *frame)
 
 	if ( load_level==LVL_SUBWAY_STREET )
 	{
-		gso_dmawnz(obj,(ADDRESS)frame,&bkgd_subway_anims,0);
+		gso_dmawnz(obj,frame,&bkgd_subway_anims,0);
 		alloc_cache(frame,&bkgd_subway_anims,obj);
 	}
 	else
 	{
 		if ( load_level==LVL_BANK )
 		{
-			gso_dmawnz(obj,(ADDRESS)frame,&bank_anims,0);
+			gso_dmawnz(obj,frame,&bank_anims,0);
 			alloc_cache(frame,&bank_anims,obj);
 		}
 		else
 		{
 			if ( load_level==LVL_SOUL )
 			{
-				gso_dmawnz(obj,(ADDRESS)frame,&soul_anims,0);
+				gso_dmawnz(obj,frame,&soul_anims,0);
 				alloc_cache(frame,&soul_anims,obj);
 			}
 
@@ -2035,8 +2035,8 @@ void get_paper_object(void)
 	init_anirate(4);
 
 	current_proc->a5=(ADDRESS)ABS_ADDR(current_proc->pa9);
-	gso_dmawnz(obj,current_proc->a5,(void *)(current_proc->a10),0);
-	alloc_cache((void *)current_proc->a5,current_proc->a10,obj);
+	gso_dmawnz(obj,(OIMGTBL*)current_proc->a5,(void *)(current_proc->a10),0);
+	alloc_cache((OIMGTBL*)current_proc->a5,current_proc->a10,obj);
 	insert_object(obj,&baklst4);
 
 	return;
@@ -2924,8 +2924,8 @@ void create_dumb_animators_w(DTBL_INIT *tbl,void *heap)
 	while (tbl->ani_speed !=0)
 	{
 		current_proc->a5=(ADDRESS)(*(sint32*)tbl->a_list + (ADDRESS)heap);
-		gso_dmawnz(obj,current_proc->a5,heap,0);
-		alloc_cache((void *)current_proc->a5,heap,obj);
+		gso_dmawnz(obj,(OIMGTBL*)current_proc->a5,heap,0);
+		alloc_cache((OIMGTBL*)current_proc->a5,heap,obj);
 
 		current_proc->pa9=tbl->a_list;
 
@@ -2966,9 +2966,9 @@ void create_dumb_animators(DTBL_INIT *tbl,void *heap)
 		current_proc->pa9=tbl->a_list;
 		current_proc->a5 = (ADDRESS)ABS_ADDR(current_proc->pa9);      // check for correctness
         current_proc->pa9 = (ADDRESS*)COMPUTE_ADDR(current_proc->pa9, 4);
-		gso_dmawnz(obj,(ADDRESS)current_proc->a5,heap,0);
+		gso_dmawnz(obj,(OIMGTBL*)current_proc->a5,heap,0);
 		set_xy_coordinates(obj,tbl->x,tbl->y);
-		alloc_cache((void *)current_proc->a5,heap,obj);
+		alloc_cache((OIMGTBL*)current_proc->a5,heap,obj);
 
 		if (tbl->ani_speed & 0x8000)
 			flip_single(obj);

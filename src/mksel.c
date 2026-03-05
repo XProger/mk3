@@ -133,7 +133,7 @@ char txt_iar_num[]="%d WINS";
 void player_select(void)
 {
     sint32 i;
-    ADDRESS img;
+    OIMGTBL *img;
     MUGS *mptr;
     MUGS *mug;
     OBJECT *obj;
@@ -189,12 +189,12 @@ void player_select(void)
         if ((mptr->m_char == FT_SMOKE) && (f_smoke == 0))
         {
             mug = &mug_box;
-            img = (ADDRESS)&BOX_01;
+            img = (OIMGTBL*)&BOX_01;
         }
         else
         {
             mug = mptr;
-            img = OCHAR_ORDER_MUG(mptr->m_char);
+            img = (OIMGTBL*)OCHAR_ORDER_MUG(mptr->m_char);
         }
 
 		gso_dmawnz_ns(obj,img,&psel_anims,PFLAG_CLEAR);
@@ -240,7 +240,7 @@ void player_select(void)
 
 	if (f_smoke==0)						// smoke inactive, tease
 	{
-		gso_dmawnz(obj,(ADDRESS)&BOX_01,&psel_anims,0);
+		gso_dmawnz(obj, (OIMGTBL*)&BOX_01,&psel_anims,0);
 		set_xy_coordinates(obj,MUG1_X+(X_SPACE*2),MUG1_Y+(Y_SPACE*1));
 		alloc_cache(&BOX_01,&psel_anims,obj);
 		insert_object(obj,&objlst);
@@ -628,7 +628,7 @@ void curs3(uint16 mug_index)
 
 	/* curs4 */
     img = (OIMGTBL*)&SCURSOR;
-    obj = get_single_obj((uint32)img, pal, 1);
+    obj = get_single_obj(img, pal, 1);
     obj->image = ABS_ADDR(img);
     obj->header.t_width = img->xsize;
     obj->header.t_height = img->ysize;
@@ -1567,11 +1567,11 @@ void position_badge(void)
 	/* mint3 */
 	if (winner_status==1)
 	{
-		gso_dmawnz_ns_coor(obj,(ADDRESS)&MKCOIN_01,&psel_anims,0,SCX(0x000d),(0x0010)+3);
+		gso_dmawnz_ns_coor(obj, (OIMGTBL*)&MKCOIN_01,&psel_anims,0,SCX(0x000d),(0x0010)+3);
 	}
 	else
 	{
-		gso_dmawnz_ns_coor(obj,(ADDRESS)&MKCOIN_01,&psel_anims,0,SCX(0x0153),(0x0010)+3);
+		gso_dmawnz_ns_coor(obj, (OIMGTBL*)&MKCOIN_01,&psel_anims,0,SCX(0x0153),(0x0010)+3);
 	}
 
 	alloc_cache(&MKCOIN_01,&psel_anims,obj);

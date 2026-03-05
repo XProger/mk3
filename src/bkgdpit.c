@@ -80,7 +80,7 @@ void build_pit_saw(void)
 	/* build3 */
 	do
 	{
-		gso_dmawnz(obj,(ADDRESS)SAW2,&pit_anims,0);
+		gso_dmawnz(obj,SAW2,&pit_anims,0);
 		alloc_cache((OIMGTBL *)SAW2,&pit_anims,obj);
 		obj->oypos.u.intpos=current_proc->pdata.p_ganiy+6;
 		obj->oxpos.u.intpos=ta9;
@@ -134,7 +134,7 @@ void pit_scroll_proc(void)
 	/* NOW... we put up the grad wall */
 	//gso_dmawnz_ns(obj,(ADDRESS)THRONEWALL,pit_anims,0);			// left side slab
 	//alloc_cache(THRONEWALL,&pit_anims,obj);
-	gso_dmawnz_ns(obj,(ADDRESS)THRONEWALL,&pit_anims,0);			// left side slab
+	gso_dmawnz_ns(obj,THRONEWALL,&pit_anims,0);			// left side slab
 	alloc_cache((OIMGTBL *)THRONEWALL,&pit_anims,obj);
 	set_xy_coordinates(obj,0,SCY(0xfe)+21);
 	oa9=obj;
@@ -142,7 +142,7 @@ void pit_scroll_proc(void)
 
 	//gso_dmawnz_ns(obj,(ADDRESS)THRONEWALL,&pit_anims,0);			// right side slab
 	//alloc_cache(THRONEWALL,&pit_anims,obj);
-	gso_dmawnz_ns(obj,(ADDRESS)THRONEWALL,&pit_anims,0);			// right side slab
+	gso_dmawnz_ns(obj,THRONEWALL,&pit_anims,0);			// right side slab
 	alloc_cache((OIMGTBL *)THRONEWALL,&pit_anims,obj);
 	flip_single(obj);
 	obj->oypos.u.intpos=oa9->oypos.u.intpos;

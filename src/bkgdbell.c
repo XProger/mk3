@@ -284,7 +284,7 @@ OBJECT *make_a_spike(void)
 {
 	OBJECT *obj;
 
-	gso_dmawnz(obj,(ADDRESS)EJBSPIKE,&bell_anims,0);
+	gso_dmawnz(obj,EJBSPIKE,&bell_anims,0);
 	alloc_cache((OIMGTBL*)EJBSPIKE,&bell_anims,obj);
 	obj->oxpos.u.intpos=(sint16)current_proc->a3;
 	obj->oypos.u.intpos=SCY(0xa80)+12;
@@ -362,7 +362,7 @@ void flr2(OIMGTBL *pa5)
 {
 	OBJECT *obj;
 
-	gso_dmawnz(obj,(ADDRESS)pa5,&bell_anims,0);
+	gso_dmawnz(obj,pa5,&bell_anims,0);
 	alloc_cache(pa5,&bell_anims,obj);
 	if (current_proc->a3)
 		flip_single(obj);

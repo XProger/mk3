@@ -212,7 +212,7 @@ void turn_into_a_baby(void)
 	get_char_ani(ANIM_TABLE2,ANIM_OCHAR_BABY);			// get ptr to ochar_babies table
 	//((ADDRESS*)current_proc->pa9)+=obj->ochar;			// get correct baby, -MOD- DONT NEED OFFSET SINCE EACH FILE HAS ONLY CORRECT sint8
 	current_proc->pa9 = (ADDRESS*)ABS_ADDR(current_proc->pa9);	// get ptr to actual image data
-	gso_dmawnz(obj,(ADDRESS)current_proc->pa9,obj->oheap,0);
+	gso_dmawnz(obj, (OIMGTBL*)current_proc->pa9,obj->oheap,0);
 	alloc_cache((OIMGTBL *)current_proc->pa9,obj->oheap,obj);
 
 	obj->oxpos.u.intpos=((OBJECT*)current_proc->a10)->oxpos.u.intpos;

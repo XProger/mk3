@@ -49,7 +49,7 @@ void calla_soul(void)
 	alloc_vram_perm_bg_list((ADDRESS *)&soul_perm_list,&soul_anims);
 
 	/* set soul tornado */
-	gso_dmawnz(obj,(ADDRESS)SONADO1,&soul_anims,0);
+	gso_dmawnz(obj,SONADO1,&soul_anims,0);
 	set_xy_coordinates(obj,0x24b,0x4e);
 	alloc_cache(SONADO1,&soul_anims,obj);
 	insert_object(obj,&baklst3);

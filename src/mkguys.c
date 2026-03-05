@@ -491,6 +491,7 @@ void ochar_bank_bit(OBJECT *pa8)
 void *get_char_ani(uint16 tableindex,sint16 animnum)
 {
     sint32 *animtab;
+    sint32 pid;
 
     if (gstate == PS_PSEL || gstate == PS_POST_PSEL)
     {
@@ -498,7 +499,8 @@ void *get_char_ani(uint16 tableindex,sint16 animnum)
     }
     else
     {
-        animtab = (current_proc == p1_proc) ? (sint32*)p1_heap : (sint32*)p2_heap;
+        ASSERT(current_proc->pa8->oheap); // TODO remove oheap somehow
+        animtab = (sint32*)current_proc->pa8->oheap;
     }
 
     if (tableindex != ANIM_TABLE1)

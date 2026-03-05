@@ -783,7 +783,7 @@ void gbld3(void *pa5)
 
 	ta3=current_proc->pa8;				// save player object we are following
 
-	gso_dmawnz(obj,(ADDRESS)pa5,NULL,0);
+	gso_dmawnz(obj,pa5,NULL,0);
 	alloc_cache(pa5,NULL,obj);
 
     obj->opal = (uint16*)ABS_ADDR((sint32*)&ochar_blood_pals + ta3->ochar);

@@ -58,7 +58,7 @@ void temple_calla(void)
 	do
 	{
 		/* candd */
-		gso_dmawnz(obj,(ADDRESS)KANDLE1,&temple_anims,0);
+		gso_dmawnz(obj,KANDLE1,&temple_anims,0);
 		obj->oxpos.u.intpos=(sint16)current_proc->a11+8+2;
 		obj->oypos.u.intpos=0xb2+6;	//+36;
 		alloc_cache(KANDLE1,&temple_anims,obj);
@@ -66,7 +66,7 @@ void temple_calla(void)
 
 		/* flame */
 		current_proc->pa9=(ADDRESS*)obj;
-		gso_dmawnz(obj,(ADDRESS)wik1,&temple_anims,0);
+		gso_dmawnz(obj,wik1,&temple_anims,0);
 		alloc_cache(wik1,&temple_anims,current_proc->pa8);
 		insert_object(current_proc->pa8,&baklst6);
 

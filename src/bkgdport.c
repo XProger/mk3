@@ -55,7 +55,7 @@ void portal_zap(void)
 {
 	OBJECT *obj;
 
-	gso_dmawnz(obj,(ADDRESS)PORTAL01,&portal_anims,0);
+	gso_dmawnz(obj,PORTAL01,&portal_anims,0);
 	set_xy_coordinates(obj,SCX(0xb0)+0x6,SCY(0x5c)-4);
 	alloc_cache(PORTAL01,&portal_anims,obj);
 	insert_object(obj,&baklst1);
