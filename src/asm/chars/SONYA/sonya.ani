@@ -2177,7 +2177,7 @@ SBENG4_SUB:
 SBENG5:
 	SD SBENG5_SUB - $, 0
 SBENG5_SUB:
-	SD img_eng5 - $
+	SD img_zap0 - $
 	SW 34, 23, -27, -30
 	SD pal_zap - $
 SBTHROWPRO4:
