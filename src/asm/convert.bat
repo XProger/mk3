@@ -7,6 +7,7 @@ echo  2. 3DO
 echo  3. COMMON.OVL
 echo  4. BKGDGRAV.OVL
 echo  5. LIA.BIN
+echo  6. SONYA.BIN
 echo.
 
 set ML_EXE="C:\msys64\mingw64\bin\uasm.exe"
@@ -36,6 +37,11 @@ set DEFINE=
 set BIN_PATH=..\..\bin
 if /I '%INPUT%'=='5' goto :test3
 
+set DEFINE=
+set BIN_PATH=..\..\bin
+if /I '%INPUT%'=='6' goto :test4
+
+
 goto :select
 
 :test1
@@ -50,6 +56,13 @@ goto :select
     pushd .
     cd chars\LIA
     call :bin ..\..\%BIN_PATH%\LIA\LIA.BIN LIA "-Icel\ -I..\..\ -I..\..\common\"
+    popd    
+    exit /b
+
+:test4
+    pushd .
+    cd chars\SONYA
+    call :bin ..\..\%BIN_PATH%\SONYA\SONYA.BIN SONYA "-Icel\ -I..\..\ -I..\..\common\"
     popd    
     exit /b
 
@@ -202,7 +215,7 @@ exit /b 0
 :bin
     %ML_EXE% %DEFINE% %~3 -coff -nologo /Fo"%~2.obj" %~2.asm
     %OBJCOPY_EXE% -O binary %~2.obj %~1
-    rm %~2.obj 2>nul
+    del %~2.obj 2>nul
 exit /b 0
 
 :ovl
@@ -214,8 +227,8 @@ exit /b 0
     %OBJCOPY_EXE% -O binary %~1\%~3.obj %BIN_PATH%\%~2\%~3.OVL
     %OBJDUMP_EXE% -t "%~1\%~3.obj" | findstr /c:"(nx 0)" > temp.txt
 
-    rm %~1\%~3.obj 2>nul
-    rm temp_split.txt 2>nul
+    del %~1\%~3.obj 2>nul
+    del temp_split.txt 2>nul
 	
 	setlocal enabledelayedexpansion
 
@@ -231,8 +244,8 @@ exit /b 0
         echo #define %%b        heap[%%a]
     )
 
-    rm temp_split.txt 2>nul
-    rm temp.txt 2>nul
+    del temp_split.txt 2>nul
+    del temp.txt 2>nul
 
     echo:
 
