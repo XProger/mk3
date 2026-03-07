@@ -535,7 +535,7 @@ void buyin_pick(short *x,short *y)
 ******************************************************************************/
 void shape_buyin_num(sint32 num,OBJECT *obj_num)
 {
-	FNTTPAGE *fptr;
+	const FNTTPAGE *fptr;
 
 	fptr=font15_num+num;
     ASSERT(0);

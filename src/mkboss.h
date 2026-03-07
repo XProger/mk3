@@ -67,11 +67,11 @@ typedef struct boss_ainfo
 /*
  *	PROTOTYPES
  */
-extern JUMPTBL motaro_branches[];
+extern const JUMPTBL motaro_branches[];
 #define boss_branches motaro_branches
 
-extern JUMPTBL *sk_catagory_table[];
-extern JUMPTBL sk_branches[];
+extern const JUMPTBL* const sk_catagory_table[];
+extern const JUMPTBL sk_branches[];
 
 void boss_stalk(void);
 void boss1(void);
@@ -184,7 +184,7 @@ uint16 q_is_he_car(void);
 
 
 
-extern JUMPTBL *motaro_catagory_table[];
+extern const JUMPTBL* const motaro_catagory_table[];
 
 /*
  *	MACROS

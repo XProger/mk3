@@ -28,7 +28,7 @@
 #define CHARACTER_SEL_ANITABS(index) ABS_ADDR(character_sel_anitabs + index)
 
 /* player select animation tables */
-sint16 shadow_adjustments[] =
+static const sint16 shadow_adjustments[] =
 {
     (sint16)0xfff6,     //  0 - kano
     (sint16)-9,         //  1 - sonya
@@ -50,7 +50,7 @@ sint16 shadow_adjustments[] =
     (sint16)-6          // 17 - noob saibot
 };
 
-sint16 ochar_ground_offsets[] = {
+const sint16 ochar_ground_offsets[] = {
     SCY(0x90)-2,        // kano
     SCY(0x8f),          // sonya
     SCY(0x9e)-2,        // jax
@@ -673,7 +673,7 @@ uint32 get_walk_info_f(void)
 {
 	OBJECT *obj=current_proc->pa8;
 
-	static sint32 walk_forward_info[][2] = {
+	static const sint32 walk_forward_info[][2] = {
 		/* anim speed, velocity */
 		{5,SCX(0x3800)},	//  0 - kano
 		{5,SCX(0x3000)},	//  1 - sonya
@@ -722,7 +722,7 @@ uint32 get_walk_info_b(void)
 {
 	OBJECT *obj=current_proc->pa8;
 
-	static sint32 walk_backward_info[][2] = {
+	static const sint32 walk_backward_info[][2] = {
 		/* anim speed, velocity */
 		{5,SCX(0x2400)},	// 0 - kano
 		{5,SCX(0x2400)},	// 1 - sonya

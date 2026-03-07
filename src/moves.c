@@ -198,14 +198,14 @@ void reaction_exit(OBJECT *obj)
 }
 
 /*****************************************************************************/
-JUMPTBL ochar_null[]=
+static const JUMPTBL ochar_null[]=
 {
 	NULL,NULL,NULL,NULL,NULL,
 	NULL,NULL,NULL,NULL,NULL,
 	NULL,NULL,NULL,NULL,NULL
 };
 
-JUMPTBL ochar_run_close[]=
+static const JUMPTBL ochar_run_close[]=
 {
 	NULL,
 	sonya_run_close,
@@ -226,7 +226,7 @@ JUMPTBL ochar_run_close[]=
 	smoke_run_close,
 };
 
-JUMPTBL ochar_hp_close[]=
+static const JUMPTBL ochar_hp_close[]=
 {
 	kano_hp_close,	// NULL,
 	sonya_hp_close,	// 1
@@ -246,7 +246,7 @@ JUMPTBL ochar_hp_close[]=
 };
 
 
-JUMPTBL ochar_lp_close[]=
+static const JUMPTBL ochar_lp_close[]=
 {
 	kano_lp_close,
 	sonya_lp_close,
@@ -266,7 +266,7 @@ JUMPTBL ochar_lp_close[]=
 };
 
 
-JUMPTBL ochar_block_close[]=
+static const JUMPTBL ochar_block_close[]=
 {
 	kano_block_close,
 	sonya_block_close,
@@ -286,7 +286,7 @@ JUMPTBL ochar_block_close[]=
 };
 
 
-JUMPTBL ochar_hk_close[]=
+static const JUMPTBL ochar_hk_close[]=
 {
 	kano_hk_close,
 	sonya_hk_close,
@@ -306,7 +306,7 @@ JUMPTBL ochar_hk_close[]=
 };
 
 
-JUMPTBL ochar_lk_close[]=
+static const JUMPTBL ochar_lk_close[]=
 {
 	kano_lk_close,
 	sonya_lk_close,
@@ -326,7 +326,7 @@ JUMPTBL ochar_lk_close[]=
 };
 
 
-JUMPTBL ochar_up[]=
+static const JUMPTBL ochar_up[]=
 {
 	NULL,
 	NULL,
@@ -346,7 +346,7 @@ JUMPTBL ochar_up[]=
 };
 
 
-JUMPTBL ochar_down[]=
+static const JUMPTBL ochar_down[]=
 {
 	NULL,
 	sonya_down_close,
@@ -365,7 +365,7 @@ JUMPTBL ochar_down[]=
 	smoke_down_close
 };
 
-JUMPTBL ochar_left[]=
+static const JUMPTBL ochar_left[]=
 {
 	NULL,
 	NULL,
@@ -384,7 +384,7 @@ JUMPTBL ochar_left[]=
 	NULL
 };
 
-JUMPTBL ochar_right[]=
+static const JUMPTBL ochar_right[]=
 {
 	NULL,
 	NULL,
@@ -413,7 +413,7 @@ JUMPTBL ochar_right[]=
 	process.p_otherguy = other guy's object
 	process.p_otherproc = other guy's process
 */
-JUMPTBL *switch_close_jumps[]=
+const JUMPTBL *const switch_close_jumps[]=
 {
 	ochar_hp_close,
 	ochar_lp_close,
@@ -905,7 +905,7 @@ void all_run_open(void)
 }
 
 /*****************************************************************************/
-JUMPTBL ochar_run_open[]=
+static const JUMPTBL ochar_run_open[]=
 {
 	all_run_open,
 	all_run_open,
@@ -926,7 +926,7 @@ JUMPTBL ochar_run_open[]=
 	all_run_open
 };
 
-JUMPTBL ochar_hi_punch_open[]=
+static const JUMPTBL ochar_hi_punch_open[]=
 {
 	kano_hp_open,
 	NULL,
@@ -947,7 +947,7 @@ JUMPTBL ochar_hi_punch_open[]=
 	NULL
 };
 
-JUMPTBL ochar_lo_punch_open[]=
+static const JUMPTBL ochar_lo_punch_open[]=
 {
 	kano_lp_open,
 	sonya_lp_open,
@@ -968,7 +968,7 @@ JUMPTBL ochar_lo_punch_open[]=
 	NULL
 };
 
-JUMPTBL ochar_block_open[]=
+static const JUMPTBL ochar_block_open[]=
 {
 	NULL,
 	NULL,
@@ -989,7 +989,7 @@ JUMPTBL ochar_block_open[]=
 	NULL
 };
 
-JUMPTBL ochar_lo_kick_open[]=
+static const JUMPTBL ochar_lo_kick_open[]=
 {
 	kano_lk_open,
 	NULL,
@@ -1010,7 +1010,7 @@ JUMPTBL ochar_lo_kick_open[]=
 	NULL
 };
 
-JUMPTBL ochar_hi_kick_open[]=
+static const JUMPTBL ochar_hi_kick_open[]=
 {
 	NULL,
 	NULL,
@@ -1041,7 +1041,7 @@ JUMPTBL ochar_hi_kick_open[]=
 	process.p_otherguy = other guy's object
 	process.p_otherproc = other guy's process
 */
-JUMPTBL *switch_open_jumps[]=
+const JUMPTBL *const switch_open_jumps[]=
 {
 	ochar_hi_punch_open,	// 0
 	ochar_lo_punch_open,	// 1

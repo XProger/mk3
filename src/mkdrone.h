@@ -109,7 +109,7 @@ void d_rapid_lo(void);
 void d_rapid_hi(void);
 void drone_rfp(uint16 pa0,uint16 pa1,uint16 pa2,uint16 pa9);
 uint16 ask_mr_diff(const uint16 *pa0);
-void random_do(FUNC *pa0);
+void random_do(const FUNC *pa0);
 void chance_do(uint32 d_prop, FUNC d_routine);
 void drone_post_duck_hit(void);
 void d_wait_nonattack(uint16 pa10);
@@ -417,11 +417,11 @@ uint16 get_last_kano_charge(OBJECT *pa8);
 
 uint16 should_i_promove(void);
 
-void react_jump_table(uint16 pa1,FUNC *pa2);
-extern uint16 rpt_promoves[];
-extern uint16 rpt_counter[];
-extern uint16 d_randpers[];
-extern uint16 repeat_table[];
+void react_jump_table(uint16 pa1,const FUNC *pa2);
+extern const uint16 rpt_promoves[];
+extern const uint16 rpt_counter[];
+extern const uint16 d_randpers[];
+extern const uint16 repeat_table[];
 uint16 count_q_repeats(uint16 pa1);
 void scan_1_entry(uint16 pa1);
 

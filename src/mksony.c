@@ -222,6 +222,7 @@ void stack_switch_bits(uint32 swstate,uint16 swoffset)
 void ermac(uint16 error)
 {
 	int wait=0;
+    ASSERT(0);
 
 #ifdef _DEBUG
 	switch (error)

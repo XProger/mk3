@@ -423,9 +423,9 @@ void hc_cheat1(void);
 
 
 /* switch tables */
-extern JUMPTBL *switch_close_jumps[];
-extern JUMPTBL *switch_open_jumps[];
-extern uint16 ta_speeds[][2];
+extern const JUMPTBL *const switch_close_jumps[];
+extern const JUMPTBL *const switch_open_jumps[];
+//extern uint16 ta_speeds[][2];
 
 /*
  *	MACROS

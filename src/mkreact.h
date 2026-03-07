@@ -72,8 +72,8 @@ void pit_fall_scan(void);
 void fall_on_trax(void);
 void train_sound_proc(void);
 
-void blast_entry(sint32 pa4,void *pa5,void *pa6,sint32 pa7);
-void blast_init(sint32 pa4,void *pa5,void *pa6,sint32 pa7);
+void blast_entry(sint32 pa4,void *pa5,const void *pa6,sint32 pa7);
+void blast_init(sint32 pa4,void *pa5,const void *pa6,sint32 pa7);
 void smoke_if_smoke(void);
 
 void r_combo5(void);

@@ -27,7 +27,7 @@
 #include "mksound.h"
 #include "psxsnd.h"
 
-void *table_o_mods[] = {
+const void* const table_o_mods[] = {
     &subway_module,     //subway_module       ; 0
     &street_module,     //street_module       ; 1
     &bank_module,       //bank_module         ; 2
@@ -106,10 +106,10 @@ void *table_o_mods[] = {
 typedef struct stable
 {
 	sint32 scrl_value;
-    void (*scrl_func)(uint16);                            /* void function(uint16) */
+    void (*const scrl_func)(uint16);                            /* void function(uint16) */
 } STABLE;
 
-static STABLE ss_table[] =
+static const STABLE ss_table[] =
 {
 	{0x10000,ss_10000},
 	{0x20000,ss_20000},
@@ -283,7 +283,7 @@ static const sint32 temple_scroll[] = {
 // dlists
 #define BGFUNC ((void*)-1)
 
-void* dlists_bogus[] = {
+const void* const dlists_bogus[] = {
     &baklst8,   &worldtlx[8].u.intpos,
     &baklst7,   &worldtlx[7].u.intpos,
     &baklst6,   &worldtlx[6].u.intpos,
@@ -297,7 +297,7 @@ void* dlists_bogus[] = {
     NULL
 };
 
-void* dlists_buyin[] = {
+static const void* const dlists_buyin[] = {
     &baklst4,   &worldtlx[0].u.intpos,
     &baklst3,   &worldtlx[0].u.intpos,
     &baklst2,   &worldtlx[0].u.intpos,
@@ -308,7 +308,7 @@ void* dlists_buyin[] = {
 };
 
 // TODO level specific display lists, move to data
-void* dlists_bell[] = {
+static const void* const dlists_bell[] = {
     &baklst8,   &worldtlx[8].u.intpos,
     &baklst7,   &worldtlx[7].u.intpos,
     &baklst6,   &worldtlx[6].u.intpos,
@@ -324,7 +324,7 @@ void* dlists_bell[] = {
     NULL
 };
 
-void* dlists_bridge[] = {
+static const void* const dlists_bridge[] = {
     &baklst3,   &worldtlx[3].u.intpos,
     &baklst2,   &worldtlx[2].u.intpos,
     &baklst1,   &worldtlx[1].u.intpos,
@@ -336,7 +336,7 @@ void* dlists_bridge[] = {
     NULL
 };
 
-void* dlists_roof[] = {
+static const void* const dlists_roof[] = {
     &baklst7,   &worldtlx[5].u.intpos,
     &baklst6,   &worldtlx[6].u.intpos,
     &baklst5,   &worldtlx[4].u.intpos,
@@ -351,7 +351,7 @@ void* dlists_roof[] = {
     NULL
 };
 
-void* dlists_roof2[] = {
+static const void* const dlists_roof2[] = {
     &baklst7,   &worldtlx[0].u.intpos,
     &baklst6,   &worldtlx[6].u.intpos,
     &baklst5,   &worldtlx[5].u.intpos,
@@ -364,7 +364,7 @@ void* dlists_roof2[] = {
     NULL
 };
 
-void* dlists_bank[] = {
+static const void* const dlists_bank[] = {
     &baklst2,   &worldtlx[2].u.intpos,
     BGFUNC,     (void*)floor_code,
     &baklst1,   &worldtlx[1].u.intpos,
@@ -375,7 +375,7 @@ void* dlists_bank[] = {
     NULL
 };
 
-void* dlists_bank_to_roof[] = {
+const void* const dlists_bank_to_roof[] = {
     BGFUNC,     (void*)use_worldtly_t,
     &baklst2_t, &worldtlx_t[2].u.intpos,
     &baklst1_t, &worldtlx_t[1].u.intpos,
@@ -395,7 +395,7 @@ void* dlists_bank_to_roof[] = {
     NULL
 };
 
-void* dlists_grave[] = {
+static const void* const dlists_grave[] = {
     &baklst7,   &worldtlx[7].u.intpos,
     &baklst6,   &worldtlx[6].u.intpos,
     &baklst5,   &worldtlx[5].u.intpos,
@@ -412,7 +412,7 @@ void* dlists_grave[] = {
     NULL
 };
 
-void* dlists_pit[] = {
+static const void* const dlists_pit[] = {
     &baklst4,   &worldtlx[4].u.intpos,
     &baklst3,   &worldtlx[3].u.intpos,
     &baklst2,   &worldtlx[2].u.intpos,
@@ -422,7 +422,7 @@ void* dlists_pit[] = {
     NULL
 };
 
-void* dlists_portal[] = {
+static const void* const dlists_portal[] = {
     &baklst3,   &worldtlx[3].u.intpos,
     &baklst2,   &worldtlx[2].u.intpos,
     &baklst1,   &worldtlx[1].u.intpos,
@@ -431,14 +431,14 @@ void* dlists_portal[] = {
     NULL
 };
 
-void* dlists_psel[] = {
+static const void* const dlists_psel[] = {
     &baklst1,   &worldtlx[0].u.intpos,
     &objlst,    &worldtlx[0].u.intpos,
     &objlst2,   &worldtlx[0].u.intpos,
     NULL
 };
 
-void* dlists_ladder[] = {
+static const void* const dlists_ladder[] = {
 	&baklst7,   &worldtlx[0].u.intpos,
 	&baklst5,   &worldtlx[0].u.intpos,
 	&baklst4,   &worldtlx[0].u.intpos,
@@ -450,7 +450,7 @@ void* dlists_ladder[] = {
     NULL
 };
 
-void* dlists_subway[] = {
+static const void* const dlists_subway[] = {
     &baklst7,   &worldtlx[7].u.intpos,    // blurry wall
     &baklst6,   &worldtlx[6].u.intpos,    // train
     &baklst4,   &worldtlx[4].u.intpos,    // lit / unlit
@@ -465,7 +465,7 @@ void* dlists_subway[] = {
     NULL
 };
 
-void* dlists_street[] = {
+static const void* const dlists_street[] = {
     &baklst6,   &worldtlx[6].u.intpos,
     &baklst5,   &worldtlx[5].u.intpos,
     &baklst3,   &worldtlx[3].u.intpos,
@@ -479,7 +479,7 @@ void* dlists_street[] = {
     NULL
 };
 
-void* dlists_subway_to_street[] = {
+const void* const dlists_subway_to_street[] = {
     BGFUNC,     (void*)use_worldtly_t,
     &baklst8_t, &worldtlx_t[8].u.intpos,  // blurry wall
     &baklst7_t, &worldtlx_t[7].u.intpos,  // train
@@ -503,7 +503,7 @@ void* dlists_subway_to_street[] = {
     NULL
 };
 
-void* dlists_tower[] = {
+static const void* const dlists_tower[] = {
     &baklst5,   &worldtlx[5].u.intpos,
     &baklst4,   &worldtlx[4].u.intpos,
     &baklst3,   &worldtlx[3].u.intpos,
@@ -517,7 +517,7 @@ void* dlists_tower[] = {
     NULL
 };
 
-void* dlists_soul[] = {
+static const void* const dlists_soul[] = {
     &baklst7,   &worldtlx[7].u.intpos,
     &baklst6,   &worldtlx[6].u.intpos,
     &baklst5,   &worldtlx[5].u.intpos,
@@ -532,7 +532,7 @@ void* dlists_soul[] = {
     NULL
 };
 
-void* dlists_soul_to_tower[] = {
+const void* const dlists_soul_to_tower[] = {
     BGFUNC,     (void*)use_worldtly_t,
     &baklst7_t, &worldtlx_t[7].u.intpos,
     &baklst6_t, &worldtlx_t[6].u.intpos,
@@ -556,7 +556,7 @@ void* dlists_soul_to_tower[] = {
     NULL
 };
 
-void* dlists_temple[] = {
+static const void* const dlists_temple[] = {
     &baklst4,   &worldtlx[4].u.intpos,
     &baklst3,   &worldtlx[3].u.intpos,
     &baklst7,   &worldtlx[2].u.intpos,    // tony flames
@@ -571,11 +571,11 @@ void* dlists_temple[] = {
     NULL
 };
 
-void* dlists_end[] = {
+const void* const dlists_end[] = {
     NULL
 };
 
-void* dlists_end1[] = {
+const void* const dlists_end1[] = {
     &baklst1,   &worldtlx[0].u.intpos,
     &baklst2,   &worldtlx[0].u.intpos,
     &objlst,    &worldtlx[0].u.intpos,
@@ -583,7 +583,7 @@ void* dlists_end1[] = {
     NULL
 };
 
-void* dlists_end2[] = {
+const void* const dlists_end2[] = {
     &baklst1,   &worldtlx[0].u.intpos,
     &baklst3,   &worldtlx[0].u.intpos,
     &objlst,    &worldtlx[0].u.intpos,
@@ -623,7 +623,7 @@ static const FUNC calla_table[] = {
     temple_calla
 };
 
-static const sint32* scroll_table[] = {
+static const sint32* const scroll_table[] = {
     no_scroll,
     bell_scroll,
     bridge_scroll,
@@ -639,7 +639,7 @@ static const sint32* scroll_table[] = {
     temple_scroll
 };
 
-static const void* dlists_table[] = {
+static const void* const dlists_table[] = {
     dlists_bogus,
     dlists_buyin,
     dlists_bell,
@@ -776,7 +776,7 @@ void sony_graphics_setup(void)
  Description:   This routine initializes the background module and associated data
 				(init_bakmods)
 ******************************************************************************/
-void init_background_module(void *module_ptr)
+void init_background_module(const void *module_ptr)
 {
 	uint16 rgb;
 	uint16 section_flag;
@@ -912,7 +912,7 @@ void init_background_module(void *module_ptr)
 
  Description:   setup floor info parameters
 ******************************************************************************/
-void setup_floor_info(void *modptr)
+void setup_floor_info(const void *modptr)
 {
 	/* #1 - sag */
 	floor_img = (void*)ABS_ADDR(modptr);                    // centered
@@ -1274,7 +1274,7 @@ void display_modify(OBJECT **baklst,void *bak_info,uint32 *bakbit,XYTYPE *tl,XYT
 ******************************************************************************/
 void display_add(OBJECT **baklst,OMODULE *bakmod,uint32 *bakbit,XYTYPE *tl,XYTYPE *lr,XYTYPE *start)
 {
-	static uint32 bit_mask_table [] =
+	static const uint32 bit_mask_table [] =
 	{
 		0x00000001,0x00000002,0x00000004,0x00000008,
 		0x00000010,0x00000020,0x00000040,0x00000080,
@@ -1435,7 +1435,7 @@ int add_block(OBJECT **baklst,uint32 *bakbit,OBLOCK *bakblk,OHEADER *hdr_info,XY
 	return(0);
 }
 
-void *bgnd_move_table[]=
+static const void* const bgnd_move_table[]=
 {
 	&baklst8,&baklst8_t,                    // from , to
 	&baklst7,&baklst7_t,
@@ -1476,7 +1476,7 @@ void *bgnd_move_table[]=
 void background_blast(void)
 {
 	OBJECT *olist,*obj,*oa9;
-	void *blist;
+	const void *blist;
 	void *fromlst,*tolst;
 	short temp;
 
@@ -2459,7 +2459,7 @@ void scroll_choose(uint16 neg_flag)
 {
 	sint32 high_vel;
 	sint32 done;
-	STABLE *stbl_ptr;
+	const STABLE *stbl_ptr;
 
 	high_vel = (abs(p1_xvel.pos) > abs(p2_xvel.pos)) ? abs(p1_xvel.pos): abs(p2_xvel.pos);          /* get fastest moving dude */
 

@@ -21,7 +21,22 @@
 #include "mkfile.h"
 #include "mktext.h"
 
-FNTTPAGE font7_panel_info[] =
+static uint16 stringid = 0;
+
+/*number of argument bytes for control character (1-1f) */
+const uint8 control_tab[] =
+{
+	2,2,2,4,
+    4,4,4,4,
+    0,0,0,0,
+    0,0,0,0,
+    0,0,0,0,
+    0,0,0,0,
+    0,0,0,0,
+    0,0,0,0
+};
+
+const FNTTPAGE font7_panel_info[] =
 {
     {66,57,6,10},   //  !, 0x21
     {44,98,7,5},    //  "
@@ -86,7 +101,7 @@ FNTTPAGE font7_panel_info[] =
     {85,10,7,10},   //  ]
 };
 
-FNTTPAGE font7N_panel_info[] =
+const FNTTPAGE font7N_panel_info[] =
 {
     {73,96,2,7},    //  !, 0x21
     {77,54,5,3},    //  "
@@ -151,7 +166,7 @@ FNTTPAGE font7N_panel_info[] =
     {100,45,3,9},   //  ]
 };
 
-FNTTPAGE font15_panel_info[] =
+const FNTTPAGE font15_panel_info[] =
 {
     {27,63,8,12},   //  !, 0x21
     {64,97,9,5},    //  "
@@ -216,7 +231,7 @@ FNTTPAGE font15_panel_info[] =
     {55,86,9,12},   //  ]
 };
 
-FNTLOOKUP font_lists[] =
+const FNTLOOKUP font_lists[] =
 {
 	{font15_panel_info, 0, 0},				// 15 pt
 	{font7_panel_info, 0, 0},				// 7 pt
@@ -238,7 +253,7 @@ FNTLOOKUP font_lists[] =
 
  Description:	setup a 15 point font print and print
 ******************************************************************************/
-hString p15_centered(char *pa8,short pa9x,short pa9y)
+hString p15_centered(const char *pa8,short pa9x,short pa9y)
 {
 	lm_setup(pf_15point);
 	fnt_state.fnt_posx=pa9x;
@@ -261,7 +276,7 @@ hString p15_centered(char *pa8,short pa9x,short pa9y)
 
  Description:	setup a 15 point font print and print no shadow
 ******************************************************************************/
-hString p15_centered_soff(char *pa8,short pa9x,short pa9y)
+hString p15_centered_soff(const char *pa8,short pa9x,short pa9y)
 {
 	lm_setup(pf_15point_soff);
 	fnt_state.fnt_posx=pa9x;
@@ -285,14 +300,14 @@ hString p15_centered_soff(char *pa8,short pa9x,short pa9y)
  Description:	setup a 15 point font print and print
 ******************************************************************************/
 
-hString p7_centered(char *pa8,short pa9x,short pa9y)
+hString p7_centered(const char *pa8,short pa9x,short pa9y)
 {
 	lm_setup(pf_7point);
 	fnt_state.fnt_posx=pa9x;
 	fnt_state.fnt_posy=pa9y;
 	return(mk_printf(pa8));
 }
-hString p7_centered_soff(char *pa8,short pa9x,short pa9y,uint16 *pal)
+hString p7_centered_soff(const char *pa8,short pa9x,short pa9y,uint16 *pal)
 {
 	lm_setup_pal(pf_7point_soff,pal);
 	fnt_state.fnt_posx=pa9x;
@@ -315,7 +330,7 @@ hString p7_centered_soff(char *pa8,short pa9x,short pa9y,uint16 *pal)
 
  Description:	dave small font centered
 ******************************************************************************/
-hString pds_centered(char *pa8,short pa9x,short pa9y)
+hString pds_centered(const char *pa8,short pa9x,short pa9y)
 {
 	lm_setup(pf_dave_smallc);
 	fnt_state.fnt_posx=pa9x;
@@ -338,7 +353,7 @@ hString pds_centered(char *pa8,short pa9x,short pa9y)
 
  Description:	dave small font centered, no shadow
 ******************************************************************************/
-hString pds_centered_soff(char *pa8,short pa9x,short pa9y)
+hString pds_centered_soff(const char *pa8,short pa9x,short pa9y)
 {
 	lm_setup(pf_dave_smallc_soff);
 	fnt_state.fnt_posx=pa9x;
@@ -362,7 +377,7 @@ hString pds_centered_soff(char *pa8,short pa9x,short pa9y)
 
  Description:	dave small font left
 ******************************************************************************/
-hString pds_left(char *pa8,short pa9x,short pa9y)
+hString pds_left(const char *pa8,short pa9x,short pa9y)
 {
 	lm_setup(pf_dave_smalll);
 	fnt_state.fnt_posx=pa9x;
@@ -385,7 +400,7 @@ hString pds_left(char *pa8,short pa9x,short pa9y)
 
  Description:	dave small font right justify
 ******************************************************************************/
-hString pds_right(char *pa8,short pa9x,short pa9y)
+hString pds_right(const char *pa8,short pa9x,short pa9y)
 {
 	lm_setup(pf_dave_smallr);
 	fnt_state.fnt_posx=pa9x;
@@ -406,13 +421,13 @@ hString pds_right(char *pa8,short pa9x,short pa9y)
 
  Description:	setup the fnt state and print out the string
 ******************************************************************************/
-void lm_printf(FNTSETUP *fnt_info)
+void lm_printf(const FNTSETUP *fnt_info)
 {
 	lm_setup(fnt_info);
 	fnt_info++;					// move to string
 
 	/* convert info */
-	mk_printf((char *)fnt_info);
+	mk_printf((const char *)fnt_info);
 
 	return;
 }
@@ -431,7 +446,7 @@ void lm_printf(FNTSETUP *fnt_info)
 
  Description:	setup the fnt state and print out the string has 1 parameter to stick into the string
 ******************************************************************************/
-void lm_printf_p1(FNTSETUP *fnt_info,uint16 parm1)
+void lm_printf_p1(const FNTSETUP *fnt_info,uint16 parm1)
 {
 	lm_setup(fnt_info);
 	fnt_info++;					// move to string
@@ -538,13 +553,11 @@ hString mk_printf(const char *cptr)
 
 hString stringer(void)
 {
-static uint16 stringid = 0;
-
 	uint32 str_flags = 0;
 	sint16 b2 = 0;				// emul b2 register
 	XYTYPE initpos;		// a3
 	char cur_char;
-	FNTTPAGE *fptr;
+	const FNTTPAGE *fptr;
 	OBJECT *obj,*tobj;			// current object
     char *str;
     uint32 oid = OID_TEXT;
@@ -751,7 +764,7 @@ SKIP_DRAW:
 ******************************************************************************/
 void spacing(void)
 {
-	FNTTPAGE *fptr;
+	const FNTTPAGE *fptr;
 
 	if (fnt_state.fnt_num==FONT_15)
 	{
@@ -810,12 +823,6 @@ void justify(const char *str, uint16 jindex)
 	return;
 }
 
-/*number of argument bytes for control character (1-1f) */
-uint8 control_tab[] =
-{
-	2,2,2,4,4,4,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-};
-
 /******************************************************************************
  Function: sint16 strnglen(const char *fptr)
 
@@ -834,7 +841,7 @@ sint16 strnglen(const char *fptr)
 {
 	short fontsize=0;
 	short xsize;
-	FNTTPAGE *fntptr;
+	const FNTTPAGE *fntptr;
 
 	/* x sizing = (x size of 'H')/2 */
 	fntptr=font_lists[fnt_state.fnt_num].f_ptr;			// get pointer to font info
