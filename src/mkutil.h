@@ -49,6 +49,12 @@ typedef struct s_strktbl {
 } STRKTBL;
 
 /*
+ *	RAM
+ */
+__EXTERN__ uint16	timecnt;					/* # of timer ticks */
+__EXTERN__ sint32 rand_num;					/* random # */
+
+/*
  *	PROTOTYPES
  */
 void back_to_normal(void);

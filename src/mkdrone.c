@@ -144,8 +144,7 @@ void drone_entry(void)
 
  Description:	drone attack time
 ******************************************************************************/
-static const uint16 rpt_cornered[]={100,100,100,250,333,400,450,600,700,750};
-
+uint16 rpt_cornered[]={100,100,100,250,333,400,450,600,700,750};
 void d_attack(void)
 {
 	if (q_am_i_cornered()==SYSTEM_CARRY_SET)
@@ -195,7 +194,7 @@ void d_attack(void)
 
  Description:	drone very far attacks
 ******************************************************************************/
-static const FUNC dtbl_avf[]=
+FUNC dtbl_avf[]=
 {
 	(FUNC)4,
 	d_fflip_jump,
@@ -203,7 +202,6 @@ static const FUNC dtbl_avf[]=
 	run_in_close,
 	d_zap
 };
-
 void d_attack_very_far(void)
 {
 	if (q_airborn_counter()==SYSTEM_CARRY_CLR)
@@ -227,7 +225,7 @@ void d_attack_very_far(void)
 
  Description:	drone far attacks
 ******************************************************************************/
-static const FUNC dtbl_af[]=
+FUNC dtbl_af[]=
 {
 	(FUNC)5,
 	stalk_in_close,
@@ -236,7 +234,6 @@ static const FUNC dtbl_af[]=
 	d_zap,
 	d_propell_attack
 };
-
 void d_attack_far(void)
 {
 	if (q_airborn_counter()==SYSTEM_CARRY_CLR)
@@ -260,7 +257,7 @@ void d_attack_far(void)
 
  Description:	drone close attacks
 ******************************************************************************/
-static const FUNC dtbl_ac[]=
+FUNC dtbl_ac[]=
 {
 	(FUNC)6,
 	d_sweep_kick,
@@ -271,7 +268,7 @@ static const FUNC dtbl_ac[]=
 	d_propell_attack
 };
 
-static const uint16 rpt_anti_kano[]={100,100,350,500,600,650,750,750,750,750};
+uint16 rpt_anti_kano[]={100,100,350,500,600,650,750,750,750,750};
 
 void d_attack_close(void)
 {
@@ -313,7 +310,7 @@ void d_attack_close(void)
 
  Description:	drone very close attacks
 ******************************************************************************/
-static const FUNC dtbl_avc[]=
+FUNC dtbl_avc[]=
 {
 	(FUNC)4,
 	d_elbow,
@@ -321,7 +318,6 @@ static const FUNC dtbl_avc[]=
 	d_slam,
 	d_stalk_crossk
 };
-
 void d_attack_very_close(void)
 {
 	if (q_airborn_counter()==SYSTEM_CARRY_CLR)
@@ -335,7 +331,7 @@ void d_attack_very_close(void)
 	}
 }
 
-static const uint16 rpt_counter_airborns[]={100,100,100,250,333,550,600,700,750,750};
+uint16 rpt_counter_airborns[]={100,100,100,250,333,550,600,700,750,750};
 
 uint16 q_airborn_counter(void)
 {
@@ -356,7 +352,7 @@ uint16 q_airborn_counter(void)
 
  Description:	walk or combo time
 ******************************************************************************/
-static const FUNC dtbl_w4c[]=
+FUNC dtbl_w4c[]=
 {
 	(FUNC)2,
 	d_elbow,
@@ -626,14 +622,13 @@ void d_flip_punch_jump(void)
 
  Description:	run in close to other dude
 ******************************************************************************/
-static const FUNC dtbl_ric[]=
+FUNC dtbl_ric[]=
 {
 	(FUNC)3,
 	d_elbow,
 	d_knee,
 	d_sweep_kick
 };
-
 void run_in_close(void)
 {
 	if (diff<4)
@@ -669,14 +664,13 @@ void run_in_close_now(void)
 	random_do(dtbl_ric);
 }
 
-static const FUNC dtbl_rich[]=
+FUNC dtbl_rich[]=
 {
 	(FUNC)3,
 	d_elbow,
 	d_knee,
 	d_slam
 };
-
 void run_in_close_hard(void)
 {
 	random_do(dtbl_rich);
@@ -694,7 +688,7 @@ void run_in_close_hard(void)
 
  Description:	do a body propell move
 ******************************************************************************/
-static const short ochar_props[]=
+short ochar_props[]=
 {
 	PROP_KANO_CANNON,		// 0 kano = ball roll
 	-1,						// 1
@@ -753,7 +747,7 @@ void diff_no_zap(void)
 
  Description:	do a zap move
 ******************************************************************************/
-static const short ochar_zaps[]=
+short ochar_zaps[]=
 {
 	ZAP_KANO_ZAP,
 	ZAP_SONYA_ZAP,
@@ -1755,7 +1749,7 @@ void jump_up_kick_scan(void)
 
  Description:   drone sweep kick
 ******************************************************************************/
-static const FUNC dtbl_sk[] =
+FUNC dtbl_sk[] =
 {
 	(FUNC)2,
 	d_get_open,
@@ -1944,7 +1938,7 @@ uint16 ask_mr_diff(const uint16 *pa0)
 
  Description: do one of the actions in the table randomly
 ******************************************************************************/
-void random_do(const FUNC *pa0)
+void random_do(FUNC *pa0)
 {
 	uint16 ta0;
 
@@ -3114,7 +3108,7 @@ uint16 q_am_i_cornered(void)
 
  Description:	drone jump to code based on offset and table
 ******************************************************************************/
-static const JUMPTBL drone_longs[]=
+JUMPTBL drone_longs[]=
 {
 	d_finish_him,	// 0
 	wait_forever,	// 1
@@ -3144,7 +3138,7 @@ void drone_long_jump(uint16 pa0)
 
  Description:	drone finish him time
 ******************************************************************************/
-static const FUNC dtbl_dfh[]=
+FUNC dtbl_dfh[]=
 {
 	(FUNC)3,
 	d_upcut_finish,																// dont look 2 much in a hurry
@@ -3222,7 +3216,7 @@ void drone_babality(void)
 	stack_jump(stat_do_babality);
 }
 
-static const short ochar_friendship_distances[]=
+short ochar_friendship_distances[]=
 {
 	SCX(0x80),
 	SCX(0x80),
@@ -3249,7 +3243,7 @@ void drone_friendship(void)
 	stack_jump(do_friendship);
 }
 
-static const short ochar_animality_distances[]=
+short ochar_animality_distances[]=
 {
 	SCX(0x50),		// kano
 	SCX(0x50),		// sonya
@@ -3279,7 +3273,7 @@ void drone_animality(void)
 	}
 }
 
-static const short ochar_fatality_distances[][2]=
+short ochar_fatality_distances[][2]=
 {
 	{SCX(0xa0),SCX(0x48)},		// kano
 	{SCX(0x80),SCX(0xe0)},		// sonya
@@ -3463,7 +3457,7 @@ void d_init(void)
 	return;
 }
 
-static const JUMPTBL counter_nonattack[]=
+JUMPTBL counter_nonattack[]=
 {
 	NULL,			// 300
 	NULL,			// 301
@@ -3481,7 +3475,7 @@ static const JUMPTBL counter_nonattack[]=
 	NULL			// 30d
 };
 
-static const JUMPTBL counter_zap[]=
+JUMPTBL counter_zap[]=
 {
 	NULL,			// ccc
 	c_kano_zap,    	// 01
@@ -3519,7 +3513,7 @@ static const JUMPTBL counter_zap[]=
 	NULL		// 21
 };
 
-static const JUMPTBL counter_attack_table[]=
+JUMPTBL counter_attack_table[]=
 {
 	NULL,		// ccc
 	c_hipunch,   	// 101 - hi punch
@@ -3549,7 +3543,7 @@ static const JUMPTBL counter_attack_table[]=
 	c_laospin   	// 119
 };
 
-static const JUMPTBL counter_propell[]=
+JUMPTBL counter_propell[]=
 {
 	c_flykick,	// 200 - flying (flip) kick
 	c_flypunch,	// 201 - flying (flip) punch
@@ -3574,7 +3568,7 @@ static const JUMPTBL counter_propell[]=
 	c_ind_charge	// 214
 };
 
-static const JUMPTBL counter_sitting_duck[]=
+JUMPTBL counter_sitting_duck[]=
 {
 	NULL,		// 600
 	NULL,		// 601
@@ -3613,7 +3607,7 @@ static const JUMPTBL counter_sitting_duck[]=
 	c_robo_tele_sd	// 622
 };
 
-static const JUMPTBL* const drone_catagory_table[]=
+JUMPTBL *drone_catagory_table[]=
 {
 	counter_zap,				// 0
 	counter_attack_table,	// 1
@@ -3625,7 +3619,7 @@ static const JUMPTBL* const drone_catagory_table[]=
 	NULL					// 7
 };
 
-static const JUMPTBL* const *ochar_cat_tables[]=
+JUMPTBL **ochar_cat_tables[]=
 {
 	drone_catagory_table,		// 0
 	drone_catagory_table,		// 1
@@ -3665,8 +3659,8 @@ void d_beware(void)
 {
 	uint16 ta2;
 	uint16 ta1;
-	const JUMPTBL* const *tbl;
-	const JUMPTBL *tblptr;
+	JUMPTBL **tbl;
+	JUMPTBL *tblptr;
 
 	if (winner_status !=0 )
 		return;								// we have a winner
@@ -3764,7 +3758,7 @@ void d_zap_jump(uint16 pa0)
 	d_reaction_exit();
 }
 
-static const JUMPTBL ochar_towards_counters[]=
+JUMPTBL ochar_towards_counters[]=
 {
 	NULL,
 	sonya_delayed_bike,
@@ -3882,7 +3876,7 @@ uint16 q_corner_backf_land(void)
 
  Description:  various shang morph routines
 ******************************************************************************/
-static const FUNC sdw_tbl[]=
+FUNC sdw_tbl[]=
 {
 	(FUNC)4,
 	st2ind,
@@ -3890,7 +3884,6 @@ static const FUNC sdw_tbl[]=
 	st2tusk,
 	st2lia
 };
-
 void st_delayed_whatever(void)
 {
 	random_do(sdw_tbl);
@@ -4240,12 +4233,11 @@ uint16 q_is_he_bike_close(void)
 
  Description:	choose tusk blur response
 ******************************************************************************/
-static const JUMPTBL cav_tblur[]=
+JUMPTBL cav_tblur[]=
 {
 	d_block,
 	d_block
 };
-
 void c_tusk_blur(void)
 {
 	react_jump_table_act(cav_tblur);
@@ -4265,12 +4257,11 @@ void c_tusk_blur(void)
 
  Description:	choose robo bomb response
 ******************************************************************************/
-static const JUMPTBL cav_bomb[]=
+JUMPTBL cav_bomb[]=
 {
 	c_bomb,
 	c_bomb
 };
-
 void c_robo_bomb(void)
 {
 	react_jump_table_act(cav_bomb);
@@ -4290,12 +4281,11 @@ void c_robo_bomb(void)
 
  Description:	choose shang tsu zap
 ******************************************************************************/
-static const JUMPTBL cav_st_zap2[]=
+JUMPTBL cav_st_zap2[]=
 {
 	c_stzap23,
 	c_stzap23
 };
-
 void c_st_zap2(void)
 {
 	react_jump_table_act(cav_st_zap2);
@@ -4321,12 +4311,11 @@ void c_stzap23(void)
 
  Description:	choose liu kang lo zap
 ******************************************************************************/
-static const JUMPTBL cav_lk_zaplo[]=
+JUMPTBL cav_lk_zaplo[]=
 {
 	c_lkzaplo,
 	c_lkzaplo
 };
-
 void c_lk_zap_lo(void)
 {
 	react_jump_table_act(cav_lk_zaplo);
@@ -4358,12 +4347,11 @@ void c_lkzaplo(void)
 
  Description:	choose lao zap
 ******************************************************************************/
-static const JUMPTBL cav_lao_zap[]=
+JUMPTBL cav_lao_zap[]=
 {
 	c_hat,
 	c_hat
 };
-
 void c_lao_zap(void)
 {
 	react_jump_table_act(cav_lao_zap);
@@ -4397,12 +4385,11 @@ void c_hat(void)
 
  Description:	choose robo net
 ******************************************************************************/
-static const JUMPTBL cav_robo_net[]=
+JUMPTBL cav_robo_net[]=
 {
 	d_block_projectile,
 	d_block_projectile
 };
-
 void c_robo_net(void)
 {
 	react_jump_table_act(cav_robo_net);
@@ -4434,12 +4421,11 @@ void c_net(void)
 
  Description:	choose robo tracker
 ******************************************************************************/
-static const JUMPTBL cav_robo_zap2[]=
+JUMPTBL cav_robo_zap2[]=
 {
 	c_tracker_rocket,
 	c_tracker_rocket
 };
-
 void c_robo_zap2(void)
 {
 	react_jump_table_act(cav_robo_zap2);
@@ -4489,12 +4475,11 @@ uint16 q_is_tracker_close(void)
 
  Description:	choose
 ******************************************************************************/
-static const JUMPTBL cav_lia_anglez[]=
+JUMPTBL cav_lia_anglez[]=
 {
 	c_lia_zap,
 	c_lia_zap
 };
-
 void c_lia_anglez(void)
 {
 	react_jump_table_act(cav_lia_anglez);
@@ -4535,12 +4520,11 @@ void c_lia_zap(void)
 
  Description:	choose
 ******************************************************************************/
-static const JUMPTBL cav_swat_blo[]=
+JUMPTBL cav_swat_blo[]=
 {
 	c_bomblo_pro,
 	c_bomblo_pro
 };
-
 void c_swat_bomb_lo(void)
 {
 	react_jump_table_act(cav_swat_blo);
@@ -4568,12 +4552,11 @@ void c_bomblo_pro(void)
 
  Description:	choose
 ******************************************************************************/
-static const JUMPTBL cav_swat_bhi[]=
+JUMPTBL cav_swat_bhi[]=
 {
 	d_block_projectile,
 	c_bombhi_pro
 };
-
 void c_swat_bomb_hi(void)
 {
 	react_jump_table_act(cav_swat_bhi);
@@ -4601,12 +4584,11 @@ void c_bombhi_pro(void)
 
  Description:	choose
 ******************************************************************************/
-static const JUMPTBL cav_sz_skyice[]=
+JUMPTBL cav_sz_skyice[]=
 {
 	d_block_projectile,
 	c_sky_pro
 };
-
 void c_sky_ice(void)
 {
 	react_jump_table_act(cav_sz_skyice);
@@ -4691,12 +4673,11 @@ uint16 q_is_blade_close(void)
 
  Description:	choose
 ******************************************************************************/
-static const JUMPTBL cav_jax_zap[]=
+JUMPTBL cav_jax_zap[]=
 {
 	duck_under_mproj,
 	duck_under_mproj
 };
-
 void c_jax_zap2(void)
 {
 	react_jump_table_act(cav_jax_zap);
@@ -4716,12 +4697,11 @@ void c_jax_zap2(void)
 
  Description:	choose
 ******************************************************************************/
-static const JUMPTBL cav_st_zap1[]=
+JUMPTBL cav_st_zap1[]=
 {
 	duck_under_proj,
 	ckzap1
 };
-
 void c_st_zap1(void)
 {
 	react_jump_table_act(cav_st_zap1);
@@ -5046,12 +5026,11 @@ sint16 his_proj_front_x(void)
 
  Description:
 ******************************************************************************/
-static const JUMPTBL cav_fzap[]=
+JUMPTBL cav_fzap[]=
 {
 	run_in_close_now,
 	run_in_close_now
 };
-
 void c_floor_zap(void)
 {
 	react_jump_table_act(cav_fzap);
@@ -5124,13 +5103,12 @@ void c_robo_tele_sd(void)
 
  Description:	tusk blur sitting duck response
 ******************************************************************************/
-static const FUNC dtbl_tbs[]=
+FUNC dtbl_tbs[]=
 {
 	(FUNC)2,
 	run_in_close,
 	d_zap
 };
-
 void c_tusk_blur_sd(void)
 {
 	if (nr_attack_sd()==SYSTEM_CARRY_SET)
@@ -5406,7 +5384,7 @@ void c_sz_decoy(void)
 	counter_decoy();
 }
 
-static const JUMPTBL cdecoy_tbl[] =
+JUMPTBL cdecoy_tbl[] =
 {
 	decoy_zap_wait,
 	decoy_zap_wait,
@@ -5506,12 +5484,11 @@ void c_lao_tele(void)
 
  Description:	choose sg pounce
 ******************************************************************************/
-static const JUMPTBL cav_pounce[]=
+JUMPTBL cav_pounce[]=
 {
 	av_pounce,
 	av_pounce
 };
-
 void c_sg_pounce(void)
 {
 	react_jump_table_act(cav_pounce);
@@ -5551,12 +5528,11 @@ void av_pounce(void)
 
  Description:	choose bike move response
 ******************************************************************************/
-static const JUMPTBL cav_sbike[]=
+JUMPTBL cav_sbike[]=
 {
 	av_sonya_bike,
 	av_sonya_bike
 };
-
 void c_sbike(void)
 {
 	react_jump_table_act(cav_sbike);
@@ -5625,12 +5601,11 @@ void swait_land_jsrp(void)
 
  Description:	choose kung lao angles response
 ******************************************************************************/
-static const JUMPTBL cav_langle[]=
+JUMPTBL cav_langle[]=
 {
 	av_lao_angle,
 	av_lao_angle
 };
-
 void c_lao_angle(void)
 {
 	react_jump_table_act(cav_langle);
@@ -5698,12 +5673,11 @@ uint16 lao_angle_wait(void)
 
  Description:	choose teleport explode response
 ******************************************************************************/
-static const JUMPTBL cav_te[]=
+JUMPTBL cav_te[]=
 {
 	av_tele_explode,
 	av_tele_explode
 };
-
 void c_tele_explode(void)
 {
 	react_jump_table_act(cav_te);
@@ -5749,12 +5723,11 @@ void av_tele_explode(void)
 
  Description:  choose robot teleport response
 ******************************************************************************/
-static const JUMPTBL cav_rtele[]=
+JUMPTBL cav_rtele[]=
 {
 	av_robo_tele,
 	av_robo_tele
 };
-
 void c_robo_tele(void)
 {
 	react_jump_table_act(cav_rtele);
@@ -5793,12 +5766,11 @@ void av_robo_tele(void)
 
  Description:	 choose sonya square response
 ******************************************************************************/
-static const JUMPTBL cav_square[]=
+JUMPTBL cav_square[]=
 {
 	ct_square,
 	ct_square
 };
-
 void c_square(void)
 {
 	react_jump_table_act(cav_square);
@@ -5863,12 +5835,11 @@ void ct_square(void)
 
  Description:	choose kano roll reponse
 ******************************************************************************/
-static const JUMPTBL cav_kroll[]=
+JUMPTBL cav_kroll[]=
 {
 	ct_propell,
 	ct_propell
 };
-
 void c_kano_roll(void)
 {
 	react_jump_table_act(cav_kroll);
@@ -5912,12 +5883,11 @@ void ct_propell(void)
 
  Description:	choose jax dash roll reponse
 ******************************************************************************/
-static const JUMPTBL cav_dash[]=
+JUMPTBL cav_dash[]=
 {
 	d_block,
 	ct_jax_dash
 };
-
 void c_jax_dash(void)
 {
 	react_jump_table_act(cav_dash);
@@ -5946,12 +5916,11 @@ void ct_jax_dash(void)
 
  Description:	counter propell zoom
 ******************************************************************************/
-static const JUMPTBL cav_zoom[]=
+JUMPTBL cav_zoom[]=
 {
 	ct_zoom,
 	ct_zoom
 };
-
 void c_zoom(void)
 {
 	react_jump_table_act(cav_zoom);
@@ -5976,12 +5945,11 @@ void ct_zoom(void)
 
  Description:	choose flying kick response
 ******************************************************************************/
-static const JUMPTBL cav_flyk[]=
+JUMPTBL cav_flyk[]=
 {
 	av_flyattack,
 	av_flyattack
 };
-
 void c_flykick(void)
 {
 	react_jump_table_act(cav_flyk);
@@ -6087,12 +6055,11 @@ uint16 is_he_body_propell(void)
 
  Description:	choose swat stick response
 ******************************************************************************/
-static const JUMPTBL cav_swst[]=
+JUMPTBL cav_swst[]=
 {
 	ct_stick_sweep,
 	ct_stick_sweep
 };
-
 void c_swat_stick(void)
 {
 	react_jump_table_act(cav_swst);
@@ -6131,12 +6098,11 @@ void ct_stick_sweep(void)
 
  Description:	choose uppercut response
 ******************************************************************************/
-static const JUMPTBL cav_ucut[]=
+JUMPTBL cav_ucut[]=
 {
 	ct_uppercut,
 	ct_uppercut
 };
-
 void c_uppercut(void)
 {
 	if (q_will_he_reach_me()==SYSTEM_CARRY_CLR)
@@ -6171,12 +6137,11 @@ void ct_uppercut(void)
 
  Description:	choose jump kick response
 ******************************************************************************/
-static const JUMPTBL cav_juk[]=
+JUMPTBL cav_juk[]=
 {
 	d_duck,
 	d_duck
 };
-
 void c_jupkick(void)
 {
 	if (get_x_dist<=SCX(0x60))
@@ -6198,12 +6163,11 @@ void c_jupkick(void)
 
  Description:	choose duck punch response
 ******************************************************************************/
-static const JUMPTBL cav_dp[]=
+JUMPTBL cav_dp[]=
 {
 	d_block,
 	d_crossover_kick
 };
-
 void c_duckpunch(void)
 {
 	if (q_will_he_reach_me()==SYSTEM_CARRY_CLR)
@@ -6256,19 +6220,18 @@ void ct_duck_kick(void)
 
  Description:	choose duck punch response
 ******************************************************************************/
-static const JUMPTBL cav_knee[]=
+JUMPTBL cav_knee[]=
 {
 	d_avoid_elbow_knee,
 	d_avoid_elbow_knee
 };
-
 void c_knee(void)
 {
 	avoid_agressive_bastards();
 	react_jump_table_act(cav_knee);
 }
 
-static const uint16 rpt_elbow_knee[]={100,100,200,400,450,500,600,650,700,750};
+uint16 rpt_elbow_knee[]={100,100,200,400,450,500,600,650,700,750};
 
 void d_avoid_elbow_knee(void)
 {
@@ -6316,12 +6279,11 @@ void avoid_agressive_bastards(void)
 
  Description:	choose sweep kick response
 ******************************************************************************/
-static const JUMPTBL cav_sweep[]=
+JUMPTBL cav_sweep[]=
 {
 	av_sweep,
 	ct_sweep,
 };
-
 void c_sweep(void)
 {
 	if (diff>=3)
@@ -6442,12 +6404,11 @@ void c_lopunch(void)
 
  Description:	choose punch response
 ******************************************************************************/
-static const JUMPTBL cav_punch[]=
+JUMPTBL cav_punch[]=
 {
 	d_sweep_kick,
 	d_sweep_kick
 };
-
 void cpch3(uint16 pa1)
 {
 	if (d_get_x_dist>SCX(0x60))
@@ -6566,12 +6527,11 @@ void c_lokick(void)
 
  Description:	choose punch response
 ******************************************************************************/
-static const JUMPTBL cav_kick[]=
+JUMPTBL cav_kick[]=
 {
 	d_block,
 	ct_kicks
 };
-
 void ckik3(uint16 pa1)
 {
 	if (q_will_he_reach_me()==SYSTEM_CARRY_SET)
@@ -6627,12 +6587,11 @@ void ct_kicks(void)
 
  Description:	choose quake reponse
 ******************************************************************************/
-static const JUMPTBL cav_quake[]=
+JUMPTBL cav_quake[]=
 {
 	ct_quake,
 	ct_quake
 };
-
 void c_quake(void)
 {
 	react_jump_table_act(cav_quake);
@@ -6657,12 +6616,11 @@ void ct_quake(void)
 
  Description:	choose lao spin response
 ******************************************************************************/
-static const JUMPTBL cav_lspin[]=
+JUMPTBL cav_lspin[]=
 {
 	ct_laospin,
 	ct_laospin
 };
-
 void c_laospin(void)
 {
 	react_jump_table_act(cav_lspin);
@@ -6699,12 +6657,11 @@ void ct_laospin(void)
 
  Description:	choose kano swipe
 ******************************************************************************/
-static const JUMPTBL cav_kswipe[]=
+JUMPTBL cav_kswipe[]=
 {
 	ct_kswipe,
 	ct_kswipe
 };
-
 void c_kano_swipe(void)
 {
 	react_jump_table_act(cav_kswipe);
@@ -6740,12 +6697,11 @@ void ct_kswipe(void)
 
  Description:	choose axe up
 ******************************************************************************/
-static const JUMPTBL cav_axeu[]=
+JUMPTBL cav_axeu[]=
 {
 	ct_axe_up,
 	ct_axe_up
 };
-
 void c_axe_up(void)
 {
 	if (q_will_he_reach_me()==SYSTEM_CARRY_CLR)
@@ -6774,12 +6730,11 @@ void ct_axe_up(void)
 
  Description:	choose leg grab reponse
 ******************************************************************************/
-static const JUMPTBL cav_legg[]=
+JUMPTBL cav_legg[]=
 {
 	ct_leg,
 	ct_leg
 };
-
 void c_leg_grab(void)
 {
 	react_jump_table_act(cav_legg);
@@ -6932,15 +6887,15 @@ uint16 should_i_promove(void)
 
  Description:	react to given move
 ******************************************************************************/
-const uint16 rpt_promoves[] = {100,200,300,700,750,775,785,795,800,850};
+uint16 rpt_promoves[] = {100,200,300,700,750,775,785,795,800,850};
 
-const uint16 rpt_counter[] = {100,350,550,600,700,750,800,800,800,900};
+uint16 rpt_counter[] = {100,350,550,600,700,750,800,800,800,900};
 
-const uint16 d_randpers[] = {150,175,300,400,550,600,650,700,750,750};
+uint16 d_randpers[] = {150,175,300,400,550,600,650,700,750,750};
 
-const uint16 repeat_table[] = {3,3,3,2,2,2,2,1,1,1};
+uint16 repeat_table[] = {3,3,3,2,2,2,2,1,1,1};
 
-void react_jump_table(uint16 pa1,const FUNC *pa2)
+void react_jump_table(uint16 pa1,FUNC *pa2)
 {
 	count_q_repeats(pa1);				// current_proc->a3 = # of hits so far
 	if (repeat_table[diff]>current_proc->a3)

@@ -62,7 +62,7 @@ void join_in_during_psel(uint16 *pstate)
 
 #define MAX_MUGS 15
 
-static const MUGS mug_shot_table[] =
+MUGS mug_shot_table[] =
 {
     {MUG1_X+(X_SPACE*0)-1,MUG1_Y+(Y_SPACE*0),FT_ST},
     {MUG1_X+(X_SPACE*1),MUG1_Y+(Y_SPACE*0),FT_LIA},
@@ -84,20 +84,20 @@ static const MUGS mug_shot_table[] =
 #define mug_box mug_shot_table[7] // hidden smoke
 
 // TODO split to "KOMBAT ZONE: " + names
-#define txt_subway      "KOMBAT ZONE: THE SUBWAY"
-#define txt_steet       "KOMBAT ZONE: THE STREET"
-#define txt_bank        "KOMBAT ZONE: THE BANK"
-#define txt_roof        "KOMBAT ZONE: ROOFTOP"
-#define txt_tower       "KOMBAT ZONE: THE BALCONY"
-#define txt_bridge      "KOMBAT ZONE: THE BRIDGE"
-#define txt_soul        "KOMBAT ZONE: SOUL CHAMBER"
-#define txt_bell        "KOMBAT ZONE: SHAO KAHN TOWER"
-#define txt_temple      "KOMBAT ZONE: THE TEMPLE"
-#define txt_grave       "KOMBAT ZONE: GRAVEYARD"
-#define txt_pit         "KOMBAT ZONE: THE PIT 3"
-#define txt_hidden      "KOMBAT ZONE: THE HIDDEN PORTAL"
-#define txt_select_back "SELECT KOMBAT ZONE"
-static const char *background_names[] =
+char txt_subway[]="KOMBAT ZONE: THE SUBWAY";
+char txt_steet[]="KOMBAT ZONE: THE STREET";
+char txt_bank[]="KOMBAT ZONE: THE BANK";
+char txt_roof[]="KOMBAT ZONE: ROOFTOP";
+char txt_tower[]="KOMBAT ZONE: THE BALCONY";
+char txt_bridge[]="KOMBAT ZONE: THE BRIDGE";
+char txt_soul[]="KOMBAT ZONE: SOUL CHAMBER";
+char txt_bell[]="KOMBAT ZONE: SHAO KAHN TOWER";
+char txt_temple[]="KOMBAT ZONE: THE TEMPLE";
+char txt_grave[]="KOMBAT ZONE: GRAVEYARD";
+char txt_pit[]="KOMBAT ZONE: THE PIT 3";
+char txt_hidden[]="KOMBAT ZONE: THE HIDDEN PORTAL";
+char txt_select_back[]="SELECT KOMBAT ZONE";
+char *background_names[]=
 {
 	txt_subway,
 	txt_steet,
@@ -113,9 +113,9 @@ static const char *background_names[] =
 	txt_hidden
 };
 
-#define txt_select_msg  "SELECT YOUR FIGHTER"
-#define txt_new_champ   "CHAMPION"
-#define txt_iar_num     "%d WINS"
+char txt_select_msg[]="SELECT YOUR FIGHTER";
+char txt_new_champ[]="CHAMPION";
+char txt_iar_num[]="%d WINS";
 
 /******************************************************************************
  Function: void player_select(void)
@@ -134,8 +134,8 @@ void player_select(void)
 {
     sint32 i;
     OIMGTBL *img;
-    const MUGS *mptr;
-    const MUGS *mug;
+    MUGS *mptr;
+    MUGS *mug;
     OBJECT *obj;
 
     obj = NULL;
@@ -516,12 +516,12 @@ void p2_select(void)
 	curs3(4);
 }
 
-static const uint16 upsans[]={0,1,2,3,4};
-static const uint16 dnsans[]={10,11,12,13,14};
-static const uint16 lfsans[]={0,5,10,10,10};
-static const uint16 rtsans[]={4,9,14,14,14};
+uint16 upsans[]={0,1,2,3,4};
+uint16 dnsans[]={10,11,12,13,14};
+uint16 lfsans[]={0,5,10,10,10};
+uint16 rtsans[]={4,9,14,14,14};
 
-static const uint16 up_change[]=
+uint16 up_change[]=
 {
 	0,		// 0 -
 	1,		// 1 -
@@ -540,7 +540,7 @@ static const uint16 up_change[]=
 	9		// 14 -
 };
 
-static const uint16 down_change[]=
+uint16 down_change[]=
 {
 	5,	    // 0 -
 	6,		// 1 -
@@ -559,7 +559,7 @@ static const uint16 down_change[]=
 	14		// 14 -
 };
 
-static const uint16 left_change[]=
+uint16 left_change[]=
 {
 	0,		// 0 -
 	0,		// 1 -
@@ -578,7 +578,7 @@ static const uint16 left_change[]=
 	13		// 14 -
 };
 
-static const uint16 right_change[]=
+uint16 right_change[]=
 {
 	1,		// 0 -
 	2,		// 1 -
@@ -613,7 +613,7 @@ static const uint16 right_change[]=
 void curs3(uint16 mug_index)
 {
 	OBJECT *obj;
-	const FNTTPAGE *fptr;
+	FNTTPAGE *fptr;
 	uint16 jpad;
     uint16 *pal;
     OIMGTBL *img;
@@ -941,7 +941,7 @@ void flash_sleep(OIMGTBL *img)
 
  Description: determine if a joystick move is legal
 ******************************************************************************/
-uint16 is_move_legal(const uint16 *dirtbl)
+uint16 is_move_legal(uint16 *dirtbl)
 {
 	uint16 ochar;
 	ochar=a0_ochar_to_position(current_proc->a1);
@@ -995,7 +995,7 @@ uint16 a0_ochar_to_position(uint16 ochar)
 
  Description: handle moving cursor to a new position
 ******************************************************************************/
-void new_cursor_calla(const uint16 *tbl)
+void new_cursor_calla(uint16 *tbl)
 {
 	OBJECT *obj;
     const MUGS *mug;
@@ -1360,40 +1360,39 @@ void cursor_sound(uint16 p1_snd,uint16 p2_snd)
 
 /******************************************************************************
 ******************************************************************************/
-// TODO generate this shit
-static const uint8 p1_kano[]={A_RIGHT,A_DOWN,A_LEFT,A_RIGHT,A_UP,A_RIGHT,A_RIGHT,0};
-static const uint8 p1_sonya[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_DOWN,A_LEFT,A_LEFT,A_LEFT,A_UP,0};
-static const uint8 p1_jax[]={A_RIGHT,A_RIGHT,A_RIGHT,A_RIGHT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,0};
-static const uint8 p1_ind[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_RIGHT,A_LEFT,A_LEFT,0};
-static const uint8 p1_sz[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,0};
-static const uint8 p1_swat[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_LEFT,A_UP,0};
-static const uint8 p1_lia[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_DOWN,A_LEFT,A_LEFT,A_UP,A_UP,0};
-static const uint8 p1_robo1[]={A_RIGHT,A_RIGHT,A_LEFT,A_LEFT,A_DOWN,A_DOWN,0};
-static const uint8 p1_robo2[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_RIGHT,0};
-static const uint8 p1_lao[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_RIGHT,0};
-static const uint8 p1_tusk[]={A_RIGHT,A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_LEFT,A_DOWN,A_RIGHT,0};
-static const uint8 p1_sg[]={A_RIGHT,A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_LEFT,0};
-static const uint8 p1_st[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_LEFT,A_UP,A_UP,A_LEFT,0};
-static const uint8 p1_lk[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_UP,A_RIGHT,0};
+uint8 p1_kano[]={A_RIGHT,A_DOWN,A_LEFT,A_RIGHT,A_UP,A_RIGHT,A_RIGHT,0};
+uint8 p1_sonya[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_DOWN,A_LEFT,A_LEFT,A_LEFT,A_UP,0};
+uint8 p1_jax[]={A_RIGHT,A_RIGHT,A_RIGHT,A_RIGHT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,0};
+uint8 p1_ind[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_RIGHT,A_LEFT,A_LEFT,0};
+uint8 p1_sz[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,0};
+uint8 p1_swat[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_LEFT,A_UP,0};
+uint8 p1_lia[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_DOWN,A_LEFT,A_LEFT,A_UP,A_UP,0};
+uint8 p1_robo1[]={A_RIGHT,A_RIGHT,A_LEFT,A_LEFT,A_DOWN,A_DOWN,0};
+uint8 p1_robo2[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_RIGHT,0};
+uint8 p1_lao[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_RIGHT,0};
+uint8 p1_tusk[]={A_RIGHT,A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_LEFT,A_DOWN,A_RIGHT,0};
+uint8 p1_sg[]={A_RIGHT,A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_LEFT,0};
+uint8 p1_st[]={A_DOWN,A_DOWN,A_RIGHT,A_RIGHT,A_LEFT,A_UP,A_UP,A_LEFT,0};
+uint8 p1_lk[]={A_RIGHT,A_RIGHT,A_RIGHT,A_DOWN,A_UP,A_RIGHT,0};
 
-static const uint8 p2_kano[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_RIGHT,A_RIGHT,0};
-static const uint8 p2_sonya[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_DOWN,A_LEFT,0};
-static const uint8 p2_jax[]={A_DOWN,A_DOWN,A_LEFT,A_UP,A_UP,A_LEFT,A_LEFT,A_RIGHT,0};
-static const uint8 p2_ind[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_DOWN,A_DOWN,0};
-static const uint8 p2_sz[]={A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_UP,A_RIGHT,A_RIGHT,A_DOWN,0};
-static const uint8 p2_swat[]={A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_UP,A_DOWN,0};
-static const uint8 p2_lia[]={A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_LEFT,A_RIGHT,A_LEFT,0};
-static const uint8 p2_robo1[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_DOWN,0};
-static const uint8 p2_robo2[]={A_LEFT,A_DOWN,A_RIGHT,A_DOWN,A_UP,A_DOWN,A_UP,0};
-static const uint8 p2_lao[]={A_DOWN,A_DOWN,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_RIGHT,0};
-static const uint8 p2_tusk[]={A_LEFT,A_LEFT,A_RIGHT,A_RIGHT,A_DOWN,A_DOWN,0};
-static const uint8 p2_sg[]={A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_DOWN,A_RIGHT,0};
-static const uint8 p2_st[]={A_LEFT,A_DOWN,A_UP,A_LEFT,A_LEFT,A_LEFT,0};
-static const uint8 p2_lk[]={A_LEFT,A_DOWN,A_DOWN,A_LEFT,A_RIGHT,A_RIGHT,A_UP,A_UP,0};
-static const uint8 p1_smoke[]={A_RIGHT,A_DOWN,A_RIGHT,A_DOWN,A_UP,0};
-static const uint8 p2_smoke[]={A_LEFT,A_DOWN,A_LEFT,A_DOWN,A_UP,0};
+uint8 p2_kano[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_RIGHT,A_RIGHT,0};
+uint8 p2_sonya[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_DOWN,A_LEFT,0};
+uint8 p2_jax[]={A_DOWN,A_DOWN,A_LEFT,A_UP,A_UP,A_LEFT,A_LEFT,A_RIGHT,0};
+uint8 p2_ind[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_DOWN,A_DOWN,0};
+uint8 p2_sz[]={A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_UP,A_RIGHT,A_RIGHT,A_DOWN,0};
+uint8 p2_swat[]={A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_UP,A_DOWN,0};
+uint8 p2_lia[]={A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_LEFT,A_RIGHT,A_LEFT,0};
+uint8 p2_robo1[]={A_LEFT,A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_DOWN,0};
+uint8 p2_robo2[]={A_LEFT,A_DOWN,A_RIGHT,A_DOWN,A_UP,A_DOWN,A_UP,0};
+uint8 p2_lao[]={A_DOWN,A_DOWN,A_LEFT,A_LEFT,A_LEFT,A_RIGHT,A_RIGHT,0};
+uint8 p2_tusk[]={A_LEFT,A_LEFT,A_RIGHT,A_RIGHT,A_DOWN,A_DOWN,0};
+uint8 p2_sg[]={A_LEFT,A_LEFT,A_LEFT,A_DOWN,A_DOWN,A_RIGHT,0};
+uint8 p2_st[]={A_LEFT,A_DOWN,A_UP,A_LEFT,A_LEFT,A_LEFT,0};
+uint8 p2_lk[]={A_LEFT,A_DOWN,A_DOWN,A_LEFT,A_RIGHT,A_RIGHT,A_UP,A_UP,0};
+uint8 p1_smoke[]={A_RIGHT,A_DOWN,A_RIGHT,A_DOWN,A_UP,0};
+uint8 p2_smoke[]={A_LEFT,A_DOWN,A_LEFT,A_DOWN,A_UP,0};
 
-static const uint8 *p1_movements[]=
+uint8 *p1_movements[]=
 {
 	p1_kano,
 	p1_sonya,
@@ -1412,7 +1411,7 @@ static const uint8 *p1_movements[]=
 	p1_smoke
 };
 
-static const uint8 *p2_movements[]=
+uint8 *p2_movements[]=
 {
 	p2_kano,
 	p2_sonya,
@@ -1521,7 +1520,7 @@ void auto_player_select(void)
 
  Description: select new position
 ******************************************************************************/
-void new_auto_position(const uint16 *pa2)
+void new_auto_position(uint16 *pa2)
 {
 	current_proc->a1=*((uint16 *)current_proc->pdata.p_mychar);		// a1 = my current ochar
 	new_cursor_calla(pa2);

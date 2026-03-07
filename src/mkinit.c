@@ -979,7 +979,7 @@ void queue_and_jump(uint16 swoffset,uint32 *b_queue,uint16 poffset,uint16 swtype
 {
 	PROCESS *ptemp;
 	uint16 *pbutton;
-	const JUMPTBL *sw_ptr;
+	JUMPTBL *sw_ptr;
 
 	/* check if player active otherwise ignore input */
 	if (poffset==PLAYER1_TYPE)

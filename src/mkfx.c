@@ -1473,7 +1473,7 @@ void setup_combo_message(short pa4x,short pa4y,void *pa5,uint16 pa6,uint16 pa11)
 ******************************************************************************/
 OBJECT *a3_combo_number_obj(uint16 pa3,short pa4x,short pa4y,void *pa5)
 {
-	const FNTTPAGE *fptr;
+	FNTTPAGE *fptr;
 	OBJECT *obj;
 
 	gso_dmawnz_ns_coor(obj, (OIMGTBL*)pa5,NULL,0,pa4x,pa4y);		// setup object & paleet
@@ -2561,7 +2561,6 @@ void sonya_proj_globs(void)
 {
 	int loop;
 
-    // TODO PROCESS make all 16 in a single PID!
 	for (loop=0;loop<GLOB_AWAY_CNT;loop++)
 		CREATE(PID_BLOOD_GLOB,glob_away);
 

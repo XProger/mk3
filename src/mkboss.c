@@ -31,7 +31,7 @@
 #include "mkzap.h"
 #include "mkreact.h"
 
-const JUMPTBL motaro_branches[] =
+JUMPTBL motaro_branches[] =
 {
 	motaro_hit0,		// 0 - not ever called
 	motaro_hit1,		// 1
@@ -54,7 +54,7 @@ const JUMPTBL motaro_branches[] =
 	motaro_collapse		// 12
 };
 
-const JUMPTBL sk_branches[]=
+JUMPTBL sk_branches[]=
 {
 	motaro_hit0,			// 0 - not ever called
 	sk_hit1,				// 1
@@ -1199,7 +1199,7 @@ JUMPTBL skc_counter_propell[]=
 	skc_propell		//
 };
 
-const JUMPTBL* const sk_catagory_table[]=
+JUMPTBL *sk_catagory_table[]=
 {
 	skc_counter_zap,
 	skc_counter_stationary,
@@ -1400,7 +1400,7 @@ uint16 q_am_i_stronger(void)
 /******************************************************************
  MOTARO COUNTERS
 ******************************************************************/
-static const JUMPTBL mot_counter_stationary[]=
+JUMPTBL mot_counter_stationary[]=
 {
 	mc_stationary,	// 0
 	mc_stationary,	// 1
@@ -1429,7 +1429,7 @@ static const JUMPTBL mot_counter_stationary[]=
 	mc_stationary	//
 };
 
-static const JUMPTBL mot_counter_propell[]=
+JUMPTBL mot_counter_propell[]=
 {
 	mc_flipkp,	//c_flykick	// 200 - flying (flip) kick
 	mc_flipkp,	//c_flypunch	// 201 - flying (flip) punch
@@ -1454,7 +1454,7 @@ static const JUMPTBL mot_counter_propell[]=
 	mc_propell_ls	//c_ind_charge	// 214
 };
 
-static const JUMPTBL mot_counter_non_attacks[]=
+JUMPTBL mot_counter_non_attacks[]=
 {
 	NULL,		// 0
 	NULL,		// 1
@@ -1473,7 +1473,7 @@ static const JUMPTBL mot_counter_non_attacks[]=
 	NULL		// e
 };
 
-static const JUMPTBL mot_counter_sitting_duck[]=
+JUMPTBL mot_counter_sitting_duck[]=
 {
 	NULL,		// 600
 	NULL,		// 601
@@ -1515,7 +1515,7 @@ static const JUMPTBL mot_counter_sitting_duck[]=
 	NULL		// 625
 };
 
-const JUMPTBL* const motaro_catagory_table[]=
+JUMPTBL *motaro_catagory_table[]=
 {
 	NULL,
 	mot_counter_stationary,

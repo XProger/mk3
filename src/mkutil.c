@@ -2178,7 +2178,10 @@ short nrand(void)
 ******************************************************************************/
 sint32 random(void)
 {
-    return nrand() * nrand();
+	//rand_num=rand()*rand();
+	rand_num=nrand()*nrand();
+	return(rand_num);
+
 }
 
 /******************************************************************************
@@ -2370,7 +2373,7 @@ void back_shang_ani(void)
 	return;
 }
 
-extern const short ochar_ground_offsets[];
+extern short ochar_ground_offsets[];
 void back_to_shang_form(void)
 {
 	OBJECT *obj=current_proc->pa8;

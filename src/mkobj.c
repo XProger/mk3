@@ -91,17 +91,14 @@ static void release_object(OBJECT *obj)
 	obj->olink=obj_free;		/* insert killed node at the top of the free list */
 	obj_free=obj;
 }
-
 OBJECT *get_object(void)
 {
-    OBJECT *new_obj;
-
-    ASSERT(obj_free != NULL);
+OBJECT *new_obj;
 
 	if ((new_obj=obj_free)!=NULL)
 		obj_free=obj_free->olink;
 
-	//memset(new_obj,0,sizeof(OBJECT));			/* clear structure */
+	memset(new_obj,0,sizeof(OBJECT));			/* clear structure */
 
 		/* vcache object init */
 	new_obj->oscale.yx=0x01000100;

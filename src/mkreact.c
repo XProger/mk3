@@ -3371,7 +3371,7 @@ void shake_on_my_back(uint16 anispeed,uint16 scount)
 
  Description:	blast player through roof
 ******************************************************************************/
-void blast_entry(sint32 pa4,void *pa5,const void *pa6,sint32 pa7)
+void blast_entry(sint32 pa4,void *pa5,void *pa6,sint32 pa7)
 {
 	OBJECT *obj=current_proc->pa8;
 
@@ -3426,7 +3426,7 @@ void smoke_if_smoke(void)
 	return;
 }
 
-void blast_init(sint32 pa4,void *pa5,const void *pa6,sint32 pa7)
+void blast_init(sint32 pa4,void *pa5,void *pa6,sint32 pa7)
 {
 	PROCESS *pa0;
 

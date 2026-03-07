@@ -61,7 +61,7 @@ typedef struct fnttpage
 
 typedef struct fntlookup
 {
-	const FNTTPAGE *f_ptr;				// ptr to font info
+	FNTTPAGE *f_ptr;				// ptr to font info
 	uint16 f_tpage;					// base tpage for font
     uint16 _padding;
 } FNTLOOKUP;
@@ -87,9 +87,9 @@ __EXTERN__ uint16 string_shadow;		// shadow string
 __EXTERN__ XYTYPE fnt_spacing;		// fnt spacing sizing info (a6)
 
 
-extern const FNTTPAGE font7_panel_info[];
-extern const FNTTPAGE font15_panel_info[];
-extern const FNTLOOKUP font_lists[];
+extern FNTTPAGE font7_panel_info[];
+extern FNTTPAGE font15_panel_info[];
+extern FNTLOOKUP font_lists[];
 
 #define font15_num (font15_panel_info+'0'-0x21)
 #define font7_num (font7_panel_info+'0'-0x21)
@@ -99,18 +99,18 @@ extern const FNTLOOKUP font_lists[];
 
 typedef sint32 hString;
 
-hString p15_centered(const char *pa8,short pa9x,short pa9y);
-hString p15_centered_soff(const char *pa8,short pa9x,short pa9y);
-hString p7_centered(const char *pa8,short pa9x,short pa9y);
-hString p7_centered_soff(const char *pa8,short pa9x,short pa9y,uint16 *pal);
-hString pds_centered_soff(const char *pa8,short pa9x,short pa9y);
-hString pds_centered(const char *pa8,short pa9x,short pa9y);
-hString pds_right(const char *pa8,short pa9x,short pa9y);
-hString pds_left(const char *pa8,short pa9x,short pa9y);
+hString p15_centered(char *pa8,short pa9x,short pa9y);
+hString p15_centered_soff(char *pa8,short pa9x,short pa9y);
+hString p7_centered(char *pa8,short pa9x,short pa9y);
+hString p7_centered_soff(char *pa8,short pa9x,short pa9y,uint16 *pal);
+hString pds_centered_soff(char *pa8,short pa9x,short pa9y);
+hString pds_centered(char *pa8,short pa9x,short pa9y);
+hString pds_right(char *pa8,short pa9x,short pa9y);
+hString pds_left(char *pa8,short pa9x,short pa9y);
 
 
-void lm_printf(const FNTSETUP *);
-void lm_printf_p1(const FNTSETUP *fnt_info,uint16 parm1);
+void lm_printf(FNTSETUP *);
+void lm_printf_p1(FNTSETUP *fnt_info,uint16 parm1);
 void printf_p1(char *msg,uint16 parm1);
 void printf_s1(char *msg,char *parm1);
 hString mk_printf(const char *cptr);			// equiv to printf in arcade game

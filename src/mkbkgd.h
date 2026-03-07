@@ -283,8 +283,8 @@ __EXTERN__ void *floor_img;
  */
 void do_background(uint16 background);
 void background_clear(void);
-void init_background_module(const void *module_ptr);
-void setup_floor_info(const void *modptr);
+void init_background_module(void *);
+void setup_floor_info(void *modptr);
 void use_next_y(void);
 void use_worldtly(void);
 void use_worldtly_t(void);
@@ -337,20 +337,21 @@ void saw_spin_proc(void);
 void build_pit_saw(void);
 
 __EXTERN__ OMODULE *mod_ptr;
-__EXTERN__ const void *modtbl_ptr;
+__EXTERN__ void *modtbl_ptr;
 
 /* IN FILE MKBT.S */
-extern const void* const table_o_mods[];
-extern const uint8 table_o_levels[];
+extern void *table_o_mods[];
+extern uint8 table_o_levels[];
 
 /* external display list setups */
-extern const void* const dlists_bogus[];
-extern const void* const dlists_subway_to_street[];
-extern const void* const dlists_bank_to_roof[];
-extern const void* const dlists_soul_to_tower[];
-extern const void* const dlists_end[];
-extern const void* const dlists_end1[];
-extern const void* const dlists_end2[];
+extern void *dlists_bogus[];
+extern void *dlists_objlst[];
+extern void *dlists_subway_to_street[];
+extern void *dlists_bank_to_roof[];
+extern void *dlists_soul_to_tower[];
+extern void *dlists_end[];
+extern void *dlists_end1[];
+extern void *dlists_end2[];
 
 /*
  *	MACROS

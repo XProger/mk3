@@ -56,7 +56,7 @@ int LoadBinToVram(char *path,int x,int y)
  Routines used by code to load in files at various times
 ******************************************************************************/
 /* indexed by load_bkgd variable */
-const uint8 table_o_levels[]=
+uint8 table_o_levels[]=
 {
 	LVL_SUBWAY_STREET,                      // 0, subway & street
 	LVL_SUBWAY_STREET,                      // 1, subway & street

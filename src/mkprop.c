@@ -556,7 +556,7 @@ void prop_do_lao_tele(void)
 	else
 	{
 		/* hht8 */
-		if (randu(2) == 1)
+		if (rand_num<0)
 			do_jumpup_punch;
 		else do_jumpup_kick;
 	}
