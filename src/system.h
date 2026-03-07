@@ -339,6 +339,7 @@ typedef struct c_reg {
 #define COMMON_HEAP_SIZE    (64 * 1024)
 #define BKGD_HEAP_SIZE      (320 * 1024)
 #define PLAYER_HEAP_SIZE    (672 * 1024)
+#define VRAM_HEAP_SIZE      (688 * 1024)
 
 /*
  *	RAM
@@ -348,8 +349,6 @@ __EXTERN__ sint32 vbEvent;					/* event # for vblank routine */
 __EXTERN__ uint16 pad1_map_tbl[MAP_TBL_ENTRIES];			// remap table for joystick 1
 __EXTERN__ uint16 pad2_map_tbl[MAP_TBL_ENTRIES];			// remap table for joystick 2
 __EXTERN__ uint16 game_map_tbl[MAP_TBL_ENTRIES];			// table for non fight modes
-
-#define VRAM_HEAP_SIZE PLAYER_HEAP_SIZE
 
 #ifdef __3DO__
     #define vram_heap ((uint8*)0x0024b000)    // hardcoded VRAM address

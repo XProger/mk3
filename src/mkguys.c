@@ -495,7 +495,7 @@ void *get_char_ani(uint16 tableindex,sint16 animnum)
 
     if (gstate == PS_PSEL || gstate == PS_POST_PSEL)
     {
-        animtab = (sint32*)ABS_ADDR((sint32*)p1_heap + current_proc->pa8->ochar); // get the current psel character animation table address
+        animtab = (sint32*)ABS_ADDR((sint32*)p2_heap + current_proc->pa8->ochar); // get the current psel character animation table address
     }
     else
     {

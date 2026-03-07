@@ -449,7 +449,7 @@ const char* goverlay_table[]=
 
 int generic_overlay_load(uint16 overnum)
 {
-    CallOnBigStack((void*)app_fread, goverlay_table[overnum], ASYNC_LOAD, p1_heap);
+    CallOnBigStack((void*)app_fread, goverlay_table[overnum], ASYNC_LOAD, p2_heap);
     return(0);
 }
 

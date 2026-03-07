@@ -617,8 +617,8 @@ extern void *dlists_end2[];
 #define MUG_FLASH                   OCHAR_ORDER_MUG(FT_SK + 2)
 
 // mkselvic
-#define character_sel_anitabs   ((sint32*)&p1_heap[0x00000000])
-#define character_sel_pals      ((sint32*)&p1_heap[0x0000003c])
+#define character_sel_anitabs   ((sint32*)&p2_heap[0x00000000])
+#define character_sel_pals      ((sint32*)&p2_heap[0x0000003c])
 
 // mkbuydt
 #define buyin_module            bkgd_heap[0x00000000]
