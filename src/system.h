@@ -56,6 +56,17 @@ typedef int intptr_t;
 #define IN_UI_DEBOUNCE  12
 #define IN_UI_DELAY     (IN_UI_DEBOUNCE * 2)
 
+#define PROFILE_BEGIN(t) t = app_time()
+#define PROFILE_END(t) t = app_time() - (t)
+
+extern sint32 dbg_proc;
+extern sint32 dbg_ctrl;
+extern sint32 dbg_prim;
+extern sint32 dbg_sort;
+extern sint32 dbg_draw;
+extern sint32 dbg_wait;
+extern sint32 dbg_full;
+
 /*
  *      Target System
  */
@@ -337,7 +348,7 @@ typedef struct c_reg {
 
 /* Player Heap Area */
 #define COMMON_HEAP_SIZE    (64 * 1024)
-#define BKGD_HEAP_SIZE      (320 * 1024)
+#define BKGD_HEAP_SIZE      (192 * 1024)
 #define PLAYER_HEAP_SIZE    (672 * 1024)
 #define VRAM_HEAP_SIZE      (688 * 1024)
 
@@ -415,6 +426,7 @@ extern volatile uint32 pad_hit_state;
 
 uint32 input_get_state(void);
 
+sint32 app_time(void);
 void app_blit(void);
 void app_sync(void);
 void app_fread(const char *name, sint32 sync, void *buf);

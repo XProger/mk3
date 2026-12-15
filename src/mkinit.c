@@ -35,6 +35,14 @@
 
 sint32 is_quit;
 
+sint32 dbg_proc;
+sint32 dbg_ctrl;
+sint32 dbg_prim;
+sint32 dbg_sort;
+sint32 dbg_draw;
+sint32 dbg_wait;
+sint32 dbg_full;
+
 extern uint16 f_white;
 
 typedef struct
@@ -116,6 +124,9 @@ extern void floor_code_setup(void);
 uint16 primmax=0;
 extern uint16 watchdog;
 
+
+void test(void);
+
 /******************************************************************************
  Function: void mkmain(void)
 
@@ -168,6 +179,8 @@ void mkinit(void)
 	/* Initialize Game System and Stacks Switches */
 	main_init();
 
+    test();
+
 //MAIN_GO:
 	system_marker=SYSTEM_INIT_MARKER;
 	coinflag=0;							/* not on coinpage, yet */
@@ -178,6 +191,7 @@ void mkinit(void)
 	/* MAIN GAME LOOP (EXEC) */
 	while (!is_quit)
 	{
+        PROFILE_BEGIN(dbg_full);
 /****************************************************************************
 		 START VBLANK CODE STUFF (mkdisp.asm)
  ****************************************************************************/
@@ -216,8 +230,13 @@ void mkinit(void)
 			}
 		}
 
-		mk_vblank_int();
+        PROFILE_BEGIN(dbg_ctrl);
+        mk_vblank_int();
+        PROFILE_END(dbg_ctrl);
+
+        PROFILE_BEGIN(dbg_proc);
 		process_dispatch();
+        PROFILE_END(dbg_proc);
 
 //#ifdef MK_EJBBUG
 //		if (current_proc->plink != NULL)
@@ -302,15 +321,25 @@ void mkinit(void)
 		f_cdbug=0;
 #endif
 
+        PROFILE_BEGIN(dbg_prim);
 		/* transfer display lists to primitives */
 		if (dlists != NULL)
 		{
+            static int max_layer = 8;
+            sint32 i = 0;
 			dlists_ptr=(ADDRESS**)dlists;
+
+            if (pad_hit_state & PAD1_R1) max_layer--;
+            if (pad_hit_state & PAD1_R2) max_layer++;
+
 
 			disp_world.u.ypos=worldtly.u.intpos;
 
 			while ((display_list=(*dlists_ptr++)) != 0)
 			{
+                if (i++ > max_layer)
+                    break;
+
 				if ((sint32)display_list==-1)
 				{
 					disp_func=(FUNC)GET_LONG(dlists_ptr)++;			// get func to execute
@@ -327,6 +356,7 @@ void mkinit(void)
 
 		if (f_doscore!=0)
 			update_control_panel();
+        PROFILE_END(dbg_prim);
 
 //******************************************************************
 	/* display bogus NOW LOADING Message */
@@ -381,7 +411,9 @@ void mkinit(void)
 
 
 		/* Object Sort Routine */
+        PROFILE_BEGIN(dbg_sort);
 		yzsort();
+        PROFILE_END(dbg_sort);
 
 		/* update buffers and start draw */
         // TODO clear by color?
@@ -406,8 +438,8 @@ void mkinit(void)
 		//	else 
 		//		DrawOTag(cdb->ot+1);			/* draw w/no clear */
 		//}
-		
-		// blt or flip frame 
+        PROFILE_END(dbg_full);
+		// blt or flip frame
         app_blit();
 	}
 }

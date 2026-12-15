@@ -102,6 +102,11 @@ void switch_wnd_mode(void)
     }
 }
 
+sint32 app_time(void)
+{
+    return GetTickCount();
+}
+
 LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
 {
     switch (msg)
@@ -156,6 +161,8 @@ LRESULT CALLBACK app_proc(HWND hWnd, uint32 msg, WPARAM wParam, LPARAM lParam)
                 case 'S'       : btn = PAD1_TRIANGLE; break; // hk
                 case 'Q'       : btn = PAD1_L1; break; // block
                 case 'W'       : btn = PAD1_L2; break; // run
+                case 'E'       : btn = PAD1_R1; break; // block
+                case 'R'       : btn = PAD1_R2; break; // run
             // TODO player 2 keys
                 case VK_BACK   : btn = PAD2_START; break;
                 case 'P'       : btn = PAD2_CROSS; break;
@@ -262,7 +269,7 @@ void app_messages(void)
         DispatchMessage(&msg);
     }
 }
-
+void test(){}
 void app_blit(void)
 {
     static const BITMAPINFO bmi = { sizeof(BITMAPINFOHEADER), BUFFER_WIDTH, -BUFFER_HEIGHT, 1, 32, BI_RGB, 0, 0, 0, 0, 0 };

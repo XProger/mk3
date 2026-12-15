@@ -91,14 +91,9 @@ void input_reset(void)
 
 void input_update(void)
 {
-    sint32 i, j;
+    sint32 i;
     XINPUT_STATE state;
     uint32 mask;
-    
-    static const int buttons[] = {
-        PAD1_UP, PAD1_DOWN, PAD1_LEFT, PAD1_RIGHT,
-        PAD1_START, PAD1_SELECT, 0, 0, PAD1_L1, PAD1_R1, 0, 0,
-        PAD1_CROSS, PAD1_CIRCLE, PAD1_SQUARE, PAD1_TRIANGLE, PAD1_L2, PAD1_R2 };
 
     for (i = 0; i < MAX_PLAYERS; i++)
     {
@@ -106,22 +101,31 @@ void input_update(void)
 
         if (joy_dev[i].ready && _XInputGetState && _XInputGetState(i, &state) == ERROR_SUCCESS)
         {
-            for (j = 0; j < sizeof(buttons) / sizeof(buttons[0]); j++)
+            if (state.Gamepad.wButtons & (1 << 12)) mask |= PAD1_CROSS;     // A
+            if (state.Gamepad.wButtons & (1 << 13)) mask |= PAD1_R1;        // B
+            if (state.Gamepad.wButtons & (1 << 9))  mask |= PAD1_CIRCLE;    // C
+            if (state.Gamepad.wButtons & (1 << 14)) mask |= PAD1_SQUARE;    // L
+            if (state.Gamepad.wButtons & (1 << 15)) mask |= PAD1_R2;        // P
+            if (state.Gamepad.wButtons & (1 << 8))  mask |= PAD1_TRIANGLE;  // R
+            if (state.Gamepad.wButtons & (1 << 4))  mask |= PAD1_START;     // X
+
+            if (state.Gamepad.sThumbLX < -0x4000) mask |= PAD1_LEFT;
+            if (state.Gamepad.sThumbLX >  0x4000) mask |= PAD1_RIGHT;
+            if (state.Gamepad.sThumbLY < -0x4000) mask |= PAD1_DOWN;
+            if (state.Gamepad.sThumbLY >  0x4000) mask |= PAD1_UP;
+
+            // A + B = High Punch
+            if ((mask & (PAD1_CROSS | PAD1_R1)) == (PAD1_CROSS | PAD1_R1))
             {
-                if (state.Gamepad.wButtons & (1 << j))
-                {
-                    mask |= buttons[j];
-                }
+                mask &= ~(PAD1_CROSS | PAD1_R1);
+                mask |= PAD1_SQUARE;
             }
 
-            if (state.Gamepad.bLeftTrigger > XINPUT_GAMEPAD_TRIGGER_THRESHOLD)
+            // B + C = High Kick
+            if ((mask & (PAD1_CIRCLE | PAD1_R1)) == (PAD1_CIRCLE | PAD1_R1))
             {
-                mask |= PAD1_L2;
-            }
-
-            if (state.Gamepad.bRightTrigger > XINPUT_GAMEPAD_TRIGGER_THRESHOLD)
-            {
-                mask |= PAD1_R2;
+                mask &= ~(PAD1_CIRCLE | PAD1_R1);
+                mask |= PAD1_TRIANGLE;
             }
         }
 

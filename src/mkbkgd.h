@@ -672,12 +672,21 @@ extern void *dlists_end2[];
 #define KANDLE1                 GET_ITEM(temple_perm_list, temple_perm_list, 10)
 
 // mkgrav
+#if 1
+#define grave_module            bkgd_heap[0x000008f8]
+#define tomb_table              bkgd_heap[0x00000998]
+#define a_moon                  bkgd_heap[0x00000a08]
+#define MOONA28                 &bkgd_heap[0x00000b80]
+#define pal_moon                (uint16*)&bkgd_heap[0x00000ec0]
+#define pal_tomb                (uint16*)&bkgd_heap[0x00000f00]
+#else
 #define grave_module            bkgd_heap[0x00000948]
 #define tomb_table              bkgd_heap[0x000009e8]
 #define a_moon                  bkgd_heap[0x00000a58]
 #define MOONA28                 &bkgd_heap[0x00000bd0]
 #define pal_moon                (uint16*)&bkgd_heap[0x00000f90]
 #define pal_tomb                (uint16*)&bkgd_heap[0x00000fd0]
+#endif
 
 // mkpit
 #define pit_module              bkgd_heap[0x000009F8]

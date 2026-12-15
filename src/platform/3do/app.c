@@ -73,11 +73,25 @@ void mem_init(void)
     printf("VRAM addr: %p\n", (uint32)VRAM);
 }
 
+sint32 app_time(void)
+{
+    return GetMSecTime(irqTimer);
+}
+
 void app_init(void)
 {
+    sint32 i;
+
     OpenGraphicsFolio();
     InitEventUtility(2, 0, LC_Observer);
     CreateBasicDisplay(&context, DI_TYPE_DEFAULT, 2);
+
+    for (i = 0; i < 2; i++)
+    {
+        SetCEControl(context.sc_BitmapItems[i], 0xFFFFFFFF, ASCALL);
+        DisableHAVG(context.sc_BitmapItems[i]);
+        DisableVAVG(context.sc_BitmapItems[i]);
+    }
 
     irqVBL = GetVBLIOReq();
     irqVRAM = GetVRAMIOReq();
@@ -126,36 +140,62 @@ void app_messages(void)
 
 void app_blit(void)
 {
+    static sint32 last_time = 0;
+    sint32 time;
+
+    time = app_time();
+
+    // clear
+    WaitIO(irqVBL);
+    clearInfo.ioi_Recv.iob_Buffer = context.sc_Bitmaps[context.sc_CurrentScreen]->bm_Buffer;
+    SendIO(irqVRAM, &clearInfo);
+
+    PROFILE_BEGIN(dbg_draw);
     if (sprite_last != sprites)
     {
         sprite_last[-1].ccb_Flags |= CCB_LAST;
+        sprite_last[-1].ccb_NextPtr = NULL;
         DrawScreenCels(context.sc_ScreenItems[context.sc_CurrentScreen], (CCB*)sprites);
         sprite_last = sprites;
         plut_prev = NULL;
     }
+    PROFILE_END(dbg_draw);
 
-    #if 0
+    #if 1
     {
-        static sint32 counter;
-        char buf[32];
+        #define PRINT(n,x)\
+            sprintf(buf, "%s %d", n, (int)x);\
+            con.gc_PenX = 32;\
+            con.gc_PenY += 12;\
+            DrawText8(&con, context.sc_BitmapItems[context.sc_CurrentScreen], (uint8*)buf)
+
+        char buf[64];
+        sint32 stat;
         GrafCon con;
-        con.gc_PenX = 0;
-        con.gc_PenY = 0;
-        counter++;
-        sprintf(buf, "%d", (int)counter);// fps);
-        DrawText8(&con, context.sc_BitmapItems[context.sc_CurrentScreen], (uint8*)buf);
+        con.gc_PenX = 32;
+        con.gc_PenY = 32;
+        //PROFILE_BEGIN(stat);
+        //PRINT("fps ", fps);
+        //PRINT("time", time - last_time);
+        //PRINT("proc", dbg_proc);
+        //PRINT("ctrl", dbg_ctrl);
+        PRINT("prim", dbg_prim);
+        //PRINT("sort", dbg_sort);
+        PRINT("draw", dbg_draw);
+        //PRINT("wait", dbg_wait);
+        //PRINT("full", dbg_full);
+        //PROFILE_END(stat);
+        //PRINT("stat", stat);
     }
     #endif
+
+    last_time = time;
 
     DisplayScreen(context.sc_ScreenItems[context.sc_CurrentScreen], NULL);
     context.sc_CurrentScreen ^= 1;
 
-    WaitVBL(irqVBL, 1);
+    WaitVBLDefer(irqVBL, 1);
 
-    // clear
-    clearInfo.ioi_Recv.iob_Buffer = context.sc_Bitmaps[context.sc_CurrentScreen]->bm_Buffer;
-    SendIO(irqVRAM, &clearInfo);
-/*
     {
         sint32 time = GetMSecTime(irqTimer);
         fps_frame++;
@@ -166,7 +206,6 @@ void app_blit(void)
             fps_time = time + 1000;
         }
     }
-*/
 }
 
 void app_sync(void)
@@ -274,21 +313,14 @@ uint32 input_get_state(void)
             state |= PAD1_CIRCLE; // LK
         }
 
-        if (mask & ControlStart)
+        if (mask & ControlX)
         {
             state |= PAD1_START;  // START
         }
 
-        if (mask & ControlX)
+        if (mask & ControlStart)
         {
-            if (mask & (ControlLeft | ControlRight))
-            {
-                state |= PAD1_R2; // RUN
-            }
-            else
-            {
-                state |= PAD1_SELECT;
-            }
+            state |= PAD1_R2; // RUN
         }
 
         if (mask & ControlRightShift)
@@ -336,6 +368,21 @@ void draw_box(sint32 minX, sint32 minY, sint32 maxX, sint32 maxY, uint32 color)
 	//
 }
 
+void test(void)
+{
+    return;
+    while (1)
+    {
+        sprite_last = sprites;
+
+
+
+
+
+        app_blit();
+    }
+}
+
 void DrawGlyph(PRIM *p)
 {
     Sprite *sprite;
@@ -344,7 +391,7 @@ void DrawGlyph(PRIM *p)
     uint16 *plut = p->clut;
     uint32 woffset, skipx, scale_x;
     uint32 flags;
-
+    if (f_pause) return;
     woffset = ((uint16*)src)[0] >> 3; // bitmap pitch in 32-bit words
     skipx = p->sx & 7;
 
@@ -374,8 +421,7 @@ void DrawGlyph(PRIM *p)
         CCB_ALSC |
         CCB_ACW |
         CCB_ACCW |
-        CCB_ACE |
-        CCB_NOBLK;
+        CCB_ACE;
 
     sprite = sprite_last++;
 
@@ -409,7 +455,7 @@ void DrawPrim(PRIM *p)
     uint32 flags;
     uint8 *src = p->image;
     uint16 *plut = p->clut;
-
+    if (f_pause) return;
     if (!src)
         return;
 
@@ -450,9 +496,7 @@ void DrawPrim(PRIM *p)
         CCB_ALSC |
         CCB_ACW |
         CCB_ACCW |
-        CCB_ACE |
-        CCB_NOBLK |
-        CCB_BGND;
+        CCB_ACE;
 
     sprite = sprite_last++;
 
